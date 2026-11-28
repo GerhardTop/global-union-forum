@@ -93,7 +93,7 @@ def test_with_events_off_the_routes_are_404_and_the_forms_unchanged(app, make_us
 # ── Making an event ──────────────────────────────────────────────────────
 
 def test_new_event_form_follows_the_artboard(app, make_user, on):
-    page = _page(_client(app, make_user()), '/events/nieuw')
+    page = _page(_client(app, make_user(organise=True)), '/events/nieuw')
     page = page[page.index('<main'):]
     marks = ['Denk mee', 'Nieuw event', 'Een event is een bijeenkomst op vaste dagen en tijden',
              'Naam van het event', 'Toelichting', 'Waar vindt het event plaats?', 'Op een locatie',
@@ -112,7 +112,7 @@ def test_new_event_form_follows_the_artboard(app, make_user, on):
 
 
 def test_making_a_valid_event(app, make_user, on, scheduled):
-    user = make_user()
+    user = make_user(organise=True)
     data = _form(format='hybrid', online_url='https://meet.example.org/abc', note='Een avond.', open_for_issues='1',
                  event_day=['2027-01-15', '2027-01-16'], event_from=['19:00', '10:00'], event_to=['22:00', '12:00'])
     resp = _req(_client(app, user), 'POST', '/events/nieuw', data=data)
@@ -127,7 +127,7 @@ def test_making_a_valid_event(app, make_user, on, scheduled):
 
 
 def test_codes_not_labels_and_the_unused_field_is_empty(app, make_user, on):
-    user = make_user()
+    user = make_user(organise=True)
     online = _form(format='online', location='Vergeten zaal', online_url='https://x.example.org')
     _req(_client(app, user), 'POST', '/events/nieuw', data=online)
     event = Event.query.filter_by(name=online['name']).one()
@@ -149,7 +149,7 @@ def test_codes_not_labels_and_the_unused_field_is_empty(app, make_user, on):
     ({'format': 'zaal'}, 'Kies waar het event plaatsvindt.'),
 ])
 def test_errors_per_field_keep_what_was_filled_in(app, make_user, on, over, message):
-    client = _client(app, make_user())
+    client = _client(app, make_user(organise=True))
     data = _form(note=f'Bewaard {_uid()}', **over)
     before = Event.query.count()
     resp = _req(client, 'POST', '/events/nieuw', data=data)
@@ -162,7 +162,7 @@ def test_errors_per_field_keep_what_was_filled_in(app, make_user, on, over, mess
 
 
 def test_without_online_url_an_online_event_is_fine(app, make_user, on):
-    user = make_user()
+    user = make_user(organise=True)
     data = _form(format='online', location='')
     assert _req(_client(app, user), 'POST', '/events/nieuw', data=data).status_code == 303
     assert Event.query.filter_by(name=data['name']).one().online_url is None
@@ -388,8 +388,9 @@ def test_the_label_and_the_cockpit_read_the_event(app, make_user, on):
     # Step 1e: no event block in the cockpit; the label above the title reads the event.
     label = cockpit.split('gu-cockpit__eventlabel')[1].split('</p>')[0]
     assert event.name in label and '15 jan 2027 19:00' in label and 'gu-cockpit__eventname' not in cockpit
+    # Step 1g (K15): Have your say shows only issues; "New event" is on the page Events.
     overview_en = _page(_client(app, user, 'en'), '/gesprekken')
-    assert 'Nieuw event' not in overview_en and 'New event' in overview_en
+    assert 'Nieuw event' not in overview_en and 'New event' not in overview_en
 
 
 # ── The new texts in every language ──────────────────────────────────────
@@ -405,7 +406,7 @@ TEXTS = {
 
 @pytest.mark.parametrize('lang', sorted(TEXTS))
 def test_the_form_in_every_language(app, make_user, on, lang):
-    user = make_user()
+    user = make_user(organise=True)
     event = _event(user)
     client = _client(app, user, lang)
     page = _page(client, '/events/nieuw')

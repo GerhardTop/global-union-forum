@@ -176,6 +176,12 @@ def anonymise(user, actor, reason):
     from app import participants
     participants.delete_for_user(user.id)
     user.country = None
+    # Events step 1g (K14): the requests to organise events go, and the right.
+    from app import events as _events
+    _events.delete_requests_for(user.id)
+    user.can_organise_events = False
+    user.organise_granted_by_id = None
+    user.organise_granted_at = None
     # The name snapshots on their posts (the fallback display) go too.
     Post.query.filter(Post.user_id == user.id).update(
         {Post.author_name: '', Post.author_username: DELETED_HANDLE}, synchronize_session=False)

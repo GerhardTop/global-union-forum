@@ -166,7 +166,30 @@
             <button type="submit" class="gu-user__act gu-user__act--warn">{{ _('Send warning') }}</button>
           </form>
           {% endif %}
-        </section>
+        </section>{% if events_on %}{# Events step 1g (K14): the right to organise events, given or taken away here. #}
+        <section class="gu-mod-card gu-user__measure" id="organiseren" aria-labelledby="organiseTitle">
+          <div class="gu-user__measurehead">
+            {# TRANSLATORS: heading on a user's page for moderators: the right to organise events. #}
+            <h3 id="organiseTitle">{{ _('May organise events') }}</h3>
+          </div>
+          {% set has_it = user.can_moderate() or user.is_admin or user.can_organise_events %}
+          {# TRANSLATORS: on a user's page: "May organise events: yes" or "no". #}
+          <p class="gu-user__measuretext">{{ _('May organise events: %(answer)s', answer=_('yes') if has_it else _('no')) }}{% if user.can_moderate() or user.is_admin %} {{ _('(as a moderator)') }}{% endif %}</p>
+          {% if not (user.can_moderate() or user.is_admin) %}
+          <form method="POST" action="{{ url_for('admin.gebruiker_organiseren', user_id=user.id) }}">
+            {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+            {% if user.can_organise_events %}
+            <input type="hidden" name="action" value="revoke">
+            {# TRANSLATORS: button on a user's page: take away the right to organise events. #}
+            <button type="submit" class="gu-btn gu-btn--ghost">{{ _('Take away the right') }}</button>
+            {% else %}
+            <input type="hidden" name="action" value="give">
+            {# TRANSLATORS: button on a user's page: give the right to organise events. #}
+            <button type="submit" class="gu-btn gu-btn--primary">{{ _('Give the right') }}</button>
+            {% endif %}
+          </form>
+          {% endif %}
+        </section>{% endif %}
         {% if current_user.is_senior_moderator and not is_self and not user.is_admin %}
         <section class="gu-mod-card gu-user__measure" id="schorsen">
           <div class="gu-user__measurehead">

@@ -82,6 +82,15 @@ De Duitse vertaling is een machinevertaling (fase 1). `docs/i18n/review_de.csv` 
 | Share with all participants | Delen met alle deelnemers | Mit allen Teilnehmenden teilen | Na afloop, alleen de organisator. |
 | Join via the video call | Meedoen via het videogesprek | Über den Videoanruf mitmachen | De link naar het videogesprek op de eventpagina. |
 | You are at: … | Je bent bij: … | Du bist bei: … | De balk bovenaan de pagina's van een event; daarna de naam van het event. |
+| May organise events | Mag events organiseren | Darf Veranstaltungen organisieren | Het recht (K14) op de gebruikerspagina in het beheer; een moderator geeft het, op verzoek of zonder. |
+| Organise an event yourself? | Zelf een event organiseren? | Selbst eine Veranstaltung organisieren? | De kop van het blok op de pagina Events voor wie het recht nog niet heeft. |
+| Send request | Verzoek indienen | Anfrage stellen | De knop onder het veld van het verzoek. Een verzoek is overal "Anfrage", "solicitud", "demande". |
+| Change request | Verzoek wijzigen | Anfrage ändern | Zolang het verzoek open is. |
+| Withdraw request | Verzoek intrekken | Anfrage zurückziehen | Vraagt eerst een bevestiging. |
+| Allow | Toestaan | Annehmen | De knop van een moderator bij een verzoek om events te organiseren. |
+| Reject | Afwijzen | Ablehnen | Idem, met een optionele reden. |
+| Give the right | Recht geven | Recht erteilen | Op de gebruikerspagina, zonder verzoek. |
+| Take away the right | Recht intrekken | Recht entziehen | Op de gebruikerspagina; bestaande events blijven staan. |
 | initiator | initiatiefnemer | Initiator | Vaste label voor de rol van wie een vraagstuk start. |
 | think tank | denktank | Denkfabrik | Gangbaar Duits woord. |
 | moderation | moderatie | Moderation | Zelfde woord. |

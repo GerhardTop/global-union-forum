@@ -209,6 +209,23 @@ def test_the_pages_as_a_visitor(app, db, world, lang):
     assert found == {}, _report(found)
 
 
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_pages_of_events_step_1g(app, db, make_user, monkeypatch, lang):
+    """Events step 1g with EVENTS on: the page Events in its states, change
+    and withdraw a request, the moderators' requests and events, the user page
+    with the right, login and sign-up with the line to the page Events, the
+    page for an unknown code (404), the FAQ and the privacy statement."""
+    from tests.test_events_organise import pages_1g
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    found = {}
+    for client, path, status in pages_1g(app, make_user, lang):
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == status, (lang, path, resp.status_code)
+        for problem in problems(resp.get_data(as_text=True)):
+            found.setdefault(path, []).append(problem)
+    assert found == {}, _report(found)
+
+
 # ── The checker itself ───────────────────────────────────────────────────
 
 GOOD = ('<!DOCTYPE html><html lang="nl"><head><title>X · Global Union</title></head><body>'

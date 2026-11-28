@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{# TRANSLATORS: the title of the page Events (/e): the event code, your events, and asking to organise one. #}
+{% block title %}{{ _('Events') }} · Global Union{% endblock %}
+{#
+  Events step 1g (docs/events.md, K14, K15), built to
+  docs/design/event-events.html: the title "Events" (with "+ New event" for
+  whoever may organise), the block "Do you have an event code?", "Your
+  events", and without the right "Organise an event yourself?" with the
+  request. A visitor without an account sees the title and the code block.
+  Context: can_create, your_events, request_block, last, errors, form_data.
+#}
+{% block content_outer %}{% block content %}
+{% from '_mt.html' import mt_inline with context %}
+<div class="gu-forum gu-forum--soft" lang="{{ lang }}">
+  <div class="gu-forum__inner gu-events">
+
+    <div class="gu-forum__topbar">
+      <header class="gu-forum__indexhead">
+        <h1 class="gu-forum__title">{{ _('Events') }}</h1>
+      </header>
+      {% if can_create %}
+      <div class="gu-forum__topactions">
+        <a href="{{ url_for('events.new') }}" class="gu-btn gu-btn--primary gu-forum__newbtn">
+          <span aria-hidden="true">+</span> {{ _('New event') }}
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    {% include 'events/_code_form.html' %}
+
+    {% if your_events %}
+    {# TRANSLATORS: the state of an event in "Your events": the first day has not begun yet. #}
+    {% set state_labels = {'planned': _('Planned'), 'running': _('Ongoing'), 'finished': _('Finished')} %}
+    <section class="gu-yourevents" aria-labelledby="yourEvents">
+      <h2 class="gu-events__h2" id="yourEvents">{{ _('Your events') }}</h2>
+      <ul class="gu-yourevents__list">
+        {% for ev, organiser, was_there, st, n_issues in your_events %}
+        {% set first = ev.days[0].starts_at | local if ev.days else none %}
+        {% set place = event_where(ev) %}
+        <li class="gu-yourevents__item">
+          <div class="gu-yourevents__body">
+            <p class="gu-yourevents__eyebrow">{{ _('Event') }}{% if first %} · {{ first | datetimeformat('d MMM y HH:mm') }}{% endif %}{% if place %}{{ ', ' if first else ' · ' }}{{ place }}{% endif %}</p>
+            <span class="gu-yourevents__name">{{ mt_inline(ev, 'name') }}</span>
+            <span class="gu-yourevents__meta">
+              {% if organiser %}<span class="gu-yourevents__pill">{{ _('Organiser') }}</span>{% endif %}
+              <span class="gu-yourevents__state">{{ state_labels[st] }}</span>
+              <span>{{ ngettext('%(num)d issue', '%(num)d issues', n_issues) }}</span>
+            </span>
+          </div>
+          {# Step 1g: always the same words (the bar keeps "Back to the event"). #}
+          <a class="gu-btn gu-btn--ghost gu-btn--sm" href="{{ url_for('events.page', code=ev.code) }}">{{ _('Go to the event') }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if request_block %}
+    {% set pending = last is not none and last.status == 'open' %}
+    <section class="gu-events__card" id="organiseren" aria-labelledby="organiseTitle">
+      {# TRANSLATORS: heading of the block on the page Events for asking the right to organise events. #}
+      <h2 class="gu-events__h2" id="organiseTitle">{{ _('Organise an event yourself?') }}</h2>
+      {% if pending %}
+      {# TRANSLATORS: on the page Events after sending a request; %(date)s is a date such as "28 November 2026". #}
+      <p class="gu-events__text">{{ _('Your request was sent on %(date)s. A moderator will look at it.', date=last.created_at | local | dateformat('long')) }}</p>
+      <div class="gu-events__request">
+        {# TRANSLATORS: label above the text of your own request to organise events. #}
+        <span class="gu-events__requestlabel">{{ _('Your request') }}</span>
+        <p class="gu-events__requesttext" lang="{{ last.lang or lang }}">{{ last.text }}</p>
+      </div>
+      <div class="gu-events__actions">
+        {# TRANSLATORS: button: change your open request to organise events. #}
+        <a href="{{ url_for('events.request_edit') }}" class="gu-btn gu-btn--ghost">{{ _('Change request') }}</a>
+        {# TRANSLATORS: link: withdraw your open request to organise events (asks for a confirmation first). #}
+        <a href="{{ url_for('events.request_withdraw') }}" class="gu-events__textbtn">{{ _('Withdraw request') }}</a>
+      </div>
+      {% else %}
+      {# TRANSLATORS: in the block "Organise an event yourself?". #}
+      <p class="gu-events__text">{{ _('You need permission from a moderator for this.') }}</p>
+      {% if last is not none and last.status == 'rejected' %}
+      <div class="gu-events__request" role="status">
+        {# TRANSLATORS: in the block "Organise an event yourself?" after a moderator rejected the request. #}
+        <p class="gu-events__requesttext">{{ _('Your request has been rejected.') }}{% if last.reason %} {{ _('Reason: %(reason)s', reason=last.reason) }}{% endif %}</p>
+      </div>
+      {% endif %}
+      {% set err = errors.get('text') %}
+      <form method="POST" action="{{ url_for('events.request_new') }}" class="gu-events__form" novalidate>
+        {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+        {# TRANSLATORS: label of the field in a request to organise events (at most 500 characters). #}
+        <label for="organiseText" class="gu-events__label">{{ _('What do you want to organise an event for?') }}</label>
+        <textarea id="organiseText" name="text" rows="3" maxlength="500" required
+                  class="gu-composer__input{% if err %} gu-input--error{% endif %}"
+                  {% if err %}aria-invalid="true" aria-describedby="organiseTextError organiseHint"{% else %}aria-describedby="organiseHint"{% endif %}>{{ form_data.get('text', '') }}</textarea>
+        {% if err %}<p class="gu-join__formError" id="organiseTextError">{{ err }}</p>{% endif %}
+        {# TRANSLATORS: button: send a request to organise events. #}
+        <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Send request') }}</button></div>
+        {# TRANSLATORS: under the button "Send request". #}
+        <p class="gu-events__hint" id="organiseHint">{{ _('A moderator will look at your request. You will get a notification of the outcome.') }}</p>
+      </form>
+      {% endif %}
+    </section>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}{% endblock %}

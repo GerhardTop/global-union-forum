@@ -18,7 +18,7 @@ from app.models import User
 from app.utils import (real_client_ip, MAIL_GLOBAL_RATE_LIMIT, MAIL_GLOBAL_SCOPE, _send_verify_email,
                        _password_strong, _stash_form_state, _pop_form_state, mail_global_key,
                        is_username_valid_format, is_username_blacklisted, is_username_available,
-                       safe_next)
+                       pop_return, remember_return, safe_next)
 
 auth = Blueprint("auth", __name__)
 
@@ -80,6 +80,7 @@ def register():
 def login():
     if current_user.is_authenticated:
         return redirect(url_for("main.index"))
+    remember_return(request.args.get("next"))
     form = LoginForm()
     login_error = False
     # Gevuld i.p.v. ingelogd wanneer credentials kloppen maar het account nog
@@ -93,11 +94,12 @@ def login():
                 unverified_email = user.email
             else:
                 lang = i18n.current()
+                back = pop_return()
                 session.clear()
                 session['lang'] = lang
                 session.permanent = True
                 login_user(user)
-                return redirect(safe_next(request.args.get("next"), url_for("main.index")))
+                return redirect(safe_next(request.args.get("next"), back or url_for("main.index")))
         else:
             login_error = True
     return render_template("login.html", form=form, login_error=login_error,
@@ -290,7 +292,7 @@ def auth_google_callback():
             db.session.commit()
         session.permanent = True
         login_user(user)
-        return redirect(url_for('main.index'))
+        return redirect(pop_return() or url_for('main.index'))
 
     pw_hash = bcrypt.generate_password_hash(secrets.token_hex(32)).decode('utf-8')
     reg_lang = lang
@@ -368,7 +370,7 @@ def kies_gebruikersnaam():
             gettext('Username set!'),
             'success'
         )
-        return redirect(url_for('main.index'))
+        return redirect(pop_return() or url_for('main.index'))
     elif form.is_submitted():
         _stash_form_state("kies_gebruikersnaam", {"username_format": True}, {})
         return redirect(url_for('auth.kies_gebruikersnaam'), code=303)
@@ -417,6 +419,9 @@ def verify_email(token):
 
     user = User.query.filter_by(email=email).first_or_404()
     was_unverified = not user.verified
+    back = pop_return()
+    if current_app.config.get('EVENTS'):
+        back = safe_next(request.args.get('next'), back)
     if was_unverified:
         user.verified = True
         db.session.commit()
@@ -424,8 +429,12 @@ def verify_email(token):
             session.clear()
             session['lang'] = lang
             login_user(user)
+        if back:
+            # Events step 1g: back to the event, with the confirmation as a message.
+            flash(gettext('Email address confirmed!'), 'success')
+            return redirect(back)
         session['modal'] = 'verified'
-    return redirect(url_for('main.index'))
+    return redirect(back or url_for('main.index'))
 
 
 @auth.route("/verify/resend", methods=["POST"])

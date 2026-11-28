@@ -340,7 +340,12 @@ _POLISH_COLUMNS = {
               ('notif_prefs', 'TEXT NULL'), ('summary_frequency', 'VARCHAR(8) NULL'),
               # Representativeness 1b: "Mijn land" (ISO2); the tables
               # participant_profiles and issue_participation_stats come from db.create_all().
-              ('country', 'VARCHAR(2) NULL')),
+              ('country', 'VARCHAR(2) NULL'),
+              # Events step 1g (K14): the right to organise events (the table
+              # event_organiser_requests comes from db.create_all()).
+              ('can_organise_events', 'BOOLEAN NOT NULL DEFAULT FALSE'),
+              ('organise_granted_by_id', 'INTEGER NULL REFERENCES users(id)'),
+              ('organise_granted_at', 'TIMESTAMP NULL')),
     # Notifications step 3a-2: the de-dup key of a tick-driven notification
     # (the table itself comes from db.create_all() in step 3a-1).
     # Step 3b: in_app (NULL = true) and emailed_at for the per-event email.
@@ -348,7 +353,9 @@ _POLISH_COLUMNS = {
                       ('emailed_at', 'TIMESTAMP NULL'),
                       # Step 4: the warning or suspension a system notification is about.
                       ('warning_id', 'INTEGER NULL REFERENCES user_warnings(id)'),
-                      ('suspension_id', 'INTEGER NULL REFERENCES user_suspensions(id)')),
+                      ('suspension_id', 'INTEGER NULL REFERENCES user_suspensions(id)'),
+                      # Events step 1g: the request to organise events it is about.
+                      ('organiser_request_id', 'INTEGER NULL REFERENCES event_organiser_requests(id)')),
     # P2: het soort feit (media) en het kwaliteitsmerk van een feit.
     'posts': (('fact_type', 'VARCHAR(20) NULL'),
               # P5: een reactie bij een voorstel, met de versie (de tabel
@@ -904,7 +911,7 @@ def create_app():
             '/wachtwoord-vergeten': 'auth.wachtwoord_vergeten',
             '/feedback': 'main.index',
             '/uitnodiging': 'main.index',
-            '/e': 'issues.index',   # events step 1d: the field for an event code
+            '/e': 'events.lookup',   # events step 1g: the page Events, with the field for an event code
         }
         return redirect(url_for(_path_map.get(request.path, 'auth.login')))
 
@@ -1006,6 +1013,7 @@ def create_app():
             # Step 1e: the bar "You are at", the current event for the menu,
             # and whether an issue is inside an event that is not shared.
             event_bar=_events.bar_event, header_event=_events.current_event, event_inside=_events.inside,
+            event_return_path=_events.return_path,
         )
 
     @app.context_processor

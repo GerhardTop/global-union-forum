@@ -174,14 +174,19 @@ PRIVACY_UPDATED = date(2026, 11, 24)
 # which only shows with PARTICIPANT_PROFILE on. Then the page shows the later
 # of the two dates; with the switch off nothing changes.
 PARTICIPANT_PRIVACY_UPDATED = date(2026, 11, 27)
+# Events step 1g (K14): the date of the sentence about the explanation with a
+# request to organise events, which only shows with EVENTS on; likewise the
+# page then shows the latest date.
+EVENTS_PRIVACY_UPDATED = date(2026, 11, 28)
 
 
 @main.route("/privacy")
 def privacy():
-    from app import participants
+    from app import events, participants
     shown = participants.enabled()
-    updated = max(PRIVACY_UPDATED, PARTICIPANT_PRIVACY_UPDATED) if shown else PRIVACY_UPDATED
-    return render_template("privacy.html", privacy_updated=format_date(updated, format='long'),
+    dates = [PRIVACY_UPDATED] + ([PARTICIPANT_PRIVACY_UPDATED] if shown else []) + \
+        ([EVENTS_PRIVACY_UPDATED] if events.enabled() else [])
+    return render_template("privacy.html", privacy_updated=format_date(max(dates), format='long'),
                            participant_profile=shown)
 
 

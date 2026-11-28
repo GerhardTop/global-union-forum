@@ -1,0 +1,17 @@
+{#
+  Partial: events/_code_form.html (events step 1g, K15; docs/design/event-events.html).
+  The block "Do you have an event code?" on the page Events and on the page
+  for an unknown code (Nielsen: recover from an error). GET to /e?code=.
+#}
+<form method="GET" action="{{ url_for('events.lookup') }}" class="gu-events__card" id="eventcode">
+  <label for="evCode" class="gu-events__codelabel">{{ _('Do you have an event code?') }}</label>
+  {# TRANSLATORS: under "Do you have an event code?": how you type the code does not matter. #}
+  <p class="gu-events__hint" id="evCodeHint">{{ _('Capitals and spaces do not matter.') }}</p>
+  <div class="gu-events__coderow">
+    {# TRANSLATORS: example in the field for an event code; keep the code K7M2QXPA as it is. #}
+    <input id="evCode" name="code" type="text" class="gu-input gu-events__code" maxlength="20"
+           autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="evCodeHint"
+           placeholder="{{ _('For example K7M2QXPA') }}">
+    <button type="submit" class="gu-btn gu-btn--primary">{{ _('Go to the event') }}</button>
+  </div>
+</form>

@@ -116,9 +116,16 @@ def _active(user):
             and not getattr(user, 'is_deleted', False))
 
 
-def can_create(user):
-    """Anyone who may contribute (logged in, conduct rules accepted, not suspended)."""
+def _contributor(user):
+    """Logged in, conduct rules accepted, not suspended."""
     return _active(user) and user.can_contribute()
+
+
+def can_create(user):
+    """Step 1g (K14): who may make a new event: whoever may contribute and
+    has the right "May organise events", which moderators and admins have
+    anyway. Existing organisers keep managing their events (can_manage)."""
+    return _contributor(user) and bool(user.can_moderate() or user.is_admin or user.can_organise_events)
 
 
 def can_manage(event, user):
@@ -135,7 +142,7 @@ def can_add_issue(event, user):
     an archived event."""
     if event is None or event.archived_at is not None:
         return False
-    return can_manage(event, user) or (bool(event.open_for_issues) and can_create(user))
+    return can_manage(event, user) or (bool(event.open_for_issues) and _contributor(user))
 
 
 def votes_locked(event):
@@ -645,3 +652,153 @@ def lock_votes(issue, start):
     event = issue.event
     if event is not None and event.everyone_votes_locked_at is None:
         event.everyone_votes_locked_at = start
+
+
+# ── Step 1g: the right to organise events, on request (K14) ──────────────
+
+def can_request(user):
+    """Who may ask for the right: whoever may contribute and does not have it."""
+    return _contributor(user) and not can_create(user)
+
+
+def open_request(user):
+    """The user's open request to organise events, or None."""
+    from app.models import EventOrganiserRequest
+    if not _active(user):
+        return None
+    return (EventOrganiserRequest.query.filter_by(user_id=user.id, status='open')
+            .order_by(EventOrganiserRequest.id.desc()).first())
+
+
+def last_request(user):
+    """The user's latest request that is not withdrawn (open, granted or
+    rejected), for the block "Organise an event yourself?"; None if none."""
+    from app.models import EventOrganiserRequest
+    if not _active(user):
+        return None
+    return (EventOrganiserRequest.query.filter(EventOrganiserRequest.user_id == user.id,
+                                               EventOrganiserRequest.status != 'withdrawn')
+            .order_by(EventOrganiserRequest.id.desc()).first())
+
+
+def parse_request(text):
+    """(text, error): the explanation of a request, 1 to 500 characters
+    after stripping. error is 'empty' or 'long', or None."""
+    from app.models import ORGANISER_REQUEST_MAX
+    text = (text or '').strip()
+    if not text:
+        return text, 'empty'
+    if len(text) > ORGANISER_REQUEST_MAX:
+        return text, 'long'
+    return text, None
+
+
+def submit_request(user, text, lang=None):
+    """A new open request; None when the user already has one open. The
+    moderators get a notification (category melding). Does not commit."""
+    from app import notifications
+    from app.models import EventOrganiserRequest
+    if open_request(user) is not None:
+        return None
+    req = EventOrganiserRequest(user_id=user.id, text=text, status='open', lang=lang)
+    db.session.add(req)
+    db.session.flush()
+    notifications.emit('melding', notifications.moderators(), actor_id=user.id, organiser_request_id=req.id)
+    return req
+
+
+def withdraw_request(req, now=None):
+    req.status = 'withdrawn'
+    req.decided_at = now or datetime.utcnow()
+
+
+def _log_user(actor, action, user):
+    from app import issues
+    issues.log_action(actor, action, 'user', user.id, snapshot=user.username)
+
+
+def grant_right(user, actor, now=None, action='grant_organise'):
+    """Give the right "May organise events" and log it. Does not commit."""
+    user.can_organise_events = True
+    user.organise_granted_by_id = actor.id
+    user.organise_granted_at = now or datetime.utcnow()
+    _log_user(actor, action, user)
+
+
+def revoke_right(user, actor):
+    """Take the right away again; existing events stay. Does not commit."""
+    user.can_organise_events = False
+    user.organise_granted_by_id = None
+    user.organise_granted_at = None
+    _log_user(actor, 'revoke_organise', user)
+
+
+def decide_request(req, actor, allow, reason=None, now=None):
+    """Allow or reject an open request: allowing gives the right. Logs it.
+    The caller commits and then notifies the user (notify_system)."""
+    now = now or datetime.utcnow()
+    req.status = 'granted' if allow else 'rejected'
+    req.decided_by_id = actor.id
+    req.decided_at = now
+    req.reason = None if allow else ((reason or '').strip() or None)
+    if allow:
+        grant_right(req.user, actor, now=now, action='allow_request')
+    else:
+        _log_user(actor, 'reject_request', req.user)
+
+
+def open_requests():
+    """The open requests, oldest first, with their users (one query)."""
+    from sqlalchemy.orm import joinedload
+    from app.models import EventOrganiserRequest
+    return (EventOrganiserRequest.query.options(joinedload(EventOrganiserRequest.user))
+            .filter_by(status='open').order_by(EventOrganiserRequest.created_at, EventOrganiserRequest.id).all())
+
+
+def open_request_count():
+    from app.models import EventOrganiserRequest
+    return EventOrganiserRequest.query.filter_by(status='open').count()
+
+
+def all_events():
+    """Every event for the moderators' overview, newest first: [(event,
+    first_day, n_issues)] in a fixed number of queries."""
+    from sqlalchemy.orm import joinedload, selectinload
+    from app import content_i18n
+    from app.models import Event, Issue
+    found = (Event.query.options(selectinload(Event.days), joinedload(Event.created_by))
+             .order_by(Event.created_at.desc(), Event.id.desc()).all())
+    counts = dict(db.session.query(Issue.event_id, db.func.count(Issue.id))
+                  .filter(Issue.event_id.isnot(None)).group_by(Issue.event_id).all())
+    content_i18n.preload(found, 'name')
+    return [(e, first_start(e), counts.get(e.id, 0)) for e in found]
+
+
+def delete_requests_for(user_id):
+    """An account that is deleted: its requests go (with the notifications
+    that point at them); requests it decided keep no name. Does not commit."""
+    from app.models import EventOrganiserRequest, Notification, User
+    ids = [i for (i,) in db.session.query(EventOrganiserRequest.id).filter_by(user_id=user_id)]
+    if ids:
+        Notification.query.filter(Notification.organiser_request_id.in_(ids)).delete(synchronize_session=False)
+        EventOrganiserRequest.query.filter(EventOrganiserRequest.id.in_(ids)).delete(synchronize_session=False)
+    EventOrganiserRequest.query.filter_by(decided_by_id=user_id).update(
+        {EventOrganiserRequest.decided_by_id: None}, synchronize_session=False)
+    User.query.filter_by(organise_granted_by_id=user_id).update(
+        {User.organise_granted_by_id: None}, synchronize_session=False)
+
+
+def return_path():
+    """Step 1g (K15): the path to come back to after logging in or signing up
+    from an event page or a page of an issue of an event; None elsewhere."""
+    from flask import request
+    from app.models import Issue
+    endpoint = request.endpoint or ''
+    if endpoint == 'events.page':
+        return request.full_path.rstrip('?')
+    if endpoint.startswith('issues.'):
+        issue_id = (request.view_args or {}).get('issue_id')
+        issue = db.session.get(Issue, issue_id) if issue_id else None
+        if issue is not None and issue.event_id is not None:
+            return request.full_path.rstrip('?')
+    return None

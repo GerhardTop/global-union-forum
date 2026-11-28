@@ -59,6 +59,8 @@ _SOURCE_ATTR = {
     'chart_snapshots': lambda snapshot: 'en',
     # Events step 1b: the name and the note, in the language of the organiser.
     'events': 'lang',
+    # Events step 1g: the explanation of a request to organise events.
+    'event_organiser_requests': 'lang',
 }
 
 

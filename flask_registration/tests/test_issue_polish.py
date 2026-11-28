@@ -48,9 +48,11 @@ from tests.test_forum_conduct import _fresh_rate_limits, _verdict, fake_ai  # no
 def make_user(db):
     made = []
 
-    def _make(role='contributor', admin=False):
+    def _make(role='contributor', admin=False, organise=False):
+        # organise: events step 1g, the right "May organise events" (K14).
         name = f'p_{uuid.uuid4().hex[:8]}'
         u = User(username=name, email=f'{name}@example.com', verified=True, is_admin=admin,
+                 can_organise_events=organise,
                  password_hash=bcrypt.generate_password_hash('Sterk1!ww').decode('utf-8'))
         u.set_role(role)
         u.accept_rules()
@@ -94,6 +96,11 @@ def make_user(db):
     _events.delete_empty(event_ids)
     db.session.commit()
     from app import issue_proposals as _ip
+    for uid in made:
+        _events.delete_requests_for(uid)   # events step 1g: requests to organise events
+    from app.models import ModerationAction
+    ModerationAction.query.filter(ModerationAction.target_type == 'user', ModerationAction.target_id.in_(made)) \
+        .delete(synchronize_session=False)
     for uid in made:
         quality.detach_user(uid)
         _ip.delete_reads(user_id=uid)     # what they read of other proposals

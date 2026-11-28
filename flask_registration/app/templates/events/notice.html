@@ -4,6 +4,8 @@
   Events step 1d: a page with one message and a link to "Have your say",
   status 404: an unknown event code (also an old one after "Make a new
   link"), or an issue of an event that is not shared without access (K2b).
+  Step 1g: for an unknown code (code_form) the block "Do you have an event
+  code?" and a link to the page Events instead.
 #}
 {% block content_outer %}{% block content %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
@@ -12,7 +14,15 @@
       <p class="gu-eyebrow">{{ _('Event') }}</p>
       <h1 class="gu-forum__title gu-eventpage__notice">{{ message }}</h1>
     </header>
+    {% if code_form %}
+    {# Step 1g (K15, Nielsen: recover from an error): the field for an event code right away, and the page Events. #}
+    <div class="gu-events">
+      {% include 'events/_code_form.html' %}
+      <p><a href="{{ url_for('events.lookup') }}">{{ _('Events') }}</a></p>
+    </div>
+    {% else %}
     <p><a href="{{ url_for('issues.index') }}" class="gu-btn gu-btn--ghost">{{ _('Have your say') }}</a></p>
+    {% endif %}
   </div>
 </div>
 {% endblock %}{% endblock %}

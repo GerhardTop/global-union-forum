@@ -134,7 +134,7 @@ def _pending(match):
 
 
 def notify(user, category, *, thread_id=None, issue_id=None, post_id=None, actor_id=None, dispute_id=None,
-           event_key=None):
+           event_key=None, organiser_request_id=None):
     """One event for one user, on the channels they switched on (step 3b):
     the in-app switch and the email switch are independent. Whenever either
     is on, a Notification row is added (in_app says whether it shows in the
@@ -167,7 +167,7 @@ def notify(user, category, *, thread_id=None, issue_id=None, post_id=None, actor
             return None
     row = Notification(user_id=user.id, category=category, thread_id=thread_id, issue_id=issue_id,
                        post_id=post_id, actor_id=actor_id, dispute_id=dispute_id, event_key=event_key,
-                       in_app=app_on)
+                       organiser_request_id=organiser_request_id, in_app=app_on)
     db.session.add(row)
     if email_on and user.verified and user.email:
         send_notification_email(user, row)
@@ -248,6 +248,10 @@ def _notification_line(n, lang):
         return _system_line(n, lang)
     if n.event_key:
         return _tick_line(n, lang)
+    if n.category == 'melding' and n.organiser_request_id is not None:
+        # Events step 1g (K14): a new request to organise events, to the moderators.
+        # TRANSLATORS: notification to moderators: someone asks for the right to organise events.
+        return gettext('A new request to organise events.'), url_for('admin.moderator_requests')
     key = 'feit_resolved' if n.category == 'feit' and n.dispute_id is not None else n.category
     text = str(_LINES[key]) if key in _LINES else gettext('New notification.')
     post = db.session.get(Post, n.post_id) if n.post_id is not None else None
@@ -514,18 +518,28 @@ def send_notification_email(user, n):
 # (to a verified address). Not part of the settings matrix (CATEGORY_KEYS)
 # and not switchable: no preference gate, no actor skip, no event_key.
 
-SYSTEM_CATEGORIES = ('waarschuwing', 'schorsing')
+# Events step 1g (K14): the outcome of a request to organise events
+# (organiseren_ja: allowed, organiseren_nee: rejected), the same way.
+SYSTEM_CATEGORIES = ('waarschuwing', 'schorsing', 'organiseren_ja', 'organiseren_nee')
 _SYSTEM_SUBJECTS = {
     'waarschuwing': lazy_gettext('You have received a warning'),
     'schorsing': lazy_gettext('You have been suspended'),
+    # TRANSLATORS: email subject: a moderator allowed your request to organise events.
+    'organiseren_ja': lazy_gettext('You may organise events'),
+    # TRANSLATORS: email subject: a moderator rejected your request to organise events.
+    'organiseren_nee': lazy_gettext('Your request to organise events'),
 }
 _SYSTEM_NOTES = {
     'waarschuwing': lazy_gettext('This warning is about the forum rules.'),
     'schorsing': lazy_gettext('Until then you can still read, but not contribute or vote.'),
+    # TRANSLATORS: email, under the line that you may organise events now.
+    'organiseren_ja': lazy_gettext('You can make a new event on the page Events.'),
+    # TRANSLATORS: email, under the line that your request to organise events was rejected.
+    'organiseren_nee': lazy_gettext('You can send a new request on the page Events.'),
 }
 
 
-def notify_system(user, category, *, warning=None, suspension=None):
+def notify_system(user, category, *, warning=None, suspension=None, organiser_request=None):
     """Always: one in-app row (in_app True) and, for a verified address, the
     email. Call it after the warning or suspension is committed; it commits
     its own row first and then sends, so no mail goes out for an action that
@@ -535,7 +549,8 @@ def notify_system(user, category, *, warning=None, suspension=None):
         raise ValueError(f'unknown system category: {category}')
     row = Notification(user_id=user.id, category=category, in_app=True,
                        warning_id=warning.id if warning is not None else None,
-                       suspension_id=suspension.id if suspension is not None else None)
+                       suspension_id=suspension.id if suspension is not None else None,
+                       organiser_request_id=organiser_request.id if organiser_request is not None else None)
     db.session.add(row)
     db.session.commit()
     if user.verified and user.email:
@@ -553,6 +568,8 @@ def _system_line(n, lang):
     from flask import url_for
     from app.models import Suspension, Warning
     url = url_for('main.spelregels')
+    if n.category in ('organiseren_ja', 'organiseren_nee'):
+        return _organise_line(n), url_for('events.lookup')
     if n.category == 'waarschuwing':
         w = db.session.get(Warning, n.warning_id) if n.warning_id else None
         if w is None or not w.message:
@@ -563,6 +580,19 @@ def _system_line(n, lang):
         return gettext('You have been suspended.'), url
     reason = ' ' + gettext('Reason: %(reason)s', reason=s.reason) if s.reason else ''
     return gettext('You are suspended until %(until)s.', until=_local(s.until)) + reason, url
+
+def _organise_line(n):
+    from app.models import EventOrganiserRequest
+    if n.category == 'organiseren_ja':
+        # TRANSLATORS: notification: a moderator allowed your request; "Events" is the page /e.
+        return gettext('Your request has been allowed: you may organise events now.')
+    req = db.session.get(EventOrganiserRequest, n.organiser_request_id) if n.organiser_request_id else None
+    # TRANSLATORS: notification: a moderator rejected your request to organise events.
+    text = gettext('Your request to organise events has been rejected.')
+    if req is not None and req.reason:
+        text += ' ' + gettext('Reason: %(reason)s', reason=req.reason)
+    return text
+
 
 # ── Opruimen ─────────────────────────────────────────────────────────────
 

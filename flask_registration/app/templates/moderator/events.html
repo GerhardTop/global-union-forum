@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{# TRANSLATORS: title of the moderator page with all events. #}
+{% block title %}{{ _('All events') }} · {{ _('Moderator') }} · Global Union{% endblock %}
+{#
+  Events step 1g (docs/events.md, K15): every event for the moderators,
+  newest first: name (link to the event), organiser (link to the dossier),
+  first day, shared, number of issues, archived. Context: rows.
+#}
+{% block content_outer %}{% block content %}
+{% from '_mt.html' import mt_inline with context %}
+<div class="gu-mod" lang="{{ lang }}">
+  <div class="gu-mod__wrap gu-events">
+    <nav class="gu-modrev__crumbs" aria-label="{{ _('Breadcrumb') }}">
+      <a href="{{ url_for('admin.moderator_dashboard') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> {{ _('Moderator') }}</a>
+      <span class="gu-modrev__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ _('All events') }}</span>
+    </nav>
+    <h1 class="gu-forum__title">{{ _('All events') }}</h1>
+    {% if rows %}
+    <div class="gu-events__card gu-events__tablewrap">
+      <table class="gu-events__table">
+        {# TRANSLATORS: caption of the table with all events, for moderators; newest first. #}
+        <caption>{{ ngettext('%(num)d event, newest first', '%(num)d events, newest first', rows|length) }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ _('Name') }}</th>
+            {# TRANSLATORS: column in the table of events for moderators: who made the event (a username follows). #}
+            <th scope="col">{{ pgettext('events table column', 'Organiser') }}</th>
+            {# TRANSLATORS: column in the table of events: the first day of the event. #}
+            <th scope="col">{{ _('First day') }}</th>
+            {# TRANSLATORS: column in the table of events: shared with all participants or not. #}
+            <th scope="col">{{ _('Shared') }}</th>
+            <th scope="col">{{ _('Issues') }}</th>
+            <th scope="col">{{ _('Archived') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ev, first, n_issues in rows %}
+          <tr>
+            <td><a href="{{ url_for('events.page', code=ev.code) }}">{{ mt_inline(ev, 'name') }}</a></td>
+            <td>{% if ev.created_by %}<a href="{{ url_for('admin.gebruiker', user_id=ev.created_by.id) }}">{{ ev.created_by.handle }}</a>{% else %}{{ _('by a deleted account') }}{% endif %}</td>
+            <td>{% if first %}{{ first | local | datetimeformat('d MMM y HH:mm') }}{% endif %}</td>
+            <td>{{ _('Yes') if ev.shared_at else _('No') }}</td>
+            <td>{{ n_issues }}</td>
+            <td>{{ _('Yes') if ev.archived_at else _('No') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    {# TRANSLATORS: the moderator page with all events, when there are none. #}
+    <p class="gu-events__text">{{ _('There are no events yet.') }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}{% endblock %}

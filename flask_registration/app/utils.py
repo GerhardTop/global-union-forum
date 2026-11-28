@@ -212,10 +212,14 @@ def _make_verify_token(email, secret_key):
     return s.dumps(email, salt='email-verify')
 
 
-def _send_verify_email(user, lang, secret_key):
+def _send_verify_email(user, lang, secret_key, next_path=None):
     from app.mail import send_email
     token = _make_verify_token(user.email, secret_key)
-    verify_url = url_for('auth.verify_email', token=token, _external=True)
+    # Events step 1g: the link brings you back to the event you signed up from,
+    # also in another browser (only an internal path; see verify_email).
+    next_path = safe_next(next_path, None)
+    verify_url = (url_for('auth.verify_email', token=token, next=next_path, _external=True) if next_path
+                  else url_for('auth.verify_email', token=token, _external=True))
     from flask_babel import force_locale, gettext
     from app import i18n
     # In the language of the request (lang), Dutch when unknown.
@@ -235,3 +239,28 @@ def _send_verify_email(user, lang, secret_key):
             f"<p>Global Union Forum</p>"
         )
     send_email(user.email, subject, html)
+
+
+# Events step 1g (K15): whoever comes from an event page or an issue of an
+# event to log in or sign up returns there afterwards, also through the
+# steps of confirming the email address and choosing a username. Only an
+# internal path (safe_next); only with EVENTS on.
+RETURN_KEY = 'return_to'
+
+
+def remember_return(target):
+    """Keep `target` (a ?next=) in the session when it is an internal path."""
+    from flask import current_app, session
+    if not current_app.config.get('EVENTS'):
+        return
+    path = safe_next(target, None)
+    if path:
+        session[RETURN_KEY] = path
+
+
+def pop_return():
+    """The kept path (once), or None."""
+    from flask import current_app, session
+    if not current_app.config.get('EVENTS'):
+        return None
+    return safe_next(session.pop(RETURN_KEY, None), None)

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{# TRANSLATORS: title of the moderator page with the open requests to organise events. #}
+{% block title %}{{ _('Requests to organise events') }} · {{ _('Moderator') }} · Global Union{% endblock %}
+{#
+  Events step 1g (docs/events.md, K14): the open requests for the right to
+  organise events, oldest first. Per request the user (link to the
+  dossier), their status, the date and the explanation (user content, with
+  its language), and Allow or Reject with an optional reason.
+  Context: rows, errors, form_data.
+#}
+{% block content_outer %}{% block content %}
+{% from '_mt.html' import mt_inline with context %}
+<div class="gu-mod" lang="{{ lang }}">
+  <div class="gu-mod__wrap gu-events">
+    <nav class="gu-modrev__crumbs" aria-label="{{ _('Breadcrumb') }}">
+      <a href="{{ url_for('admin.moderator_dashboard') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> {{ _('Moderator') }}</a>
+      <span class="gu-modrev__sep" aria-hidden="true">/</span>
+      <span aria-current="page">{{ _('Requests to organise events') }}</span>
+    </nav>
+    <h1 class="gu-forum__title">{{ _('Requests to organise events') }}</h1>
+    {% if rows %}
+    <ul class="gu-events__reqlist">
+      {% for req in rows %}
+      {% set err = errors.get(req.id|string) %}
+      <li class="gu-events__card" id="verzoek-{{ req.id }}">
+        <h2 class="gu-events__h2"><a href="{{ url_for('admin.gebruiker', user_id=req.user.id) }}">{{ req.user.handle }}</a></h2>
+        <p class="gu-events__reqmeta">
+          <span class="gu-pill">{{ status_labels[req.user.effective_status] }}</span>
+          {# TRANSLATORS: when a request to organise events was sent; %(date)s is a date. #}
+          <span>{{ _('Sent on %(date)s', date=req.created_at | local | dateformat('long')) }}</span>
+        </p>
+        <div class="gu-events__request">
+          <span class="gu-events__requestlabel">{{ _('Explanation') }}</span>
+          <p class="gu-events__requesttext">{{ mt_inline(req, 'text') }}</p>
+        </div>
+        <div class="gu-events__actions">
+          <form method="POST" action="{{ url_for('admin.moderator_request_decide', req_id=req.id) }}">
+            {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+            <input type="hidden" name="action" value="allow">
+            {# TRANSLATORS: button for a moderator: allow a request to organise events. #}
+            <button type="submit" class="gu-btn gu-btn--primary">{{ _('Allow') }}</button>
+          </form>
+        </div>
+        <form method="POST" action="{{ url_for('admin.moderator_request_decide', req_id=req.id) }}" class="gu-events__reqform" novalidate>
+          {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+          <input type="hidden" name="action" value="reject">
+          {# TRANSLATORS: label of the optional reason when rejecting a request to organise events. #}
+          <label for="reason{{ req.id }}" class="gu-events__label">{{ _('Reason (optional)') }}</label>
+          <textarea id="reason{{ req.id }}" name="reason" rows="2" maxlength="500"
+                    class="gu-composer__input{% if err %} gu-input--error{% endif %}"
+                    {% if err %}aria-invalid="true" aria-describedby="reason{{ req.id }}Error reason{{ req.id }}Hint"{% else %}aria-describedby="reason{{ req.id }}Hint"{% endif %}>{{ form_data.get(req.id|string, '') }}</textarea>
+          {% if err %}<p class="gu-join__formError" id="reason{{ req.id }}Error">{{ err }}</p>{% endif %}
+          {# TRANSLATORS: under the optional reason; the user sees it in the notification. #}
+          <p class="gu-events__hint" id="reason{{ req.id }}Hint">{{ _('The user sees the reason in the notification.') }}</p>
+          {# TRANSLATORS: button for a moderator: reject a request to organise events. #}
+          <div><button type="submit" class="gu-btn gu-btn--ghost">{{ _('Reject') }}</button></div>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    {# TRANSLATORS: the moderator page with requests to organise events, when there are none. #}
+    <p class="gu-events__text">{{ _('There are no open requests.') }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}{% endblock %}

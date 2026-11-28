@@ -13,6 +13,13 @@ Step 1d (K2, K2b, K10):
 /e/<code>/qr.svg, qr.png   the QR code of the link (made here, no network)
 /e/<code>/nieuwe-link      a new code; the old link stops working
 /e/<code>/delen            POST: share with everyone, not now, or undo
+
+Step 1g (K14, K15):
+/e                         the page Events: the event code, Your events, and
+                           without the right "Organise an event yourself?"
+/e/verzoek                 POST: a request for the right to organise events
+/e/verzoek/wijzigen        change the open request
+/e/verzoek/intrekken       withdraw it (with a confirmation first)
 """
 from datetime import timedelta
 
@@ -76,6 +83,11 @@ def _render(event, errors, data):
 @login_required
 def new():
     if not events.can_create(current_user):
+        if current_user.can_contribute():
+            # Step 1g (K14): no right to organise yet: the request on the page Events.
+            # TRANSLATORS: shown when someone without the right opens the form "New event".
+            flash(gettext('To organise an event you need permission from a moderator first.'), 'error')
+            return redirect(url_for('events.lookup') + '#organiseren')
         return _rules_first_redirect()
     if request.method == 'POST':
         _require_csrf()
@@ -142,7 +154,8 @@ def _gone():
     """An unknown code (also an old one after a new link): 404 with K2's message."""
     # TRANSLATORS: shown for an event link or code that does not exist (any more).
     message = gettext('This link no longer works. Ask the organiser for the new link.')
-    return render_template('events/notice.html', message=message), 404
+    # Step 1g (K15, Nielsen: recover from an error): the field for an event code right away.
+    return render_template('events/notice.html', message=message, code_form=True), 404
 
 
 @events_bp.route('/e/verlaten')
@@ -191,15 +204,98 @@ def page(code):
 
 
 @events_bp.route('/e')
-@limiter.limit('10 per minute', key_func=real_client_ip)
+@limiter.limit('10 per minute', key_func=real_client_ip, exempt_when=lambda: 'code' not in request.args)
 def lookup():
-    """The field "Do you have an event code?": upper case, spaces and hyphens do not matter."""
-    event = events.by_code(request.args.get('code'))
-    if event is None or event.archived_at is not None:
-        # TRANSLATORS: after typing an event code that does not exist.
-        flash(gettext('We do not know this event code. Check the code or ask the organiser.'), 'error')
-        return redirect(url_for('issues.index') + '#eventcode')
-    return redirect(url_for('events.page', code=event.code))
+    """Step 1g (K15): the page Events. With ?code= the field "Do you have an
+    event code?" of step 1d: upper case, spaces and hyphens do not matter."""
+    if 'code' in request.args:
+        event = events.by_code(request.args.get('code'))
+        if event is None or event.archived_at is not None:
+            # TRANSLATORS: after typing an event code that does not exist.
+            flash(gettext('We do not know this event code. Check the code or ask the organiser.'), 'error')
+            return redirect(url_for('events.lookup') + '#eventcode')
+        return redirect(url_for('events.page', code=event.code))
+    logged_in = current_user.is_authenticated
+    request_block = logged_in and events.can_request(current_user)
+    errors, data = _pop_form_state('event_request') if request_block else ({}, {})
+    return render_template(
+        'events/index.html', can_create=events.can_create(current_user),
+        your_events=events.your_events(current_user) if logged_in else [],
+        request_block=request_block, last=events.last_request(current_user) if request_block else None,
+        errors=errors or {}, form_data=data or {})
+
+
+# ── Step 1g: the request to organise events (K14) ────────────────────────
+
+def _request_error(code):
+    if code == 'empty':
+        # TRANSLATORS: error under the field of a request to organise events: it is empty.
+        return gettext('Write what you want to organise an event for.')
+    # TRANSLATORS: error under the field of a request to organise events: more than 500 characters.
+    return gettext('Use at most 500 characters.')
+
+
+@events_bp.route('/e/verzoek', methods=['POST'])
+@login_required
+def request_new():
+    _require_csrf()
+    if not events.can_request(current_user):
+        abort(403)
+    text, error = events.parse_request(request.form.get('text'))
+    if error:
+        _stash_form_state('event_request', {'text': _request_error(error)}, {'text': text})
+        return redirect(url_for('events.lookup') + '#organiseren', code=303)
+    if events.submit_request(current_user, text, lang=i18n.current()) is None:
+        return redirect(url_for('events.lookup') + '#organiseren', code=303)
+    db.session.commit()
+    # TRANSLATORS: message after sending a request to organise events.
+    flash(gettext('Your request has been sent.'), 'success')
+    return redirect(url_for('events.lookup') + '#organiseren', code=303)
+
+
+def _open_request_or_back():
+    req = events.open_request(current_user)
+    return req, (None if req is not None else redirect(url_for('events.lookup') + '#organiseren'))
+
+
+@events_bp.route('/e/verzoek/wijzigen', methods=['GET', 'POST'])
+@login_required
+def request_edit():
+    req, back = _open_request_or_back()
+    if back is not None:
+        return back
+    if request.method == 'POST':
+        _require_csrf()
+        text, error = events.parse_request(request.form.get('text'))
+        if error:
+            _stash_form_state('event_request_edit', {'text': _request_error(error)}, {'text': text})
+            return redirect(url_for('events.request_edit'), code=303)
+        req.text = text
+        req.lang = i18n.current()
+        content_i18n.invalidate(req)
+        db.session.commit()
+        # TRANSLATORS: message after changing a request to organise events.
+        flash(gettext('Your request has been changed.'), 'success')
+        return redirect(url_for('events.lookup') + '#organiseren', code=303)
+    errors, data = _pop_form_state('event_request_edit')
+    return render_template('events/request_edit.html', req=req, errors=errors or {},
+                           text=(data or {}).get('text', req.text))
+
+
+@events_bp.route('/e/verzoek/intrekken', methods=['GET', 'POST'])
+@login_required
+def request_withdraw():
+    req, back = _open_request_or_back()
+    if back is not None:
+        return back
+    if request.method == 'POST':
+        _require_csrf()
+        events.withdraw_request(req)
+        db.session.commit()
+        # TRANSLATORS: message after withdrawing a request to organise events.
+        flash(gettext('Your request has been withdrawn.'), 'success')
+        return redirect(url_for('events.lookup') + '#organiseren', code=303)
+    return render_template('events/request_withdraw.html', req=req)
 
 
 def _qr(code, kind):

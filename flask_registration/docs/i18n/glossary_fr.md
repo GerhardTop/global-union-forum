@@ -89,6 +89,15 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Share with all participants | Delen met alle deelnemers | Partager avec tous les participants | Na afloop, alleen de organisator. |
 | Join via the video call | Meedoen via het videogesprek | Participer par appel vidéo | De link naar het videogesprek op de eventpagina. |
 | You are at: … | Je bent bij: … | Vous êtes à : … | De balk bovenaan de pagina's van een event; daarna de naam van het event. |
+| May organise events | Mag events organiseren | Peut organiser des événements | Het recht (K14) op de gebruikerspagina in het beheer; een moderator geeft het, op verzoek of zonder. |
+| Organise an event yourself? | Zelf een event organiseren? | Organiser vous-même un événement ? | De kop van het blok op de pagina Events voor wie het recht nog niet heeft. |
+| Send request | Verzoek indienen | Envoyer la demande | De knop onder het veld van het verzoek. Een verzoek is overal "Anfrage", "solicitud", "demande". |
+| Change request | Verzoek wijzigen | Modifier la demande | Zolang het verzoek open is. |
+| Withdraw request | Verzoek intrekken | Retirer la demande | Vraagt eerst een bevestiging. |
+| Allow | Toestaan | Accepter | De knop van een moderator bij een verzoek om events te organiseren. |
+| Reject | Afwijzen | Refuser | Idem, met een optionele reden. |
+| Give the right | Recht geven | Accorder le droit | Op de gebruikerspagina, zonder verzoek. |
+| Take away the right | Recht intrekken | Retirer le droit | Op de gebruikerspagina; bestaande events blijven staan. |
 | initiator | initiatiefnemer | Initiateur | Vaste label voor wie een dossier start. |
 | think tank | denktank | laboratoire d'idées | De aanbevolen Franse term (FranceTerme). |
 | moderation | moderatie | modération | Zelfde woord. |

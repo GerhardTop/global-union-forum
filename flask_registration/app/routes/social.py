@@ -10,7 +10,7 @@ from app import db, bcrypt, limiter, i18n
 from app.forms import FeedbackForm, InvitationForm, AanmeldenForm
 from app.mail import send_email
 from app.models import User
-from app.utils import (MAIL_GLOBAL_RATE_LIMIT, MAIL_GLOBAL_SCOPE, _password_strong,
+from app.utils import (MAIL_GLOBAL_RATE_LIMIT, MAIL_GLOBAL_SCOPE, _password_strong, remember_return,
                        _send_verify_email, _stash_form_state, _pop_form_state,
                        is_username_valid_format, is_username_blacklisted,
                        is_username_available, mail_global_key)
@@ -238,6 +238,8 @@ def aanmelden():
     if current_user.is_authenticated:
         return redirect(url_for("main.index"))
     session.permanent = True
+    # Events step 1g: from an event, back there after confirming (auth.verify_email).
+    remember_return(request.args.get("next"))
 
     if request.method == "POST":
         form = AanmeldenForm()
@@ -327,7 +329,8 @@ def aanmelden():
                     f"- bypass actief tot {_VERIFY_BYPASS_DEADLINE.isoformat()}"
                 )
             else:
-                _send_verify_email(user, i18n.current(), current_app.config['SECRET_KEY'])
+                _send_verify_email(user, i18n.current(), current_app.config['SECRET_KEY'],
+                                   next_path=session.get('return_to') if current_app.config.get('EVENTS') else None)
             session['modal'] = 'email_sent'
             return redirect(url_for("main.index"))
 

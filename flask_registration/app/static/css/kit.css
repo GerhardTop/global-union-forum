@@ -4891,7 +4891,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 
 /* Events step 1d: the event page (docs/design/event-pagina.html, artboard 1)
    and "Your events" with the event code in Have your say
-   (docs/design/event-overzicht.html). Logical properties throughout. */
+   (since step 1g on the page Events, docs/design/event-events.html). Logical properties throughout. */
 .gu-eventpage { display: flex; flex-direction: column; gap: 22px; }
 .gu-eventpage__card { background: var(--gu-paper); border: 1px solid var(--gu-border); border-radius: 14px;
   box-shadow: 0 1px 2px rgba(15,25,35,.04), 0 6px 20px rgba(15,25,35,.05); padding: 28px 32px;
@@ -4992,6 +4992,40 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 @media (max-width: 559px) {
   .gu-eventbar__inner { flex-direction: column; align-items: flex-start; padding-inline: 16px; }
 }
+
+/* Events step 1g: the page Events (/e) with the code, Your events and the
+   request to organise (docs/design/event-events.html), the confirmations,
+   and the moderators' lists. Logical properties throughout. */
+.gu-events { display: flex; flex-direction: column; gap: 22px; }
+.gu-events .gu-forum__topbar { margin-block-end: 0; }
+.gu-events .gu-yourevents { margin-block-end: 0; }
+.gu-events__card { margin: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px;
+  background: var(--gu-paper); border: 1px solid var(--gu-border); border-radius: 14px; box-shadow: var(--gu-shadow-sm); }
+.gu-events__codelabel, .gu-events__h2 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
+.gu-events__hint { margin: 0; font-size: .8125rem; line-height: 1.5; color: var(--gu-fg-3); }
+.gu-events__text { margin: 0; font-size: .875rem; color: var(--gu-fg-2); }
+.gu-events__label { font-size: .875rem; font-weight: 500; }
+.gu-events__coderow { display: flex; gap: 10px; flex-wrap: wrap; }
+.gu-events__code { flex: 1 1 260px; inline-size: auto; min-block-size: 46px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.gu-events__code::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.gu-events__coderow .gu-btn, .gu-events__actions .gu-btn, .gu-events__form .gu-btn { min-block-size: 44px; }
+.gu-events__form { display: flex; flex-direction: column; gap: 12px; }
+.gu-events__request { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
+  background: var(--gu-bg-soft); border: 1px solid var(--gu-border); border-radius: 8px; }
+.gu-events__requestlabel { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gu-fg-3); }
+.gu-events__requesttext { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--gu-fg-1); white-space: pre-line; }
+.gu-events__actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.gu-events__textbtn { display: inline-flex; align-items: center; min-block-size: 44px; padding: 10px 6px;
+  font-size: .875rem; font-weight: 500; color: var(--gu-link); }
+.gu-events__table { inline-size: 100%; border-collapse: collapse; font-size: .875rem; }
+.gu-events__table caption { text-align: start; font-weight: 600; padding-block-end: 8px; }
+.gu-events__table th, .gu-events__table td { text-align: start; padding: 10px 12px; border-block-start: 1px solid var(--gu-border); vertical-align: top; }
+.gu-events__table th { font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--gu-fg-3); border-block-start: 0; }
+.gu-events__tablewrap { overflow-x: auto; }
+.gu-events__reqlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.gu-events__reqmeta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: .8125rem; color: var(--gu-fg-3); }
+.gu-events__reqform { display: flex; flex-direction: column; gap: 8px; }
+.gu-events__rights { display: flex; flex-direction: column; gap: 8px; }
 
 /* ============================================================
    ACCESSIBILITY (docs/toegankelijkheid.md, WCAG 2.2 AA)

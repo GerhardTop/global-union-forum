@@ -115,7 +115,7 @@ def test_unknown_code_and_a_lower_case_code(app, make_user, on):
 def test_making_an_event_leads_to_its_page(app, make_user, on):
     from tests.test_events_manage import _form
     data = _form()
-    resp = _req(_client(app, make_user()), 'POST', '/events/nieuw', data=data)
+    resp = _req(_client(app, make_user(organise=True)), 'POST', '/events/nieuw', data=data)
     event = Event.query.filter_by(name=data['name']).one()
     assert resp.location.endswith(f'/e/{event.code}')
 
@@ -390,27 +390,29 @@ def test_your_events(app, make_user, on):
     finished_issue = _issue_in(finished, stranger)
     _db.session.add(IssueFollow(issue_id=finished_issue.id, user_id=member.id))
     _db.session.commit()
-    # The organiser: the own event with the pill, back to the event.
-    page = _get(_client(app, organiser), '/gesprekken')[1]
+    # Step 1g (K15): Your events is on the page Events (/e), not in Have your say.
+    # The organiser: the own event with the pill; always "Go to the event".
+    page = _get(_client(app, organiser), '/e')[1]
     block = page.split('id="yourEvents"')[1].split('</section>')[0]
-    assert own.name in block and 'Organisator' in block and 'Terug naar het event' in block
+    assert own.name in block and 'Organisator' in block and 'Naar het event' in block
+    assert 'Terug naar het event' not in block
     assert 'Gepland' in block and '1 vraagstuk' in block
-    assert 'Events waar je aan meedoet of die je organiseert. Alleen jij ziet dit blok.' in page
+    assert 'Alleen jij ziet dit blok.' not in page
+    assert 'id="yourEvents"' not in _get(_client(app, organiser), '/gesprekken')[1]
     # A member: the followed event (not opened here yet), the one opened by link, not the finished one.
     client = _client(app, member)
     _req(client, 'GET', f'/e/{other.code}')
-    page = _get(client, '/gesprekken')[1]
+    page = _get(client, '/e')[1]
     block = page.split('id="yourEvents"')[1].split('</section>')[0]
     assert followed.name in block and other.name in block and finished.name not in block and own.name not in block
     assert 'Organisator' not in block
-    item = block.split(followed.name)[1].split('</li>')[0]
-    assert 'Naar het event' in item
-    item = block.split(other.name)[1].split('</li>')[0]
-    assert 'Terug naar het event' in item
-    # Without events no block; the code field is there for everyone.
-    page = _get(_client(app), '/gesprekken')[1]
+    for name in (followed.name, other.name):
+        assert 'Naar het event' in block.split(name)[1].split('</li>')[0]
+    # A visitor: no block, the code field.
+    page = _get(_client(app), '/e')[1]
     assert 'id="yourEvents"' not in page and 'Heb je een eventcode?' in page
     assert 'placeholder="Bijvoorbeeld K7M2QXPA"' in page and 'Naar het event' in page
+    assert 'Heb je een eventcode?' not in _get(_client(app), '/gesprekken')[1]
 
 
 def test_the_state_of_an_event(app, make_user, on):
@@ -437,18 +439,18 @@ def test_the_event_code_field(app, make_user, on):
     resp = _req(client, 'GET', f'/e?code= {code[:4].lower()}-{code[4:].lower()} ')
     assert resp.status_code == 302 and resp.location.endswith(f'/e/{code}')
     resp = _req(client, 'GET', '/e?code=ZZZZ2222')
-    assert resp.status_code == 302 and resp.location.endswith('/gesprekken#eventcode')
-    page = _get(client, '/gesprekken')[1]
+    assert resp.status_code == 302 and resp.location.endswith('/e#eventcode')   # step 1g: the page Events
+    page = _get(client, '/e')[1]
     assert 'Deze eventcode kennen we niet. Controleer de code of vraag de organisator.' in page
 
 
 def test_the_event_code_field_has_a_rate_limit(app, on):
     client = _client(app)
     answers = [_req(client, 'GET', '/e?code=ZZZZ2222') for _ in range(11)]
-    assert all(r.location.endswith('/gesprekken#eventcode') for r in answers[:10])
-    # The eleventh: the limiter's message, back to Have your say.
-    assert answers[10].status_code == 302 and answers[10].location.endswith('/gesprekken')
-    assert 'Te veel pogingen' in _get(client, '/gesprekken')[1]
+    assert all(r.location.endswith('/e#eventcode') for r in answers[:10])
+    # The eleventh: the limiter's message, back to the page Events (which itself has no limit).
+    assert answers[10].status_code == 302 and answers[10].location.endswith('/e')
+    assert 'Te veel pogingen' in _get(client, '/e')[1]
 
 
 # ── A fixed number of queries ────────────────────────────────────────────

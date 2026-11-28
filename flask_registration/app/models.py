@@ -120,6 +120,12 @@ class User(UserMixin, db.Model):
     # ISO2 code of our country list (app/data/landenlijst_data.json). Only a
     # country: "prefer not to say" is stored as NULL.
     country             = db.Column(db.String(2), nullable=True, default=None)
+    # Events step 1g (docs/events.md, K14): the right "May organise events",
+    # given by a moderator or admin (on request or on the user page).
+    # Moderators and admins have it anyway (events.can_create).
+    can_organise_events    = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    organise_granted_by_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    organise_granted_at    = db.Column(db.DateTime, nullable=True)
 
     def __repr__(self):
         return f"<User {self.email}>"
@@ -1054,6 +1060,32 @@ class Event(db.Model):
                                  backref=db.backref('event', lazy=True))
 
 
+# Events step 1g (K14): the states of a request to organise events.
+ORGANISER_REQUEST_STATES = ('open', 'granted', 'rejected', 'withdrawn')
+ORGANISER_REQUEST_MAX = 500
+
+
+class EventOrganiserRequest(db.Model):
+    """Events step 1g (docs/events.md, K14): a request for the right to
+    organise events, with the user's explanation (personal data with one
+    purpose: judging the request; gone when the account is deleted). One
+    open request per user at a time."""
+    __tablename__ = "event_organiser_requests"
+
+    id            = db.Column(db.Integer, primary_key=True)
+    user_id       = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    text          = db.Column(db.Text, nullable=False)
+    created_at    = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    status        = db.Column(db.String(10), nullable=False, default='open')   # ORGANISER_REQUEST_STATES
+    decided_by_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    decided_at    = db.Column(db.DateTime, nullable=True)
+    reason        = db.Column(db.Text, nullable=True)
+    # The language the request was written in (shown via mt_inline to moderators).
+    lang          = db.Column(db.String(5), nullable=True)
+
+    user = db.relationship('User', foreign_keys=[user_id])
+
+
 class EventDay(db.Model):
     """A day of an event, with the times (UTC) the platform is open for
     contributions, as IssueEventDay."""
@@ -1165,7 +1197,9 @@ class IssueProposalVersion(db.Model):
 
 MODERATION_ACTIONS = ('hide', 'unhide', 'delete_proposal', 'delete_issue', 'delete_chart',
                       # Events step 1d: sharing an event, undoing it, a new link (one row per issue).
-                      'share_event', 'unshare_event', 'event_new_link')
+                      'share_event', 'unshare_event', 'event_new_link',
+                      # Events step 1g (K14): the right to organise events (target_type 'user').
+                      'grant_organise', 'revoke_organise', 'allow_request', 'reject_request')
 
 
 class ModerationAction(db.Model):
@@ -1516,6 +1550,9 @@ class Notification(db.Model):
     # (the line shows its message, or its end date and reason).
     warning_id    = db.Column(db.Integer, db.ForeignKey('user_warnings.id'), nullable=True)
     suspension_id = db.Column(db.Integer, db.ForeignKey('user_suspensions.id'), nullable=True)
+    # Events step 1g: the request to organise events a notification is about
+    # (to the moderators: a new request; to the user: the outcome).
+    organiser_request_id = db.Column(db.Integer, db.ForeignKey('event_organiser_requests.id'), nullable=True)
 
     __table_args__ = (db.Index('ix_notifications_user_id_event_key', 'user_id', 'event_key'),)
 

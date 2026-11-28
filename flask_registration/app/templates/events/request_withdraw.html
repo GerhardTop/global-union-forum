@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Withdraw request') }} · {{ _('Events') }} · Global Union{% endblock %}
+{#
+  Events step 1g (K14): confirm withdrawing the open request to organise
+  events, as with "Make a new link". Afterwards the block shows the empty
+  field again.
+#}
+{% block content_outer %}{% block content %}
+<div class="gu-forum gu-forum--soft" lang="{{ lang }}">
+  <div class="gu-forum__inner gu-events">
+    <nav class="gu-forum__crumbs gu-issue-crumbs" aria-label="{{ _('Breadcrumb') }}">
+      <a href="{{ url_for('events.lookup') }}">{{ _('Events') }}</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{{ _('Withdraw request') }}</span>
+    </nav>
+    <header class="gu-forum__threadhead">
+      {# TRANSLATORS: the question before withdrawing your request to organise events. #}
+      <h1 class="gu-forum__title">{{ _('Do you want to withdraw your request?') }}</h1>
+    </header>
+    <form method="POST" action="{{ url_for('events.request_withdraw') }}" class="gu-events__card">
+      {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+      <div class="gu-events__request">
+        <span class="gu-events__requestlabel">{{ _('Your request') }}</span>
+        <p class="gu-events__requesttext" lang="{{ req.lang or lang }}">{{ req.text }}</p>
+      </div>
+      <div class="gu-events__actions">
+        <a href="{{ url_for('events.lookup') }}#organiseren" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Withdraw request') }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}{% endblock %}

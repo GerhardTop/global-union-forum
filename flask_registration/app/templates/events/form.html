@@ -119,7 +119,7 @@
         {# TRANSLATORS: section head in the event form. #}
         <p class="gu-newissue__sectionhead">{{ _('Right to vote') }}</p>
         <label class="gu-join__check gu-eventform__check">
-          <input type="checkbox" name="everyone_votes" value="1"{% if fresh or fd.get('everyone_votes') == '1' %} checked{% endif %}{% if locked %} disabled{% endif %}>
+          <input type="checkbox" name="everyone_votes" value="1"{% if fresh or fd.get('everyone_votes') == '1' %} checked{% endif %}{% if locked %} disabled aria-describedby="everyoneVotesLocked"{% endif %}>
           {# TRANSLATORS: setting of an event, on by default: everyone with an account may vote on its issues. #}
           <span><strong>{{ _('Everyone may vote') }}</strong>
           {# TRANSLATORS: explanation of "Everyone may vote", only for the organiser; %(num)d is the number of quality contributions for the right to vote. #}
@@ -127,7 +127,7 @@
         </label>
         {% if locked %}
         {# TRANSLATORS: under the disabled checkbox "Everyone may vote" once voting began. #}
-        <p class="gu-eventform__locked">{{ _('Fixed since voting began.') }}</p>
+        <p class="gu-eventform__locked" id="everyoneVotesLocked">{{ _('Fixed since voting began.') }}</p>
         {% else %}
         {# TRANSLATORS: under "Everyone may vote", before voting began. #}
         <p class="gu-composer__hint">{{ _('You can change this until voting starts on the first issue of this event. After that it is fixed.') }}</p>

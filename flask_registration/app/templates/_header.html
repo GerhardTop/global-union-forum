@@ -53,7 +53,8 @@
       </button>
       <div class="gu-header__dropdown" id="avatarDropdown" hidden>
         <p class="gu-header__dropdown-name">{{ gu_display_name }}</p>
-        <a href="{{ url_for('profile.profile') }}" class="gu-header__dropdown-item">{{ _('Profile') }}</a>
+        <a href="{{ url_for('profile.profile') }}" class="gu-header__dropdown-item">{{ _('Profile') }}</a>{% if events_on %}{# Events step 1g (K15): the page Events, between Profile and Log out. #}
+        <a href="{{ url_for('events.lookup') }}" class="gu-header__dropdown-item">{{ _('Events') }}</a>{% endif %}
         {% if current_user.can_moderate() %}
         <a href="{{ url_for('admin.moderator_dashboard') }}" class="gu-header__dropdown-item">{{ _('Moderator') }}</a>
         {% endif %}
@@ -65,7 +66,7 @@
       </div>
     </div>
     {% else %}
-    <a href="{{ url_for('auth.login') }}" class="gu-header__cta">
+    <a href="{{ url_for('auth.login', next=event_return_path()) if events_on and event_return_path() else url_for('auth.login') }}" class="gu-header__cta">
       {{ _('Log in') }}
     </a>
     {% endif %}

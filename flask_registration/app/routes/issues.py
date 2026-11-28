@@ -146,9 +146,8 @@ def index():
         content_i18n.preload(loaded, 'name')
     else:
         loaded = []
-    your_events = events.your_events(current_user) if events.enabled() else []
-    return render_template('issues/index.html', rows=rows, which=which, your_events=your_events,
-                           loaded_events=loaded)
+    # Events step 1g (K15): Your events and the event code are on the page Events (/e).
+    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded)
 
 
 @issues_bp.route('/gesprekken/nieuw', methods=['GET', 'POST'])

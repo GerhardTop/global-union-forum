@@ -362,7 +362,7 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
     from datetime import datetime, timedelta
     from tests.test_events_manage import _event, _issue_in
     monkeypatch.setitem(app.config, 'EVENTS', True)
-    organiser = make_user()
+    organiser = make_user(organise=True)
     event = _event(organiser, name=f'E{uuid.uuid4().hex[:6]}', format='hybrid', online_url='https://x.example.org',
                    note=f'N{uuid.uuid4().hex[:6]}')
     event.days[0].starts_at = datetime.utcnow() - timedelta(days=2, hours=3)
@@ -401,3 +401,22 @@ def test_no_dutch_on_the_faq_with_events(app, db, monkeypatch, lang):
     page = _req(_client(app, None, lang), 'GET', '/faq').get_data(as_text=True)
     found = [t for t in _interface_texts(page, content) if WORD.search(t)]
     assert found == []
+
+
+@pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
+def test_no_dutch_on_the_pages_of_events_step_1g(app, db, make_user, monkeypatch, lang):
+    """Events step 1g (EVENTS on): the page Events in its states, change and
+    withdraw, the moderators' requests and events, the user page with the
+    right, login and sign-up with the line, the unknown code, FAQ, privacy."""
+    from tests.test_events_organise import pages_1g
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    pages = pages_1g(app, make_user, lang)
+    content = _content(db)
+    found = {}
+    for client, path, status in pages:
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == status, (lang, path, resp.status_code)
+        for text in _interface_texts(resp.get_data(as_text=True), content):
+            if WORD.search(text):
+                found.setdefault(path, []).append(text)
+    assert found == {}, found

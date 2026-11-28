@@ -45,6 +45,13 @@ _EVENT_VOTE_RIGHT = lazy_gettext('At an event the organiser can give every parti
 # TRANSLATORS: faq, added to answer 3.7 (double voting and fake accounts) when events are on; "Everyone may vote" is the setting of an event.
 _EVENT_DOUBLE_VOTING = lazy_gettext('At an event with Everyone may vote a new account can vote too; such an event is '
                                     'only visible to those who have the link.')
+# Events step 1g (K15): how to organise an event, only with EVENTS on. The
+# answer links to the page Events (%(url)s).
+# TRANSLATORS: faq, question added to theme 3 when events are on.
+_EVENT_ORGANISE_Q = lazy_gettext('How do I organise an event?')
+# TRANSLATORS: faq, answer to "How do I organise an event?"; "Events" is the name of the page the link opens. Keep the <a> tag.
+_EVENT_ORGANISE = lazy_gettext('You need permission from a moderator for this. Send a request on the page '
+                               '<a href="%(url)s">Events</a>; you will get a notification of the outcome.')
 _DOUBLE_VOTING = lazy_gettext('It cannot be prevented completely. A new account starts at zero and has to earn the '
                               'right to vote first, with quality contributions. One account per person is a rule, and '
                               'moderation steps in when there is abuse. This makes mass fake voting a lot of work for '
@@ -144,6 +151,7 @@ FAQ = [
         # TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
         (lazy_gettext('How do you prevent double voting or fake accounts?'),
          _DOUBLE_VOTING),
+        (_EVENT_ORGANISE_Q, _EVENT_ORGANISE),
     ]),
     # TRANSLATORS: faq, thema 4
     (lazy_gettext('Account and privacy'), [
@@ -192,6 +200,8 @@ def themes(participants=False, events=False):
         for question, answer in questions:
             if answer is _PARTICIPANTS and not participants:
                 continue
+            if answer is _EVENT_ORGANISE and not events:
+                continue
             if answer is _PRIVACY:
                 answer = Markup(str(answer) % {'url': '/privacy'})
             elif answer is _VOTING_RIGHT:
@@ -202,6 +212,9 @@ def themes(participants=False, events=False):
             elif answer is _PARTICIPANTS:
                 from flask import url_for
                 answer = Markup(str(answer) % {'url': url_for('main.privacy', _anchor='wie-stemde-mee')})
+            elif answer is _EVENT_ORGANISE:
+                from flask import url_for
+                answer = Markup(str(answer) % {'url': url_for('events.lookup')})
             elif answer is _DOUBLE_VOTING and events:
                 answer = str(answer) + ' ' + str(_EVENT_DOUBLE_VOTING)
             else:

@@ -90,6 +90,15 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Share with all participants | Delen met alle deelnemers | Compartir con todos los participantes | Na afloop, alleen de organisator. |
 | Join via the video call | Meedoen via het videogesprek | Participar por videollamada | De link naar het videogesprek op de eventpagina. |
 | You are at: … | Je bent bij: … | Estás en: … | De balk bovenaan de pagina's van een event; daarna de naam van het event. |
+| May organise events | Mag events organiseren | Puede organizar eventos | Het recht (K14) op de gebruikerspagina in het beheer; een moderator geeft het, op verzoek of zonder. |
+| Organise an event yourself? | Zelf een event organiseren? | ¿Quieres organizar un evento? | De kop van het blok op de pagina Events voor wie het recht nog niet heeft. |
+| Send request | Verzoek indienen | Enviar la solicitud | De knop onder het veld van het verzoek. Een verzoek is overal "Anfrage", "solicitud", "demande". |
+| Change request | Verzoek wijzigen | Modificar la solicitud | Zolang het verzoek open is. |
+| Withdraw request | Verzoek intrekken | Retirar la solicitud | Vraagt eerst een bevestiging. |
+| Allow | Toestaan | Aceptar | De knop van een moderator bij een verzoek om events te organiseren. |
+| Reject | Afwijzen | Rechazar | Idem, met een optionele reden. |
+| Give the right | Recht geven | Dar el derecho | Op de gebruikerspagina, zonder verzoek. |
+| Take away the right | Recht intrekken | Retirar el derecho | Op de gebruikerspagina; bestaande events blijven staan. |
 | initiator | initiatiefnemer | Promotor | Vaste label voor wie een cuestión start; de gangbare term bij burgerinitiatieven. |
 | think tank | denktank | laboratorio de ideas | De door de RAE aanbevolen term. |
 | moderation | moderatie | moderación | Zelfde woord. |

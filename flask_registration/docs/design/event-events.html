@@ -1,0 +1,172 @@
+<!doctype html>
+<!--
+  Design-referentie (artboards "9a, 9b en 9c. Events (/e)" op het canvas
+  "Events, eventpagina met de balk en Iedereen mag stemmen"). Statisch; geen
+  app-code. VOORBEELDDATA. Spec: docs/events.md (K14, K15).
+  Leidend voor de indeling, de volgorde en de teksten; maten en kleuren komen
+  uit kit.css en colors_and_type.css (docs/toegankelijkheid.md).
+  - Titel "Events"; met het recht van K14 rechts de knop "+ Nieuw event" (zoals
+    "+ Nieuw vraagstuk" in Denk mee, .gu-forum__newbtn).
+  - Losse blokken: "Heb je een eventcode?", "Jouw events", en alleen zonder
+    het recht "Zelf een event organiseren?" met het verzoek (B), of na het
+    verzoek de stand met "Verzoek wijzigen" en "Verzoek intrekken" (C).
+    "Verzoek intrekken" vraagt eerst een bevestiging.
+  - In "Jouw events" altijd "Naar het event" (de balk houdt "Terug naar het
+    event"); geen uitlegregel onder de lijst.
+  - Bereikbaar via het menu onder de profielknop (menu-item "Events", tussen
+    "Profiel" en "Uitloggen") en via de regel "Ben je bij een event? Vul je
+    eventcode in." onder "Nog geen account? Aanmelden" op de inlogpagina, en
+    op dezelfde plek op de aanmeldpagina, in dezelfde stijl als die regel.
+  - Denk mee toont alleen vraagstukken: geen Jouw events, geen codeveld, geen
+    knop "Nieuw event".
+-->
+<html lang="nl">
+<head>
+<meta charset="utf-8"><title>Events</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#f1f4f7}
+a{color:#005ea3;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#004a80;text-decoration-thickness:2px}
+.list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #d8dde4;border-radius:14px;box-shadow:0 1px 2px rgba(15,25,35,.06);overflow:hidden}
+.list>li{border-top:1px solid #eceff3}.list>li:first-child{border-top:0}
+.ev{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;flex-wrap:wrap}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0077cc}
+.title{font-size:16px;font-weight:500;color:#1a1a1a}
+.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#5e6877}
+.st{font-weight:500;color:#3f4753}
+.pill{display:inline-flex;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:500;background:#eceff3;border:1px solid #d8dde4;color:#5e6877}
+.pill.org{background:#eaf2fb;border-color:#c5dcf4;color:#1b5e9a}
+#evCode::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
+.card{background:#fff;border:1px solid #d8dde4;border-radius:14px;box-shadow:0 1px 2px rgba(15,25,35,.06);padding:22px 24px;display:flex;flex-direction:column;gap:12px;margin:0}
+.back{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:8px 14px;border-radius:8px;border:1px solid #8a95a3;background:#fff;color:#1a1a1a;text-decoration:none;font-size:13px;font-weight:500}
+</style>
+</head>
+<body>
+<p style="margin:24px 24px 0;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877">A. Met het recht om te organiseren</p>
+<div style="width:760px;box-sizing:border-box;padding:32px 24px;font-family:Inter,system-ui,sans-serif;color:#1a1a1a;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Events</h1>
+<a href="event-formulier.html" style="display:inline-flex;align-items:center;gap:6px;background:#0077cc;color:#fff;text-decoration:none;font-size:13px;font-weight:500;padding:7px 14px;border-radius:8px"><span aria-hidden="true">+</span> Nieuw event</a>
+</div>
+<form action="#event-code" class="card">
+<label for="evCode" style="font-size:16px;font-weight:600">Heb je een eventcode?</label>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#5e6877">Hoofdletters en spaties maken niet uit.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="evCode" type="text" placeholder="Bijvoorbeeld K7M2QXPA" autocomplete="off" style="flex:1 1 260px;box-sizing:border-box;min-height:46px;border:1px solid #8a95a3;border-radius:8px;padding:12px 14px;font:500 15px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1a1a;background:#fff">
+<button type="button" style="min-height:44px;box-sizing:border-box;background:#0077cc;color:#fff;border:0;border-radius:8px;padding:12px 20px;font:500 14px Inter,system-ui,sans-serif">Naar het event</button>
+</div>
+</form>
+<section aria-labelledby="mine" style="display:flex;flex-direction:column;gap:8px">
+<h2 id="mine" style="margin:0;font-size:16px;font-weight:600">Jouw events</h2>
+<ul class="list">
+<li class="ev">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<p class="eyebrow">Event · 12 dec 2026 19:00, Forum, Groningen, en online</p>
+<span class="title">Global Union Avond Groningen</span>
+<span class="meta"><span class="pill org">Organisator</span><span class="st">Lopend</span><span>3 vraagstukken</span></span>
+</div>
+<a class="back" href="event-pagina.html">Naar het event</a>
+</li>
+<li class="ev">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<p class="eyebrow">Event · 9 jan 2027 14:00 · online</p>
+<span class="title">Jongeren over de uitbreiding van de EU</span>
+<span class="meta"><span class="st">Gepland</span><span>2 vraagstukken</span></span>
+</div>
+<a class="back" href="#event2">Naar het event</a>
+</li>
+</ul>
+</section>
+</div>
+<p style="margin:24px 24px 0;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877">B. Zonder het recht</p>
+<div style="width:760px;box-sizing:border-box;padding:32px 24px;font-family:Inter,system-ui,sans-serif;color:#1a1a1a;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Events</h1>
+</div>
+<form action="#event-code" class="card">
+<label for="evCode" style="font-size:16px;font-weight:600">Heb je een eventcode?</label>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#5e6877">Hoofdletters en spaties maken niet uit.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="evCode" type="text" placeholder="Bijvoorbeeld K7M2QXPA" autocomplete="off" style="flex:1 1 260px;box-sizing:border-box;min-height:46px;border:1px solid #8a95a3;border-radius:8px;padding:12px 14px;font:500 15px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1a1a;background:#fff">
+<button type="button" style="min-height:44px;box-sizing:border-box;background:#0077cc;color:#fff;border:0;border-radius:8px;padding:12px 20px;font:500 14px Inter,system-ui,sans-serif">Naar het event</button>
+</div>
+</form>
+<section aria-labelledby="mine" style="display:flex;flex-direction:column;gap:8px">
+<h2 id="mine" style="margin:0;font-size:16px;font-weight:600">Jouw events</h2>
+<ul class="list">
+<li class="ev">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<p class="eyebrow">Event · 12 dec 2026 19:00, Forum, Groningen, en online</p>
+<span class="title">Global Union Avond Groningen</span>
+<span class="meta"><span class="st">Lopend</span><span>3 vraagstukken</span></span>
+</div>
+<a class="back" href="event-pagina.html">Naar het event</a>
+</li>
+<li class="ev">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<p class="eyebrow">Event · 9 jan 2027 14:00 · online</p>
+<span class="title">Jongeren over de uitbreiding van de EU</span>
+<span class="meta"><span class="st">Gepland</span><span>2 vraagstukken</span></span>
+</div>
+<a class="back" href="#event2">Naar het event</a>
+</li>
+</ul>
+</section>
+<form action="#verzoek" class="card" aria-labelledby="org">
+<h2 id="org" style="margin:0;font-size:16px;font-weight:600">Zelf een event organiseren?</h2>
+<p style="margin:0;font-size:14px;color:#3f4753">Daarvoor heb je toestemming van een moderator nodig.</p>
+<label for="why" style="font-size:14px;font-weight:500">Waarvoor wil je een event organiseren?</label>
+<textarea id="why" rows="3" style="box-sizing:border-box;width:100%;border:1px solid #8a95a3;border-radius:8px;padding:12px 14px;font:15px Inter,system-ui,sans-serif">Een avond over de VN met studenten van de HvA, in februari.</textarea>
+<div><button type="button" style="min-height:44px;box-sizing:border-box;background:#0077cc;color:#fff;border:0;border-radius:8px;padding:12px 20px;font:500 14px Inter,system-ui,sans-serif">Verzoek indienen</button></div>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#5e6877">Een moderator bekijkt je verzoek. Je krijgt een melding van de uitkomst.</p>
+</form>
+</div>
+<p style="margin:24px 24px 0;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877">C. Na het verzoek</p>
+<div style="width:760px;box-sizing:border-box;padding:32px 24px;font-family:Inter,system-ui,sans-serif;color:#1a1a1a;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Events</h1>
+</div>
+<form action="#event-code" class="card">
+<label for="evCode" style="font-size:16px;font-weight:600">Heb je een eventcode?</label>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#5e6877">Hoofdletters en spaties maken niet uit.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input id="evCode" type="text" placeholder="Bijvoorbeeld K7M2QXPA" autocomplete="off" style="flex:1 1 260px;box-sizing:border-box;min-height:46px;border:1px solid #8a95a3;border-radius:8px;padding:12px 14px;font:500 15px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1a1a1a;background:#fff">
+<button type="button" style="min-height:44px;box-sizing:border-box;background:#0077cc;color:#fff;border:0;border-radius:8px;padding:12px 20px;font:500 14px Inter,system-ui,sans-serif">Naar het event</button>
+</div>
+</form>
+<section aria-labelledby="mine" style="display:flex;flex-direction:column;gap:8px">
+<h2 id="mine" style="margin:0;font-size:16px;font-weight:600">Jouw events</h2>
+<ul class="list">
+<li class="ev">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<p class="eyebrow">Event · 12 dec 2026 19:00, Forum, Groningen, en online</p>
+<span class="title">Global Union Avond Groningen</span>
+<span class="meta"><span class="st">Lopend</span><span>3 vraagstukken</span></span>
+</div>
+<a class="back" href="event-pagina.html">Naar het event</a>
+</li>
+<li class="ev">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+<p class="eyebrow">Event · 9 jan 2027 14:00 · online</p>
+<span class="title">Jongeren over de uitbreiding van de EU</span>
+<span class="meta"><span class="st">Gepland</span><span>2 vraagstukken</span></span>
+</div>
+<a class="back" href="#event2">Naar het event</a>
+</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="org2">
+<h2 id="org2" style="margin:0;font-size:16px;font-weight:600">Zelf een event organiseren?</h2>
+<p style="margin:0;font-size:14px;color:#3f4753">Je verzoek is ingediend op 28 november 2026. Een moderator bekijkt het.</p>
+<div style="background:#f6f8fa;border:1px solid #d8dde4;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5e6877">Jouw verzoek</span>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#1a1a1a">Een avond over de VN met studenten van de HvA, in februari.</p>
+</div>
+<form action="#verzoek-intrekken" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<a href="#verzoek-wijzigen" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:12px 20px;border-radius:8px;border:1px solid #8a95a3;background:#fff;color:#1a1a1a;text-decoration:none;font-size:14px;font-weight:500">Verzoek wijzigen</a>
+<button type="button" style="min-height:44px;background:none;border:0;padding:10px 6px;color:#0077cc;font:500 14px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer">Verzoek intrekken</button>
+</form>
+</section>
+</div>
+</body>
+</html>

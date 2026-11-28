@@ -85,8 +85,15 @@
 
     <p class="gu-auth__footer">
       {{ _('No account yet?') }}
-      <a href="{{ url_for('social.aanmelden') }}">{{ _('Register here') }}</a>
-    </p>
+      <a href="{{ url_for('social.aanmelden', next=request.args.get('next')) if events_on and request.args.get('next') else url_for('social.aanmelden') }}">{{ _('Register here') }}</a>
+    </p>{% if events_on %}
+    {# Events step 1g (K15): the way to the page Events, in the same style as the line above. #}
+    <p class="gu-auth__footer">
+      {# TRANSLATORS: on the login and sign-up pages; followed by the link "Enter your event code." to the page Events. #}
+      {{ _('Are you at an event?') }}
+      {# TRANSLATORS: link on the login and sign-up pages to the page Events, after "Are you at an event?". #}
+      <a href="{{ url_for('events.lookup') }}">{{ _('Enter your event code.') }}</a>
+    </p>{% endif %}
 
   </div>
 </div>
