@@ -11,7 +11,8 @@
   time zone of the event with "At yours" for online and hybrid events (K16),
   no link to the video call (K13), the invitation text (K17). Works without
   JavaScript (copy: select the text in the field; the invitation under
-  "View invitation").
+  "View invitation"). Step 1i: the address is the bare code (/<code>); a
+  visitor without an account sees the block "Take part in this event" (K18).
 #}
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt, mt_inline with context %}
@@ -65,6 +66,21 @@
       </div>
 
       {% if event.note %}{{ mt(event, 'note', 'div', 'gu-eventpage__note', rich=true) }}{% endif %}
+      {% if not current_user.is_authenticated and not archived %}
+      {# Step 1i (K18, docs/design/event-geen-account.html): reading is open, taking part needs an account; both links come back here (next). #}
+      {% set here = url_for('events.page', code=event.code) %}
+      <section class="gu-eventpage__join" aria-labelledby="joinTitle">
+        {# TRANSLATORS: heading of the block on the event page for a visitor without an account. #}
+        <h2 id="joinTitle" class="gu-eventpage__h2">{{ _('Take part in this event') }}</h2>
+        {# TRANSLATORS: in the block "Take part in this event" for a visitor without an account. #}
+        <p>{{ _('To make proposals, give support and vote you need an account. It takes a few minutes. Afterwards you come back to this event.') }}</p>
+        <div class="gu-eventpage__joinbtns">
+          {# TRANSLATORS: button in the block "Take part in this event": sign up. #}
+          <a href="{{ url_for('social.aanmelden', next=here) }}" class="gu-btn gu-btn--primary">{{ _('Create account') }}</a>
+          <a href="{{ url_for('auth.login', next=here) }}" class="gu-btn gu-btn--ghost">{{ _('Log in') }}</a>
+        </div>
+      </section>
+      {% endif %}
       {% if not open_now and not archived %}
       {# TRANSLATORS: on the event page when the platform is closed outside the days of the event. #}
       <p class="gu-cockpit__closednote">{{ _('The platform is not open for contributions right now. See the days of the event.') }}</p>
@@ -96,7 +112,7 @@
             {% endif %}
             {# TRANSLATORS: in the organiser's strip: the event code, which people can type in on the page Events. #}
             <p class="gu-eventpage__code">{% trans code=event.code %}Event code: <strong>{{ code }}</strong>{% endtrans %}
-              {# TRANSLATORS: after the event code: where people type it in ("Events" is the page /e). #}
+              {# TRANSLATORS: after the event code: where people type it in ("Events" is the page /events). #}
               <span class="gu-eventpage__muted">{{ _('(to type in on the page Events)') }}</span></p>
             {# Step 1h (K17): the invitation; with JavaScript the button copies it, without it the text under "View invitation". #}
             {# TRANSLATORS: button in the organiser's strip that copies a ready invitation text. #}

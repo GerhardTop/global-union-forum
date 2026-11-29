@@ -52,7 +52,7 @@ def test_page_for_a_visitor(app, make_user, on):
     organiser = make_user()
     event = _event(organiser, format='hybrid', online_url='https://meet.example.org/x', note=f'Toelichting {_uid()}')
     issue = _issue_in(event, organiser)
-    status, page = _get(_client(app), f'/e/{event.code}')
+    status, page = _get(_client(app), f'/{event.code}')
     assert status == 200
     main = page[page.index('<main'):]
     marks = ['Event', event.name, 'Vrijdag 15 januari 2027, 19:00', 'Forum, Groningen, en online',
@@ -72,7 +72,7 @@ def test_page_for_a_visitor(app, make_user, on):
 
 def test_page_without_issues_and_a_closed_platform(app, make_user, on):
     event = _event(make_user(), event_day=_day(10))
-    _status, page = _get(_client(app), f'/e/{event.code}')
+    _status, page = _get(_client(app), f'/{event.code}')
     assert 'Er zijn nog geen vraagstukken bij dit event.' in page and 'gu-eventpage__emptybox' in page
     assert 'Het platform is nu niet open voor bijdragen. Zie de dagen van het event.' in page
 
@@ -81,36 +81,36 @@ def test_the_strip_only_for_whoever_manages(app, make_user, on):
     organiser, moderator, member = make_user(), make_user('moderator'), make_user()
     event = _event(organiser)
     for user in (organiser, moderator):
-        _status, page = _get(_client(app, user), f'/e/{event.code}')
+        _status, page = _get(_client(app, user), f'/{event.code}')
         assert 'Alleen zichtbaar voor jou als organisator' in page
-        assert f'value="http://localhost/e/{event.code}"' in page and 'readonly' in page
+        assert f'value="http://localhost/{event.code}"' in page and 'readonly' in page
         assert 'aria-label="Link kopiëren" title="Link kopiëren"' in page and 'data-copied="Link gekopieerd"' in page
         assert 'aria-live="polite"' in page
         assert 'Deel de link of de QR-code met de deelnemers' in page
         assert f'Eventcode: <strong>{event.code}</strong>' in page and '(om in te typen op de pagina Events)' in page
-        assert f'/e/{event.code}/nieuwe-link' in page and 'Nieuwe link maken' in page
+        assert f'/events/{event.code}/nieuwe-link' in page and 'Nieuwe link maken' in page
         assert 'Na afloop kies je of je de vraagstukken publiek toegankelijk maakt in het Global Union forum.' in page
         assert 'Iedereen mag stemmen: aan.' in page and 'Wijzigen' in page
-        assert f'src="/e/{event.code}/qr.svg"' in page and 'alt="QR-code van de link naar dit event"' in page
+        assert f'src="/events/{event.code}/qr.svg"' in page and 'alt="QR-code van de link naar dit event"' in page
         assert 'Scan om mee te doen' in page and 'aria-label="QR-code kopiëren"' in page
-        assert f'href="/e/{event.code}/qr.png" download=' in page and 'aria-label="QR-code downloaden"' in page
-        assert 'Nieuw vraagstuk bij dit event' in page and f'/e/{event.code}/instellingen' in page
-    _status, page = _get(_client(app, member), f'/e/{event.code}')
+        assert f'href="/events/{event.code}/qr.png" download=' in page and 'aria-label="QR-code downloaden"' in page
+        assert 'Nieuw vraagstuk bij dit event' in page and f'/events/{event.code}/instellingen' in page
+    _status, page = _get(_client(app, member), f'/{event.code}')
     assert 'Alleen zichtbaar voor jou als organisator' not in page and 'Nieuw vraagstuk bij dit event' not in page
     event.open_for_issues = True
     _db.session.commit()
-    _status, page = _get(_client(app, member), f'/e/{event.code}')
+    _status, page = _get(_client(app, member), f'/{event.code}')
     assert 'Nieuw vraagstuk bij dit event' in page and 'Instellingen' not in page
 
 
 def test_unknown_code_and_a_lower_case_code(app, make_user, on):
-    status, page = _get(_client(app), '/e/AAAAAAAA')
+    status, page = _get(_client(app), '/AAAAAAAA')
     assert status == 404 and 'Deze link werkt niet meer. Vraag de organisator om de nieuwe link.' in page
     assert 'href="/gesprekken"' in page
-    assert _get(_client(app), '/e/kort')[0] == 404
+    assert _get(_client(app), '/kort')[0] == 404
     event = _event(make_user())
-    resp = _req(_client(app), 'GET', f'/e/{event.code.lower()}')
-    assert resp.status_code == 302 and resp.location.endswith(f'/e/{event.code}')
+    resp = _req(_client(app), 'GET', f'/{event.code.lower()}')
+    assert resp.status_code == 301 and resp.location.endswith(f'/{event.code}')   # step 1i: permanently
 
 
 def test_making_an_event_leads_to_its_page(app, make_user, on):
@@ -118,7 +118,7 @@ def test_making_an_event_leads_to_its_page(app, make_user, on):
     data = _form()
     resp = _req(_client(app, make_user(organise=True)), 'POST', '/events/nieuw', data=data)
     event = Event.query.filter_by(name=data['name']).one()
-    assert resp.location.endswith(f'/e/{event.code}')
+    assert resp.location.endswith(f'/{event.code}')
 
 
 def test_an_archived_event_has_no_buttons(app, make_user, on):
@@ -126,7 +126,7 @@ def test_an_archived_event_has_no_buttons(app, make_user, on):
     event = _event(organiser)
     event.archived_at = datetime.utcnow()
     _db.session.commit()
-    _status, page = _get(_client(app, organiser), f'/e/{event.code}')
+    _status, page = _get(_client(app, organiser), f'/{event.code}')
     assert 'Gearchiveerd' in page and 'Dit event is gearchiveerd' in page
     assert 'Alleen zichtbaar voor jou als organisator' not in page and 'Nieuw vraagstuk bij dit event' not in page
 
@@ -137,14 +137,14 @@ def test_qr_codes_only_for_whoever_manages(app, make_user, on):
     organiser, member = make_user(), make_user()
     event = _event(organiser)
     client = _client(app, organiser)
-    svg = _req(client, 'GET', f'/e/{event.code}/qr.svg')
+    svg = _req(client, 'GET', f'/events/{event.code}/qr.svg')
     assert svg.status_code == 200 and svg.mimetype == 'image/svg+xml' and b'<svg' in svg.data
     assert 'private' in svg.headers['Cache-Control']
-    png = _req(client, 'GET', f'/e/{event.code}/qr.png')
+    png = _req(client, 'GET', f'/events/{event.code}/qr.png')
     assert png.status_code == 200 and png.mimetype == 'image/png' and png.data.startswith(b'\x89PNG')
     for other in (_client(app, member), _client(app)):
-        assert _req(other, 'GET', f'/e/{event.code}/qr.svg').status_code == 403
-        assert _req(other, 'GET', f'/e/{event.code}/qr.png').status_code == 403
+        assert _req(other, 'GET', f'/events/{event.code}/qr.svg').status_code == 403
+        assert _req(other, 'GET', f'/events/{event.code}/qr.png').status_code == 403
 
 
 def test_the_qr_code_holds_the_link_and_is_made_here(app, make_user, on, monkeypatch):
@@ -154,8 +154,8 @@ def test_the_qr_code_holds_the_link_and_is_made_here(app, make_user, on, monkeyp
     monkeypatch.setattr(segno, 'make', lambda content, **kw: (made.append(content), real(content, **kw))[1])
     organiser = make_user()
     event = _event(organiser)
-    _req(_client(app, organiser), 'GET', f'/e/{event.code}/qr.png')
-    assert made == [f'http://localhost/e/{event.code}']
+    _req(_client(app, organiser), 'GET', f'/events/{event.code}/qr.png')
+    assert made == [f'http://localhost/{event.code}']
 
 
 # ── A new link ───────────────────────────────────────────────────────────
@@ -166,15 +166,15 @@ def test_a_new_link_makes_the_old_one_stop(app, make_user, on):
     issue = _issue_in(event, organiser)
     old = event.code
     client = _client(app, organiser)
-    _status, page = _get(client, f'/e/{old}/nieuwe-link')
+    _status, page = _get(client, f'/events/{old}/nieuwe-link')
     assert 'De oude link en QR-code werken dan niet meer. Ook geprinte QR-codes niet.' in page
     assert 'Nieuwe link maken' in page and 'Annuleren' in page
-    assert _req(_client(app, member), 'POST', f'/e/{old}/nieuwe-link').status_code == 403
-    resp = _req(client, 'POST', f'/e/{old}/nieuwe-link')
+    assert _req(_client(app, member), 'POST', f'/events/{old}/nieuwe-link').status_code == 403
+    resp = _req(client, 'POST', f'/events/{old}/nieuwe-link')
     _db.session.expire_all()
     new = _db.session.get(Event, event.id).code
-    assert new != old and resp.status_code == 303 and resp.location.endswith(f'/e/{new}')
-    status, page = _get(_client(app), f'/e/{old}')
+    assert new != old and resp.status_code == 303 and resp.location.endswith(f'/{new}')
+    status, page = _get(_client(app), f'/{old}')
     assert status == 404 and 'Deze link werkt niet meer' in page
     assert ModerationAction.query.filter_by(action='event_new_link', target_id=event.id, issue_id=issue.id).count() == 1
 
@@ -214,7 +214,7 @@ def test_access_per_route(app, make_user, on):
     assert _req(_client(app, member), 'POST', f'/forum/translate/{op.id}').status_code == 404
     # With the link opened in this session, as a participant, a follower, the organiser, a moderator.
     visitor = _client(app)
-    _req(visitor, 'GET', f'/e/{event.code}')
+    _req(visitor, 'GET', f'/{event.code}')
     allowed = [visitor, _client(app, follower), _client(app, organiser), _client(app, make_user('moderator'))]
     for client in allowed:
         status, page = _get(client, f'/vraagstuk/{issue.id}')
@@ -233,7 +233,7 @@ def test_with_events_off_nothing_is_closed(app, make_user):
     issue = _issue_in(event, organiser)
     status, page = _get(_client(app), f'/vraagstuk/{issue.id}')
     assert status == 200 and 'noindex' not in page
-    assert _get(_client(app), f'/e/{event.code}')[0] == 404
+    assert _get(_client(app), f'/{event.code}')[0] == 404
     assert issue.title in _get(_client(app), '/gesprekken')[1]
 
 
@@ -262,10 +262,10 @@ def test_the_conversations_of_unshared_events_are_not_in_the_forum_list(app, mak
 def test_the_share_card_only_after_the_last_day_and_only_for_the_organiser(app, make_user, on):
     organiser, moderator = make_user(), make_user('moderator')
     future = _event(organiser)
-    assert 'Het event is afgelopen' not in _get(_client(app, organiser), f'/e/{future.code}')[1]
+    assert 'Het event is afgelopen' not in _get(_client(app, organiser), f'/{future.code}')[1]
     event = _past_event(organiser)
     issue = _issue_in(event, organiser)
-    _status, page = _get(_client(app, organiser), f'/e/{event.code}')
+    _status, page = _get(_client(app, organiser), f'/{event.code}')
     assert ('Het event is afgelopen. Wil je de vraagstukken publiek toegankelijk maken in het Global Union '
             'forum?') in page
     assert ('De vraagstukken komen dan in het overzicht Denk mee, met de naam van het event erbij. Iedereen kan '
@@ -275,11 +275,11 @@ def test_the_share_card_only_after_the_last_day_and_only_for_the_organiser(app, 
     assert '>Publiek maken</button>' in page and 'Nu niet' in page
     assert ('Met Nu niet blijft het event alleen zichtbaar voor de deelnemers. Publiek maken kan later nog via '
             'Instellingen; daar staat dan ook de knop Niet meer publiek.') in page
-    assert 'Het event is afgelopen' not in _get(_client(app, moderator), f'/e/{event.code}')[1]
-    assert _req(_client(app, moderator), 'POST', f'/e/{event.code}/delen', data={'action': 'share'}).status_code == 403
+    assert 'Het event is afgelopen' not in _get(_client(app, moderator), f'/{event.code}')[1]
+    assert _req(_client(app, moderator), 'POST', f'/events/{event.code}/delen', data={'action': 'share'}).status_code == 403
     issue.phase = 'vervolg'
     _db.session.commit()
-    _status, page = _get(_client(app, organiser), f'/e/{event.code}')
+    _status, page = _get(_client(app, organiser), f'/{event.code}')
     assert 'nog niet afgerond' not in page
 
 
@@ -290,7 +290,7 @@ def test_two_unfinished_issues_in_the_plural(app, make_user, on):
     second = _issue_in(event, organiser)
     second.phase = 'stemmen'
     _db.session.commit()
-    page = _get(_client(app, organiser), f'/e/{event.code}')[1]
+    page = _get(_client(app, organiser), f'/{event.code}')[1]
     assert '2 vraagstukken zijn nog niet afgerond (Voorstellen maken, Stemmen). Na het publiek maken' in page
 
 
@@ -301,15 +301,15 @@ def test_share_not_now_and_undo(app, make_user, on):
     client = _client(app, organiser)
     assert first.title not in _get(client, '/gesprekken')[1]
     # Not now: the card goes, the event stays unshared.
-    _req(client, 'POST', f'/e/{event.code}/delen', data={'action': 'later'})
+    _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'later'})
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).share_dismissed_at is not None
-    assert 'Het event is afgelopen' not in _get(client, f'/e/{event.code}')[1]
+    assert 'Het event is afgelopen' not in _get(client, f'/{event.code}')[1]
     # Share from the settings.
-    settings = _get(client, f'/e/{event.code}/instellingen')[1]
+    settings = _get(client, f'/events/{event.code}/instellingen')[1]
     assert '>Publiek maken</button>' in settings and 'form="shareForm"' in settings
     shared_before = ModerationAction.query.filter_by(action='share_event').count()
-    resp = _req(client, 'POST', f'/e/{event.code}/delen', data={'action': 'share', 'back': 'settings'})
+    resp = _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'share', 'back': 'settings'})
     assert resp.status_code == 303 and resp.location.endswith('/instellingen')
     assert 'De vraagstukken zijn nu publiek toegankelijk.' in _get(client, resp.location)[1]
     _db.session.expire_all()
@@ -320,16 +320,16 @@ def test_share_not_now_and_undo(app, make_user, on):
     assert {r.target_id for r in rows} == {event.id}
     overview = _get(_client(app), '/gesprekken')[1]
     assert first.title in overview and second.title in overview
-    page = _get(client, f'/e/{event.code}')[1]
+    page = _get(client, f'/{event.code}')[1]
     assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in page
     assert 'Na afloop kies je' not in page and '<meta name="robots"' not in page
-    settings = _get(client, f'/e/{event.code}/instellingen')[1]
+    settings = _get(client, f'/events/{event.code}/instellingen')[1]
     assert '>Niet meer publiek</button>' in settings
     assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in settings
     # Undo: only the organiser.
     moderator = make_user('moderator')
-    assert _req(_client(app, moderator), 'POST', f'/e/{event.code}/delen', data={'action': 'unshare'}).status_code == 403
-    resp = _req(client, 'POST', f'/e/{event.code}/delen', data={'action': 'unshare'})
+    assert _req(_client(app, moderator), 'POST', f'/events/{event.code}/delen', data={'action': 'unshare'}).status_code == 403
+    resp = _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'unshare'})
     assert 'Het event is weer alleen zichtbaar voor de deelnemers.' in _get(client, resp.location)[1]
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).shared_at is None
@@ -371,7 +371,7 @@ def test_have_your_say_labels_and_filters(app, make_user, on):
     row = page.split(online.title)[0].rsplit('<li', 1)[1]
     assert 'Voor iedereen' in row and '>Online' not in row
     row = page.split(issue.title)[0].rsplit('<li', 1)[1]
-    assert f'<a href="/e/{event.code}" class="gu-issue-kind__event">' in row
+    assert f'<a href="/{event.code}" class="gu-issue-kind__event">' in row
     assert event.name in row.split('gu-issue-kind__event')[1].split('</a>')[0]
     assert '15 jan 2027 19:00 (tijd in Amsterdam), Forum, Groningen' in row
     # No link inside a link: the row is no anchor, the title is its own link.
@@ -400,9 +400,9 @@ def test_your_events(app, make_user, on):
     finished_issue = _issue_in(finished, stranger)
     _db.session.add(IssueFollow(issue_id=finished_issue.id, user_id=member.id))
     _db.session.commit()
-    # Step 1g (K15): Your events is on the page Events (/e), not in Have your say.
+    # Step 1g (K15): Your events is on the page Events (/events), not in Have your say.
     # The organiser: the own event with the pill; always "Go to the event".
-    page = _get(_client(app, organiser), '/e')[1]
+    page = _get(_client(app, organiser), '/events')[1]
     block = page.split('id="yourEvents"')[1].split('</section>')[0]
     assert own.name in block and 'Organisator' in block and 'Naar het event' in block
     assert 'Terug naar het event' not in block
@@ -411,15 +411,15 @@ def test_your_events(app, make_user, on):
     assert 'id="yourEvents"' not in _get(_client(app, organiser), '/gesprekken')[1]
     # A member: the followed event (not opened here yet), the one opened by link, not the finished one.
     client = _client(app, member)
-    _req(client, 'GET', f'/e/{other.code}')
-    page = _get(client, '/e')[1]
+    _req(client, 'GET', f'/{other.code}')
+    page = _get(client, '/events')[1]
     block = page.split('id="yourEvents"')[1].split('</section>')[0]
     assert followed.name in block and other.name in block and finished.name not in block and own.name not in block
     assert 'Organisator' not in block
     for name in (followed.name, other.name):
         assert 'Naar het event' in block.split(name)[1].split('</li>')[0]
     # A visitor: no block, the code field.
-    page = _get(_client(app), '/e')[1]
+    page = _get(_client(app), '/events')[1]
     assert 'id="yourEvents"' not in page and 'Heb je een eventcode?' in page
     assert 'placeholder="Bijvoorbeeld K7M2QXPA"' in page and 'Naar het event' in page
     assert 'Heb je een eventcode?' not in _get(_client(app), '/gesprekken')[1]
@@ -446,21 +446,21 @@ def test_the_event_code_field(app, make_user, on):
     event = _event(make_user())
     code = event.code
     client = _client(app)
-    resp = _req(client, 'GET', f'/e?code= {code[:4].lower()}-{code[4:].lower()} ')
-    assert resp.status_code == 302 and resp.location.endswith(f'/e/{code}')
-    resp = _req(client, 'GET', '/e?code=ZZZZ2222')
-    assert resp.status_code == 302 and resp.location.endswith('/e#eventcode')   # step 1g: the page Events
-    page = _get(client, '/e')[1]
+    resp = _req(client, 'GET', f'/events?code= {code[:4].lower()}-{code[4:].lower()} ')
+    assert resp.status_code == 302 and resp.location.endswith(f'/{code}')
+    resp = _req(client, 'GET', '/events?code=ZZZZ2222')
+    assert resp.status_code == 302 and resp.location.endswith('/events#eventcode')   # step 1g: the page Events
+    page = _get(client, '/events')[1]
     assert 'Deze eventcode kennen we niet. Controleer de code of vraag de organisator.' in page
 
 
 def test_the_event_code_field_has_a_rate_limit(app, on):
     client = _client(app)
-    answers = [_req(client, 'GET', '/e?code=ZZZZ2222') for _ in range(11)]
-    assert all(r.location.endswith('/e#eventcode') for r in answers[:10])
+    answers = [_req(client, 'GET', '/events?code=ZZZZ2222') for _ in range(11)]
+    assert all(r.location.endswith('/events#eventcode') for r in answers[:10])
     # The eleventh: the limiter's message, back to the page Events (which itself has no limit).
-    assert answers[10].status_code == 302 and answers[10].location.endswith('/e')
-    assert 'Te veel pogingen' in _get(client, '/e')[1]
+    assert answers[10].status_code == 302 and answers[10].location.endswith('/events')
+    assert 'Te veel pogingen' in _get(client, '/events')[1]
 
 
 # ── A fixed number of queries ────────────────────────────────────────────
@@ -486,7 +486,7 @@ def test_the_event_page_has_a_fixed_number_of_queries(app, make_user, on):
             issue = _issue_in(event, organiser)
             _db.session.add(IssueProposal(issue_id=issue.id, statement=f'S{_uid()}', created_by_id=make_user().id))
         _db.session.commit()
-        counts.append(_queries(_client(app, organiser), f'/e/{event.code}'))
+        counts.append(_queries(_client(app, organiser), f'/{event.code}'))
     assert counts[0] == counts[1], counts
 
 

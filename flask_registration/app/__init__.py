@@ -913,8 +913,10 @@ def create_app():
             '/wachtwoord-vergeten': 'auth.wachtwoord_vergeten',
             '/feedback': 'main.index',
             '/uitnodiging': 'main.index',
-            '/e': 'events.lookup',   # events step 1g: the page Events, with the field for an event code
+            '/events': 'events.lookup',   # events step 1g: the page Events, with the field for an event code
         }
+        if request.endpoint == 'events.page':   # events step 1i: too many unknown codes on /<code>
+            return redirect(url_for('events.lookup'))
         return redirect(url_for(_path_map.get(request.path, 'auth.login')))
 
     from datetime import datetime
@@ -972,6 +974,8 @@ def create_app():
     app.register_blueprint(intern)
     app.register_blueprint(issues_bp)
     from app.routes.events import events_bp
+    from app import events as _ev
+    _ev.register_converter(app)   # step 1i: /<code> (before the blueprint uses it)
     app.register_blueprint(events_bp)
 
     from app.cli import register_cli

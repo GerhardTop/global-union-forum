@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 13:02+0100\n"
+"POT-Creation-Date: 2026-11-29 13:49+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Zu viele Versuche. Bitte versuche es in einer Minute noch einmal."
 
-#: app/__init__.py:936
+#: app/__init__.py:938
 msgid "Your session has expired. Please log in again."
 msgstr "Deine Sitzung ist abgelaufen. Bitte melde dich neu an."
 
@@ -56,58 +56,58 @@ msgstr "Deine tägliche Zusammenfassung"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:346
+#: app/events.py:383
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "Diese Fragestellung gehört zu einer Veranstaltung. Öffne den Link der Veranstaltung, um mitzumachen."
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:489
+#: app/events.py:526
 msgid "online"
 msgstr "online"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
 #. online" ("Forum, Groningen, and online").
-#: app/events.py:492
+#: app/events.py:529
 #, python-format
 msgid "%(place)s, and online"
 msgstr "%(place)s, und online"
 
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)").
-#: app/events.py:889 app/templates/events/page.html:48
+#: app/events.py:926 app/templates/events/page.html:49
 #, python-format
 msgid "time in %(city)s"
 msgstr "Zeit in %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:934
+#: app/events.py:971
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Einladung: %(name)s"
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:943
+#: app/events.py:980
 msgid "Join via this link:"
 msgstr "Mach mit über diesen Link:"
 
 #. TRANSLATORS: in the invitation text; %(site)s is the address of the site,
 #. %(code)s the event code.
-#: app/events.py:945
+#: app/events.py:982
 #, python-format
-msgid "Or go to %(site)s/e and enter the event code: %(code)s"
-msgstr "Oder geh auf %(site)s/e und gib den Veranstaltungscode ein: %(code)s"
+msgid "Or go to %(site)s/events and enter the event code: %(code)s"
+msgstr "Oder geh auf %(site)s/events und gib den Veranstaltungscode ein: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:947
+#: app/events.py:984
 msgid "No account yet? Create one via the link. It takes a few minutes."
 msgstr "Noch kein Konto? Erstelle eins über den Link. Das dauert ein paar Minuten."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:950 app/templates/events/page.html:52
+#: app/events.py:987 app/templates/events/page.html:53
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Veranstaltet von: %(name)s"
@@ -710,7 +710,7 @@ msgid "You are suspended until %(until)s."
 msgstr "Du bist gesperrt bis %(until)s."
 
 #. TRANSLATORS: notification: a moderator allowed your request; "Events" is the
-#. page /e.
+#. page /events.
 #: app/notifications.py:588
 msgid "Your request has been allowed: you may organise events now."
 msgstr "Deine Anfrage wurde angenommen: Du darfst jetzt Veranstaltungen organisieren."
@@ -1118,8 +1118,8 @@ msgstr "Fakten"
 
 #. TRANSLATORS: a row on the translation backlog page: the names and
 #. explanations of events.
-#. the title of the page Events (/e): the event code, your events, and asking
-#. to organise one.
+#. the title of the page Events (/events): the event code, your events, and
+#. asking to organise one.
 #. heading in the moderator overview: the links to the requests to organise
 #. events and to all events.
 #: app/routes/admin.py:756 app/templates/_header.html:57
@@ -1148,7 +1148,7 @@ msgstr "Es läuft bereits ein Durchlauf."
 #. organise events.
 #. TRANSLATORS: error under the field of a request to organise events: more
 #. than 500 characters.
-#: app/routes/admin.py:814 app/routes/events.py:240
+#: app/routes/admin.py:814 app/routes/events.py:248
 msgid "Use at most 500 characters."
 msgstr "Verwende höchstens 500 Zeichen."
 
@@ -1259,66 +1259,66 @@ msgstr "Dein Konto wurde gelöscht."
 
 #. TRANSLATORS: shown when someone without the right opens the form "New
 #. event".
-#: app/routes/events.py:90
+#: app/routes/events.py:94
 msgid "To organise an event you need permission from a moderator first."
 msgstr "Um eine Veranstaltung zu organisieren, brauchst du zuerst die Erlaubnis einer Moderatorin oder eines Moderators."
 
 #. TRANSLATORS: message after making a new event.
-#: app/routes/events.py:102
+#: app/routes/events.py:106
 msgid "Event created."
 msgstr "Veranstaltung erstellt."
 
 #. TRANSLATORS: message after saving the settings of an event.
-#: app/routes/events.py:131
+#: app/routes/events.py:135
 msgid "Event saved."
 msgstr "Veranstaltung gespeichert."
 
 #. TRANSLATORS: shown for an event link or code that does not exist (any more).
-#: app/routes/events.py:157
+#: app/routes/events.py:161
 msgid "This link no longer works. Ask the organiser for the new link."
 msgstr "Dieser Link funktioniert nicht mehr. Bitte die Veranstaltenden um den neuen Link."
 
 #. TRANSLATORS: after typing an event code that does not exist.
-#: app/routes/events.py:220
+#: app/routes/events.py:228
 msgid "We do not know this event code. Check the code or ask the organiser."
 msgstr "Diesen Veranstaltungscode kennen wir nicht. Prüfe den Code oder frag die Veranstaltenden."
 
 #. TRANSLATORS: error under the field of a request to organise events: it is
 #. empty.
-#: app/routes/events.py:238
+#: app/routes/events.py:246
 msgid "Write what you want to organise an event for."
 msgstr "Schreib, wofür du eine Veranstaltung organisieren möchtest."
 
 #. TRANSLATORS: message after sending a request to organise events.
-#: app/routes/events.py:257
+#: app/routes/events.py:265
 msgid "Your request has been sent."
 msgstr "Deine Anfrage wurde gestellt."
 
 #. TRANSLATORS: message after changing a request to organise events.
-#: app/routes/events.py:283
+#: app/routes/events.py:291
 msgid "Your request has been changed."
 msgstr "Deine Anfrage wurde geändert."
 
 #. TRANSLATORS: message after withdrawing a request to organise events.
-#: app/routes/events.py:301
+#: app/routes/events.py:309
 msgid "Your request has been withdrawn."
 msgstr "Deine Anfrage wurde zurückgezogen."
 
 #. TRANSLATORS: after "Make a new link": the old link and QR code no longer
 #. work.
-#: app/routes/events.py:334
+#: app/routes/events.py:342
 msgid "There is a new link. The old link and QR code no longer work."
 msgstr "Es gibt einen neuen Link. Der alte Link und der QR-Code funktionieren nicht mehr."
 
 #. TRANSLATORS: after "Make public": the issues of the event are now in the
 #. overview for everyone.
-#: app/routes/events.py:354
+#: app/routes/events.py:362
 msgid "The issues are now publicly accessible."
 msgstr "Die Fragestellungen sind jetzt öffentlich zugänglich."
 
 #. TRANSLATORS: after "No longer public": the event is visible only to its
 #. participants again.
-#: app/routes/events.py:360
+#: app/routes/events.py:368
 msgid "The event is only visible to its participants again."
 msgstr "Die Veranstaltung ist wieder nur für ihre Teilnehmenden sichtbar."
 
@@ -1588,7 +1588,7 @@ msgid "Back to the event"
 msgstr "Zurück zur Veranstaltung"
 
 #. link from an event to the overview of all other issues.
-#: app/templates/_event_bar.html:17 app/templates/events/page.html:220
+#: app/templates/_event_bar.html:17 app/templates/events/page.html:236
 msgid "See the issues outside this event"
 msgstr "Fragestellungen außerhalb dieser Veranstaltung ansehen"
 
@@ -1631,7 +1631,7 @@ msgstr "Datum"
 msgid "from"
 msgstr "von"
 
-#: app/templates/_event_days.html:46 app/templates/events/page.html:47
+#: app/templates/_event_days.html:46 app/templates/events/page.html:48
 #: app/templates/issues/show.html:75
 msgid "to"
 msgstr "bis"
@@ -1736,9 +1736,9 @@ msgstr "Admin"
 msgid "Log out"
 msgstr "Abmelden"
 
-#: app/templates/_header.html:70 app/templates/login.html:2
-#: app/templates/login.html:13 app/templates/login.html:65
-#: app/templates/success.html:11
+#: app/templates/_header.html:70 app/templates/events/page.html:80
+#: app/templates/login.html:2 app/templates/login.html:13
+#: app/templates/login.html:65 app/templates/success.html:11
 msgid "Log in"
 msgstr "Anmelden"
 
@@ -2347,7 +2347,7 @@ msgstr "Aktivität"
 #. profile, the eyebrow of the section with language, automatic translation and
 #. the summary by email.
 #: app/templates/events/form.html:2 app/templates/events/form.html:24
-#: app/templates/events/form.html:34 app/templates/events/page.html:61
+#: app/templates/events/form.html:34 app/templates/events/page.html:62
 #: app/templates/landing.html:33 app/templates/meldingen.html:17
 #: app/templates/notificaties.html:20 app/templates/profile.html:161
 msgid "Settings"
@@ -3791,7 +3791,8 @@ msgstr "Mein Profil finden"
 msgid "Find your profile, click on it and copy the URL from the address bar."
 msgstr "Such dein Profil, klick darauf und kopier die URL aus der Adresszeile."
 
-#: app/templates/aanmelden/aanmelden.html:156
+#. button in the block "Take part in this event": sign up.
+#: app/templates/aanmelden/aanmelden.html:156 app/templates/events/page.html:79
 msgid "Create account"
 msgstr "Konto anlegen"
 
@@ -4156,7 +4157,7 @@ msgstr "Neue Veranstaltung"
 
 #: app/templates/events/form.html:31 app/templates/events/index.html:43
 #: app/templates/events/new_link.html:14 app/templates/events/notice.html:2
-#: app/templates/events/notice.html:14 app/templates/events/page.html:36
+#: app/templates/events/notice.html:14 app/templates/events/page.html:37
 #: app/templates/forum/new_thread.html:66 app/templates/forum/thread.html:59
 #: app/templates/issues/_kind.html:18 app/templates/issues/_kind.html:22
 #: app/templates/issues/index.html:40 app/templates/issues/new.html:50
@@ -4281,7 +4282,7 @@ msgid "After the event you can choose whether to make the issues publicly access
 msgstr "Nach der Veranstaltung kannst du wählen, ob du die Fragestellungen im Global Union Forum öffentlich zugänglich machen willst."
 
 #. in the organiser's strip and the event settings after "Make public".
-#: app/templates/events/form.html:136 app/templates/events/page.html:92
+#: app/templates/events/form.html:136 app/templates/events/page.html:108
 msgid "The issues of this event are publicly accessible in the Global Union forum."
 msgstr "Die Fragestellungen dieser Veranstaltung sind im Global Union Forum öffentlich zugänglich."
 
@@ -4299,7 +4300,7 @@ msgstr "Nicht mehr öffentlich"
 
 #. button on the card after the event and in the settings: the issues of the
 #. event become publicly accessible.
-#: app/templates/events/form.html:147 app/templates/events/page.html:167
+#: app/templates/events/form.html:147 app/templates/events/page.html:183
 msgid "Make public"
 msgstr "Öffentlich machen"
 
@@ -4311,11 +4312,11 @@ msgstr "Veranstaltung erstellen"
 #. section head in the event settings: the issues of this event, in their
 #. order.
 #. heading of the list of issues on the event page.
-#: app/templates/events/form.html:173 app/templates/events/page.html:179
+#: app/templates/events/form.html:173 app/templates/events/page.html:195
 msgid "Issues of this event"
 msgstr "Fragestellungen dieser Veranstaltung"
 
-#: app/templates/events/form.html:181 app/templates/events/page.html:188
+#: app/templates/events/form.html:181 app/templates/events/page.html:204
 #: app/templates/forum/_proposal_status.html:15
 #: app/templates/forum/closed.html:13 app/templates/forum/closed.html:31
 #: app/templates/forum/index.html:48 app/templates/forum/thread.html:49
@@ -4355,8 +4356,8 @@ msgid "This event has no issues yet."
 msgstr "Diese Veranstaltung hat noch keine Fragestellungen."
 
 #. button in the event settings: a new issue that belongs to this event.
-#: app/templates/events/form.html:210 app/templates/events/page.html:58
-#: app/templates/events/page.html:207
+#: app/templates/events/form.html:210 app/templates/events/page.html:59
+#: app/templates/events/page.html:223
 msgid "New issue for this event"
 msgstr "Neue Fragestellung für diese Veranstaltung"
 
@@ -4457,7 +4458,7 @@ msgstr "Eine Moderatorin oder ein Moderator sieht sich deine Anfrage an. Du beko
 #. link to make a new code, so the old link and QR code stop working.
 #: app/templates/events/new_link.html:2 app/templates/events/new_link.html:12
 #: app/templates/events/new_link.html:15 app/templates/events/new_link.html:25
-#: app/templates/events/page.html:118
+#: app/templates/events/page.html:134
 msgid "Make a new link"
 msgstr "Neuen Link erstellen"
 
@@ -4466,156 +4467,167 @@ msgstr "Neuen Link erstellen"
 msgid "The old link and QR code then no longer work. Printed QR codes neither."
 msgstr "Der alte Link und der QR-Code funktionieren dann nicht mehr. Auch gedruckte QR-Codes nicht."
 
-#: app/templates/events/page.html:27 app/templates/issues/show.html:45
+#: app/templates/events/page.html:28 app/templates/issues/show.html:45
 #: app/templates/moderator/beheer.html:35
 #: app/templates/moderator/events.html:35
 msgid "Archived"
 msgstr "Archiviert"
 
 #. on the page of an archived event.
-#: app/templates/events/page.html:29
+#: app/templates/events/page.html:30
 msgid "This event is archived: it is no longer listed."
 msgstr "Diese Veranstaltung ist archiviert: Sie steht nicht mehr in den Listen."
 
 #. on the event page, before the times of the event in the reader's own time
 #. zone ("At yours: Saturday 12 December 2026, 13:00 to 16:00 (time in New
 #. York)").
-#: app/templates/events/page.html:47
+#: app/templates/events/page.html:48
 msgid "Your local time:"
 msgstr "Bei dir:"
 
+#. heading of the block on the event page for a visitor without an account.
+#: app/templates/events/page.html:74
+msgid "Take part in this event"
+msgstr "Mach bei dieser Veranstaltung mit"
+
+#. in the block "Take part in this event" for a visitor without an account.
+#: app/templates/events/page.html:76
+msgid "To make proposals, give support and vote you need an account. It takes a few minutes. Afterwards you come back to this event."
+msgstr "Um Vorschläge zu machen, Unterstützung zu geben und abzustimmen, brauchst du ein Konto. Das dauert ein paar Minuten. Danach kommst du zu dieser Veranstaltung zurück."
+
 #. on the event page when the platform is closed outside the days of the event.
-#: app/templates/events/page.html:70
+#: app/templates/events/page.html:86
 msgid "The platform is not open for contributions right now. See the days of the event."
 msgstr "Die Plattform ist gerade nicht für Beiträge geöffnet. Sieh dir die Tage der Veranstaltung an."
 
 #. heading of the grey strip on the event page that only the organiser (and
 #. moderators) see.
-#: app/templates/events/page.html:76
+#: app/templates/events/page.html:92
 msgid "Only visible to you as organiser"
 msgstr "Nur für dich als veranstaltende Person sichtbar"
 
 #. label of the field with the link to the event page.
-#: app/templates/events/page.html:80
+#: app/templates/events/page.html:96
 msgid "Link to this event"
 msgstr "Link zu dieser Veranstaltung"
 
 #. icon button that copies the link to the event.
-#: app/templates/events/page.html:85
+#: app/templates/events/page.html:101
 msgid "Copy link"
 msgstr "Link kopieren"
 
 #. read out by screen readers for two seconds after copying the link.
-#: app/templates/events/page.html:87
+#: app/templates/events/page.html:103
 msgid "Link copied"
 msgstr "Link kopiert"
 
 #. in the organiser's strip on the event page; participants are those who have
 #. the link; "your invitation" is the one the organiser sends.
-#: app/templates/events/page.html:95
+#: app/templates/events/page.html:111
 msgid "Share the link or the QR code with the participants, for example on a slide or in your invitation. This event is only visible to the participants of this event."
 msgstr "Teile den Link oder den QR-Code mit den Teilnehmenden, zum Beispiel auf einer Folie oder in deiner Einladung. Diese Veranstaltung ist nur für die Teilnehmenden dieser Veranstaltung sichtbar."
 
 #. in the organiser's strip: the event code, which people can type in on the
 #. page Events.
-#: app/templates/events/page.html:98
+#: app/templates/events/page.html:114
 #, python-format
 msgid "Event code: <strong>%(code)s</strong>"
 msgstr "Veranstaltungscode: <strong>%(code)s</strong>"
 
-#. after the event code: where people type it in ("Events" is the page /e).
-#: app/templates/events/page.html:100
+#. after the event code: where people type it in ("Events" is the page
+#. /events).
+#: app/templates/events/page.html:116
 msgid "(to type in on the page Events)"
 msgstr "(zum Eintippen auf der Seite Veranstaltungen)"
 
 #. on the button "Copy invitation" for two seconds after copying.
-#: app/templates/events/page.html:105
+#: app/templates/events/page.html:121
 msgid "Invitation copied"
 msgstr "Einladung kopiert"
 
-#: app/templates/events/page.html:105
+#: app/templates/events/page.html:121
 msgid "Copy invitation"
 msgstr "Einladung kopieren"
 
 #. without JavaScript: opens the invitation text to copy it yourself.
-#: app/templates/events/page.html:108
+#: app/templates/events/page.html:124
 msgid "View invitation"
 msgstr "Einladung ansehen"
 
 #. label of the field with the invitation text, without JavaScript.
-#: app/templates/events/page.html:110
+#: app/templates/events/page.html:126
 msgid "Invitation text"
 msgstr "Text der Einladung"
 
 #. shown and read out after "Copy invitation", above the copied text.
-#: app/templates/events/page.html:114
+#: app/templates/events/page.html:130
 msgid "Copied. This is the text you paste:"
 msgstr "Kopiert. Das ist der Text, den du einfügst:"
 
 #. hint under "Copy invitation"; Teams and Zoom are names of video call apps.
-#: app/templates/events/page.html:116
+#: app/templates/events/page.html:132
 msgid "You send the invitation yourself. This is a ready text with the name, the days, the place, the link and the event code. Paste it into the invitation of your video call (Teams, Zoom), into a mail or into an app."
 msgstr "Du verschickst die Einladung selbst. Das ist ein fertiger Text mit dem Namen, den Tagen, dem Ort, dem Link und dem Veranstaltungscode. Füge ihn in die Einladung deines Videoanrufs (Teams, Zoom), in eine E-Mail oder in eine App ein."
 
 #. in the organiser's strip, before "Make public".
-#: app/templates/events/page.html:122
+#: app/templates/events/page.html:138
 msgid "Afterwards you choose whether to make the issues publicly accessible in the Global Union forum."
 msgstr "Danach wählst du, ob du die Fragestellungen im Global Union Forum öffentlich zugänglich machst."
 
 #. in the organiser's strip: the setting "Everyone may vote" is on or off;
 #. followed by the link "Change".
-#: app/templates/events/page.html:125
+#: app/templates/events/page.html:141
 msgid "Everyone may vote: on."
 msgstr "Alle dürfen abstimmen: an."
 
 #. in the organiser's strip: the setting "Everyone may vote" is off.
-#: app/templates/events/page.html:127
+#: app/templates/events/page.html:143
 msgid "Everyone may vote: off."
 msgstr "Alle dürfen abstimmen: aus."
 
 #. link to the event settings.
-#: app/templates/events/page.html:129
+#: app/templates/events/page.html:145
 msgid "Change"
 msgstr "Ändern"
 
 #. alternative text of the QR code image.
-#: app/templates/events/page.html:135
+#: app/templates/events/page.html:151
 msgid "QR code of the link to this event"
 msgstr "QR-Code des Links zu dieser Veranstaltung"
 
 #. under the QR code on the event page.
-#: app/templates/events/page.html:137
+#: app/templates/events/page.html:153
 msgid "Scan to take part"
 msgstr "Scannen zum Mitmachen"
 
 #. icon button that copies the QR code image to the clipboard.
-#: app/templates/events/page.html:141
+#: app/templates/events/page.html:157
 msgid "Copy QR code"
 msgstr "QR-Code kopieren"
 
 #. read out by screen readers for two seconds after copying the QR code.
-#: app/templates/events/page.html:143
+#: app/templates/events/page.html:159
 msgid "QR code copied"
 msgstr "QR-Code kopiert"
 
 #. icon button that downloads the QR code as an image.
-#: app/templates/events/page.html:146
+#: app/templates/events/page.html:162
 msgid "Download QR code"
 msgstr "QR-Code herunterladen"
 
 #. heading of the card for the organiser after the last day of the event.
-#: app/templates/events/page.html:157
+#: app/templates/events/page.html:173
 msgid "The event is over. Do you want to make the issues publicly accessible in the Global Union forum?"
 msgstr "Die Veranstaltung ist vorbei. Möchtest du die Fragestellungen im Global Union Forum öffentlich zugänglich machen?"
 
 #. on the card after the event; "Have your say" is the overview of all issues.
-#: app/templates/events/page.html:159
+#: app/templates/events/page.html:175
 msgid "The issues then appear in the overview Have your say, with the name of the event. Everyone can read them, also without an account, with the results and the follow-up."
 msgstr "Die Fragestellungen erscheinen dann in der Übersicht Denk mit, mit dem Namen der Veranstaltung. Alle können sie lesen, auch ohne Konto, mit den Ergebnissen und dem weiteren Verlauf."
 
 #. on the card after the event; %(phases)s are the phases of the issues that
 #. are not finished.
-#: app/templates/events/page.html:162
+#: app/templates/events/page.html:178
 #, python-format
 msgid "One issue is not finished yet (%(phases)s). After making it public, everyone can take part there."
 msgid_plural "%(num)d issues are not finished yet (%(phases)s). After making them public, everyone can take part there."
@@ -4623,23 +4635,23 @@ msgstr[0] "Eine Fragestellung ist noch nicht abgeschlossen (%(phases)s). Nachdem
 msgstr[1] "%(num)d Fragestellungen sind noch nicht abgeschlossen (%(phases)s). Nachdem du sie öffentlich gemacht hast, können dort alle mitmachen."
 
 #. button on the card after the event: do not make it public now.
-#: app/templates/events/page.html:169
+#: app/templates/events/page.html:185
 msgid "Not now"
 msgstr "Jetzt nicht"
 
 #. under the buttons of the card after the event; "Not now", "Settings", "Make
 #. public" and "No longer public" are the words of the buttons.
-#: app/templates/events/page.html:172
+#: app/templates/events/page.html:188
 msgid "With Not now the event stays visible only to its participants. You can still make it public later in the Settings; there you also find the button No longer public."
 msgstr "Mit Jetzt nicht bleibt die Veranstaltung nur für ihre Teilnehmenden sichtbar. Öffentlich machen kannst du sie später noch in den Einstellungen; dort steht dann auch die Schaltfläche Nicht mehr öffentlich."
 
-#: app/templates/events/page.html:191
+#: app/templates/events/page.html:207
 #: app/templates/issues/_overview_events.html:31
 #: app/templates/issues/index.html:54
 msgid "submitted by"
 msgstr "eingebracht von"
 
-#: app/templates/events/page.html:192
+#: app/templates/events/page.html:208
 #: app/templates/issues/_overview_events.html:36
 #: app/templates/issues/index.html:59 app/templates/moderator/beheer.html:53
 #, python-format
@@ -4648,7 +4660,7 @@ msgid_plural "%(num)d proposals"
 msgstr[0] "%(num)d Vorschlag"
 msgstr[1] "%(num)d Vorschläge"
 
-#: app/templates/events/page.html:193
+#: app/templates/events/page.html:209
 #: app/templates/issues/_overview_events.html:37
 #: app/templates/issues/index.html:60
 #, python-format
@@ -4658,23 +4670,23 @@ msgstr[0] "%(num)d teilnehmende Person"
 msgstr[1] "%(num)d Teilnehmende"
 
 #. in the empty list on the event page.
-#: app/templates/events/page.html:203
+#: app/templates/events/page.html:219
 msgid "No issues for this event yet."
 msgstr "Diese Veranstaltung hat noch keine Fragestellungen."
 
 #. in the empty list on the event page, for whoever may add an issue.
-#: app/templates/events/page.html:206
+#: app/templates/events/page.html:222
 msgid "Add the first issue. Participants with the link see it right away."
 msgstr "Füge die erste Fragestellung hinzu. Teilnehmende mit dem Link sehen sie sofort."
 
 #. in the empty list on the event page, for participants who may not add an
 #. issue.
-#: app/templates/events/page.html:210
+#: app/templates/events/page.html:226
 msgid "The organiser is still adding the issues. Come back later via the link or the event code."
 msgstr "Die veranstaltende Person fügt die Fragestellungen noch hinzu. Komm später über den Link oder den Veranstaltungscode zurück."
 
 #. under the list on the event page.
-#: app/templates/events/page.html:218
+#: app/templates/events/page.html:234
 msgid "Only the issues of this event are shown here."
 msgstr "Hier stehen nur die Fragestellungen dieser Veranstaltung."
 

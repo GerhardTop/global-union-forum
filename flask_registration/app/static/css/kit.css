@@ -4968,6 +4968,13 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__issuebody { display: flex; flex-direction: column; gap: 6px; flex: 1; min-inline-size: 0; }
 .gu-eventpage__issuetitle { font-size: 1rem; font-weight: 500; color: var(--gu-fg-1); text-decoration: none; }
 .gu-eventpage__issuetitle:hover { text-decoration: underline; }
+/* Step 1i (docs/design/event-geen-account.html, artboard 1c): "Take part in this event" for a visitor
+   without an account; border and background as the card "Make public". */
+.gu-eventpage__join { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; border: 1px solid var(--gu-globe);
+  border-radius: 10px; background: var(--gu-paper); }
+.gu-eventpage__join .gu-eventpage__h2 { font-size: 1.125rem; color: var(--gu-fg-1); }
+.gu-eventpage__join p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--gu-fg-2); }
+.gu-eventpage__joinbtns { display: flex; gap: 10px; flex-wrap: wrap; margin-block-start: 4px; }
 /* Step 1h (docs/design/event-leeg.html, artboard 1b): the empty list. */
 .gu-eventpage__emptybox { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 20px;
   padding: 28px 24px; border: 1px dashed var(--gu-border-field); border-radius: 10px; background: var(--gu-bg-soft); }

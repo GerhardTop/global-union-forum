@@ -33,11 +33,64 @@ def enabled(app=None):
     return bool((app or current_app).config.get('EVENTS'))
 
 
+# Step 1i (K2): the event page is /<code>, read by this converter: exactly 8
+# characters of the code, upper or lower case (no I, L, O, 0 or 1, so no
+# ordinary words). Fixed addresses of the site always win (Werkzeug sorts
+# rules without a converter first); new_code never makes a code that is the
+# first part of an address of the site.
+CODE_PATTERN = '[A-HJKMNP-Za-hjkmnp-z2-9]{%d}' % CODE_LENGTH
+
+
+def _first_parts(url_map):
+    """The fixed first parts of the rules of `url_map`, in upper case (cached on the map)."""
+    cached = getattr(url_map, '_guf_first_parts', None)
+    if cached is None or cached[0] != len(url_map._rules):
+        parts = set()
+        for rule in url_map.iter_rules():
+            first = rule.rule.lstrip('/').split('/', 1)[0]
+            if first and '<' not in first:
+                parts.add(first.upper())
+        cached = (len(url_map._rules), frozenset(parts))
+        url_map._guf_first_parts = cached
+    return cached[1]
+
+
+def _code_converter():
+    from werkzeug.routing import BaseConverter, ValidationError
+
+    class EventCodeConverter(BaseConverter):
+        """/<eventcode:code>: 8 characters of the code. A fixed address of the
+        site is never a code, also when its rule does not take this method
+        (GET /feedback stays a 405, it does not become an event code)."""
+        regex = CODE_PATTERN
+        part_isolating = True
+
+        def to_python(self, value):
+            if value.upper() in _first_parts(self.map):
+                raise ValidationError()
+            return value
+    return EventCodeConverter
+
+
+def register_converter(app):
+    app.url_map.converters['eventcode'] = _code_converter()
+
+
+def reserved_codes(app=None):
+    """The first parts of the addresses of the site, in upper case: a code
+    may never be one of them (/feedback is FEEDBACK)."""
+    return _first_parts((app or current_app).url_map)
+
+
 def new_code():
-    """A code nobody can guess, unique among the events."""
+    """A code nobody can guess, unique among the events, and never the first
+    part of an address of the site (step 1i)."""
     from app.models import Event
+    reserved = reserved_codes()
     while True:
         code = ''.join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LENGTH))
+        if code in reserved:
+            continue
         if not db.session.query(Event.id).filter_by(code=code).first():
             return code
 
@@ -300,7 +353,7 @@ ACCESS_MAX = 20
 
 
 def grant(event, sess=None):
-    """Opening /e/<code> gives this session access to the issues of the
+    """Opening /<code> gives this session access to the issues of the
     event (K2b); at most ACCESS_MAX events, the oldest drop off."""
     from flask import session
     sess = session if sess is None else sess
@@ -942,7 +995,7 @@ def invitation_text(event, lang=None, link=None):
     # TRANSLATORS: in the invitation text, followed on the next line by the full link to the event.
     lines += [gettext('Join via this link:'), link, '']
     # TRANSLATORS: in the invitation text; %(site)s is the address of the site, %(code)s the event code.
-    lines += [gettext('Or go to %(site)s/e and enter the event code: %(code)s', site=host, code=event.code), '']
+    lines += [gettext('Or go to %(site)s/events and enter the event code: %(code)s', site=host, code=event.code), '']
     # TRANSLATORS: in the invitation text, for people without an account.
     lines += [gettext('No account yet? Create one via the link. It takes a few minutes.'), '']
     if event.created_by:

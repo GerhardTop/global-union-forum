@@ -1,7 +1,7 @@
 """
 Events step 1c (docs/events.md, K3, K4, K5, K7, K13): making and managing an
 event. The form "New event" (/events/nieuw), the event settings
-(/e/<code>/instellingen) with the order of the issues, the issue form with
+(/events/<code>/instellingen) with the order of the issues, the issue form with
 "Which event?", and the label of an event issue read from the event. All
 only with EVENTS on; with it off nothing changes.
 
@@ -81,8 +81,8 @@ def test_with_events_off_the_routes_are_404_and_the_forms_unchanged(app, make_us
     client = _client(app, user)
     assert _req(client, 'GET', '/events/nieuw').status_code == 404
     assert _req(client, 'POST', '/events/nieuw', data=_form()).status_code == 404
-    assert _req(client, 'GET', f'/e/{event.code}/instellingen').status_code == 404
-    assert _req(client, 'POST', f'/e/{event.code}/volgorde', data={'issue_id': '1', 'direction': 'up'}).status_code == 404
+    assert _req(client, 'GET', f'/events/{event.code}/instellingen').status_code == 404
+    assert _req(client, 'POST', f'/events/{event.code}/volgorde', data={'issue_id': '1', 'direction': 'up'}).status_code == 404
     overview = _page(client, '/gesprekken')
     assert 'Nieuw event' not in overview and '/events/nieuw' not in overview
     form = _page(client, '/gesprekken/nieuw')
@@ -124,7 +124,7 @@ def test_making_a_valid_event(app, make_user, on, scheduled):
                  event_to=['22:00', '12:00'])
     resp = _req(_client(app, user), 'POST', '/events/nieuw', data=data)
     event = Event.query.filter_by(name=data['name']).one()
-    assert resp.status_code == 303 and resp.location.endswith(f'/e/{event.code}')   # step 1d: the event page
+    assert resp.status_code == 303 and resp.location.endswith(f'/{event.code}')   # step 1d: the event page
     assert len(event.code) == 8 and set(event.code) <= set(events.CODE_ALPHABET)
     assert (event.lang, event.created_by_id, event.format) == ('nl', user.id, 'hybrid')
     # Step 1h (K13): a link to the video call is no longer read; the time zone is Amsterdam by default.
@@ -213,14 +213,14 @@ def test_suspended_is_refused(app, db, make_user, on):
 def test_settings_for_organiser_and_moderator_not_for_another_member(app, make_user, on):
     organiser, moderator, other = make_user(), make_user('moderator'), make_user()
     event = _event(organiser)
-    path = f'/e/{event.code}/instellingen'
+    path = f'/events/{event.code}/instellingen'
     assert _req(_client(app, organiser), 'GET', path).status_code == 200
     assert _req(_client(app, moderator), 'GET', path).status_code == 200
     assert _req(_client(app, other), 'GET', path).status_code == 403
     assert _req(_client(app, other), 'POST', path, data=_form()).status_code == 403
     # The code is case and space insensitive; an unknown one is a 404.
-    assert _req(_client(app, organiser), 'GET', f'/e/{event.code.lower()}/instellingen').status_code == 200
-    assert _req(_client(app, organiser), 'GET', '/e/AAAAAAAA/instellingen').status_code == 404
+    assert _req(_client(app, organiser), 'GET', f'/events/{event.code.lower()}/instellingen').status_code == 200
+    assert _req(_client(app, organiser), 'GET', '/AAAAAAAA/instellingen').status_code == 404
 
 
 def test_a_former_account_manages_nothing(app, db, make_user, on):
@@ -241,12 +241,12 @@ def test_settings_show_the_saved_values_and_save_changes(app, make_user, on, sch
     content_i18n.set_translation(event, 'name', 'en', 'An evening')
     _db.session.commit()
     client = _client(app, organiser)
-    page = _page(client, f'/e/{event.code}/instellingen')
+    page = _page(client, f'/events/{event.code}/instellingen')
     assert f'value="{event.name}"' in page and 'Eerste toelichting.' in page and 'value="2027-01-15"' in page
     assert 'Denk mee' in page and 'Instellingen' in page and 'Opslaan' in page
     new_name = f'Nieuwe naam {_uid()}'
     data = _form(name=new_name, note='Eerste toelichting.', format='online', location='', open_for_issues='1')
-    resp = _req(client, 'POST', f'/e/{event.code}/instellingen', data=data)
+    resp = _req(client, 'POST', f'/events/{event.code}/instellingen', data=data)
     assert resp.status_code == 303
     _db.session.expire_all()
     event = _db.session.get(Event, event.id)
@@ -262,10 +262,10 @@ def test_a_locked_everyone_votes_cannot_change(app, make_user, on):
     event.everyone_votes_locked_at = datetime.utcnow()
     _db.session.commit()
     client = _client(app, organiser)
-    page = _page(client, f'/e/{event.code}/instellingen')
+    page = _page(client, f'/events/{event.code}/instellingen')
     assert 'name="everyone_votes" value="1" disabled' in page
     assert 'Vastgelegd sinds het stemmen begon.' in page
-    _req(client, 'POST', f'/e/{event.code}/instellingen', data=_form(name=event.name, everyone_votes='1'))
+    _req(client, 'POST', f'/events/{event.code}/instellingen', data=_form(name=event.name, everyone_votes='1'))
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).everyone_votes is False
 
@@ -274,10 +274,10 @@ def test_not_locked_everyone_votes_can_change(app, make_user, on):
     organiser = make_user()
     event = _event(organiser)
     client = _client(app, organiser)
-    assert 'Vastgelegd sinds het stemmen begon.' not in _page(client, f'/e/{event.code}/instellingen')
+    assert 'Vastgelegd sinds het stemmen begon.' not in _page(client, f'/events/{event.code}/instellingen')
     data = _form(name=event.name)
     data.pop('everyone_votes')
-    _req(client, 'POST', f'/e/{event.code}/instellingen', data=data)
+    _req(client, 'POST', f'/events/{event.code}/instellingen', data=data)
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).everyone_votes is False
 
@@ -288,7 +288,7 @@ def test_order_up_and_down(app, make_user, on):
     first, second, third = (_issue_in(event, organiser) for _ in range(3))
     ids = [first.id, second.id, third.id]
     client = _client(app, organiser)
-    page = _page(client, f'/e/{event.code}/instellingen')
+    page = _page(client, f'/events/{event.code}/instellingen')
     assert 'Vraagstukken van dit event' in page and f'aria-label="Omhoog: {first.title}"' in page
     assert f'/gesprekken/nieuw?event={event.code}' in page and 'Nieuw vraagstuk bij dit event' in page
 
@@ -299,7 +299,7 @@ def test_order_up_and_down(app, make_user, on):
         return [i.id for i in rows]
 
     def move(issue_id, direction):
-        resp = _req(client, 'POST', f'/e/{event.code}/volgorde', data={'issue_id': issue_id, 'direction': direction})
+        resp = _req(client, 'POST', f'/events/{event.code}/volgorde', data={'issue_id': issue_id, 'direction': direction})
         assert resp.status_code == 303
 
     assert order() == ids
@@ -312,7 +312,7 @@ def test_order_up_and_down(app, make_user, on):
     move(ids[2], 'up')
     assert order() == [ids[1], ids[2], ids[0]]
     other = make_user()
-    assert _req(_client(app, other), 'POST', f'/e/{event.code}/volgorde',
+    assert _req(_client(app, other), 'POST', f'/events/{event.code}/volgorde',
                 data={'issue_id': ids[0], 'direction': 'up'}).status_code == 403
 
 
@@ -424,5 +424,5 @@ def test_the_form_in_every_language(app, make_user, on, lang):
     if lang != 'nl':
         for dutch in ('Iedereen mag stemmen', 'Zichtbaarheid', 'Deelnemers mogen', 'Event maken'):
             assert dutch not in page, (lang, dutch)
-        settings = _page(client, f'/e/{event.code}/instellingen')
+        settings = _page(client, f'/events/{event.code}/instellingen')
         assert 'Vraagstukken van dit event' not in settings and TEXTS[lang][1] in settings

@@ -584,7 +584,7 @@ def _system_line(n, lang):
 def _organise_line(n):
     from app.models import EventOrganiserRequest
     if n.category == 'organiseren_ja':
-        # TRANSLATORS: notification: a moderator allowed your request; "Events" is the page /e.
+        # TRANSLATORS: notification: a moderator allowed your request; "Events" is the page /events.
         return gettext('Your request has been allowed: you may organise events now.')
     req = db.session.get(EventOrganiserRequest, n.organiser_request_id) if n.organiser_request_id else None
     # TRANSLATORS: notification: a moderator rejected your request to organise events.

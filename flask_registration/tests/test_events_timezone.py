@@ -69,12 +69,12 @@ def test_without_a_time_zone_the_issue_form_keeps_dutch_time():
 def test_the_lines_with_the_city_of_the_time_zone(app, make_user, on):
     event = _event(make_user(), timezone='America/New_York', event_day='2026-12-12', event_from='19:00',
                    event_to='22:00')
-    page = html.unescape(_req(_client(app, None, 'nl'), 'GET', f'/e/{event.code}').get_data(as_text=True))
+    page = html.unescape(_req(_client(app, None, 'nl'), 'GET', f'/{event.code}').get_data(as_text=True))
     assert 'Zaterdag 12 december 2026, 19:00 tot 22:00 (tijd in New York)' in page
-    en = html.unescape(_req(_client(app, None, 'en'), 'GET', f'/e/{event.code}').get_data(as_text=True))
+    en = html.unescape(_req(_client(app, None, 'en'), 'GET', f'/{event.code}').get_data(as_text=True))
     assert 'Saturday 12 December 2026, 19:00 to 22:00 (time in New York)' in en
     brussels = _event(make_user(), timezone='Europe/Brussels', event_day='2026-12-12')
-    de = html.unescape(_req(_client(app, None, 'de'), 'GET', f'/e/{brussels.code}').get_data(as_text=True))
+    de = html.unescape(_req(_client(app, None, 'de'), 'GET', f'/{brussels.code}').get_data(as_text=True))
     from babel.dates import get_timezone_location
     city = get_timezone_location('Europe/Brussels', locale='de', return_city=True)
     assert city == 'Brüssel' and f'(Zeit in {city})' in de
@@ -86,7 +86,7 @@ def test_the_label_lists_and_moderators_use_the_time_zone(app, make_user, on):
     issue = _issue_in(event, organiser)
     label = '15 jan 2027 19:00 (tijd in New York)'
     assert label in _page(_client(app, organiser), f'/vraagstuk/{issue.id}')
-    assert label in _page(_client(app, organiser), '/e')
+    assert label in _page(_client(app, organiser), '/events')
     assert label in _page(_client(app, make_user('moderator')), '/moderator/events')
     event.shared_at = datetime.utcnow()
     _db.session.commit()
@@ -148,7 +148,7 @@ def test_the_form_has_the_time_zone_and_no_link_to_the_video_call(app, make_user
     assert 'class="gu-join__check gu-eventform__between"' in page
     # The settings: the stored time zone, without the hint and without the browser's.
     event = _event(organiser, timezone='Africa/Nairobi')
-    settings = _page(_client(app, organiser), f'/e/{event.code}/instellingen')
+    settings = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
     select = settings.split('<select id="evTz"')[1].split('</select>')[0]
     assert '<option value="Africa/Nairobi" selected>' in select and 'data-browser' not in select
     assert 'evTzHint' not in settings and 'name="online_url"' not in settings
@@ -158,7 +158,7 @@ def test_the_settings_show_the_days_in_the_time_zone_of_the_event(app, make_user
     organiser = make_user(organise=True)
     event = _event(organiser, timezone='America/New_York', event_day='2026-12-12', event_from='19:00',
                    event_to='22:00')
-    page = _page(_client(app, organiser), f'/e/{event.code}/instellingen')
+    page = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
     assert 'value="2026-12-12"' in page and 'value="19:00"' in page and 'value="22:00"' in page
 
 
@@ -191,19 +191,19 @@ def test_the_hints_of_issues_right_to_vote_and_visibility(app, make_user, on):
     assert 'Hoe verdien ik stemrecht?' in faq.split('id="stemrecht"')[1].split('</summary>')[0]
     # The settings: not public, then public.
     event = _event(organiser)
-    settings = _page(_client(app, organiser), f'/e/{event.code}/instellingen')
+    settings = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
     visibility = settings.split('Zichtbaarheid')[1].split('gu-forum__newactions')[0]
     assert ('<p>Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de '
             'QR-code.</p>') in visibility
     assert 'Die verschijnen' not in visibility and '>Publiek maken</button>' in visibility
     event.shared_at = datetime.utcnow()
     _db.session.commit()
-    settings = _page(_client(app, organiser), f'/e/{event.code}/instellingen')
+    settings = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
     visibility = settings.split('Zichtbaarheid')[1].split('gu-forum__newactions')[0]
     assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in visibility
     assert '>Niet meer publiek</button>' in visibility
     # A moderator manages, but does not make it public (K10).
-    settings = _page(_client(app, make_user('moderator')), f'/e/{event.code}/instellingen')
+    settings = _page(_client(app, make_user('moderator')), f'/events/{event.code}/instellingen')
     assert 'Niet meer publiek' not in settings
 
 
@@ -212,7 +212,7 @@ def test_a_locked_everyone_votes_keeps_its_line(app, make_user, on):
     event = _event(organiser)
     event.everyone_votes_locked_at = datetime.utcnow()
     _db.session.commit()
-    page = _page(_client(app, organiser), f'/e/{event.code}/instellingen')
+    page = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
     assert 'disabled aria-describedby="everyoneVotesLocked"' in page
     assert '<p class="gu-eventform__locked" id="everyoneVotesLocked">Vastgelegd sinds het stemmen begon.</p>' in page
 
@@ -226,7 +226,7 @@ def test_at_yours_only_for_online_and_hybrid_events(app, make_user, on, fmt, sho
     if fmt == 'online':
         over['location'] = ''
     event = _event(make_user(), **over)
-    page = _req(_client(app), 'GET', f'/e/{event.code}').get_data(as_text=True)
+    page = _req(_client(app), 'GET', f'/{event.code}').get_data(as_text=True)
     assert ('id="eventLocal"' in page) is shown
     if shown:
         tag = page.split('<p class="gu-eventpage__local" id="eventLocal"')[1].split('></p>')[0]

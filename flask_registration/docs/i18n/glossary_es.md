@@ -104,6 +104,8 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | View invitation | Uitnodiging bekijken | Ver invitación | Zonder JavaScript: de tekst om zelf te kopiëren. |
 | Make public / No longer public | Publiek maken / Niet meer publiek | Hacer público / Dejar de ser público | Na afloop, alleen de organisator (K10; vervangt "Compartir con todos los participantes"). |
 | publicly accessible | publiek toegankelijk | de acceso público | "de acceso público en el Global Union Forum"; de merknaam blijft. |
+| Take part in this event | Doe mee met dit event | Participa en este evento | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
+| Create account | Account aanmaken | Crear cuenta | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |
 | initiator | initiatiefnemer | Promotor | Vaste label voor wie een cuestión start; de gangbare term bij burgerinitiatieven. |
 | think tank | denktank | laboratorio de ideas | De door de RAE aanbevolen term. |
 | moderation | moderatie | moderación | Zelfde woord. |

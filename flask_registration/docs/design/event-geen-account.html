@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (artboard "1c. De eventpagina voor een bezoeker zonder
+  account" op het canvas "Events, eventpagina met de balk en Iedereen mag
+  stemmen"). Statisch; geen app-code. VOORBEELDDATA. Spec: docs/events.md
+  (K2, K18). Gebouwd met de echte klassen van kit.css; alleen het blok
+  gu-eventpage__join is nieuw.
+  - Alleen voor een bezoeker zonder account; ingelogd geen blok.
+  - "Account aanmaken" en "Inloggen" brengen je daarna terug bij het event.
+  - Meelezen kan zonder account; meedoen niet.
+-->
+<head>
+<meta charset="utf-8">
+<title>De eventpagina voor een bezoeker zonder account</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+.ab-page{margin:0 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}
+.gu-eventpage__join{display:flex;flex-direction:column;gap:10px;padding:20px 22px;border:1px solid #c5dcf4;border-radius:10px;background:#eaf2fb}
+.gu-eventpage__join h2{margin:0;font-size:18px;font-weight:600;color:#1a1a1a}
+.gu-eventpage__join p{margin:0;font-size:15px;line-height:1.55;color:#3f4753}
+.gu-eventpage__joinbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+</style>
+</head>
+<body>
+<div style="width:1200px;box-sizing:border-box;padding-bottom:24px;font-family:Inter,system-ui,sans-serif">
+<p class="ab-label">Bezoeker zonder account, via de link, de QR-code of de eventcode</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding:24px 0 32px"><div class="gu-forum__inner gu-eventpage">
+<section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="t1">
+<div class="gu-eventpage__top"><div class="gu-eventpage__intro">
+<p class="gu-eyebrow">Event</p>
+<h1 class="gu-eventpage__title" id="t1">Global Union Avond Groningen</h1>
+<p class="gu-eventpage__when">Zaterdag 12 december 2026, 19:00 tot 22:00 (tijd in Amsterdam) <span aria-hidden="true">·</span> Forum, Groningen, en online</p>
+<p class="gu-eventpage__by">Organisator: Sanne Bakker</p>
+</div></div>
+<div class="gu-eventpage__note"><p>Een avond over de vraag hoe democratieën beter kunnen samenwerken.</p></div>
+<section class="gu-eventpage__join" aria-labelledby="joinTitle">
+<h2 id="joinTitle">Doe mee met dit event</h2>
+<p>Om voorstellen te doen, steun te geven en te stemmen heb je een account nodig. Dat duurt een paar minuten. Daarna kom je terug bij dit event.</p>
+<div class="gu-eventpage__joinbtns">
+<a href="#aanmelden" class="gu-btn gu-btn--primary">Account aanmaken</a>
+<a href="#inloggen" class="gu-btn gu-btn--ghost">Inloggen</a>
+</div>
+</section>
+</section>
+<section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="l1">
+<div class="gu-eventpage__listhead"><h2 id="l1" class="gu-eventpage__h2">Vraagstukken van dit event</h2><span class="gu-eventpage__count">2</span></div>
+<ol class="gu-eventpage__issues">
+<li class="gu-eventpage__issue"><span class="gu-eventpage__pos">1</span><span class="gu-eventpage__issuebody">
+<span><span class="gu-issuelist__phase">Voorstellen</span></span>
+<a class="gu-eventpage__issuetitle" href="#v1">Hoe betrekken we jongeren bij de VN?</a>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span>ingediend door Sanne Bakker</span><span>4 voorstellen</span><span>12 deelnemers</span></span></span></li>
+<li class="gu-eventpage__issue"><span class="gu-eventpage__pos">2</span><span class="gu-eventpage__issuebody">
+<span><span class="gu-issuelist__phase">Feiten</span></span>
+<a class="gu-eventpage__issuetitle" href="#v2">Moet de EU een eigen leger krijgen?</a>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span>ingediend door Sanne Bakker</span><span>0 voorstellen</span><span>7 deelnemers</span></span></span></li>
+</ol>
+</section>
+<div class="gu-eventpage__foot"><p>Hier staan alleen de vraagstukken van dit event.</p><a href="#buiten" class="gu-eventpage__out">Bekijk de vraagstukken buiten dit event <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></div>
+</div></div></div>
+</div>
+</body>
+</html>

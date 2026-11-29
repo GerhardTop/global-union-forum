@@ -103,6 +103,8 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | View invitation | Uitnodiging bekijken | Voir l'invitation | Zonder JavaScript: de tekst om zelf te kopiëren. |
 | Make public / No longer public | Publiek maken / Niet meer publiek | Rendre public / Ne plus rendre public | Na afloop, alleen de organisator (K10; vervangt "Partager avec tous les participants"). |
 | publicly accessible | publiek toegankelijk | accessible au public | "accessibles au public sur le Global Union Forum"; de merknaam blijft. |
+| Take part in this event | Doe mee met dit event | Participez à cet événement | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
+| Create account | Account aanmaken | Créer un compte | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |
 | initiator | initiatiefnemer | Initiateur | Vaste label voor wie een dossier start. |
 | think tank | denktank | laboratoire d'idées | De aanbevolen Franse term (FranceTerme). |
 | moderation | moderatie | modération | Zelfde woord. |

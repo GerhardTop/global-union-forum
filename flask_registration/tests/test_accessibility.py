@@ -242,9 +242,9 @@ def test_the_pages_of_events_step_1h(app, db, make_user, monkeypatch, lang):
     _req(org, 'POST', '/events/nieuw', data={'name': 'x', 'format': 'location', 'location': 'y',
                                               'timezone': 'Mars/Olympus', 'event_day': '2027-01-15'})
     found = {}
-    pages = [(org, '/events/nieuw'), (org, '/events/nieuw'), (org, f'/e/{event.code}/instellingen'),
-             (org, f'/e/{event.code}'), (_client(app, member, lang), f'/e/{event.code}'),
-             (_client(app, member, lang), f'/e/{open_event.code}'), (_client(app, None, lang), f'/e/{event.code}')]
+    pages = [(org, '/events/nieuw'), (org, '/events/nieuw'), (org, f'/events/{event.code}/instellingen'),
+             (org, f'/{event.code}'), (_client(app, member, lang), f'/{event.code}'),
+             (_client(app, member, lang), f'/{open_event.code}'), (_client(app, None, lang), f'/{event.code}')]
     for n, (client, path) in enumerate(pages):
         resp = _req(client, 'GET', path)
         assert resp.status_code == 200, (lang, path, resp.status_code)
@@ -268,7 +268,7 @@ def test_the_time_zone_field_and_the_invitation_by_the_rules(app, db, make_user,
     client = _client(app, organiser, 'nl')
     form = _req(client, 'GET', '/events/nieuw').get_data(as_text=True)
     assert '<label for="evTz">' in form and 'aria-describedby="evTzHint"' in form and 'id="evTzHint"' in form
-    page = _req(client, 'GET', f'/e/{event.code}').get_data(as_text=True)
+    page = _req(client, 'GET', f'/{event.code}').get_data(as_text=True)
     button = page.split('id="copyInvite"')[1].split('</button>')[0]
     assert 'Uitnodiging kopi' in button and 'aria-label' not in button
     assert '<div id="inviteCopied" role="status"' in page
@@ -276,6 +276,33 @@ def test_the_time_zone_field_and_the_invitation_by_the_rules(app, db, make_user,
     assert 'aria-live' not in local and 'role=' not in local
     box = page.split('class="gu-eventpage__emptybox"')[1].split('</div>')[0]
     assert '<a href="' in box and '<button' not in box
+
+
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_event_page_for_a_visitor_of_step_1i(app, db, make_user, monkeypatch, lang):
+    """Events step 1i (K18): the event page at /<code> for a visitor without
+    an account, with the block "Take part in this event" (a real h2 after the
+    h1, the buttons real links), with and without issues; the page Events at
+    /events; an unknown code."""
+    from tests.test_events_manage import _event, _issue_in
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    organiser = make_user(organise=True)
+    empty, full = _event(organiser), _event(organiser)
+    _issue_in(full, organiser)
+    visitor = _client(app, None, lang)
+    found = {}
+    for path, status in ((f'/{empty.code}', 200), (f'/{full.code}', 200), ('/events', 200), ('/ZZZZ2222', 404)):
+        resp = _req(visitor, 'GET', path)
+        assert resp.status_code == status, (lang, path, resp.status_code)
+        page = resp.get_data(as_text=True)
+        if path.endswith(empty.code):
+            block = page.split('class="gu-eventpage__join"')[1].split('</section>')[0]
+            assert '<h2 id="joinTitle"' in block and block.count('<a href="') == 2 and '<button' not in block
+            heads = re.findall(r'<(h[1-6])\b', page[page.index('<main'):])
+            assert heads[:2] == ['h1', 'h2']
+        for problem in problems(page):
+            found.setdefault(path, []).append(problem)
+    assert found == {}, _report(found)
 
 
 # ── The checker itself ───────────────────────────────────────────────────

@@ -96,6 +96,8 @@ De Duitse vertaling is een machinevertaling (fase 1). `docs/i18n/review_de.csv` 
 | View invitation | Uitnodiging bekijken | Einladung ansehen | Zonder JavaScript: de tekst om zelf te kopiëren. |
 | Make public / No longer public | Publiek maken / Niet meer publiek | Öffentlich machen / Nicht mehr öffentlich | Na afloop, alleen de organisator (K10; vervangt "Mit allen Teilnehmenden teilen"). |
 | publicly accessible | publiek toegankelijk | öffentlich zugänglich | "im Global Union Forum öffentlich zugänglich"; de merknaam blijft. |
+| Take part in this event | Doe mee met dit event | Mach bei dieser Veranstaltung mit | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
+| Create account | Account aanmaken | Konto anlegen | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |
 | initiator | initiatiefnemer | Initiator | Vaste label voor de rol van wie een vraagstuk start. |
 | think tank | denktank | Denkfabrik | Gangbaar Duits woord. |
 | moderation | moderatie | Moderation | Zelfde woord. |

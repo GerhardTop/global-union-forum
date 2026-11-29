@@ -1,6 +1,6 @@
 """
 Events step 1g (docs/events.md, K14, K15; docs/design/event-events.html):
-the right "May organise events" with requests, the page Events (/e), the
+the right "May organise events" with requests, the page Events (/events), the
 moderators' lists of requests and events, the ways to the page (the menu,
 login and sign-up), back to the event after signing up, the page for an
 unknown code, the FAQ question, the line under the result after sharing, and
@@ -44,7 +44,7 @@ def _requests(user):
 
 
 def _send(client, text):
-    return _req(client, 'POST', '/e/verzoek', data={'text': text})
+    return _req(client, 'POST', '/events/verzoek', data={'text': text})
 
 
 # ── Who may make an event ────────────────────────────────────────────────
@@ -67,7 +67,7 @@ def test_new_event_is_refused_without_the_right(app, make_user, on):
     member = make_user()
     client = _client(app, member)
     resp = _req(client, 'GET', '/events/nieuw')
-    assert resp.status_code == 302 and resp.location.endswith('/e#organiseren')
+    assert resp.status_code == 302 and resp.location.endswith('/events#organiseren')
     data = _form()
     _req(client, 'POST', '/events/nieuw', data=data)
     from app.models import Event
@@ -80,7 +80,7 @@ def test_an_existing_organiser_keeps_managing(app, make_user, on):
     member = make_user()
     event = _event(member)
     assert events.can_create(member) is False and events.can_manage(event, member)
-    assert _req(_client(app, member), 'GET', f'/e/{event.code}/instellingen').status_code == 200
+    assert _req(_client(app, member), 'GET', f'/events/{event.code}/instellingen').status_code == 200
 
 
 def test_participants_may_still_add_issues_to_an_open_event(app, make_user, on):
@@ -92,7 +92,7 @@ def test_participants_may_still_add_issues_to_an_open_event(app, make_user, on):
 # ── The page Events in its states ────────────────────────────────────────
 
 def test_the_page_for_a_visitor(app, on):
-    page = _get(_client(app), '/e')
+    page = _get(_client(app), '/events')
     main = page.split('id="inhoud"')[1]
     assert '<h1 class="gu-forum__title">Events</h1>' in main
     assert 'Heb je een eventcode?' in main and 'Hoofdletters en spaties maken niet uit.' in main
@@ -104,7 +104,7 @@ def test_the_page_for_a_visitor(app, on):
 def test_the_page_with_the_right(app, make_user, on):
     organiser = make_user(organise=True)
     event = _event(organiser, name=f'Avond {_uid()}')
-    page = _get(_client(app, organiser), '/e')
+    page = _get(_client(app, organiser), '/events')
     top = page.split('class="gu-forum__topbar"')[1].split('id="eventcode"')[0]
     assert 'href="/events/nieuw"' in top and 'gu-btn gu-btn--primary gu-forum__newbtn' in top and 'Nieuw event' in top
     assert 'Zelf een event organiseren?' not in page
@@ -118,16 +118,16 @@ def test_send_change_withdraw_and_send_again(app, make_user, on):
     member = make_user()
     client = _client(app, member)
     # A: the empty field.
-    block = _block(_get(client, '/e'))
+    block = _block(_get(client, '/events'))
     assert 'Daarvoor heb je toestemming van een moderator nodig.' in block
     assert 'Waarvoor wil je een event organiseren?' in block and 'Verzoek indienen' in block
     assert 'Een moderator bekijkt je verzoek. Je krijgt een melding van de uitkomst.' in block
-    assert 'Nieuw event' not in _get(client, '/e').split('id="eventcode"')[0].split('id="inhoud"')[1]
+    assert 'Nieuw event' not in _get(client, '/events').split('id="eventcode"')[0].split('id="inhoud"')[1]
     # Errors per field: empty and too long, with aria in the HTML.
     for text, message in (('   ', 'Schrijf waarvoor je een event wilt organiseren.'), ('x' * 501, 'Gebruik hoogstens 500 tekens.')):
         resp = _send(client, text)
-        assert resp.status_code == 303 and resp.location.endswith('/e#organiseren')
-        block = _block(_get(client, '/e'))
+        assert resp.status_code == 303 and resp.location.endswith('/events#organiseren')
+        block = _block(_get(client, '/events'))
         assert message in block and 'aria-invalid="true"' in block
         assert 'aria-describedby="organiseTextError organiseHint"' in block and 'id="organiseTextError"' in block
     assert _requests(member) == []
@@ -135,7 +135,7 @@ def test_send_change_withdraw_and_send_again(app, make_user, on):
     text = f'Een avond over de VN {_uid()}.'
     resp = _send(client, text)
     assert resp.status_code == 303
-    block = _block(_get(client, '/e'))
+    block = _block(_get(client, '/events'))
     assert f'Je verzoek is ingediend op {datetime.utcnow().day}' in block and 'Een moderator bekijkt het.' in block
     assert 'Jouw verzoek' in block and text in block and 'Verzoek wijzigen' in block and 'Verzoek intrekken' in block
     assert 'name="text"' not in block
@@ -143,24 +143,24 @@ def test_send_change_withdraw_and_send_again(app, make_user, on):
     _send(client, 'Nog een.')
     assert [r.status for r in _requests(member)] == ['open']
     # Change: the field filled in, without JavaScript.
-    page = _get(client, '/e/verzoek/wijzigen')
+    page = _get(client, '/events/verzoek/wijzigen')
     assert f'>{text}</textarea>' in page
-    _req(client, 'POST', '/e/verzoek/wijzigen', data={'text': ''})
-    page = _get(client, '/e/verzoek/wijzigen')
+    _req(client, 'POST', '/events/verzoek/wijzigen', data={'text': ''})
+    page = _get(client, '/events/verzoek/wijzigen')
     assert 'aria-invalid="true"' in page and 'Schrijf waarvoor je een event wilt organiseren.' in page
-    _req(client, 'POST', '/e/verzoek/wijzigen', data={'text': 'Gewijzigd.'})
+    _req(client, 'POST', '/events/verzoek/wijzigen', data={'text': 'Gewijzigd.'})
     assert [r.text for r in _requests(member)] == ['Gewijzigd.']
     # Withdraw: first a confirmation, then the empty field again.
-    page = _get(client, '/e/verzoek/intrekken')
+    page = _get(client, '/events/verzoek/intrekken')
     assert 'Wil je je verzoek intrekken?' in page and 'Annuleren' in page and 'Gewijzigd.' in page
     assert [r.status for r in _requests(member)] == ['open']
-    resp = _req(client, 'POST', '/e/verzoek/intrekken')
+    resp = _req(client, 'POST', '/events/verzoek/intrekken')
     assert resp.status_code == 303 and [r.status for r in _requests(member)] == ['withdrawn']
-    block = _block(_get(client, '/e'))
+    block = _block(_get(client, '/events'))
     assert 'Verzoek indienen' in block and 'Gewijzigd.' not in block
     # Without an open request change and withdraw lead back to the page.
-    assert _req(client, 'GET', '/e/verzoek/wijzigen').location.endswith('/e#organiseren')
-    assert _req(client, 'GET', '/e/verzoek/intrekken').location.endswith('/e#organiseren')
+    assert _req(client, 'GET', '/events/verzoek/wijzigen').location.endswith('/events#organiseren')
+    assert _req(client, 'GET', '/events/verzoek/intrekken').location.endswith('/events#organiseren')
 
 
 def test_who_has_the_right_cannot_request(app, make_user, on):
@@ -194,12 +194,12 @@ def test_allow_gives_the_right_and_notifies_in_the_users_language(app, make_user
     assert _requests(member)[0].status == 'granted'
     row = Notification.query.filter_by(user_id=member.id, category='organiseren_ja').one()
     text, url = notifications.notification_line(row, user.lang)
-    assert text == 'Deine Anfrage wurde angenommen: Du darfst jetzt Veranstaltungen organisieren.' and url.endswith('/e')
+    assert text == 'Deine Anfrage wurde angenommen: Du darfst jetzt Veranstaltungen organisieren.' and url.endswith('/events')
     with app.test_request_context():
         assert notifications.email_for(user, row)[0] == 'Du darfst Veranstaltungen organisieren'
     assert ModerationAction.query.filter_by(target_type='user', target_id=member.id, action='allow_request').count() == 1
     # The page now shows the button and no request block.
-    page = _get(_client(app, user), '/e')
+    page = _get(_client(app, user), '/events')
     assert 'href="/events/nieuw"' in page and 'Zelf een event organiseren?' not in page
     # A second decision on the same request is refused.
     _req(_client(app, moderator), 'POST', f'/moderator/verzoeken/{req.id}', data={'action': 'reject'})
@@ -226,11 +226,11 @@ def test_reject_with_a_reason_and_send_again(app, make_user, on):
     assert notifications.notification_line(row, 'nl')[0] == \
         'Je verzoek om events te organiseren is afgewezen. Reden: Eerst meer bijdragen.'
     assert ModerationAction.query.filter_by(target_type='user', target_id=member.id, action='reject_request').count() == 1
-    block = _block(_get(client, '/e'))
+    block = _block(_get(client, '/events'))
     assert 'Je verzoek is afgewezen. Reden: Eerst meer bijdragen.' in block and 'Verzoek indienen' in block
     _send(client, 'Een tweede verzoek.')
     assert [r.status for r in _requests(member)] == ['rejected', 'open']
-    assert 'Een tweede verzoek.' in _block(_get(client, '/e'))
+    assert 'Een tweede verzoek.' in _block(_get(client, '/events'))
 
 
 def test_give_and_take_away_on_the_user_page(app, make_user, on):
@@ -309,7 +309,7 @@ def test_the_list_of_events(app, make_user, on):
     assert table.index(newer.name) < table.index(shared.name)   # newest first
     row = table.split(shared.name)[1].split('</tr>')[0]
     assert f'href="/moderator/gebruiker/{organiser.id}"' in row and '<td>Ja</td>' in row and '<td>1</td>' in row
-    assert f'href="/e/{shared.code}"' in table
+    assert f'href="/{shared.code}"' in table
 
 
 def _as(app, uid):
@@ -318,7 +318,7 @@ def _as(app, uid):
 
 def test_a_fixed_number_of_queries(app, make_user, on):
     """/moderator/verzoeken and /moderator/events with one and with three more
-    rows, and /e for an organiser with one and with three of their own events,
+    rows, and /events for an organiser with one and with three of their own events,
     and for a member with an open request: the same number of queries."""
     moderator_id = make_user('moderator').id
     organiser_id = make_user(organise=True).id
@@ -333,7 +333,7 @@ def test_a_fixed_number_of_queries(app, make_user, on):
             _issue_in(_event(organiser), organiser)
         for name, uid, path in (('requests', moderator_id, '/moderator/verzoeken'),
                                 ('events', moderator_id, '/moderator/events'),
-                                ('page', organiser_id, '/e'), ('page with request', asker_id, '/e')):
+                                ('page', organiser_id, '/events'), ('page with request', asker_id, '/events')):
             _queries(_as(app, uid), path)    # warm
             counts[(name, n)] = _queries(_as(app, uid), path)
     for name in ('requests', 'events', 'page', 'page with request'):
@@ -354,7 +354,7 @@ def test_the_menu_item_and_the_lines_only_with_events_on(app, make_user, monkeyp
     monkeypatch.setitem(app.config, 'EVENTS', switch)
     page = _get(_client(app, make_user()), '/faq')
     menu = page.split('id="avatarDropdown"')[1].split('</div>')[0]
-    assert ('href="/e" class="gu-header__dropdown-item">Events</a>' in menu) is switch
+    assert ('href="/events" class="gu-header__dropdown-item">Events</a>' in menu) is switch
     if switch:
         assert menu.index('Profiel') < menu.index('>Events<') < menu.index('Uitloggen')
     for path in ('/login', '/aanmelden'):
@@ -362,7 +362,7 @@ def test_the_menu_item_and_the_lines_only_with_events_on(app, make_user, monkeyp
         assert ('Ben je bij een event?' in page and 'Vul je eventcode in.' in page) is switch
         if switch:
             line = page.split('Ben je bij een event?')[1].split('</p>')[0]
-            assert '<a href="/e">Vul je eventcode in.</a>' in line
+            assert '<a href="/events">Vul je eventcode in.</a>' in line
             assert page.split('Ben je bij een event?')[0].rsplit('<p', 1)[1].startswith(' class="gu-auth__footer"')
 
 
@@ -371,16 +371,16 @@ def test_back_to_the_event_after_logging_in(app, make_user, on):
     event = _event(organiser)
     issue = _issue_in(event, organiser)
     visitor = _client(app)
-    for path in (f'/e/{event.code}', f'/vraagstuk/{issue.id}'):
+    for path in (f'/{event.code}', f'/vraagstuk/{issue.id}'):
         page = _get(visitor, path)
         assert f'href="/login?next={path}"' in page, path
     assert 'href="/login?next=' not in _get(_client(app), '/faq')
     member = make_user()
     client = _client(app)
-    page = _get(client, f'/login?next=/e/{event.code}')
-    assert f'href="/aanmelden?next=/e/{event.code}"' in page
-    resp = _req(client, 'POST', f'/login?next=/e/{event.code}', data={'email': member.email, 'password': 'Sterk1!ww'})
-    assert resp.status_code == 302 and resp.location.endswith(f'/e/{event.code}')
+    page = _get(client, f'/login?next=/{event.code}')
+    assert f'href="/aanmelden?next=/{event.code}"' in page
+    resp = _req(client, 'POST', f'/login?next=/{event.code}', data={'email': member.email, 'password': 'Sterk1!ww'})
+    assert resp.status_code == 302 and resp.location.endswith(f'/{event.code}')
     # Only internal paths.
     client = _client(app)
     resp = _req(client, 'POST', '/login?next=https://example.org/x', data={'email': member.email, 'password': 'Sterk1!ww'})
@@ -391,7 +391,7 @@ def test_back_to_the_event_after_confirming_and_choosing_a_username(app, db, mak
     from app.utils import _make_verify_token
     organiser = make_user(organise=True)
     event = _event(organiser)
-    target = f'/e/{event.code}'
+    target = f'/{event.code}'
     # Signing up from the event: the path is kept and goes into the confirmation link.
     client = _client(app)
     _get(client, f'/aanmelden?next={target}')
@@ -416,7 +416,7 @@ def test_back_to_the_event_after_confirming_and_choosing_a_username(app, db, mak
 
 def test_nothing_is_kept_with_events_off(app, make_user):
     client = _client(app)
-    _get(client, '/aanmelden?next=/e/ABCDEFGH')
+    _get(client, '/aanmelden?next=/ABCDEFGH')
     with client.session_transaction() as sess:
         assert 'return_to' not in sess
 
@@ -424,8 +424,8 @@ def test_nothing_is_kept_with_events_off(app, make_user):
 # ── Recovery, FAQ, the result line, privacy ──────────────────────────────
 
 def test_an_unknown_code_shows_the_code_field(app, on):
-    page = _get(_client(app), '/e/ZZZZ2222', status=404)
-    assert 'Deze link werkt niet meer.' in page and 'Heb je een eventcode?' in page and 'href="/e"' in page
+    page = _get(_client(app), '/ZZZZ2222', status=404)
+    assert 'Deze link werkt niet meer.' in page and 'Heb je een eventcode?' in page and 'href="/events"' in page
     assert 'id="evCode"' in page
 
 
@@ -433,7 +433,7 @@ def test_the_faq_question(app, monkeypatch, on):
     page = _get(_client(app), '/faq')
     assert 'Hoe organiseer ik een event?' in page
     assert ('Daarvoor heb je toestemming van een moderator nodig. Dien een verzoek in op de pagina '
-            '<a href="/e">Events</a>; je krijgt een melding van de uitkomst.') in page
+            '<a href="/events">Events</a>; je krijgt een melding van de uitkomst.') in page
     monkeypatch.setitem(app.config, 'EVENTS', False)
     assert 'Hoe organiseer ik een event?' not in _get(_client(app), '/faq')
 
@@ -493,7 +493,7 @@ def test_anonymising_removes_the_requests(app, make_user, on):
 def test_with_events_off_nothing_of_this(app, make_user):
     member, moderator = make_user(), make_user('moderator')
     client = _client(app, member)
-    for path in ('/e/verzoek/wijzigen', '/e/verzoek/intrekken'):
+    for path in ('/events/verzoek/wijzigen', '/events/verzoek/intrekken'):
         assert _req(client, 'GET', path).status_code == 404
     assert _send(client, 'Graag.').status_code == 404
     mod = _client(app, moderator)
@@ -523,11 +523,11 @@ def pages_1g(app, make_user, lang):
     req = _requests(rejected)[0]
     _req(_client(app, moderator), 'POST', f'/moderator/verzoeken/{req.id}', data={'action': 'reject', 'reason': f'W{_uid()}'})
     visitor, mod = _client(app, None, lang), _client(app, moderator, lang)
-    return [(visitor, '/e', 200), (visitor, '/login', 200), (visitor, '/aanmelden', 200), (visitor, '/faq', 200),
-            (visitor, '/privacy', 200), (visitor, '/e/AAAAAAAA', 404),
-            (_client(app, organiser, lang), '/e', 200), (_client(app, asking, lang), '/e', 200),
-            (_client(app, asking, lang), '/e/verzoek/wijzigen', 200),
-            (_client(app, asking, lang), '/e/verzoek/intrekken', 200), (_client(app, rejected, lang), '/e', 200),
+    return [(visitor, '/events', 200), (visitor, '/login', 200), (visitor, '/aanmelden', 200), (visitor, '/faq', 200),
+            (visitor, '/privacy', 200), (visitor, '/AAAAAAAA', 404),
+            (_client(app, organiser, lang), '/events', 200), (_client(app, asking, lang), '/events', 200),
+            (_client(app, asking, lang), '/events/verzoek/wijzigen', 200),
+            (_client(app, asking, lang), '/events/verzoek/intrekken', 200), (_client(app, rejected, lang), '/events', 200),
             (mod, '/moderator/verzoeken', 200), (mod, '/moderator/events', 200), (mod, '/moderator', 200),
             (mod, f'/moderator/gebruiker/{asking.id}', 200)]
 
@@ -539,7 +539,7 @@ def test_name_and_note_carry_the_language_shown(app, make_user, on):
     from app import content_i18n
     organiser = make_user(organise=True)
     event = _event(organiser, name=f'Avond {_uid()}', note=f'Toelichting {_uid()}.')
-    page = _get(_client(app, organiser, 'en'), f'/e/{event.code}')
+    page = _get(_client(app, organiser, 'en'), f'/{event.code}')
     import re
     assert re.search(r'id="eventTitle" lang="nl"[^>]*>' + re.escape(event.name), page)
     before_note = page.split(event.note)[0]
@@ -547,9 +547,9 @@ def test_name_and_note_carry_the_language_shown(app, make_user, on):
     content_i18n.set_translation(event, 'name', 'en', f'Evening {_uid()}', is_machine=True)
     _db.session.commit()
     name_en = content_i18n.text_for(event, 'name', 'en')
-    page = _get(_client(app, organiser, 'en'), f'/e/{event.code}')
+    page = _get(_client(app, organiser, 'en'), f'/{event.code}')
     assert f'<h1 class="gu-eventpage__title" lang="en" data-mt-translation>{name_en}</h1>' in page
-    listing = _get(_client(app, organiser, 'en'), '/e')
+    listing = _get(_client(app, organiser, 'en'), '/events')
     assert f'<span lang="en">{name_en}</span>' in listing
     content_i18n.invalidate(event)
     _db.session.commit()

@@ -3,23 +3,27 @@ Events step 1c (docs/events.md, K3, K4, K5, K7, K13): making and managing an
 event. Only with EVENTS on; otherwise every route here is a 404.
 
 /events/nieuw              the form "New event"
-/e/<code>/instellingen     the event settings: the same form, filled in, and
-                           the issues of the event with Up and Down
-/e/<code>/volgorde         POST: move an issue one place up or down
+/events/<code>/instellingen   the event settings: the same form, filled in,
+                              and the issues of the event with Up and Down
+/events/<code>/volgorde       POST: move an issue one place up or down
 
 Step 1d (K2, K2b, K10):
-/e/<code>                  the event page, for everyone with the link
-/e?code=...                the field "Do you have an event code?"
-/e/<code>/qr.svg, qr.png   the QR code of the link (made here, no network)
-/e/<code>/nieuwe-link      a new code; the old link stops working
-/e/<code>/delen            POST: make public, not now, or no longer public (K10)
+/<code>                       the event page, for everyone with the link
+/events?code=...              the field "Do you have an event code?"
+/events/<code>/qr.svg, qr.png the QR code of the link (made here, no network)
+/events/<code>/nieuwe-link    a new code; the old link stops working
+/events/<code>/delen          POST: make public, not now, or no longer public (K10)
 
 Step 1g (K14, K15):
-/e                         the page Events: the event code, Your events, and
-                           without the right "Organise an event yourself?"
-/e/verzoek                 POST: a request for the right to organise events
-/e/verzoek/wijzigen        change the open request
-/e/verzoek/intrekken       withdraw it (with a confirmation first)
+/events                       the page Events: the event code, Your events, and
+                              without the right "Organise an event yourself?"
+/events/verzoek               POST: a request for the right to organise events
+/events/verzoek/wijzigen      change the open request
+/events/verzoek/intrekken     withdraw it (with a confirmation first)
+
+Step 1i (K2, K18): the event page is the bare code (/<code>, the converter
+eventcode of app/events.py; fixed addresses of the site always win), the
+rest is under /events. The old addresses with /e are gone, without redirect.
 """
 from datetime import timedelta
 
@@ -114,7 +118,7 @@ def _managed_event(code):
     return event
 
 
-@events_bp.route('/e/<code>/instellingen', methods=['GET', 'POST'])
+@events_bp.route('/events/<code>/instellingen', methods=['GET', 'POST'])
 @login_required
 def settings(code):
     event = _managed_event(code)
@@ -134,7 +138,7 @@ def settings(code):
     return _render(event, errors, data or _data_of(event))
 
 
-@events_bp.route('/e/<code>/volgorde', methods=['POST'])
+@events_bp.route('/events/<code>/volgorde', methods=['POST'])
 @login_required
 def order(code):
     event = _managed_event(code)
@@ -156,10 +160,11 @@ def _gone():
     # TRANSLATORS: shown for an event link or code that does not exist (any more).
     message = gettext('This link no longer works. Ask the organiser for the new link.')
     # Step 1g (K15, Nielsen: recover from an error): the field for an event code right away.
+    events.mark_noindex()
     return render_template('events/notice.html', message=message, code_form=True), 404
 
 
-@events_bp.route('/e/verlaten')
+@events_bp.route('/events/verlaten')
 def leave():
     """K9: "See the issues outside this event": the session forgets the
     current event (the access to its issues stays) and Have your say opens."""
@@ -167,7 +172,10 @@ def leave():
     return redirect(url_for('issues.index'))
 
 
-@events_bp.route('/e/<code>')
+@events_bp.route('/<eventcode:code>')
+# Step 1i: the rate limit of the field for a code also for unknown codes in the address (only misses count).
+@limiter.limit('10 per minute', key_func=real_client_ip, deduct_when=lambda resp: resp.status_code == 404,
+               exempt_when=lambda: not events.enabled())
 def page(code):
     from app import issue_lifecycle  # noqa: F401  (participants in the counts)
     from app.models import Issue
@@ -176,8 +184,8 @@ def page(code):
     event = events.by_code(code)
     if event is None:
         return _gone()
-    if event.code != code:
-        return redirect(url_for('events.page', code=event.code))
+    if event.code != code:   # step 1i: lower case, permanently to the address in upper case
+        return redirect(url_for('events.page', code=event.code), code=301)
     events.grant(event)
     if not events.is_shared(event):
         events.mark_noindex()
@@ -208,7 +216,7 @@ def page(code):
         invitation=events.invitation_text(event, lang) if manage else None, **labels)
 
 
-@events_bp.route('/e')
+@events_bp.route('/events')
 @limiter.limit('10 per minute', key_func=real_client_ip, exempt_when=lambda: 'code' not in request.args)
 def lookup():
     """Step 1g (K15): the page Events. With ?code= the field "Do you have an
@@ -240,7 +248,7 @@ def _request_error(code):
     return gettext('Use at most 500 characters.')
 
 
-@events_bp.route('/e/verzoek', methods=['POST'])
+@events_bp.route('/events/verzoek', methods=['POST'])
 @login_required
 def request_new():
     _require_csrf()
@@ -263,7 +271,7 @@ def _open_request_or_back():
     return req, (None if req is not None else redirect(url_for('events.lookup') + '#organiseren'))
 
 
-@events_bp.route('/e/verzoek/wijzigen', methods=['GET', 'POST'])
+@events_bp.route('/events/verzoek/wijzigen', methods=['GET', 'POST'])
 @login_required
 def request_edit():
     req, back = _open_request_or_back()
@@ -287,7 +295,7 @@ def request_edit():
                            text=(data or {}).get('text', req.text))
 
 
-@events_bp.route('/e/verzoek/intrekken', methods=['GET', 'POST'])
+@events_bp.route('/events/verzoek/intrekken', methods=['GET', 'POST'])
 @login_required
 def request_withdraw():
     req, back = _open_request_or_back()
@@ -312,17 +320,17 @@ def _qr(code, kind):
     return resp
 
 
-@events_bp.route('/e/<code>/qr.svg')
+@events_bp.route('/events/<code>/qr.svg')
 def qr_svg(code):
     return _qr(code, 'svg')
 
 
-@events_bp.route('/e/<code>/qr.png')
+@events_bp.route('/events/<code>/qr.png')
 def qr_png(code):
     return _qr(code, 'png')
 
 
-@events_bp.route('/e/<code>/nieuwe-link', methods=['GET', 'POST'])
+@events_bp.route('/events/<code>/nieuwe-link', methods=['GET', 'POST'])
 @login_required
 def new_link(code):
     event = _managed_event(code)
@@ -337,7 +345,7 @@ def new_link(code):
     return render_template('events/new_link.html', event=event)
 
 
-@events_bp.route('/e/<code>/delen', methods=['POST'])
+@events_bp.route('/events/<code>/delen', methods=['POST'])
 @login_required
 def share(code):
     """K10: "Make public", "Not now", or "No longer public"; only the organiser."""

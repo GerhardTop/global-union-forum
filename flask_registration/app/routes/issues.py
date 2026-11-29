@@ -146,7 +146,7 @@ def index():
         content_i18n.preload(loaded, 'name')
     else:
         loaded = []
-    # Events step 1g (K15): Your events and the event code are on the page Events (/e).
+    # Events step 1g (K15): Your events and the event code are on the page Events (/events).
     return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded)
 
 

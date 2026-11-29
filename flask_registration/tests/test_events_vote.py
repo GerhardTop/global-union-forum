@@ -45,7 +45,7 @@ def _voting(organiser, everyone=True):
 def _member(client_event, app, user):
     """A client for `user` that opened the link of the event (access, K2b)."""
     client = _client(app, user)
-    _req(client, 'GET', f'/e/{client_event.code}')
+    _req(client, 'GET', f'/{client_event.code}')
     return client
 
 
@@ -173,11 +173,11 @@ def test_voting_fixes_the_setting_once(app, db, make_user, on):
     assert event.everyone_votes_locked_at == start
     # The settings refuse a change now, also with a forged POST.
     client = _client(app, organiser)
-    page = _page(client, f'/e/{event.code}/instellingen')
+    page = _page(client, f'/events/{event.code}/instellingen')
     assert 'name="everyone_votes" value="1" checked disabled' in page and 'Vastgelegd sinds het stemmen begon.' in page
     data = _form(name=event.name)
     data.pop('everyone_votes')
-    _req(client, 'POST', f'/e/{event.code}/instellingen', data=data)
+    _req(client, 'POST', f'/events/{event.code}/instellingen', data=data)
     _db.session.expire_all()
     assert _db.session.get(type(event), event.id).everyone_votes is True
 

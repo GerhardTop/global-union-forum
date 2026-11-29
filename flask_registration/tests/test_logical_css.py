@@ -107,7 +107,9 @@ def test_the_css_of_events_step_1h_is_logical():
     with open(os.path.join(CSS_DIR, 'kit.css'), encoding='utf-8') as f:
         text = f.read()
     for selector in ('.gu-eventdays--event', '.gu-eventdays__add', '.gu-eventdays__tz', '.gu-eventform__between',
-                     '.gu-eventpage__local', '.gu-eventpage__emptybox', '.gu-eventpage__invitebox'):
+                     '.gu-eventpage__local', '.gu-eventpage__emptybox', '.gu-eventpage__invitebox',
+                     # Step 1i (K18): the block "Take part in this event".
+                     '.gu-eventpage__join', '.gu-eventpage__joinbtns'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

@@ -1,7 +1,7 @@
 {#
   Partial: events/_code_form.html (events step 1g, K15; docs/design/event-events.html).
   The block "Do you have an event code?" on the page Events and on the page
-  for an unknown code (Nielsen: recover from an error). GET to /e?code=.
+  for an unknown code (Nielsen: recover from an error). GET to /events?code=.
 #}
 <form method="GET" action="{{ url_for('events.lookup') }}" class="gu-events__card" id="eventcode">
   <label for="evCode" class="gu-events__codelabel">{{ _('Do you have an event code?') }}</label>

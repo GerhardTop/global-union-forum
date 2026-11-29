@@ -54,8 +54,8 @@ def test_the_invitation_line_by_line_in_dutch(app, make_user, on):
         'Zondag 13 december 2026, 10:00 tot 16:00 (tijd in Amsterdam)',
         'Forum, Groningen, en online', '',
         note.split('\n')[0], 'Neem een vriend mee.', '',
-        'Doe mee via deze link:', f'https://localhost/e/{event.code}', '',
-        f'Of ga naar localhost/e en vul de eventcode in: {event.code}', '',
+        'Doe mee via deze link:', f'https://localhost/{event.code}', '',
+        f'Of ga naar localhost/events en vul de eventcode in: {event.code}', '',
         'Heb je nog geen account? Maak er een aan via de link. Dat duurt een paar minuten.', '',
         f'Organisator: {organiser.public_name}']
     assert not any(d in '\n'.join(lines) for d in DASHES)
@@ -70,8 +70,8 @@ def test_the_invitation_in_english_without_a_note(app, make_user, on):
         f'Invitation: {event.name}', '',
         'Saturday 12 December 2026, 19:00 to 22:00 (time in New York)',
         'online', '',
-        'Join via this link:', f'https://localhost/e/{event.code}', '',
-        f'Or go to localhost/e and enter the event code: {event.code}', '',
+        'Join via this link:', f'https://localhost/{event.code}', '',
+        f'Or go to localhost/events and enter the event code: {event.code}', '',
         'No account yet? Create one via the link. It takes a few minutes.', '',
         f'Organiser: {organiser.public_name}']
     assert not any(d in text for d in DASHES) and '!' not in text
@@ -90,7 +90,7 @@ def test_the_button_and_the_details_only_for_whoever_sees_the_strip(app, make_us
     organiser, moderator, member = make_user(organise=True), make_user('moderator'), make_user()
     event = _event(organiser, name=f'Avond {_uid()}')
     for user in (organiser, moderator):
-        page = _get(_client(app, user), f'/e/{event.code}')
+        page = _get(_client(app, user), f'/{event.code}')
         strip = page.split('id="organiserStrip"')[1].split('</section>')[0]
         button = strip.split('id="copyInvite"')[1].split('</button>')[0]
         assert 'hidden' in button and 'data-copied="Uitnodiging gekopieerd"' in button
@@ -109,7 +109,7 @@ def test_the_button_and_the_details_only_for_whoever_sees_the_strip(app, make_us
         assert order == sorted(order)
         assert 'navigator.clipboard.writeText(inviteText.value)' in page
     for user in (member, None):
-        page = _get(_client(app, user), f'/e/{event.code}')
+        page = _get(_client(app, user), f'/{event.code}')
         assert 'copyInvite' not in page and 'inviteText' not in page and 'Uitnodiging' not in page
 
 
@@ -119,7 +119,7 @@ def test_the_empty_list_in_three_states(app, make_user, on):
     organiser, member = make_user(organise=True), make_user()
     event = _event(organiser)
     box_of = lambda page: page.split('<div class="gu-eventpage__emptybox">')[1].split('</div>')[0]  # noqa: E731
-    page = _get(_client(app, organiser), f'/e/{event.code}')
+    page = _get(_client(app, organiser), f'/{event.code}')
     assert '<span class="gu-eventpage__count">0</span>' in page
     box = box_of(page)
     assert '<p class="gu-eventpage__emptytitle">Er zijn nog geen vraagstukken bij dit event.</p>' in box
@@ -127,16 +127,16 @@ def test_the_empty_list_in_three_states(app, make_user, on):
     assert f'<a href="/vraagstuk/nieuw?event={event.code}" class="gu-btn gu-btn--primary">' in box \
         or f'href="/gesprekken/nieuw?event={event.code}" class="gu-btn gu-btn--primary">' in box
     assert '+</span> Nieuw vraagstuk bij dit event</a>' in box
-    box = box_of(_get(_client(app, member), f'/e/{event.code}'))
+    box = box_of(_get(_client(app, member), f'/{event.code}'))
     assert ('De organisator voegt de vraagstukken nog toe. Kom later terug via de link of de eventcode.') in box
     assert 'gu-btn' not in box
     event.open_for_issues = True
     _db.session.commit()
-    box = box_of(_get(_client(app, member), f'/e/{event.code}'))
+    box = box_of(_get(_client(app, member), f'/{event.code}'))
     assert 'Voeg het eerste vraagstuk toe.' in box and 'Nieuw vraagstuk bij dit event' in box
     assert 'There are no issues' not in page and 'Er zijn nog geen vraagstukken voor dit event' not in page
     _issue_in(event, organiser)
-    assert 'gu-eventpage__emptybox' not in _get(_client(app, member), f'/e/{event.code}')
+    assert 'gu-eventpage__emptybox' not in _get(_client(app, member), f'/{event.code}')
 
 
 # ── No bar on the event page (K9) ────────────────────────────────────────
@@ -146,11 +146,11 @@ def test_no_bar_on_the_event_page_but_on_the_issue(app, make_user, on):
     event = _event(organiser)
     issue = _issue_in(event, organiser)
     client = _client(app, organiser)
-    page = _get(client, f'/e/{event.code}')
+    page = _get(client, f'/{event.code}')
     assert 'class="gu-eventbar"' not in page and 'Je bent bij:' not in page
     # The session remembers the event: the bar on the issue, and Have your say points to the event.
     cockpit = _get(client, f'/vraagstuk/{issue.id}')
-    assert 'class="gu-eventbar"' in cockpit and f'<a href="/e/{event.code}">Terug naar het event</a>' in cockpit
+    assert 'class="gu-eventbar"' in cockpit and f'<a href="/{event.code}">Terug naar het event</a>' in cockpit
 
 
 # ── Make public (K10) ────────────────────────────────────────────────────
@@ -162,20 +162,20 @@ def test_make_public_in_the_card_the_settings_and_the_messages(app, make_user, o
     event.days[0].ends_at = datetime.utcnow() - timedelta(days=3)
     _issue_in(event, organiser)
     client = _client(app, organiser)
-    card = _get(client, f'/e/{event.code}').split('id="shareTitle"')[1].split('</section>')[0]
+    card = _get(client, f'/{event.code}').split('id="shareTitle"')[1].split('</section>')[0]
     assert 'Wil je de vraagstukken publiek toegankelijk maken in het Global Union forum?' in card
     assert '>Publiek maken</button>' in card and '>Nu niet</button>' in card
     assert 'Delen' not in card and 'gedeeld' not in card
-    resp = _req(client, 'POST', f'/e/{event.code}/delen', data={'action': 'share'})
+    resp = _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'share'})
     page = _get(client, resp.location)
     assert 'De vraagstukken zijn nu publiek toegankelijk.' in page
     assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in page
     beheer = _get(_client(app, make_user('moderator')), '/moderator/events')
     assert '<th scope="col">Publiek</th>' in beheer and 'Gedeeld' not in beheer
-    resp = _req(client, 'POST', f'/e/{event.code}/delen', data={'action': 'unshare', 'back': 'settings'})
+    resp = _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'unshare', 'back': 'settings'})
     page = _get(client, resp.location)
     assert 'Het event is weer alleen zichtbaar voor de deelnemers.' in page and '>Publiek maken</button>' in page
-    _req(client, 'POST', f'/e/{event.code}/delen', data={'action': 'share'})
+    _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'share'})
     overview = _get(_client(app), '/gesprekken')
     assert ('Vraagstukken voor iedereen en vraagstukken van publieke events, elk als eigen regel. Vraagstukken van '
             'events die niet publiek zijn, staan hier niet.') in overview
@@ -196,7 +196,7 @@ def test_the_event_page_with_the_invitation_has_a_fixed_number_of_queries(app, m
             issue = _issue_in(event, organiser)
             _db.session.add(IssueProposal(issue_id=issue.id, statement=f'S{_uid()}', created_by_id=make_user().id))
         _db.session.commit()
-        counts.append(_queries(_client(app, organiser), f'/e/{event.code}'))
+        counts.append(_queries(_client(app, organiser), f'/{event.code}'))
     assert counts[0] == counts[1], counts
 
 
@@ -205,7 +205,7 @@ def test_the_event_page_with_the_invitation_has_a_fixed_number_of_queries(app, m
 def test_with_events_off_nothing_of_step_1h(app, make_user, monkeypatch):
     monkeypatch.setitem(app.config, 'EVENTS', False)
     user = make_user()
-    assert _req(_client(app, user), 'GET', '/e').status_code == 404
+    assert _req(_client(app, user), 'GET', '/events').status_code == 404
     for path in ('/', '/gesprekken', '/faq'):
         page = _get(_client(app, user), path)
         for text in ('Publiek maken', 'publiek toegankelijk', 'Uitnodiging kopiëren', 'tijd in Amsterdam',

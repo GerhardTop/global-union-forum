@@ -371,27 +371,33 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
     db.session.commit()
     content = _content(db)
     client = _client(app, organiser, lang)
-    pages = ['/events/nieuw', f'/e/{event.code}', f'/e/{event.code}/instellingen', f'/e/{event.code}/nieuwe-link',
+    pages = ['/events/nieuw', f'/{event.code}', f'/events/{event.code}/instellingen', f'/events/{event.code}/nieuwe-link',
              '/gesprekken', f'/gesprekken/nieuw?event={event.code}', f'/vraagstuk/{issue.id}']
     found = {}
     for path in pages:
         resp = _req(client, 'GET', path)
         assert resp.status_code == 200, (lang, path, resp.status_code)
         page = resp.get_data(as_text=True)
-        if path == f'/e/{event.code}':
+        if path == f'/{event.code}':
             assert 'shareTitle' in page and 'organiserStrip' in page   # the card and the strip are checked too
         if path == f'/vraagstuk/{issue.id}':
             assert 'class="gu-eventbar"' in page   # step 1e: the bar is checked too (step 1h: not on the event page)
-        if path == f'/e/{event.code}':
+        if path == f'/{event.code}':
             assert 'id="inviteText"' in page and 'id="eventLocal"' in page   # step 1h: the invitation and "At yours" too
         for text in _interface_texts(page, content):
             if WORD.search(text):
                 found.setdefault(path, []).append(text)
-    gone = _req(_client(app, None, lang), 'GET', '/e/AAAAAAAA')
+    # Step 1i (K18): the event page for a visitor without an account, with "Take part in this event".
+    visitor = _req(_client(app, None, lang), 'GET', f'/{event.code}')
+    assert visitor.status_code == 200 and 'joinTitle' in visitor.get_data(as_text=True)
+    for text in _interface_texts(visitor.get_data(as_text=True), content):
+        if WORD.search(text):
+            found.setdefault(f'/{event.code} (visitor)', []).append(text)
+    gone = _req(_client(app, None, lang), 'GET', '/AAAAAAAA')
     assert gone.status_code == 404
     for text in _interface_texts(gone.get_data(as_text=True), content):
         if WORD.search(text):
-            found.setdefault('/e/AAAAAAAA', []).append(text)
+            found.setdefault('/AAAAAAAA', []).append(text)
     assert found == {}, found
 
 
