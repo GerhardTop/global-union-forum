@@ -20,7 +20,7 @@
     <h2 class="gu-faq__themetitle" id="faq-thema-{{ t }}">{{ theme }}</h2>
     <div class="gu-faq__list">
       {% for question, answer in questions %}
-      <details class="gu-faq__item" id="faq-{{ t }}-{{ loop.index }}">
+      <details class="gu-faq__item" id="{{ (anchors or {}).get(question) or 'faq-%d-%d' | format(t, loop.index) }}">
         <summary class="gu-faq__question">{{ question }}</summary>
         <div class="gu-faq__answer"><p>{{ answer }}</p></div>
       </details>
@@ -31,7 +31,7 @@
 
 </div>
 <script nonce="{{ csp_nonce() }}">
-  /* A link to one question (/faq#faq-3-5, from the profile) opens it.
+  /* A link to one question (/faq#faq-3-5, from the profile; with events /faq#stemrecht) opens it.
      Without JavaScript the link only scrolls there. */
   (function () {
     function openFromHash() {

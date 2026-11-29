@@ -1052,6 +1052,10 @@ class Event(db.Model):
     created_at               = db.Column(db.DateTime, default=datetime.utcnow)
     lang                     = db.Column(db.String(5), nullable=True)
     archived_at              = db.Column(db.DateTime, nullable=True)
+    # Step 1h (K16): the time zone of the event (an IANA name). The days are
+    # entered in it and stored in UTC.
+    timezone                 = db.Column(db.String(64), nullable=False, default='Europe/Amsterdam',
+                                         server_default='Europe/Amsterdam')
 
     created_by = db.relationship('User', foreign_keys=[created_by_id])
     days       = db.relationship('EventDay', lazy=True, order_by='EventDay.starts_at',

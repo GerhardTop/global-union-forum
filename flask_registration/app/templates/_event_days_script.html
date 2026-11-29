@@ -23,7 +23,9 @@
         next.setDate(next.getDate() + 1);
         row.querySelector('input[name="event_day"]').value = next.toISOString().slice(0, 10);
       }
-      days.appendChild(row);
+      // Events step 1h: in the event form "Add a day" is the last item of the list.
+      var addRow = addDay.closest('.gu-eventdays__addrow');
+      if (addRow && addRow.parentNode === days) days.insertBefore(row, addRow); else days.appendChild(row);
       sync();
       return row;
     }

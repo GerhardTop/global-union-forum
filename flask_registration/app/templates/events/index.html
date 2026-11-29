@@ -36,11 +36,11 @@
       <h2 class="gu-events__h2" id="yourEvents">{{ _('Your events') }}</h2>
       <ul class="gu-yourevents__list">
         {% for ev, organiser, was_there, st, n_issues in your_events %}
-        {% set first = ev.days[0].starts_at | local if ev.days else none %}
+        {% set first = event_when_short(ev) %}
         {% set place = event_where(ev) %}
         <li class="gu-yourevents__item">
           <div class="gu-yourevents__body">
-            <p class="gu-yourevents__eyebrow">{{ _('Event') }}{% if first %} · {{ first | datetimeformat('d MMM y HH:mm') }}{% endif %}{% if place %}{{ ', ' if first else ' · ' }}{{ place }}{% endif %}</p>
+            <p class="gu-yourevents__eyebrow">{{ _('Event') }}{% if first %} · {{ first }}{% endif %}{% if place %}{{ ', ' if first else ' · ' }}{{ place }}{% endif %}</p>
             <span class="gu-yourevents__name">{{ mt_inline(ev, 'name') }}</span>
             <span class="gu-yourevents__meta">
               {% if organiser %}<span class="gu-yourevents__pill">{{ _('Organiser') }}</span>{% endif %}

@@ -6,12 +6,39 @@
   the remove buttons.
   Use: {% from '_event_days.html' import event_days with context %}
        {{ event_days(fd, errs, event_days_max) }}
+  Events step 1h (K16, artboard 4): with timezones (the form "New event"
+  and the settings) the field "Time zone" under the hint, the rows in a
+  grid (gu-eventdays--event) and "Add a day" under the field "to". Without
+  it (the issue form with EVENTS off) everything stays as it was.
 #}
-{% macro event_days(fd, errs, event_days_max) %}
+{% macro event_days(fd, errs, event_days_max, timezones=none, tz_hint=false) %}
           <span class="gu-newissue__label">{{ _('Days') }}</span>
+          {%- if timezones %}
+          {# TRANSLATORS: hint under "Days" in the event form; the times are in the time zone chosen below. #}
+          <p class="gu-composer__hint">{{ _('Per day the times the platform is open.') }}</p>
+          <div class="gu-forum__newfield gu-eventdays__tz">
+            {# TRANSLATORS: label of the list of time zones in the event form. #}
+            <label for="evTz">{{ _('Time zone') }}</label>
+            {% set tz_error = errs.get('timezone') %}
+            {% set described = ('evTzHint ' if tz_hint else '') ~ ('evTzError' if tz_error else '') %}
+            <select id="evTz" name="timezone" class="gu-input gu-eventdays__tzselect{% if tz_error %} gu-input--error{% endif %}"{% if described.strip() %} aria-describedby="{{ described.strip() }}"{% endif %}{% if tz_error %} aria-invalid="true"{% endif %}{% if tz_hint and not fd.get('timezone') %} data-browser="1"{% endif %}>
+              {% set chosen = fd.get('timezone') or default_timezone %}
+              {% for name, label in timezones %}
+              <option value="{{ name }}"{% if name == chosen %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            {% if tz_hint %}
+            {# TRANSLATORS: hint under the time zone in the form "New event"; a small script picks the time zone of the browser. #}
+            <p class="gu-composer__hint" id="evTzHint">{{ _('The time zone is filled in from the setting of your browser. You can change it.') }}</p>
+            {% endif %}
+            {# TRANSLATORS: error under the time zone in the event form. #}
+            {% if tz_error %}<p class="gu-join__formError" id="evTzError">{{ _('Choose a time zone from the list.') }}</p>{% endif %}
+          </div>
+          {%- else %}
           <p class="gu-composer__hint">{{ _('Per day the times the platform is open, in Dutch time.') }}</p>
+          {%- endif %}
           {% set day_dates = fd.get('event_day') or [''] %}
-          <ol class="gu-eventdays" id="eventDays">
+          <ol class="gu-eventdays{% if timezones %} gu-eventdays--event{% endif %}" id="eventDays">
             {% for d in day_dates %}
             <li class="gu-eventdays__row">
               <label><span>{{ _('Date') }}</span><input type="date" name="event_day" class="gu-input" value="{{ d }}"></label>
@@ -20,8 +47,13 @@
               <button type="button" class="gu-iconbtn gu-eventdays__remove" title="{{ _('Remove this day') }}" aria-label="{{ _('Remove this day') }}" hidden>&times;</button>
             </li>
             {% endfor %}
+          {%- if timezones %}
+            <li class="gu-eventdays__addrow"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm gu-eventdays__add" id="addEventDay" hidden data-max="{{ event_days_max }}"><span aria-hidden="true">+</span> {{ _('Add a day') }}</button></li>
+          </ol>
+          {%- else %}
           </ol>
           <button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="addEventDay" hidden data-max="{{ event_days_max }}"><span aria-hidden="true">+</span> {{ _('Add a day') }}</button>
+          {%- endif %}
           {% if errs.get('event_days') == 'missing' %}<p class="gu-join__formError">{{ _('Enter at least one day.') }}</p>
           {% elif errs.get('event_days') %}<p class="gu-join__formError">{{ _('Each day needs a date, and the end time after the start time.') }}</p>{% endif %}
 {% endmacro %}

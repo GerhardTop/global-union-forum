@@ -97,14 +97,20 @@ def test_new_event_form_follows_the_artboard(app, make_user, on):
     page = page[page.index('<main'):]
     marks = ['Denk mee', 'Nieuw event', 'Een event is een bijeenkomst op vaste dagen en tijden',
              'Naam van het event', 'Toelichting', 'Waar vindt het event plaats?', 'Op een locatie',
-             'Op een locatie en online', 'Locatie', 'Link naar het videogesprek of de livestream', 'Dagen',
-             'Online bijdragen open tussen de eerste en laatste dag', 'Deelnemers mogen vraagstukken toevoegen',
-             'Stemrecht', 'Iedereen mag stemmen', 'Zichtbaarheid',
-             'Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de QR-code.',
-             'Na het opslaan krijg je een eigen link naar het event en een QR-code', 'Event maken']
+             'Op een locatie en online', 'Locatie', 'Dagen', 'Per dag de tijden dat het platform open is.',
+             'Tijdzone', 'Nederland (Amsterdam)',
+             'De tijdzone is ingevuld op basis van de instelling van je browser. Je kunt deze wijzigen.',
+             'Dag toevoegen',
+             'Het platform blijft open tussen de eerste en de laatste dag, zodat deelnemers online kunnen doorgaan.',
+             'Deelnemers mogen vraagstukken toevoegen', 'Stemrecht', 'Iedereen mag stemmen', 'Zichtbaarheid',
+             'Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de '
+             'QR-code. Die verschijnen zodra je het event maakt.',
+             'Na afloop van het event kun je kiezen of je de vraagstukken publiek toegankelijk wilt maken in het '
+             'Global Union forum.', 'Annuleren', 'Event maken']
     found = [page.index(m) for m in marks]
     assert found == sorted(found)
-    assert '(na 3 kwaliteitsbijdragen)' in page
+    # Step 1h: no link to the video call any more (K13).
+    assert 'name="online_url"' not in page and 'videogesprek' not in page
     # Defaults: everyone may vote on, participants may add issues off.
     assert 'name="everyone_votes" value="1" checked' in page
     assert 'name="open_for_issues" value="1">' in page
@@ -114,14 +120,17 @@ def test_new_event_form_follows_the_artboard(app, make_user, on):
 def test_making_a_valid_event(app, make_user, on, scheduled):
     user = make_user(organise=True)
     data = _form(format='hybrid', online_url='https://meet.example.org/abc', note='Een avond.', open_for_issues='1',
-                 event_day=['2027-01-15', '2027-01-16'], event_from=['19:00', '10:00'], event_to=['22:00', '12:00'])
+                 online_between='1', event_day=['2027-01-15', '2027-01-16'], event_from=['19:00', '10:00'],
+                 event_to=['22:00', '12:00'])
     resp = _req(_client(app, user), 'POST', '/events/nieuw', data=data)
     event = Event.query.filter_by(name=data['name']).one()
     assert resp.status_code == 303 and resp.location.endswith(f'/e/{event.code}')   # step 1d: the event page
     assert len(event.code) == 8 and set(event.code) <= set(events.CODE_ALPHABET)
     assert (event.lang, event.created_by_id, event.format) == ('nl', user.id, 'hybrid')
-    assert (event.location, event.online_url, event.note) == ('Forum, Groningen', 'https://meet.example.org/abc', 'Een avond.')
-    assert event.everyone_votes is True and event.open_for_issues is True and event.online_between is False
+    # Step 1h (K13): a link to the video call is no longer read; the time zone is Amsterdam by default.
+    assert (event.location, event.online_url, event.note) == ('Forum, Groningen', None, 'Een avond.')
+    assert event.timezone == 'Europe/Amsterdam'
+    assert event.everyone_votes is True and event.open_for_issues is True and event.online_between is True
     assert len(event.days) == 2 and event.shared_at is None
     assert event in scheduled
 
@@ -144,8 +153,8 @@ def test_codes_not_labels_and_the_unused_field_is_empty(app, make_user, on):
     ({'event_day': ''}, 'Vul minstens één dag in.'),
     ({'location': ''}, 'Vul de locatie in, van hoogstens 200 tekens.'),
     ({'format': 'hybrid', 'location': ''}, 'Vul de locatie in, van hoogstens 200 tekens.'),
-    ({'format': 'online', 'online_url': 'ftp://x.example.org'}, 'Vul een link in die begint met http:// of https://.'),
-    ({'format': 'online', 'online_url': 'meet.example.org'}, 'Vul een link in die begint met http:// of https://.'),
+    ({'timezone': 'Mars/Olympus'}, 'Kies een tijdzone uit de lijst.'),
+    ({'timezone': 'US/Eastern'}, 'Kies een tijdzone uit de lijst.'),
     ({'format': 'zaal'}, 'Kies waar het event plaatsvindt.'),
 ])
 def test_errors_per_field_keep_what_was_filled_in(app, make_user, on, over, message):

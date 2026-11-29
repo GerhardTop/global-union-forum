@@ -226,6 +226,58 @@ def test_the_pages_of_events_step_1g(app, db, make_user, monkeypatch, lang):
     assert found == {}, _report(found)
 
 
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_pages_of_events_step_1h(app, db, make_user, monkeypatch, lang):
+    """Events step 1h with EVENTS on: the form "New event" (with the time
+    zone, also after an error), the settings, and the event page without
+    issues as organiser (the strip with the invitation, "At yours") and as a
+    participant with and without "Participants may add issues"."""
+    from tests.test_events_manage import _event
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    organiser, member = make_user(organise=True), make_user()
+    event = _event(organiser, format='hybrid', timezone='America/New_York')
+    open_event = _event(organiser, format='online', location='', open_for_issues='1')
+    db.session.commit()
+    org = _client(app, organiser, lang)
+    _req(org, 'POST', '/events/nieuw', data={'name': 'x', 'format': 'location', 'location': 'y',
+                                              'timezone': 'Mars/Olympus', 'event_day': '2027-01-15'})
+    found = {}
+    pages = [(org, '/events/nieuw'), (org, '/events/nieuw'), (org, f'/e/{event.code}/instellingen'),
+             (org, f'/e/{event.code}'), (_client(app, member, lang), f'/e/{event.code}'),
+             (_client(app, member, lang), f'/e/{open_event.code}'), (_client(app, None, lang), f'/e/{event.code}')]
+    for n, (client, path) in enumerate(pages):
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == 200, (lang, path, resp.status_code)
+        page = resp.get_data(as_text=True)
+        if n == 0:
+            assert 'aria-invalid="true"' in page and 'evTzError' in page   # the error page is checked too
+        for problem in problems(page):
+            found.setdefault(f'{n} {path}', []).append(problem)
+    assert found == {}, _report(found)
+
+
+def test_the_time_zone_field_and_the_invitation_by_the_rules(app, db, make_user, monkeypatch):
+    """docs/toegankelijkheid.md: the field Time zone with a label and its
+    hint; "Copy invitation" a button with text; the copied text announced
+    (role="status"); "At yours" plain text (no aria-live); the empty box a
+    real link."""
+    from tests.test_events_manage import _event
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    organiser = make_user(organise=True)
+    event = _event(organiser, format='hybrid')
+    client = _client(app, organiser, 'nl')
+    form = _req(client, 'GET', '/events/nieuw').get_data(as_text=True)
+    assert '<label for="evTz">' in form and 'aria-describedby="evTzHint"' in form and 'id="evTzHint"' in form
+    page = _req(client, 'GET', f'/e/{event.code}').get_data(as_text=True)
+    button = page.split('id="copyInvite"')[1].split('</button>')[0]
+    assert 'Uitnodiging kopi' in button and 'aria-label' not in button
+    assert '<div id="inviteCopied" role="status"' in page
+    local = page.split('id="eventLocal"')[1].split('></p>')[0]
+    assert 'aria-live' not in local and 'role=' not in local
+    box = page.split('class="gu-eventpage__emptybox"')[1].split('</div>')[0]
+    assert '<a href="' in box and '<button' not in box
+
+
 # ── The checker itself ───────────────────────────────────────────────────
 
 GOOD = ('<!DOCTYPE html><html lang="nl"><head><title>X · Global Union</title></head><body>'

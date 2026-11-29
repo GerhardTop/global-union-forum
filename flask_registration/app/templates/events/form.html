@@ -7,7 +7,11 @@
   form filled in, the event settings with the issues of the event (Up and
   Down). Name and note are user content: shown via mt_inline, never gettext.
   Without JavaScript every field is in view (one day); with JavaScript the
-  format hides the field that does not fit.
+  format hides the field that does not fit. Step 1h (artboard 4): no link
+  to the video call (K13), the time zone at Days (K16; in the form "New
+  event" a small script picks the browser's time zone), the days in a grid,
+  "open between the days" only with two or more days, the new hints, and
+  "Make public" or "No longer public" in the settings (K10).
 #}
 {% block content_outer %}{% block content %}
 {% from 'issues/_crumbs.html' import crumbs with context %}
@@ -79,28 +83,17 @@
           <label for="evLoc">{{ _('Location') }}</label>
           <input type="text" id="evLoc" name="location" maxlength="200"
                  class="gu-input{% if errs.get('location') %} gu-input--error{% endif %}" value="{{ fd.get('location', '') }}">
-          {# TRANSLATORS: hint under the location; without JavaScript both the location and the link are shown. #}
-          <p class="gu-composer__hint gu-eventform__fieldhint">{{ _('For an event at a location, or at a location and online.') }}</p>
           {# TRANSLATORS: error under the location of an event. #}
           {% if errs.get('location') %}<p class="gu-join__formError">{{ _('Enter the location, of at most 200 characters.') }}</p>{% endif %}
         </div>
-        <div class="gu-forum__newfield" id="evUrlField">
-          {# TRANSLATORS: the link to the video call or stream of an online event; not the link to the event itself. #}
-          <label for="evUrl">{{ _('Link to the video call or the livestream') }} <span class="gu-join__badge">{{ _('optional') }}</span></label>
-          <input type="url" id="evUrl" name="online_url" maxlength="500" placeholder="https://" autocomplete="off"
-                 class="gu-input{% if errs.get('online_url') %} gu-input--error{% endif %}" value="{{ fd.get('online_url', '') }}">
-          {# TRANSLATORS: hint under the link to the video call; "Join via the video call" is the link text on the event page. #}
-          <p class="gu-composer__hint gu-eventform__fieldhint">{{ _('For an online event, or at a location and online. Where participants watch or join in online. Shown on the event page, under "Join via the video call".') }}</p>
-          {# TRANSLATORS: error under the link to the video call. #}
-          {% if errs.get('online_url') %}<p class="gu-join__formError">{{ _('Enter a link that starts with http:// or https://.') }}</p>{% endif %}
-        </div>
 
         <div class="gu-forum__newfield gu-schedule">
-          {{ event_days(fd, errs, event_days_max) }}
+          {{ event_days(fd, errs, event_days_max, timezones=timezones, tz_hint=not event) }}
         </div>
-        <label class="gu-join__check">
+        <label class="gu-join__check gu-eventform__between" id="evBetween">
           <input type="checkbox" name="online_between" value="1"{% if fd.get('online_between') == '1' %} checked{% endif %}>
-          <span>{{ _('Online contributions open between the first and the last day') }}</span>
+          {# TRANSLATORS: setting of an event with two or more days. #}
+          <span>{{ _('The platform stays open between the first and the last day, so participants can continue online.') }}</span>
         </label>
       </div>
 
@@ -111,7 +104,7 @@
           {# TRANSLATORS: setting of an event; off by default. #}
           <span><strong>{{ _('Participants may add issues') }}</strong>
           {# TRANSLATORS: explanation under "Participants may add issues", for the organiser. #}
-          <span class="gu-composer__hint">{{ _('Off: only you add issues. On: every participant can add an issue to this event; it goes to the bottom of the list. You can change this at any time.') }}</span></span>
+          <span class="gu-composer__hint">{{ _('Every participant can add an issue to this event. Otherwise only the organiser can add issues. You can change this during the event.') }}</span></span>
         </label>
       </div>
 
@@ -122,37 +115,36 @@
           <input type="checkbox" name="everyone_votes" value="1"{% if fresh or fd.get('everyone_votes') == '1' %} checked{% endif %}{% if locked %} disabled aria-describedby="everyoneVotesLocked"{% endif %}>
           {# TRANSLATORS: setting of an event, on by default: everyone with an account may vote on its issues. #}
           <span><strong>{{ _('Everyone may vote') }}</strong>
-          {# TRANSLATORS: explanation of "Everyone may vote", only for the organiser; %(num)d is the number of quality contributions for the right to vote. #}
-          <span class="gu-composer__hint">{{ ngettext('Every participant with an account may vote on the issues of this event, even without quality contributions. If you turn this off, only those who already have the right to vote may vote (after %(num)d quality contribution).', 'Every participant with an account may vote on the issues of this event, even without quality contributions. If you turn this off, only those who already have the right to vote may vote (after %(num)d quality contributions).', voter_min) }}</span></span>
+          {# TRANSLATORS: explanation of "Everyone may vote", only for the organiser; the link goes to the FAQ question about the right to vote. #}
+          <span class="gu-composer__hint">{% trans url=url_for('main.faq', _anchor='stemrecht') %}Every participant may vote, even without quality contributions. If you turn this off, the <a href="{{ url }}">normal rules for the right to vote</a> of the platform apply. You can change this until voting starts.{% endtrans %}</span></span>
         </label>
         {% if locked %}
         {# TRANSLATORS: under the disabled checkbox "Everyone may vote" once voting began. #}
         <p class="gu-eventform__locked" id="everyoneVotesLocked">{{ _('Fixed since voting began.') }}</p>
-        {% else %}
-        {# TRANSLATORS: under "Everyone may vote", before voting began. #}
-        <p class="gu-composer__hint">{{ _('You can change this until voting starts on the first issue of this event. After that it is fixed.') }}</p>
         {% endif %}
       </div>
 
       <div class="gu-newissue__section">
         {# TRANSLATORS: section head in the event form. #}
         <p class="gu-newissue__sectionhead">{{ _('Visibility') }}</p>
-        {% if event and event.shared_at %}
-        <p>{{ _('This event is shared with all participants of Global Union.') }}</p>
+        {% if not event %}
+        {# TRANSLATORS: section Visibility in the form "New event"; participants are those who have the link. #}
+        <p>{{ _('This event is only visible to the participants of this event. You invite them with the link or the QR code. They appear as soon as you create the event.') }}</p>
+        {# TRANSLATORS: section Visibility in the form "New event"; "publicly accessible" means: in the overview for everyone (K10). #}
+        <p>{{ _('After the event you can choose whether to make the issues publicly accessible in the Global Union forum.') }}</p>
+        {% elif event.shared_at %}
+        <p>{{ _('The issues of this event are publicly accessible in the Global Union forum.') }}</p>
         {% else %}
-        {# TRANSLATORS: section Visibility in the event form; participants are those who have the link. #}
+        {# TRANSLATORS: section Visibility in the event settings; participants are those who have the link. #}
         <p>{{ _('This event is only visible to the participants of this event. You invite them with the link or the QR code.') }}</p>
         {% endif %}
-        {% if not event %}
-        {# TRANSLATORS: section Visibility in the event form; "share" means: show the event in the overview for everyone. #}
-        <p class="gu-composer__hint">{{ _('After saving you get your own link to the event and a QR code, to copy and share. Afterwards you choose whether to share the event with all participants of Global Union.') }}</p>
-        {% elif can_share %}
-        {# Step 1d (K10): only the organiser shares or undoes it; the buttons belong to the form shareForm below. #}
+        {% if event and can_share %}
+        {# Step 1d (K10): only the organiser makes it public or not; the buttons belong to the form shareForm below. #}
         {% if event.shared_at %}
         {# TRANSLATORS: button in the event settings: the event is visible only to its participants again. #}
-        <p><button type="submit" form="shareForm" name="action" value="unshare" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Undo sharing') }}</button></p>
+        <p><button type="submit" form="shareForm" name="action" value="unshare" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('No longer public') }}</button></p>
         {% else %}
-        <p><button type="submit" form="shareForm" name="action" value="share" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Share with all participants') }}</button></p>
+        <p><button type="submit" form="shareForm" name="action" value="share" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Make public') }}</button></p>
         {% endif %}
         {% endif %}
       </div>
@@ -228,15 +220,25 @@
 <script nonce="{{ csp_nonce() }}">
   (function () {
     var form = document.getElementById('eventForm');
-    window.guEventDays();
-    // The format hides the field that does not fit; without JavaScript both are in view.
+    // Step 1h: "open between the days" only with two or more days; without JavaScript always in view.
+    var between = document.getElementById('evBetween');
+    var days = window.guEventDays(syncBetween);
+    function syncBetween() { if (days) between.hidden = days.rows().length < 2; }
+    syncBetween();
+    // Step 1h (K16): the form "New event" picks the time zone of the browser when it is in the list.
+    var tz = document.getElementById('evTz');
+    if (tz && tz.dataset.browser) {
+      try {
+        var here = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (here && tz.querySelector('option[value="' + here.replace(/"/g, '') + '"]')) tz.value = here;
+      } catch (e) {}
+    }
+    // The format hides the location for an online event; without JavaScript it is in view.
     var locField = document.getElementById('evLocationField');
-    var urlField = document.getElementById('evUrlField');
     function sync() {
       var fmt = form.querySelector('input[name="format"]:checked');
       var value = fmt ? fmt.value : 'location';
       locField.hidden = value === 'online';
-      urlField.hidden = value === 'location';
     }
     form.querySelectorAll('input[name="format"]').forEach(function (r) { r.addEventListener('change', sync); });
     sync();

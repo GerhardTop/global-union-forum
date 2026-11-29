@@ -222,7 +222,9 @@ def test_the_faq_sentences_only_with_events(app, monkeypatch, lang):
     off = _page(_client(app, None, lang), '/faq')
     monkeypatch.setitem(app.config, 'EVENTS', True)
     page = _page(_client(app, None, lang), '/faq')
-    vote_answer = page.split('id="faq-3-5"')[1].split('</details>')[0]
+    # Step 1h: with events the question about the right to vote has the fixed anchor of the event form.
+    assert 'id="faq-3-5"' in off and 'id="faq-3-5"' not in page
+    vote_answer = page.split('id="stemrecht"')[1].split('</details>')[0]
     assert FAQ[lang][0] in vote_answer
     assert FAQ[lang][1] in page.split('id="faq-3-7"')[1].split('</details>')[0]
     for sentence in FAQ[lang]:

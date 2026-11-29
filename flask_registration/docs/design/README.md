@@ -28,9 +28,10 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Mijn profiel, nieuwe indeling | /profile | docs/design/profiel.html |
 | Eventpagina met de balk, en een vraagstuk binnen het event (events, stap 1d en 1e) | /e/<code> en /vraagstuk/<id> binnen een event | docs/design/event-pagina.html |
 | Stemblok bij een event, Iedereen mag stemmen aan en uit (events, stap 1f) | /vraagstuk/<id>/voorstel/<pid> (stemblok) | docs/design/event-stemblok.html |
-| Formulier Nieuw event en de eventinstellingen (events, stap 1c) | nieuwe route, wordt in stap 1c bepaald | docs/design/event-formulier.html |
+| Formulier Nieuw event en de eventinstellingen (events, stap 1c en 1h) | /events/nieuw en /e/<code>/instellingen | docs/design/event-formulier.html |
+| Eventpagina zonder vraagstukken (events, stap 1h) | /e/<code> | docs/design/event-leeg.html |
 | Events: eventcode, jouw events, zelf organiseren (events, stap 1g) | /e | docs/design/event-events.html |
-| Na afloop delen met alle deelnemers (events, stap 1d) | /e/<code> (kaart voor de organisator) | docs/design/event-delen.html |
+| Na afloop publiek maken (events, stap 1d en 1h) | /e/<code> (kaart voor de organisator) | docs/design/event-delen.html |
 
 Main.html toont nu ook de ingang naar het vraagstukbeheer: in de rechterkolom "Vraagstukken beheren" staat per vraagstuk een Beheer-link naar docs/design/beheer.html. Toegang.html is niet het rollenbeheer, maar de ingang van de verwijder-flow: het Beheer-menu op het vraagstuk (fasen beheren, archiveren, verwijderen). Gebruiker.html (gebruikersmoderatie: waarschuwingen, schorsingen, account verwijderen) is een geplande functie en nog niet gebouwd.
 

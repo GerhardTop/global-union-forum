@@ -10,7 +10,9 @@ nothing yet; it is there for steps 1c to 1f.
 """
 import logging
 import secrets
-from datetime import datetime
+from datetime import datetime, timezone as _utc_tz
+from functools import lru_cache
+from zoneinfo import ZoneInfo
 
 from flask import current_app
 
@@ -163,22 +165,16 @@ def by_code(code):
 # ── The form "New event" and the settings (step 1c, K13) ─────────────────
 
 LOCATION_MAX = 200
-URL_MAX = 500
-FORM_FIELDS = ('name', 'note', 'format', 'location', 'online_url', 'online_between', 'open_for_issues',
+FORM_FIELDS = ('name', 'note', 'format', 'location', 'timezone', 'online_between', 'open_for_issues',
                'everyone_votes')
 FORM_LISTS = ('event_day', 'event_from', 'event_to')
 
 
-def _is_web_link(url):
-    """Only http:// and https://, with a host after it and no spaces."""
-    low = url.lower()
-    rest = low.split('://', 1)[1] if '://' in low else ''
-    return low.split('://', 1)[0] in ('http', 'https') and bool(rest) and not any(ch.isspace() for ch in url)
-
-
 def parse_form(form):
     """The fields of the form: (values, errors). Codes, not labels: the
-    format is stored as location, online or hybrid."""
+    format is stored as location, online or hybrid. Step 1h: no link to the
+    video call any more (K13); the days in the time zone of the event (K16);
+    "open between the days" only with two or more days."""
     from app import issues
     from app.models import EVENT_FORMATS
     values, errors = {}, {}
@@ -192,21 +188,20 @@ def parse_form(form):
         errors['format'] = 'invalid'
     values['format'] = fmt if fmt in EVENT_FORMATS else 'location'
     location = (form.get('location') or '').strip()
-    url = (form.get('online_url') or '').strip()
     if fmt in ('location', 'hybrid'):
         if not location or len(location) > LOCATION_MAX:
             errors['location'] = 'invalid'
         values['location'] = location[:LOCATION_MAX] or None
     else:
         values['location'] = None
-    if fmt in ('online', 'hybrid'):
-        if url and (len(url) > URL_MAX or not _is_web_link(url)):
-            errors['online_url'] = 'invalid'
-        values['online_url'] = url[:URL_MAX] or None
-    else:
-        values['online_url'] = None
-    values['days'] = issues.parse_event_days(form, errors)
-    values['online_between'] = form.get('online_between') == '1'
+    # A form without the field (an old page) is Amsterdam; an unknown name is an error at the field.
+    tz = (form.get('timezone') or DEFAULT_TIMEZONE).strip()
+    if not valid_timezone(tz):
+        errors['timezone'] = 'invalid'
+        tz = DEFAULT_TIMEZONE
+    values['timezone'] = tz
+    values['days'] = issues.parse_event_days(form, errors, tz=ZoneInfo(tz))
+    values['online_between'] = form.get('online_between') == '1' and len(values['days']) >= 2
     values['open_for_issues'] = form.get('open_for_issues') == '1'
     values['everyone_votes'] = form.get('everyone_votes') == '1'
     return values, errors
@@ -612,9 +607,11 @@ def current_event():
 
 
 def bar_event():
-    """The event of the bar on this page, or None."""
+    """The event of the bar on this page, or None. Step 1h (K9): never on
+    the event page itself (the title says where you are); the session still
+    remembers the event, so the pages of its issues keep the bar."""
     from flask import has_request_context, request
-    if not has_request_context():
+    if not has_request_context() or request.endpoint == 'events.page':
         return None
     return request.environ.get(_BAR)
 
@@ -802,3 +799,153 @@ def return_path():
         if issue is not None and issue.event_id is not None:
             return request.full_path.rstrip('?')
     return None
+
+
+# ── Step 1h: the time zone of an event (K16) and the invitation (K17) ────
+
+DEFAULT_TIMEZONE = 'Europe/Amsterdam'
+_TZ_REGIONS = ('Africa', 'America', 'Asia', 'Atlantic', 'Australia', 'Europe', 'Indian', 'Pacific')
+
+
+@lru_cache(maxsize=1)
+def _zone_names():
+    """The time zones to choose from: the IANA names on this system with a
+    region in front, without the old aliases (Babel's CLDR data names them,
+    such as Europe/Kiev for Europe/Kyiv)."""
+    import zoneinfo
+    from babel.core import get_global
+    aliases = get_global('zone_aliases')
+    return frozenset(z for z in zoneinfo.available_timezones()
+                     if z.split('/', 1)[0] in _TZ_REGIONS and '/' in z and z not in aliases)
+
+
+def valid_timezone(name):
+    return bool(name) and name in _zone_names()
+
+
+def zone_of(event):
+    """The ZoneInfo of the event; an unknown name (never stored by the form) is Amsterdam."""
+    name = getattr(event, 'timezone', None) or DEFAULT_TIMEZONE
+    try:
+        return ZoneInfo(name)
+    except Exception:   # an unknown name: the default
+        return ZoneInfo(DEFAULT_TIMEZONE)
+
+
+@lru_cache(maxsize=4096)
+def timezone_city(name, lang):
+    """The city of a time zone in `lang`, via Babel ("Brüssel" for
+    Europe/Brussels in German); the last part of the name when Babel has no
+    city ("Indiana/Indianapolis" becomes "Indianapolis")."""
+    from babel.dates import get_timezone_location
+    try:
+        city = get_timezone_location(name, locale=lang, return_city=True)
+    except Exception:   # a zone Babel does not know
+        city = None
+    city = (city or name).split('/')[-1]
+    return city.replace('_', ' ')
+
+
+@lru_cache(maxsize=16)
+def _choices(lang):
+    import unicodedata
+    from babel.core import get_global
+    from app.sources import countries
+    territories = get_global('zone_territories')
+
+    def key(text):
+        return unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().casefold()
+    out = []
+    for name in _zone_names():
+        city = timezone_city(name, lang)
+        iso2 = territories.get(name)
+        country = countries.display_name(iso2, lang) if iso2 and len(iso2) == 2 else None
+        label = f'{country} ({city})' if country else city
+        out.append((key(country or city), key(city), name, label))
+    out.sort()
+    return tuple((name, label) for _k1, _k2, name, label in out)
+
+
+def timezone_choices(lang=None):
+    """[(name, label)] for the list "Time zone": "<country> (<city>)" in the
+    reader's language, sorted by country, then city; only the city where
+    Babel knows no country."""
+    from app import i18n
+    return _choices(lang or i18n.current())
+
+
+def to_event_time(event, moment):
+    """A naive UTC time as a naive time in the time zone of the event."""
+    if moment is None:
+        return None
+    return moment.replace(tzinfo=_utc_tz.utc).astimezone(zone_of(event)).replace(tzinfo=None)
+
+
+def time_in(event, lang=None):
+    """"time in Amsterdam": the city of the event's time zone in the reader's language."""
+    from flask_babel import gettext
+    from app import i18n
+    # TRANSLATORS: after the times of an event, in brackets: the time zone, named by its city ("19:00 to 22:00 (time in Amsterdam)").
+    return gettext('time in %(city)s', city=timezone_city(event.timezone or DEFAULT_TIMEZONE, lang or i18n.current()))
+
+
+def _day_line(event, day, lang):
+    from flask_babel import format_datetime, gettext
+    start = format_datetime(to_event_time(event, day.starts_at), 'EEEE d MMMM y, HH:mm')
+    end = format_datetime(to_event_time(event, day.ends_at), 'HH:mm')
+    return f"{start[:1].upper()}{start[1:]} {gettext('to')} {end} ({time_in(event, lang)})"
+
+
+def when_lines(event, lang=None):
+    """Per day "Saturday 12 December 2026, 19:00 to 22:00 (time in
+    Amsterdam)", in the time zone of the event (K16)."""
+    return [_day_line(event, day, lang) for day in event.days]
+
+
+def when_short(event, lang=None):
+    """The first day, short, for labels and lists: "12 Dec 2026 19:00 (time
+    in Amsterdam)"; None without days."""
+    from flask_babel import format_datetime
+    if not event.days:
+        return None
+    first = format_datetime(to_event_time(event, event.days[0].starts_at), 'd MMM y HH:mm')
+    return f'{first} ({time_in(event, lang)})'
+
+
+def local_days(event):
+    """For "At yours" (K16): [(start, end)] in UTC, ISO with a Z, for the script."""
+    return [(d.starts_at.strftime('%Y-%m-%dT%H:%M:%SZ'), d.ends_at.strftime('%Y-%m-%dT%H:%M:%SZ'))
+            for d in event.days]
+
+
+def invitation_text(event, lang=None, link=None):
+    """The invitation (K17): plain text in the language of the page, to paste
+    into an invitation of Teams or Zoom, a mail or an app."""
+    from urllib.parse import urlsplit
+    from flask import url_for
+    from flask_babel import gettext
+    from app import content_i18n, i18n
+    lang = lang or i18n.current()
+    link = link or url_for('events.page', code=event.code, _external=True, _scheme='https')
+    host = urlsplit(link).netloc
+    name = content_i18n.text_for(event, 'name', lang) or event.name
+    note = (content_i18n.text_for(event, 'note', lang) or event.note or '').strip()
+    # TRANSLATORS: first line of the invitation text an organiser copies; %(name)s is the name of the event.
+    lines = [gettext('Invitation: %(name)s', name=name), '']
+    lines += when_lines(event, lang)
+    place = where(event)
+    if place:
+        lines.append(place)
+    lines.append('')
+    if note:
+        lines += ['\n'.join(line.rstrip() for line in note.splitlines()), '']
+    # TRANSLATORS: in the invitation text, followed on the next line by the full link to the event.
+    lines += [gettext('Join via this link:'), link, '']
+    # TRANSLATORS: in the invitation text; %(site)s is the address of the site, %(code)s the event code.
+    lines += [gettext('Or go to %(site)s/e and enter the event code: %(code)s', site=host, code=event.code), '']
+    # TRANSLATORS: in the invitation text, for people without an account.
+    lines += [gettext('No account yet? Create one via the link. It takes a few minutes.'), '']
+    if event.created_by:
+        # TRANSLATORS: last line of the invitation text: who organises the event.
+        lines.append(gettext('Organiser: %(name)s', name=event.created_by.public_name))
+    return '\n'.join(lines).rstrip('\n')

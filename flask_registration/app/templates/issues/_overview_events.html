@@ -11,7 +11,7 @@
 {# TRANSLATORS: heading above the list of issues in "Have your say". #}
 <h2 class="gu-yourevents__head">{{ _('All issues') }}</h2>
 <nav class="gu-factspage__filter gu-issuelist__filter" aria-label="{{ _('Filter issues') }}">
-  {# TRANSLATORS: filter in "Have your say": the issues of shared events. #}
+  {# TRANSLATORS: filter in "Have your say": the issues of events that were made public. #}
   {% set from_events = _('From events') %}
   {# TRANSLATORS: the kind of issue anyone can join (not of an event); a filter and the label above such an issue. #}
   {% set for_everyone = _('For everyone') %}
@@ -40,8 +40,8 @@
   </li>
   {% endfor %}
 </ul>
-{# TRANSLATORS: under the list in "Have your say". #}
-<p class="gu-composer__hint">{{ _('Issues for everyone and issues of shared events, each on its own row. Issues of events that are not shared yet are not listed here.') }}</p>
+{# TRANSLATORS: under the list in "Have your say"; public events are those whose organiser chose "Make public". #}
+<p class="gu-composer__hint">{{ _('Issues for everyone and issues of public events, each on its own row. Issues of events that are not public are not listed here.') }}</p>
 {% elif which != 'alle' %}
 <p class="gu-threadlist__empty">{{ _('No issues match this filter.') }}</p>
 {% else %}

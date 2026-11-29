@@ -194,7 +194,8 @@ def privacy():
 def faq():
     from app import events, faq as faq_content, participants
     return render_template("faq.html", themes=faq_content.themes(participants=participants.enabled(),
-                                                                 events=events.enabled()))
+                                                                 events=events.enabled()),
+                           anchors=faq_content.anchors(events=events.enabled()))
 
 
 @main.route("/spelregels")

@@ -188,6 +188,22 @@ FAQ = [
 ]
 
 
+VOTE_RIGHT_ANCHOR = 'stemrecht'
+
+
+def anchors(events=False):
+    """Events step 1h: fixed anchors of questions, {question: id}. With
+    events the question about the right to vote is /faq#stemrecht (the link
+    in the event form); otherwise every question keeps its numbered id."""
+    if not events:
+        return {}
+    for _theme, questions in FAQ:
+        for question, answer in questions:
+            if answer is _VOTING_RIGHT:
+                return {str(question): VOTE_RIGHT_ANCHOR}
+    return {}
+
+
 def themes(participants=False, events=False):
     """The FAQ in the current language: [(theme, [(question, answer)])]. The
     answers with a link are Markup; everything else is plain text. The

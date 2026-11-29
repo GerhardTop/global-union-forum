@@ -3741,6 +3741,29 @@ select[size="0"]:not([multiple]) {
 .gu-eventdays__row label { display: grid; gap: 2px; font-size: 0.8125rem; color: var(--gu-fg-2); }
 .gu-eventdays__row input[type="date"] { min-width: 150px; }
 .gu-eventdays__row input[type="time"] { width: 110px; }
+/* Events step 1h (docs/design/event-formulier.html, artboard 4): in the event form the days in a grid,
+   date, from, to and the cross on one row; "Add a day" in the column of "to", exactly as wide as that
+   field and under it. One width for both time fields and the button: wide enough for "+ Add a day" on
+   one line in nl, en, de, es and fr (the longest are "+ Dag toevoegen" and "+ Tag hinzufügen"). */
+.gu-eventdays--event { --gu-eventdays-time: 10rem; grid-template-columns: 11.25rem var(--gu-eventdays-time) var(--gu-eventdays-time) 42px;
+  align-items: end; justify-content: start; margin-block-start: 8px; }
+.gu-eventdays--event .gu-eventdays__row { display: contents; }
+.gu-eventdays--event .gu-eventdays__row .gu-input,
+.gu-eventdays--event .gu-eventdays__row input[type="date"],
+.gu-eventdays--event .gu-eventdays__row input[type="time"] { inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }
+.gu-eventdays--event .gu-eventdays__remove { block-size: 46px; inline-size: 42px; }
+.gu-eventdays__addrow { display: contents; }
+.gu-eventdays__add { grid-column: 3; inline-size: var(--gu-eventdays-time); box-sizing: border-box; justify-content: center; white-space: nowrap; }
+.gu-eventdays__add[hidden] { display: none; }
+.gu-eventdays__tz { margin-block: 8px 0; }
+.gu-eventdays__tzselect { max-inline-size: 420px; }
+.gu-eventform__between { margin-block-start: 20px; }
+.gu-eventform__between[hidden] { display: none; }
+@media (max-width: 559px) {
+  .gu-eventdays--event { grid-template-columns: 1fr 1fr 42px; }
+  .gu-eventdays--event .gu-eventdays__row > label:first-child { grid-column: 1 / -1; }
+  .gu-eventdays__add { grid-column: 2; inline-size: 100%; }
+}
 .gu-cockpit__closednote { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--gu-bg-soft); font-size: 0.875rem; color: var(--gu-fg-1); }
 .gu-cockpit__event { margin-top: 10px; }
 .gu-cockpit__eventname { font-weight: 600; margin: 0 0 4px; }
@@ -4901,8 +4924,8 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__intro .gu-eyebrow { margin: 0; }
 .gu-eventpage__title { margin: 0; font-size: 2.125rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
 .gu-eventpage__when { margin: 0; font-size: .9375rem; color: var(--gu-fg-2); }
-.gu-eventpage__video { margin: 0; font-size: .875rem; }
-.gu-eventpage__video a { display: inline-flex; align-items: center; gap: 6px; }
+/* Step 1h (K16): "At yours", filled in by the script; plain text. */
+.gu-eventpage__local { margin: 0; font-size: .875rem; color: var(--gu-fg-2); }
 .gu-eventpage__by { margin: 0; font-size: .8125rem; color: var(--gu-fg-3); }
 .gu-eventpage__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .gu-eventpage__note { font-size: .9375rem; line-height: 1.6; max-inline-size: 64ch; }
@@ -4945,7 +4968,23 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__issuebody { display: flex; flex-direction: column; gap: 6px; flex: 1; min-inline-size: 0; }
 .gu-eventpage__issuetitle { font-size: 1rem; font-weight: 500; color: var(--gu-fg-1); text-decoration: none; }
 .gu-eventpage__issuetitle:hover { text-decoration: underline; }
-.gu-eventpage__empty { padding: 16px 20px; margin: 0; }
+/* Step 1h (docs/design/event-leeg.html, artboard 1b): the empty list. */
+.gu-eventpage__emptybox { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 20px;
+  padding: 28px 24px; border: 1px dashed var(--gu-border-field); border-radius: 10px; background: var(--gu-bg-soft); }
+.gu-eventpage__emptybox p { margin: 0; }
+.gu-eventpage__emptybox .gu-btn { margin-block-start: 6px; }
+.gu-eventpage__emptytitle { font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
+/* Step 1h (K17): the invitation in the organiser's strip. */
+.gu-eventpage__invite { margin: 0; }
+.gu-eventpage__invite .gu-btn[hidden] { display: none; }
+.gu-eventpage__invite .gu-btn { gap: 6px; }
+.gu-eventpage__invitedetails summary { cursor: pointer; font-size: .875rem; color: var(--gu-link); }
+.gu-eventpage__invitedetails[open] summary { margin-block-end: 8px; }
+.gu-eventpage__invitedetails .gu-eventpage__label { display: block; margin-block-end: 4px; }
+.gu-eventpage__invitetext { inline-size: 100%; box-sizing: border-box; font-size: .8125rem; }
+.gu-eventpage__invitecopied p { margin: 0 0 6px; font-size: .875rem; }
+.gu-eventpage__invitebox { margin: 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .8125rem;
+  line-height: 1.5; background: var(--gu-paper); border: 1px solid var(--gu-border); border-radius: 8px; }
 .gu-eventpage__foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   font-size: .875rem; color: var(--gu-fg-3); }
 .gu-eventpage__foot p { margin: 0; }

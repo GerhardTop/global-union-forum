@@ -1,104 +1,136 @@
 <!doctype html>
-<!--
-  Design-referentie (artboard "4. De instellingen bij de organisator").
-  Statisch; geen app-code. VOORBEELDDATA.
-  Spec: docs/events.md (K3, K4, K6, K7, K10, K13).
-  - Het formulier "Nieuw event"; de eventinstellingen hebben dezelfde vorm.
-  - Bovenaan de uitleg: "Een event is een bijeenkomst op vaste dagen en
-    tijden, op een locatie of online. Iedereen met de link of de eventcode kan
-    meedoen."
-  - "Waar vindt het event plaats?": Op een locatie, Online, Op een locatie en
-    online. Locatie bij een locatie; "Link naar het videogesprek of de
-    livestream" (Optioneel) bij online. Optionele velden heten "Optioneel".
-  - Sectie Vraagstukken: "Deelnemers mogen vraagstukken toevoegen", standaard
-    uit, altijd te wijzigen (K4).
-  - Sectie Stemrecht: "Iedereen mag stemmen", standaard aan, met de uitleg
-    voor de organisator. Na het begin van het stemmen bij het eerste
-    vraagstuk van het event is het vinkje in de instellingen uitgeschakeld,
-    met "Vastgelegd sinds het stemmen begon." (K7; geen eigen artboard).
-  - Sectie Zichtbaarheid: "Dit event is alleen zichtbaar voor de deelnemers
-    aan dit event. Je nodigt ze uit met de link of de QR-code."
-  - Werkt zonder JavaScript; zonder JavaScript staan alle velden in beeld.
--->
 <html lang="nl">
+<!--
+  Design-referentie (artboard "4. De instellingen bij de organisator" op het
+  canvas "Events, eventpagina met de balk en Iedereen mag stemmen"). Statisch;
+  geen app-code. VOORBEELDDATA. Spec: docs/events.md (K3, K4, K6, K7, K10,
+  K13, K16). Gebouwd met de echte klassen van kit.css; alleen de dagrijen
+  (gu-eventdays) zijn nieuw. Leidend voor de indeling, de volgorde en de
+  teksten.
+  - Tijdzone: vooraf ingevuld vanuit de browser, te wijzigen (K16).
+  - Dagen: "+ Dag toevoegen" even breed als het veld "tot" en eronder; het
+    vinkje "Het platform blijft open..." alleen bij twee of meer dagen
+    (zonder JavaScript altijd).
+  - Geen veld meer voor de link naar het videogesprek.
+  - Onder het formulier eerst Annuleren, dan "Event maken" met pijltje; in
+    de instellingen "Opslaan".
+-->
 <head>
-<meta charset="utf-8"><title>Formulier Nieuw event</title>
+<meta charset="utf-8">
+<title>De instellingen bij de organisator</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
 <style>
-body{margin:0;background:#eef1f5}
-a{color:#1b74b8}a:hover{color:#155e96}
-.card{background:#fff;border:1px solid #e4e9ef;border-radius:14px;box-shadow:0 1px 2px rgba(15,25,35,.04),0 6px 20px rgba(15,25,35,.05);padding:24px;display:flex;flex-direction:column;gap:18px}
-.lbl{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6c7683}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:14px;font-weight:500}
-.inp{box-sizing:border-box;width:100%;min-height:42px;border:1px solid #d3dae2;border-radius:8px;padding:9px 12px;font:14px Inter,system-ui,sans-serif;color:#141b22;background:#fff}
-.opt{display:inline-flex;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:#eef1f5;border:1px solid #e4e9ef;font-size:12px;font-weight:500;color:#525c69}
-.sec{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #eef1f5}
-.sechead{margin:0;font-size:15px;font-weight:600}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-.check input{width:18px;height:18px;margin:1px 0 0;accent-color:#1b74b8}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{display:flex;align-items:center;gap:8px;min-height:42px;box-sizing:border-box;padding:8px 14px;border:1px solid #d3dae2;border-radius:8px;font-size:14px}
-.seg label.on{border-color:#1b74b8;background:#eaf2fb}
-.hint{margin:0;font-size:13px;line-height:1.5;color:#525c69}
+body{margin:0}
+.ab-label{margin:0 0 12px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+.gu-eventdays{display:grid;grid-template-columns:180px 150px 150px 42px;gap:8px;align-items:end;justify-content:start;list-style:none;margin:8px 0 0;padding:0}
+.gu-eventdays__row{display:contents}
+.gu-eventdays__row label{display:grid;gap:2px;font-size:.8125rem;color:var(--gu-fg-2)}
+.gu-eventdays__row .gu-input{inline-size:100%;box-sizing:border-box}
+.gu-eventdays__add{grid-column:3;inline-size:150px;box-sizing:border-box;justify-content:center;white-space:nowrap}
+.gu-eventdays__remove{block-size:46px;inline-size:42px}
+.gu-eventform__between{margin-top:20px}
 </style>
 </head>
 <body>
-<div style="width:760px;box-sizing:border-box;padding:24px;font-family:Inter,system-ui,sans-serif;color:#141b22;display:flex;flex-direction:column;gap:18px">
+<div style="width:760px;box-sizing:border-box;padding:24px 24px 48px;font-family:Inter,system-ui,sans-serif">
+<p class="ab-label">A. Formulier Nieuw event (met de klassen van de site)</p>
+<div class="gu-forum__inner" style="padding:0">
+<header class="gu-forum__threadhead">
+<p class="gu-eyebrow">Event</p>
+<h1 class="gu-forum__title">Nieuw event</h1>
+<p class="gu-composer__hint">Een event is een bijeenkomst op vaste dagen en tijden, op een locatie of online. Iedereen met de link of de eventcode kan meedoen.</p>
+</header>
+<form class="gu-forum__newform gu-newissue" action="#opslaan">
 
-<p class="lbl">A. Formulier Nieuw event</p>
-<form class="card" action="#opslaan" aria-labelledby="newEvent">
-<div><p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1b74b8">Event</p>
-<h1 id="newEvent" style="margin:4px 0 0;font-size:24px;font-weight:500;letter-spacing:-.02em">Nieuw event</h1>
-<p class="hint" style="margin-top:6px">Een event is een bijeenkomst op vaste dagen en tijden, op een locatie of online. Iedereen met de link of de eventcode kan meedoen.</p></div>
-<div class="field"><label for="evName">Naam van het event</label><input id="evName" class="inp" type="text" value="Global Union Avond Groningen"></div>
-<div class="field"><label for="evNote">Toelichting <span class="opt">Optioneel</span></label><textarea id="evNote" class="inp" rows="2">Een avond over de vraag hoe democratieën beter kunnen samenwerken.</textarea></div>
-
-<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
-<legend style="font-size:14px;font-weight:500;padding:0;margin-bottom:8px">Waar vindt het event plaats?</legend>
-<div class="seg">
-<label><input type="radio" name="vorm">Op een locatie</label>
-<label><input type="radio" name="vorm">Online</label>
-<label class="on"><input type="radio" name="vorm" checked>Op een locatie en online</label>
+<div class="gu-newissue__section">
+<div class="gu-forum__newfield">
+<label for="evName">Naam van het event</label>
+<input type="text" id="evName" class="gu-input" value="Global Union Avond Groningen">
+</div>
+<div class="gu-forum__newfield">
+<label for="evNote">Toelichting <span class="gu-join__badge">Optioneel</span></label>
+<textarea id="evNote" rows="3" class="gu-composer__input">Een avond over de vraag hoe democratieën beter kunnen samenwerken.</textarea>
+</div>
+<fieldset class="gu-forum__newfield gu-newtype">
+<legend>Waar vindt het event plaats?</legend>
+<div class="gu-newtype__grid gu-newtype__grid--3">
+<label class="gu-newtype__option"><input type="radio" name="format"><span><strong>Op een locatie</strong></span></label>
+<label class="gu-newtype__option"><input type="radio" name="format"><span><strong>Online</strong></span></label>
+<label class="gu-newtype__option"><input type="radio" name="format" checked><span><strong>Op een locatie en online</strong></span></label>
 </div>
 </fieldset>
-<div class="field"><label for="evLoc">Locatie</label><input id="evLoc" class="inp" type="text" value="Forum, Groningen"></div>
-<div class="field"><label for="evUrl">Link naar het videogesprek of de livestream <span class="opt">Optioneel</span></label><input id="evUrl" class="inp" type="url" placeholder="https://"><span class="hint">Waar deelnemers online meekijken of meepraten. Staat op de eventpagina, onder "Meedoen via het videogesprek".</span></div>
-
-<div class="field"><span style="font-size:14px;font-weight:500">Dagen</span>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#525c69">Datum<input class="inp" type="date" value="2026-12-12"></label>
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#525c69">van<input class="inp" type="time" value="19:00"></label>
-<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#525c69">tot<input class="inp" type="time" value="22:00"></label>
-</div>
-<a href="#dag" style="font-size:13px"><span aria-hidden="true">+</span> Dag toevoegen</a></div>
-<label class="check"><input type="checkbox"><span>Online bijdragen open tussen de eerste en laatste dag</span></label>
-
-<div class="sec">
-<p class="sechead">Vraagstukken</p>
-<label class="check"><input type="checkbox"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500">Deelnemers mogen vraagstukken toevoegen</span>
-<span class="hint">Uit: alleen jij voegt vraagstukken toe. Aan: iedere deelnemer kan een vraagstuk aan dit event toevoegen; het komt onderaan de lijst. Je kunt dit altijd wijzigen.</span></span></label>
+<div class="gu-forum__newfield">
+<label for="evLoc">Locatie</label>
+<input type="text" id="evLoc" class="gu-input" value="Forum, Groningen">
 </div>
 
-<div class="sec">
-<p class="sechead">Stemrecht</p>
-<label class="check"><input type="checkbox" checked><span style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:500">Iedereen mag stemmen</span>
-<span class="hint">Iedere deelnemer met een account mag stemmen op de vraagstukken van dit event, ook zonder kwaliteitsbijdragen. Zet je dit uit, dan mag alleen stemmen wie al stemrecht heeft (na 3 kwaliteitsbijdragen).</span></span></label>
-<p class="hint">Je kunt dit wijzigen tot het stemmen begint bij het eerste vraagstuk van dit event. Daarna ligt het vast.</p>
+<div class="gu-forum__newfield gu-schedule">
+<span class="gu-newissue__label">Dagen</span>
+<p class="gu-composer__hint">Per dag de tijden dat het platform open is.</p>
+<div class="gu-forum__newfield" style="margin:8px 0 0">
+<label for="evTz">Tijdzone</label>
+<select id="evTz" class="gu-input" aria-describedby="evTzHint" style="max-inline-size:420px">
+<option selected>Nederland (Amsterdam)</option>
+<option>België (Brussel)</option>
+<option>Verenigde Staten (New York)</option>
+<option>Kenia (Nairobi)</option>
+</select>
+<p class="gu-composer__hint" id="evTzHint">De tijdzone is ingevuld op basis van de instelling van je browser. Je kunt deze wijzigen.</p>
+</div>
+<ol class="gu-eventdays">
+<li class="gu-eventdays__row">
+<label><span>Datum</span><input type="date" class="gu-input" value="2026-12-12"></label>
+<label><span>van</span><input type="time" class="gu-input" value="19:00"></label>
+<label><span>tot</span><input type="time" class="gu-input" value="22:00"></label>
+<button type="button" class="gu-iconbtn gu-eventdays__remove" aria-label="Deze dag verwijderen" title="Deze dag verwijderen">&times;</button>
+</li>
+<li class="gu-eventdays__row">
+<label><span>Datum</span><input type="date" class="gu-input" value="2026-12-13"></label>
+<label><span>van</span><input type="time" class="gu-input" value="10:00"></label>
+<label><span>tot</span><input type="time" class="gu-input" value="16:00"></label>
+<button type="button" class="gu-iconbtn gu-eventdays__remove" aria-label="Deze dag verwijderen" title="Deze dag verwijderen">&times;</button>
+</li>
+<li class="gu-eventdays__row"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm gu-eventdays__add"><span aria-hidden="true">+</span> Dag toevoegen</button></li>
+</ol>
+</div>
+<label class="gu-join__check gu-eventform__between">
+<input type="checkbox">
+<span>Het platform blijft open tussen de eerste en de laatste dag, zodat deelnemers online kunnen doorgaan.</span>
+</label>
 </div>
 
-<div class="sec">
-<p class="sechead">Zichtbaarheid</p>
-<p style="margin:0;font-size:14px">Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de QR-code.</p>
-<p class="hint">Na het opslaan krijg je een eigen link naar het event en een QR-code, om te kopiëren en te delen. Na afloop kies je of je het event deelt met alle deelnemers van Global Union.</p>
+<div class="gu-newissue__section">
+<p class="gu-newissue__sectionhead">Vraagstukken</p>
+<label class="gu-join__check gu-eventform__check">
+<input type="checkbox">
+<span><strong>Deelnemers mogen vraagstukken toevoegen</strong>
+<span class="gu-composer__hint">Iedere deelnemer kan een vraagstuk aan dit event toevoegen. Anders kan alleen de organisator vraagstukken toevoegen. Je kunt dit wijzigen tijdens het event.</span></span>
+</label>
 </div>
 
-<div style="display:flex;gap:10px">
-<button type="button" style="min-height:42px;background:#1b74b8;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:500 14px Inter,system-ui,sans-serif">Event maken</button>
-<a href="#annuleren" style="display:inline-flex;align-items:center;min-height:42px;box-sizing:border-box;padding:10px 16px;border-radius:8px;border:1px solid #d3dae2;color:#141b22;text-decoration:none;font-size:14px;font-weight:500">Annuleren</a>
+<div class="gu-newissue__section">
+<p class="gu-newissue__sectionhead">Stemrecht</p>
+<label class="gu-join__check gu-eventform__check">
+<input type="checkbox" checked>
+<span><strong>Iedereen mag stemmen</strong>
+<span class="gu-composer__hint">Iedere deelnemer mag stemmen, ook zonder kwaliteitsbijdragen. Zet je dit uit, dan gelden de <a href="#faq-stemrecht">normale regels voor stemrecht</a> van het platform. Je kunt dit wijzigen tot het stemmen begint.</span></span>
+</label>
+</div>
+
+<div class="gu-newissue__section">
+<p class="gu-newissue__sectionhead">Zichtbaarheid</p>
+<p>Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de QR-code. Die verschijnen zodra je het event maakt.</p>
+<p>Na afloop van het event kun je kiezen of je de vraagstukken publiek toegankelijk wilt maken in het Global Union forum.</p>
+</div>
+
+<div class="gu-forum__newactions">
+<a href="#annuleren" class="gu-btn gu-btn--ghost">Annuleren</a>
+<button type="button" class="gu-btn gu-btn--primary gu-btn--lg">Event maken <span class="gu-arrow"></span></button>
 </div>
 </form>
-
+</div>
 </div>
 </body>
 </html>

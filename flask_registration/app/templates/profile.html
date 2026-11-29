@@ -32,7 +32,7 @@
         <span class="gu-profile__info-label">{{ _('Status') }}</span>
         <span class="gu-profile__info-value gu-profile__status">
           <span><span class="gu-status-badge gu-status-badge--{{ st }}">{{ status_labels[st] }}</span>{% if current_user.can_vote() %} <span class="gu-quality__meta">· {{ _('right to vote') }}</span>{% endif %}</span>
-          <span class="gu-profile__status-meta">{% set topics = ngettext('%(num)d topic', '%(num)d topics', quality_topics) %}{% trans count=quality_count, topics=topics %}{{ count }} quality contribution in {{ topics }}{% pluralize %}{{ count }} quality contributions in {{ topics }}{% endtrans %}. <a href="{{ url_for('main.faq', _anchor='faq-3-5') }}" id="guStatusHow">{# TRANSLATORS: profile, a link next to your status to the FAQ question about the right to vote. #}{{ _('How does this work?') }}</a></span>
+          <span class="gu-profile__status-meta">{% set topics = ngettext('%(num)d topic', '%(num)d topics', quality_topics) %}{% trans count=quality_count, topics=topics %}{{ count }} quality contribution in {{ topics }}{% pluralize %}{{ count }} quality contributions in {{ topics }}{% endtrans %}. <a href="{{ url_for('main.faq', _anchor='stemrecht' if events_on else 'faq-3-5') }}" id="guStatusHow">{# TRANSLATORS: profile, a link next to your status to the FAQ question about the right to vote. #}{{ _('How does this work?') }}</a></span>
           {% if not current_user.can_vote() %}
           {% set needed = thresholds.voter_min %}
           <span class="gu-profile__status-meta gu-profile__progress-note" id="guVoteProgress">{% trans quality_count=quality_count, needed=needed %}On the way to the right to vote: {{ quality_count }} of {{ needed }} quality contributions.{% endtrans %}</span>

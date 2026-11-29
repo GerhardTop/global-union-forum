@@ -12,7 +12,7 @@ Step 1d (K2, K2b, K10):
 /e?code=...                the field "Do you have an event code?"
 /e/<code>/qr.svg, qr.png   the QR code of the link (made here, no network)
 /e/<code>/nieuwe-link      a new code; the old link stops working
-/e/<code>/delen            POST: share with everyone, not now, or undo
+/e/<code>/delen            POST: make public, not now, or no longer public (K10)
 
 Step 1g (K14, K15):
 /e                         the page Events: the event code, Your events, and
@@ -48,11 +48,11 @@ def _form_data(form):
 
 
 def _data_of(event):
-    """The settings form filled in from the stored event (local times)."""
-    days = [(issues.to_local(d.starts_at), issues.to_local(d.ends_at)) for d in event.days]
+    """The settings form filled in from the stored event (times in the time zone of the event)."""
+    days = [(events.to_event_time(event, d.starts_at), events.to_event_time(event, d.ends_at)) for d in event.days]
     return {
         'name': event.name, 'note': event.note or '', 'format': event.format,
-        'location': event.location or '', 'online_url': event.online_url or '',
+        'location': event.location or '', 'timezone': event.timezone or events.DEFAULT_TIMEZONE,
         'online_between': '1' if event.online_between else '',
         'open_for_issues': '1' if event.open_for_issues else '',
         'everyone_votes': '1' if event.everyone_votes else '',
@@ -76,7 +76,8 @@ def _render(event, errors, data):
                            fresh=not data, rows=rows, locked=events.votes_locked(event),
                            voter_min=status.get_thresholds()['voter_min'],
                            event_days_max=issues.EVENT_DAYS_MAX, can_share=events.can_share(event, current_user)
-                           if event is not None else False, **_inject_phase_labels())
+                           if event is not None else False, timezones=events.timezone_choices(),
+                           default_timezone=events.DEFAULT_TIMEZONE, **_inject_phase_labels())
 
 
 @events_bp.route('/events/nieuw', methods=['GET', 'POST'])
@@ -196,11 +197,15 @@ def page(code):
         label = labels['phase_labels'].get(issue.phase, issue.phase)
         if label not in phases:
             phases.append(label)
+    link = url_for('events.page', code=event.code, _external=True)
+    lang = i18n.current()
     return render_template(
         'events/page.html', event=event, rows=counted, archived=archived, manage=manage,
         add_issue=events.can_add_issue(event, current_user), share_card=events.share_card(event, current_user),
         unfinished=unfinished, unfinished_phases=', '.join(str(p) for p in phases), open_now=open_now,
-        where=events.where(event), link=url_for('events.page', code=event.code, _external=True), **labels)
+        where=events.where(event), link=link, when=events.when_lines(event, lang),
+        local_days=events.local_days(event) if event.format in ('online', 'hybrid') else None,
+        invitation=events.invitation_text(event, lang) if manage else None, **labels)
 
 
 @events_bp.route('/e')
@@ -335,7 +340,7 @@ def new_link(code):
 @events_bp.route('/e/<code>/delen', methods=['POST'])
 @login_required
 def share(code):
-    """K10: share with all participants, "Not now", or undo; only the organiser."""
+    """K10: "Make public", "Not now", or "No longer public"; only the organiser."""
     event = events.by_code(code)
     if event is None:
         abort(404)
@@ -345,13 +350,13 @@ def share(code):
     action = request.form.get('action')
     if action == 'share' and event.shared_at is None:
         events.share(event, current_user)
-        # TRANSLATORS: after sharing an event with all participants of Global Union.
-        flash(gettext('The event is shared with all participants of Global Union.'), 'success')
+        # TRANSLATORS: after "Make public": the issues of the event are now in the overview for everyone.
+        flash(gettext('The issues are now publicly accessible.'), 'success')
     elif action == 'later':
         events.dismiss_share(event)
     elif action == 'unshare' and event.shared_at is not None:
         events.unshare(event, current_user)
-        # TRANSLATORS: after undoing the sharing of an event.
+        # TRANSLATORS: after "No longer public": the event is visible only to its participants again.
         flash(gettext('The event is only visible to its participants again.'), 'success')
     else:
         abort(400)

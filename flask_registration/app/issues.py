@@ -179,9 +179,10 @@ SCHEDULE_FIELDS = (('starts_at', '00:00'), ('adjust_starts_at', '00:00'), ('vote
                    ('vote_ends_at', '23:59'))
 
 
-def to_utc(local):
-    """Een naïeve Nederlandse tijd naar een naïeve UTC-tijd."""
-    return local.replace(tzinfo=LOCAL_TZ).astimezone(timezone.utc).replace(tzinfo=None)
+def to_utc(local, tz=None):
+    """Een naïeve Nederlandse tijd naar een naïeve UTC-tijd. Events step 1h:
+    with `tz` a time in that time zone (the time zone of the event, K16)."""
+    return local.replace(tzinfo=tz or LOCAL_TZ).astimezone(timezone.utc).replace(tzinfo=None)
 
 
 def to_local(moment):
@@ -239,8 +240,9 @@ def _days_between(start, end):
     return max(DAYS_MIN, min(DAYS_MAX, math.ceil((end - start).total_seconds() / 86400)))
 
 
-def parse_event_days(form, errors):
-    """De dagen van een event: [(begin, eind)] in UTC, gesorteerd."""
+def parse_event_days(form, errors, tz=None):
+    """De dagen van een event: [(begin, eind)] in UTC, gesorteerd. Events
+    step 1h: entered in `tz` (the time zone of the event); without it Dutch time."""
     days = []
     dates, starts, ends = form.getlist('event_day'), form.getlist('event_from'), form.getlist('event_to')
     for i, raw in enumerate(dates[:EVENT_DAYS_MAX]):
@@ -251,7 +253,7 @@ def parse_event_days(form, errors):
         if begin is None or end is None or end <= begin:
             errors['event_days'] = 'invalid'
             continue
-        days.append((to_utc(begin), to_utc(end)))
+        days.append((to_utc(begin, tz), to_utc(end, tz)))
     if not days and 'event_days' not in errors:
         errors['event_days'] = 'missing'
     return sorted(days)

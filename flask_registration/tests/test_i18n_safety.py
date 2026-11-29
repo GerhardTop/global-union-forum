@@ -325,6 +325,7 @@ SAME_IN_FRENCH = {
     '%d %B %Y': 'format de date identique en français',
     'Codex Alimentarius': "nom d'une norme", 'IFRS': "sigle d'une norme", 'IASB': "sigle d'une organisation",
     'Convention 108+': "nom d'une convention",
+    'Public': 'identique en français (la colonne des événements publics)',
 }
 
 

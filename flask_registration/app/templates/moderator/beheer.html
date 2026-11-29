@@ -190,9 +190,9 @@
                 {% if a.action == 'hide' %}{% trans snap=snap %}hid "{{ snap }}"{% endtrans %}
                 {% elif a.action == 'unhide' %}{% trans snap=snap %}made "{{ snap }}" visible again{% endtrans %}
                 {% elif a.action in ('delete_proposal', 'delete_chart') %}{% trans snap=snap %}deleted "{{ snap }}"{% endtrans %}
-                {# TRANSLATORS: log of the issue management: the organiser shared the event "snap" with everyone. #}
-                {% elif a.action == 'share_event' %}{% trans snap=snap %}shared the event "{{ snap }}" with all participants{% endtrans %}
-                {# TRANSLATORS: log of the issue management: the organiser undid sharing the event "snap". #}
+                {# TRANSLATORS: log of the issue management: the organiser chose "Make public" for the event "snap". #}
+                {% elif a.action == 'share_event' %}{% trans snap=snap %}made the issues of the event "{{ snap }}" publicly accessible{% endtrans %}
+                {# TRANSLATORS: log of the issue management: the organiser chose "No longer public" for the event "snap". #}
                 {% elif a.action == 'unshare_event' %}{% trans snap=snap %}made the event "{{ snap }}" visible only to its participants again{% endtrans %}
                 {# TRANSLATORS: log of the issue management: a new link (code) was made for the event "snap". #}
                 {% elif a.action == 'event_new_link' %}{% trans snap=snap %}made a new link for the event "{{ snap }}"{% endtrans %}

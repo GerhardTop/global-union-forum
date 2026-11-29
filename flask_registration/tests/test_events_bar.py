@@ -68,14 +68,16 @@ def test_the_bar_on_the_event_page_and_the_issue_pages(app, db, make_user, on):
     event, issue, proposal = _world(organiser)
     client = _client(app, organiser)
     page = _get(client, f'/e/{event.code}')
-    assert BAR in page
-    bar = page.split('class="gu-eventbar"')[1].split('</div>\n</div>')[0]
+    # Step 1h (K9): no bar on the event page itself; the link at the bottom of the event page leaves.
+    assert BAR not in page and 'class="gu-eventbar"' not in page
+    assert 'href="/e/verlaten" class="gu-eventpage__out"' in page
+    cockpit = _get(client, f'/vraagstuk/{issue.id}')
+    assert BAR in cockpit
+    bar = cockpit.split('class="gu-eventbar"')[1].split('</div>\n</div>')[0]
     assert f'Je bent bij: <strong class="gu-eventbar__name">' in bar and event.name in bar
     assert f'<a href="/e/{event.code}">Terug naar het event</a>' in bar
     assert '<a href="/e/verlaten" class="gu-eventbar__out">Bekijk de vraagstukken buiten dit event' in bar
     assert '<path d="M13 6l6 6-6 6"/>' in bar
-    # The link at the bottom of the event page leaves too.
-    assert 'href="/e/verlaten" class="gu-eventpage__out"' in page
     for path in _pages(issue, proposal):
         assert BAR in _get(client, path), path
 

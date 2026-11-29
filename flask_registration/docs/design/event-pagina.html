@@ -4,13 +4,21 @@
   vraagstuk binnen het event" op het canvas "Events, eventpagina met de balk en
   Iedereen mag stemmen"). Statisch, alleen om naar te kijken en naartoe te
   bouwen; geen app-code. VOORBEELDDATA: namen, aantallen en de code zijn niet echt.
-  Spec: docs/events.md (K2, K4, K8, K9, K10, K13, Weergave). Leidend zijn de
+  Spec: docs/events.md (K2, K4, K8, K9, K10, K13, K16, K17, Weergave). Leidend zijn de
   vormgeving, de volgorde, de teksten en de regels hieronder.
   - Het menu is het bestaande (_header.html). Binnen een niet gedeeld event staat
     Denk mee actief en wijst het naar de eventpagina (sessie, K9).
-  - De balk "Je bent bij: <event> · Terug naar het event" en "Bekijk de
-    vraagstukken buiten dit event" (haalt het event uit de sessie). Geen
+  - Geen balk op de eventpagina zelf (K9, besluit 29 november): de titel zegt
+    al waar je bent. De balk "Je bent bij: <event> · Terug naar het event" en
+    "Bekijk de vraagstukken buiten dit event" (haalt het event uit de sessie)
+    staat alleen op de pagina's van een vraagstuk (artboard 2). Geen
     kruimelpad op de eventpagina en de cockpit van een eventvraagstuk.
+  - Tijden in de tijdzone van het event, met "(tijd in <stad>)"; bij online en
+    hybride events voor een lezer in een andere tijdzone ook "Bij jou: ..."
+    (K16).
+  - Geen link naar het videogesprek (K13, besluit 29 november).
+  - In de strook de knop "Uitnodiging kopiëren" met een kant-en-klare tekst
+    (K17).
   - Adres /e/<code>, code van 8 tekens die niet te raden is (K2).
   - Deelnemers zien geen melding over stemrecht (K8). De knoppen "Nieuw
     vraagstuk bij dit event" en "Instellingen" en de grijze strook "Alleen
@@ -60,10 +68,6 @@ a{color:#1b74b8}a:hover{color:#155e96}
 </div>
 </header>
 
-<div role="region" aria-label="Je bent bij een event" style="background:#eaf2fb;border-bottom:1px solid #c5dcf4;padding:10px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:14px;color:#1b5e9a">
-<p style="margin:0">Je bent bij: <strong style="font-weight:600;color:#141b22">Global Union Avond Groningen</strong> <span aria-hidden="true">·</span> <a href="#event">Terug naar het event</a></p>
-<a href="event-overzicht.html" style="display:inline-flex;align-items:center;gap:6px">Bekijk de vraagstukken buiten dit event <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
-</div>
 
 <main style="max-width:1040px;margin:0 auto;padding:28px 40px 48px;display:flex;flex-direction:column;gap:22px">
 
@@ -73,8 +77,7 @@ a{color:#1b74b8}a:hover{color:#155e96}
 <div style="display:flex;flex-direction:column;gap:8px;flex:1 1 480px">
 <p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1b74b8">Event</p>
 <h1 id="eventTitle" style="margin:0;font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1.15">Global Union Avond Groningen</h1>
-<p style="margin:0;font-size:15px;color:#3a434e">Zaterdag 12 december 2026, 19:00 tot 22:00 <span aria-hidden="true">·</span> Forum, Groningen, en online</p>
-<p style="margin:0;font-size:14px"><a href="#videolink" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg>Meedoen via het videogesprek</a></p>
+<p style="margin:0;font-size:15px;color:#3a434e">Zaterdag 12 december 2026, 19:00 tot 22:00 (tijd in Amsterdam) <span aria-hidden="true">·</span> Forum, Groningen, en online</p>
 <p style="margin:0;font-size:13px;color:#6c7683">Organisator: Sanne Bakker</p>
 </div>
 
@@ -97,11 +100,13 @@ a{color:#1b74b8}a:hover{color:#155e96}
 <input id="eventLink" type="text" readonly value="globalunionforum.org/e/K7M2QXPA" style="flex:1;min-width:0;box-sizing:border-box;min-height:42px;border:1px solid #d3dae2;border-radius:8px;padding:9px 12px;font:500 15px Inter,system-ui,sans-serif;color:#141b22;background:#fff;letter-spacing:.02em">
 <button type="button" aria-label="Link kopiëren" title="Link kopiëren" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border-radius:8px;border:1px solid #d3dae2;background:#fff;color:#1b74b8;cursor:pointer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
 </div>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#525c69">Deel de link of de QR-code met de deelnemers, bijvoorbeeld op een dia of in de uitnodiging. Dit event is alleen zichtbaar voor de deelnemers aan dit event.</p>
-<p style="margin:0;font-size:14px;color:#3a434e">Eventcode: <strong style="font-weight:600;letter-spacing:.06em;color:#141b22">K7M2QXPA</strong> <span style="color:#6c7683">(om in te typen bij Denk mee)</span></p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#525c69">Deel de link of de QR-code met de deelnemers, bijvoorbeeld op een dia of in je uitnodiging. Dit event is alleen zichtbaar voor de deelnemers aan dit event.</p>
+<p style="margin:0;font-size:14px;color:#3a434e">Eventcode: <strong style="font-weight:600;letter-spacing:.06em;color:#141b22">K7M2QXPA</strong> <span style="color:#6c7683">(om in te typen op de pagina Events)</span></p>
+<p style="margin:0"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg> Uitnodiging kopiëren</button></p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#525c69">Je stuurt zelf de uitnodiging. Dit is een kant-en-klare tekst met de naam, de dagen, de plek, de link en de eventcode. Plak hem in de uitnodiging van je videogesprek (Teams, Zoom), in een mail of in een app.</p>
 <p style="margin:0;font-size:13px"><a href="#nieuwe-link">Nieuwe link maken</a></p>
 <ul style="margin:0;padding-inline-start:18px;font-size:14px;line-height:1.6;color:#3a434e">
-<li>Na afloop kies je of je het event deelt met alle deelnemers van Global Union.</li>
+<li>Na afloop kies je of je de vraagstukken publiek toegankelijk maakt in het Global Union forum.</li>
 <li>Iedereen mag stemmen: aan. <a href="event-formulier.html">Wijzigen</a></li>
 </ul>
 </div>

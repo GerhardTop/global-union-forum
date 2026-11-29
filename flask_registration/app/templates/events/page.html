@@ -3,18 +3,21 @@
 
 {#
   Events step 1d (docs/events.md, K2, K4, K8, K10, K13), built to
-  docs/design/event-pagina.html (artboard 1, without the bar: step 1e) and
-  docs/design/event-delen.html (the card after the last day). For everyone
-  with the link; the strip "Only visible to you as organiser" and the
-  buttons only for whoever may. No message about the right to vote (K8).
-  Works without JavaScript (copy: select the text in the field).
+  docs/design/event-pagina.html (artboard 1), docs/design/event-leeg.html
+  (artboard 1b, no issues yet) and docs/design/event-delen.html (the card
+  after the last day). For everyone with the link; the strip "Only visible
+  to you as organiser" and the buttons only for whoever may. No message
+  about the right to vote (K8). Step 1h: no bar here (K9), the times in the
+  time zone of the event with "At yours" for online and hybrid events (K16),
+  no link to the video call (K13), the invitation text (K17). Works without
+  JavaScript (copy: select the text in the field; the invitation under
+  "View invitation").
 #}
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt, mt_inline with context %}
 {% set i_copy %}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>{% endset %}
 {% set i_check %}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>{% endset %}
 {% set i_download %}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>{% endset %}
-{% set i_video %}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>{% endset %}
 {% set i_arrow %}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>{% endset %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner gu-eventpage">
@@ -32,15 +35,17 @@
         <div class="gu-eventpage__intro">
           <p class="gu-eyebrow">{{ _('Event') }}</p>
           {{ mt(event, 'name', 'h1', 'gu-eventpage__title', id='eventTitle') }}
-          {% for day in event.days %}
-          {% set start = day.starts_at | local | datetimeformat('EEEE d MMMM y, HH:mm') %}
-          <p class="gu-eventpage__when">{{ start[:1] | upper }}{{ start[1:] }} {{ _('to') }} {{ day.ends_at | local | datetimeformat('HH:mm') }}{% if where %} <span aria-hidden="true">·</span> {{ where }}{% endif %}</p>
+          {% for line in when %}
+          <p class="gu-eventpage__when">{{ line }}{% if where %} <span aria-hidden="true">·</span> {{ where }}{% endif %}</p>
           {% else %}
           {% if where %}<p class="gu-eventpage__when">{{ where }}</p>{% endif %}
           {% endfor %}
-          {% if event.online_url %}
-          {# TRANSLATORS: link on the event page to the video call or livestream of the event. #}
-          <p class="gu-eventpage__video"><a href="{{ event.online_url }}" target="_blank" rel="noopener nofollow">{{ i_video }}{{ _('Join via the video call') }}</a></p>
+          {% if local_days %}
+          {# Step 1h (K16): filled in by the script below in the reader's time zone, only when that gives other times; nothing is stored or sent. #}
+          {# TRANSLATORS: on the event page, before the times of the event in the reader's own time zone ("At yours: Saturday 12 December 2026, 13:00 to 16:00 (time in New York)"). #}
+          <p class="gu-eventpage__local" id="eventLocal" hidden data-tz="{{ event.timezone }}" data-lang="{{ lang }}"
+             data-days="{{ local_days | tojson | forceescape }}" data-label="{{ _('Your local time:') }}" data-to="{{ _('to') }}"
+             data-timein="{{ _('time in %(city)s', city='%(city)s') }}"></p>
           {% endif %}
           {% if event.created_by %}
           {# TRANSLATORS: on the event page: who organises the event. #}
@@ -83,22 +88,38 @@
             </div>
             <p class="gu-sr-only" id="copyStatus" aria-live="polite"></p>
             {% if event.shared_at %}
-            {# TRANSLATORS: in the organiser's strip after the event was shared. #}
-            <p class="gu-composer__hint">{{ _('This event is shared with all participants of Global Union.') }}</p>
+            {# TRANSLATORS: in the organiser's strip and the event settings after "Make public". #}
+            <p class="gu-composer__hint">{{ _('The issues of this event are publicly accessible in the Global Union forum.') }}</p>
             {% else %}
-            {# TRANSLATORS: in the organiser's strip on the event page; participants are those who have the link. #}
-            <p class="gu-composer__hint">{{ _('Share the link or the QR code with the participants, for example on a slide or in the invitation. This event is only visible to the participants of this event.') }}</p>
+            {# TRANSLATORS: in the organiser's strip on the event page; participants are those who have the link; "your invitation" is the one the organiser sends. #}
+            <p class="gu-composer__hint">{{ _('Share the link or the QR code with the participants, for example on a slide or in your invitation. This event is only visible to the participants of this event.') }}</p>
             {% endif %}
-            {# TRANSLATORS: in the organiser's strip: the event code, which people can type in "Have your say". #}
+            {# TRANSLATORS: in the organiser's strip: the event code, which people can type in on the page Events. #}
             <p class="gu-eventpage__code">{% trans code=event.code %}Event code: <strong>{{ code }}</strong>{% endtrans %}
-              {# TRANSLATORS: after the event code: where people type it in. #}
-              <span class="gu-eventpage__muted">{{ _('(to type in at Have your say)') }}</span></p>
+              {# TRANSLATORS: after the event code: where people type it in ("Events" is the page /e). #}
+              <span class="gu-eventpage__muted">{{ _('(to type in on the page Events)') }}</span></p>
+            {# Step 1h (K17): the invitation; with JavaScript the button copies it, without it the text under "View invitation". #}
+            {# TRANSLATORS: button in the organiser's strip that copies a ready invitation text. #}
+            <p class="gu-eventpage__invite"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite" hidden
+                 {# TRANSLATORS: on the button "Copy invitation" for two seconds after copying. #}
+                 data-copied="{{ _('Invitation copied') }}"><span class="gu-eventpage__ico">{{ i_copy }}</span> <span class="gu-eventpage__invitelabel">{{ _('Copy invitation') }}</span></button></p>
+            <details class="gu-eventpage__invitedetails" id="inviteDetails">
+              {# TRANSLATORS: without JavaScript: opens the invitation text to copy it yourself. #}
+              <summary>{{ _('View invitation') }}</summary>
+              {# TRANSLATORS: label of the field with the invitation text, without JavaScript. #}
+              <label for="inviteText" class="gu-eventpage__label">{{ _('Invitation text') }}</label>
+              <textarea id="inviteText" class="gu-composer__input gu-eventpage__invitetext" rows="12" readonly>{{ invitation }}</textarea>
+            </details>
+            {# TRANSLATORS: shown and read out after "Copy invitation", above the copied text. #}
+            <div id="inviteCopied" role="status" class="gu-eventpage__invitecopied" data-intro="{{ _('Copied. This is the text you paste:') }}"></div>
+            {# TRANSLATORS: hint under "Copy invitation"; Teams and Zoom are names of video call apps. #}
+            <p class="gu-composer__hint">{{ _('You send the invitation yourself. This is a ready text with the name, the days, the place, the link and the event code. Paste it into the invitation of your video call (Teams, Zoom), into a mail or into an app.') }}</p>
             {# TRANSLATORS: link to make a new code, so the old link and QR code stop working. #}
             <p class="gu-eventpage__small"><a href="{{ url_for('events.new_link', code=event.code) }}">{{ _('Make a new link') }}</a></p>
             <ul class="gu-eventpage__facts">
               {% if not event.shared_at %}
-              {# TRANSLATORS: in the organiser's strip, before the event is shared. #}
-              <li>{{ _('Afterwards you choose whether to share the event with all participants of Global Union.') }}</li>
+              {# TRANSLATORS: in the organiser's strip, before "Make public". #}
+              <li>{{ _('Afterwards you choose whether to make the issues publicly accessible in the Global Union forum.') }}</li>
               {% endif %}
               {# TRANSLATORS: in the organiser's strip: the setting "Everyone may vote" is on or off; followed by the link "Change". #}
               <li>{% if event.everyone_votes %}{{ _('Everyone may vote: on.') }}{% else %}
@@ -133,22 +154,22 @@
     {% if share_card %}
     <section class="gu-eventpage__card gu-eventpage__share" aria-labelledby="shareTitle">
       {# TRANSLATORS: heading of the card for the organiser after the last day of the event. #}
-      <h2 id="shareTitle" class="gu-eventpage__h2">{{ _('The event is over. Do you want to share it with all participants of Global Union?') }}</h2>
-      {# TRANSLATORS: on the share card; "Have your say" is the overview of all issues. #}
-      <p>{{ _('The issues of the event then appear in the overview Have your say, with the name of the event. Everyone can read them, with the results and the follow-up.') }}</p>
+      <h2 id="shareTitle" class="gu-eventpage__h2">{{ _('The event is over. Do you want to make the issues publicly accessible in the Global Union forum?') }}</h2>
+      {# TRANSLATORS: on the card after the event; "Have your say" is the overview of all issues. #}
+      <p>{{ _('The issues then appear in the overview Have your say, with the name of the event. Everyone can read them, also without an account, with the results and the follow-up.') }}</p>
       {% if unfinished %}
-      {# TRANSLATORS: on the share card; %(phases)s are the phases of the issues that are not finished. #}
-      <p class="gu-composer__hint">{{ ngettext('One issue is not finished yet (%(phases)s). After sharing, everyone can take part there.', '%(num)d issues are not finished yet (%(phases)s). After sharing, everyone can take part there.', unfinished | length, phases=unfinished_phases) }}</p>
+      {# TRANSLATORS: on the card after the event; %(phases)s are the phases of the issues that are not finished. #}
+      <p class="gu-composer__hint">{{ ngettext('One issue is not finished yet (%(phases)s). After making it public, everyone can take part there.', '%(num)d issues are not finished yet (%(phases)s). After making them public, everyone can take part there.', unfinished | length, phases=unfinished_phases) }}</p>
       {% endif %}
       <form method="POST" action="{{ url_for('events.share', code=event.code) }}" class="gu-eventpage__sharebtns">
         {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-        {# TRANSLATORS: button on the share card and in the settings. #}
-        <button type="submit" name="action" value="share" class="gu-btn gu-btn--primary">{{ _('Share with all participants') }}</button>
-        {# TRANSLATORS: button on the share card: do not share now. #}
+        {# TRANSLATORS: button on the card after the event and in the settings: the issues of the event become publicly accessible. #}
+        <button type="submit" name="action" value="share" class="gu-btn gu-btn--primary">{{ _('Make public') }}</button>
+        {# TRANSLATORS: button on the card after the event: do not make it public now. #}
         <button type="submit" name="action" value="later" class="gu-btn gu-btn--ghost">{{ _('Not now') }}</button>
       </form>
-      {# TRANSLATORS: under the buttons of the share card. #}
-      <p class="gu-composer__hint">{{ _('With Not now the event stays visible only to its participants. You can still share it later in the settings, and undo it there too.') }}</p>
+      {# TRANSLATORS: under the buttons of the card after the event; "Not now", "Settings", "Make public" and "No longer public" are the words of the buttons. #}
+      <p class="gu-composer__hint">{{ _('With Not now the event stays visible only to its participants. You can still make it public later in the Settings; there you also find the button No longer public.') }}</p>
     </section>
     {% endif %}
 
@@ -176,8 +197,19 @@
         {% endfor %}
       </ol>
       {% else %}
-      {# TRANSLATORS: on the event page when the event has no issues yet. #}
-      <p class="gu-composer__hint gu-eventpage__empty">{{ _('There are no issues for this event yet.') }}</p>
+      {# Step 1h (artboard 1b): the empty box. #}
+      <div class="gu-eventpage__emptybox">
+        {# TRANSLATORS: in the empty list on the event page. #}
+        <p class="gu-eventpage__emptytitle">{{ _('No issues for this event yet.') }}</p>
+        {% if add_issue and not archived %}
+        {# TRANSLATORS: in the empty list on the event page, for whoever may add an issue. #}
+        <p class="gu-composer__hint">{{ _('Add the first issue. Participants with the link see it right away.') }}</p>
+        <p><a href="{{ url_for('issues.new', event=event.code) }}" class="gu-btn gu-btn--primary"><span aria-hidden="true">+</span> {{ _('New issue for this event') }}</a></p>
+        {% else %}
+        {# TRANSLATORS: in the empty list on the event page, for participants who may not add an issue. #}
+        <p class="gu-composer__hint">{{ _('The organiser is still adding the issues. Come back later via the link or the event code.') }}</p>
+        {% endif %}
+      </div>
       {% endif %}
     </section>
 
@@ -192,6 +224,44 @@
 </div>
 {% endblock %}
 
+{% if local_days %}
+<script nonce="{{ csp_nonce() }}">
+  /* Step 1h (K16): "At yours": the days in the time zone of this browser, only when that gives
+     other times than the time zone of the event. Nothing is stored or sent. */
+  (function () {
+    var el = document.getElementById('eventLocal');
+    if (!el || !window.Intl || !Intl.DateTimeFormat) return;
+    var here;
+    try { here = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return; }
+    if (!here || here === el.dataset.tz) return;
+    var lang = el.dataset.lang, days = JSON.parse(el.dataset.days);
+    function fmt(tz, opts) {
+      opts.timeZone = tz;
+      try { return new Intl.DateTimeFormat(lang, opts); } catch (e) { return null; }
+    }
+    var dayOpts = {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'};
+    var timeOpts = {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'};
+    var dayHere = fmt(here, Object.assign({}, dayOpts)), timeHere = fmt(here, Object.assign({}, timeOpts));
+    var dayThere = fmt(el.dataset.tz, Object.assign({}, dayOpts)), timeThere = fmt(el.dataset.tz, Object.assign({}, timeOpts));
+    if (!dayHere || !timeHere || !dayThere || !timeThere) return;
+    var city = here.split('/').pop().replace(/_/g, ' ');
+    var timein = el.dataset.timein.replace('%(city)s', city);
+    var lines = [];
+    days.forEach(function (d) {
+      var start = new Date(d[0]), end = new Date(d[1]);
+      var same = dayHere.format(start) === dayThere.format(start) && timeHere.format(start) === timeThere.format(start)
+        && timeHere.format(end) === timeThere.format(end);
+      if (!same) {
+        lines.push(dayHere.format(start) + ', ' + timeHere.format(start) + ' ' + el.dataset.to + ' '
+          + timeHere.format(end) + ' (' + timein + ')');
+      }
+    });
+    if (!lines.length) return;
+    el.textContent = el.dataset.label + ' ' + lines.join('; ');
+    el.hidden = false;
+  })();
+</script>
+{% endif %}
 {% if manage %}
 <script nonce="{{ csp_nonce() }}">
   (function () {
@@ -209,6 +279,32 @@
       copyLink.hidden = false;
       copyLink.addEventListener('click', function () {
         navigator.clipboard.writeText(field.value).then(function () { done(copyLink); }, function () { field.select(); });
+      });
+    }
+    // Step 1h (K17): the invitation. With the clipboard the button copies it and shows the text it copied;
+    // without it the text stays under "View invitation".
+    var copyInvite = document.getElementById('copyInvite');
+    var inviteText = document.getElementById('inviteText');
+    var inviteDetails = document.getElementById('inviteDetails');
+    var inviteCopied = document.getElementById('inviteCopied');
+    if (copyInvite && navigator.clipboard && navigator.clipboard.writeText) {
+      copyInvite.hidden = false;
+      inviteDetails.hidden = true;
+      var label = copyInvite.querySelector('.gu-eventpage__invitelabel');
+      var original = label.textContent;
+      copyInvite.addEventListener('click', function () {
+        navigator.clipboard.writeText(inviteText.value).then(function () {
+          label.textContent = copyInvite.dataset.copied;
+          setTimeout(function () { label.textContent = original; }, 2000);
+          inviteCopied.textContent = '';
+          var intro = document.createElement('p');
+          intro.textContent = inviteCopied.dataset.intro;
+          var box = document.createElement('pre');
+          box.className = 'gu-eventpage__invitebox';
+          box.textContent = inviteText.value;
+          inviteCopied.appendChild(intro);
+          inviteCopied.appendChild(box);
+        }, function () { copyInvite.hidden = true; inviteDetails.hidden = false; inviteDetails.open = true; });
       });
     }
     var copyQr = document.getElementById('copyQr');

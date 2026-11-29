@@ -99,3 +99,16 @@ def test_the_guard_catches_physical_properties():
                 'margin: 0 auto', 'border-radius: 8px', 'padding: 1px 2px 3px 2px', 'text-transform: uppercase',
                 'border-start-end-radius: 4px', 'transition: inset-inline-start .15s'):
         assert not physical_on(css), css
+
+
+def test_the_css_of_events_step_1h_is_logical():
+    """Events step 1h: the grid of the days, the empty box and the
+    invitation in kit.css, with logical properties only."""
+    with open(os.path.join(CSS_DIR, 'kit.css'), encoding='utf-8') as f:
+        text = f.read()
+    for selector in ('.gu-eventdays--event', '.gu-eventdays__add', '.gu-eventdays__tz', '.gu-eventform__between',
+                     '.gu-eventpage__local', '.gu-eventpage__emptybox', '.gu-eventpage__invitebox'):
+        rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
+        assert rules, selector
+        for rule in rules:
+            assert physical_on(rule) == [], (selector, rule)

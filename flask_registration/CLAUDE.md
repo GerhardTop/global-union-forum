@@ -14,7 +14,7 @@
 
 ## Events
 
-`docs/events.md` is de bouw-specificatie voor events (een eigen ruimte per bijeenkomst, op een locatie of online, met een link, eventcode en QR-code die niet te raden zijn; alleen zichtbaar voor de deelnemers tot de organisator het na afloop deelt; met de instellingen "Iedereen mag stemmen" en "Deelnemers mogen vraagstukken toevoegen") en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/event-pagina.html` (de eventpagina met de balk, en een vraagstuk binnen het event), `docs/design/event-stemblok.html`, `docs/design/event-formulier.html`, `docs/design/event-events.html` (de pagina Events: eventcode, Jouw events, zelf organiseren) en `docs/design/event-delen.html`.
+`docs/events.md` is de bouw-specificatie voor events (een eigen ruimte per bijeenkomst, op een locatie of online, met een link, eventcode en QR-code die niet te raden zijn; alleen zichtbaar voor de deelnemers tot de organisator het na afloop deelt; met de instellingen "Iedereen mag stemmen" en "Deelnemers mogen vraagstukken toevoegen") en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/event-pagina.html` (de eventpagina met de balk, en een vraagstuk binnen het event), `docs/design/event-stemblok.html`, `docs/design/event-formulier.html`, `docs/design/event-leeg.html` (de eventpagina zonder vraagstukken), `docs/design/event-events.html` (de pagina Events: eventcode, Jouw events, zelf organiseren) en `docs/design/event-delen.html`.
 
 ## Toegankelijkheid
 

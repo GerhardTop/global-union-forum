@@ -331,7 +331,9 @@ def _migrate_issues(existing):
 # verse database maakt db.create_all() ze aan; nieuwe tabellen ook.
 _POLISH_COLUMNS = {
     # Events step 1d: the organiser chose "Not now" on the share card.
-    'events': (('share_dismissed_at', 'TIMESTAMP NULL'),),
+    'events': (('share_dismissed_at', 'TIMESTAMP NULL'),
+               # Step 1h (K16): the time zone of the event; existing events get Amsterdam.
+               ("timezone", "VARCHAR(64) NOT NULL DEFAULT 'Europe/Amsterdam'")),
     # User moderation step 1: suspension end and the anonymising fields (the
     # tables user_warnings and user_suspensions come from db.create_all()).
     'users': (('suspended_until', 'TIMESTAMP NULL'), ('deleted_at', 'TIMESTAMP NULL'),
@@ -1010,6 +1012,8 @@ def create_app():
             # Events (docs/events.md): the switch EVENTS, for the templates.
             events_on=_events.enabled(app),
             event_where=_events.where,
+            # Step 1h (K16): the first day of an event in its own time zone, with the city.
+            event_when_short=_events.when_short,
             # Step 1e: the bar "You are at", the current event for the menu,
             # and whether an issue is inside an event that is not shared.
             event_bar=_events.bar_event, header_event=_events.current_event, event_inside=_events.inside,

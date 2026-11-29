@@ -4,7 +4,8 @@
 {#
   Events step 1g (docs/events.md, K15): every event for the moderators,
   newest first: name (link to the event), organiser (link to the dossier),
-  first day, shared, number of issues, archived. Context: rows.
+  first day (step 1h: in the time zone of the event), public (K10), number
+  of issues, archived. Context: rows.
 #}
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt_inline with context %}
@@ -28,8 +29,8 @@
             <th scope="col">{{ pgettext('events table column', 'Organiser') }}</th>
             {# TRANSLATORS: column in the table of events: the first day of the event. #}
             <th scope="col">{{ _('First day') }}</th>
-            {# TRANSLATORS: column in the table of events: shared with all participants or not. #}
-            <th scope="col">{{ _('Shared') }}</th>
+            {# TRANSLATORS: column in the table of events: whether the organiser made the issues publicly accessible (Yes or No). #}
+            <th scope="col">{{ pgettext('events table column', 'Public') }}</th>
             <th scope="col">{{ _('Issues') }}</th>
             <th scope="col">{{ _('Archived') }}</th>
           </tr>
@@ -39,7 +40,7 @@
           <tr>
             <td><a href="{{ url_for('events.page', code=ev.code) }}">{{ mt_inline(ev, 'name') }}</a></td>
             <td>{% if ev.created_by %}<a href="{{ url_for('admin.gebruiker', user_id=ev.created_by.id) }}">{{ ev.created_by.handle }}</a>{% else %}{{ _('by a deleted account') }}{% endif %}</td>
-            <td>{% if first %}{{ first | local | datetimeformat('d MMM y HH:mm') }}{% endif %}</td>
+            <td>{% if first %}{{ event_when_short(ev) }}{% endif %}</td>
             <td>{{ _('Yes') if ev.shared_at else _('No') }}</td>
             <td>{{ n_issues }}</td>
             <td>{{ _('Yes') if ev.archived_at else _('No') }}</td>

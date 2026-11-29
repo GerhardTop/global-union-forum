@@ -73,7 +73,6 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Participants may add issues | Deelnemers mogen vraagstukken toevoegen | Los participantes pueden añadir cuestiones | De instelling op een event; "participante" is in het enkelvoud genderneutraal. |
 | Where does the event take place? | Waar vindt het event plaats? | ¿Dónde tiene lugar el evento? | De vraag boven de vorm van een event. |
 | At a location / Online / At a location and online | Op een locatie / Online / Op een locatie en online | En un lugar / En línea / En un lugar y en línea | De drie vormen van een event (codes location, online, hybrid). |
-| Link to the video call or the livestream | Link naar het videogesprek of de livestream | Enlace a la videollamada o a la transmisión en directo | Niet de link naar het event zelf; vandaar de volledige naam. |
 | Fixed since voting began. | Vastgelegd sinds het stemmen begon. | Fijado desde que empezó la votación. | Onder het uitgeschakelde vinkje Iedereen mag stemmen. |
 | For everyone | Voor iedereen | Para todos | De soort vraagstuk waar iedereen aan meedoet (niet van een event); vervangt het label "Online". |
 | From events | Van events | De eventos | Het filter in Denk mee. |
@@ -87,8 +86,6 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Copy QR code / Download QR code | QR-code kopiëren / QR-code downloaden | Copiar código QR / Descargar código QR | Icoonknoppen. |
 | Scan to take part | Scan om mee te doen | Escanea para participar | Onder de QR-code. |
 | Make a new link | Nieuwe link maken | Crear un enlace nuevo | De oude link en QR-code werken daarna niet meer. |
-| Share with all participants | Delen met alle deelnemers | Compartir con todos los participantes | Na afloop, alleen de organisator. |
-| Join via the video call | Meedoen via het videogesprek | Participar por videollamada | De link naar het videogesprek op de eventpagina. |
 | You are at: … | Je bent bij: … | Estás en: … | De balk bovenaan de pagina's van een event; daarna de naam van het event. |
 | May organise events | Mag events organiseren | Puede organizar eventos | Het recht (K14) op de gebruikerspagina in het beheer; een moderator geeft het, op verzoek of zonder. |
 | Organise an event yourself? | Zelf een event organiseren? | ¿Quieres organizar un evento? | De kop van het blok op de pagina Events voor wie het recht nog niet heeft. |
@@ -99,6 +96,14 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Reject | Afwijzen | Rechazar | Idem, met een optionele reden. |
 | Give the right | Recht geven | Dar el derecho | Op de gebruikerspagina, zonder verzoek. |
 | Take away the right | Recht intrekken | Retirar el derecho | Op de gebruikerspagina; bestaande events blijven staan. |
+| Time zone | Tijdzone | Zona horaria | Het veld bij Dagen in het eventformulier (K16). |
+| Your local time: | Bij jou: | En tu zona horaria: | De regel onder de tijden van een online of hybride event, in de tijdzone van de lezer (K16). |
+| time in <city> | tijd in <stad> | hora de <ciudad> | Achter de tijden van een event, tussen haakjes; de stad via Babel. |
+| Copy invitation | Uitnodiging kopiëren | Copiar invitación | De knop in de strook van de organisator (K17). |
+| Invitation copied | Uitnodiging gekopieerd | Invitación copiada | Twee seconden op de knop na het kopiëren. |
+| View invitation | Uitnodiging bekijken | Ver invitación | Zonder JavaScript: de tekst om zelf te kopiëren. |
+| Make public / No longer public | Publiek maken / Niet meer publiek | Hacer público / Dejar de ser público | Na afloop, alleen de organisator (K10; vervangt "Compartir con todos los participantes"). |
+| publicly accessible | publiek toegankelijk | de acceso público | "de acceso público en el Global Union Forum"; de merknaam blijft. |
 | initiator | initiatiefnemer | Promotor | Vaste label voor wie een cuestión start; de gangbare term bij burgerinitiatieven. |
 | think tank | denktank | laboratorio de ideas | De door de RAE aanbevolen term. |
 | moderation | moderatie | moderación | Zelfde woord. |

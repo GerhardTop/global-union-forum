@@ -6,15 +6,16 @@
   Events step 1c: with EVENTS on the name (translated content), the days and
   the location come from issue.event. Step 1d: the name links to the event
   page, and an issue without an event is "For everyone" instead of "Online".
+  Step 1h (K16): the first day in the time zone of the event, with its city.
 #}
 <span class="gu-issue-kind gu-issue-kind--{{ issue.kind }}">
   {%- if issue.kind == 'event' and events_on and issue.event -%}
     {%- from '_mt.html' import mt_inline with context -%}
     {%- set ev = issue.event -%}
     {%- set days = ev.days -%}
-    {%- set when = (days[0].starts_at | local) if days else none -%}
+    {%- set when = event_when_short(ev) -%}
     {%- set place = event_where(ev) -%}
-    {{ _('Event') }} · <a href="{{ url_for('events.page', code=ev.code) }}" class="gu-issue-kind__event">{{ mt_inline(ev, 'name') }}</a>{% if when %} · {{ when | datetimeformat('d MMM y HH:mm') }}{% if days | length > 1 %} ({{ _('%(num)s days', num=days | length) }}){% endif %}{% endif %}{% if place %}{{ ', ' if when else ' · ' }}{{ place }}{% endif %}
+    {{ _('Event') }} · <a href="{{ url_for('events.page', code=ev.code) }}" class="gu-issue-kind__event">{{ mt_inline(ev, 'name') }}</a>{% if when %} · {{ when }}{% if days | length > 1 %} ({{ _('%(num)s days', num=days | length) }}){% endif %}{% endif %}{% if place %}{{ ', ' if when else ' · ' }}{{ place }}{% endif %}
   {%- elif issue.kind == 'event' -%}
     {%- set days = issue.event_days if issue.id else [] -%}
     {%- set when = (days[0].starts_at | local) if days else issue.event_date -%}
