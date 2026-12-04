@@ -56,6 +56,9 @@ def test_the_formula():
     ('--gu-fg-3', GREY, 4.5),
     ('--gu-border-field', WHITE, 3),      # borders of fields and white buttons
     ('--gu-action', WHITE, 3),            # the focus line
+    ('--gu-fg-warn', '--gu-bg-warn', 4.5),          # events step 1k: text of gu-alert--warn
+    ('--gu-fg-warn-strong', '--gu-bg-warn', 4.5),   # its bold sentence
+    ('--gu-border-warn', '--gu-bg-warn', 3),        # its border and triangle icon
 ])
 def test_the_pairs_of_the_decision(foreground, background, minimum):
     tokens = _tokens()

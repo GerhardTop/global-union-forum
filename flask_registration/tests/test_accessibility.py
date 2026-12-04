@@ -319,12 +319,17 @@ def pages_1j(app, make_user, lang):
     locked.everyone_votes_locked_at = datetime.utcnow()
     locked.days[0].starts_at = datetime.utcnow() - timedelta(hours=1)
     locked.days[0].ends_at = datetime.utcnow() + timedelta(hours=2)
+    # Step 1k: the confirmation before Voting, with the warning block.
+    voting = _event(organiser)
+    for issue in (voting, _issue_in(voting, organiser)):
+        issue.phase = 'bijstellen'
     from app import db as _db
     _db.session.commit()
     org, mem = _client(app, organiser, lang), _client(app, member, lang)
     return [(org, f'/{event.code}'), (mem, f'/{event.code}'), (org, f'/events/{event.code}/volgende-fase'),
             (org, f'/gesprekken/nieuw?event={event.code}'), (mem, f'/gesprekken/nieuw?event={event.code}'),
-            (org, f'/events/{locked.code}/instellingen'), (org, f'/{locked.code}'), (org, '/events/nieuw')]
+            (org, f'/events/{locked.code}/instellingen'), (org, f'/{locked.code}'), (org, '/events/nieuw'),
+            (org, f'/events/{voting.code}/volgende-fase')]
 
 
 @pytest.mark.parametrize('lang', ['nl', 'en'])
@@ -350,6 +355,11 @@ def test_the_pages_of_events_step_1j(app, db, make_user, monkeypatch, lang):
             for name in ('support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote'):
                 field = page.split(f'name="{name}"')[1].split('>')[0]
                 assert 'disabled aria-describedby="rulesLocked"' in field, name
+        if n == 8:
+            # Step 1k: the warning is not colour alone (an icon and text), role note, an h1.
+            alert = page.split('class="gu-alert gu-alert--warn" role="note">')[1].split('</form>')[0]
+            assert '<svg' in alert and '<strong>' in alert
+            assert re.findall(r'<(h[1-6])\b', page[page.index('<main'):])[:1] == ['h1']
         if n == 6:
             line = page.split('<p class="gu-eventstate">')[1].split('</p>')[0]
             assert 'role=' not in line and 'aria-live' not in line

@@ -420,7 +420,9 @@ def next_phase(code):
         flash(gettext('All issues are now in the phase %(phase)s.', phase=label), 'success')
         return redirect(url_for('events.page', code=event.code), code=303)
     content_i18n.preload([event], 'name')
-    return render_template('events/next_phase.html', event=event, phase_label=label)
+    # Step 1k (artboard 1f): what changes per step; a stronger warning before Voting.
+    return render_template('events/next_phase.html', event=event, phase_label=label, upcoming=upcoming,
+                           current=events.current_phase(event), to_voting=upcoming == 'stemmen')
 
 
 @events_bp.route('/events/<code>/volgen', methods=['POST'])

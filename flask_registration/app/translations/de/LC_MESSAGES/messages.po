@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 13:38+0100\n"
+"POT-Creation-Date: 2026-12-04 14:03+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -3723,7 +3723,7 @@ msgstr "Mein Konto löschen"
 #: app/templates/admin/dashboard.html:170
 #: app/templates/admin/dashboard.html:178 app/templates/events/form.html:195
 #: app/templates/events/new_link.html:24
-#: app/templates/events/next_phase.html:26
+#: app/templates/events/next_phase.html:63
 #: app/templates/events/request_edit.html:28
 #: app/templates/events/request_withdraw.html:27
 #: app/templates/forum/_post.html:218 app/templates/forum/_post.html:246
@@ -4269,7 +4269,7 @@ msgstr "Neue Veranstaltung"
 #. hint under the choice Event in the issue form (events step 1j).
 #: app/templates/events/form.html:34 app/templates/events/index.html:43
 #: app/templates/events/new_link.html:14
-#: app/templates/events/next_phase.html:16 app/templates/events/notice.html:2
+#: app/templates/events/next_phase.html:22 app/templates/events/notice.html:2
 #: app/templates/events/notice.html:14 app/templates/events/page.html:42
 #: app/templates/forum/new_thread.html:66 app/templates/forum/thread.html:59
 #: app/templates/issues/_kind.html:18 app/templates/issues/_kind.html:22
@@ -4617,20 +4617,78 @@ msgstr "Neuen Link erstellen"
 msgid "The old link and QR code then no longer work. Printed QR codes neither."
 msgstr "Der alte Link und der QR-Code funktionieren dann nicht mehr. Auch gedruckte QR-Codes nicht."
 
+#. title of the confirmation before all issues of an event go to the phase
+#. Voting.
+#: app/templates/events/next_phase.html:2
+#: app/templates/events/next_phase.html:17
+msgid "Start voting"
+msgstr "Die Abstimmung starten"
+
 #. button on the event page; %(phase)s is the name of the next phase ("All
 #. issues to Adjust the proposals").
 #: app/templates/events/next_phase.html:2
-#: app/templates/events/next_phase.html:11 app/templates/events/page.html:206
+#: app/templates/events/next_phase.html:17 app/templates/events/page.html:206
 #, python-format
 msgid "All issues to %(phase)s"
 msgstr "Alle Fragestellungen zu %(phase)s"
 
-#. the confirmation before moving all issues of an event on; %(phase)s is the
-#. name of the next phase.
-#: app/templates/events/next_phase.html:23
+#. in bold in the warning before all issues of an event go to the phase Voting.
+#: app/templates/events/next_phase.html:33
+msgid "Voting starts for all issues of this event."
+msgstr "Die Abstimmung beginnt für alle Fragestellungen dieser Veranstaltung."
+
+#. in the warning before voting starts; "Everyone may vote" is the setting of
+#. the event.
+#: app/templates/events/next_phase.html:36
+msgid "The proposals go to the vote. The voting rules and Everyone may vote are then fixed."
+msgstr "Die Vorschläge gehen in die Abstimmung. Die Abstimmungsregeln und Alle dürfen abstimmen stehen dann fest."
+
+#. in the warning before voting starts, when the setting "Everyone may vote" is
+#. off.
+#: app/templates/events/next_phase.html:39
+msgid "The proposals go to the vote. The voting rules are then fixed."
+msgstr "Die Vorschläge gehen in die Abstimmung. Die Abstimmungsregeln stehen dann fest."
+
+#. at the end of the confirmation of the next phase of an event; there is no
+#. step back.
+#: app/templates/events/next_phase.html:42
+#: app/templates/events/next_phase.html:59
+msgid "You cannot undo this."
+msgstr "Das kannst du nicht rückgängig machen."
+
+#. the confirmation before all issues of an event go to the phase "Adjust the
+#. proposals"; %(phase)s is that name.
+#: app/templates/events/next_phase.html:48
 #, python-format
-msgid "All issues of this event go to %(phase)s. Participants who follow an issue get a notification."
-msgstr "Alle Fragestellungen dieser Veranstaltung kommen zu %(phase)s. Teilnehmende, die einer Fragestellung folgen, bekommen eine Benachrichtigung."
+msgid "All issues of this event go to %(phase)s. Participants can then no longer add new proposals or facts."
+msgstr "Alle Fragestellungen dieser Veranstaltung gehen zu %(phase)s. Teilnehmende können dann keine neuen Vorschläge oder Fakten mehr hinzufügen."
+
+#. the confirmation before all issues of an event leave the phase Voting;
+#. %(phase)s is the name of the next phase.
+#: app/templates/events/next_phase.html:51
+#, python-format
+msgid "All issues of this event go to %(phase)s. Voting on the proposals closes and the results are then fixed."
+msgstr "Alle Fragestellungen dieser Veranstaltung gehen zu %(phase)s. Die Abstimmung über die Vorschläge endet, und die Ergebnisse stehen dann fest."
+
+#. the confirmation before all issues of an event leave the phase "Summary
+#. proposal"; %(phase)s is the name of the next phase.
+#: app/templates/events/next_phase.html:54
+#, python-format
+msgid "All issues of this event go to %(phase)s. Voting on the summary proposal closes and the result is then fixed."
+msgstr "Alle Fragestellungen dieser Veranstaltung gehen zu %(phase)s. Die Abstimmung über den zusammenfassenden Vorschlag endet, und das Ergebnis steht dann fest."
+
+#. the confirmation before all issues of an event go to the next phase;
+#. %(phase)s is its name.
+#: app/templates/events/next_phase.html:57
+#, python-format
+msgid "All issues of this event go to %(phase)s."
+msgstr "Alle Fragestellungen dieser Veranstaltung gehen zu %(phase)s."
+
+#. the button on the confirmation before all issues of an event go to the phase
+#. Voting.
+#: app/templates/events/next_phase.html:65
+msgid "Yes, start voting"
+msgstr "Ja, Abstimmung starten"
 
 #: app/templates/events/page.html:33 app/templates/issues/show.html:45
 #: app/templates/moderator/beheer.html:35
@@ -4801,8 +4859,8 @@ msgstr "Alle Fragestellungen dieser Veranstaltung sind in derselben Phase."
 
 #. under the button that moves all issues of the event to the next phase.
 #: app/templates/events/page.html:208
-msgid "You get a confirmation first. Participants who follow an issue get a notification."
-msgstr "Du bekommst zuerst eine Bestätigung. Teilnehmende, die einer Fragestellung folgen, bekommen eine Benachrichtigung."
+msgid "You get a confirmation first."
+msgstr "Du bekommst zuerst eine Bestätigung."
 
 #: app/templates/events/page.html:228
 #: app/templates/issues/_overview_events.html:31

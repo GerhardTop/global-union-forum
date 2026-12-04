@@ -43,6 +43,11 @@
   /* Events step 1j (K18): the light blue block "Take part in this event" and its border. */
   --gu-bg-invite:     #eaf2fb;
   --gu-border-invite: #c5dcf4;
+  /* Events step 1k: the warning block (gu-alert--warn) before an irreversible step. */
+  --gu-bg-warn:        #fff7e6;
+  --gu-border-warn:    #b45309;   /* border and triangle icon */
+  --gu-fg-warn:        #5c2b07;
+  --gu-fg-warn-strong: #3d1d05;
   --gu-bg-night:     var(--gu-night);
 
   --gu-fg-1:         var(--gu-ink);          /* primary text */

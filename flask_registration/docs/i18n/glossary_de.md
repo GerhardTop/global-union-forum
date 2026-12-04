@@ -100,6 +100,8 @@ De Duitse vertaling is een machinevertaling (fase 1). `docs/i18n/review_de.csv` 
 | Follow this event / You follow this event | Volg dit event / Je volgt dit event | Dieser Veranstaltung folgen / Du folgst dieser Veranstaltung | De knop op de eventpagina (K20), zoals folgen bij een Fragestellung. |
 | Voting rules | Stemregels | Abstimmungsregeln | Sinds stap 1j ook een sectie van het event (K19). |
 | Settings saved. | Instellingen opgeslagen. | Einstellungen gespeichert. | De melding na Opslaan in de eventinstellingen. |
+| Start voting | Het stemmen starten | Die Abstimmung starten | Titel van de bevestiging voor de stap naar Stemmen (stap 1k). |
+| Yes, start voting | Ja, start het stemmen | Ja, Abstimmung starten | De knop op die bevestiging (stap 1k). |
 | publicly accessible | publiek toegankelijk | öffentlich zugänglich | "im Global Union Forum öffentlich zugänglich"; de merknaam blijft. |
 | Take part in this event | Doe mee met dit event | Mach bei dieser Veranstaltung mit | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
 | Create account | Account aanmaken | Konto anlegen | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |

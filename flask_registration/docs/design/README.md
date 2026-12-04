@@ -33,6 +33,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Eventpagina voor een bezoeker zonder account (events, stap 1i) | /<code> | docs/design/event-geen-account.html |
 | Eén fase voor het hele event, en een gepland event (events, stap 1j) | /<code> | docs/design/event-fase.html |
 | Nieuw vraagstuk binnen een event (events, stap 1j) | /gesprekken/nieuw?event=<code> | docs/design/event-vraagstuk.html |
+| Bevestiging bij een volgende fase van een event (events, stap 1k) | /events/<code>/volgende-fase | docs/design/event-fase-bevestig.html |
 | Events: eventcode, jouw events, zelf organiseren (events, stap 1g) | /events | docs/design/event-events.html |
 | Na afloop publiek maken (events, stap 1d en 1h) | /<code> (kaart voor de organisator) | docs/design/event-delen.html |
 

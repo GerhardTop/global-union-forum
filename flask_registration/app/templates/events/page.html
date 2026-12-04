@@ -205,7 +205,7 @@
         {# TRANSLATORS: button on the event page; %(phase)s is the name of the next phase ("All issues to Adjust the proposals"). #}
         <a href="{{ url_for('events.next_phase', code=event.code) }}" class="gu-btn gu-btn--primary">{{ _('All issues to %(phase)s', phase=next_label) }} <span class="gu-arrow"></span></a>
         {# TRANSLATORS: under the button that moves all issues of the event to the next phase. #}
-        <p class="gu-composer__hint">{{ _('You get a confirmation first. Participants who follow an issue get a notification.') }}</p>
+        <p class="gu-composer__hint">{{ _('You get a confirmation first.') }}</p>
       </div>
       {% endif %}
     </section>

@@ -3410,6 +3410,25 @@ select[size="0"]:not([multiple]) {
   color: #dc2626;
 }
 
+/* ── Inline warning (events step 1k, docs/design/event-fase-bevestig.html) ──
+   Before an irreversible step: not colour alone (a triangle icon and the text). */
+.gu-alert--warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--gu-bg-warn);
+  border-inline-start: 3px solid var(--gu-border-warn);
+  border-start-start-radius: 0; border-start-end-radius: 6px; border-end-end-radius: 6px; border-end-start-radius: 0;
+  color: var(--gu-fg-warn);
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+.gu-alert--warn svg { flex-shrink: 0; margin-block-start: 2px; color: var(--gu-border-warn); }
+.gu-alert--warn strong { color: var(--gu-fg-warn-strong); }
+.gu-alert--warn p { margin: 0; }
+.gu-alert--warn .gu-alert__lead { margin-block-end: 6px; }
+
 /* ── Password toggle ───────────────────────────────────── */
 .gu-pw-wrap {
   position: relative;
