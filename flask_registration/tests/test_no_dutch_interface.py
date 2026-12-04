@@ -402,6 +402,32 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
 
 
 @pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
+def test_no_dutch_on_the_pages_of_events_step_1j(app, db, make_user, monkeypatch, lang):
+    """Events step 1j (EVENTS on): the card "Phase of the event", the
+    confirmation, "Follow this event", the line per state, the issue form
+    inside an event, the settings with the voting rules, the cockpit line."""
+    from tests.test_accessibility import pages_1j
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    found = {}
+    pages = pages_1j(app, make_user, lang)
+    content = _content(db)
+    for n, (client, path) in enumerate(pages):
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == 200, (lang, path, resp.status_code)
+        for text in _interface_texts(resp.get_data(as_text=True), content):
+            if WORD.search(text):
+                found.setdefault(f'{n} {path}', []).append(text)
+    from app.models import Issue
+    issue = Issue.query.filter(Issue.event_id.isnot(None)).order_by(Issue.id.desc()).first()
+    page = _req(pages[0][0], 'GET', f'/vraagstuk/{issue.id}').get_data(as_text=True)
+    assert 'gu-cockpit__eventphase' in page
+    for text in _interface_texts(page, content):
+        if WORD.search(text):
+            found.setdefault('cockpit', []).append(text)
+    assert found == {}, found
+
+
+@pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
 def test_no_dutch_on_the_faq_with_events(app, db, monkeypatch, lang):
     """Events step 1f: the FAQ with the two sentences about events (EVENTS on)."""
     monkeypatch.setitem(app.config, 'EVENTS', True)

@@ -109,7 +109,10 @@ def test_the_css_of_events_step_1h_is_logical():
     for selector in ('.gu-eventdays--event', '.gu-eventdays__add', '.gu-eventdays__tz', '.gu-eventform__between',
                      '.gu-eventpage__local', '.gu-eventpage__emptybox', '.gu-eventpage__invitebox',
                      # Step 1i (K18): the block "Take part in this event".
-                     '.gu-eventpage__join', '.gu-eventpage__joinbtns'):
+                     '.gu-eventpage__join', '.gu-eventpage__joinbtns',
+                     # Step 1j (K19, K20): the phase card, the line per state, Follow this event.
+                     '.gu-eventfase', '.gu-eventfase__head', '.gu-eventfase__move', '.gu-eventstate',
+                     '.gu-eventpage__followform', '.gu-eventform__ruleshint', '.gu-cockpit__eventphase'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

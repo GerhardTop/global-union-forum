@@ -1056,12 +1056,44 @@ class Event(db.Model):
     # entered in it and stored in UTC.
     timezone                 = db.Column(db.String(64), nullable=False, default='Europe/Amsterdam',
                                          server_default='Europe/Amsterdam')
+    # Step 1j (K19): one set of voting rules and one phase for all issues of
+    # the event; the rules are copied to every issue of the event
+    # (events.sync_rules). phase NULL: not migrated yet (events.migrate_rules).
+    support_threshold        = db.Column(db.Integer, nullable=False, default=5, server_default='5')
+    proposal_threshold_pct   = db.Column(db.Integer, nullable=False, default=50, server_default='50')
+    show_interim             = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
+    final_vote               = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    phase                    = db.Column(db.String(20), nullable=True, default='feiten')
 
     created_by = db.relationship('User', foreign_keys=[created_by_id])
     days       = db.relationship('EventDay', lazy=True, order_by='EventDay.starts_at',
                                  cascade='all, delete-orphan', backref='event')
     issues     = db.relationship('Issue', lazy=True, order_by='(Issue.event_position, Issue.id)',
                                  backref=db.backref('event', lazy=True))
+
+    @property
+    def phases(self):
+        """Step 1j (K19): the phases of the event, those of an issue with its final_vote."""
+        return ISSUE_PHASES if self.final_vote else PROPOSAL_PHASES
+
+    @property
+    def phase_index(self):
+        return self.phases.index(self.phase) if self.phase in self.phases else 0
+
+
+class EventFollow(db.Model):
+    """Events step 1j (K20): a participant follows an event (chosen by
+    themselves, like following an issue): the event is in Your events and
+    they get a notification when an issue is added or the event moves to the
+    next phase. Gone when they unfollow or delete their account."""
+    __tablename__ = "event_follows"
+
+    id         = db.Column(db.Integer, primary_key=True)
+    user_id    = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    event_id   = db.Column(db.Integer, db.ForeignKey('events.id'), nullable=False, index=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    __table_args__ = (db.UniqueConstraint('user_id', 'event_id', name='uq_event_follow'),)
 
 
 # Events step 1g (K14): the states of a request to organise events.
@@ -1202,6 +1234,8 @@ class IssueProposalVersion(db.Model):
 MODERATION_ACTIONS = ('hide', 'unhide', 'delete_proposal', 'delete_issue', 'delete_chart',
                       # Events step 1d: sharing an event, undoing it, a new link (one row per issue).
                       'share_event', 'unshare_event', 'event_new_link',
+                      # Events step 1j (K19): all issues of the event to the next phase.
+                      'event_next_phase',
                       # Events step 1g (K14): the right to organise events (target_type 'user').
                       'grant_organise', 'revoke_organise', 'allow_request', 'reject_request')
 

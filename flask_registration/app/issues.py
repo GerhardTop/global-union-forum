@@ -365,6 +365,18 @@ def create(values, user, lang=None, now=None):
     for begin, end in event_days:
         issue.event_days.append(IssueEventDay(starts_at=begin, ends_at=end))
     _open_thread(issue, user)
+    if issue.event_id is not None:
+        # Events step 1j (K19): the rules of the event, and the phase it is in
+        # now (with EVENTS on); the followers of the event get a notification.
+        from app import events
+        from app.models import Event
+        event = db.session.get(Event, issue.event_id)
+        if event is not None:
+            events.copy_rules(event, issue)
+            if events.enabled():
+                db.session.flush()
+                events.start_issue(issue, event, now=now)
+                events.notify_new_issue(issue, actor_id=user.id)
     from app import content_jobs
     content_jobs.schedule(issue)  # translated into the other languages after the commit
     # Events step 1b: until the form "New event" exists (step 1c) the issue

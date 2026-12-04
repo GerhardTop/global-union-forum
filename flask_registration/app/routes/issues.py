@@ -155,9 +155,24 @@ def index():
 def new():
     if not current_user.can_contribute():
         return _rules_first_redirect()
+    # Events step 1j (K19, docs/design/event-vraagstuk.html): with ?event=<code>
+    # the form of an issue inside that event, only for whoever may add one
+    # (else a 404, no form). The kind and the event are fixed by the server.
+    from app import events
+    form_event = None
+    if events.enabled() and request.args.get('event'):
+        form_event = events.by_code(request.args.get('event'))
+        if form_event is None or not events.can_add_issue(form_event, current_user):
+            abort(404)
+    back_args = {'event': form_event.code} if form_event is not None else {}
     if request.method == 'POST':
         _require_csrf()
-        values, errors = issues.parse_form(request.form, current_user)
+        form = request.form
+        if form_event is not None:
+            form = request.form.copy()
+            form['kind'] = 'event'
+            form['event_id'] = str(form_event.id)
+        values, errors = issues.parse_form(form, current_user)
         new_facts, fact_errors, fact_rows = _new_issue_facts(request.form)
         if fact_errors:
             errors['facts'] = fact_errors
@@ -167,7 +182,7 @@ def new():
             data.update({k: request.form.getlist(k) for k in _FORM_LISTS})
             data['facts'] = fact_rows
             _stash_form_state('issue_new', errors, data)
-            return redirect(url_for('issues.new', event=request.args.get('event') or None), code=303)
+            return redirect(url_for('issues.new', **back_args), code=303)
         issue = issues.create(values, current_user, lang=i18n.current())
         db.session.flush()
         made = [_new_fact(issue.thread, data) for data in new_facts]
@@ -176,20 +191,25 @@ def new():
         from app import quality
         for post in ([op] if op is not None else []) + made:
             quality.schedule_judgement(post.id)
+        if form_event is not None:
+            # TRANSLATORS: message on the event page after starting a new issue for the event.
+            flash(gettext('The issue has been started.'), 'success')
+            return redirect(url_for('events.page', code=form_event.code), code=303)
         return redirect(url_for('issues.show', issue_id=issue.id))
     errors, data = _pop_form_state('issue_new')
-    # Events step 1c: with EVENTS on an event issue chooses an existing event
-    # (?event=<code> preselects it).
-    from app import events
+    # Events step 1c: with EVENTS on an event issue chooses an existing event.
+    # Step 1j: the choice Event only when there is an event to choose.
     event_choices, preselected = [], None
-    if events.enabled():
-        code = request.args.get('event')
-        event_choices = events.choices_for(current_user, code)
+    if form_event is not None:
+        content_i18n.preload([form_event], 'name')
+    elif events.enabled():
+        event_choices = events.choices_for(current_user)
         content_i18n.preload(event_choices, 'name')
-        preselected = next((e for e in event_choices if code and e.code == events.normalize_code(code)), None)
-        if preselected is not None and not data:
-            data = {'kind': 'event', 'event_id': str(preselected.id)}
-    return render_template('issues/new.html', errors=errors, form_data=data,
+    event_phase_label = (_inject_phase_labels()['phase_labels'].get(events.current_phase(form_event))
+                         if form_event is not None else None)
+    return render_template('issues/new.html', errors=errors, form_data=data, form_event=form_event,
+                           event_phase_label=event_phase_label,
+                           can_create_event=events.enabled() and events.can_create(current_user),
                            event_choices=event_choices, preselected=preselected,
                            schedule=issues.default_schedule(), schedule_fields=issues.SCHEDULE_FIELDS,
                            new_facts_max=issues.NEW_FACTS_MAX, event_days_max=issues.EVENT_DAYS_MAX)
@@ -233,7 +253,10 @@ def show(issue_id):
                            # P7: "Fasen beheren" in de cockpit alleen voor de initiatiefnemer.
                            can_step=lifecycle.can_step(issue, current_user) and lifecycle.is_initiator(issue, current_user),
                            next_phase=lifecycle.next_phase(issue),
-                           can_reopen=lifecycle.can_reopen(issue, current_user) and lifecycle.is_initiator(issue, current_user),
+                           # Events step 1j (K19): no phase buttons for an issue of an event.
+                           can_reopen=(lifecycle.can_reopen(issue, current_user) and lifecycle.is_initiator(issue, current_user)
+                                       and not lifecycle.in_event(issue)),
+                           phases_with_event=lifecycle.in_event(issue),
                            can_add_followup=lifecycle.can_add_followup(issue, current_user),
                            following=lifecycle.is_following(issue, current_user),
                            can_add_fact=_can_add_fact(issue), open_now=issues.is_open_now(issue),

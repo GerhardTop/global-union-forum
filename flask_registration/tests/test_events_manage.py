@@ -102,13 +102,15 @@ def test_new_event_form_follows_the_artboard(app, make_user, on):
              'De tijdzone is ingevuld op basis van de instelling van je browser. Je kunt deze wijzigen.',
              'Dag toevoegen',
              'Het platform blijft open tussen de eerste en de laatste dag, zodat deelnemers online kunnen doorgaan.',
-             'Deelnemers mogen vraagstukken toevoegen', 'Stemrecht', 'Iedereen mag stemmen', 'Zichtbaarheid',
-             'Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de '
-             'QR-code. Die verschijnen zodra je het event maakt.',
-             'Na afloop van het event kun je kiezen of je de vraagstukken publiek toegankelijk wilt maken in het '
-             'Global Union forum.', 'Annuleren', 'Event maken']
+             'Deelnemers mogen vraagstukken toevoegen', 'Stemrecht', 'Iedereen mag stemmen',
+             # Step 1j (K19): the voting rules of the event; no section Visibility.
+             'Stemregels', 'Deze regels en de fasen gelden voor alle vraagstukken van dit event.',
+             # The labels of the issue form (the same msgids).
+             'Steun nodig voor een voorstel', 'Drempel voor aannemen', 'Tussenstand tonen tijdens het stemmen',
+             'Afsluiten met een samenvattend voorstel', 'Annuleren', 'Event maken']
     found = [page.index(m) for m in marks]
     assert found == sorted(found)
+    assert 'Zichtbaarheid' not in page and 'href="/events" class="gu-btn gu-btn--ghost">Annuleren' in page
     # Step 1h: no link to the video call any more (K13).
     assert 'name="online_url"' not in page and 'videogesprek' not in page
     # Defaults: everyone may vote on, participants may add issues off.
@@ -185,7 +187,7 @@ def test_visitor_goes_to_login(app, on):
 
 
 def test_without_the_conduct_rules_first_the_rules(app, db, make_user, on):
-    user = make_user()
+    user = make_user(organise=True)   # step 1j: without the right a 404
     user.rules_accepted_at = None
     db.session.commit()
     client = _client(app, user)
@@ -198,7 +200,7 @@ def test_without_the_conduct_rules_first_the_rules(app, db, make_user, on):
 
 def test_suspended_is_refused(app, db, make_user, on):
     from datetime import timedelta
-    user = make_user()
+    user = make_user(organise=True)   # step 1j: without the right a 404
     user.suspended_until = datetime.utcnow() + timedelta(days=3)
     db.session.commit()
     client = _client(app, user)
@@ -345,21 +347,23 @@ def test_another_members_event_only_with_open_for_issues(app, make_user, on):
     organiser, member = make_user(), make_user()
     event = _event(organiser)
     client = _client(app, member)
-    # Not open: not in the list (not even with ?event=), and a forged event_id is refused.
-    form = _page(client, f'/gesprekken/nieuw?event={event.code}')
-    assert f'<option value="{event.id}"' not in form
-    assert 'Je hebt nog geen event. Maak eerst een event.' in form and '/events/nieuw' in form
+    # Not open: ?event= is a 404 (step 1j: no form), no choice Event without an
+    # event to choose, and a forged event_id is refused.
+    assert _req(client, 'GET', f'/gesprekken/nieuw?event={event.code}').status_code == 404
+    form = _page(client, '/gesprekken/nieuw')
+    assert f'<option value="{event.id}"' not in form and 'value="event"' not in form
+    assert 'Je hebt nog geen event' not in form and '/events/nieuw' not in form
     resp, issue = _new_issue(client, event.id)
     assert issue is None and resp.status_code == 303
-    assert 'Kies een event.' in _page(client, '/gesprekken/nieuw')
-    # Open for issues: with ?event= it is chosen already.
+    # Open for issues: with ?event= the form inside the event (kind and event fixed).
     event.open_for_issues = True
     _db.session.commit()
     form = _page(client, f'/gesprekken/nieuw?event={event.code}')
-    assert f'<option value="{event.id}" selected' in form
-    assert 'name="kind" value="event" checked' in form
+    assert 'Bij het event:' in form and f'name="event_id" value="{event.id}"' in form
+    assert 'name="kind" value="event"' in form and '<select id="event_id"' not in form
     resp, issue = _new_issue(client, event.id, f'/gesprekken/nieuw?event={event.code}')
     assert issue is not None and issue.event_id == event.id
+    assert resp.location.endswith(f'/{event.code}')
     # Without ?event= the open event of someone else is not offered.
     assert f'<option value="{event.id}"' not in _page(client, '/gesprekken/nieuw')
     # Archived: nobody adds to it.

@@ -177,7 +177,7 @@ PARTICIPANT_PRIVACY_UPDATED = date(2026, 11, 27)
 # Events step 1g (K14): the date of the sentence about the explanation with a
 # request to organise events, which only shows with EVENTS on; likewise the
 # page then shows the latest date.
-EVENTS_PRIVACY_UPDATED = date(2026, 11, 28)
+EVENTS_PRIVACY_UPDATED = date(2026, 12, 4)   # step 1j: the cookie guf_events and following an event
 
 
 @main.route("/privacy")

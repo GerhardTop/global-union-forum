@@ -129,8 +129,12 @@ def test_the_session_points_have_your_say_to_the_event(app, db, make_user, on):
     page = _get(visitor, '/gesprekken')
     assert _menu_link(page) == '/gesprekken'
     assert 'Dit vraagstuk hoort bij een event' not in _get(visitor, f'/vraagstuk/{issue.id}')
+    # Step 1j (K20): remembered in the cookie, not in the session.
+    from app import events
+    with app.test_request_context():
+        assert event.id in events.unpack(visitor.get_cookie('guf_events').value)
     with visitor.session_transaction() as sess:
-        assert event.id in sess['event_access']
+        assert 'event_access' not in sess
 
 
 def test_an_issue_of_another_event_switches_the_current_event(app, db, make_user, on):

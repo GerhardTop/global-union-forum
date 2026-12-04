@@ -40,6 +40,9 @@
   /* ---------- SEMANTIC ---------------------------------------------------- */
   --gu-bg:           var(--gu-paper);
   --gu-bg-soft:      var(--gu-n-50);
+  /* Events step 1j (K18): the light blue block "Take part in this event" and its border. */
+  --gu-bg-invite:     #eaf2fb;
+  --gu-border-invite: #c5dcf4;
   --gu-bg-night:     var(--gu-night);
 
   --gu-fg-1:         var(--gu-ink);          /* primary text */

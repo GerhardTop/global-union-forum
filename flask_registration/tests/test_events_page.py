@@ -74,7 +74,9 @@ def test_page_without_issues_and_a_closed_platform(app, make_user, on):
     event = _event(make_user(), event_day=_day(10))
     _status, page = _get(_client(app), f'/{event.code}')
     assert 'Er zijn nog geen vraagstukken bij dit event.' in page and 'gu-eventpage__emptybox' in page
-    assert 'Het platform is nu niet open voor bijdragen. Zie de dagen van het event.' in page
+    # Step 1j (K20): the line per state replaces the sentence that the platform is closed.
+    assert 'Het platform is nu niet open voor bijdragen' not in page
+    assert '<p class="gu-eventstate"><strong>Dit event begint op ' in page
 
 
 def test_the_strip_only_for_whoever_manages(app, make_user, on):
@@ -237,14 +239,18 @@ def test_with_events_off_nothing_is_closed(app, make_user):
     assert issue.title in _get(_client(app), '/gesprekken')[1]
 
 
-def test_access_keeps_at_most_twenty_events(app, on):
-    sess = {}
-    made = [type('E', (), {'id': n})() for n in range(1, 26)]
-    for event in made:
-        events.grant(event, sess)
-    assert sess['event_access'] == list(range(6, 26))
-    events.grant(made[10], sess)
-    assert sess['event_access'][-1] == 11 and len(sess['event_access']) == 20
+def test_access_keeps_at_most_fifty_events(app, on):
+    # Step 1j (K20): the cookie instead of the session, at most 50, the newest last.
+    made = [type('E', (), {'id': n})() for n in range(1, 61)]
+    with app.test_request_context():
+        for event in made:
+            events.grant(event)
+        assert events.remembered_ids() == list(range(11, 61))
+        events.grant(made[20])
+        ids = events.remembered_ids()
+        assert ids[-1] == 21 and len(ids) == 50
+        assert events.unpack(events.pack(ids)) == ids
+        assert events.unpack('forged.value') == []
 
 
 def test_the_conversations_of_unshared_events_are_not_in_the_forum_list(app, make_user, on):

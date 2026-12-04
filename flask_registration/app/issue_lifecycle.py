@@ -211,9 +211,17 @@ def manageable_issues():
             .order_by(Issue.created_at.desc(), Issue.id.desc()).all() if not is_wrapper(i)]
 
 
+def in_event(issue):
+    """Events step 1j (K19): with EVENTS on, the phases of an issue of an
+    event move only with the event (events.step_forward), for all its issues
+    at once; not per issue, also not for its initiator."""
+    from app import events
+    return issue.event_id is not None and events.enabled()
+
+
 def can_step(issue, user):
     return (_is_host(issue, user) and not is_wrapper(issue) and not issue.is_closed
-            and next_phase(issue) is not None)
+            and next_phase(issue) is not None and not in_event(issue))
 
 
 def step_forward(issue, now=None):

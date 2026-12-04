@@ -11,7 +11,10 @@
   to the video call (K13), the time zone at Days (K16; in the form "New
   event" a small script picks the browser's time zone), the days in a grid,
   "open between the days" only with two or more days, the new hints, and
-  "Make public" or "No longer public" in the settings (K10).
+  "Make public" or "No longer public" in the settings (K10). Step 1j (K19):
+  the section "Voting rules" for all issues of the event (fixed once voting
+  began, like "Everyone may vote"); no section Visibility in "New event", in
+  the settings only after the last day or when the event is public.
 #}
 {% block content_outer %}{% block content %}
 {% from 'issues/_crumbs.html' import crumbs with context %}
@@ -124,15 +127,52 @@
         {% endif %}
       </div>
 
+      {# Step 1j (K19): one set of voting rules for all issues of the event; the labels, hints and bounds of the issue form. #}
+      {% set rl = ' disabled aria-describedby="rulesLocked"' | safe if locked else '' %}
+      <div class="gu-newissue__section">
+        <p class="gu-newissue__sectionhead">{{ _('Voting rules') }}</p>
+        {# TRANSLATORS: under the section head "Voting rules" in the event form. #}
+        <p class="gu-composer__hint gu-eventform__ruleshint">{{ _('These rules and the phases apply to all issues of this event.') }}</p>
+        <div class="gu-forum__newfield gu-threshold">
+          <label for="support_threshold">{{ _('Support needed for a proposal') }}</label>
+          <div class="gu-threshold__row">
+            <input type="number" min="0" max="1000" step="1" inputmode="numeric" id="support_threshold" name="support_threshold"
+                   class="gu-input{% if errs.get('support_threshold') %} gu-input--error{% endif %}"
+                   value="{{ fd.get('support_threshold') if fd.get('support_threshold') not in (none, '') else 5 }}"{{ rl }}>
+            <span>{{ _('supporters') }}</span>
+          </div>
+          <span class="gu-composer__hint">{{ _('A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away.') }}</span>
+          {% if errs.get('support_threshold') %}<p class="gu-join__formError">{{ _('Enter a whole number from 0 to 1000.') }}</p>{% endif %}
+        </div>
+        <div class="gu-forum__newfield gu-threshold">
+          <label for="proposal_threshold_pct">{{ _('Threshold for adoption') }}</label>
+          <div class="gu-threshold__row">
+            <span>{{ _('more than') }}</span>
+            <input type="number" min="50" max="99" step="1" inputmode="numeric" id="proposal_threshold_pct" name="proposal_threshold_pct"
+                   class="gu-input{% if errs.get('proposal_threshold_pct') %} gu-input--error{% endif %}"
+                   value="{{ fd.get('proposal_threshold_pct') or 50 }}"{{ rl }}>
+            <span>{{ _('percent in favour') }}</span>
+          </div>
+          {% if errs.get('proposal_threshold_pct') %}<p class="gu-join__formError">{{ _('Choose a threshold from 50 to 99 percent.') }}</p>{% endif %}
+        </div>
+        <label class="gu-join__check">
+          <input type="checkbox" name="show_interim" value="1"{% if fresh or fd.get('show_interim') == '1' %} checked{% endif %}{{ rl }}>
+          <span>{{ _('Show the interim result during voting') }}</span>
+        </label>
+        <label class="gu-join__check">
+          <input type="checkbox" name="final_vote" value="1"{% if fd.get('final_vote') == '1' %} checked{% endif %}{{ rl }}>
+          <span>{{ _('End with a summary proposal') }}</span>
+        </label>
+        {% if locked %}
+        <p class="gu-eventform__locked" id="rulesLocked">{{ _('Fixed since voting began.') }}</p>
+        {% endif %}
+      </div>
+
+      {% if visibility %}
       <div class="gu-newissue__section">
         {# TRANSLATORS: section head in the event form. #}
         <p class="gu-newissue__sectionhead">{{ _('Visibility') }}</p>
-        {% if not event %}
-        {# TRANSLATORS: section Visibility in the form "New event"; participants are those who have the link. #}
-        <p>{{ _('This event is only visible to the participants of this event. You invite them with the link or the QR code. They appear as soon as you create the event.') }}</p>
-        {# TRANSLATORS: section Visibility in the form "New event"; "publicly accessible" means: in the overview for everyone (K10). #}
-        <p>{{ _('After the event you can choose whether to make the issues publicly accessible in the Global Union forum.') }}</p>
-        {% elif event.shared_at %}
+        {% if event.shared_at %}
         <p>{{ _('The issues of this event are publicly accessible in the Global Union forum.') }}</p>
         {% else %}
         {# TRANSLATORS: section Visibility in the event settings; participants are those who have the link. #}
@@ -148,9 +188,11 @@
         {% endif %}
         {% endif %}
       </div>
+      {% endif %}
 
       <div class="gu-forum__newactions">
-        <a href="{{ url_for('issues.index') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        {# Step 1j: back to the event page from the settings, to the page Events from "New event". #}
+        <a href="{{ url_for('events.page', code=event.code) if event else url_for('events.lookup') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
           {# TRANSLATORS: the button under the form "New event" (Save in the settings). #}
           {% if event %}{{ _('Save') }}{% else %}
@@ -159,7 +201,7 @@
         </button>
       </div>
     </form>
-    {% if event and can_share %}
+    {% if event and can_share and visibility %}
     <form method="POST" action="{{ url_for('events.share', code=event.code) }}" id="shareForm" hidden>
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
       <input type="hidden" name="back" value="settings">
@@ -206,8 +248,10 @@
         {# TRANSLATORS: in the event settings, when the event has no issues. #}
         <p class="gu-composer__hint">{{ _('This event has no issues yet.') }}</p>
         {% endif %}
+        {% if add_issue %}
         {# TRANSLATORS: button in the event settings: a new issue that belongs to this event. #}
         <p><a href="{{ url_for('issues.new', event=event.code) }}" class="gu-btn gu-btn--primary gu-btn--sm"><span aria-hidden="true">+</span> {{ _('New issue for this event') }}</a></p>
+        {% endif %}
       </div>
     </section>
     {% endif %}

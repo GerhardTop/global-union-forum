@@ -3,17 +3,15 @@
 <!--
   Design-referentie (artboard "4. De instellingen bij de organisator" op het
   canvas "Events, eventpagina met de balk en Iedereen mag stemmen"). Statisch;
-  geen app-code. VOORBEELDDATA. Spec: docs/events.md (K3, K4, K6, K7, K10,
-  K13, K16). Gebouwd met de echte klassen van kit.css; alleen de dagrijen
+  geen app-code. VOORBEELDDATA. Spec: docs/events.md (K3, K4, K6, K7, K13,
+  K16, K19). Gebouwd met de echte klassen van kit.css; alleen de dagrijen
   (gu-eventdays) zijn nieuw. Leidend voor de indeling, de volgorde en de
   teksten.
-  - Tijdzone: vooraf ingevuld vanuit de browser, te wijzigen (K16).
-  - Dagen: "+ Dag toevoegen" even breed als het veld "tot" en eronder; het
-    vinkje "Het platform blijft open..." alleen bij twee of meer dagen
-    (zonder JavaScript altijd).
-  - Geen veld meer voor de link naar het videogesprek.
-  - Onder het formulier eerst Annuleren, dan "Event maken" met pijltje; in
-    de instellingen "Opslaan".
+  - Geen sectie Zichtbaarheid in "Nieuw event" (besluit 4 december); in de
+    instellingen pas na de laatste dag of als het event publiek is.
+  - De sectie Stemregels geldt voor alle vraagstukken van het event (K19).
+  - Onder het formulier eerst Annuleren, dan "Event maken"; in de
+    instellingen "Opslaan", daarna terug naar de eventpagina.
 -->
 <head>
 <meta charset="utf-8">
@@ -120,9 +118,19 @@ body{margin:0}
 </div>
 
 <div class="gu-newissue__section">
-<p class="gu-newissue__sectionhead">Zichtbaarheid</p>
-<p>Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de QR-code. Die verschijnen zodra je het event maakt.</p>
-<p>Na afloop van het event kun je kiezen of je de vraagstukken publiek toegankelijk wilt maken in het Global Union forum.</p>
+<p class="gu-newissue__sectionhead">Stemregels</p>
+<p class="gu-composer__hint" style="margin:0 0 6px">Deze regels en de fasen gelden voor alle vraagstukken van dit event.</p>
+<div class="gu-forum__newfield gu-threshold">
+<label for="support_threshold">Steun nodig voor een voorstel</label>
+<div class="gu-threshold__row"><input type="number" min="0" max="1000" id="support_threshold" class="gu-input" value="5"><span>steunbetuigingen</span></div>
+<span class="gu-composer__hint">Een voorstel gaat naar de stemming zodra het zoveel steun heeft. Met 0 gaat het meteen naar de stemming.</span>
+</div>
+<div class="gu-forum__newfield gu-threshold">
+<label for="proposal_threshold_pct">Drempel voor aanname</label>
+<div class="gu-threshold__row"><span>meer dan</span><input type="number" min="50" max="99" id="proposal_threshold_pct" class="gu-input" value="50"><span>procent voor</span></div>
+</div>
+<label class="gu-join__check"><input type="checkbox" checked><span>Toon de tussenstand tijdens het stemmen</span></label>
+<label class="gu-join__check"><input type="checkbox"><span>Eindig met een samenvattend voorstel</span></label>
 </div>
 
 <div class="gu-forum__newactions">

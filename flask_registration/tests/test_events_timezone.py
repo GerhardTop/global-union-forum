@@ -10,7 +10,7 @@ texts. make_user removes the users with their issues and events.
 import html
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -180,17 +180,18 @@ def test_the_hints_of_issues_right_to_vote_and_visibility(app, make_user, on):
             '<a href="/faq#stemrecht">normale regels voor stemrecht</a> van het platform. Je kunt dit wijzigen '
             'tot het stemmen begint.') in page
     assert 'Je kunt dit wijzigen tot het stemmen begint op het eerste vraagstuk' not in page
-    assert ('<p>Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de '
-            'QR-code. Die verschijnen zodra je het event maakt.</p>') in page
-    assert ('<p>Na afloop van het event kun je kiezen of je de vraagstukken publiek toegankelijk wilt maken in het '
-            'Global Union forum.</p>') in page
+    # Step 1j: no section Visibility in the form "New event".
+    assert 'Zichtbaarheid' not in page and 'Die verschijnen zodra je het event maakt' not in page
     assert 'Na het opslaan krijg je' not in page
     # The link goes to the question about the right to vote, which has that anchor with EVENTS on.
     faq = _page(_client(app), '/faq')
     assert '<details class="gu-faq__item" id="stemrecht">' in faq
     assert 'Hoe verdien ik stemrecht?' in faq.split('id="stemrecht"')[1].split('</summary>')[0]
-    # The settings: not public, then public.
+    # The settings: not public, then public; step 1j: only after the last day.
     event = _event(organiser)
+    event.days[0].starts_at = datetime.utcnow() - timedelta(days=2, hours=3)
+    event.days[0].ends_at = datetime.utcnow() - timedelta(days=2)
+    _db.session.commit()
     settings = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
     visibility = settings.split('Zichtbaarheid')[1].split('gu-forum__newactions')[0]
     assert ('<p>Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de '

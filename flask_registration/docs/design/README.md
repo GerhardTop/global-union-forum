@@ -31,6 +31,8 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Formulier Nieuw event en de eventinstellingen (events, stap 1c en 1h) | /events/nieuw en /events/<code>/instellingen | docs/design/event-formulier.html |
 | Eventpagina zonder vraagstukken (events, stap 1h) | /<code> | docs/design/event-leeg.html |
 | Eventpagina voor een bezoeker zonder account (events, stap 1i) | /<code> | docs/design/event-geen-account.html |
+| Eén fase voor het hele event, en een gepland event (events, stap 1j) | /<code> | docs/design/event-fase.html |
+| Nieuw vraagstuk binnen een event (events, stap 1j) | /gesprekken/nieuw?event=<code> | docs/design/event-vraagstuk.html |
 | Events: eventcode, jouw events, zelf organiseren (events, stap 1g) | /events | docs/design/event-events.html |
 | Na afloop publiek maken (events, stap 1d en 1h) | /<code> (kaart voor de organisator) | docs/design/event-delen.html |
 

@@ -66,8 +66,8 @@ def test_can_create(app, db, make_user):
 def test_new_event_is_refused_without_the_right(app, make_user, on):
     member = make_user()
     client = _client(app, member)
-    resp = _req(client, 'GET', '/events/nieuw')
-    assert resp.status_code == 302 and resp.location.endswith('/events#organiseren')
+    # Step 1j: a 404 instead of the redirect with a message (the button is not shown).
+    assert _req(client, 'GET', '/events/nieuw').status_code == 404
     data = _form()
     _req(client, 'POST', '/events/nieuw', data=data)
     from app.models import Event
@@ -440,10 +440,10 @@ def test_the_faq_question(app, monkeypatch, on):
 
 def test_the_privacy_statement(app, monkeypatch, on):
     page = _get(_client(app), '/privacy')
-    assert 'de toelichting die je bij je verzoek schrijft' in page and '28 november 2026' in page
+    assert 'de toelichting die je bij je verzoek schrijft' in page and '4 december 2026' in page
     monkeypatch.setitem(app.config, 'EVENTS', False)
     page = _get(_client(app), '/privacy')
-    assert 'de toelichting die je bij je verzoek schrijft' not in page and '28 november 2026' not in page
+    assert 'de toelichting die je bij je verzoek schrijft' not in page and '4 december 2026' not in page
 
 
 def test_the_line_under_the_result_after_sharing(app, make_user, on):

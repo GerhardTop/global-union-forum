@@ -64,14 +64,13 @@ def test_the_routes_under_events(app, make_user, on):
     for path in ('/events/nieuw', f'/events/{event.code}/instellingen', f'/events/{event.code}/qr.svg',
                  f'/events/{event.code}/qr.png', f'/events/{event.code}/nieuwe-link'):
         assert _req(org, 'GET', path).status_code == 200, path
-        assert _req(other, 'GET', path).status_code in (302, 403), path
+        assert _req(other, 'GET', path).status_code in (302, 403, 404), path
     resp = _req(_client(app), 'GET', '/events?code=' + event.code.lower())
     assert resp.status_code == 302 and resp.location.endswith(f'/{event.code}')
     resp = _req(org, 'GET', '/events/verlaten')
     assert resp.status_code == 302 and resp.location.endswith('/gesprekken')
-    # No right to organise: to the request on the page Events.
-    resp = _req(other, 'GET', '/events/nieuw')
-    assert resp.status_code == 302 and resp.location.endswith('/events#organiseren')
+    # No right to organise: a 404 (step 1j; the button is not shown either).
+    assert _req(other, 'GET', '/events/nieuw').status_code == 404
     assert _req(other, 'POST', '/events/verzoek', data={'text': ''}).status_code == 303
     assert _req(org, 'POST', f'/events/{event.code}/delen', data={'action': 'later'}).status_code in (303, 400)
 

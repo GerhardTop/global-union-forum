@@ -1,0 +1,28 @@
+{#
+  Events step 1j (K19, docs/design/event-fase.html): the phase bar of the
+  event, with the classes of the cockpit's phase bar (issues/_steps.html),
+  without dates: the event moves on by hand. The current phase with
+  aria-current. Context: event_phases, event_phase, phase_labels.
+#}
+{% set icons = {
+  'feiten': '<circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/>',
+  'bijstellen': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  'stemmen': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/>',
+  'samenvatten': '<path d="M5 6h14M5 11h14M5 16h8"/><path d="M16 15l2 2 3-3.5"/>',
+  'vervolg': '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
+} %}
+{% set current = event_phases.index(event_phase) %}
+{# TRANSLATORS: label for screen readers of the phase bar on the event page. #}
+<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="{{ _('Phases of the event') }}" style="--steps: {{ event_phases | length }}">
+  {% for key in event_phases %}
+  {% set state = 'current' if loop.index0 == current else ('done' if loop.index0 < current else 'todo') %}
+  <li class="gu-proposal-steps__step gu-phasebar__step is-{{ state }}"{% if state == 'current' %} aria-current="step"{% endif %}>
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">{{ icons[key] | safe }}</svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">{{ phase_labels.get(key, key) }}{% if state == 'current' %}<span class="gu-sr-only"> ({{ _('current phase') }})</span>{% elif state == 'done' %}<span class="gu-sr-only"> ({{ _('done') }})</span>{% endif %}</span>
+    </span>
+  </li>
+  {% endfor %}
+</ol>

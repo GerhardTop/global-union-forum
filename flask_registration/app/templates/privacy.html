@@ -30,6 +30,7 @@
       <p>{# TRANSLATORS: privacy, alinea 4 #}{% trans %}Your username, which is public. Your email address, which is private and not visible to other users. Your password, which we store encrypted. If you fill them in yourself: your first and last name and your LinkedIn address, which stay private unless you choose in your profile to show your real name. What you write on the forum, your replies, and your agree and disagree votes; your contributions are public under your username. And your IP address and technical log data, which we use to prevent abuse.{% endtrans %}</p>
       {%- if events_on %}
       <p>{# TRANSLATORS: privacy, alinea 4c (events: the explanation with a request to organise events; "Events" is the name of a page) #}{% trans %}If you ask for the right to organise events: the explanation you write with your request. A moderator reads it to judge the request; we use it for nothing else. We keep it as long as your account exists. If you delete your account, it is deleted too.{% endtrans %}</p>
+      <p>{# TRANSLATORS: privacy, alinea 4d (events step 1j: following an event; "Follow this event" is the button, "Your events" the block on the page Events) #}{% trans %}If you choose Follow this event: that you follow the event. We use it only to send you notifications about the event and to show it under Your events. We keep it until you stop following the event or delete your account.{% endtrans %}</p>
       {%- endif %}
       {%- if participant_profile %}
       <p>{# TRANSLATORS: privacy, alinea 4b (representativeness: the voluntary questions after the first vote; "Who votes?" is the heading of the card in the profile, translate it as that heading) #}{% trans %}If you fill it in yourself: your year of birth, your gender, your level of education and the country you live in. This is voluntary. We ask once, after your first vote. You can change or clear it at any time in your profile, under "Who votes?". Nobody else sees your answers, not even a moderator.{% endtrans %}</p>
@@ -71,6 +72,9 @@
       <ul>
         <li><code>session</code>: {# TRANSLATORS: privacy, cookie list; "session" is the cookie's name and stays untranslated #}{% trans %}keeps you signed in and remembers your choices during your visit. Functional, no consent needed.{% endtrans %}</li>
         <li><code>lang</code>: {# TRANSLATORS: privacy, cookie list; "lang" is the cookie's name and stays untranslated #}{% trans %}remembers your language choice for one year, also when you are not signed in. Functional, no consent needed.{% endtrans %}</li>
+        {%- if events_on %}
+        <li><code>guf_events</code>: {# TRANSLATORS: privacy, cookie list (events step 1j); "guf_events" is the cookie's name and stays untranslated; "Your events" is the block on the page Events #}{% trans %}remembers for 90 days which events you opened via their link or event code in this browser, so they stay under Your events and you can open their issues. Nothing of this is stored on our server. Functional, no consent needed.{% endtrans %}</li>
+        {%- endif %}
       </ul>
     </section>
 

@@ -10,6 +10,12 @@
   Feiten kunnen al bij het aanmaken. Het formulier wordt in de browser
   bewaard (localStorage) en waarschuwt bij wegklikken met niet-opgeslagen
   invoer. Zonder JavaScript werkt alles, met één eventdag en één feit.
+  Events step 1j (K19, docs/design/event-vraagstuk.html): with form_event
+  (?event=<code>) the form of an issue inside that event: no kind, no list
+  of events, no schedule and no voting rules, but "For the event: <name>"
+  and the sentence about the phases and rules of the event. Without
+  ?event the choice Event only when there is an event to choose
+  (event_choices), and the link "New event" only with the right.
 #}
 {% block content_outer %}{% block content %}
 {% from 'issues/_crumbs.html' import crumbs with context %}
@@ -18,19 +24,24 @@
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner">
 
-    {{ crumbs(None, [(_('New issue'), None)]) }}
+    {% if not form_event %}{{ crumbs(None, [(_('New issue'), None)]) }}{% endif %}
 
     <header class="gu-forum__threadhead">
       <p class="gu-eyebrow">{{ _('Issue') }}</p>
       <h1 class="gu-forum__title">{{ _('Start a new issue') }}</h1>
+      {% if form_event %}
+      {% from '_mt.html' import mt_inline with context %}
+      {# TRANSLATORS: under the title of the issue form inside an event, followed by the name of the event as a link. #}
+      <p class="gu-composer__hint">{{ _('For the event:') }} <a href="{{ url_for('events.page', code=form_event.code) }}">{{ mt_inline(form_event, 'name') }}</a></p>
+      {% endif %}
     </header>
 
     {% set fd = form_data or {} %}
     {% set errs = errors or {} %}
     {# Bij een eerste bezoek staan beide stemregel-vinkjes aan; na een fout de ingevulde stand. #}
     {% set fresh = not fd %}
-    <form class="gu-forum__newform gu-newissue" id="newIssueForm" method="POST" action="{{ url_for('issues.new', event=request.args.get('event') or None) }}"
-          data-draft-key="guf-new-issue-{{ current_user.id }}" data-fresh="{{ '1' if fresh else '0' }}" novalidate>
+    <form class="gu-forum__newform gu-newissue" id="newIssueForm" method="POST" action="{{ url_for('issues.new', event=form_event.code if form_event else None) }}"
+          data-draft-key="guf-new-issue-{{ current_user.id }}{% if form_event %}-{{ form_event.code }}{% endif %}" data-fresh="{{ '1' if fresh else '0' }}"{% if events_on %} data-event-rules="1"{% endif %} novalidate>
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
       <p class="gu-composer__hint gu-newissue__restored" id="draftRestored" hidden>{{ _('We restored what you filled in earlier.') }}
         <button type="button" class="gu-post__action gu-post__action--ghost" id="draftClear">{{ _('Start empty') }}</button></p>
@@ -38,6 +49,13 @@
       <div class="gu-newissue__section">
         <p class="gu-newissue__sectionhead">{{ _('The issue') }}</p>
 
+        {% if form_event %}
+        <input type="hidden" name="kind" value="event">
+        <input type="hidden" name="event_id" value="{{ form_event.id }}">
+        {% elif events_on and not event_choices %}
+        {# Step 1j: no event to choose, so no choice: an issue for everyone. #}
+        <input type="hidden" name="kind" value="online">
+        {% else %}
         <fieldset class="gu-forum__newfield gu-newtype">
           <legend>{{ _('Online or event') }}</legend>
           <div class="gu-newtype__grid">
@@ -47,11 +65,17 @@
           </label>
           <label class="gu-newtype__option">
             <input type="radio" name="kind" value="event"{% if fd.get('kind') == 'event' %} checked{% endif %}>
+            {% if events_on %}
+            {# TRANSLATORS: hint under the choice Event in the issue form (events step 1j). #}
+            <span><strong>{{ _('Event') }}</strong><span class="gu-composer__hint">{{ _('Belongs to an event. The phases and the voting rules are those of the event.') }}</span></span>
+            {% else %}
             <span><strong>{{ _('Event') }}</strong><span class="gu-composer__hint">{{ _('Linked to a meeting. You move the phases on yourself in the cockpit.') }}</span></span>
+            {% endif %}
           </label>
           </div>
           {% if errs.get('kind') %}<p class="gu-join__formError">{{ _('Choose online or event.') }}</p>{% endif %}
         </fieldset>
+        {% endif %}
 
         <div class="gu-forum__newfield">
           <label for="title">{{ _('The question') }}</label>
@@ -71,6 +95,15 @@
 
       {# Online: per fase een startdatum en een tijd, standaard ingevuld (00:00,
          en 23:59 voor het sluiten); een leeg tijdveld krijgt dezelfde standaard. #}
+      {% if form_event %}
+      {# Step 1j (K19): the phases and the rules are those of the event. #}
+      <div class="gu-newissue__section">
+        {# TRANSLATORS: section head in the issue form inside an event. #}
+        <p class="gu-newissue__sectionhead">{{ _('Phases and voting rules') }}</p>
+        {# TRANSLATORS: in the issue form inside an event; %(phase)s is the name of the phase the event is in. #}
+        <p class="gu-composer__hint">{{ _('The phases and the voting rules are those of the event. The issue starts in the phase the event is in now: %(phase)s.', phase=event_phase_label) }}</p>
+      </div>
+      {% else %}
       <div class="gu-newissue__section" id="onlineFields">
         <p class="gu-newissue__sectionhead">{{ _('Schedule per phase') }}</p>
         <p class="gu-composer__hint">{{ _('Times are in Dutch time.') }}</p>
@@ -93,13 +126,13 @@
         </fieldset>
       </div>
 
-      {% if events_on %}
+      {% if events_on and event_choices %}
       {# Events step 1c: an event issue belongs to an existing event; the event
-         has the name, the days and the place (docs/events.md, K3). #}
+         has the name, the days and the place (docs/events.md, K3). Step 1j:
+         only with an event to choose; the phases and rules are the event's. #}
       <div class="gu-newissue__section" id="eventFields">
         <p class="gu-newissue__sectionhead">{{ _('Event') }}</p>
         {% set chosen = (fd.get('event_id') or (preselected.id if preselected else '')) | string %}
-        {% if event_choices %}
         <div class="gu-forum__newfield">
           {# TRANSLATORS: label of the list of events an event issue can belong to. #}
           <label for="event_id">{{ _('Which event?') }}</label>
@@ -110,16 +143,14 @@
             <option value="{{ ev.id }}"{% if chosen == ev.id | string %} selected{% endif %}>{{ content_i18n.text_for(ev, 'name', lang) or ev.name }}</option>
             {% endfor %}
           </select>
-          <p class="gu-composer__hint"><a href="{{ url_for('events.new') }}">{{ _('New event') }}</a></p>
+          {% if can_create_event %}<p class="gu-composer__hint"><a href="{{ url_for('events.new') }}">{{ _('New event') }}</a></p>{% endif %}
         </div>
-        {% else %}
-        {# TRANSLATORS: in the issue form when there is no event to choose; followed by the link "New event". #}
-        <p class="gu-composer__hint">{{ _('You do not have an event yet. Create an event first.') }} <a href="{{ url_for('events.new') }}">{{ _('New event') }}</a></p>
-        {% endif %}
         {# TRANSLATORS: error when no event (or one you may not add to) is chosen. #}
         {% if errs.get('event') %}<p class="gu-join__formError">{{ _('Choose an event.') }}</p>{% endif %}
+        {# TRANSLATORS: in the issue form after choosing Event (events step 1j). #}
+        <p class="gu-composer__hint">{{ _('The phases and the voting rules are those of the event.') }}</p>
       </div>
-      {% else %}
+      {% elif not events_on %}
       {# Event: naam, toelichting, dagen met een van-tot-tijd, locatie. #}
       <div class="gu-newissue__section gu-schedule" id="eventFields">
         <p class="gu-newissue__sectionhead">{{ _('Event') }}</p>
@@ -149,7 +180,7 @@
       {% endif %}
 
       {# Stemregels in een eigen sectie. #}
-      <div class="gu-newissue__section">
+      <div class="gu-newissue__section" id="rulesFields">
         <p class="gu-newissue__sectionhead">{{ _('Voting rules') }}</p>
       <div class="gu-forum__newfield gu-threshold">
         <label for="support_threshold">{{ _('Support needed for a proposal') }}</label>
@@ -183,6 +214,7 @@
       </label>
 
       </div>
+      {% endif %}
 
       {# Feiten al bij het aanmaken (optioneel), in een eigen sectie. #}
       <div class="gu-newissue__section">
@@ -201,7 +233,7 @@
       </div>
 
       <div class="gu-forum__newactions">
-        <a href="{{ url_for('issues.index') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        <a href="{{ url_for('events.page', code=form_event.code) if form_event else url_for('issues.index') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
           {{ _('Start issue') }} <span class="gu-arrow"></span>
         </button>
@@ -219,11 +251,14 @@
     // Online- of eventvelden. Zonder JavaScript staat alles in beeld.
     var onlineFields = document.getElementById('onlineFields');
     var eventFields = document.getElementById('eventFields');
+    // Events step 1j (K19): an issue of an event has the rules of the event.
+    var rulesFields = form.dataset.eventRules ? document.getElementById('rulesFields') : null;
     function sync() {
       var kind = form.querySelector('input[name="kind"]:checked');
       var isEvent = kind && kind.value === 'event';
-      eventFields.hidden = !isEvent;
-      onlineFields.hidden = isEvent;
+      if (eventFields) eventFields.hidden = !isEvent;
+      if (onlineFields) onlineFields.hidden = isEvent;
+      if (rulesFields) rulesFields.hidden = isEvent;
     }
     form.querySelectorAll('input[name="kind"]').forEach(function (r) { r.addEventListener('change', sync); });
 

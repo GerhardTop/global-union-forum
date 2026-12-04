@@ -244,6 +244,12 @@ def moderator_dashboard():
     from app.routes.forum import _auto_translate
     from app import events as _events
     organise_open = _events.open_request_count() if _events.enabled() else 0
+    # Events step 1j (K19): an issue of an event has no phase button of its
+    # own here, but a link to its event (the codes in one query).
+    from app.models import Event
+    event_ids = {i.event_id for i, *_rest in phase_issues if i.event_id is not None}
+    phase_events = ({e.id: e.code for e in Event.query.filter(Event.id.in_(event_ids))}
+                    if event_ids and _events.enabled() else {})
     return render_template(
         'moderator/dashboard.html',
         organise_open=organise_open,
@@ -271,7 +277,7 @@ def moderator_dashboard():
         fact_disputes=fact_disputes,
         fact_can_resolve=lambda row: facts.can_resolve(row, current_user),
         # Polijststap P7: de fasen van vraagstukken beheren moderators hier.
-        phase_issues=phase_issues,
+        phase_issues=phase_issues, phase_events=phase_events,
         phase_labels_all=_phase_labels(),
         active_threads=active_threads,
         posts_today=posts_today,

@@ -102,6 +102,11 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Invitation copied | Uitnodiging gekopieerd | Invitation copiée | Twee seconden op de knop na het kopiëren. |
 | View invitation | Uitnodiging bekijken | Voir l'invitation | Zonder JavaScript: de tekst om zelf te kopiëren. |
 | Make public / No longer public | Publiek maken / Niet meer publiek | Rendre public / Ne plus rendre public | Na afloop, alleen de organisator (K10; vervangt "Partager avec tous les participants"). |
+| Phase of the event | Fase van het event | Phase de l'événement | De kaart op de eventpagina (K19): één fase voor alle vraagstukken. |
+| All issues to <phase> | Alle vraagstukken naar <fase> | Tous les dossiers vers <phase> | De knop van de organisator; de fase met haar gewone naam. |
+| Follow this event / You follow this event | Volg dit event / Je volgt dit event | Suivre cet événement / Vous suivez cet événement | De knop op de eventpagina (K20), zoals suivre bij een dossier. |
+| Voting rules | Stemregels | Règles de vote | Sinds stap 1j ook een sectie van het event (K19). |
+| Settings saved. | Instellingen opgeslagen. | Paramètres enregistrés. | De melding na Opslaan in de eventinstellingen. |
 | publicly accessible | publiek toegankelijk | accessible au public | "accessibles au public sur le Global Union Forum"; de merknaam blijft. |
 | Take part in this event | Doe mee met dit event | Participez à cet événement | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
 | Create account | Account aanmaken | Créer un compte | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |

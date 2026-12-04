@@ -305,6 +305,59 @@ def test_the_event_page_for_a_visitor_of_step_1i(app, db, make_user, monkeypatch
     assert found == {}, _report(found)
 
 
+def pages_1j(app, make_user, lang):
+    """Events step 1j: (client, path) of the new and changed screens: the
+    event page with the card "Phase of the event" as organiser and as a
+    participant (with "Follow this event"), the confirmation, the issue form
+    inside the event, the settings with fixed voting rules."""
+    from datetime import datetime, timedelta
+    from tests.test_events_manage import _event, _issue_in
+    organiser, member = make_user(organise=True), make_user()
+    event = _event(organiser, open_for_issues='1')
+    _issue_in(event, organiser)
+    locked = _event(organiser)
+    locked.everyone_votes_locked_at = datetime.utcnow()
+    locked.days[0].starts_at = datetime.utcnow() - timedelta(hours=1)
+    locked.days[0].ends_at = datetime.utcnow() + timedelta(hours=2)
+    from app import db as _db
+    _db.session.commit()
+    org, mem = _client(app, organiser, lang), _client(app, member, lang)
+    return [(org, f'/{event.code}'), (mem, f'/{event.code}'), (org, f'/events/{event.code}/volgende-fase'),
+            (org, f'/gesprekken/nieuw?event={event.code}'), (mem, f'/gesprekken/nieuw?event={event.code}'),
+            (org, f'/events/{locked.code}/instellingen'), (org, f'/{locked.code}'), (org, '/events/nieuw')]
+
+
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_pages_of_events_step_1j(app, db, make_user, monkeypatch, lang):
+    """Events step 1j: the card "Phase of the event" (an h2, the bar with
+    aria-current), the confirmation (its own page with an h1), "Follow this
+    event" (aria-pressed), the line per state (plain text), the fixed voting
+    rules (aria-describedby) and the issue form inside an event."""
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    found = {}
+    for n, (client, path) in enumerate(pages_1j(app, make_user, lang)):
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == 200, (lang, path, resp.status_code)
+        page = resp.get_data(as_text=True)
+        if n in (0, 1):
+            card = page.split('gu-eventfase"')[1].split('</section>')[0]
+            assert '<h2 id="eventPhaseTitle"' in card and 'aria-current="step"' in card
+        if n == 1:
+            assert 'aria-pressed="false"' in page.split('gu-eventpage__followform')[1].split('</form>')[0]
+        if n == 2:
+            assert re.findall(r'<(h[1-6])\b', page[page.index('<main'):])[:1] == ['h1']
+        if n == 5:
+            for name in ('support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote'):
+                field = page.split(f'name="{name}"')[1].split('>')[0]
+                assert 'disabled aria-describedby="rulesLocked"' in field, name
+        if n == 6:
+            line = page.split('<p class="gu-eventstate">')[1].split('</p>')[0]
+            assert 'role=' not in line and 'aria-live' not in line
+        for problem in problems(page):
+            found.setdefault(f'{n} {path}', []).append(problem)
+    assert found == {}, _report(found)
+
+
 # ── The checker itself ───────────────────────────────────────────────────
 
 GOOD = ('<!DOCTYPE html><html lang="nl"><head><title>X · Global Union</title></head><body>'

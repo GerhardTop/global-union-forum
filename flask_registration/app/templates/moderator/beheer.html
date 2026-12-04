@@ -179,7 +179,8 @@
                                 'delete_proposal': (i_bin, 'gu-mgmt__logico--del'), 'delete_issue': (i_bin, 'gu-mgmt__logico--del'),
                                 'delete_chart': (i_bin, 'gu-mgmt__logico--del'),
                                 'share_event': (i_eye, 'gu-mgmt__logico--show'), 'unshare_event': (i_eyeoff, 'gu-mgmt__logico--hide'),
-                                'event_new_link': (i_eye, 'gu-mgmt__logico--show')} %}
+                                'event_new_link': (i_eye, 'gu-mgmt__logico--show'),
+                                'event_next_phase': (i_eye, 'gu-mgmt__logico--show')} %}
             {% for a in log %}
             {% set actor = people.get(a.actor_id) %}
             {% set who = (_('You')) if a.actor_id == current_user.id else (actor.public_name if actor and not actor.is_deleted else (_('deleted account'))) %}
@@ -196,6 +197,8 @@
                 {% elif a.action == 'unshare_event' %}{% trans snap=snap %}made the event "{{ snap }}" visible only to its participants again{% endtrans %}
                 {# TRANSLATORS: log of the issue management: a new link (code) was made for the event "snap". #}
                 {% elif a.action == 'event_new_link' %}{% trans snap=snap %}made a new link for the event "{{ snap }}"{% endtrans %}
+                {# TRANSLATORS: log of the issue management (events step 1j): all issues of the event "snap" went to the next phase. #}
+                {% elif a.action == 'event_next_phase' %}{% trans snap=snap %}moved all issues of the event "{{ snap }}" to the next phase{% endtrans %}
                 {% else %}{% trans snap=snap %}deleted the issue "{{ snap }}"{% endtrans %}{% endif %}
                 <span class="gu-mgmt__logtime">{{ ago(a.created_at) }}</span></div>
             </div>

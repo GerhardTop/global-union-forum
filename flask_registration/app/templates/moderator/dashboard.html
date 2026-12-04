@@ -466,6 +466,10 @@
                 · {{ _('Event') if issue.kind == 'event' else _('Online') }}
               </div>
               <div class="gu-mod-list__phase gu-modissue__actions">
+                {% if issue.event_id in phase_events %}
+                {# Events step 1j (K19): the phases move with the event, on the event page. #}
+                <a href="{{ url_for('events.page', code=phase_events[issue.event_id]) }}" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Go to the event') }}</a>
+                {% endif %}
                 {% if can_step and next_key %}
                 <form method="POST" action="{{ url_for('issues.next_phase', issue_id=issue.id) }}" class="gu-quality-mod__form">
                   {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}

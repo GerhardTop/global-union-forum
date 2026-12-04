@@ -418,6 +418,8 @@ def _tick_line(n, lang):
     from app.models import Issue, IssueProposal, Thread
     parts = n.event_key.split(':')
     source = parts[0]
+    if source == 'event':
+        return _event_line(n, parts, lang)
     url = url_for('profile.meldingen')
     title = None
     if n.issue_id is not None and (issue := db.session.get(Issue, n.issue_id)) is not None:
@@ -465,6 +467,33 @@ def _tick_line(n, lang):
     return text[0].upper() + text[1:], url
 
 
+def _event_line(n, parts, lang):
+    """Events step 1j (K20): (text, url) for a follower of an event: a new
+    issue in the event (event:<id>:issue:<issue id>) or the next phase
+    (event:<id>:phase:<phase>:<moment>). The names in the reader's language."""
+    from flask import url_for
+    from app.models import Event, Issue
+    event = db.session.get(Event, int(parts[1])) if parts[1].isdigit() else None
+    lang = i18n.normalize(lang)
+    # TRANSLATORS: in a notification, when the event no longer exists: "an event" instead of its name.
+    name = f'‘{content_i18n.display(event, "name", lang)}’' if event is not None else pgettext('notification subject', 'an event')
+    url = url_for('events.page', code=event.code) if event is not None else url_for('profile.meldingen')
+    if parts[2] == 'issue':
+        issue = db.session.get(Issue, n.issue_id) if n.issue_id is not None else None
+        if issue is not None:
+            url = url_for('issues.show', issue_id=issue.id)
+            # TRANSLATORS: notification to a follower of an event; %(name)s is the event, %(title)s the new issue, both in quotes.
+            return gettext('A new issue in the event %(name)s: %(title)s.', name=name,
+                           title=f'‘{content_i18n.display(issue, "title", lang)}’'), url
+        # TRANSLATORS: notification to a follower of an event when the new issue is gone again.
+        return gettext('A new issue was added to the event %(name)s.', name=name), url
+    phase = parts[3] if len(parts) > 3 else ''
+    label = str(_PHASES[phase]) if phase in _PHASES else phase
+    # TRANSLATORS: notification to a follower of an event; %(name)s is the event in quotes, %(phase)s the name of the phase.
+    return gettext('All issues of the event %(name)s have moved to a new phase: %(phase)s.', name=name,
+                   phase=label), url
+
+
 # ── The per-event email (step 3b) ────────────────────────────────────────
 
 _SUBJECTS = {
@@ -493,6 +522,9 @@ def email_for(user, n):
             url = base + url
         system = n.category in SYSTEM_CATEGORIES
         subject = str((_SYSTEM_SUBJECTS if system else _SUBJECTS)[n.category])
+        if (n.event_key or '').startswith('event:'):
+            # TRANSLATORS: email subject for a follower of an event (events step 1j).
+            subject = gettext('News about an event you follow')
         note = str(_SYSTEM_NOTES[n.category]) if system else None
         html = render_template('email/notification.html', lang=lang, text=text, url=url, note=note,
                                system=system, settings_url=url_for('profile.notificaties', _external=True))

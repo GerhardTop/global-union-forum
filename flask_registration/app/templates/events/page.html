@@ -13,6 +13,11 @@
   JavaScript (copy: select the text in the field; the invitation under
   "View invitation"). Step 1i: the address is the bare code (/<code>); a
   visitor without an account sees the block "Take part in this event" (K18).
+  Step 1j (docs/design/event-fase.html, K19, K20): the line per state under
+  the explanation (replaces the sentence that the platform is closed), the
+  card "Phase of the event" with the phase bar and, for whoever manages the
+  event, the button to move all issues on, and "Follow this event" for a
+  logged in participant who is not the organiser (a form, aria-pressed).
 #}
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt, mt_inline with context %}
@@ -53,7 +58,7 @@
           <p class="gu-eventpage__by">{{ _('Organiser: %(name)s', name=event.created_by.public_name) }}</p>
           {% endif %}
         </div>
-        {% if not archived and (add_issue or manage) %}
+        {% if not archived and (add_issue or manage or can_follow) %}
         <div class="gu-eventpage__actions">
           {% if add_issue %}
           <a href="{{ url_for('issues.new', event=event.code) }}" class="gu-btn gu-btn--primary gu-btn--sm"><span aria-hidden="true">+</span> {{ _('New issue for this event') }}</a>
@@ -61,11 +66,23 @@
           {% if manage %}
           <a href="{{ url_for('events.settings', code=event.code) }}" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Settings') }}</a>
           {% endif %}
+          {% if can_follow %}
+          {# Step 1j (K20): chosen by the participant, like following an issue; the same button switches it off. #}
+          <form method="POST" action="{{ url_for('events.follow', code=event.code) }}" class="gu-eventpage__followform">
+            {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+            <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm gu-eventpage__follow" aria-pressed="{{ 'true' if following else 'false' }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              {% if following %}{# TRANSLATORS: the button "Follow this event" when you follow it (pressing it again stops following). #}{{ _('You follow this event') }}{% else %}{# TRANSLATORS: button on the event page: get notifications of the event and keep it in Your events. #}{{ _('Follow this event') }}{% endif %}</button>
+          </form>
+          {% endif %}
         </div>
         {% endif %}
       </div>
 
       {% if event.note %}{{ mt(event, 'note', 'div', 'gu-eventpage__note', rich=true) }}{% endif %}
+      {% if state_line %}
+      {# Step 1j (K20): planned, running, between two days, finished; plain text. #}
+      <p class="gu-eventstate"><strong>{{ state_line[0] }}</strong>{% if state_line[1] %} {{ state_line[1] }}{% endif %}</p>
+      {% endif %}
       {% if not current_user.is_authenticated and not archived %}
       {# Step 1i (K18, docs/design/event-geen-account.html): reading is open, taking part needs an account; both links come back here (next). #}
       {% set here = url_for('events.page', code=event.code) %}
@@ -80,10 +97,6 @@
           <a href="{{ url_for('auth.login', next=here) }}" class="gu-btn gu-btn--ghost">{{ _('Log in') }}</a>
         </div>
       </section>
-      {% endif %}
-      {% if not open_now and not archived %}
-      {# TRANSLATORS: on the event page when the platform is closed outside the days of the event. #}
-      <p class="gu-cockpit__closednote">{{ _('The platform is not open for contributions right now. See the days of the event.') }}</p>
       {% endif %}
 
       {% if manage %}
@@ -188,6 +201,28 @@
       <p class="gu-composer__hint">{{ _('With Not now the event stays visible only to its participants. You can still make it public later in the Settings; there you also find the button No longer public.') }}</p>
     </section>
     {% endif %}
+
+    {# Step 1j (K19, artboard 1d): one phase for all issues of the event. #}
+    <section class="gu-eventpage__card gu-eventfase" aria-labelledby="eventPhaseTitle">
+      <div class="gu-eventfase__head">
+        {# TRANSLATORS: heading of the card on the event page with the phase all its issues are in. #}
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">{{ _('Phase of the event') }}</h2>
+        {% if manage %}
+        {# TRANSLATORS: next to "Phase of the event", for the organiser. #}
+        <span class="gu-eventfase__hint">{{ _('All issues of this event are in the same phase.') }}</span>
+        {% endif %}
+      </div>
+      {% include 'events/_phasebar.html' %}
+      {% if can_step and not archived %}
+      {% set next_label = phase_labels.get(next_phase, next_phase) %}
+      <div class="gu-eventfase__move">
+        {# TRANSLATORS: button on the event page; %(phase)s is the name of the next phase ("All issues to Adjust the proposals"). #}
+        <a href="{{ url_for('events.next_phase', code=event.code) }}" class="gu-btn gu-btn--primary">{{ _('All issues to %(phase)s', phase=next_label) }} <span class="gu-arrow"></span></a>
+        {# TRANSLATORS: under the button that moves all issues of the event to the next phase. #}
+        <p class="gu-composer__hint">{{ _('You get a confirmation first. Participants who follow an issue get a notification.') }}</p>
+      </div>
+      {% endif %}
+    </section>
 
     <section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="listTitle">
       <div class="gu-eventpage__listhead">

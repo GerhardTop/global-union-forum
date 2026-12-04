@@ -27,6 +27,9 @@ CODE_LENGTH = 8
 NAME_MAX = 200
 # The phases in which voting has begun (K7: the setting is then locked).
 _VOTING_BEGUN = ('stemmen', 'samenvatten', 'vervolg')
+_PHASES_ALL = ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg')
+# Step 1j (K19): the voting rules of the event, copied to each of its issues.
+RULE_FIELDS = ('support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote')
 
 
 def enabled(app=None):
@@ -127,6 +130,9 @@ def attach_legacy(issue, now=None):
         created_by_id=issue.created_by_id,
         created_at=issue.created_at or now,
         lang=issue.lang,
+        # Step 1j (K19): the event has the rules and the phase of its issue.
+        phase=issue.phase if issue.phase in _PHASES_ALL else 'feiten',
+        **{field: getattr(issue, field) for field in RULE_FIELDS if getattr(issue, field) is not None},
     )
     for day in issue.event_days:
         event.days.append(EventDay(starts_at=day.starts_at, ends_at=day.ends_at))
@@ -160,6 +166,8 @@ def delete_empty(event_ids):
     if not empty:
         return
     EventDay.query.filter(EventDay.event_id.in_(empty)).delete(synchronize_session=False)
+    from app.models import EventFollow
+    EventFollow.query.filter(EventFollow.event_id.in_(empty)).delete(synchronize_session=False)
     content_i18n.delete_for('events', empty)
     Event.query.filter(Event.id.in_(empty)).delete(synchronize_session=False)
 
@@ -180,7 +188,12 @@ def can_create(user):
     """Step 1g (K14): who may make a new event: whoever may contribute and
     has the right "May organise events", which moderators and admins have
     anyway. Existing organisers keep managing their events (can_manage)."""
-    return _contributor(user) and bool(user.can_moderate() or user.is_admin or user.can_organise_events)
+    return _contributor(user) and has_right(user)
+
+
+def has_right(user):
+    """The right "May organise events" itself (moderators and admins have it anyway)."""
+    return _active(user) and bool(user.can_moderate() or user.is_admin or user.can_organise_events)
 
 
 def can_manage(event, user):
@@ -219,7 +232,7 @@ def by_code(code):
 
 LOCATION_MAX = 200
 FORM_FIELDS = ('name', 'note', 'format', 'location', 'timezone', 'online_between', 'open_for_issues',
-               'everyone_votes')
+               'everyone_votes') + RULE_FIELDS
 FORM_LISTS = ('event_day', 'event_from', 'event_to')
 
 
@@ -257,6 +270,17 @@ def parse_form(form):
     values['online_between'] = form.get('online_between') == '1' and len(values['days']) >= 2
     values['open_for_issues'] = form.get('open_for_issues') == '1'
     values['everyone_votes'] = form.get('everyone_votes') == '1'
+    # Step 1j (K19): the voting rules of the event, with the bounds of the issue form.
+    values['support_threshold'] = issues._int(form.get('support_threshold'), issues.SUPPORT_MIN,
+                                              issues.SUPPORT_MAX, 5)
+    if values['support_threshold'] is None:
+        errors['support_threshold'] = 'invalid'
+    values['proposal_threshold_pct'] = issues._int(form.get('proposal_threshold_pct'), issues.THRESHOLD_MIN,
+                                                   issues.THRESHOLD_MAX, 50)
+    if values['proposal_threshold_pct'] is None:
+        errors['proposal_threshold_pct'] = 'invalid'
+    values['show_interim'] = form.get('show_interim') == '1'
+    values['final_vote'] = form.get('final_vote') == '1'
     return values, errors
 
 
@@ -289,9 +313,13 @@ def update(event, values):
     days = values.pop('days', None)
     if votes_locked(event):
         values.pop('everyone_votes', None)
+        for field in RULE_FIELDS:   # step 1j (K19): the rules are fixed too
+            values.pop(field, None)
     changed = [field for field in ('name', 'note') if field in values and values[field] != getattr(event, field)]
     for key, value in values.items():
         setattr(event, key, value)
+    if not votes_locked(event):
+        sync_rules(event)
     if days is not None:
         _set_days(event, days)
     if changed:
@@ -348,31 +376,87 @@ def choices_for(user, code=None):
 
 # ── Step 1d: the event page, access, sharing, Your events ────────────────
 
+# Step 1d kept the opened events in the session (event_access); step 1j
+# (K20) keeps them in a signed, functional cookie for 90 days, so Your events
+# and the access of K2b survive a new session. Nothing is stored on the
+# server. The old session key is still read (and folded into the cookie).
 ACCESS_KEY = 'event_access'
-ACCESS_MAX = 20
+COOKIE = 'guf_events'
+REMEMBER_DAYS = 90
+REMEMBER_MAX = 50
+_REMEMBERED = 'guf.remembered_events'
+_PENDING = '_guf_events_cookie'
 
 
-def grant(event, sess=None):
-    """Opening /<code> gives this session access to the issues of the
-    event (K2b); at most ACCESS_MAX events, the oldest drop off."""
-    from flask import session
-    sess = session if sess is None else sess
-    ids = [i for i in (sess.get(ACCESS_KEY) or []) if i != event.id]
-    ids.append(event.id)
-    sess[ACCESS_KEY] = ids[-ACCESS_MAX:]
+def _serializer():
+    from itsdangerous import URLSafeTimedSerializer
+    return URLSafeTimedSerializer(current_app.secret_key, salt='guf-events')
 
 
-def has_access(event, sess=None):
-    from flask import session
-    sess = session if sess is None else sess
-    return event.id in (sess.get(ACCESS_KEY) or [])
+def pack(ids):
+    """The value of the cookie for these event ids (signed, with a time)."""
+    return _serializer().dumps([int(i) for i in ids][-REMEMBER_MAX:])
+
+
+def unpack(value):
+    """The event ids in a cookie value; [] for a value that is not ours, changed or older than 90 days."""
+    if not value:
+        return []
+    try:
+        ids = _serializer().loads(value, max_age=REMEMBER_DAYS * 86400)
+    except Exception:   # a bad or expired signature: nothing remembered
+        return []
+    if not isinstance(ids, list):
+        return []
+    return [i for i in ids if isinstance(i, int)][-REMEMBER_MAX:]
+
+
+def remembered_ids():
+    """The events opened via their link or code in this browser (the cookie,
+    and the session key of before step 1j), newest last. Once per request."""
+    from flask import has_request_context, request, session
+    if not has_request_context():
+        return []
+    if _REMEMBERED not in request.environ:
+        ids = unpack(request.cookies.get(COOKIE))
+        ids += [i for i in (session.get(ACCESS_KEY) or []) if isinstance(i, int) and i not in ids]
+        request.environ[_REMEMBERED] = ids[-REMEMBER_MAX:]
+    return request.environ[_REMEMBERED]
+
+
+def grant(event):
+    """Opening /<code> remembers the event in this browser (K2b, K20): at
+    most REMEMBER_MAX events, the oldest drop off. The cookie is written
+    after the request (write_cookie)."""
+    from flask import g, request
+    ids = [i for i in remembered_ids() if i != event.id] + [event.id]
+    ids = ids[-REMEMBER_MAX:]
+    request.environ[_REMEMBERED] = ids
+    setattr(g, _PENDING, ids)
+
+
+def write_cookie(response):
+    """after_request: the cookie of grant(), 90 days, HttpOnly, SameSite=Lax,
+    Secure in production; the old session key goes."""
+    from flask import g, session
+    ids = g.pop(_PENDING, None)
+    if ids is None:
+        return response
+    response.set_cookie(COOKIE, pack(ids), max_age=REMEMBER_DAYS * 86400, path='/', samesite='Lax',
+                        secure=bool(current_app.config.get('LANG_COOKIE_SECURE')), httponly=True)
+    session.pop(ACCESS_KEY, None)
+    return response
+
+
+def has_access(event):
+    return event.id in remembered_ids()
 
 
 def is_shared(event):
     return event is not None and event.shared_at is not None
 
 
-def can_view(issue, user, sess=None):
+def can_view(issue, user):
     """K2b: may this reader open the issue (or anything under it)? Yes without
     an event, for a shared event, or with EVENTS off. Otherwise: the link of
     the event was opened in this session, or the reader took part in or
@@ -382,7 +466,7 @@ def can_view(issue, user, sess=None):
     event = issue.event
     if event is None or is_shared(event):
         return True
-    if has_access(event, sess) or can_manage(event, user):
+    if has_access(event) or can_manage(event, user):
         return True
     if not _active(user):
         return False
@@ -553,19 +637,18 @@ def issue_rows(issues_list):
     return issues.with_counts(issues_list)
 
 
-def your_events(user, sess=None, now=None):
+def your_events(user, now=None):
     """Your events (K10) for the overview: planned and running events you
-    take part in (logged in and took part or follow, or opened the link in
-    this session) and the events you organise that are not shared. Returns
-    [(event, organiser, was_there, state, n_issues)], in a fixed number of
-    queries."""
-    from flask import session
+    take part in (logged in and took part or follow an issue, or opened the
+    link or the code in this browser: the cookie of K20), the events you
+    follow (K20, also when finished) and the events you organise that are
+    not shared. Returns [(event, organiser, was_there, state, n_issues)], in
+    a fixed number of queries."""
     from sqlalchemy.orm import selectinload
-    from app.models import (Event, Issue, IssueFollow, IssueProposal, IssueProposalSupport, IssueProposalVote,
-                            Post)
-    sess = session if sess is None else sess
-    seen = set(sess.get(ACCESS_KEY) or [])
-    took_part, own = set(), set()
+    from app.models import (Event, EventFollow, Issue, IssueFollow, IssueProposal, IssueProposalSupport,
+                            IssueProposalVote, Post)
+    seen = set(remembered_ids())
+    took_part, own, followed = set(), set(), set()
     if _active(user):
         uid = user.id
         posts = db.session.query(Post.thread_id).filter(Post.user_id == uid)
@@ -583,7 +666,8 @@ def your_events(user, sess=None, now=None):
                    Issue.id.in_(supports), Issue.id.in_(votes), Issue.id.in_(follows))).distinct()}
         own = {e for (e,) in db.session.query(Event.id).filter(
             Event.created_by_id == uid, Event.shared_at.is_(None), Event.archived_at.is_(None))}
-    ids = (seen | took_part | own)
+        followed = {e for (e,) in db.session.query(EventFollow.event_id).filter(EventFollow.user_id == uid)}
+    ids = (seen | took_part | own | followed)
     if not ids:
         return []
     found = Event.query.options(selectinload(Event.days), selectinload(Event.issues)) \
@@ -594,7 +678,7 @@ def your_events(user, sess=None, now=None):
     for event in found:
         organiser = event.id in own
         st = state(event, now=now)
-        if not organiser and st == 'finished':
+        if not organiser and st == 'finished' and event.id not in followed:
             continue
         out.append((event, organiser, event.id in seen or organiser, st, len(event.issues)))
     out.sort(key=lambda row: (first_start(row[0]) is None, first_start(row[0]) or datetime.max, -row[0].id))
@@ -634,7 +718,7 @@ def enter(event):
 
 def leave():
     """"See the issues outside this event": the session forgets the current
-    event; the access of K2b (event_access) stays."""
+    event; the access of K2b (the cookie of K20) stays."""
     from flask import session
     session.pop(CURRENT_KEY, None)
 
@@ -1002,3 +1086,208 @@ def invitation_text(event, lang=None, link=None):
         # TRANSLATORS: last line of the invitation text: who organises the event.
         lines.append(gettext('Organiser: %(name)s', name=event.created_by.public_name))
     return '\n'.join(lines).rstrip('\n')
+
+
+# ── Step 1j: one set of rules and one phase per event (K19) ──────────────
+
+def _voting_begun(issue):
+    return bool(issue.is_closed) or issue.phase in _VOTING_BEGUN
+
+
+def copy_rules(event, issue):
+    """The voting rules of the event on one issue (the rest of the code reads them from the issue)."""
+    for field in RULE_FIELDS:
+        setattr(issue, field, getattr(event, field))
+
+
+def sync_rules(event):
+    """The rules of the event on every issue of it whose voting has not begun
+    (in the normal flow all of them: the rules are fixed from the first vote,
+    K7). Does not commit."""
+    for issue in event.issues:
+        if not _voting_begun(issue):
+            copy_rules(event, issue)
+
+
+def current_phase(event):
+    return event.phase if event.phase in event.phases else 'feiten'
+
+
+def next_phase(event):
+    """The phase after the event's, or None (the last one)."""
+    phases = event.phases
+    index = phases.index(current_phase(event))
+    return phases[index + 1] if index + 1 < len(phases) else None
+
+
+def _movable(issue):
+    from app import issue_lifecycle
+    return not issue.is_closed and issue.archived_at is None and not issue_lifecycle.is_wrapper(issue)
+
+
+def start_issue(issue, event, now=None):
+    """A new issue of the event: the rules of the event, and the phase the
+    event is in now (via set_phase, so K7 and the notifications work).
+    Does not commit."""
+    from app import issue_lifecycle
+    copy_rules(event, issue)
+    phase = current_phase(event)
+    if phase != issue.phase and phase in issue.phases:
+        issue_lifecycle.set_phase(issue, phase, now or datetime.utcnow())
+
+
+def can_step(event, user):
+    """The button "All issues to <next phase>": whoever manages the event,
+    not archived, with a next phase and at least one issue."""
+    return (event is not None and event.archived_at is None and can_manage(event, user)
+            and next_phase(event) is not None and bool(event.issues))
+
+
+def step_forward(event, user, now=None):
+    """All issues of the event to the next phase at once (K19): the event's
+    phase, and set_phase for every issue that is not closed, archived or an
+    old wrapped proposal. Logged; the followers of the event get a
+    notification. Returns the new phase, or None when user may not. Does not
+    commit (the caller commits once: one transaction)."""
+    from app import issue_lifecycle
+    if not can_step(event, user):
+        return None
+    now = now or datetime.utcnow()
+    new = next_phase(event)
+    event.phase = new
+    for issue in event.issues:
+        if _movable(issue) and new in issue.phases:
+            issue_lifecycle.set_phase(issue, new, now)
+    _log(event, user, 'event_next_phase')
+    notify_phase(event, new, now, actor_id=user.id)
+    return new
+
+
+def migrate_rules(now=None):
+    """Idempotent, at the start: every event without a phase (made before
+    step 1j) takes the rules and the phase of its first issue (lowest
+    event_position), else the defaults; then the rules go to its issues and
+    its open issues move to the phase of the event. An issue whose voting has
+    begun keeps its rules and its phase, so no result changes. Commits;
+    returns the number of events."""
+    from app.models import Event
+    now = now or datetime.utcnow()
+    todo = Event.query.filter(Event.phase.is_(None)).order_by(Event.id).all()
+    for event in todo:
+        rows = _ordered(event)
+        first = rows[0] if rows else None
+        if first is not None:
+            for field in RULE_FIELDS:
+                value = getattr(first, field)
+                if value is not None:
+                    setattr(event, field, value)
+            event.phase = first.phase if first.phase in event.phases else 'feiten'
+        else:
+            event.phase = 'feiten'
+        sync_rules(event)
+        from app import issue_lifecycle
+        for issue in rows:
+            if (_movable(issue) and not _voting_begun(issue) and issue.phase != event.phase
+                    and event.phase in issue.phases):
+                issue_lifecycle.set_phase(issue, event.phase, now)
+    if todo:
+        db.session.commit()
+    return len(todo)
+
+
+# ── Step 1j: the line per state of the event (K20) ───────────────────────
+
+def state_line(event, now=None):
+    """(strong, rest) for the line under the explanation on the event page,
+    in the reader's language and the time zone of the event; None without
+    days. Planned, running (until the end of today's day), between two days
+    (the next day), finished."""
+    from flask_babel import format_datetime, gettext
+    if not event.days:
+        return None
+    now = now or datetime.utcnow()
+
+    def day(moment):
+        return format_datetime(to_event_time(event, moment), 'EEEE d MMMM')
+
+    def hour(moment):
+        return format_datetime(to_event_time(event, moment), 'HH:mm')
+    days = list(event.days)
+    if now < days[0].starts_at:
+        # TRANSLATORS: on the event page before the event; %(day)s is a day such as "Saturday 12 December", %(time)s a time such as "19:00".
+        return (gettext('This event starts on %(day)s at %(time)s.', day=day(days[0].starts_at),
+                        time=hour(days[0].starts_at)),
+                # TRANSLATORS: on the event page before the event, after "This event starts on ...".
+                gettext('You can already read the issues; you can take part from the start.'))
+    if now > last_end(event):
+        # TRANSLATORS: on the event page after the last day of the event.
+        return gettext('This event is over.'), None
+    today = next((d for d in days if d.starts_at <= now <= d.ends_at), None)
+    if today is not None:
+        # TRANSLATORS: on the event page during a day of the event; %(time)s is the end of today, such as "22:00".
+        return (gettext('The event is running.'), gettext('You can take part now until %(time)s.',
+                                                            time=hour(today.ends_at)))
+    coming = next(d for d in days if d.starts_at > now)
+    # TRANSLATORS: on the event page between two days of the event; %(day)s is a day such as "Sunday 13 December", %(time)s a time.
+    strong = gettext('The event continues on %(day)s at %(time)s.', day=day(coming.starts_at),
+                     time=hour(coming.starts_at))
+    # TRANSLATORS: on the event page between two days, when the platform stays open between the days.
+    return strong, (gettext('Until then you can continue online.') if event.online_between else None)
+
+
+# ── Step 1j: following an event (K20) ────────────────────────────────────
+
+def can_follow(event, user):
+    """"Follow this event": logged in, not a former account, not the organiser."""
+    return event is not None and _active(user) and event.created_by_id != user.id
+
+
+def is_following(event, user):
+    from app.models import EventFollow
+    if not _active(user):
+        return False
+    return db.session.query(EventFollow.id).filter_by(event_id=event.id, user_id=user.id).first() is not None
+
+
+def toggle_follow(event, user):
+    """On or off; True when the user follows now. Does not commit."""
+    from app.models import EventFollow
+    row = EventFollow.query.filter_by(event_id=event.id, user_id=user.id).first()
+    if row is not None:
+        db.session.delete(row)
+        return False
+    db.session.add(EventFollow(event_id=event.id, user_id=user.id))
+    return True
+
+
+def delete_follows_for(user_id):
+    """An account that is deleted: it follows no event any more. Does not commit."""
+    from app.models import EventFollow
+    EventFollow.query.filter_by(user_id=user_id).delete(synchronize_session=False)
+
+
+def followers(event):
+    from app.models import EventFollow, User
+    return (User.query.join(EventFollow, EventFollow.user_id == User.id)
+            .filter(EventFollow.event_id == event.id).order_by(User.id).all())
+
+
+def notify_new_issue(issue, actor_id=None):
+    """The followers of the event of `issue` (not who added it): a new issue
+    in the event. Only with EVENTS on. Does not commit."""
+    from app import notifications
+    if not enabled() or issue.event_id is None:
+        return
+    from app.models import Event
+    event = db.session.get(Event, issue.event_id)
+    if event is None:
+        return
+    notifications.emit('gevolgd', followers(event), actor_id=actor_id, issue_id=issue.id,
+                       event_key=f'event:{event.id}:issue:{issue.id}')
+
+
+def notify_phase(event, phase, start, actor_id=None):
+    """The followers of the event (not who moved it): the event is in a new phase. Does not commit."""
+    from app import notifications
+    notifications.emit('gevolgd', followers(event), actor_id=actor_id,
+                       event_key=f'event:{event.id}:phase:{phase}:{start.isoformat(timespec="seconds")}')

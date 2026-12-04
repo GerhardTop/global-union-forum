@@ -24,6 +24,11 @@ Step 1g (K14, K15):
 Step 1i (K2, K18): the event page is the bare code (/<code>, the converter
 eventcode of app/events.py; fixed addresses of the site always win), the
 rest is under /events. The old addresses with /e are gone, without redirect.
+
+Step 1j (K19, K20):
+/events/<code>/volgende-fase  GET: the confirmation; POST: all issues of the
+                              event to the next phase
+/events/<code>/volgen         POST: follow the event, or no longer
 """
 from datetime import timedelta
 
@@ -45,6 +50,12 @@ def _only_when_enabled():
     return refuse_if_suspended()
 
 
+@events_bp.after_app_request
+def _remember_events(response):
+    """Step 1j (K20): the cookie with the events opened in this browser."""
+    return events.write_cookie(response)
+
+
 def _form_data(form):
     data = {k: form.get(k, '') for k in events.FORM_FIELDS}
     data.update({k: form.getlist(k) for k in events.FORM_LISTS})
@@ -60,6 +71,8 @@ def _data_of(event):
         'online_between': '1' if event.online_between else '',
         'open_for_issues': '1' if event.open_for_issues else '',
         'everyone_votes': '1' if event.everyone_votes else '',
+        'support_threshold': str(event.support_threshold), 'proposal_threshold_pct': str(event.proposal_threshold_pct),
+        'show_interim': '1' if event.show_interim else '', 'final_vote': '1' if event.final_vote else '',
         'event_day': [b.date().isoformat() for b, _e in days] or [''],
         'event_from': [b.strftime('%H:%M') for b, _e in days] or ['09:00'],
         # An end at 00:00 belongs to the day before: shown as 24:00 would not
@@ -76,9 +89,13 @@ def _render(event, errors, data):
     if event is not None:
         content_i18n.preload([event], 'name', 'note')
         content_i18n.preload(rows, 'title')
+    # Step 1j: the section Visibility not in "New event"; in the settings only
+    # after the last day, or when the event is public.
+    visibility = event is not None and (event.shared_at is not None or events.state(event) == 'finished')
     return render_template('events/form.html', event=event, errors=errors or {}, form_data=data or {},
                            fresh=not data, rows=rows, locked=events.votes_locked(event),
-                           voter_min=status.get_thresholds()['voter_min'],
+                           voter_min=status.get_thresholds()['voter_min'], visibility=visibility,
+                           add_issue=events.can_add_issue(event, current_user) if event is not None else False,
                            event_days_max=issues.EVENT_DAYS_MAX, can_share=events.can_share(event, current_user)
                            if event is not None else False, timezones=events.timezone_choices(),
                            default_timezone=events.DEFAULT_TIMEZONE, **_inject_phase_labels())
@@ -88,12 +105,11 @@ def _render(event, errors, data):
 @login_required
 def new():
     if not events.can_create(current_user):
-        if current_user.can_contribute():
-            # Step 1g (K14): no right to organise yet: the request on the page Events.
-            # TRANSLATORS: shown when someone without the right opens the form "New event".
-            flash(gettext('To organise an event you need permission from a moderator first.'), 'error')
-            return redirect(url_for('events.lookup') + '#organiseren')
-        return _rules_first_redirect()
+        # Step 1j: without the right a 404 (the button is not shown either); with
+        # the right but without accepting the conduct rules first the rules.
+        if events.has_right(current_user) and not current_user.can_contribute():
+            return _rules_first_redirect()
+        abort(404)
     if request.method == 'POST':
         _require_csrf()
         values, errors = events.parse_form(request.form)
@@ -131,9 +147,9 @@ def settings(code):
             return redirect(url_for('events.settings', code=event.code), code=303)
         events.update(event, values)
         db.session.commit()
-        # TRANSLATORS: message after saving the settings of an event.
-        flash(gettext('Event saved.'), 'success')
-        return redirect(url_for('events.settings', code=event.code), code=303)
+        # TRANSLATORS: message on the event page after saving its settings.
+        flash(gettext('Settings saved.'), 'success')
+        return redirect(url_for('events.page', code=event.code), code=303)
     errors, data = _pop_form_state(key)
     return _render(event, errors, data or _data_of(event))
 
@@ -197,7 +213,6 @@ def page(code):
     counted = events.issue_rows(rows)
     archived = event.archived_at is not None
     manage = events.can_manage(event, current_user) and not archived
-    open_now = events.open_now(event)
     unfinished = [i for i in rows if not issues.is_finished(i)]
     labels = _inject_phase_labels()
     phases = []
@@ -207,10 +222,18 @@ def page(code):
             phases.append(label)
     link = url_for('events.page', code=event.code, _external=True)
     lang = i18n.current()
+    logged_in = current_user.is_authenticated
+    can_follow = events.can_follow(event, current_user) and not archived
     return render_template(
         'events/page.html', event=event, rows=counted, archived=archived, manage=manage,
         add_issue=events.can_add_issue(event, current_user), share_card=events.share_card(event, current_user),
-        unfinished=unfinished, unfinished_phases=', '.join(str(p) for p in phases), open_now=open_now,
+        unfinished=unfinished, unfinished_phases=', '.join(str(p) for p in phases),
+        # Step 1j (K19, K20): the phase of the event, the line per state, following.
+        event_phase=events.current_phase(event), event_phases=event.phases,
+        next_phase=events.next_phase(event), can_step=events.can_step(event, current_user) and bool(rows),
+        state_line=None if archived else events.state_line(event),
+        can_follow=can_follow, following=events.is_following(event, current_user) if can_follow else False,
+        logged_in=logged_in,
         where=events.where(event), link=link, when=events.when_lines(event, lang),
         local_days=events.local_days(event) if event.format in ('online', 'hybrid') else None,
         invitation=events.invitation_text(event, lang) if manage else None, **labels)
@@ -372,3 +395,46 @@ def share(code):
     back = request.form.get('back')
     target = url_for('events.settings', code=event.code) if back == 'settings' else url_for('events.page', code=event.code)
     return redirect(target, code=303)
+
+
+# ── Step 1j: one phase for the whole event (K19), following it (K20) ─────
+
+@events_bp.route('/events/<code>/volgende-fase', methods=['GET', 'POST'])
+@login_required
+def next_phase(code):
+    """All issues of the event to the next phase at once: GET the
+    confirmation (its own page with an h1), POST does it. Only whoever
+    manages the event; a 404 without a next phase or without issues."""
+    from app.routes.issues import _inject_phase_labels
+    event = _managed_event(code)
+    if not events.can_step(event, current_user):
+        abort(404)
+    labels = _inject_phase_labels()['phase_labels']
+    upcoming = events.next_phase(event)
+    label = labels.get(upcoming, upcoming)
+    if request.method == 'POST':
+        _require_csrf()
+        events.step_forward(event, current_user)
+        db.session.commit()
+        # TRANSLATORS: message on the event page after moving all its issues on; %(phase)s is the name of the phase.
+        flash(gettext('All issues are now in the phase %(phase)s.', phase=label), 'success')
+        return redirect(url_for('events.page', code=event.code), code=303)
+    content_i18n.preload([event], 'name')
+    return render_template('events/next_phase.html', event=event, phase_label=label)
+
+
+@events_bp.route('/events/<code>/volgen', methods=['POST'])
+@login_required
+def follow(code):
+    """"Follow this event" on or off (K20): logged in, not the organiser.
+    Works without JavaScript (a form); back to the event page."""
+    event = events.by_code(code)
+    if event is None:
+        abort(404)
+    _require_csrf()
+    if not events.can_follow(event, current_user) or (event.archived_at is not None
+                                                      and not events.is_following(event, current_user)):
+        abort(403)
+    events.toggle_follow(event, current_user)
+    db.session.commit()
+    return redirect(url_for('events.page', code=event.code) + '#eventTitle', code=303)

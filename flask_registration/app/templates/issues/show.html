@@ -84,6 +84,11 @@
       <section class="gu-cockpit__phase" aria-labelledby="issuePhase">
         <h2 id="issuePhase" class="gu-sr-only">{{ _('Phase') }}: {{ phase_labels.get(issue.phase, issue.phase) }}</h2>
         {% include 'issues/_steps.html' %}
+        {%- if phases_with_event and issue.event %}
+        {# Events step 1j (K19): the phases move with the event, not per issue. #}
+        {# TRANSLATORS: in the cockpit of an issue of an event, under the phase bar; followed by the link "Go to the event". #}
+        <p class="gu-cockpit__eventphase">{{ _('The phases move together for the whole event.') }} <a href="{{ url_for('events.page', code=issue.event.code) }}">{{ _('Go to the event') }}</a></p>
+        {%- endif %}
         {% if not open_now and not issue.is_closed %}
         <p class="gu-cockpit__closednote">{% if issue.kind == 'online' and issue.starts_at %}{{ _('The platform opens for contributions on %(date)s.', date=issue.starts_at | local | datetimeformat('d MMM y HH:mm')) }}{% else %}{{ _('The platform is not open for contributions right now. See the days of the event in the introduction.') }}{% endif %}</p>
         {% endif %}

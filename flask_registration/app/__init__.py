@@ -178,6 +178,11 @@ def _migrate_columns():
     made = events.attach_all_legacy()
     if made:
         events.log.info('Events made for existing event issues: %d', made)
+    # Events step 1j (K19): the rules and the phase of every event from its
+    # first issue, then all its issues alike (idempotent: only events without a phase).
+    synced = events.migrate_rules()
+    if synced:
+        events.log.info('Rules and phase set for existing events: %d', synced)
     # Polijstronde P6: een lopende stemming over een samenvattend voorstel
     # uit de vervolgfase naar de eigen fase samenvatten (idempotent).
     from app import issue_lifecycle
@@ -333,7 +338,15 @@ _POLISH_COLUMNS = {
     # Events step 1d: the organiser chose "Not now" on the share card.
     'events': (('share_dismissed_at', 'TIMESTAMP NULL'),
                # Step 1h (K16): the time zone of the event; existing events get Amsterdam.
-               ("timezone", "VARCHAR(64) NOT NULL DEFAULT 'Europe/Amsterdam'")),
+               ("timezone", "VARCHAR(64) NOT NULL DEFAULT 'Europe/Amsterdam'"),
+               # Step 1j (K19): the voting rules and the phase of the event (the
+               # table event_follows comes from db.create_all()). phase stays
+               # NULL until events.migrate_rules copied the first issue's.
+               ('support_threshold', 'INTEGER NOT NULL DEFAULT 5'),
+               ('proposal_threshold_pct', 'INTEGER NOT NULL DEFAULT 50'),
+               ('show_interim', 'BOOLEAN NOT NULL DEFAULT TRUE'),
+               ('final_vote', 'BOOLEAN NOT NULL DEFAULT FALSE'),
+               ('phase', 'VARCHAR(20) NULL')),
     # User moderation step 1: suspension end and the anonymising fields (the
     # tables user_warnings and user_suspensions come from db.create_all()).
     'users': (('suspended_until', 'TIMESTAMP NULL'), ('deleted_at', 'TIMESTAMP NULL'),

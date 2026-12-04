@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (artboard "1e. Nieuw vraagstuk binnen een event" op het
+  canvas "Events, eventpagina met de balk en Iedereen mag stemmen"). Statisch;
+  geen app-code. VOORBEELDDATA. Spec: docs/events.md (K19). Gebouwd met de
+  echte klassen van kit.css.
+  - Via "Nieuw vraagstuk bij dit event": geen keuze Voor iedereen of Event,
+    geen keuzelijst met events, geen planning en geen stemregels.
+  - Feiten zoals in het gewone formulier, met "+ Nog een feit toevoegen".
+  - Annuleren en na het starten: terug naar de eventpagina.
+  - Titel en veldlabels zoals in het bestaande vraagstukformulier.
+-->
+<head>
+<meta charset="utf-8">
+<title>Nieuw vraagstuk binnen een event</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+</style>
+</head>
+<body>
+<div style="width:760px;box-sizing:border-box;padding:24px 24px 48px;font-family:Inter,system-ui,sans-serif">
+<p class="ab-label" style="margin:0 0 12px">Nieuw vraagstuk via "Nieuw vraagstuk bij dit event"</p>
+<div class="gu-forum__inner" style="padding:0">
+<header class="gu-forum__threadhead">
+<p class="gu-eyebrow">Vraagstuk</p>
+<h1 class="gu-forum__title">Nieuw vraagstuk starten</h1>
+<p class="gu-composer__hint">Bij het event: <a href="#event">Global Union Avond Groningen</a></p>
+</header>
+<form class="gu-forum__newform gu-newissue" action="#opslaan">
+<div class="gu-newissue__section">
+<p class="gu-newissue__sectionhead">Het vraagstuk</p>
+<div class="gu-forum__newfield"><label for="title">De vraag</label><input type="text" id="title" class="gu-input" placeholder="Formuleer de vraag waar dit vraagstuk over gaat"></div>
+<div class="gu-forum__newfield"><label for="intro">Toelichting</label><textarea id="intro" rows="6" class="gu-composer__input" placeholder="Leg de vraag uit. Geef context en waarom het ertoe doet."></textarea></div>
+</div>
+<div class="gu-newissue__section">
+<p class="gu-newissue__sectionhead">Fasen en stemregels</p>
+<p class="gu-composer__hint" style="margin:0">De fasen en de stemregels zijn die van het event. Het vraagstuk start in de fase waarin het event nu is: Voorstellen doen.</p>
+</div>
+<div class="gu-newissue__section">
+<p class="gu-newissue__sectionhead">Feiten, onderzoek en media <span class="gu-join__badge">optioneel</span></p>
+<p class="gu-composer__hint">Je kunt alvast feiten toevoegen waarop de discussie kan voortbouwen.</p>
+<div class="gu-forum__newfield"><label for="f1">Feit of bron</label><input type="text" id="f1" class="gu-input"></div>
+<p style="margin:0"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm"><span aria-hidden="true">+</span> Nog een feit toevoegen</button></p>
+</div>
+<div class="gu-forum__newactions">
+<a href="#event" class="gu-btn gu-btn--ghost">Annuleren</a>
+<button type="button" class="gu-btn gu-btn--primary gu-btn--lg">Vraagstuk starten <span class="gu-arrow"></span></button>
+</div>
+</form>
+</div>
+</div>
+</body>
+</html>
