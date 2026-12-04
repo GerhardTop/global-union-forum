@@ -9,7 +9,12 @@
 {% if issue.phase == 'vervolg' and (issue.followups or can_add_followup) %}
 <section class="gu-followup" id="vervolg" aria-labelledby="followupTitle">
   <span class="gu-followup__eyebrow" id="followupTitle">{{ _('What happens next') }}</span>
+  {%- if issue.event_id and events_on %}
+  {# TRANSLATORS: above the follow-up of an issue of an event (events step 1l). #}
+  <p class="gu-followup__hint">{{ _('The follow-up after the deliberation: lobbying, media, implementation. Kept up to date by the initiator, the organiser of the event and the moderators.') }}</p>
+  {%- else %}
   <p class="gu-followup__hint">{{ _('The follow-up after the deliberation: lobbying, media, implementation. Kept up to date by the initiator and the moderators.') }}</p>
+  {%- endif %}
 
   {% if can_add_followup %}
   <details class="gu-followup__add"{% if not issue.followups %} open{% endif %}>

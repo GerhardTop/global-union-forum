@@ -461,8 +461,11 @@ def final_proposal(issue, include_hidden=False):
 
 
 def can_make_final(issue, user):
+    """The initiator; inside an event also its organiser and moderators (events step 1l)."""
+    from app import issue_lifecycle
     return (getattr(user, 'is_authenticated', False) and bool(issue.final_vote) and not issue.is_closed
-            and issue.phase == 'samenvatten' and issue.created_by_id == user.id
+            and issue.phase == 'samenvatten'
+            and (issue.created_by_id == user.id or issue_lifecycle.is_event_host(issue, user))
             and final_proposal(issue, include_hidden=True) is None)
 
 

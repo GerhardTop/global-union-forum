@@ -219,6 +219,17 @@ def in_event(issue):
     return issue.event_id is not None and events.enabled()
 
 
+def is_event_host(issue, user):
+    """Events step 1l (K19): inside an event its organiser, with moderators
+    as the fallback (events.can_manage), may also make the summary proposal
+    and the follow-up, next to the initiator. False outside an event and
+    with EVENTS off. Not for reopening (off inside an event, step 1j)."""
+    if not in_event(issue) or not getattr(user, 'is_authenticated', False):
+        return False
+    from app import events
+    return events.can_manage(issue.event, user)
+
+
 def can_step(issue, user):
     return (_is_host(issue, user) and not is_wrapper(issue) and not issue.is_closed
             and next_phase(issue) is not None and not in_event(issue))
@@ -257,7 +268,7 @@ def migrate_summary_phase():
 # ── The follow-up as a timeline (IssueFollowup) ──────────────────────────
 
 def can_add_followup(issue, user):
-    return _is_host(issue, user) and issue.phase == 'vervolg'
+    return issue.phase == 'vervolg' and (_is_host(issue, user) or is_event_host(issue, user))
 
 
 def add_followup(issue, text, author, now=None, lang=None):
@@ -287,7 +298,7 @@ def can_manage_followup(update, user):
     """Only the newest update, in the follow-up phase, by a host."""
     issue = update.issue
     latest = latest_followup(issue)
-    return (_is_host(issue, user) and issue.phase == 'vervolg'
+    return (issue.phase == 'vervolg' and (_is_host(issue, user) or is_event_host(issue, user))
             and latest is not None and latest.id == update.id)
 
 
@@ -462,7 +473,8 @@ def changes(issue, since, now=None, lang=None):
                     results.append({'statement': statement(proposal), 'adopted': res['adopted'], 'pct': res['pct_for']})
             out.append({'type': 'issue_uitslag', 'results': results})
             if issue.phase == 'samenvatten':
-                out.append({'type': 'issue_samenvatten'})
+                # Events step 1l: inside an event the organiser may make it too.
+                out.append(dict({'type': 'issue_samenvatten'}, **({'event': True} if in_event(issue) else {})))
         elif issue.phase == 'vervolg':
             out.append({'type': 'issue_vervolg'})  # na het samenvattende voorstel: de nazorg
     if (issue.phase == 'stemmen' and not issue.is_closed and issue.phase_deadline
@@ -479,5 +491,5 @@ def changes(issue, since, now=None, lang=None):
                         'pct': res['pct_for']})
     latest = issue.followups[0] if issue.followups else None
     if latest is not None and since < latest.created_at <= now:
-        out.append({'type': 'issue_vervolgtekst'})
+        out.append(dict({'type': 'issue_vervolgtekst'}, **({'event': True} if in_event(issue) else {})))
     return out

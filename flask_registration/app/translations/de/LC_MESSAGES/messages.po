@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 14:03+0100\n"
+"POT-Creation-Date: 2026-12-04 14:15+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -1026,7 +1026,7 @@ msgstr "Abstimmung"
 
 #: app/routes/admin.py:104 app/routes/issues.py:58
 #: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
-#: app/templates/issues/_ip_final.html:20
+#: app/templates/issues/_ip_final.html:25
 #: app/templates/issues/_proposals_big.html:43
 #: app/templates/issues/_steps.html:15 app/templates/issues/final_new.html:19
 #: app/templates/issues/proposal.html:49
@@ -3296,7 +3296,7 @@ msgstr "Wöchentlich"
 #: app/templates/events/request_edit.html:29 app/templates/forum/_facts.html:62
 #: app/templates/forum/_post.html:224 app/templates/issues/_fact_card.html:111
 #: app/templates/issues/_ip_vote.html:85
-#: app/templates/issues/_lifecycle.html:50
+#: app/templates/issues/_lifecycle.html:55
 #: app/templates/moderator/rechten.html:43 app/templates/notificaties.html:75
 #: app/templates/profile.html:99 app/templates/profile.html:149
 msgid "Save"
@@ -5069,80 +5069,92 @@ msgstr "Die Überarbeitungsphase hat begonnen: Wer einen Vorschlag gemacht hat, 
 msgid "The issue has been reopened for discussion"
 msgstr "Die Fragestellung wurde wieder für die Diskussion geöffnet"
 
-#: app/templates/forum/_digest_items.html:32
+#. in the summary of notifications, for an issue of an event (events step 1l):
+#. the initiator or the organiser makes it.
+#: app/templates/forum/_digest_items.html:33
+msgid "Now the summary proposal is made, which is voted on again"
+msgstr "Jetzt wird der zusammenfassende Vorschlag gemacht, über den noch einmal abgestimmt wird"
+
+#: app/templates/forum/_digest_items.html:34
 msgid "The initiator now makes the summary proposal, which is voted on again"
 msgstr "Der Initiator macht jetzt den zusammenfassenden Vorschlag, über den noch einmal abgestimmt wird"
 
-#: app/templates/forum/_digest_items.html:33
+#: app/templates/forum/_digest_items.html:35
 msgid "The deliberation has ended. The issue is in the follow-up phase"
 msgstr "Die Beratung ist abgeschlossen. Die Fragestellung ist in der Phase Weiteres Vorgehen"
 
-#: app/templates/forum/_digest_items.html:34
+#. in the summary of notifications, for an issue of an event (events step 1l):
+#. the initiator or the organiser wrote it.
+#: app/templates/forum/_digest_items.html:37
+msgid "There is a new update on what happens next"
+msgstr "Es gibt eine neue Aktualisierung dazu, wie es weitergeht"
+
+#: app/templates/forum/_digest_items.html:38
 msgid "The initiator has described what happens next"
 msgstr "Der Initiator hat beschrieben, wie es weitergeht"
 
-#: app/templates/forum/_digest_items.html:35
+#: app/templates/forum/_digest_items.html:39
 msgid "Voting has closed. The results:"
 msgstr "Die Abstimmung ist beendet. Die Ergebnisse:"
 
-#: app/templates/forum/_digest_items.html:39
+#: app/templates/forum/_digest_items.html:43
 msgid "rejected, no valid votes"
 msgstr "abgelehnt, keine gültigen Stimmen"
 
-#: app/templates/forum/_digest_items.html:39
+#: app/templates/forum/_digest_items.html:43
 #, python-format
 msgid "adopted with %(pct)s%% in favour"
 msgstr "angenommen mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:39
+#: app/templates/forum/_digest_items.html:43
 #, python-format
 msgid "rejected with %(pct)s%% in favour"
 msgstr "abgelehnt mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:42
+#: app/templates/forum/_digest_items.html:46
 msgid "no proposals were on the voting list."
 msgstr "es standen keine Vorschläge auf der Abstimmungsliste."
 
-#: app/templates/forum/_digest_items.html:43
+#: app/templates/forum/_digest_items.html:47
 #, python-format
 msgid "Summary proposal \"%(statement)s\": voting open until %(date)s"
 msgstr "Zusammenfassender Vorschlag \"%(statement)s\": Abstimmung offen bis %(date)s"
 
-#: app/templates/forum/_digest_items.html:45
+#: app/templates/forum/_digest_items.html:49
 #, python-format
 msgid "Summary proposal \"%(statement)s\": rejected, no valid votes"
 msgstr "Zusammenfassender Vorschlag \"%(statement)s\": abgelehnt, keine gültigen Stimmen"
 
-#: app/templates/forum/_digest_items.html:46
+#: app/templates/forum/_digest_items.html:50
 #, python-format
 msgid "Summary proposal \"%(statement)s\": adopted with %(pct)s%% in favour"
 msgstr "Zusammenfassender Vorschlag \"%(statement)s\": angenommen mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:47
+#: app/templates/forum/_digest_items.html:51
 #, python-format
 msgid "Summary proposal \"%(statement)s\": rejected with %(pct)s%% in favour"
 msgstr "Zusammenfassender Vorschlag \"%(statement)s\": abgelehnt mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:49
+#: app/templates/forum/_digest_items.html:53
 msgid "Result: rejected, no valid votes"
 msgstr "Ergebnis: abgelehnt, keine gültigen Stimmen"
 
-#: app/templates/forum/_digest_items.html:50
+#: app/templates/forum/_digest_items.html:54
 #, python-format
 msgid "Result: adopted with %(pct)s%% in favour"
 msgstr "Ergebnis: angenommen mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:51
+#: app/templates/forum/_digest_items.html:55
 #, python-format
 msgid "Result: rejected with %(pct)s%% in favour"
 msgstr "Ergebnis: abgelehnt mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:55
+#: app/templates/forum/_digest_items.html:59
 #, python-format
 msgid "New replies: %(n)s"
 msgstr "Neue Antworten: %(n)s"
 
-#: app/templates/forum/_digest_items.html:56
+#: app/templates/forum/_digest_items.html:60
 #, python-format
 msgid "New facts: %(n)s"
 msgstr "Neue Fakten: %(n)s"
@@ -5371,14 +5383,14 @@ msgstr "Auf der Hintergrundseite ansehen"
 #: app/templates/forum/_facts.html:58 app/templates/forum/_post.html:136
 #: app/templates/forum/edit_thread.html:15
 #: app/templates/issues/_fact_card.html:104
-#: app/templates/issues/_lifecycle.html:46
+#: app/templates/issues/_lifecycle.html:51
 msgid "Edit"
 msgstr "Bearbeiten"
 
 #: app/templates/forum/_facts.html:68 app/templates/forum/_post.html:151
 #: app/templates/issues/_fact_card.html:69
 #: app/templates/issues/_fact_card.html:120
-#: app/templates/issues/_lifecycle.html:56 app/templates/issues/chart.html:115
+#: app/templates/issues/_lifecycle.html:61 app/templates/issues/chart.html:115
 #: app/templates/issues/verwijderen.html:2
 #: app/templates/issues/verwijderen.html:33
 #: app/templates/moderator/beheer.html:131
@@ -6420,15 +6432,27 @@ msgstr "Warum dieser Vorschlag? Beziehe dich auf die Diskussion und die Fakten."
 msgid "The explanation can be at most 5000 characters."
 msgstr "Die Erläuterung darf höchstens 5000 Zeichen lang sein."
 
-#: app/templates/issues/_ip_final.html:16
+#. in the cockpit of an issue of an event (events step 1l): the initiator or
+#. the organiser makes it.
+#: app/templates/issues/_ip_final.html:18
+msgid "A summary proposal is now being made based on all proposals and the discussion. The participants then vote on it again."
+msgstr "Jetzt wird auf Grundlage aller Vorschläge und der Diskussion ein zusammenfassender Vorschlag gemacht. Danach stimmen die Teilnehmenden noch einmal darüber ab."
+
+#: app/templates/issues/_ip_final.html:20
 msgid "The initiator is now making a summary proposal based on all proposals and the discussion. The participants then vote on it again."
 msgstr "Der Initiator macht jetzt auf Grundlage aller Vorschläge und der Diskussion einen zusammenfassenden Vorschlag. Danach stimmen die Teilnehmenden noch einmal darüber ab."
 
-#: app/templates/issues/_ip_final.html:21
+#: app/templates/issues/_ip_final.html:27
 msgid "As the initiator, you can now make a summary proposal based on all proposals and the discussion."
 msgstr "Als Initiator kannst du jetzt auf Grundlage aller Vorschläge und der Diskussion einen zusammenfassenden Vorschlag machen."
 
-#: app/templates/issues/_ip_final.html:22 app/templates/issues/final_new.html:2
+#. in the cockpit of an issue of an event, for its organiser or a moderator
+#. (events step 1l).
+#: app/templates/issues/_ip_final.html:30
+msgid "You can now make a summary proposal based on all proposals and the discussion."
+msgstr "Du kannst jetzt auf Grundlage aller Vorschläge und der Diskussion einen zusammenfassenden Vorschlag machen."
+
+#: app/templates/issues/_ip_final.html:32 app/templates/issues/final_new.html:2
 #: app/templates/issues/final_new.html:23
 msgid "Make the summary proposal"
 msgstr "Den zusammenfassenden Vorschlag machen"
@@ -6586,41 +6610,46 @@ msgstr "Abstimmung endet %(date)s"
 msgid "What happens next"
 msgstr "Wie es weitergeht"
 
-#: app/templates/issues/_lifecycle.html:12
+#. above the follow-up of an issue of an event (events step 1l).
+#: app/templates/issues/_lifecycle.html:14
+msgid "The follow-up after the deliberation: lobbying, media, implementation. Kept up to date by the initiator, the organiser of the event and the moderators."
+msgstr "Was nach der Beratung passiert: Lobbyarbeit, Medien, Umsetzung. Gepflegt vom Initiator, der veranstaltenden Person und den Moderatoren."
+
+#: app/templates/issues/_lifecycle.html:16
 msgid "The follow-up after the deliberation: lobbying, media, implementation. Kept up to date by the initiator and the moderators."
 msgstr "Was nach der Beratung passiert: Lobbyarbeit, Medien, Umsetzung. Gepflegt vom Initiator und den Moderatoren."
 
-#: app/templates/issues/_lifecycle.html:16
+#: app/templates/issues/_lifecycle.html:21
 msgid "Add an update"
 msgstr "Neuigkeit hinzufügen"
 
-#: app/templates/issues/_lifecycle.html:20
+#: app/templates/issues/_lifecycle.html:25
 msgid "What has happened since the last update?"
 msgstr "Was ist seit der letzten Neuigkeit passiert?"
 
-#: app/templates/issues/_lifecycle.html:22
+#: app/templates/issues/_lifecycle.html:27
 msgid "Post the update"
 msgstr "Veröffentlichen"
 
-#: app/templates/issues/_lifecycle.html:23
+#: app/templates/issues/_lifecycle.html:28
 msgid "The previous updates stay, each with the date from then."
 msgstr "Die früheren Neuigkeiten bleiben stehen, jeweils mit ihrem damaligen Datum."
 
-#: app/templates/issues/_lifecycle.html:36
+#: app/templates/issues/_lifecycle.html:41
 msgid "Latest"
 msgstr "Neueste"
 
-#: app/templates/issues/_lifecycle.html:37
+#: app/templates/issues/_lifecycle.html:42
 #, python-format
 msgid "edited %(date)s"
 msgstr "bearbeitet %(date)s"
 
-#: app/templates/issues/_lifecycle.html:41
+#: app/templates/issues/_lifecycle.html:46
 #, python-format
 msgid "by %(name)s"
 msgstr "von %(name)s"
 
-#: app/templates/issues/_lifecycle.html:54
+#: app/templates/issues/_lifecycle.html:59
 msgid "Delete this update?"
 msgstr "Diese Neuigkeit löschen?"
 
