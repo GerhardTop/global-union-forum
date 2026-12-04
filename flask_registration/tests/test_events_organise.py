@@ -121,7 +121,7 @@ def test_send_change_withdraw_and_send_again(app, make_user, on):
     block = _block(_get(client, '/events'))
     assert 'Daarvoor heb je toestemming van een moderator nodig.' in block
     assert 'Waarvoor wil je een event organiseren?' in block and 'Verzoek indienen' in block
-    assert 'Een moderator bekijkt je verzoek. Je krijgt een melding van de uitkomst.' in block
+    assert 'Een moderator bekijkt je verzoek' not in block and 'organiseHint' not in block
     assert 'Nieuw event' not in _get(client, '/events').split('id="eventcode"')[0].split('id="inhoud"')[1]
     # Errors per field: empty and too long, with aria in the HTML.
     for text, message in (('   ', 'Schrijf waarvoor je een event wilt organiseren.'), ('x' * 501, 'Gebruik hoogstens 500 tekens.')):
@@ -129,7 +129,7 @@ def test_send_change_withdraw_and_send_again(app, make_user, on):
         assert resp.status_code == 303 and resp.location.endswith('/events#organiseren')
         block = _block(_get(client, '/events'))
         assert message in block and 'aria-invalid="true"' in block
-        assert 'aria-describedby="organiseTextError organiseHint"' in block and 'id="organiseTextError"' in block
+        assert 'aria-describedby="organiseTextError"' in block and 'id="organiseTextError"' in block
     assert _requests(member) == []
     # Send: one open request, the state with the date.
     text = f'Een avond over de VN {_uid()}.'

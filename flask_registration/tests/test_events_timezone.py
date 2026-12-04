@@ -175,11 +175,13 @@ def test_the_hints_of_issues_right_to_vote_and_visibility(app, make_user, on):
     organiser = make_user(organise=True)
     page = _page(_client(app, organiser), '/events/nieuw')
     assert ('Iedere deelnemer kan een vraagstuk aan dit event toevoegen. Anders kan alleen de organisator '
-            'vraagstukken toevoegen. Je kunt dit wijzigen tijdens het event.') in page
+            'vraagstukken toevoegen.</span>') in page
     assert ('Iedere deelnemer mag stemmen, ook zonder kwaliteitsbijdragen. Zet je dit uit, dan gelden de '
-            '<a href="/faq#stemrecht">normale regels voor stemrecht</a> van het platform. Je kunt dit wijzigen '
-            'tot het stemmen begint.') in page
-    assert 'Je kunt dit wijzigen tot het stemmen begint op het eerste vraagstuk' not in page
+            '<a href="/faq#stemrecht">normale regels voor stemrecht</a> van het platform.</span>') in page
+    assert 'Je kunt dit wijzigen' not in page
+    # Aanvulling 1j: only the first sentence of the introduction.
+    assert ('<p class="gu-composer__hint">Een event is een bijeenkomst op vaste dagen en tijden, op een locatie '
+            'of online.</p>') in page
     # Step 1j: no section Visibility in the form "New event".
     assert 'Zichtbaarheid' not in page and 'Die verschijnen zodra je het event maakt' not in page
     assert 'Na het opslaan krijg je' not in page

@@ -100,12 +100,12 @@ def test_the_button_and_the_details_only_for_whoever_sees_the_strip(app, make_us
         textarea = strip.split('<textarea id="inviteText"')[1].split('</textarea>')[0]
         assert 'readonly' in textarea and f'Uitnodiging: {event.name}' in textarea
         assert 'role="status"' in strip and 'data-intro="Gekopieerd. Dit is de tekst die je plakt:"' in strip
-        assert ('Je stuurt zelf de uitnodiging. Dit is een kant-en-klare tekst met de naam, de dagen, de plek, de '
-                'link en de eventcode. Plak hem in de uitnodiging van je videogesprek (Teams, Zoom), in een mail of '
-                'in een app.') in strip
+        # Aanvulling 1j: the short hint, no "(to type in on the page Events)".
+        assert 'Plak de tekst in je eigen uitnodiging, mail of app.' in strip
+        assert 'om in te typen' not in strip and 'Je stuurt zelf de uitnodiging' not in strip
         assert ('Deel de link of de QR-code met de deelnemers, bijvoorbeeld op een dia of in je uitnodiging.') in strip
-        order = [strip.index(m) for m in ('Eventcode:', '(om in te typen op de pagina Events)', 'id="copyInvite"',
-                                          'Je stuurt zelf de uitnodiging.', 'Nieuwe link maken')]
+        order = [strip.index(m) for m in ('Eventcode:', 'id="copyInvite"',
+                                          'Plak de tekst in je eigen uitnodiging', 'Nieuwe link maken')]
         assert order == sorted(order)
         assert 'navigator.clipboard.writeText(inviteText.value)' in page
     for user in (member, None):
@@ -128,7 +128,9 @@ def test_the_empty_list_in_three_states(app, make_user, on):
         or f'href="/gesprekken/nieuw?event={event.code}" class="gu-btn gu-btn--primary">' in box
     assert '+</span> Nieuw vraagstuk bij dit event</a>' in box
     box = box_of(_get(_client(app, member), f'/{event.code}'))
-    assert ('De organisator voegt de vraagstukken nog toe. Kom later terug via de link of de eventcode.') in box
+    assert 'De organisator voegt de vraagstukken nog toe. Volg dit event, dan krijg je een melding.' in box
+    box = box_of(_get(_client(app), f'/{event.code}'))
+    assert '<p class="gu-composer__hint">De organisator voegt de vraagstukken nog toe.</p>' in box
     assert 'gu-btn' not in box
     event.open_for_issues = True
     _db.session.commit()

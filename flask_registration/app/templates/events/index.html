@@ -91,12 +91,10 @@
         <label for="organiseText" class="gu-events__label">{{ _('What do you want to organise an event for?') }}</label>
         <textarea id="organiseText" name="text" rows="3" maxlength="500" required
                   class="gu-composer__input{% if err %} gu-input--error{% endif %}"
-                  {% if err %}aria-invalid="true" aria-describedby="organiseTextError organiseHint"{% else %}aria-describedby="organiseHint"{% endif %}>{{ form_data.get('text', '') }}</textarea>
+                  {% if err %}aria-invalid="true" aria-describedby="organiseTextError"{% endif %}>{{ form_data.get('text', '') }}</textarea>
         {% if err %}<p class="gu-join__formError" id="organiseTextError">{{ err }}</p>{% endif %}
         {# TRANSLATORS: button: send a request to organise events. #}
         <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Send request') }}</button></div>
-        {# TRANSLATORS: under the button "Send request". #}
-        <p class="gu-events__hint" id="organiseHint">{{ _('A moderator will look at your request. You will get a notification of the outcome.') }}</p>
       </form>
       {% endif %}
     </section>

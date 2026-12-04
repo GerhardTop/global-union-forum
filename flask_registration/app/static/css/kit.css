@@ -4948,7 +4948,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__code strong { font-weight: 600; letter-spacing: .06em; }
 .gu-eventpage__muted { color: var(--gu-fg-3); font-size: .8125rem; }
 .gu-eventpage__small { margin: 0; font-size: .8125rem; }
-.gu-eventpage__facts { margin: 0; padding-inline-start: 18px; font-size: .875rem; line-height: 1.6; }
 .gu-eventpage__qrcol { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .gu-eventpage__qr { inline-size: 132px; block-size: 132px; border: 1px solid var(--gu-border); border-radius: 8px; background: #fff; }
 .gu-eventpage__qrbtns { display: flex; gap: 8px; }
@@ -4993,7 +4992,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__invitecopied p { margin: 0 0 6px; font-size: .875rem; }
 .gu-eventpage__invitebox { margin: 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .8125rem;
   line-height: 1.5; background: var(--gu-paper); border: 1px solid var(--gu-border); border-radius: 8px; }
-.gu-eventpage__foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+.gu-eventpage__foot { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px;
   font-size: .875rem; color: var(--gu-fg-3); }
 .gu-eventpage__foot p { margin: 0; }
 .gu-eventpage__out { display: inline-flex; align-items: center; gap: 6px; }

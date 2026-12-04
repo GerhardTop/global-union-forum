@@ -104,7 +104,7 @@ def test_a_new_issue_starts_in_the_phase_of_the_event(app, make_user, on):
     issue = _issue_in(event, organiser)
     assert issue.phase == 'bijstellen'
     form = _get(_client(app, organiser), f'/gesprekken/nieuw?event={event.code}')[1]
-    assert 'Het vraagstuk start in de fase waarin het event nu is: Voorstellen aanpassen.' in form
+    assert 'Voorstellen aanpassen' not in form and 'start in de fase' not in form
 
 
 def test_all_issues_to_the_next_phase(app, make_user, on):
@@ -135,7 +135,8 @@ def test_all_issues_to_the_next_phase(app, make_user, on):
     assert _db.session.get(Event, event.id).phase == 'bijstellen'
     assert [_db.session.get(Issue, i.id).phase for i in (one, two, closed, archived)] == \
         ['bijstellen', 'bijstellen', 'feiten', 'feiten']
-    assert ModerationAction.query.filter_by(action='event_next_phase', target_id=event.id).count() == 4
+    assert ModerationAction.query.filter_by(action='event_next_phase', target_id=event.id,
+                                           snapshot=event.name).count() == 4
     assert 'Alle vraagstukken zijn nu in de fase Voorstellen aanpassen.' in _get(client, f'/{event.code}')[1]
 
 
@@ -216,12 +217,13 @@ def test_the_issue_form_inside_an_event(app, make_user, on):
     assert status == 200
     main = form[form.index('<main'):]
     marks = ['Vraagstuk', 'Nieuw vraagstuk starten', 'Bij het event:', event.name, 'Het vraagstuk', 'De vraag',
-             'Fasen en stemregels', 'De fasen en de stemregels zijn die van het event.', 'Feiten, onderzoek en media',
+             'Feiten, onderzoek en media',
              'Annuleren', 'Vraagstuk starten']
     found = [main.index(m) for m in marks]
     assert found == sorted(found)
     for absent in ('name="kind" value="online"', '<select id="event_id"', 'id="onlineFields"', 'starts_at_date',
-                   'name="support_threshold"', 'Online of event', 'gu-crumbs'):
+                   'name="support_threshold"', 'Online of event', 'gu-crumbs', 'Fasen en stemregels',
+                   'De fasen en de stemregels zijn die van het event'):
         assert absent not in main, absent
     assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in main
     # The kind and the event are fixed, whatever is sent.
@@ -257,6 +259,7 @@ def test_the_choice_event_only_with_an_event_and_the_link_only_with_the_right(ap
     event = _event(organiser)
     form = _get(_client(app, organiser), '/gesprekken/nieuw')[1]
     assert 'value="event"' in form and f'<option value="{event.id}"' in form and 'href="/events/nieuw"' in form
+    assert form.count('De fasen en de stemregels zijn die van het event.') == 1
     assert 'Hoort bij een event. De fasen en de stemregels zijn die van het event.' in form
     assert 'id="rulesFields"' in form and 'data-event-rules="1"' in form
     # An existing organiser without the right any more: the choice, not the link.

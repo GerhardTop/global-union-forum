@@ -12,8 +12,8 @@
   invoer. Zonder JavaScript werkt alles, met één eventdag en één feit.
   Events step 1j (K19, docs/design/event-vraagstuk.html): with form_event
   (?event=<code>) the form of an issue inside that event: no kind, no list
-  of events, no schedule and no voting rules, but "For the event: <name>"
-  and the sentence about the phases and rules of the event. Without
+  of events, no schedule and no voting rules, only "For the event: <name>"
+  under the title. Without
   ?event the choice Event only when there is an event to choose
   (event_choices), and the link "New event" only with the right.
 #}
@@ -95,15 +95,8 @@
 
       {# Online: per fase een startdatum en een tijd, standaard ingevuld (00:00,
          en 23:59 voor het sluiten); een leeg tijdveld krijgt dezelfde standaard. #}
-      {% if form_event %}
-      {# Step 1j (K19): the phases and the rules are those of the event. #}
-      <div class="gu-newissue__section">
-        {# TRANSLATORS: section head in the issue form inside an event. #}
-        <p class="gu-newissue__sectionhead">{{ _('Phases and voting rules') }}</p>
-        {# TRANSLATORS: in the issue form inside an event; %(phase)s is the name of the phase the event is in. #}
-        <p class="gu-composer__hint">{{ _('The phases and the voting rules are those of the event. The issue starts in the phase the event is in now: %(phase)s.', phase=event_phase_label) }}</p>
-      </div>
-      {% else %}
+      {# Step 1j (K19), aanvulling: inside an event no schedule and no phase sentence. #}
+      {% if not form_event %}
       <div class="gu-newissue__section" id="onlineFields">
         <p class="gu-newissue__sectionhead">{{ _('Schedule per phase') }}</p>
         <p class="gu-composer__hint">{{ _('Times are in Dutch time.') }}</p>
@@ -147,8 +140,6 @@
         </div>
         {# TRANSLATORS: error when no event (or one you may not add to) is chosen. #}
         {% if errs.get('event') %}<p class="gu-join__formError">{{ _('Choose an event.') }}</p>{% endif %}
-        {# TRANSLATORS: in the issue form after choosing Event (events step 1j). #}
-        <p class="gu-composer__hint">{{ _('The phases and the voting rules are those of the event.') }}</p>
       </div>
       {% elif not events_on %}
       {# Event: naam, toelichting, dagen met een van-tot-tijd, locatie. #}

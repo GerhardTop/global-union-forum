@@ -38,7 +38,7 @@
       {% else %}
       <h1 class="gu-forum__title">{{ _('New event') }}</h1>
       {# TRANSLATORS: the explanation at the top of the form "New event". #}
-      <p class="gu-composer__hint">{{ _('An event is a gathering on fixed days and times, at a location or online. Anyone with the link or the event code can take part.') }}</p>
+      <p class="gu-composer__hint">{{ _('An event is a gathering on fixed days and times, at a location or online.') }}</p>
       {% endif %}
     </header>
 
@@ -107,7 +107,7 @@
           {# TRANSLATORS: setting of an event; off by default. #}
           <span><strong>{{ _('Participants may add issues') }}</strong>
           {# TRANSLATORS: explanation under "Participants may add issues", for the organiser. #}
-          <span class="gu-composer__hint">{{ _('Every participant can add an issue to this event. Otherwise only the organiser can add issues. You can change this during the event.') }}</span></span>
+          <span class="gu-composer__hint">{{ _('Every participant can add an issue to this event. Otherwise only the organiser can add issues.') }}</span></span>
         </label>
       </div>
 
@@ -119,7 +119,7 @@
           {# TRANSLATORS: setting of an event, on by default: everyone with an account may vote on its issues. #}
           <span><strong>{{ _('Everyone may vote') }}</strong>
           {# TRANSLATORS: explanation of "Everyone may vote", only for the organiser; the link goes to the FAQ question about the right to vote. #}
-          <span class="gu-composer__hint">{% trans url=url_for('main.faq', _anchor='stemrecht') %}Every participant may vote, even without quality contributions. If you turn this off, the <a href="{{ url }}">normal rules for the right to vote</a> of the platform apply. You can change this until voting starts.{% endtrans %}</span></span>
+          <span class="gu-composer__hint">{% trans url=url_for('main.faq', _anchor='stemrecht') %}Every participant may vote, even without quality contributions. If you turn this off, the <a href="{{ url }}">normal rules for the right to vote</a> of the platform apply.{% endtrans %}</span></span>
         </label>
         {% if locked %}
         {# TRANSLATORS: under the disabled checkbox "Everyone may vote" once voting began. #}

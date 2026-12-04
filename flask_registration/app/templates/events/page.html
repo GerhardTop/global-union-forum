@@ -124,9 +124,7 @@
             <p class="gu-composer__hint">{{ _('Share the link or the QR code with the participants, for example on a slide or in your invitation. This event is only visible to the participants of this event.') }}</p>
             {% endif %}
             {# TRANSLATORS: in the organiser's strip: the event code, which people can type in on the page Events. #}
-            <p class="gu-eventpage__code">{% trans code=event.code %}Event code: <strong>{{ code }}</strong>{% endtrans %}
-              {# TRANSLATORS: after the event code: where people type it in ("Events" is the page /events). #}
-              <span class="gu-eventpage__muted">{{ _('(to type in on the page Events)') }}</span></p>
+            <p class="gu-eventpage__code">{% trans code=event.code %}Event code: <strong>{{ code }}</strong>{% endtrans %}</p>
             {# Step 1h (K17): the invitation; with JavaScript the button copies it, without it the text under "View invitation". #}
             {# TRANSLATORS: button in the organiser's strip that copies a ready invitation text. #}
             <p class="gu-eventpage__invite"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite" hidden
@@ -141,22 +139,10 @@
             </details>
             {# TRANSLATORS: shown and read out after "Copy invitation", above the copied text. #}
             <div id="inviteCopied" role="status" class="gu-eventpage__invitecopied" data-intro="{{ _('Copied. This is the text you paste:') }}"></div>
-            {# TRANSLATORS: hint under "Copy invitation"; Teams and Zoom are names of video call apps. #}
-            <p class="gu-composer__hint">{{ _('You send the invitation yourself. This is a ready text with the name, the days, the place, the link and the event code. Paste it into the invitation of your video call (Teams, Zoom), into a mail or into an app.') }}</p>
+            {# TRANSLATORS: hint under "Copy invitation": where the organiser pastes the copied invitation text. #}
+            <p class="gu-composer__hint">{{ _('Paste the text into your own invitation, mail or app.') }}</p>
             {# TRANSLATORS: link to make a new code, so the old link and QR code stop working. #}
             <p class="gu-eventpage__small"><a href="{{ url_for('events.new_link', code=event.code) }}">{{ _('Make a new link') }}</a></p>
-            <ul class="gu-eventpage__facts">
-              {% if not event.shared_at %}
-              {# TRANSLATORS: in the organiser's strip, before "Make public". #}
-              <li>{{ _('Afterwards you choose whether to make the issues publicly accessible in the Global Union forum.') }}</li>
-              {% endif %}
-              {# TRANSLATORS: in the organiser's strip: the setting "Everyone may vote" is on or off; followed by the link "Change". #}
-              <li>{% if event.everyone_votes %}{{ _('Everyone may vote: on.') }}{% else %}
-                {# TRANSLATORS: in the organiser's strip: the setting "Everyone may vote" is off. #}
-                {{ _('Everyone may vote: off.') }}{% endif %}
-                {# TRANSLATORS: link to the event settings. #}
-                <a href="{{ url_for('events.settings', code=event.code) }}">{{ _('Change') }}</a></li>
-            </ul>
           </div>
           <div class="gu-eventpage__qrcol">
             {# TRANSLATORS: alternative text of the QR code image. #}
@@ -197,8 +183,8 @@
         {# TRANSLATORS: button on the card after the event: do not make it public now. #}
         <button type="submit" name="action" value="later" class="gu-btn gu-btn--ghost">{{ _('Not now') }}</button>
       </form>
-      {# TRANSLATORS: under the buttons of the card after the event; "Not now", "Settings", "Make public" and "No longer public" are the words of the buttons. #}
-      <p class="gu-composer__hint">{{ _('With Not now the event stays visible only to its participants. You can still make it public later in the Settings; there you also find the button No longer public.') }}</p>
+      {# TRANSLATORS: under the buttons of the card after the event; "Settings" is the button of the organiser on the event page. #}
+      <p class="gu-composer__hint">{{ _('You can still do this later via Settings.') }}</p>
     </section>
     {% endif %}
 
@@ -256,17 +242,18 @@
         {# TRANSLATORS: in the empty list on the event page, for whoever may add an issue. #}
         <p class="gu-composer__hint">{{ _('Add the first issue. Participants with the link see it right away.') }}</p>
         <p><a href="{{ url_for('issues.new', event=event.code) }}" class="gu-btn gu-btn--primary"><span aria-hidden="true">+</span> {{ _('New issue for this event') }}</a></p>
+        {% elif logged_in %}
+        {# TRANSLATORS: in the empty list on the event page, for a logged-in participant who may not add an issue; "Follow this event" is the button at the top of the page. #}
+        <p class="gu-composer__hint">{{ _('The organiser is still adding the issues. Follow this event to get a notification.') }}</p>
         {% else %}
-        {# TRANSLATORS: in the empty list on the event page, for participants who may not add an issue. #}
-        <p class="gu-composer__hint">{{ _('The organiser is still adding the issues. Come back later via the link or the event code.') }}</p>
+        {# TRANSLATORS: in the empty list on the event page, for a visitor without an account. #}
+        <p class="gu-composer__hint">{{ _('The organiser is still adding the issues.') }}</p>
         {% endif %}
       </div>
       {% endif %}
     </section>
 
     <div class="gu-eventpage__foot">
-      {# TRANSLATORS: under the list on the event page. #}
-      <p>{{ _('Only the issues of this event are shown here.') }}</p>
       {# TRANSLATORS: link from an event to the overview of all other issues. #}
       <a href="{{ url_for('events.leave') }}" class="gu-eventpage__out">{{ _('See the issues outside this event') }} {{ i_arrow }}</a>
     </div>

@@ -58,7 +58,7 @@ def test_page_for_a_visitor(app, make_user, on):
     marks = ['Event', event.name, 'Vrijdag 15 januari 2027, 19:00', 'Forum, Groningen, en online',
              f'Organisator: {organiser.public_name}', event.note,
              'Vraagstukken van dit event', issue.title, 'ingebracht door', '0 voorstellen',
-             'Hier staan alleen de vraagstukken van dit event.', 'Bekijk de vraagstukken buiten dit event']
+             'Bekijk de vraagstukken buiten dit event']
     found = [main.index(m) for m in marks]
     assert found == sorted(found)
     # Step 1h: the time zone of the event after the times (K16); no link to the video call (K13).
@@ -89,10 +89,11 @@ def test_the_strip_only_for_whoever_manages(app, make_user, on):
         assert 'aria-label="Link kopiëren" title="Link kopiëren"' in page and 'data-copied="Link gekopieerd"' in page
         assert 'aria-live="polite"' in page
         assert 'Deel de link of de QR-code met de deelnemers' in page
-        assert f'Eventcode: <strong>{event.code}</strong>' in page and '(om in te typen op de pagina Events)' in page
+        assert f'Eventcode: <strong>{event.code}</strong></p>' in page
         assert f'/events/{event.code}/nieuwe-link' in page and 'Nieuwe link maken' in page
-        assert 'Na afloop kies je of je de vraagstukken publiek toegankelijk maakt in het Global Union forum.' in page
-        assert 'Iedereen mag stemmen: aan.' in page and 'Wijzigen' in page
+        # Aanvulling 1j: no list under the strip (after the event, Everyone may vote).
+        assert 'Na afloop kies je' not in page and 'Iedereen mag stemmen: aan' not in page
+        assert 'gu-eventpage__facts' not in page and 'Hier staan alleen' not in page
         assert f'src="/events/{event.code}/qr.svg"' in page and 'alt="QR-code van de link naar dit event"' in page
         assert 'Scan om mee te doen' in page and 'aria-label="QR-code kopiëren"' in page
         assert f'href="/events/{event.code}/qr.png" download=' in page and 'aria-label="QR-code downloaden"' in page
@@ -279,8 +280,7 @@ def test_the_share_card_only_after_the_last_day_and_only_for_the_organiser(app, 
     assert ('Eén vraagstuk is nog niet afgerond (Voorstellen maken). Na het publiek maken kan iedereen daar '
             'meedoen.') in page
     assert '>Publiek maken</button>' in page and 'Nu niet' in page
-    assert ('Met Nu niet blijft het event alleen zichtbaar voor de deelnemers. Publiek maken kan later nog via '
-            'Instellingen; daar staat dan ook de knop Niet meer publiek.') in page
+    assert 'Je kunt dit later nog doen via Instellingen.' in page and 'Met Nu niet' not in page
     assert 'Het event is afgelopen' not in _get(_client(app, moderator), f'/{event.code}')[1]
     assert _req(_client(app, moderator), 'POST', f'/events/{event.code}/delen', data={'action': 'share'}).status_code == 403
     issue.phase = 'vervolg'

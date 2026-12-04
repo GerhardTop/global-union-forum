@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-04 13:19+0100\n"
+"POT-Creation-Date: 2026-12-04 13:38+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -1439,11 +1439,11 @@ msgid "edited %(when)s"
 msgstr "bewerkt %(when)s"
 
 # Polijststap P7: volledige pagina vanuit de grote weergave
-#: app/routes/forum.py:1554 app/routes/issues.py:418
+#: app/routes/forum.py:1554 app/routes/issues.py:415
 msgid "Give a reason for your report."
 msgstr "Geef een reden voor je melding."
 
-#: app/routes/forum.py:1563 app/routes/issues.py:424
+#: app/routes/forum.py:1563 app/routes/issues.py:421
 msgid "Thanks, your report has been sent to a moderator."
 msgstr "Bedankt, je melding is doorgegeven aan een moderator."
 
@@ -1473,60 +1473,60 @@ msgstr "Voorstellen aanpassen"
 msgid "The issue has been started."
 msgstr "Het vraagstuk is gestart."
 
-#: app/routes/issues.py:670
+#: app/routes/issues.py:667
 msgid "You already support this proposal."
 msgstr "Je steunt dit voorstel al."
 
-#: app/routes/issues.py:731
+#: app/routes/issues.py:728
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Kies minstens één feit dat nog niet gekoppeld is."
 
-#: app/routes/issues.py:867
+#: app/routes/issues.py:864
 msgid "The issue is now in the next phase."
 msgstr "Het vraagstuk staat nu in de volgende fase."
 
-#: app/routes/issues.py:883 app/routes/issues.py:903
+#: app/routes/issues.py:880 app/routes/issues.py:900
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "De tekst kan hooguit %(n)s tekens zijn."
 
-#: app/routes/issues.py:935
+#: app/routes/issues.py:932
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Vink het vakje aan om te bevestigen dat je het vraagstuk opnieuw wilt openstellen."
 
-#: app/routes/issues.py:940
+#: app/routes/issues.py:937
 msgid "The issue is open again for discussion."
 msgstr "Het vraagstuk staat weer open voor discussie."
 
-#: app/routes/issues.py:962
+#: app/routes/issues.py:959
 msgid "The issue has been archived."
 msgstr "Het vraagstuk is gearchiveerd."
 
-#: app/routes/issues.py:977
+#: app/routes/issues.py:974
 msgid "The issue is back from the archive."
 msgstr "Het vraagstuk is terug uit het archief."
 
-#: app/routes/issues.py:996
+#: app/routes/issues.py:993
 msgid "Type the exact title to confirm."
 msgstr "Typ de titel precies over om te bevestigen."
 
-#: app/routes/issues.py:1002
+#: app/routes/issues.py:999
 msgid "The issue has been deleted."
 msgstr "Het vraagstuk is verwijderd."
 
-#: app/routes/issues.py:1024
+#: app/routes/issues.py:1021
 msgid "Type the exact text to confirm."
 msgstr "Typ de tekst precies over om te bevestigen."
 
-#: app/routes/issues.py:1031
+#: app/routes/issues.py:1028
 msgid "The proposal has been deleted."
 msgstr "Het voorstel is verwijderd."
 
-#: app/routes/issues.py:1151
+#: app/routes/issues.py:1148
 msgid "The proposal is hidden."
 msgstr "Het voorstel is verborgen."
 
-#: app/routes/issues.py:1151
+#: app/routes/issues.py:1148
 msgid "The proposal is visible again."
 msgstr "Het voorstel is weer zichtbaar."
 
@@ -1673,7 +1673,7 @@ msgid "Back to the event"
 msgstr "Terug naar het event"
 
 #. link from an event to the overview of all other issues.
-#: app/templates/_event_bar.html:17 app/templates/events/page.html:271
+#: app/templates/_event_bar.html:17 app/templates/events/page.html:258
 msgid "See the issues outside this event"
 msgstr "Bekijk de vraagstukken buiten dit event"
 
@@ -3570,8 +3570,8 @@ msgstr "Vul je achternaam in."
 msgid "LinkedIn profile"
 msgstr "LinkedIn-profiel"
 
-#: app/templates/events/form.html:61 app/templates/issues/new.html:164
-#: app/templates/issues/new.html:221 app/templates/issues/proposal_new.html:31
+#: app/templates/events/form.html:61 app/templates/issues/new.html:155
+#: app/templates/issues/new.html:212 app/templates/issues/proposal_new.html:31
 #: app/templates/profile.html:83
 msgid "optional"
 msgstr "optioneel"
@@ -3734,7 +3734,7 @@ msgstr "Verwijder mijn account"
 #: app/templates/forum/edit_thread.html:58
 #: app/templates/forum/new_thread.html:128
 #: app/templates/issues/_facts_big.html:41
-#: app/templates/issues/final_new.html:57 app/templates/issues/new.html:236
+#: app/templates/issues/final_new.html:57 app/templates/issues/new.html:227
 #: app/templates/issues/proposal.html:215
 #: app/templates/issues/proposal_new.html:46
 #: app/templates/issues/verwijderen.html:81
@@ -4266,7 +4266,7 @@ msgstr "afgerond"
 #. the title of the form to make an event, also the button in "Have your say".
 #: app/templates/events/form.html:2 app/templates/events/form.html:30
 #: app/templates/events/form.html:39 app/templates/events/index.html:24
-#: app/templates/issues/new.html:146
+#: app/templates/issues/new.html:139
 msgid "New event"
 msgstr "Nieuw event"
 
@@ -4278,8 +4278,8 @@ msgstr "Nieuw event"
 #: app/templates/forum/new_thread.html:66 app/templates/forum/thread.html:59
 #: app/templates/issues/_kind.html:18 app/templates/issues/_kind.html:22
 #: app/templates/issues/index.html:40 app/templates/issues/new.html:70
-#: app/templates/issues/new.html:72 app/templates/issues/new.html:134
-#: app/templates/issues/new.html:156 app/templates/moderator/beheer.html:35
+#: app/templates/issues/new.html:72 app/templates/issues/new.html:127
+#: app/templates/issues/new.html:147 app/templates/moderator/beheer.html:35
 #: app/templates/moderator/dashboard.html:466
 #: app/templates/moderator/melding_beoordelen.html:53
 msgid "Event"
@@ -4287,10 +4287,10 @@ msgstr "Event"
 
 #. the explanation at the top of the form "New event".
 #: app/templates/events/form.html:41
-msgid "An event is a gathering on fixed days and times, at a location or online. Anyone with the link or the event code can take part."
-msgstr "Een event is een bijeenkomst op vaste dagen en tijden, op een locatie of online. Iedereen met de link of de eventcode kan meedoen."
+msgid "An event is a gathering on fixed days and times, at a location or online."
+msgstr "Een event is een bijeenkomst op vaste dagen en tijden, op een locatie of online."
 
-#: app/templates/events/form.html:54 app/templates/issues/new.html:158
+#: app/templates/events/form.html:54 app/templates/issues/new.html:149
 msgid "Name of the event"
 msgstr "Naam van het event"
 
@@ -4300,7 +4300,7 @@ msgid "Give the event a name of at most 200 characters."
 msgstr "Geef het event een naam van hoogstens 200 tekens."
 
 #: app/templates/events/form.html:61 app/templates/issues/_ip_fields.html:16
-#: app/templates/issues/new.html:164 app/templates/issues/proposal.html:270
+#: app/templates/issues/new.html:155 app/templates/issues/proposal.html:270
 #: app/templates/moderator/dashboard.html:201
 #: app/templates/moderator/verzoeken.html:33
 msgid "Explanation"
@@ -4334,7 +4334,7 @@ msgstr "Online"
 msgid "Choose where the event takes place."
 msgstr "Kies waar het event plaatsvindt."
 
-#: app/templates/events/form.html:86 app/templates/issues/new.html:175
+#: app/templates/events/form.html:86 app/templates/issues/new.html:166
 msgid "Location"
 msgstr "Locatie"
 
@@ -4355,8 +4355,8 @@ msgstr "Deelnemers mogen vraagstukken toevoegen"
 
 #. explanation under "Participants may add issues", for the organiser.
 #: app/templates/events/form.html:110
-msgid "Every participant can add an issue to this event. Otherwise only the organiser can add issues. You can change this during the event."
-msgstr "Iedere deelnemer kan een vraagstuk aan dit event toevoegen. Anders kan alleen de organisator vraagstukken toevoegen. Je kunt dit wijzigen tijdens het event."
+msgid "Every participant can add an issue to this event. Otherwise only the organiser can add issues."
+msgstr "Iedere deelnemer kan een vraagstuk aan dit event toevoegen. Anders kan alleen de organisator vraagstukken toevoegen."
 
 #. section head in the event form.
 #: app/templates/events/form.html:116
@@ -4373,8 +4373,8 @@ msgstr "Iedereen mag stemmen"
 #. the FAQ question about the right to vote.
 #: app/templates/events/form.html:122
 #, python-format
-msgid "Every participant may vote, even without quality contributions. If you turn this off, the <a href=\"%(url)s\">normal rules for the right to vote</a> of the platform apply. You can change this until voting starts."
-msgstr "Iedere deelnemer mag stemmen, ook zonder kwaliteitsbijdragen. Zet je dit uit, dan gelden de <a href=\"%(url)s\">normale regels voor stemrecht</a> van het platform. Je kunt dit wijzigen tot het stemmen begint."
+msgid "Every participant may vote, even without quality contributions. If you turn this off, the <a href=\"%(url)s\">normal rules for the right to vote</a> of the platform apply."
+msgstr "Iedere deelnemer mag stemmen, ook zonder kwaliteitsbijdragen. Zet je dit uit, dan gelden de <a href=\"%(url)s\">normale regels voor stemrecht</a> van het platform."
 
 #. under the disabled checkbox "Everyone may vote" once voting began.
 #: app/templates/events/form.html:126 app/templates/events/form.html:167
@@ -4382,7 +4382,7 @@ msgid "Fixed since voting began."
 msgstr "Vastgelegd sinds het stemmen begon."
 
 #: app/templates/events/form.html:133 app/templates/issues/_rules_card.html:11
-#: app/templates/issues/new.html:184
+#: app/templates/issues/new.html:175
 msgid "Voting rules"
 msgstr "Stemregels"
 
@@ -4391,47 +4391,47 @@ msgstr "Stemregels"
 msgid "These rules and the phases apply to all issues of this event."
 msgstr "Deze regels en de fasen gelden voor alle vraagstukken van dit event."
 
-#: app/templates/events/form.html:137 app/templates/issues/new.html:186
+#: app/templates/events/form.html:137 app/templates/issues/new.html:177
 msgid "Support needed for a proposal"
 msgstr "Steun nodig voor een voorstel"
 
-#: app/templates/events/form.html:142 app/templates/issues/new.html:191
+#: app/templates/events/form.html:142 app/templates/issues/new.html:182
 msgid "supporters"
 msgstr "steunbetuigingen"
 
-#: app/templates/events/form.html:144 app/templates/issues/new.html:193
+#: app/templates/events/form.html:144 app/templates/issues/new.html:184
 msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
 msgstr "Een voorstel gaat naar de stemming zodra het zoveel steunbetuigingen heeft. Bij 0 gaat het meteen naar de stemming."
 
-#: app/templates/events/form.html:145 app/templates/issues/new.html:194
+#: app/templates/events/form.html:145 app/templates/issues/new.html:185
 msgid "Enter a whole number from 0 to 1000."
 msgstr "Vul een geheel getal van 0 tot en met 1000 in."
 
 #: app/templates/events/form.html:148 app/templates/forum/new_thread.html:97
-#: app/templates/issues/new.html:197
+#: app/templates/issues/new.html:188
 msgid "Threshold for adoption"
 msgstr "Drempel voor aannemen"
 
 #: app/templates/events/form.html:150 app/templates/forum/new_thread.html:99
-#: app/templates/issues/new.html:199
+#: app/templates/issues/new.html:190
 msgid "more than"
 msgstr "meer dan"
 
 #: app/templates/events/form.html:154 app/templates/forum/new_thread.html:103
-#: app/templates/issues/new.html:203
+#: app/templates/issues/new.html:194
 msgid "percent in favour"
 msgstr "procent voor"
 
 #: app/templates/events/form.html:156 app/templates/forum/new_thread.html:106
-#: app/templates/issues/new.html:205
+#: app/templates/issues/new.html:196
 msgid "Choose a threshold from 50 to 99 percent."
 msgstr "Kies een drempel van 50 tot en met 99 procent."
 
-#: app/templates/events/form.html:160 app/templates/issues/new.html:209
+#: app/templates/events/form.html:160 app/templates/issues/new.html:200
 msgid "Show the interim result during voting"
 msgstr "Tussenstand tonen tijdens het stemmen"
 
-#: app/templates/events/form.html:164 app/templates/issues/new.html:213
+#: app/templates/events/form.html:164 app/templates/issues/new.html:204
 msgid "End with a summary proposal"
 msgstr "Afsluiten met een samenvattend voorstel"
 
@@ -4459,7 +4459,7 @@ msgstr "Niet meer publiek"
 
 #. button on the card after the event and in the settings: the issues of the
 #. event become publicly accessible.
-#: app/templates/events/form.html:187 app/templates/events/page.html:196
+#: app/templates/events/form.html:187 app/templates/events/page.html:182
 msgid "Make public"
 msgstr "Publiek maken"
 
@@ -4471,11 +4471,11 @@ msgstr "Event maken"
 #. section head in the event settings: the issues of this event, in their
 #. order.
 #. heading of the list of issues on the event page.
-#: app/templates/events/form.html:215 app/templates/events/page.html:230
+#: app/templates/events/form.html:215 app/templates/events/page.html:216
 msgid "Issues of this event"
 msgstr "Vraagstukken van dit event"
 
-#: app/templates/events/form.html:223 app/templates/events/page.html:239
+#: app/templates/events/form.html:223 app/templates/events/page.html:225
 #: app/templates/forum/_proposal_status.html:15
 #: app/templates/forum/closed.html:13 app/templates/forum/closed.html:31
 #: app/templates/forum/index.html:48 app/templates/forum/thread.html:49
@@ -4516,7 +4516,7 @@ msgstr "Dit event heeft nog geen vraagstukken."
 
 #. button in the event settings: a new issue that belongs to this event.
 #: app/templates/events/form.html:253 app/templates/events/page.html:64
-#: app/templates/events/page.html:258
+#: app/templates/events/page.html:244
 msgid "New issue for this event"
 msgstr "Nieuw vraagstuk bij dit event"
 
@@ -4609,15 +4609,10 @@ msgstr "Waarvoor wil je een event organiseren?"
 msgid "Send request"
 msgstr "Verzoek indienen"
 
-#. under the button "Send request".
-#: app/templates/events/index.html:99
-msgid "A moderator will look at your request. You will get a notification of the outcome."
-msgstr "Een moderator bekijkt je verzoek. Je krijgt een melding van de uitkomst."
-
 #. link to make a new code, so the old link and QR code stop working.
 #: app/templates/events/new_link.html:2 app/templates/events/new_link.html:12
 #: app/templates/events/new_link.html:15 app/templates/events/new_link.html:25
-#: app/templates/events/page.html:147
+#: app/templates/events/page.html:145
 msgid "Make a new link"
 msgstr "Nieuwe link maken"
 
@@ -4629,7 +4624,7 @@ msgstr "De oude link en QR-code werken dan niet meer. Ook geprinte QR-codes niet
 #. button on the event page; %(phase)s is the name of the next phase ("All
 #. issues to Adjust the proposals").
 #: app/templates/events/next_phase.html:2
-#: app/templates/events/next_phase.html:11 app/templates/events/page.html:220
+#: app/templates/events/next_phase.html:11 app/templates/events/page.html:206
 #, python-format
 msgid "All issues to %(phase)s"
 msgstr "Alle vraagstukken naar %(phase)s"
@@ -4713,100 +4708,74 @@ msgstr "Deel de link of de QR-code met de deelnemers, bijvoorbeeld op een dia of
 msgid "Event code: <strong>%(code)s</strong>"
 msgstr "Eventcode: <strong>%(code)s</strong>"
 
-#. after the event code: where people type it in ("Events" is the page
-#. /events).
-#: app/templates/events/page.html:129
-msgid "(to type in on the page Events)"
-msgstr "(om in te typen op de pagina Events)"
-
 #. on the button "Copy invitation" for two seconds after copying.
-#: app/templates/events/page.html:134
+#: app/templates/events/page.html:132
 msgid "Invitation copied"
 msgstr "Uitnodiging gekopieerd"
 
-#: app/templates/events/page.html:134
+#: app/templates/events/page.html:132
 msgid "Copy invitation"
 msgstr "Uitnodiging kopiëren"
 
 #. without JavaScript: opens the invitation text to copy it yourself.
-#: app/templates/events/page.html:137
+#: app/templates/events/page.html:135
 msgid "View invitation"
 msgstr "Uitnodiging bekijken"
 
 #. label of the field with the invitation text, without JavaScript.
-#: app/templates/events/page.html:139
+#: app/templates/events/page.html:137
 msgid "Invitation text"
 msgstr "Tekst van de uitnodiging"
 
 #. shown and read out after "Copy invitation", above the copied text.
-#: app/templates/events/page.html:143
+#: app/templates/events/page.html:141
 msgid "Copied. This is the text you paste:"
 msgstr "Gekopieerd. Dit is de tekst die je plakt:"
 
-#. hint under "Copy invitation"; Teams and Zoom are names of video call apps.
-#: app/templates/events/page.html:145
-msgid "You send the invitation yourself. This is a ready text with the name, the days, the place, the link and the event code. Paste it into the invitation of your video call (Teams, Zoom), into a mail or into an app."
-msgstr "Je stuurt zelf de uitnodiging. Dit is een kant-en-klare tekst met de naam, de dagen, de plek, de link en de eventcode. Plak hem in de uitnodiging van je videogesprek (Teams, Zoom), in een mail of in een app."
-
-#. in the organiser's strip, before "Make public".
-#: app/templates/events/page.html:151
-msgid "Afterwards you choose whether to make the issues publicly accessible in the Global Union forum."
-msgstr "Na afloop kies je of je de vraagstukken publiek toegankelijk maakt in het Global Union forum."
-
-#. in the organiser's strip: the setting "Everyone may vote" is on or off;
-#. followed by the link "Change".
-#: app/templates/events/page.html:154
-msgid "Everyone may vote: on."
-msgstr "Iedereen mag stemmen: aan."
-
-#. in the organiser's strip: the setting "Everyone may vote" is off.
-#: app/templates/events/page.html:156
-msgid "Everyone may vote: off."
-msgstr "Iedereen mag stemmen: uit."
-
-#. link to the event settings.
-#: app/templates/events/page.html:158
-msgid "Change"
-msgstr "Wijzigen"
+#. hint under "Copy invitation": where the organiser pastes the copied
+#. invitation text.
+#: app/templates/events/page.html:143
+msgid "Paste the text into your own invitation, mail or app."
+msgstr "Plak de tekst in je eigen uitnodiging, mail of app."
 
 #. alternative text of the QR code image.
-#: app/templates/events/page.html:164
+#: app/templates/events/page.html:150
 msgid "QR code of the link to this event"
 msgstr "QR-code van de link naar dit event"
 
 #. under the QR code on the event page.
-#: app/templates/events/page.html:166
+#: app/templates/events/page.html:152
 msgid "Scan to take part"
 msgstr "Scan om mee te doen"
 
 #. icon button that copies the QR code image to the clipboard.
-#: app/templates/events/page.html:170
+#: app/templates/events/page.html:156
 msgid "Copy QR code"
 msgstr "QR-code kopiëren"
 
 #. read out by screen readers for two seconds after copying the QR code.
-#: app/templates/events/page.html:172
+#: app/templates/events/page.html:158
 msgid "QR code copied"
 msgstr "QR-code gekopieerd"
 
 #. icon button that downloads the QR code as an image.
-#: app/templates/events/page.html:175
+#: app/templates/events/page.html:161
 msgid "Download QR code"
 msgstr "QR-code downloaden"
 
 #. heading of the card for the organiser after the last day of the event.
-#: app/templates/events/page.html:186
+#: app/templates/events/page.html:172
 msgid "The event is over. Do you want to make the issues publicly accessible in the Global Union forum?"
 msgstr "Het event is afgelopen. Wil je de vraagstukken publiek toegankelijk maken in het Global Union forum?"
 
 #. on the card after the event; "Have your say" is the overview of all issues.
-#: app/templates/events/page.html:188
+#: app/templates/events/page.html:174
 msgid "The issues then appear in the overview Have your say, with the name of the event. Everyone can read them, also without an account, with the results and the follow-up."
 msgstr "De vraagstukken komen dan in het overzicht Denk mee, met de naam van het event erbij. Iedereen kan ze lezen, ook zonder account, met de uitslagen en het vervolg."
 
 #. on the card after the event; %(phases)s are the phases of the issues that
 #. are not finished.
-#: app/templates/events/page.html:191
+#: app/templates/events/page.html:177
 #, python-format
 msgid "One issue is not finished yet (%(phases)s). After making it public, everyone can take part there."
 msgid_plural "%(num)d issues are not finished yet (%(phases)s). After making them public, everyone can take part there."
@@ -4814,38 +4783,38 @@ msgstr[0] "Eén vraagstuk is nog niet afgerond (%(phases)s). Na het publiek make
 msgstr[1] "%(num)d vraagstukken zijn nog niet afgerond (%(phases)s). Na het publiek maken kan iedereen daar meedoen."
 
 #. button on the card after the event: do not make it public now.
-#: app/templates/events/page.html:198
+#: app/templates/events/page.html:184
 msgid "Not now"
 msgstr "Nu niet"
 
-#. under the buttons of the card after the event; "Not now", "Settings", "Make
-#. public" and "No longer public" are the words of the buttons.
-#: app/templates/events/page.html:201
-msgid "With Not now the event stays visible only to its participants. You can still make it public later in the Settings; there you also find the button No longer public."
-msgstr "Met Nu niet blijft het event alleen zichtbaar voor de deelnemers. Publiek maken kan later nog via Instellingen; daar staat dan ook de knop Niet meer publiek."
+#. under the buttons of the card after the event; "Settings" is the button of
+#. the organiser on the event page.
+#: app/templates/events/page.html:187
+msgid "You can still do this later via Settings."
+msgstr "Je kunt dit later nog doen via Instellingen."
 
 #. heading of the card on the event page with the phase all its issues are in.
-#: app/templates/events/page.html:209
+#: app/templates/events/page.html:195
 msgid "Phase of the event"
 msgstr "Fase van het event"
 
 #. next to "Phase of the event", for the organiser.
-#: app/templates/events/page.html:212
+#: app/templates/events/page.html:198
 msgid "All issues of this event are in the same phase."
 msgstr "Alle vraagstukken van dit event zijn in dezelfde fase."
 
 #. under the button that moves all issues of the event to the next phase.
-#: app/templates/events/page.html:222
+#: app/templates/events/page.html:208
 msgid "You get a confirmation first. Participants who follow an issue get a notification."
 msgstr "Je krijgt eerst een bevestiging. Deelnemers die een vraagstuk volgen, krijgen een melding."
 
-#: app/templates/events/page.html:242
+#: app/templates/events/page.html:228
 #: app/templates/issues/_overview_events.html:31
 #: app/templates/issues/index.html:54
 msgid "submitted by"
 msgstr "ingebracht door"
 
-#: app/templates/events/page.html:243
+#: app/templates/events/page.html:229
 #: app/templates/issues/_overview_events.html:36
 #: app/templates/issues/index.html:59 app/templates/moderator/beheer.html:53
 #, python-format
@@ -4854,7 +4823,7 @@ msgid_plural "%(num)d proposals"
 msgstr[0] "%(num)d voorstel"
 msgstr[1] "%(num)d voorstellen"
 
-#: app/templates/events/page.html:244
+#: app/templates/events/page.html:230
 #: app/templates/issues/_overview_events.html:37
 #: app/templates/issues/index.html:60
 #, python-format
@@ -4864,25 +4833,25 @@ msgstr[0] "%(num)d deelnemer"
 msgstr[1] "%(num)d deelnemers"
 
 #. in the empty list on the event page.
-#: app/templates/events/page.html:254
+#: app/templates/events/page.html:240
 msgid "No issues for this event yet."
 msgstr "Er zijn nog geen vraagstukken bij dit event."
 
 #. in the empty list on the event page, for whoever may add an issue.
-#: app/templates/events/page.html:257
+#: app/templates/events/page.html:243
 msgid "Add the first issue. Participants with the link see it right away."
 msgstr "Voeg het eerste vraagstuk toe. Deelnemers met de link zien het meteen."
 
-#. in the empty list on the event page, for participants who may not add an
-#. issue.
-#: app/templates/events/page.html:261
-msgid "The organiser is still adding the issues. Come back later via the link or the event code."
-msgstr "De organisator voegt de vraagstukken nog toe. Kom later terug via de link of de eventcode."
+#. in the empty list on the event page, for a logged-in participant who may not
+#. add an issue; "Follow this event" is the button at the top of the page.
+#: app/templates/events/page.html:247
+msgid "The organiser is still adding the issues. Follow this event to get a notification."
+msgstr "De organisator voegt de vraagstukken nog toe. Volg dit event, dan krijg je een melding."
 
-#. under the list on the event page.
-#: app/templates/events/page.html:269
-msgid "Only the issues of this event are shown here."
-msgstr "Hier staan alleen de vraagstukken van dit event."
+#. in the empty list on the event page, for a visitor without an account.
+#: app/templates/events/page.html:250
+msgid "The organiser is still adding the issues."
+msgstr "De organisator voegt de vraagstukken nog toe."
 
 #. the question before withdrawing your request to organise events.
 #: app/templates/events/request_withdraw.html:18
@@ -7011,99 +6980,82 @@ msgstr "Licht de vraag toe. Geef context en waarom het ertoe doet."
 msgid "Write an introduction."
 msgstr "Schrijf een toelichting."
 
-#. section head in the issue form inside an event.
-#: app/templates/issues/new.html:102
-msgid "Phases and voting rules"
-msgstr "Fasen en stemregels"
-
-#. in the issue form inside an event; %(phase)s is the name of the phase the
-#. event is in.
-#: app/templates/issues/new.html:104
-#, python-format
-msgid "The phases and the voting rules are those of the event. The issue starts in the phase the event is in now: %(phase)s."
-msgstr "De fasen en de stemregels zijn die van het event. Het vraagstuk start in de fase waarin het event nu is: %(phase)s."
-
-#: app/templates/issues/new.html:108
+#: app/templates/issues/new.html:101
 msgid "Schedule per phase"
 msgstr "Planning per fase"
 
-#: app/templates/issues/new.html:109
+#: app/templates/issues/new.html:102
 msgid "Times are in Dutch time."
 msgstr "De tijden zijn in Nederlandse tijd."
 
-#: app/templates/issues/new.html:111
+#: app/templates/issues/new.html:104
 msgid "Facts and discussion start"
 msgstr "Feiten en discussie beginnen"
 
-#: app/templates/issues/new.html:111
+#: app/templates/issues/new.html:104
 msgid "Revising starts"
 msgstr "Bijstellen begint"
 
-#: app/templates/issues/new.html:112
+#: app/templates/issues/new.html:105
 msgid "Voting starts"
 msgstr "Stemmen begint"
 
-#: app/templates/issues/new.html:112
+#: app/templates/issues/new.html:105
 msgid "Voting closes"
 msgstr "Stemmen sluit"
 
-#: app/templates/issues/new.html:119
+#: app/templates/issues/new.html:112
 msgid "time"
 msgstr "tijd"
 
-#: app/templates/issues/new.html:121
+#: app/templates/issues/new.html:114
 msgid "This moment has to come after the previous one."
 msgstr "Dit moment moet na het vorige komen."
 
-#: app/templates/issues/new.html:122
+#: app/templates/issues/new.html:115
 msgid "Voting has to close in the future."
 msgstr "Het stemmen moet in de toekomst sluiten."
 
-#: app/templates/issues/new.html:123
+#: app/templates/issues/new.html:116
 msgid "Enter a valid date and time."
 msgstr "Vul een geldige datum en tijd in."
 
 #. label of the list of events an event issue can belong to.
-#: app/templates/issues/new.html:138
+#: app/templates/issues/new.html:131
 msgid "Which event?"
 msgstr "Bij welk event?"
 
 #. the empty first option of the list of events.
-#: app/templates/issues/new.html:141
+#: app/templates/issues/new.html:134
 msgid "Choose an event"
 msgstr "Kies een event"
 
 #. error when no event (or one you may not add to) is chosen.
-#: app/templates/issues/new.html:149
+#: app/templates/issues/new.html:142
 msgid "Choose an event."
 msgstr "Kies een event."
 
-#. in the issue form after choosing Event (events step 1j).
-#: app/templates/issues/new.html:151
-msgid "The phases and the voting rules are those of the event."
-msgstr "De fasen en de stemregels zijn die van het event."
-
-#: app/templates/issues/new.html:161
+#: app/templates/issues/new.html:152
 msgid "Give the event a name."
 msgstr "Geef het event een naam."
 
-#: app/templates/issues/new.html:172
+#: app/templates/issues/new.html:163
 msgid "Online contributions open between the first and the last day"
 msgstr "Online bijdragen open tussen de eerste en laatste dag"
 
-#: app/templates/issues/new.html:221
+#: app/templates/issues/new.html:212
 msgid "Facts, research and media"
 msgstr "Feiten, onderzoek en media"
 
-#: app/templates/issues/new.html:222
+#: app/templates/issues/new.html:213
 msgid "You can already add facts that the discussion can build on."
 msgstr "Je kunt al feiten toevoegen waarop de discussie kan voortbouwen."
 
-#: app/templates/issues/new.html:232
+#: app/templates/issues/new.html:223
 msgid "Add another fact"
 msgstr "Nog een feit toevoegen"
 
-#: app/templates/issues/new.html:238
+#: app/templates/issues/new.html:229
 msgid "Start issue"
 msgstr "Vraagstuk starten"
 

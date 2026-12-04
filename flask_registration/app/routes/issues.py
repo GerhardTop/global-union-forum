@@ -205,10 +205,7 @@ def new():
     elif events.enabled():
         event_choices = events.choices_for(current_user)
         content_i18n.preload(event_choices, 'name')
-    event_phase_label = (_inject_phase_labels()['phase_labels'].get(events.current_phase(form_event))
-                         if form_event is not None else None)
     return render_template('issues/new.html', errors=errors, form_data=data, form_event=form_event,
-                           event_phase_label=event_phase_label,
                            can_create_event=events.enabled() and events.can_create(current_user),
                            event_choices=event_choices, preselected=preselected,
                            schedule=issues.default_schedule(), schedule_fields=issues.SCHEDULE_FIELDS,
