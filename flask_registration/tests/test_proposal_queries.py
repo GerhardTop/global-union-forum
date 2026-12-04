@@ -152,10 +152,11 @@ def test_queries_do_not_grow_with_the_number_of_proposals(app, db, make_user, wh
     finally:
         for issue_id in made:
             _cleanup(issue_id)
-    repeated = {page: [(s, c) for s, c in shapes[20][page].most_common(8) if c > shapes[1][page][s]]
-                for page in counts[1]}
-    # The statements that grew show where an N+1 crept in.
-    assert counts[1] == counts[5] == counts[20], (counts, repeated)
+    # The statements that grew (against the smallest world, per size) show
+    # where an N+1 crept in, or which query only ran once in one world.
+    repeated = {(n, page): [(s, c) for s, c in shapes[n][page].most_common() if c > shapes[1][page][s]]
+                for n in SIZES[1:] for page in counts[1]}
+    assert counts[1] == counts[5] == counts[20], (counts, {k: v for k, v in repeated.items() if v})
 
 
 CHART_COUNTS = {}   # filled by the test below, for the report
