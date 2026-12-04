@@ -1038,7 +1038,7 @@ def create_app():
             event_where=_events.where,
             # Step 1h (K16): the first day of an event in its own time zone, with the city.
             event_when_short=_events.when_short,
-            # Step 1e: the bar "You are at", the current event for the menu,
+            # Step 1e: the event bar, the current event for the menu,
             # and whether an issue is inside an event that is not shared.
             event_bar=_events.bar_event, header_event=_events.current_event, event_inside=_events.inside,
             event_return_path=_events.return_path,

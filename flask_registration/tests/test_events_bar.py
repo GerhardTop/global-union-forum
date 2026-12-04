@@ -22,7 +22,13 @@ from tests.test_events_manage import _event, _issue_in, _uid
 from tests.test_events_page import _queries
 from tests.test_issue_polish import _client, _fact, _req, make_user  # noqa: F401  (fixture)
 
-BAR = 'class="gu-eventbar" role="region" aria-label="Je bent bij een event"'
+BAR = 'class="gu-eventbar" role="region" aria-label="Event"'
+
+
+def _back(event):
+    """Step 1o2 (K9): the one link back to the event, with its name and an arrow (aria-hidden)."""
+    return (f'<a href="/{event.code}" class="gu-eventbar__back" aria-label="Terug naar het event {event.name}">'
+            f'<span aria-hidden="true">‹</span> <strong class="gu-eventbar__name">')
 
 
 @pytest.fixture
@@ -74,8 +80,8 @@ def test_the_bar_on_the_event_page_and_the_issue_pages(app, db, make_user, on):
     cockpit = _get(client, f'/vraagstuk/{issue.id}')
     assert BAR in cockpit
     bar = cockpit.split('class="gu-eventbar"')[1].split('</div>\n</div>')[0]
-    assert f'Je bent bij: <strong class="gu-eventbar__name">' in bar and event.name in bar
-    assert f'<a href="/{event.code}">Terug naar het event</a>' in bar
+    assert _back(event) in bar and event.name in bar
+    assert 'Je bent bij' not in bar and '>Terug naar het event<' not in bar
     assert '<a href="/events/verlaten" class="gu-eventbar__out">Bekijk de vraagstukken buiten dit event' in bar
     assert '<path d="M13 6l6 6-6 6"/>' in bar
     for path in _pages(issue, proposal):
@@ -91,7 +97,7 @@ def test_the_bar_on_the_chart_page(app, db, make_user, on):
     _db.session.commit()
     fact = Post.query.filter_by(thread_id=issue.thread_id, kind=FACT_KIND, fact_type='cijfer').first()
     page = _get(_client(app, organiser), f'/vraagstuk/{issue.id}/cijfer/{fact.id}')
-    assert BAR in page and f'<a href="/{event.code}">Terug naar het event</a>' in page
+    assert BAR in page and _back(event) in page
 
 
 def test_no_bar_for_a_shared_event_an_issue_for_everyone_or_with_events_off(app, db, make_user, on, monkeypatch):

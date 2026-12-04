@@ -5103,6 +5103,8 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventbar__where { margin: 0; }
 .gu-eventbar__name { font-weight: 600; color: var(--gu-fg-1); }
 .gu-eventbar a { color: #1b74b8; }
+/* Step 1o2 (K9): the link back shows the name of the event, in the colour of the link. */
+.gu-eventbar__back .gu-eventbar__name { color: inherit; }
 .gu-eventbar__out { display: inline-flex; align-items: center; gap: 6px; }
 .gu-cockpit__eventlabel a { color: var(--gu-link); text-decoration: none; }
 .gu-cockpit__eventlabel a:hover { text-decoration: underline; }

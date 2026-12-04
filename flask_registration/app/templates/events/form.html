@@ -139,7 +139,8 @@
             <input type="number" min="0" max="1000" step="1" inputmode="numeric" id="support_threshold" name="support_threshold"
                    class="gu-input{% if errs.get('support_threshold') %} gu-input--error{% endif %}"
                    value="{{ fd.get('support_threshold') if fd.get('support_threshold') not in (none, '') else 5 }}"{{ rl }}>
-            <span>{{ _('supporters') }}</span>
+            {# TRANSLATORS: the unit next to the number of supporters a proposal needs; reads well after 1 and after more ("1 support", "5 support"). #}
+            <span>{{ pgettext('support unit', 'support') }}</span>
           </div>
           <span class="gu-composer__hint">{{ _('A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away.') }}</span>
           {% if errs.get('support_threshold') %}<p class="gu-join__formError">{{ _('Enter a whole number from 0 to 1000.') }}</p>{% endif %}

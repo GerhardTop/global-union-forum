@@ -215,3 +215,44 @@ def test_room_in_the_block_voting_rules(app, make_user, on):
     css = _css(app)
     assert '.gu-eventform__ruleshint { margin: 0 0 16px; }' in css
     assert '.gu-eventform__rules > .gu-join__check { margin-block-end: 12px; }' in css
+
+
+# ── Step 1o2: the bar, the short event line, the unit of support ─────────
+
+@pytest.mark.parametrize('lang, label, region', [('nl', 'Terug naar het event', 'Event'),
+                                                 ('en', 'Back to the event', 'Event'),
+                                                 ('fr', "Retour à l'événement", 'Événement')])
+def test_the_bar_is_one_link_back_with_the_name(app, make_user, on, lang, label, region):
+    organiser = make_user(organise=True)
+    event = _event(organiser, format='hybrid', event_day=['2027-01-15', '2027-01-16'], event_from=['19:00', '10:00'],
+                   event_to=['22:00', '16:00'])
+    issue = _issue_in(event, organiser)
+    client = _client(app, organiser, lang)
+    _req(client, 'GET', f'/{event.code}')
+    for path in (f'/vraagstuk/{issue.id}', f'/vraagstuk/{issue.id}/voorstellen/nieuw'):
+        page = _get(client, path)
+        bar = page.split('class="gu-eventbar"')[1].split('</div>\n</div>')[0]
+        assert f'role="region" aria-label="{region}"' in page
+        assert (f'<a href="/{event.code}" class="gu-eventbar__back" aria-label="{label} {event.name}">'
+                f'<span aria-hidden="true">‹</span> <strong class="gu-eventbar__name">') in bar
+        assert 'Je bent bij' not in bar and 'You are at' not in bar
+        # The short line above the title: only "Event · <name>", no day and no place.
+        main = page[page.index('<main'):]
+        kind = main.split('<span class="gu-issue-kind gu-issue-kind--event">')[1].split('</p>')[0]
+        assert kind.rstrip().endswith('</a></span>') and f'href="/{event.code}" class="gu-issue-kind__event"' in kind
+        assert '2027' not in kind and 'Groningen' not in kind, (path, kind)
+    # The overview keeps the long line with the day and the place.
+    overview = _get(client, '/gesprekken')
+    assert '15 jan 2027 19:00' in overview or '15 Jan 2027 19:00' in overview or 'janv. 2027' in overview
+    assert 'Forum, Groningen' in overview
+
+
+@pytest.mark.parametrize('lang, unit', [('nl', 'steun'), ('en', 'support'), ('de', 'Unterstützung'),
+                                        ('es', 'apoyo(s)'), ('fr', 'soutien(s)')])
+def test_the_unit_next_to_the_support_field(app, make_user, on, lang, unit):
+    client = _client(app, make_user(organise=True), lang)
+    for path in ('/events/nieuw', '/gesprekken/nieuw'):
+        page = _get(client, path)
+        row = page.split('id="support_threshold"')[1].split('</div>')[0]
+        assert f'<span>{unit}</span>' in row, (lang, path)
+        assert 'steunbetuigingen' not in row and 'supporters' not in row

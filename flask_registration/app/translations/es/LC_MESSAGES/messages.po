@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 18:23+0100\n"
+"POT-Creation-Date: 2026-12-04 19:03+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1671,23 +1671,32 @@ msgstr "Algo ha salido mal<br><em>por nuestra parte</em>"
 msgid "We've been notified and will fix this as soon as possible. Head back to the homepage and try again in a few minutes."
 msgstr "Ya nos han avisado y lo arreglaremos lo antes posible. Vuelve a la página de inicio e inténtalo de nuevo dentro de unos minutos."
 
-#. aria-label of the bar at the top of the pages of an event.
-#: app/templates/_event_bar.html:11
-msgid "You are at an event"
-msgstr "Estás en un evento"
+#. aria-label of the bar at the top of the pages of an event (a region named
+#. "Event").
+#. hint under the choice Event in the issue form (events step 1j).
+#: app/templates/_event_bar.html:13 app/templates/events/form.html:34
+#: app/templates/events/index.html:43 app/templates/events/new_link.html:14
+#: app/templates/events/next_phase.html:22 app/templates/events/notice.html:2
+#: app/templates/events/notice.html:14 app/templates/events/page.html:42
+#: app/templates/forum/new_thread.html:66 app/templates/forum/thread.html:59
+#: app/templates/issues/_kind.html:20 app/templates/issues/_kind.html:24
+#: app/templates/issues/index.html:40 app/templates/issues/new.html:70
+#: app/templates/issues/new.html:72 app/templates/issues/new.html:127
+#: app/templates/issues/new.html:147 app/templates/moderator/beheer.html:35
+#: app/templates/moderator/dashboard.html:466
+#: app/templates/moderator/melding_beoordelen.html:53
+msgid "Event"
+msgstr "Evento"
 
-#. the bar at the top of an event's pages; %(event)s is the name of the event.
-#: app/templates/_event_bar.html:15
+#. accessible name of the link in the bar back to the event page; %(event)s is
+#. the name of the event, which the link shows.
+#: app/templates/_event_bar.html:17
 #, python-format
-msgid "You are at: %(event)s"
-msgstr "Estás en: %(event)s"
-
-#: app/templates/_event_bar.html:16
-msgid "Back to the event"
-msgstr "Volver al evento"
+msgid "Back to the event %(event)s"
+msgstr "Volver al evento %(event)s"
 
 #. link from an event to the overview of all other issues.
-#: app/templates/_event_bar.html:17 app/templates/events/page.html:259
+#: app/templates/_event_bar.html:18 app/templates/events/page.html:259
 msgid "See the issues outside this event"
 msgstr "Ver las cuestiones fuera de este evento"
 
@@ -3307,7 +3316,7 @@ msgstr "Semanal"
 #. the button under the form "New event" (Save in the settings).
 #: app/templates/admin/proposal_limits.html:28
 #: app/templates/admin/proposal_limits.html:43
-#: app/templates/admin/thresholds.html:31 app/templates/events/form.html:237
+#: app/templates/admin/thresholds.html:31 app/templates/events/form.html:238
 #: app/templates/events/request_edit.html:26 app/templates/forum/_facts.html:62
 #: app/templates/forum/_post.html:224 app/templates/issues/_fact_card.html:111
 #: app/templates/issues/_ip_vote.html:85
@@ -3582,7 +3591,7 @@ msgid "LinkedIn profile"
 msgstr "Perfil de LinkedIn"
 
 #: app/templates/events/form.html:61 app/templates/issues/new.html:155
-#: app/templates/issues/new.html:212 app/templates/issues/proposal_new.html:31
+#: app/templates/issues/new.html:213 app/templates/issues/proposal_new.html:31
 #: app/templates/profile.html:83
 msgid "optional"
 msgstr "opcional"
@@ -3737,7 +3746,7 @@ msgstr "Eliminar mi cuenta"
 
 #: app/templates/admin/dashboard.html:170
 #: app/templates/admin/dashboard.html:178 app/templates/events/delete.html:79
-#: app/templates/events/form.html:234 app/templates/events/new_link.html:24
+#: app/templates/events/form.html:235 app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:63
 #: app/templates/events/request_edit.html:25
 #: app/templates/events/request_withdraw.html:24
@@ -3745,7 +3754,7 @@ msgstr "Eliminar mi cuenta"
 #: app/templates/forum/edit_thread.html:58
 #: app/templates/forum/new_thread.html:128
 #: app/templates/issues/_facts_big.html:41
-#: app/templates/issues/final_new.html:57 app/templates/issues/new.html:227
+#: app/templates/issues/final_new.html:57 app/templates/issues/new.html:228
 #: app/templates/issues/proposal.html:215
 #: app/templates/issues/proposal_new.html:46
 #: app/templates/issues/verwijderen.html:81
@@ -4387,21 +4396,6 @@ msgstr "El botón solo se activa cuando el nombre coincide exactamente."
 msgid "New event"
 msgstr "Nuevo evento"
 
-#. hint under the choice Event in the issue form (events step 1j).
-#: app/templates/events/form.html:34 app/templates/events/index.html:43
-#: app/templates/events/new_link.html:14
-#: app/templates/events/next_phase.html:22 app/templates/events/notice.html:2
-#: app/templates/events/notice.html:14 app/templates/events/page.html:42
-#: app/templates/forum/new_thread.html:66 app/templates/forum/thread.html:59
-#: app/templates/issues/_kind.html:18 app/templates/issues/_kind.html:22
-#: app/templates/issues/index.html:40 app/templates/issues/new.html:70
-#: app/templates/issues/new.html:72 app/templates/issues/new.html:127
-#: app/templates/issues/new.html:147 app/templates/moderator/beheer.html:35
-#: app/templates/moderator/dashboard.html:466
-#: app/templates/moderator/melding_beoordelen.html:53
-msgid "Event"
-msgstr "Evento"
-
 #. the explanation at the top of the form "New event".
 #: app/templates/events/form.html:41
 msgid "An event is a gathering on fixed days and times, at a location or online."
@@ -4439,7 +4433,7 @@ msgstr "En un lugar"
 msgid "At a location and online"
 msgstr "En un lugar y en línea"
 
-#: app/templates/events/form.html:72 app/templates/issues/_kind.html:24
+#: app/templates/events/form.html:72 app/templates/issues/_kind.html:26
 #: app/templates/issues/index.html:40 app/templates/issues/new.html:64
 #: app/templates/moderator/beheer.html:35
 #: app/templates/moderator/dashboard.html:466
@@ -4494,7 +4488,7 @@ msgid "Every participant may vote, even without quality contributions. If you tu
 msgstr "Cualquier participante puede votar, también sin contribuciones de calidad. Si lo desactivas, se aplican las <a href=\"%(url)s\">reglas normales del derecho a voto</a> de la plataforma."
 
 #. under the disabled checkbox "Everyone may vote" once voting began.
-#: app/templates/events/form.html:126 app/templates/events/form.html:167
+#: app/templates/events/form.html:126 app/templates/events/form.html:168
 msgid "Fixed since voting began."
 msgstr "Fijado desde que empezó la votación."
 
@@ -4512,82 +4506,85 @@ msgstr "Estas reglas y las fases valen para todas las cuestiones de este evento.
 msgid "Support needed for a proposal"
 msgstr "Apoyos necesarios para una propuesta"
 
-#: app/templates/events/form.html:142 app/templates/issues/new.html:182
-msgid "supporters"
-msgstr "apoyos"
+#. the unit next to the number of supporters a proposal needs; reads well after
+#. 1 and after more ("1 support", "5 support").
+#: app/templates/events/form.html:143 app/templates/issues/new.html:183
+msgctxt "support unit"
+msgid "support"
+msgstr "apoyo(s)"
 
-#: app/templates/events/form.html:144 app/templates/issues/new.html:184
+#: app/templates/events/form.html:145 app/templates/issues/new.html:185
 msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
 msgstr "Una propuesta pasa a votación cuando tiene este número de apoyos. Con 0 pasa a votación directamente."
 
-#: app/templates/events/form.html:145 app/templates/issues/new.html:185
+#: app/templates/events/form.html:146 app/templates/issues/new.html:186
 msgid "Enter a whole number from 0 to 1000."
 msgstr "Escribe un número entero de 0 a 1000."
 
-#: app/templates/events/form.html:148 app/templates/forum/new_thread.html:97
-#: app/templates/issues/new.html:188
+#: app/templates/events/form.html:149 app/templates/forum/new_thread.html:97
+#: app/templates/issues/new.html:189
 msgid "Threshold for adoption"
 msgstr "Umbral de aprobación"
 
-#: app/templates/events/form.html:150 app/templates/forum/new_thread.html:99
-#: app/templates/issues/new.html:190
+#: app/templates/events/form.html:151 app/templates/forum/new_thread.html:99
+#: app/templates/issues/new.html:191
 msgid "more than"
 msgstr "más del"
 
-#: app/templates/events/form.html:154 app/templates/forum/new_thread.html:103
-#: app/templates/issues/new.html:194
+#: app/templates/events/form.html:155 app/templates/forum/new_thread.html:103
+#: app/templates/issues/new.html:195
 msgid "percent in favour"
 msgstr "por ciento a favor"
 
-#: app/templates/events/form.html:156 app/templates/forum/new_thread.html:106
-#: app/templates/issues/new.html:196
+#: app/templates/events/form.html:157 app/templates/forum/new_thread.html:106
+#: app/templates/issues/new.html:197
 msgid "Choose a threshold from 50 to 99 percent."
 msgstr "Elige un umbral entre 50 y 99 por ciento."
 
-#: app/templates/events/form.html:160 app/templates/issues/new.html:200
+#: app/templates/events/form.html:161 app/templates/issues/new.html:201
 msgid "Show the interim result during voting"
 msgstr "Mostrar el resultado provisional durante la votación"
 
-#: app/templates/events/form.html:164 app/templates/issues/new.html:204
+#: app/templates/events/form.html:165 app/templates/issues/new.html:205
 msgid "End with a summary proposal"
 msgstr "Terminar con una propuesta de síntesis"
 
 #. section head in the event form.
-#: app/templates/events/form.html:174
+#: app/templates/events/form.html:175
 msgid "Visibility"
 msgstr "Visibilidad"
 
 #. in the organiser's strip and the event settings after "Make public".
-#: app/templates/events/form.html:176 app/templates/events/page.html:121
+#: app/templates/events/form.html:177 app/templates/events/page.html:121
 msgid "The issues of this event are publicly accessible in the Global Union forum."
 msgstr "Las cuestiones de este evento son de acceso público en el Global Union Forum."
 
 #. section Visibility in the event settings; participants are those who have
 #. the link.
-#: app/templates/events/form.html:179
+#: app/templates/events/form.html:180
 msgid "This event is only visible to the participants of this event. You invite them with the link or the QR code."
 msgstr "Este evento solo es visible para los participantes de este evento. Los invitas con el enlace o el código QR."
 
 #. button in the event settings: the event is visible only to its participants
 #. again.
-#: app/templates/events/form.html:185
+#: app/templates/events/form.html:186
 msgid "No longer public"
 msgstr "Dejar de ser público"
 
 #. button on the card after the event and in the settings: the issues of the
 #. event become publicly accessible.
-#: app/templates/events/form.html:187 app/templates/events/page.html:183
+#: app/templates/events/form.html:188 app/templates/events/page.html:183
 msgid "Make public"
 msgstr "Hacer público"
 
 #. section head in the event settings: the issues of this event, in their
 #. order.
 #. heading of the list of issues on the event page.
-#: app/templates/events/form.html:199 app/templates/events/page.html:217
+#: app/templates/events/form.html:200 app/templates/events/page.html:217
 msgid "Issues of this event"
 msgstr "Cuestiones de este evento"
 
-#: app/templates/events/form.html:207 app/templates/events/page.html:226
+#: app/templates/events/form.html:208 app/templates/events/page.html:226
 #: app/templates/forum/_proposal_status.html:15
 #: app/templates/forum/closed.html:13 app/templates/forum/closed.html:31
 #: app/templates/forum/index.html:48 app/templates/forum/thread.html:49
@@ -4600,45 +4597,45 @@ msgid "Closed"
 msgstr "Cerrado"
 
 #. button to move an issue one place up in the list of an event.
-#: app/templates/events/form.html:212
+#: app/templates/events/form.html:213
 msgid "Up"
 msgstr "Subir"
 
 #. button to move an issue one place down in the list of an event.
-#: app/templates/events/form.html:214
+#: app/templates/events/form.html:215
 msgid "Down"
 msgstr "Bajar"
 
 #. label for screen readers of the button Up; %(title)s is the issue.
-#: app/templates/events/form.html:216
+#: app/templates/events/form.html:217
 #, python-format
 msgid "Move up: %(title)s"
 msgstr "Subir: %(title)s"
 
 #. label for screen readers of the button Down; %(title)s is the issue.
-#: app/templates/events/form.html:218
+#: app/templates/events/form.html:219
 #, python-format
 msgid "Move down: %(title)s"
 msgstr "Bajar: %(title)s"
 
 #. button in the event settings: a new issue that belongs to this event.
-#: app/templates/events/form.html:227 app/templates/events/page.html:64
+#: app/templates/events/form.html:228 app/templates/events/page.html:64
 #: app/templates/events/page.html:245
 msgid "New issue for this event"
 msgstr "Nueva cuestión para este evento"
 
 #. the button under the form "New event".
-#: app/templates/events/form.html:239
+#: app/templates/events/form.html:240
 msgid "Create event"
 msgstr "Crear evento"
 
 #. heading of the section at the bottom of the event settings, and its button.
-#: app/templates/events/form.html:260 app/templates/events/form.html:263
+#: app/templates/events/form.html:261 app/templates/events/form.html:264
 msgid "Delete event"
 msgstr "Eliminar el evento"
 
 #. in the section "Delete event" at the bottom of the event settings.
-#: app/templates/events/form.html:262
+#: app/templates/events/form.html:263
 msgid "The event disappears with all its issues, proposals and votes. You first see what will be removed."
 msgstr "El evento desaparece con todas sus cuestiones, propuestas y votos. Primero verás lo que se elimina."
 
@@ -6701,20 +6698,20 @@ msgstr[1] "Puedes votar después de %(num)d contribuciones de calidad: contribuc
 msgid "Voting on proposals on the voting list opens in the voting phase."
 msgstr "La votación de las propuestas de la lista de votación se abre en la fase de votación."
 
-#: app/templates/issues/_kind.html:18 app/templates/issues/_kind.html:22
+#: app/templates/issues/_kind.html:20 app/templates/issues/_kind.html:24
 #, python-format
 msgid "%(num)s days"
 msgstr "%(num)s días"
 
 #. the kind of issue anyone can join (not of an event); a filter and the label
 #. above such an issue.
-#: app/templates/issues/_kind.html:24
+#: app/templates/issues/_kind.html:26
 #: app/templates/issues/_overview_events.html:22
 #: app/templates/moderator/beheer.html:35
 msgid "For everyone"
 msgstr "Para todos"
 
-#: app/templates/issues/_kind.html:24
+#: app/templates/issues/_kind.html:26
 #, python-format
 msgid "voting closes %(date)s"
 msgstr "la votación cierra el %(date)s"
@@ -7238,19 +7235,19 @@ msgstr "Ponle un nombre al evento."
 msgid "Online contributions open between the first and the last day"
 msgstr "Contribuciones en línea abiertas entre el primer y el último día"
 
-#: app/templates/issues/new.html:212
+#: app/templates/issues/new.html:213
 msgid "Facts, research and media"
 msgstr "Hechos, estudios y medios"
 
-#: app/templates/issues/new.html:213
+#: app/templates/issues/new.html:214
 msgid "You can already add facts that the discussion can build on."
 msgstr "Ya puedes añadir hechos en los que se pueda basar el debate."
 
-#: app/templates/issues/new.html:223
+#: app/templates/issues/new.html:224
 msgid "Add another fact"
 msgstr "Añadir otro hecho"
 
-#: app/templates/issues/new.html:229
+#: app/templates/issues/new.html:230
 msgid "Start issue"
 msgstr "Iniciar cuestión"
 

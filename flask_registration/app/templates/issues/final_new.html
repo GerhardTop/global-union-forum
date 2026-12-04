@@ -19,7 +19,7 @@
     {{ crumbs(issue, [(_('Proposals'), url_for('issues.show', issue_id=issue.id, vergroot='voorstellen', _anchor='panel-proposals')), (_('Summary proposal'), None)]) }}
 
     <header class="gu-forum__threadhead">
-      <p class="gu-eyebrow">{% include 'issues/_kind.html' %}</p>
+      <p class="gu-eyebrow">{% with kind_short=event_bar() is not none %}{% include 'issues/_kind.html' %}{% endwith %}</p>
       <h1 class="gu-forum__title">{{ _('Make the summary proposal') }}</h1>
       <p class="gu-composer__hint">{{ _('Based on all proposals and the discussion, you make one summary proposal. The participants vote on it again, for %(days)s days, with the same threshold.', days=issue.days_vote) }}</p>
     </header>

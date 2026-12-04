@@ -85,7 +85,8 @@ def test_the_label_lists_and_moderators_use_the_time_zone(app, make_user, on):
     event = _event(organiser, timezone='America/New_York', event_day='2027-01-15', event_from='19:00')
     issue = _issue_in(event, organiser)
     label = '15 jan 2027 19:00 (tijd in New York)'
-    assert label in _page(_client(app, organiser), f'/vraagstuk/{issue.id}')
+    # Step 1o2 (K9): the issue page has the bar, so above the title only "Event · <name>", without the day.
+    assert label not in _page(_client(app, organiser), f'/vraagstuk/{issue.id}')
     assert label in _page(_client(app, organiser), '/events')
     assert label in _page(_client(app, make_user('moderator')), '/moderator/events')
     event.shared_at = datetime.utcnow()

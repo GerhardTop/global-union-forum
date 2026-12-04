@@ -70,7 +70,7 @@ De Duitse vertaling is een machinevertaling (fase 1). `docs/i18n/review_de.csv` 
 | From events | Van events | Aus Veranstaltungen | Het filter in Denk mee. |
 | Planned | Gepland | Geplant | Toestand van een event: de eerste dag is nog niet begonnen. |
 | Your events | Jouw events | Deine Veranstaltungen | Het blok bovenaan Denk mee. |
-| Back to the event / Go to the event | Terug naar het event / Naar het event | Zurück zur Veranstaltung / Zur Veranstaltung | De knoppen in Jouw events. |
+| Back to the event / Go to the event | Terug naar het event / Naar het event | Zurück zur Veranstaltung / Zur Veranstaltung | De knoppen in Jouw events. Stap 1o2 (K9): "Terug naar het event" is niet meer zichtbaar, alleen de toegankelijke naam van de link in de balk ("Back to the event %(event)s"). |
 | event code | eventcode | Veranstaltungscode | De code van 8 tekens in de link. |
 | Do you have an event code? | Heb je een eventcode? | Hast du einen Veranstaltungscode? | Het veld in Denk mee. |
 | Link to this event | Link naar dit event | Link zu dieser Veranstaltung | In de strook voor de organisator. |
@@ -78,7 +78,6 @@ De Duitse vertaling is een machinevertaling (fase 1). `docs/i18n/review_de.csv` 
 | Copy QR code / Download QR code | QR-code kopiëren / QR-code downloaden | QR-Code kopieren / QR-Code herunterladen | Icoonknoppen. |
 | Scan to take part | Scan om mee te doen | Scannen zum Mitmachen | Onder de QR-code. |
 | Make a new link | Nieuwe link maken | Neuen Link erstellen | De oude link en QR-code werken daarna niet meer. |
-| You are at: … | Je bent bij: … | Du bist bei: … | De balk bovenaan de pagina's van een event; daarna de naam van het event. |
 | May organise events | Mag events organiseren | Darf Veranstaltungen organisieren | Het recht (K14) op de gebruikerspagina in het beheer; een moderator geeft het, op verzoek of zonder. |
 | Organise an event yourself? | Zelf een event organiseren? | Selbst eine Veranstaltung organisieren? | De kop van het blok op de pagina Events voor wie het recht nog niet heeft. |
 | Send request | Verzoek indienen | Anfrage stellen | De knop onder het veld van het verzoek. Een verzoek is overal "Anfrage", "solicitud", "demande". |

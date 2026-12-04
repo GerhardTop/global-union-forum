@@ -48,7 +48,7 @@
               <span>{{ ngettext('%(num)d issue', '%(num)d issues', n_issues) }}</span>
             </span>
           </div>
-          {# Step 1g: always the same words (the bar keeps "Back to the event"). Step 1n: always on the right. #}
+          {# Step 1g: always the same words (the bar links back with the name of the event). Step 1n: always on the right. #}
           <a class="gu-btn gu-btn--ghost gu-btn--sm gu-yourevents__go" href="{{ url_for('events.page', code=ev.code) }}">{{ _('Go to the event') }}</a>
         </li>
         {% endfor %}

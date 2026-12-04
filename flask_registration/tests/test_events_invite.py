@@ -152,7 +152,7 @@ def test_no_bar_on_the_event_page_but_on_the_issue(app, make_user, on):
     assert 'class="gu-eventbar"' not in page and 'Je bent bij:' not in page
     # The session remembers the event: the bar on the issue, and Have your say points to the event.
     cockpit = _get(client, f'/vraagstuk/{issue.id}')
-    assert 'class="gu-eventbar"' in cockpit and f'<a href="/{event.code}">Terug naar het event</a>' in cockpit
+    assert 'class="gu-eventbar"' in cockpit and f'<a href="/{event.code}" class="gu-eventbar__back"' in cockpit
 
 
 # ── Make public (K10) ────────────────────────────────────────────────────

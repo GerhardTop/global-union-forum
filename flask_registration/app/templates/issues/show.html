@@ -24,7 +24,7 @@
     <header class="gu-cockpit__head">
       {% if not event_inside(issue) %}<a class="gu-backlink" href="{{ url_for('issues.index') }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>{{ _('Issues') }}</a>{% endif %}{% if events_on and issue.event %}
       {# Events step 1e (artboard 2): the label with the event's name as a link; no back link inside an event that is not shared. #}
-      <p class="gu-eyebrow gu-cockpit__eventlabel">{% include 'issues/_kind.html' %}</p>{% endif %}
+      <p class="gu-eyebrow gu-cockpit__eventlabel">{% with kind_short=event_bar() is not none %}{% include 'issues/_kind.html' %}{% endwith %}</p>{% endif %}
       <div class="gu-cockpit__titlerow">
         {% call mt(issue, 'title', 'h1', 'gu-forum__title') %}{% if issue.is_closed %} <span class="gu-forum__closed-badge">{{ _('Closed') }}</span>{% endif %}{% endcall %}
         <div class="gu-cockpit__actions">
