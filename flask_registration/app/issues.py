@@ -461,15 +461,16 @@ def is_finished(issue):
     return bool(issue.is_closed) or issue.phase == 'vervolg'
 
 
-def overview(which='alle'):
+def overview(which='alle', user=None):
     """[(vraagstuk, aantal voorstellen, aantal deelnemers)], nieuwste eerst.
     Events step 1d: with EVENTS on no issues of an event that is not shared
-    (events.listed_filter). A fixed number of queries."""
+    (events.listed_filter); step 1n (K22): except for whoever has access to
+    that event (events.accessible_event_ids). A fixed number of queries."""
     from sqlalchemy.orm import selectinload
     from app import events
     query = Issue.query.options(selectinload(Issue.created_by)) \
         .filter(Issue.archived_at.is_(None))  # archived: not listed publicly
-    query = events.listed_filter(query)
+    query = events.listed_filter(query, events.accessible_event_ids(user))
     if which in ISSUE_KINDS:
         query = query.filter(Issue.kind == which)
     found = query.order_by(Issue.created_at.desc(), Issue.id.desc()).all()

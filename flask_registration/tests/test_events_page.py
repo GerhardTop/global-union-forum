@@ -55,7 +55,7 @@ def test_page_for_a_visitor(app, make_user, on):
     status, page = _get(_client(app), f'/{event.code}')
     assert status == 200
     main = page[page.index('<main'):]
-    marks = ['Event', event.name, 'Vrijdag 15 januari 2027, 19:00', 'Forum, Groningen, en online',
+    marks = ['Event', event.name, 'Vrijdag 15 januari 2027, 19:00', 'Forum, Groningen en online',
              f'Organisator: {organiser.public_name}', event.note,
              'Vraagstukken van dit event', issue.title, 'ingebracht door', '0 voorstellen',
              'Bekijk de vraagstukken buiten dit event']
@@ -305,7 +305,9 @@ def test_share_not_now_and_undo(app, make_user, on):
     event = _past_event(organiser)
     first, second = _issue_in(event, organiser), _issue_in(event, organiser)
     client = _client(app, organiser)
-    assert first.title not in _get(client, '/gesprekken')[1]
+    # Step 1n (K22): the organiser sees them with the pill, another reader not.
+    assert first.title not in _get(_client(app), '/gesprekken')[1]
+    assert 'Alleen voor deelnemers' in _get(client, '/gesprekken')[1]
     # Not now: the card goes, the event stays unshared.
     _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'later'})
     _db.session.expire_all()

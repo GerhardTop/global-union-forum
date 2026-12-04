@@ -402,6 +402,23 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
 
 
 @pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
+def test_no_dutch_on_the_pages_of_events_step_1n(app, db, make_user, monkeypatch, lang):
+    """Events step 1n (EVENTS on): Have your say with the pill and the
+    sentence under the list, and Your events."""
+    from tests.test_accessibility import pages_1n
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    found = {}
+    content = _content(db)
+    for n, (client, path) in enumerate(pages_1n(app, make_user, lang)):
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == 200, (lang, path, resp.status_code)
+        for text in _interface_texts(resp.get_data(as_text=True), content):
+            if WORD.search(text):
+                found.setdefault(f'{n} {path}', []).append(text)
+    assert found == {}, found
+
+
+@pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
 def test_no_dutch_on_the_pages_of_events_step_1m(app, db, make_user, monkeypatch, lang):
     """Events step 1m (EVENTS on): the section "Delete event", the
     confirmation (also with the error) and /moderator/events with the log."""

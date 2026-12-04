@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (artboard "1h. Denk mee voor een deelnemer van een event
+  dat niet publiek is"). Statisch; geen app-code. VOORBEELDDATA. Spec:
+  docs/events.md (K22). Gebouwd met de echte klassen van kit.css
+  (gu-threadlist, gu-issuelist); nieuw is gu-issuelist__private, de pil
+  "Alleen voor deelnemers" met een slotje (aria-hidden) in de onderste regel.
+  Onder de lijst de zin, alleen als er minstens één rij met de pil staat.
+-->
+<head>
+<meta charset="utf-8">
+<title>Denk mee voor een deelnemer van een niet publiek event</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+.ab-page{margin:0 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}
+.gu-issuelist__private{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:500;background:#eceff3;border:1px solid #d8dde4;color:#3f4753}
+</style>
+</head>
+<body>
+<div style="width:1000px;box-sizing:border-box;padding-bottom:24px;font-family:Inter,system-ui,sans-serif">
+<p class="ab-label">1h. Denk mee (/gesprekken), voor wie toegang heeft tot een event dat niet publiek is</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding:24px 0 32px"><div class="gu-forum__inner">
+<h2 class="gu-yourevents__head">Alle vraagstukken</h2>
+<nav class="gu-factspage__filter gu-issuelist__filter" aria-label="Vraagstukken filteren"><a href="#" class="gu-factspage__chip is-active" aria-current="true">Alle</a><a href="#" class="gu-factspage__chip">Voor iedereen</a><a href="#" class="gu-factspage__chip">Van events</a><a href="#" class="gu-factspage__chip">Lopend</a><a href="#" class="gu-factspage__chip">Afgerond</a></nav>
+<ul class="gu-threadlist gu-issuelist">
+<li class="gu-threadlist__row"><div class="gu-threadlist__link gu-issuelist__card">
+<span class="gu-threadlist__eyebrow"><span class="gu-issue-kind gu-issue-kind--event">Event · <a href="#event" class="gu-issue-kind__event">Global Union Avond Groningen</a> · 12 dec 2026 19:00, Forum, Groningen en online</span></span>
+<a class="gu-threadlist__title gu-issuelist__titlelink" href="#v1">Hoe maken we de binnenstad autoluw?</a>
+<span class="gu-issuelist__by">ingediend door Sanne de Vries</span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span class="gu-issuelist__private"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Alleen voor deelnemers</span><span class="gu-issuelist__phase">Voorstellen</span><span>3 voorstellen</span><span>8 deelnemers</span></span>
+</div></li>
+<li class="gu-threadlist__row"><div class="gu-threadlist__link gu-issuelist__card">
+<span class="gu-threadlist__eyebrow"><span class="gu-issue-kind gu-issue-kind--online">Voor iedereen · stemmen sluit 15 dec 2026</span></span>
+<a class="gu-threadlist__title gu-issuelist__titlelink" href="#v2">Moet de VN-Veiligheidsraad het vetorecht afschaffen?</a>
+<span class="gu-issuelist__by">ingediend door Ahmed El Amrani</span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span class="gu-issuelist__phase">Stemmen</span><span>5 voorstellen</span><span>42 deelnemers</span></span>
+</div></li>
+<li class="gu-threadlist__row"><div class="gu-threadlist__link gu-issuelist__card">
+<span class="gu-threadlist__eyebrow"><span class="gu-issue-kind gu-issue-kind--event">Event · <a href="#event2" class="gu-issue-kind__event">Klimaatavond Utrecht</a> · 3 nov 2026 20:00, Utrecht</span></span>
+<a class="gu-threadlist__title gu-issuelist__titlelink" href="#v3">Hoe verdelen we de kosten van de energietransitie?</a>
+<span class="gu-issuelist__by">ingediend door Lotte Bakker</span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span class="gu-issuelist__phase is-closed">Vervolg</span><span>4 voorstellen</span><span>17 deelnemers</span></span>
+</div></li>
+</ul>
+<p class="gu-composer__hint">Events die niet publiek zijn, zie je alleen als deelnemer.</p>
+</div></div></div>
+</div>
+</body>
+</html>

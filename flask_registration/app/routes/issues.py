@@ -132,7 +132,7 @@ def index():
     aantallen, te filteren op soort (online, event) en op lopend of afgerond."""
     which = request.args.get('filter')
     which = which if which in issues.OVERVIEW_FILTERS else 'alle'
-    rows = issues.overview(which)
+    rows = issues.overview(which, current_user)
     content_i18n.preload([row[0] for row in rows], 'title')  # the translated titles in one query
     from app import events
     if events.enabled():
@@ -146,8 +146,10 @@ def index():
         content_i18n.preload(loaded, 'name')
     else:
         loaded = []
+    # Step 1n (K22): the rows of an event that is not public get the pill "Only for participants".
+    private = {ev.id for ev in loaded if ev.shared_at is None}
     # Events step 1g (K15): Your events and the event code are on the page Events (/events).
-    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded)
+    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded, private=private)
 
 
 @issues_bp.route('/gesprekken/nieuw', methods=['GET', 'POST'])

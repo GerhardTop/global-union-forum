@@ -52,7 +52,7 @@ def test_the_invitation_line_by_line_in_dutch(app, make_user, on):
         f'Uitnodiging: {event.name}', '',
         'Zaterdag 12 december 2026, 19:00 tot 22:00 (tijd in Amsterdam)',
         'Zondag 13 december 2026, 10:00 tot 16:00 (tijd in Amsterdam)',
-        'Forum, Groningen, en online', '',
+        'Forum, Groningen en online', '',
         note.split('\n')[0], 'Neem een vriend mee.', '',
         'Doe mee via deze link:', f'https://localhost/{event.code}', '',
         f'Of ga naar localhost/events en vul de eventcode in: {event.code}', '',
@@ -179,8 +179,8 @@ def test_make_public_in_the_card_the_settings_and_the_messages(app, make_user, o
     assert 'Het event is weer alleen zichtbaar voor de deelnemers.' in page and '>Publiek maken</button>' in page
     _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'share'})
     overview = _get(_client(app), '/gesprekken')
-    assert ('Vraagstukken voor iedereen en vraagstukken van publieke events, elk als eigen regel. Vraagstukken van '
-            'events die niet publiek zijn, staan hier niet.') in overview
+    # Step 1n (K22): the sentence under the list only with a row with the pill.
+    assert 'Events die niet publiek zijn, zie je alleen als deelnemer.' not in overview
 
 
 # ── A fixed number of queries ────────────────────────────────────────────

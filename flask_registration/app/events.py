@@ -561,8 +561,43 @@ def can_view(issue, user):
         return True
     if not _active(user):
         return False
+    # Step 1n (K22): a follower of the event too, as in Have your say (accessible_event_ids).
+    if is_following(event, user):
+        return True
     from app import issue_lifecycle
     return user.id in issue_lifecycle.participants(issue) or issue_lifecycle.is_following(issue, user)
+
+
+_ACCESSIBLE = 'guf_accessible_event_ids'
+
+
+def accessible_event_ids(user):
+    """Events step 1n (K22): the ids of the events that are not public and
+    not archived that this reader has access to, by the rules of can_view
+    (K2b): the organiser, moderators (all of them), the followers of the event
+    (K20) and whoever opened the link or the code in this browser (the cookie
+    of K20). An empty set without EVENTS, and for a reader without any of
+    these (also a search engine: no cookie, no account). One query, once per
+    request."""
+    from flask import has_request_context, request
+    from app.models import Event, EventFollow
+    if not enabled():
+        return set()
+    if has_request_context() and _ACCESSIBLE in request.environ:
+        return request.environ[_ACCESSIBLE]
+    query = db.session.query(Event.id).filter(Event.shared_at.is_(None), Event.archived_at.is_(None))
+    seen = remembered_ids()
+    if _active(user) and user.can_moderate():
+        found = {i for (i,) in query}
+    else:
+        ways = [Event.id.in_(seen)] if seen else []
+        if _active(user):
+            followed = db.session.query(EventFollow.event_id).filter(EventFollow.user_id == user.id)
+            ways += [Event.created_by_id == user.id, Event.id.in_(followed)]
+        found = {i for (i,) in query.filter(db.or_(*ways))} if ways else set()
+    if has_request_context():
+        request.environ[_ACCESSIBLE] = found
+    return found
 
 
 def refuse():
@@ -607,14 +642,19 @@ def noindex(issue):
     return enabled() and issue is not None and issue.event_id is not None and not is_shared(issue.event)
 
 
-def listed_filter(query):
+def listed_filter(query, extra_ids=None):
     """The one filter for every public list of issues (K10): no issues of an
-    event that is not shared, or archived. Only with EVENTS on."""
+    event that is not shared, or archived. Only with EVENTS on. Step 1n
+    (K22): extra_ids are the events that are not public which the reader has
+    access to (accessible_event_ids); their issues are listed too."""
     from app.models import Event, Issue
     if not enabled():
         return query
     listed = db.session.query(Event.id).filter(Event.shared_at.isnot(None), Event.archived_at.is_(None))
-    return query.filter(db.or_(Issue.event_id.is_(None), Issue.event_id.in_(listed)))
+    ways = [Issue.event_id.is_(None), Issue.event_id.in_(listed)]
+    if extra_ids:
+        ways.append(Issue.event_id.in_(sorted(extra_ids)))
+    return query.filter(db.or_(*ways))
 
 
 def hidden_thread_ids():
@@ -709,15 +749,15 @@ def renew_code(event, user):
 
 
 def where(event):
-    """Where, short, in the reader's language: the location, ", and online"
-    for hybrid, "online" for online. The location itself is not translated."""
+    """Where, short, in the reader's language: the location and "and online"
+    (no comma before it, step 1n) for hybrid, "online" for online. The location itself is not translated."""
     from flask_babel import gettext
     if event.format == 'online':
         # TRANSLATORS: where an online event takes place, in a short label ("Event · 9 Jan 2027 14:00 · online").
         return gettext('online')
     if event.format == 'hybrid':
-        # TRANSLATORS: where a hybrid event takes place: the location, then "and online" ("Forum, Groningen, and online").
-        return gettext('%(place)s, and online', place=event.location or '')
+        # TRANSLATORS: where a hybrid event takes place: the location, then "and online", without a comma before "and" ("Forum, Groningen and online"; a comma inside the location stays).
+        return gettext('%(place)s and online', place=event.location or '')
     return event.location or ''
 
 

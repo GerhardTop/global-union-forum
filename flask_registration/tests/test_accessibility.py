@@ -332,6 +332,35 @@ def pages_1j(app, make_user, lang):
             (org, f'/events/{voting.code}/volgende-fase')]
 
 
+def pages_1n(app, make_user, lang):
+    """Events step 1n: (client, path) of Have your say with a row with the
+    pill "Only for participants" (as the organiser), and Your events."""
+    from tests.test_events_manage import _event, _issue_in
+    organiser = make_user(organise=True)
+    event = _event(organiser, format='hybrid')
+    _issue_in(event, organiser)
+    client = _client(app, organiser, lang)
+    return [(client, '/gesprekken'), (client, '/gesprekken?filter=event'), (client, '/events')]
+
+
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_pages_of_events_step_1n(app, db, make_user, monkeypatch, lang):
+    """Events step 1n: the pill is text with a lock that is aria-hidden, and
+    the pages pass the general checks."""
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    found = {}
+    for n, (client, path) in enumerate(pages_1n(app, make_user, lang)):
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == 200, (lang, path, resp.status_code)
+        page = resp.get_data(as_text=True)
+        if n < 2:
+            pill = page.split('<span class="gu-issuelist__private">')[1].split('</span>')[0]
+            assert '<svg' in pill and 'aria-hidden="true"' in pill and pill.rsplit('>', 1)[1].strip()
+        for problem in problems(page):
+            found.setdefault(f'{n} {path}', []).append(problem)
+    assert found == {}, _report(found)
+
+
 def pages_1m(app, make_user, lang):
     """Events step 1m: (client, path) of the settings with the section
     "Delete event", the confirmation (also with the error at the field), and

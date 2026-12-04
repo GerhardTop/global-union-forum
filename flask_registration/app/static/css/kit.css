@@ -3423,6 +3423,11 @@ select[size="0"]:not([multiple]) {
 .gu-events__loglist { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .875rem; color: var(--gu-fg-2); }
 .gu-events__logtime { margin-inline-start: 6px; color: var(--gu-fg-3); }
 
+/* Step 1n (K22, docs/design/denkmee-deelnemer.html): the pill "Only for
+   participants" on a row in Have your say. Text with a lock (aria-hidden). */
+.gu-issuelist__private { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 999px;
+  font-size: .75rem; font-weight: 500; background: var(--gu-n-100); border: 1px solid var(--gu-n-200); color: var(--gu-n-600); }
+
 /* ── Inline warning (events step 1k, docs/design/event-fase-bevestig.html) ──
    Before an irreversible step: not colour alone (a triangle icon and the text). */
 .gu-alert--warn {
@@ -5059,11 +5064,18 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-yourevents__head { margin: 0 0 8px; font-size: .875rem; font-weight: 600; }
 .gu-yourevents__list { list-style: none; margin: 0; padding: 0; background: var(--gu-paper); border: 1px solid var(--gu-border);
   border-radius: 14px; overflow: hidden; }
-.gu-yourevents__item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px;
-  flex-wrap: wrap; border-block-start: 1px solid var(--gu-border); }
+/* Step 1n: the button "Go to the event" always on the right, also with a long
+   top line (that line wraps); on a narrow screen under the text. */
+.gu-yourevents__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 14px 18px; border-block-start: 1px solid var(--gu-border); }
+.gu-yourevents__go { white-space: nowrap; }
+@media (max-width: 480px) {
+  .gu-yourevents__item { grid-template-columns: minmax(0, 1fr); }
+  .gu-yourevents__go { justify-self: start; }
+}
 .gu-yourevents__item:first-child { border-block-start: 0; }
 .gu-yourevents__body { display: flex; flex-direction: column; gap: 4px; min-inline-size: 0; }
-.gu-yourevents__eyebrow { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gu-link); }
+.gu-yourevents__eyebrow { overflow-wrap: anywhere; margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gu-link); }
 .gu-yourevents__name { font-size: 1rem; font-weight: 500; }
 .gu-yourevents__meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8125rem; color: var(--gu-fg-3); }
 .gu-yourevents__pill { display: inline-flex; padding: 1px 9px; border-radius: 999px; background: var(--gu-bg-soft);

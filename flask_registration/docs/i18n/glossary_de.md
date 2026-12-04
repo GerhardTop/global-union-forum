@@ -103,6 +103,7 @@ De Duitse vertaling is een machinevertaling (fase 1). `docs/i18n/review_de.csv` 
 | Start voting | Het stemmen starten | Die Abstimmung starten | Titel van de bevestiging voor de stap naar Stemmen (stap 1k). |
 | Yes, start voting | Ja, start het stemmen | Ja, Abstimmung starten | De knop op die bevestiging (stap 1k). |
 | Delete event | Event verwijderen | Veranstaltung löschen | De sectie onderaan de eventinstellingen en de knop (stap 1m, K21). |
+| Only for participants | Alleen voor deelnemers | Nur für Teilnehmende | De pil in Denk mee bij een vraagstuk van een event dat niet publiek is (stap 1n, K22). |
 | publicly accessible | publiek toegankelijk | öffentlich zugänglich | "im Global Union Forum öffentlich zugänglich"; de merknaam blijft. |
 | Take part in this event | Doe mee met dit event | Mach bei dieser Veranstaltung mit | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
 | Create account | Account aanmaken | Konto anlegen | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |

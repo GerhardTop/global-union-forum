@@ -35,6 +35,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Nieuw vraagstuk binnen een event (events, stap 1j) | /gesprekken/nieuw?event=<code> | docs/design/event-vraagstuk.html |
 | Bevestiging bij een volgende fase van een event (events, stap 1k) | /events/<code>/volgende-fase | docs/design/event-fase-bevestig.html |
 | Een event verwijderen (events, stap 1m) | /events/<code>/verwijderen | docs/design/event-verwijderen.html |
+| Denk mee voor een deelnemer van een niet publiek event (events, stap 1n) | /gesprekken | docs/design/denkmee-deelnemer.html |
 | Events: eventcode, jouw events, zelf organiseren (events, stap 1g) | /events | docs/design/event-events.html |
 | Na afloop publiek maken (events, stap 1d en 1h) | /<code> (kaart voor de organisator) | docs/design/event-delen.html |
 

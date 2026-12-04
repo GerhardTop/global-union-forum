@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 17:20+0100\n"
+"POT-Creation-Date: 2026-12-04 17:32+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -56,101 +56,102 @@ msgstr "Deine tägliche Zusammenfassung"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:574
+#: app/events.py:609
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "Diese Fragestellung gehört zu einer Veranstaltung. Öffne den Link der Veranstaltung, um mitzumachen."
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:717
+#: app/events.py:757
 msgid "online"
 msgstr "online"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
-#. online" ("Forum, Groningen, and online").
-#: app/events.py:720
+#. online", without a comma before "and" ("Forum, Groningen and online"; a
+#. comma inside the location stays).
+#: app/events.py:760
 #, python-format
-msgid "%(place)s, and online"
-msgstr "%(place)s, und online"
+msgid "%(place)s and online"
+msgstr "%(place)s und online"
 
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)").
-#: app/events.py:1117 app/templates/events/page.html:54
+#: app/events.py:1157 app/templates/events/page.html:54
 #, python-format
 msgid "time in %(city)s"
 msgstr "Zeit in %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1162
+#: app/events.py:1202
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Einladung: %(name)s"
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1171
+#: app/events.py:1211
 msgid "Join via this link:"
 msgstr "Mach mit über diesen Link:"
 
 #. TRANSLATORS: in the invitation text; %(site)s is the address of the site,
 #. %(code)s the event code.
-#: app/events.py:1173
+#: app/events.py:1213
 #, python-format
 msgid "Or go to %(site)s/events and enter the event code: %(code)s"
 msgstr "Oder geh auf %(site)s/events und gib den Veranstaltungscode ein: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1175
+#: app/events.py:1215
 msgid "No account yet? Create one via the link. It takes a few minutes."
 msgstr "Noch kein Konto? Erstelle eins über den Link. Das dauert ein paar Minuten."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1178 app/templates/events/page.html:58
+#: app/events.py:1218 app/templates/events/page.html:58
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Veranstaltet von: %(name)s"
 
 #. TRANSLATORS: on the event page before the event; %(day)s is a day such as
 #. "Saturday 12 December", %(time)s a time such as "19:00".
-#: app/events.py:1309
+#: app/events.py:1349
 #, python-format
 msgid "This event starts on %(day)s at %(time)s."
 msgstr "Diese Veranstaltung beginnt am %(day)s um %(time)s."
 
 #. TRANSLATORS: on the event page before the event, after "This event starts on
 #. ...".
-#: app/events.py:1312
+#: app/events.py:1352
 msgid "You can already read the issues; you can take part from the start."
 msgstr "Du kannst die Fragestellungen schon lesen; mitmachen kannst du ab dem Beginn."
 
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1315
+#: app/events.py:1355
 msgid "This event is over."
 msgstr "Diese Veranstaltung ist vorbei."
 
 #. TRANSLATORS: on the event page during a day of the event; %(time)s is the
 #. end of today, such as "22:00".
-#: app/events.py:1319
+#: app/events.py:1359
 msgid "The event is running."
 msgstr "Die Veranstaltung läuft."
 
-#: app/events.py:1319
+#: app/events.py:1359
 #, python-format
 msgid "You can take part now until %(time)s."
 msgstr "Du kannst jetzt bis %(time)s mitmachen."
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time.
-#: app/events.py:1323
+#: app/events.py:1363
 #, python-format
 msgid "The event continues on %(day)s at %(time)s."
 msgstr "Die Veranstaltung geht am %(day)s um %(time)s weiter."
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1326
+#: app/events.py:1366
 msgid "Until then you can continue online."
 msgstr "Bis dahin kannst du online weitermachen."
 
@@ -1443,11 +1444,11 @@ msgstr "Einen verschobenen oder verborgenen Beitrag kannst du nicht bearbeiten. 
 msgid "edited %(when)s"
 msgstr "bearbeitet %(when)s"
 
-#: app/routes/forum.py:1554 app/routes/issues.py:415
+#: app/routes/forum.py:1554 app/routes/issues.py:417
 msgid "Give a reason for your report."
 msgstr "Gib einen Grund für deine Meldung an."
 
-#: app/routes/forum.py:1563 app/routes/issues.py:421
+#: app/routes/forum.py:1563 app/routes/issues.py:423
 msgid "Thanks, your report has been sent to a moderator."
 msgstr "Danke, deine Meldung wurde an einen Moderator weitergegeben."
 
@@ -1473,64 +1474,64 @@ msgstr "Vorschläge anpassen"
 
 #. TRANSLATORS: message on the event page after starting a new issue for the
 #. event.
-#: app/routes/issues.py:196
+#: app/routes/issues.py:198
 msgid "The issue has been started."
 msgstr "Die Fragestellung wurde gestartet."
 
-#: app/routes/issues.py:667
+#: app/routes/issues.py:669
 msgid "You already support this proposal."
 msgstr "Du unterstützt diesen Vorschlag schon."
 
-#: app/routes/issues.py:728
+#: app/routes/issues.py:730
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Wähle mindestens einen Fakt, der noch nicht verknüpft ist."
 
-#: app/routes/issues.py:864
+#: app/routes/issues.py:866
 msgid "The issue is now in the next phase."
 msgstr "Die Fragestellung ist jetzt in der nächsten Phase."
 
-#: app/routes/issues.py:880 app/routes/issues.py:900
+#: app/routes/issues.py:882 app/routes/issues.py:902
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "Der Text darf höchstens %(n)s Zeichen lang sein."
 
-#: app/routes/issues.py:932
+#: app/routes/issues.py:934
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Setz das Häkchen, um zu bestätigen, dass du die Fragestellung wieder öffnen willst."
 
-#: app/routes/issues.py:937
+#: app/routes/issues.py:939
 msgid "The issue is open again for discussion."
 msgstr "Die Fragestellung ist wieder offen für die Diskussion."
 
-#: app/routes/issues.py:959
+#: app/routes/issues.py:961
 msgid "The issue has been archived."
 msgstr "Die Fragestellung wurde archiviert."
 
-#: app/routes/issues.py:974
+#: app/routes/issues.py:976
 msgid "The issue is back from the archive."
 msgstr "Die Fragestellung ist zurück aus dem Archiv."
 
-#: app/routes/issues.py:993
+#: app/routes/issues.py:995
 msgid "Type the exact title to confirm."
 msgstr "Gib den Titel genau ein, um zu bestätigen."
 
-#: app/routes/issues.py:999
+#: app/routes/issues.py:1001
 msgid "The issue has been deleted."
 msgstr "Die Fragestellung wurde gelöscht."
 
-#: app/routes/issues.py:1021
+#: app/routes/issues.py:1023
 msgid "Type the exact text to confirm."
 msgstr "Gib den Text genau ein, um zu bestätigen."
 
-#: app/routes/issues.py:1028
+#: app/routes/issues.py:1030
 msgid "The proposal has been deleted."
 msgstr "Der Vorschlag wurde gelöscht."
 
-#: app/routes/issues.py:1148
+#: app/routes/issues.py:1150
 msgid "The proposal is hidden."
 msgstr "Der Vorschlag ist verborgen."
 
-#: app/routes/issues.py:1148
+#: app/routes/issues.py:1150
 msgid "The proposal is visible again."
 msgstr "Der Vorschlag ist wieder sichtbar."
 
@@ -4589,7 +4590,7 @@ msgstr "Fragestellungen dieser Veranstaltung"
 #: app/templates/forum/_proposal_status.html:15
 #: app/templates/forum/closed.html:13 app/templates/forum/closed.html:31
 #: app/templates/forum/index.html:48 app/templates/forum/thread.html:49
-#: app/templates/issues/_overview_events.html:34
+#: app/templates/issues/_overview_events.html:43
 #: app/templates/issues/index.html:57 app/templates/issues/show.html:29
 #: app/templates/moderator/beheer.html:34
 #: app/templates/moderator/dashboard.html:435
@@ -4646,13 +4647,13 @@ msgid "Planned"
 msgstr "Geplant"
 
 #: app/templates/events/index.html:34
-#: app/templates/issues/_overview_events.html:18
+#: app/templates/issues/_overview_events.html:23
 #: app/templates/issues/index.html:40
 msgid "Ongoing"
 msgstr "Laufend"
 
 #: app/templates/events/index.html:34
-#: app/templates/issues/_overview_events.html:18
+#: app/templates/issues/_overview_events.html:23
 #: app/templates/issues/index.html:40
 msgid "Finished"
 msgstr "Abgeschlossen"
@@ -4983,13 +4984,13 @@ msgid "You get a confirmation first."
 msgstr "Du bekommst zuerst eine Bestätigung."
 
 #: app/templates/events/page.html:228
-#: app/templates/issues/_overview_events.html:31
+#: app/templates/issues/_overview_events.html:36
 #: app/templates/issues/index.html:54
 msgid "submitted by"
 msgstr "eingebracht von"
 
 #: app/templates/events/page.html:229
-#: app/templates/issues/_overview_events.html:36
+#: app/templates/issues/_overview_events.html:45
 #: app/templates/issues/index.html:59 app/templates/moderator/beheer.html:53
 #, python-format
 msgid "%(num)d proposal"
@@ -4998,7 +4999,7 @@ msgstr[0] "%(num)d Vorschlag"
 msgstr[1] "%(num)d Vorschläge"
 
 #: app/templates/events/page.html:230
-#: app/templates/issues/_overview_events.html:37
+#: app/templates/issues/_overview_events.html:46
 #: app/templates/issues/index.html:60
 #, python-format
 msgid "%(num)d participant"
@@ -6490,7 +6491,7 @@ msgid "Add"
 msgstr "Hinzufügen"
 
 #: app/templates/issues/_facts_big.html:47
-#: app/templates/issues/_overview_events.html:18
+#: app/templates/issues/_overview_events.html:23
 #: app/templates/issues/_proposals_big.html:22
 #: app/templates/issues/index.html:40 app/templates/issues/proposal.html:82
 #: app/templates/moderator/dashboard.html:97
@@ -6705,7 +6706,7 @@ msgstr "%(num)s Tage"
 #. the kind of issue anyone can join (not of an event); a filter and the label
 #. above such an issue.
 #: app/templates/issues/_kind.html:24
-#: app/templates/issues/_overview_events.html:17
+#: app/templates/issues/_overview_events.html:22
 #: app/templates/moderator/beheer.html:35
 msgid "For everyone"
 msgstr "Für alle"
@@ -6763,33 +6764,39 @@ msgid "Delete this update?"
 msgstr "Diese Neuigkeit löschen?"
 
 #. heading above the list of issues in "Have your say".
-#: app/templates/issues/_overview_events.html:12
+#: app/templates/issues/_overview_events.html:17
 #: app/templates/moderator/dashboard.html:444
 msgid "All issues"
 msgstr "Alle Fragestellungen"
 
-#: app/templates/issues/_overview_events.html:13
+#: app/templates/issues/_overview_events.html:18
 #: app/templates/issues/index.html:39
 msgid "Filter issues"
 msgstr "Fragestellungen filtern"
 
 #. filter in "Have your say": the issues of events that were made public.
-#: app/templates/issues/_overview_events.html:15
+#: app/templates/issues/_overview_events.html:20
 msgid "From events"
 msgstr "Aus Veranstaltungen"
 
-#. under the list in "Have your say"; public events are those whose organiser
-#. chose "Make public".
-#: app/templates/issues/_overview_events.html:44
-msgid "Issues for everyone and issues of public events, each on its own row. Issues of events that are not public are not listed here."
-msgstr "Fragestellungen für alle und Fragestellungen öffentlicher Veranstaltungen, jede in einer eigenen Zeile. Fragestellungen von Veranstaltungen, die nicht öffentlich sind, stehen hier nicht."
+#. pill on a row in "Have your say": the issue belongs to an event that is not
+#. public; only its participants see it.
+#: app/templates/issues/_overview_events.html:40
+msgid "Only for participants"
+msgstr "Nur für Teilnehmende"
 
-#: app/templates/issues/_overview_events.html:46
+#. under the list in "Have your say", only when a row has the pill "Only for
+#. participants"; public events are those whose organiser chose "Make public".
+#: app/templates/issues/_overview_events.html:54
+msgid "Events that are not public are only visible to you as a participant."
+msgstr "Veranstaltungen, die nicht öffentlich sind, siehst du nur, wenn du daran teilnimmst."
+
+#: app/templates/issues/_overview_events.html:57
 #: app/templates/issues/index.html:67
 msgid "No issues match this filter."
 msgstr "Keine Fragestellungen für diesen Filter."
 
-#: app/templates/issues/_overview_events.html:48
+#: app/templates/issues/_overview_events.html:59
 #: app/templates/issues/index.html:69
 msgid "No issues yet. Start the first one."
 msgstr "Noch keine Fragestellungen. Starte die erste."
