@@ -94,11 +94,11 @@
     {% elif current_user.is_authenticated %}
     <div class="gu-vote__norights">
       <p class="gu-vote__noright">{{ _('You do not have voting rights yet') }}</p>
-      <p class="gu-composer__hint">{{ _('You may vote after %(n)s quality contributions: contributions that receive the quality mark.', n=vote.voter_min) }}
+      <p class="gu-composer__hint">{{ ngettext('You may vote after %(num)d quality contribution: a contribution that receives the quality mark.', 'You may vote after %(num)d quality contributions: contributions that receive the quality mark.', vote.voter_min) }}
         <a href="{{ url_for('main.spelregels') }}#kwaliteitsrichtlijnen">{{ _('Quality guidelines') }}</a></p>
     </div>
     {% else %}
-    <p class="gu-composer__hint"><a href="{{ url_for('auth.login') }}">{{ _('Log in to vote.') }}</a> {{ _('You may vote after %(n)s quality contributions: contributions that receive the quality mark.', n=vote.voter_min) }}</p>
+    <p class="gu-composer__hint"><a href="{{ url_for('auth.login') }}">{{ _('Log in to vote.') }}</a> {{ ngettext('You may vote after %(num)d quality contribution: a contribution that receives the quality mark.', 'You may vote after %(num)d quality contributions: contributions that receive the quality mark.', vote.voter_min) }}</p>
     {% endif %}
 
     <div class="gu-vote__tally">

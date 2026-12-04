@@ -95,7 +95,7 @@ def test_with_events_off_the_routes_are_404_and_the_forms_unchanged(app, make_us
 def test_new_event_form_follows_the_artboard(app, make_user, on):
     page = _page(_client(app, make_user(organise=True)), '/events/nieuw')
     page = page[page.index('<main'):]
-    marks = ['Denk mee', 'Nieuw event', 'Een event is een bijeenkomst op vaste dagen en tijden',
+    marks = ['Events', 'Nieuw event', 'Een event is een bijeenkomst op vaste dagen en tijden',
              'Naam van het event', 'Toelichting', 'Waar vindt het event plaats?', 'Op een locatie',
              'Op een locatie en online', 'Locatie', 'Dagen', 'Per dag de tijden dat het platform open is.',
              'Tijdzone', 'Nederland (Amsterdam)',
@@ -291,8 +291,11 @@ def test_order_up_and_down(app, make_user, on):
     ids = [first.id, second.id, third.id]
     client = _client(app, organiser)
     page = _page(client, f'/events/{event.code}/instellingen')
-    assert 'Vraagstukken van dit event' in page and f'aria-label="Omhoog: {first.title}"' in page
+    assert 'Vraagstukken van dit event' in page and f'aria-label="Omlaag: {first.title}"' in page
     assert f'/gesprekken/nieuw?event={event.code}' in page and 'Nieuw vraagstuk bij dit event' in page
+    # Step 1o: no Up on the first issue, no Down on the last; the buttons send move=<id>:<direction>.
+    assert f'aria-label="Omhoog: {first.title}"' not in page and f'aria-label="Omlaag: {third.title}"' not in page
+    assert f'form="orderForm" name="move" value="{second.id}:up"' in page
 
     def order():
         _db.session.expire_all()

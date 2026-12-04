@@ -164,6 +164,11 @@ def new():
     form_event = None
     if events.enabled() and request.args.get('event'):
         form_event = events.by_code(request.args.get('event'))
+        if form_event is not None and events.has_ended(form_event):   # the code itself gives access (K2)
+            # Step 1o: no new issues once the event has ended; back to the event page with a short message.
+            # TRANSLATORS: message on the event page after trying to add an issue to an event that has ended.
+            flash(gettext('This event has ended. You can no longer add new issues.'), 'error')
+            return redirect(url_for('events.page', code=form_event.code), code=303)
         if form_event is None or not events.can_add_issue(form_event, current_user):
             abort(404)
     back_args = {'event': form_event.code} if form_event is not None else {}

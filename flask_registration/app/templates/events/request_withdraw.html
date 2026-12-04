@@ -8,11 +8,8 @@
 {% block content_outer %}{% block content %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner gu-events">
-    <nav class="gu-forum__crumbs gu-issue-crumbs" aria-label="{{ _('Breadcrumb') }}">
-      <a href="{{ url_for('events.lookup') }}">{{ _('Events') }}</a>
-      <span aria-hidden="true">›</span>
-      <span aria-current="page">{{ _('Withdraw request') }}</span>
-    </nav>
+    {% from 'events/_crumbs.html' import event_crumbs with context %}
+    {{ event_crumbs(None, [(_('Withdraw request'), None)]) }}
     <header class="gu-forum__threadhead">
       {# TRANSLATORS: the question before withdrawing your request to organise events. #}
       <h1 class="gu-forum__title">{{ _('Do you want to withdraw your request?') }}</h1>

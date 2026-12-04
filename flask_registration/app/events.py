@@ -298,8 +298,8 @@ def deleted_log(limit=10):
 def can_add_issue(event, user):
     """Who may add an issue to the event: whoever manages it, or, with
     "Participants may add issues" on, anyone who may contribute. Nobody for
-    an archived event."""
-    if event is None or event.archived_at is not None:
+    an archived event, and nobody once the event has ended (step 1o)."""
+    if event is None or event.archived_at is not None or has_ended(event):
         return False
     return can_manage(event, user) or (bool(event.open_for_issues) and _contributor(user))
 
@@ -685,6 +685,14 @@ def first_start(event):
 
 def last_end(event):
     return max(day.ends_at for day in event.days) if event.days else None
+
+
+def has_ended(event, now=None):
+    """Step 1o: is the last day of the event over? The days are stored in
+    UTC, so this is the end in the time zone of the event. Without days
+    never."""
+    end = last_end(event) if event is not None else None
+    return end is not None and (now or datetime.utcnow()) > end
 
 
 def state(event, issues=None, now=None):

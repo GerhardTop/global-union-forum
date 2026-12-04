@@ -8,7 +8,7 @@ from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
 from flask_limiter import Limiter
 from flask_talisman import Talisman
-from flask_babel import Babel, gettext
+from flask_babel import Babel, gettext, lazy_gettext
 from authlib.integrations.flask_client import OAuth
 from sqlalchemy import text, inspect as sa_inspect
 
@@ -23,6 +23,11 @@ bcrypt = Bcrypt()
 login_manager = LoginManager()
 login_manager.login_view = "auth.login"
 login_manager.login_message_category = "error"
+# Step 1o: the message on the login page in the reader's language (Flask-Login's own text is English only).
+# The lazy text is made a plain string in the request (localize_callback), so the flash can go in the session.
+# TRANSLATORS: on the login page after opening a page that needs an account.
+login_manager.login_message = lazy_gettext("Please log in to access this page.")
+login_manager.localize_callback = str
 limiter = Limiter(key_func=real_client_ip, default_limits=[])
 oauth = OAuth()
 babel = Babel()

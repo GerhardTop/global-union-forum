@@ -1,0 +1,22 @@
+{#
+  Macro: events/_crumbs.html (events step 1o)
+  The breadcrumb of every event page: "Events" to /events, then the name of
+  the event to the event page (when there is an event), then the page.
+  Same markup as issues/_crumbs.html.
+  Use: {% from 'events/_crumbs.html' import event_crumbs with context %}
+       {{ event_crumbs(event, [(_('Settings'), None)]) }}
+#}
+{% macro event_crumbs(event=None, trail=(), extra_class='') %}
+{% from '_mt.html' import mt_inline with context %}
+<nav class="gu-forum__crumbs gu-issue-crumbs{% if extra_class %} {{ extra_class }}{% endif %}" aria-label="{{ _('Breadcrumb') }}">
+  <a href="{{ url_for('events.lookup') }}">{{ _('Events') }}</a>
+  {% if event %}
+  <span aria-hidden="true">›</span>
+  <a href="{{ url_for('events.page', code=event.code) }}">{{ mt_inline(event, 'name') }}</a>
+  {% endif %}
+  {% for label, url in trail %}
+  <span aria-hidden="true">›</span>
+  {% if url %}<a href="{{ url }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}
+  {% endfor %}
+</nav>
+{% endmacro %}

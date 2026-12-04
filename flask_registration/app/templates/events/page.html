@@ -41,11 +41,11 @@
         <div class="gu-eventpage__intro">
           <p class="gu-eyebrow">{{ _('Event') }}</p>
           {{ mt(event, 'name', 'h1', 'gu-eventpage__title', id='eventTitle') }}
+          {# Step 1o: one day on one line with the place; two or more days under each other, the place once below them. #}
           {% for line in when %}
-          <p class="gu-eventpage__when">{{ line }}{% if where %} <span aria-hidden="true">·</span> {{ where }}{% endif %}</p>
-          {% else %}
-          {% if where %}<p class="gu-eventpage__when">{{ where }}</p>{% endif %}
+          <p class="gu-eventpage__when">{{ line }}{% if where and when | length == 1 %} <span aria-hidden="true">·</span> {{ where }}{% endif %}</p>
           {% endfor %}
+          {% if where and when | length != 1 %}<p class="gu-eventpage__when">{{ where }}</p>{% endif %}
           {% if local_days %}
           {# Step 1h (K16): filled in by the script below in the reader's time zone, only when that gives other times; nothing is stored or sent. #}
           {# TRANSLATORS: on the event page, before the times of the event in the reader's own time zone ("At yours: Saturday 12 December 2026, 13:00 to 16:00 (time in New York)"). #}
@@ -127,7 +127,8 @@
             <p class="gu-eventpage__code">{% trans code=event.code %}Event code: <strong>{{ code }}</strong>{% endtrans %}</p>
             {# Step 1h (K17): the invitation; with JavaScript the button copies it, without it the text under "View invitation". #}
             {# TRANSLATORS: button in the organiser's strip that copies a ready invitation text. #}
-            <p class="gu-eventpage__invite"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite" hidden
+            {# Step 1o: the paragraph itself is hidden until the script shows the button, so it takes no space. #}
+            <p class="gu-eventpage__invite" id="copyInviteRow" hidden><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite"
                  {# TRANSLATORS: on the button "Copy invitation" for two seconds after copying. #}
                  data-copied="{{ _('Invitation copied') }}"><span class="gu-eventpage__ico">{{ i_copy }}</span> <span class="gu-eventpage__invitelabel">{{ _('Copy invitation') }}</span></button></p>
             <details class="gu-eventpage__invitedetails" id="inviteDetails">
@@ -326,7 +327,7 @@
     var inviteDetails = document.getElementById('inviteDetails');
     var inviteCopied = document.getElementById('inviteCopied');
     if (copyInvite && navigator.clipboard && navigator.clipboard.writeText) {
-      copyInvite.hidden = false;
+      document.getElementById('copyInviteRow').hidden = false;
       inviteDetails.hidden = true;
       var label = copyInvite.querySelector('.gu-eventpage__invitelabel');
       var original = label.textContent;
@@ -342,7 +343,11 @@
           box.textContent = inviteText.value;
           inviteCopied.appendChild(intro);
           inviteCopied.appendChild(box);
-        }, function () { copyInvite.hidden = true; inviteDetails.hidden = false; inviteDetails.open = true; });
+        }, function () {
+          document.getElementById('copyInviteRow').hidden = true;
+          inviteDetails.hidden = false;
+          inviteDetails.open = true;
+        });
       });
     }
     var copyQr = document.getElementById('copyQr');

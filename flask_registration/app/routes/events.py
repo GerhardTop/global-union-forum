@@ -191,11 +191,15 @@ def delete(code):
 def order(code):
     event = _managed_event(code)
     _require_csrf()
+    # Step 1o: the buttons in the settings send move=<issue id>:<up|down>; issue_id and direction still work.
+    raw_id, _sep, direction = (request.form.get('move') or '').partition(':')
+    if not raw_id:
+        raw_id, direction = request.form.get('issue_id'), request.form.get('direction')
     try:
-        issue_id = int(request.form.get('issue_id') or 0)
+        issue_id = int(raw_id or 0)
     except ValueError:
         abort(400)
-    if not events.move(event, issue_id, request.form.get('direction')):
+    if not events.move(event, issue_id, direction):
         abort(400)
     db.session.commit()
     return redirect(url_for('events.settings', code=event.code) + '#vraagstukken', code=303)

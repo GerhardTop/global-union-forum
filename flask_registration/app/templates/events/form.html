@@ -17,17 +17,17 @@
   the settings only after the last day or when the event is public.
 #}
 {% block content_outer %}{% block content %}
-{% from 'issues/_crumbs.html' import crumbs with context %}
+{% from 'events/_crumbs.html' import event_crumbs with context %}
 {% from '_event_days.html' import event_days with context %}
 {% from '_mt.html' import mt_inline with context %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner">
 
     {% if event %}
-    {{ crumbs(None, [(mt_inline(event, 'name'), url_for('events.settings', code=event.code)), (_('Settings'), None)]) }}
+    {{ event_crumbs(event, [(_('Settings'), None)]) }}
     {% else %}
     {# TRANSLATORS: the title of the form to make an event, also the button in "Have your say". #}
-    {{ crumbs(None, [(_('New event'), None)]) }}
+    {{ event_crumbs(None, [(_('New event'), None)]) }}
     {% endif %}
 
     <header class="gu-forum__threadhead">
@@ -129,7 +129,7 @@
 
       {# Step 1j (K19): one set of voting rules for all issues of the event; the labels, hints and bounds of the issue form. #}
       {% set rl = ' disabled aria-describedby="rulesLocked"' | safe if locked else '' %}
-      <div class="gu-newissue__section">
+      <div class="gu-newissue__section gu-eventform__rules">
         <p class="gu-newissue__sectionhead">{{ _('Voting rules') }}</p>
         {# TRANSLATORS: under the section head "Voting rules" in the event form. #}
         <p class="gu-composer__hint gu-eventform__ruleshint">{{ _('These rules and the phases apply to all issues of this event.') }}</p>
@@ -190,33 +190,17 @@
       </div>
       {% endif %}
 
-      <div class="gu-forum__newactions">
-        {# Step 1j: back to the event page from the settings, to the page Events from "New event". #}
-        <a href="{{ url_for('events.page', code=event.code) if event else url_for('events.lookup') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
-        <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
-          {# TRANSLATORS: the button under the form "New event" (Save in the settings). #}
-          {% if event %}{{ _('Save') }}{% else %}
-          {# TRANSLATORS: the button under the form "New event". #}
-          {{ _('Create event') }}{% endif %} <span class="gu-arrow"></span>
-        </button>
-      </div>
-    </form>
-    {% if event and can_share and visibility %}
-    <form method="POST" action="{{ url_for('events.share', code=event.code) }}" id="shareForm" hidden>
-      {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-      <input type="hidden" name="back" value="settings">
-    </form>
-    {% endif %}
-
-    {% if event %}
-    <section class="gu-forum__newform gu-newissue" id="vraagstukken" aria-labelledby="eventIssuesHead">
-      <div class="gu-newissue__section">
+      {% if event and rows | length >= 2 %}
+      {# Step 1o: the order of the issues is part of the form, above Cancel and Save, and only with two or more
+         issues. The buttons belong to the form orderForm below (no form inside a form); no Up on the first
+         issue and no Down on the last. #}
+      <div class="gu-newissue__section" id="vraagstukken">
         {# TRANSLATORS: section head in the event settings: the issues of this event, in their order. #}
         <h2 class="gu-newissue__sectionhead" id="eventIssuesHead">{{ _('Issues of this event') }}</h2>
-        {% if rows %}
         <ol class="gu-eventform__issues">
           {% for issue in rows %}
           {% set title = content_i18n.text_for(issue, 'title', lang) or issue.title %}
+          {% set is_first, is_last = loop.first, loop.last %}
           <li class="gu-eventform__issue">
             <span class="gu-eventform__pos">{{ loop.index }}</span>
             <span class="gu-eventform__issuebody">
@@ -232,29 +216,42 @@
               {% set up_aria = _('Move up: %(title)s', title=title) %}
               {# TRANSLATORS: label for screen readers of the button Down; %(title)s is the issue. #}
               {% set down_aria = _('Move down: %(title)s', title=title) %}
-              {% for direction, label, aria in [('up', up, up_aria), ('down', down, down_aria)] %}
-              <form method="POST" action="{{ url_for('events.order', code=event.code) }}">
-                {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-                <input type="hidden" name="issue_id" value="{{ issue.id }}">
-                <input type="hidden" name="direction" value="{{ direction }}">
-                <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm" aria-label="{{ aria }}">{{ label }}</button>
-              </form>
-              {% endfor %}
+              {% if not is_first %}<button type="submit" form="orderForm" name="move" value="{{ issue.id }}:up" class="gu-btn gu-btn--ghost gu-btn--sm" aria-label="{{ up_aria }}">{{ up }}</button>{% endif %}
+              {% if not is_last %}<button type="submit" form="orderForm" name="move" value="{{ issue.id }}:down" class="gu-btn gu-btn--ghost gu-btn--sm" aria-label="{{ down_aria }}">{{ down }}</button>{% endif %}
             </span>
           </li>
           {% endfor %}
         </ol>
-        {% else %}
-        {# TRANSLATORS: in the event settings, when the event has no issues. #}
-        <p class="gu-composer__hint">{{ _('This event has no issues yet.') }}</p>
-        {% endif %}
         {% if add_issue %}
         {# TRANSLATORS: button in the event settings: a new issue that belongs to this event. #}
         <p><a href="{{ url_for('issues.new', event=event.code) }}" class="gu-btn gu-btn--primary gu-btn--sm"><span aria-hidden="true">+</span> {{ _('New issue for this event') }}</a></p>
         {% endif %}
       </div>
-    </section>
+      {% endif %}
+
+      <div class="gu-forum__newactions">
+        {# Step 1j: back to the event page from the settings, to the page Events from "New event". #}
+        <a href="{{ url_for('events.page', code=event.code) if event else url_for('events.lookup') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
+          {# TRANSLATORS: the button under the form "New event" (Save in the settings). #}
+          {% if event %}{{ _('Save') }}{% else %}
+          {# TRANSLATORS: the button under the form "New event". #}
+          {{ _('Create event') }}{% endif %} <span class="gu-arrow"></span>
+        </button>
+      </div>
+    </form>
+    {% if event and rows | length >= 2 %}
+    <form method="POST" action="{{ url_for('events.order', code=event.code) }}" id="orderForm" hidden>
+      {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+    </form>
     {% endif %}
+    {% if event and can_share and visibility %}
+    <form method="POST" action="{{ url_for('events.share', code=event.code) }}" id="shareForm" hidden>
+      {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+      <input type="hidden" name="back" value="settings">
+    </form>
+    {% endif %}
+
 
     {% if event and can_delete %}
     {# Step 1m (K21, docs/design/event-verwijderen.html A): only for whoever may delete the event. #}

@@ -369,10 +369,12 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
     event.days[0].ends_at = datetime.utcnow() - timedelta(days=2)
     issue = _issue_in(event, organiser, title=f'Q{uuid.uuid4().hex[:6]}')
     db.session.commit()
+    # Step 1o: no issue form for an event that has ended, so the form of an event still to come.
+    coming = _event(organiser, name=f'E{uuid.uuid4().hex[:6]}')
     content = _content(db)
     client = _client(app, organiser, lang)
     pages = ['/events/nieuw', f'/{event.code}', f'/events/{event.code}/instellingen', f'/events/{event.code}/nieuwe-link',
-             '/gesprekken', f'/gesprekken/nieuw?event={event.code}', f'/vraagstuk/{issue.id}']
+             '/gesprekken', f'/gesprekken/nieuw?event={coming.code}', f'/vraagstuk/{issue.id}']
     found = {}
     for path in pages:
         resp = _req(client, 'GET', path)

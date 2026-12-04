@@ -118,7 +118,9 @@ def test_the_css_of_events_step_1h_is_logical():
                      # Step 1m (K21): the section "Delete event" and the log of deleted events.
                      '.gu-eventdel', '.gu-events__log', '.gu-events__loglist', '.gu-events__logtime',
                      # Step 1n (K22): the pill in Have your say, the button in Your events.
-                     '.gu-issuelist__private', '.gu-yourevents__item', '.gu-yourevents__go'):
+                     '.gu-issuelist__private', '.gu-yourevents__item', '.gu-yourevents__go',
+                     # Step 1o (K23): room in Voting rules, the strip of the organiser.
+                     '.gu-eventform__rules', '.gu-eventpage__invitecopied'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

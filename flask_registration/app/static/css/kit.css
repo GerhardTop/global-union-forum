@@ -3813,7 +3813,9 @@ select[size="0"]:not([multiple]) {
 
 /* ── Polijstronde P5: voorstel doen en voorstel-detail ─────────────────── */
 .gu-newproposal__issue { margin-top: 4px; }
-.gu-newproposal__issuelabel { margin: 0 0 2px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gu-fg-3); }
+/* Step 1o: on "Make a new proposal" the title sits under the label, without the pull up of the facts page. */
+.gu-newproposal__issue .gu-factspage__question { margin: 0; }
+.gu-newproposal__issuelabel { margin: 0 0 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gu-fg-3); }
 .gu-newproposal__threshold { margin-top: 10px; }
 /* Polijstronde P6: vijf fasen moeten ook op een smal scherm passen. */
 .gu-phasebar .gu-proposal-steps__title { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
@@ -5020,7 +5022,10 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__emptytitle { font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
 /* Step 1h (K17): the invitation in the organiser's strip. */
 .gu-eventpage__invite { margin: 0; }
-.gu-eventpage__invite .gu-btn[hidden] { display: none; }
+.gu-eventpage__invite[hidden] { display: none; }
+/* Step 1o: the status region of "Copy invitation" stays in the page (it is read out when filled) but takes no
+   place in the column, and so no gap, as long as it is empty. */
+.gu-eventpage__invitecopied:empty { position: absolute; }
 .gu-eventpage__invite .gu-btn { gap: 6px; }
 .gu-eventpage__invitedetails summary { cursor: pointer; font-size: .875rem; color: var(--gu-link); }
 .gu-eventpage__invitedetails[open] summary { margin-block-end: 8px; }
@@ -5048,7 +5053,12 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__followform { margin: 0; display: inline-flex; }
 .gu-eventpage__follow { gap: 6px; }
 .gu-eventpage__follow[aria-pressed="true"] { border-color: var(--gu-action); color: var(--gu-action-hover); }
-.gu-eventform__ruleshint { margin: 0 0 6px; }
+.gu-eventform__ruleshint { margin: 0 0 16px; }
+/* Step 1o: the same room in the block Voting rules as in the other blocks: between the fields, the two
+   checkboxes and the line "Fixed since voting began". */
+.gu-eventform__rules > .gu-join__check { margin-block-end: 12px; }
+.gu-eventform__rules > .gu-join__check:last-child { margin-block-end: 0; }
+.gu-eventform__rules > .gu-eventform__locked { margin-block-start: 4px; }
 .gu-cockpit__eventphase { margin: 8px 0 0; font-size: .875rem; color: var(--gu-fg-2); }
 @media (max-width: 559px) {
   .gu-eventpage__card { padding: 20px; }

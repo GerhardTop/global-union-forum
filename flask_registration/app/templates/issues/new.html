@@ -279,7 +279,12 @@
       return row;
     }
     addFact.hidden = factRows().length >= Number(facts.dataset.max);
-    addFact.addEventListener('click', function () { addFactRow().querySelector('textarea').focus(); dirty = true; });
+    // Step 1o: the focus goes to the title of the new fact (its first field), not to the text.
+    addFact.addEventListener('click', function () {
+      var row = addFactRow();
+      (row.querySelector('input[name$="title"]') || row.querySelector('textarea')).focus();
+      dirty = true;
+    });
 
     // Het ingevulde formulier bewaren in de browser, zodat je terugkomt waar
     // je was; weg na het versturen. Na een serverfout geldt de serverstand.
