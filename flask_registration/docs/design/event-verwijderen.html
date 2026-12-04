@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (artboard "1g. Een event verwijderen" op het canvas
+  "Events, eventpagina met de balk en Iedereen mag stemmen"). Statisch; geen
+  app-code. VOORBEELDDATA. Spec: docs/events.md (K21). Gebouwd met de echte
+  klassen van kit.css (gu-del, zoals issues/verwijderen.html); nieuw is
+  gu-eventdel.
+  - A: onderaan de eventinstellingen, alleen voor wie mag verwijderen.
+  - B: de bevestiging: wat er verdwijnt, de waarschuwing en de naam
+    overtypen. Het label is "Organisator" of "Beheerder".
+-->
+<head>
+<meta charset="utf-8">
+<title>Een event verwijderen</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+.ab-page{margin:0 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}
+.gu-eventdel{display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:1px solid #f1c4c4;border-radius:10px;background:#fff}
+.gu-eventdel h2{margin:0;font-size:16px;font-weight:600;color:#1a1a1a}
+.gu-eventdel p{margin:0;font-size:14px;color:#3f4753;line-height:1.5}
+.gu-eventdel .gu-btn{align-self:flex-start;margin-top:4px}
+</style>
+</head>
+<body>
+<div style="width:1000px;box-sizing:border-box;padding-bottom:24px;font-family:Inter,system-ui,sans-serif">
+<p class="ab-label">A. Onderaan de instellingen van het event (organisator tot Publiek maken; daarna alleen een beheerder)</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding:24px 0 32px"><div class="gu-forum__inner">
+<div class="gu-forum__newactions" style="margin-bottom:28px"><a href="#event" class="gu-btn gu-btn--ghost">Annuleren</a><button type="button" class="gu-btn gu-btn--primary gu-btn--lg">Opslaan <span class="gu-arrow"></span></button></div>
+<section class="gu-eventdel" aria-labelledby="delH">
+<h2 id="delH">Event verwijderen</h2>
+<p>Het event verdwijnt met alle vraagstukken, voorstellen en stemmen. Je krijgt eerst te zien wat er verdwijnt.</p>
+<a href="#bevestig" class="gu-btn gu-del__btn">Event verwijderen</a>
+</section>
+</div></div></div>
+<p class="ab-label">B. De bevestiging (zoals bij een vraagstuk: de naam overtypen)</p>
+<div class="ab-page" style="background:#fff"><div class="gu-mod gu-del"><div class="gu-mod__wrap">
+<nav class="gu-modrev__crumbs gu-del__crumbs" aria-label="Kruimelpad"><a href="#events"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> Events</a><span class="gu-modrev__sep">/</span><a href="#event">Global Union Avond Groningen</a><span class="gu-modrev__sep">/</span><span>Verwijderen</span></nav>
+<section class="gu-del__card" aria-labelledby="delTitle">
+<div class="gu-del__top"><span class="gu-del__chip" aria-hidden="true"><svg viewBox="0 0 16 16" width="20" height="20"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.8 6.5v4.5M9.2 6.5v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gu-pill gu-del__admin">Organisator</span></div>
+<h1 class="gu-del__title" id="delTitle">Event definitief verwijderen</h1>
+<p class="gu-del__sub">Je staat op het punt <strong>"Global Union Avond Groningen"</strong> te verwijderen, met alles wat erbij hoort.</p>
+<p class="gu-eyebrow gu-del__eyebrow">Wat er verdwijnt</p>
+<ul class="gu-del__list"><li class="gu-del__row"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h8v10H4z M6 6h4 M6 8.5h4" /></svg><span><b>3</b> vraagstukken</span></li><li class="gu-del__row"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h8v10H4z M6 6h4 M6 8.5h4" /></svg><span><b>12</b> voorstellen</span></li><li class="gu-del__row"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v.5 M8 6v6 M5.5 13.5h5" /><circle cx="8" cy="4" r=".6" /></svg><span><b>7</b> feiten</span></li><li class="gu-del__row"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" /></svg><span><b>24</b> berichten in de discussie</span></li><li class="gu-del__row"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h10v10H3z M5.5 8l1.8 1.8L10.5 6" /></svg><span><b>40</b> stemmen</span></li></ul>
+<div class="gu-del__warn" role="note"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l6.5 11.5h-13z M8 6.5v3.2 M8 11.6v.1"/></svg><p><strong>Dit kun je niet terugdraaien.</strong> Ook de bijdragen van andere deelnemers verdwijnen.</p></div>
+<form class="gu-del__form" action="#">
+<label class="gu-del__field" for="confirmTitle"><span>Typ de naam van het event om te bevestigen: <strong>Global Union Avond Groningen</strong></span></label>
+<input type="text" id="confirmTitle" class="gu-input" autocomplete="off">
+<div class="gu-del__actions"><a class="gu-btn gu-btn--ghost" href="#instellingen">Annuleren</a><button type="button" class="gu-btn gu-del__btn">Definitief verwijderen</button></div>
+<p class="gu-del__hint">De knop wordt pas actief als de naam exact klopt.</p>
+</form>
+</section>
+</div></div></div>
+</div>
+</body>
+</html>

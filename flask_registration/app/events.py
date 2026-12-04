@@ -156,20 +156,29 @@ def attach_all_legacy():
 def delete_empty(event_ids):
     """Delete the events among `event_ids` that no issue belongs to any more,
     with their days and translations (a bulk delete). Does not commit."""
-    from app import content_i18n
-    from app.models import Event, EventDay, Issue
+    from app.models import Issue
     event_ids = {i for i in event_ids if i is not None}
     if not event_ids:
         return
     used = {i for (i,) in db.session.query(Issue.event_id).filter(Issue.event_id.in_(event_ids))}
-    empty = list(event_ids - used)
-    if not empty:
+    _remove(list(event_ids - used))
+
+
+def _remove(event_ids):
+    """The events themselves with their days, followers, translations and the
+    notifications about them (event_key event:<id>:...). Their issues must be
+    gone already. A bulk delete; does not commit."""
+    from app import content_i18n
+    from app.models import Event, EventDay, EventFollow, Notification
+    if not event_ids:
         return
-    EventDay.query.filter(EventDay.event_id.in_(empty)).delete(synchronize_session=False)
-    from app.models import EventFollow
-    EventFollow.query.filter(EventFollow.event_id.in_(empty)).delete(synchronize_session=False)
-    content_i18n.delete_for('events', empty)
-    Event.query.filter(Event.id.in_(empty)).delete(synchronize_session=False)
+    EventDay.query.filter(EventDay.event_id.in_(event_ids)).delete(synchronize_session=False)
+    EventFollow.query.filter(EventFollow.event_id.in_(event_ids)).delete(synchronize_session=False)
+    for event_id in event_ids:
+        Notification.query.filter(Notification.event_key.like(f'event:{event_id}:%')) \
+            .delete(synchronize_session=False)
+    content_i18n.delete_for('events', event_ids)
+    Event.query.filter(Event.id.in_(event_ids)).delete(synchronize_session=False)
 
 
 # ── Rights (step 1c, K4) ─────────────────────────────────────────────────
@@ -202,6 +211,88 @@ def can_manage(event, user):
     if event is None or not _active(user):
         return False
     return event.created_by_id == user.id or user.can_moderate()
+
+
+def can_delete(event, user, senior_setting=None):
+    """Events step 1m (K21): the organiser until the event is made public;
+    after that an admin, and a senior moderator when the setting "senior
+    moderator may also delete issues" is on (senior_setting: that setting,
+    read once for a list). An archived event: only an admin. A moderator
+    without senior: never."""
+    from app import issues
+    if event is None or not _active(user) or getattr(user, 'is_suspended', False):
+        return False
+    if user.is_admin:
+        return True
+    if event.archived_at is not None:
+        return False
+    if event.created_by_id == user.id and event.shared_at is None:
+        return True
+    if user.is_senior_moderator:
+        if senior_setting is None:
+            senior_setting = issues.delete_setting('delete.senior_can_delete_issues')
+        return bool(senior_setting)
+    return False
+
+
+def delete_role(event, user):
+    """Which right the deleting uses, for the label: 'organiser', 'admin' or 'senior'."""
+    if event.created_by_id == user.id and event.shared_at is None and event.archived_at is None:
+        return 'organiser'
+    return 'admin' if user.is_admin else 'senior'
+
+
+def delete_counts(event):
+    """What delete(event) removes, for the confirmation: [(key, count)] in
+    display order, in a fixed number of queries. Read-only."""
+    from app.models import (FACT_KIND, EventFollow, Issue, IssueFollow, IssueProposal, IssueProposalVote,
+                            Post)
+    rows = db.session.query(Issue.id, Issue.thread_id).filter(Issue.event_id == event.id).all()
+    issue_ids = [i for i, _t in rows]
+    thread_ids = [t for _i, t in rows if t is not None]
+    proposals = votes = facts = messages = issue_followers = 0
+    if issue_ids:
+        proposals = db.session.query(db.func.count(IssueProposal.id)) \
+            .filter(IssueProposal.issue_id.in_(issue_ids)).scalar()
+        votes = db.session.query(db.func.count(IssueProposalVote.id)) \
+            .join(IssueProposal, IssueProposalVote.proposal_id == IssueProposal.id) \
+            .filter(IssueProposal.issue_id.in_(issue_ids)).scalar()
+        issue_followers = db.session.query(db.func.count(IssueFollow.id)) \
+            .filter(IssueFollow.issue_id.in_(issue_ids)).scalar()
+    if thread_ids:
+        is_fact = db.case((Post.kind == FACT_KIND, 1), else_=0)
+        total, facts = db.session.query(db.func.count(Post.id), db.func.coalesce(db.func.sum(is_fact), 0)) \
+            .filter(Post.thread_id.in_(thread_ids)).one()
+        messages = total - facts
+    followers = issue_followers + db.session.query(db.func.count(EventFollow.id)) \
+        .filter(EventFollow.event_id == event.id).scalar()
+    return [('issues', len(issue_ids)), ('proposals', proposals), ('facts', facts), ('messages', messages),
+            ('votes', votes), ('followers', followers)]
+
+
+def delete(event, user):
+    """Events step 1m (K21): delete the event with all its issues and
+    everything attached to them (issues.purge for each, so it never differs
+    from deleting one issue), then the event with its days, followers,
+    translations and notifications. One transaction: commits once at the
+    end, after the log row (which stays, without the content)."""
+    from app import issues
+    from app.models import Issue
+    event_id, name = event.id, event.name
+    issue_ids = [i for (i,) in db.session.query(Issue.id).filter(Issue.event_id == event_id)]
+    for issue_id in issue_ids:
+        issues.purge(db.session.get(Issue, issue_id), commit=False)
+    _remove([event_id])
+    issues.log_action(user, 'delete_event', 'event', event_id, name, amount=len(issue_ids))
+    db.session.commit()
+    return len(issue_ids)
+
+
+def deleted_log(limit=10):
+    """The latest deleted events (the log rows), newest first."""
+    from app.models import ModerationAction
+    return (ModerationAction.query.filter_by(action='delete_event')
+            .order_by(ModerationAction.created_at.desc(), ModerationAction.id.desc()).limit(limit).all())
 
 
 def can_add_issue(event, user):

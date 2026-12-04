@@ -332,6 +332,49 @@ def pages_1j(app, make_user, lang):
             (org, f'/events/{voting.code}/volgende-fase')]
 
 
+def pages_1m(app, make_user, lang):
+    """Events step 1m: (client, path) of the settings with the section
+    "Delete event", the confirmation (also with the error at the field), and
+    /moderator/events with the links and the log, as an admin."""
+    from tests.test_events_manage import _event, _issue_in
+    organiser, admin = make_user(organise=True), make_user(admin=True)
+    event = _event(organiser)
+    _issue_in(event, organiser)
+    gone = _event(organiser)
+    org = _client(app, organiser, lang)
+    _req(org, 'POST', f'/events/{gone.code}/verwijderen', data={'confirm_name': gone.name})
+    wrong = _client(app, organiser, lang)
+    _req(wrong, 'POST', f'/events/{event.code}/verwijderen', data={'confirm_name': 'x'})
+    return [(org, f'/events/{event.code}/instellingen'), (org, f'/events/{event.code}/verwijderen'),
+            (wrong, f'/events/{event.code}/verwijderen'), (_client(app, admin, lang), '/moderator/events')]
+
+
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_pages_of_events_step_1m(app, db, make_user, monkeypatch, lang):
+    """Events step 1m: the section with an h2, the confirmation with an h1,
+    the warning with role note, the error at the field (aria-invalid and
+    aria-describedby), the log with a heading."""
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    found = {}
+    for n, (client, path) in enumerate(pages_1m(app, make_user, lang)):
+        resp = _req(client, 'GET', path)
+        assert resp.status_code == 200, (lang, path, resp.status_code)
+        page = resp.get_data(as_text=True)
+        if n == 0:
+            assert '<h2 id="eventDelHead">' in page.split('class="gu-eventdel"')[1]
+        if n in (1, 2):
+            assert re.findall(r'<(h[1-6])\b', page[page.index('<main'):])[:1] == ['h1']
+            assert 'class="gu-del__warn" role="note"' in page
+        if n == 2:
+            field = page.split('name="confirm_name"')[1].split('>')[0]
+            assert 'aria-invalid="true" aria-describedby="confirmNameError"' in field and 'id="confirmNameError"' in page
+        if n == 3:
+            assert 'id="eventsLogHead"' in page
+        for problem in problems(page):
+            found.setdefault(f'{n} {path}', []).append(problem)
+    assert found == {}, _report(found)
+
+
 @pytest.mark.parametrize('lang', ['nl', 'en'])
 def test_the_pages_of_events_step_1j(app, db, make_user, monkeypatch, lang):
     """Events step 1j: the card "Phase of the event" (an h2, the bar with

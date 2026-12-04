@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Delete') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+
+{#
+  Events step 1m (K21, docs/design/event-verwijderen.html B): delete an
+  event with all its issues. The classes and the script of
+  issues/verwijderen.html: what will be removed, the warning, the name typed
+  over. The server checks confirm_name against the name in the language of
+  the original; the script only keeps the button disabled until it matches
+  (without JavaScript the server checks). Context: event, counts, role
+  ('organiser', 'admin', 'senior'), errors, form_data, back_url.
+#}
+{% block content_outer %}{% block content %}
+{% from '_mt.html' import mt_inline with context %}
+{% set shown = content_i18n.text_for(event, 'name', lang) or event.name %}
+{% set icons = {
+  'issues': '<path d="M4 3h8v10H4z M6 6h4 M6 8.5h4" />',
+  'proposals': '<path d="M4 3h8v10H4z M6 6h4 M6 8.5h4" />',
+  'messages': '<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" />',
+  'facts': '<path d="M8 2.5v.5 M8 6v6 M5.5 13.5h5" /><circle cx="8" cy="4" r=".6" />',
+  'followers': '<path d="M4.5 7a3.5 3.5 0 0 1 7 0c0 3.5 1.5 4.5 1.5 4.5H3s1.5-1 1.5-4.5 M7 13.5h2" />',
+  'votes': '<path d="M3 3h10v10H3z M5.5 8l1.8 1.8L10.5 6" />',
+} %}
+{% set err = errors.get('confirm_name') %}
+<div class="gu-mod gu-del" lang="{{ lang }}">
+  <div class="gu-mod__wrap">
+
+    <nav class="gu-modrev__crumbs gu-del__crumbs" aria-label="{{ _('Breadcrumb') }}">
+      <a href="{{ url_for('events.lookup') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> {{ _('Events') }}</a>
+      <span class="gu-modrev__sep">/</span>
+      <a href="{{ url_for('events.page', code=event.code) }}">{{ mt_inline(event, 'name') }}</a>
+      <span class="gu-modrev__sep">/</span>
+      <span>{{ _('Delete') }}</span>
+    </nav>
+
+    <section class="gu-del__card" aria-labelledby="delTitle">
+      <div class="gu-del__top">
+        <span class="gu-del__chip" aria-hidden="true"><svg viewBox="0 0 16 16" width="20" height="20"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4M6.8 6.5v4.5M9.2 6.5v4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        {# TRANSLATORS: label on the confirmation to delete an event: who deletes it ("Organiser", "Administrator" or "Senior moderator"). #}
+        <span class="gu-pill gu-del__admin">{% if role == 'organiser' %}{{ _('Organiser') }}{% elif role == 'admin' %}{{ pgettext('delete role', 'Administrator') }}{% else %}{{ _('Senior moderator') }}{% endif %}</span>
+      </div>
+      {# TRANSLATORS: title of the confirmation to delete an event with all its issues. #}
+      <h1 class="gu-del__title" id="delTitle">{{ _('Permanently delete event') }}</h1>
+      {% set what_lang = lang if shown != event.name else (event.lang or lang) %}
+      <p class="gu-del__sub">{% trans what_lang=what_lang, what=shown %}You are about to delete <strong lang="{{ what_lang }}">"{{ what }}"</strong>, with everything attached to it.{% endtrans %}</p>
+
+      <p class="gu-eyebrow gu-del__eyebrow">{{ _('What will be removed') }}</p>
+      <ul class="gu-del__list">
+        {% for key, n in counts %}
+        {% set label = {
+          'issues': npgettext('delete count', 'issue', 'issues', n),
+          'proposals': npgettext('delete count', 'proposal', 'proposals', n),
+          'messages': npgettext('delete count', 'message in the discussion', 'messages in the discussion', n),
+          'facts': npgettext('delete count', 'fact', 'facts', n),
+          'followers': npgettext('delete count', 'follower is detached', 'followers are detached', n),
+          'votes': npgettext('delete count', 'vote', 'votes', n),
+        }[key] %}
+        <li class="gu-del__row" data-count="{{ key }}">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{{ icons[key] | safe }}</svg>
+          <span><b>{{ n }}</b> {{ label }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="gu-del__warn" role="note">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l6.5 11.5h-13z M8 6.5v3.2 M8 11.6v.1"/></svg>
+        {# TRANSLATORS: the warning on the confirmation to delete an event; the contributions of other participants go too. #}
+        <p>{% trans %}<strong>This cannot be undone.</strong> The contributions of other participants are deleted too.{% endtrans %}</p>
+      </div>
+
+      <form method="POST" action="{{ url_for('events.delete', code=event.code) }}" class="gu-del__form" data-confirm-form novalidate>
+        {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+        <input type="hidden" name="next" value="{{ back_url }}">
+        <label class="gu-del__field" for="confirmTitle">
+          {# TRANSLATORS: label of the field on the confirmation to delete an event; the name to type follows (in the language it was written in). #}
+          <span>{{ _('Type the name of the event to confirm:') }} <strong lang="{{ event.lang or lang }}">{{ event.name }}</strong></span>
+        </label>
+        <input type="text" id="confirmTitle" name="confirm_name" class="gu-input{% if err %} gu-input--error{% endif %}" autocomplete="off" required
+               data-expected="{{ (event.name or '')|trim }}" value="{{ form_data.get('confirm_name', '') }}"
+               {% if err %}aria-invalid="true" aria-describedby="confirmNameError"{% endif %}>
+        {# TRANSLATORS: error under the field when the typed name of the event does not match. #}
+        {% if err %}<p class="gu-join__formError" id="confirmNameError">{{ _('Type the exact name of the event to confirm.') }}</p>{% endif %}
+        <div class="gu-del__actions">
+          <a class="gu-btn gu-btn--ghost" href="{{ back_url }}">{{ _('Cancel') }}</a>
+          <button type="submit" class="gu-btn gu-del__btn" data-confirm-button>{{ _('Delete permanently') }}</button>
+        </div>
+        {# TRANSLATORS: under the button on the confirmation to delete an event. #}
+        <p class="gu-del__hint">{{ _('The button only becomes active when the name matches exactly.') }}</p>
+      </form>
+    </section>
+
+  </div>
+</div>
+<script nonce="{{ csp_nonce() }}">
+(function () {
+  var form = document.querySelector('[data-confirm-form]');
+  if (!form) return;
+  var input = form.querySelector('input[name="confirm_name"]');
+  var button = form.querySelector('[data-confirm-button]');
+  var expected = input.getAttribute('data-expected');
+  function sync() { button.disabled = input.value.trim() !== expected; }
+  input.addEventListener('input', sync);
+  sync();
+})();
+</script>
+{% endblock %}{% endblock %}

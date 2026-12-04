@@ -584,7 +584,7 @@ def can_delete_proposal(user, proposal):
     return False
 
 
-def log_action(actor, action, target_type, target_id, snapshot=None, issue_id=None):
+def log_action(actor, action, target_type, target_id, snapshot=None, issue_id=None, amount=None):
     """Write one audit row (ModerationAction). Does not commit."""
     from app.models import MODERATION_ACTIONS, ModerationAction
     if action not in MODERATION_ACTIONS:
@@ -592,7 +592,8 @@ def log_action(actor, action, target_type, target_id, snapshot=None, issue_id=No
     if issue_id is None and target_type == 'issue':
         issue_id = target_id
     row = ModerationAction(actor_id=getattr(actor, 'id', None), action=action, target_type=target_type,
-                           target_id=target_id, issue_id=issue_id, snapshot=(snapshot or '')[:300] or None)
+                           target_id=target_id, issue_id=issue_id, snapshot=(snapshot or '')[:300] or None,
+                           amount=amount)
     db.session.add(row)
     return row
 
@@ -708,11 +709,13 @@ def purge_proposal_counts(proposal):
             ('reports', ProposalReport.query.filter_by(proposal_id=pid).count())]
 
 
-def purge(issue):
+def purge(issue, commit=True):
     """Verwijder een heel vraagstuk definitief: de discussie (het gesprek en de
     bijdragen, reacties op voorstellen inbegrepen), alle voorstellen met hun
     versies, steun, stemmen, feitkoppelingen en meldingen, het oude voorstel dat
-    dit gesprek deelt, de volgers en de eventdagen. Onomkeerbaar. Commit zelf.
+    dit gesprek deelt, de volgers en de eventdagen. Onomkeerbaar. Commit zelf,
+    behalve met commit=False (events.delete: alle vraagstukken van een event in
+    één transactie).
 
     Dezelfde foreign-key-volgorde als de demo-reset (demo_voorbeeld._remove_issue
     roept deze functie aan), zodat beide niet uit elkaar groeien."""
@@ -767,7 +770,8 @@ def purge(issue):
     if thread_id:
         content_i18n.delete_for('threads', [thread_id])   # a bulk delete passes the ORM cleanup
         Thread.query.filter_by(id=thread_id).delete(synchronize_session=False)
-    db.session.commit()
+    if commit:
+        db.session.commit()
 
 
 def purge_proposal(proposal):

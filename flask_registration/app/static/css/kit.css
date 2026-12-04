@@ -3410,6 +3410,19 @@ select[size="0"]:not([multiple]) {
   color: #dc2626;
 }
 
+/* ── Events step 1m (K21, docs/design/event-verwijderen.html A): the section
+   "Delete event" at the bottom of the event settings. Logical properties. */
+.gu-eventdel { display: flex; flex-direction: column; gap: 8px; margin-block-start: 28px; padding: 18px 20px;
+  border: 1px solid #f1c4c4; border-radius: 10px; background: #fff; }
+.gu-eventdel h2 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
+.gu-eventdel p { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--gu-fg-2); }
+.gu-eventdel .gu-btn { align-self: flex-start; margin-block-start: 4px; }
+
+/* Step 1m: the log of deleted events on /moderator/events. */
+.gu-events__log { margin-block-start: 20px; }
+.gu-events__loglist { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .875rem; color: var(--gu-fg-2); }
+.gu-events__logtime { margin-inline-start: 6px; color: var(--gu-fg-3); }
+
 /* ── Inline warning (events step 1k, docs/design/event-fase-bevestig.html) ──
    Before an irreversible step: not colour alone (a triangle icon and the text). */
 .gu-alert--warn {

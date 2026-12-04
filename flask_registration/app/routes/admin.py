@@ -878,8 +878,17 @@ def moderator_events():
     """All events, newest first: name, organiser, first day, shared,
     number of issues, archived, with a link to each. A fixed number of queries."""
     _events_moderator()
-    from app import events
-    return render_template('moderator/events.html', rows=events.all_events())
+    from app import events, issues
+    from app.models import time_ago
+    rows = events.all_events()
+    # Step 1m (K21): the link "Delete" per event only for whoever may; the setting read once.
+    senior = issues.delete_setting('delete.senior_can_delete_issues') if current_user.is_senior_moderator else False
+    deletable = {ev.id for ev, _first, _n in rows if events.can_delete(ev, current_user, senior_setting=senior)}
+    log = events.deleted_log()
+    ids = {a.actor_id for a in log if a.actor_id}
+    people = {u.id: u for u in User.query.filter(User.id.in_(ids))} if ids else {}
+    return render_template('moderator/events.html', rows=rows, deletable=deletable, log=log, people=people,
+                           ago=time_ago)
 
 
 @admin_bp.route('/moderator/gebruiker/<int:user_id>/organiseren', methods=['POST'])

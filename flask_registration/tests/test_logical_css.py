@@ -114,7 +114,9 @@ def test_the_css_of_events_step_1h_is_logical():
                      '.gu-eventfase', '.gu-eventfase__head', '.gu-eventfase__move', '.gu-eventstate',
                      '.gu-eventpage__followform', '.gu-eventform__ruleshint', '.gu-cockpit__eventphase',
                      # Step 1k: the warning before an irreversible step.
-                     '.gu-alert--warn'):
+                     '.gu-alert--warn',
+                     # Step 1m (K21): the section "Delete event" and the log of deleted events.
+                     '.gu-eventdel', '.gu-events__log', '.gu-events__loglist', '.gu-events__logtime'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

@@ -256,6 +256,17 @@
     </section>
     {% endif %}
 
+    {% if event and can_delete %}
+    {# Step 1m (K21, docs/design/event-verwijderen.html A): only for whoever may delete the event. #}
+    <section class="gu-eventdel" aria-labelledby="eventDelHead">
+      {# TRANSLATORS: heading of the section at the bottom of the event settings, and its button. #}
+      <h2 id="eventDelHead">{{ _('Delete event') }}</h2>
+      {# TRANSLATORS: in the section "Delete event" at the bottom of the event settings. #}
+      <p>{{ _('The event disappears with all its issues, proposals and votes. You first see what will be removed.') }}</p>
+      <a href="{{ url_for('events.delete', code=event.code, next=url_for('events.settings', code=event.code)) }}" class="gu-btn gu-del__btn">{{ _('Delete event') }}</a>
+    </section>
+    {% endif %}
+
   </div>
 </div>
 {% endblock %}

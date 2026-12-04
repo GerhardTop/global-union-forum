@@ -1236,6 +1236,8 @@ MODERATION_ACTIONS = ('hide', 'unhide', 'delete_proposal', 'delete_issue', 'dele
                       'share_event', 'unshare_event', 'event_new_link',
                       # Events step 1j (K19): all issues of the event to the next phase.
                       'event_next_phase',
+                      # Events step 1m (K21): an event deleted with its issues (target_type 'event').
+                      'delete_event',
                       # Events step 1g (K14): the right to organise events (target_type 'user').
                       'grant_organise', 'revoke_organise', 'allow_request', 'reject_request')
 
@@ -1255,6 +1257,8 @@ class ModerationAction(db.Model):
     # actions on proposals that are gone. No foreign key: the issue may be gone too.
     issue_id    = db.Column(db.Integer, nullable=True, index=True)
     snapshot    = db.Column(db.String(300), nullable=True)        # title or statement at the time
+    # Events step 1m (K21): with delete_event, the number of issues that went along.
+    amount      = db.Column(db.Integer, nullable=True)
     created_at  = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
 
 

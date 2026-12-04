@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-04 14:15+0100\n"
+"POT-Creation-Date: 2026-12-04 17:20+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app/__init__.py:918
+#: app/__init__.py:920
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Zu viele Versuche. Bitte versuche es in einer Minute noch einmal."
 
-#: app/__init__.py:951
+#: app/__init__.py:953
 msgid "Your session has expired. Please log in again."
 msgstr "Deine Sitzung ist abgelaufen. Bitte melde dich neu an."
 
@@ -56,101 +56,101 @@ msgstr "Deine tägliche Zusammenfassung"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:483
+#: app/events.py:574
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "Diese Fragestellung gehört zu einer Veranstaltung. Öffne den Link der Veranstaltung, um mitzumachen."
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:626
+#: app/events.py:717
 msgid "online"
 msgstr "online"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
 #. online" ("Forum, Groningen, and online").
-#: app/events.py:629
+#: app/events.py:720
 #, python-format
 msgid "%(place)s, and online"
 msgstr "%(place)s, und online"
 
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)").
-#: app/events.py:1026 app/templates/events/page.html:54
+#: app/events.py:1117 app/templates/events/page.html:54
 #, python-format
 msgid "time in %(city)s"
 msgstr "Zeit in %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1071
+#: app/events.py:1162
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Einladung: %(name)s"
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1080
+#: app/events.py:1171
 msgid "Join via this link:"
 msgstr "Mach mit über diesen Link:"
 
 #. TRANSLATORS: in the invitation text; %(site)s is the address of the site,
 #. %(code)s the event code.
-#: app/events.py:1082
+#: app/events.py:1173
 #, python-format
 msgid "Or go to %(site)s/events and enter the event code: %(code)s"
 msgstr "Oder geh auf %(site)s/events und gib den Veranstaltungscode ein: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1084
+#: app/events.py:1175
 msgid "No account yet? Create one via the link. It takes a few minutes."
 msgstr "Noch kein Konto? Erstelle eins über den Link. Das dauert ein paar Minuten."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1087 app/templates/events/page.html:58
+#: app/events.py:1178 app/templates/events/page.html:58
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Veranstaltet von: %(name)s"
 
 #. TRANSLATORS: on the event page before the event; %(day)s is a day such as
 #. "Saturday 12 December", %(time)s a time such as "19:00".
-#: app/events.py:1218
+#: app/events.py:1309
 #, python-format
 msgid "This event starts on %(day)s at %(time)s."
 msgstr "Diese Veranstaltung beginnt am %(day)s um %(time)s."
 
 #. TRANSLATORS: on the event page before the event, after "This event starts on
 #. ...".
-#: app/events.py:1221
+#: app/events.py:1312
 msgid "You can already read the issues; you can take part from the start."
 msgstr "Du kannst die Fragestellungen schon lesen; mitmachen kannst du ab dem Beginn."
 
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1224
+#: app/events.py:1315
 msgid "This event is over."
 msgstr "Diese Veranstaltung ist vorbei."
 
 #. TRANSLATORS: on the event page during a day of the event; %(time)s is the
 #. end of today, such as "22:00".
-#: app/events.py:1228
+#: app/events.py:1319
 msgid "The event is running."
 msgstr "Die Veranstaltung läuft."
 
-#: app/events.py:1228
+#: app/events.py:1319
 #, python-format
 msgid "You can take part now until %(time)s."
 msgstr "Du kannst jetzt bis %(time)s mitmachen."
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time.
-#: app/events.py:1232
+#: app/events.py:1323
 #, python-format
 msgid "The event continues on %(day)s at %(time)s."
 msgstr "Die Veranstaltung geht am %(day)s um %(time)s weiter."
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1235
+#: app/events.py:1326
 msgid "Until then you can continue online."
 msgstr "Bis dahin kannst du online weitermachen."
 
@@ -1198,8 +1198,9 @@ msgstr "Fakten"
 #. heading in the moderator overview: the links to the requests to organise
 #. events and to all events.
 #: app/routes/admin.py:762 app/templates/_header.html:57
-#: app/templates/events/index.html:3 app/templates/events/index.html:19
-#: app/templates/events/notice.html:21 app/templates/events/request_edit.html:3
+#: app/templates/events/delete.html:29 app/templates/events/index.html:3
+#: app/templates/events/index.html:19 app/templates/events/notice.html:21
+#: app/templates/events/request_edit.html:3
 #: app/templates/events/request_edit.html:12
 #: app/templates/events/request_withdraw.html:2
 #: app/templates/events/request_withdraw.html:12
@@ -1223,7 +1224,7 @@ msgstr "Es läuft bereits ein Durchlauf."
 #. organise events.
 #. TRANSLATORS: error under the field of a request to organise events: more
 #. than 500 characters.
-#: app/routes/admin.py:820 app/routes/events.py:271
+#: app/routes/admin.py:820 app/routes/events.py:303
 msgid "Use at most 500 characters."
 msgstr "Verwende höchstens 500 Zeichen."
 
@@ -1237,7 +1238,7 @@ msgstr "Diese Anfrage wurde bereits bearbeitet."
 #. is the user.
 #. TRANSLATORS: message to a moderator after giving the right to organise
 #. events; %(username)s is the user.
-#: app/routes/admin.py:868 app/routes/admin.py:910
+#: app/routes/admin.py:868 app/routes/admin.py:919
 #, python-format
 msgid "@%(username)s may organise events now."
 msgstr "@%(username)s darf jetzt Veranstaltungen organisieren."
@@ -1251,7 +1252,7 @@ msgstr "Die Anfrage von @%(username)s wurde abgelehnt."
 
 #. TRANSLATORS: message to a moderator after taking away the right to organise
 #. events.
-#: app/routes/admin.py:915
+#: app/routes/admin.py:924
 #, python-format
 msgid "@%(username)s may no longer organise events. Existing events stay."
 msgstr "@%(username)s darf keine Veranstaltungen mehr organisieren. Bestehende Veranstaltungen bleiben."
@@ -1333,67 +1334,73 @@ msgid "Your account has been deleted."
 msgstr "Dein Konto wurde gelöscht."
 
 #. TRANSLATORS: message after making a new event.
-#: app/routes/events.py:122
+#: app/routes/events.py:124
 msgid "Event created."
 msgstr "Veranstaltung erstellt."
 
 #. TRANSLATORS: message on the event page after saving its settings.
-#: app/routes/events.py:151
+#: app/routes/events.py:153
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
+#. TRANSLATORS: message on the page Events after deleting an event with its
+#. issues.
+#: app/routes/events.py:180
+msgid "The event has been deleted."
+msgstr "Die Veranstaltung wurde gelöscht."
+
 #. TRANSLATORS: shown for an event link or code that does not exist (any more).
-#: app/routes/events.py:177
+#: app/routes/events.py:209
 msgid "This link no longer works. Ask the organiser for the new link."
 msgstr "Dieser Link funktioniert nicht mehr. Bitte die Veranstaltenden um den neuen Link."
 
 #. TRANSLATORS: after typing an event code that does not exist.
-#: app/routes/events.py:251
+#: app/routes/events.py:283
 msgid "We do not know this event code. Check the code or ask the organiser."
 msgstr "Diesen Veranstaltungscode kennen wir nicht. Prüfe den Code oder frag die Veranstaltenden."
 
 #. TRANSLATORS: error under the field of a request to organise events: it is
 #. empty.
-#: app/routes/events.py:269
+#: app/routes/events.py:301
 msgid "Write what you want to organise an event for."
 msgstr "Schreib, wofür du eine Veranstaltung organisieren möchtest."
 
 #. TRANSLATORS: message after sending a request to organise events.
-#: app/routes/events.py:288
+#: app/routes/events.py:320
 msgid "Your request has been sent."
 msgstr "Deine Anfrage wurde gestellt."
 
 #. TRANSLATORS: message after changing a request to organise events.
-#: app/routes/events.py:314
+#: app/routes/events.py:346
 msgid "Your request has been changed."
 msgstr "Deine Anfrage wurde geändert."
 
 #. TRANSLATORS: message after withdrawing a request to organise events.
-#: app/routes/events.py:332
+#: app/routes/events.py:364
 msgid "Your request has been withdrawn."
 msgstr "Deine Anfrage wurde zurückgezogen."
 
 #. TRANSLATORS: after "Make a new link": the old link and QR code no longer
 #. work.
-#: app/routes/events.py:365
+#: app/routes/events.py:397
 msgid "There is a new link. The old link and QR code no longer work."
 msgstr "Es gibt einen neuen Link. Der alte Link und der QR-Code funktionieren nicht mehr."
 
 #. TRANSLATORS: after "Make public": the issues of the event are now in the
 #. overview for everyone.
-#: app/routes/events.py:385
+#: app/routes/events.py:417
 msgid "The issues are now publicly accessible."
 msgstr "Die Fragestellungen sind jetzt öffentlich zugänglich."
 
 #. TRANSLATORS: after "No longer public": the event is visible only to its
 #. participants again.
-#: app/routes/events.py:391
+#: app/routes/events.py:423
 msgid "The event is only visible to its participants again."
 msgstr "Die Veranstaltung ist wieder nur für ihre Teilnehmenden sichtbar."
 
 #. TRANSLATORS: message on the event page after moving all its issues on;
 #. %(phase)s is the name of the phase.
-#: app/routes/events.py:420
+#: app/routes/events.py:452
 #, python-format
 msgid "All issues are now in the phase %(phase)s."
 msgstr "Alle Fragestellungen sind jetzt in der Phase %(phase)s."
@@ -1545,13 +1552,13 @@ msgstr "Unter dem Minimum"
 msgid "Insufficient data"
 msgstr "Zu wenig Daten"
 
-#: app/routes/main.py:33 app/templates/moderator/events.html:44
-#: app/templates/moderator/events.html:46
+#: app/routes/main.py:33 app/templates/moderator/events.html:45
+#: app/templates/moderator/events.html:47
 msgid "Yes"
 msgstr "Ja"
 
-#: app/routes/main.py:34 app/templates/moderator/events.html:44
-#: app/templates/moderator/events.html:46
+#: app/routes/main.py:34 app/templates/moderator/events.html:45
+#: app/templates/moderator/events.html:47
 msgid "No"
 msgstr "Nein"
 
@@ -3218,6 +3225,7 @@ msgstr "Mit einreichen oder unterstützen"
 msgid "Notification settings"
 msgstr "Benachrichtigungen einstellen"
 
+#: app/templates/events/delete.html:28
 #: app/templates/events/request_edit.html:11
 #: app/templates/events/request_withdraw.html:11
 #: app/templates/issues/_crumbs.html:11 app/templates/issues/chart.html:17
@@ -3721,8 +3729,8 @@ msgid "Delete my account"
 msgstr "Mein Konto löschen"
 
 #: app/templates/admin/dashboard.html:170
-#: app/templates/admin/dashboard.html:178 app/templates/events/form.html:195
-#: app/templates/events/new_link.html:24
+#: app/templates/admin/dashboard.html:178 app/templates/events/delete.html:84
+#: app/templates/events/form.html:195 app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:63
 #: app/templates/events/request_edit.html:28
 #: app/templates/events/request_withdraw.html:27
@@ -3992,11 +4000,11 @@ msgstr "Rolle"
 msgid "Signed up"
 msgstr "Angemeldet"
 
-#: app/templates/admin/dashboard.html:69
+#: app/templates/admin/dashboard.html:69 app/templates/moderator/events.html:36
 msgid "Actions"
 msgstr "Aktionen"
 
-#: app/templates/admin/dashboard.html:75
+#: app/templates/admin/dashboard.html:75 app/templates/events/delete.html:40
 msgid "Senior moderator"
 msgstr "Senior-Moderator"
 
@@ -4259,6 +4267,112 @@ msgstr "aktuelle Phase"
 msgid "done"
 msgstr "abgeschlossen"
 
+#: app/templates/events/delete.html:2 app/templates/events/delete.html:33
+#: app/templates/forum/_facts.html:68 app/templates/forum/_post.html:151
+#: app/templates/issues/_fact_card.html:69
+#: app/templates/issues/_fact_card.html:120
+#: app/templates/issues/_lifecycle.html:61 app/templates/issues/chart.html:115
+#: app/templates/issues/verwijderen.html:2
+#: app/templates/issues/verwijderen.html:33
+#: app/templates/moderator/beheer.html:131
+#: app/templates/moderator/events.html:50
+#: app/templates/moderator/gebruiker_verwijderen.html:26
+msgid "Delete"
+msgstr "Löschen"
+
+#. label on the confirmation to delete an event: who deletes it ("Organiser",
+#. "Administrator" or "Senior moderator").
+#: app/templates/events/delete.html:40 app/templates/events/index.html:46
+msgid "Organiser"
+msgstr "Veranstaltende"
+
+#: app/templates/events/delete.html:40
+msgctxt "delete role"
+msgid "Administrator"
+msgstr "Administration"
+
+#. title of the confirmation to delete an event with all its issues.
+#: app/templates/events/delete.html:43
+msgid "Permanently delete event"
+msgstr "Veranstaltung endgültig löschen"
+
+#: app/templates/events/delete.html:45 app/templates/issues/verwijderen.html:42
+#, python-format
+msgid "You are about to delete <strong lang=\"%(what_lang)s\">\"%(what)s\"</strong>, with everything attached to it."
+msgstr "Du bist dabei, <strong lang=\"%(what_lang)s\">\"%(what)s\"</strong> zu löschen, mit allem, was dazugehört."
+
+#: app/templates/events/delete.html:47 app/templates/issues/verwijderen.html:45
+msgid "What will be removed"
+msgstr "Was entfernt wird"
+
+#: app/templates/events/delete.html:51
+msgctxt "delete count"
+msgid "issue"
+msgid_plural "issues"
+msgstr[0] "Fragestellung"
+msgstr[1] "Fragestellungen"
+
+#: app/templates/events/delete.html:52 app/templates/issues/verwijderen.html:49
+msgctxt "delete count"
+msgid "proposal"
+msgid_plural "proposals"
+msgstr[0] "Vorschlag"
+msgstr[1] "Vorschläge"
+
+#: app/templates/events/delete.html:53 app/templates/issues/verwijderen.html:51
+msgctxt "delete count"
+msgid "message in the discussion"
+msgid_plural "messages in the discussion"
+msgstr[0] "Beitrag in der Diskussion"
+msgstr[1] "Beiträge in der Diskussion"
+
+#: app/templates/events/delete.html:54 app/templates/issues/verwijderen.html:52
+msgctxt "delete count"
+msgid "fact"
+msgid_plural "facts"
+msgstr[0] "Fakt"
+msgstr[1] "Fakten"
+
+#: app/templates/events/delete.html:55 app/templates/issues/verwijderen.html:53
+msgctxt "delete count"
+msgid "follower is detached"
+msgid_plural "followers are detached"
+msgstr[0] "Person folgt dann nicht mehr"
+msgstr[1] "Personen folgen dann nicht mehr"
+
+#: app/templates/events/delete.html:56 app/templates/issues/verwijderen.html:55
+msgctxt "delete count"
+msgid "vote"
+msgid_plural "votes"
+msgstr[0] "Stimme"
+msgstr[1] "Stimmen"
+
+#. the warning on the confirmation to delete an event; the contributions of
+#. other participants go too.
+#: app/templates/events/delete.html:68
+msgid "<strong>This cannot be undone.</strong> The contributions of other participants are deleted too."
+msgstr "<strong>Das kann nicht rückgängig gemacht werden.</strong> Auch die Beiträge anderer Teilnehmender werden gelöscht."
+
+#. label of the field on the confirmation to delete an event; the name to type
+#. follows (in the language it was written in).
+#: app/templates/events/delete.html:76
+msgid "Type the name of the event to confirm:"
+msgstr "Gib den Namen der Veranstaltung ein, um zu bestätigen:"
+
+#. error under the field when the typed name of the event does not match.
+#: app/templates/events/delete.html:82
+msgid "Type the exact name of the event to confirm."
+msgstr "Gib den Namen der Veranstaltung genau wie oben ein, um zu bestätigen."
+
+#: app/templates/events/delete.html:85 app/templates/issues/verwijderen.html:82
+msgid "Delete permanently"
+msgstr "Endgültig löschen"
+
+#. under the button on the confirmation to delete an event.
+#: app/templates/events/delete.html:88
+msgid "The button only becomes active when the name matches exactly."
+msgstr "Die Schaltfläche wird erst aktiv, wenn der Name genau übereinstimmt."
+
 #. the title of the form to make an event, also the button in "Have your say".
 #: app/templates/events/form.html:2 app/templates/events/form.html:30
 #: app/templates/events/form.html:39 app/templates/events/index.html:24
@@ -4516,6 +4630,16 @@ msgstr "Diese Veranstaltung hat noch keine Fragestellungen."
 msgid "New issue for this event"
 msgstr "Neue Fragestellung für diese Veranstaltung"
 
+#. heading of the section at the bottom of the event settings, and its button.
+#: app/templates/events/form.html:263 app/templates/events/form.html:266
+msgid "Delete event"
+msgstr "Veranstaltung löschen"
+
+#. in the section "Delete event" at the bottom of the event settings.
+#: app/templates/events/form.html:265
+msgid "The event disappears with all its issues, proposals and votes. You first see what will be removed."
+msgstr "Die Veranstaltung verschwindet mit allen Fragestellungen, Vorschlägen und Stimmen. Du siehst zuerst, was gelöscht wird."
+
 #. the state of an event in "Your events": the first day has not begun yet.
 #: app/templates/events/index.html:34
 msgid "Planned"
@@ -4536,10 +4660,6 @@ msgstr "Abgeschlossen"
 #: app/templates/events/index.html:36
 msgid "Your events"
 msgstr "Deine Veranstaltungen"
-
-#: app/templates/events/index.html:46
-msgid "Organiser"
-msgstr "Veranstaltende"
 
 #: app/templates/events/index.html:48
 #, python-format
@@ -5386,17 +5506,6 @@ msgstr "Auf der Hintergrundseite ansehen"
 #: app/templates/issues/_lifecycle.html:51
 msgid "Edit"
 msgstr "Bearbeiten"
-
-#: app/templates/forum/_facts.html:68 app/templates/forum/_post.html:151
-#: app/templates/issues/_fact_card.html:69
-#: app/templates/issues/_fact_card.html:120
-#: app/templates/issues/_lifecycle.html:61 app/templates/issues/chart.html:115
-#: app/templates/issues/verwijderen.html:2
-#: app/templates/issues/verwijderen.html:33
-#: app/templates/moderator/beheer.html:131
-#: app/templates/moderator/gebruiker_verwijderen.html:26
-msgid "Delete"
-msgstr "Löschen"
 
 #: app/templates/forum/_facts.html:78
 msgid "No facts yet. Add the first one."
@@ -7422,24 +7531,8 @@ msgid "Permanently delete issue"
 msgstr "Fragestellung endgültig löschen"
 
 #: app/templates/issues/verwijderen.html:42
-#, python-format
-msgid "You are about to delete <strong lang=\"%(what_lang)s\">\"%(what)s\"</strong>, with everything attached to it."
-msgstr "Du bist dabei, <strong lang=\"%(what_lang)s\">\"%(what)s\"</strong> zu löschen, mit allem, was dazugehört."
-
-#: app/templates/issues/verwijderen.html:42
 msgid "The issue itself stays."
 msgstr "Die Fragestellung selbst bleibt bestehen."
-
-#: app/templates/issues/verwijderen.html:45
-msgid "What will be removed"
-msgstr "Was entfernt wird"
-
-#: app/templates/issues/verwijderen.html:49
-msgctxt "delete count"
-msgid "proposal"
-msgid_plural "proposals"
-msgstr[0] "Vorschlag"
-msgstr[1] "Vorschläge"
 
 #: app/templates/issues/verwijderen.html:50
 msgctxt "delete count"
@@ -7455,40 +7548,12 @@ msgid_plural "versions"
 msgstr[0] "Version"
 msgstr[1] "Versionen"
 
-#: app/templates/issues/verwijderen.html:51
-msgctxt "delete count"
-msgid "message in the discussion"
-msgid_plural "messages in the discussion"
-msgstr[0] "Beitrag in der Diskussion"
-msgstr[1] "Beiträge in der Diskussion"
-
-#: app/templates/issues/verwijderen.html:52
-msgctxt "delete count"
-msgid "fact"
-msgid_plural "facts"
-msgstr[0] "Fakt"
-msgstr[1] "Fakten"
-
-#: app/templates/issues/verwijderen.html:53
-msgctxt "delete count"
-msgid "follower is detached"
-msgid_plural "followers are detached"
-msgstr[0] "Person folgt dann nicht mehr"
-msgstr[1] "Personen folgen dann nicht mehr"
-
 #: app/templates/issues/verwijderen.html:54
 msgctxt "delete count"
 msgid "support"
 msgid_plural "supports"
 msgstr[0] "Unterstützung"
 msgstr[1] "Unterstützungen"
-
-#: app/templates/issues/verwijderen.html:55
-msgctxt "delete count"
-msgid "vote"
-msgid_plural "votes"
-msgstr[0] "Stimme"
-msgstr[1] "Stimmen"
 
 #: app/templates/issues/verwijderen.html:56
 msgctxt "delete count"
@@ -7515,10 +7580,6 @@ msgstr "Gib die These ein, um zu bestätigen:"
 #: app/templates/issues/verwijderen.html:76
 msgid "Type the title to confirm:"
 msgstr "Gib den Titel ein, um zu bestätigen:"
-
-#: app/templates/issues/verwijderen.html:82
-msgid "Delete permanently"
-msgstr "Endgültig löschen"
 
 #: app/templates/issues/verwijderen.html:84
 msgid "The button only becomes active when the statement matches exactly."
@@ -7606,6 +7667,7 @@ msgstr "Sichtbar"
 
 #: app/templates/moderator/beheer.html:108
 #: app/templates/moderator/beheer.html:186
+#: app/templates/moderator/events.html:69
 msgid "deleted account"
 msgstr "gelöschtes Konto"
 
@@ -7687,11 +7749,14 @@ msgstr "Ein Senior-Moderator darf alle Vorschläge löschen. Ein Admin darf alle
 msgid "A senior moderator may delete all proposals. An admin may do everything. An admin sets these rights under %(rights_word)s."
 msgstr "Ein Senior-Moderator darf alle Vorschläge löschen. Ein Admin darf alles. Ein Admin legt diese Rechte unter %(rights_word)s fest."
 
+#. heading of the log of deleted events on the moderator page with all events.
 #: app/templates/moderator/beheer.html:176
+#: app/templates/moderator/events.html:65
 msgid "Log"
 msgstr "Protokoll"
 
 #: app/templates/moderator/beheer.html:186
+#: app/templates/moderator/events.html:69
 msgid "You"
 msgstr "Du"
 
@@ -8069,15 +8134,24 @@ msgctxt "events table column"
 msgid "Public"
 msgstr "Öffentlich"
 
-#: app/templates/moderator/events.html:42
+#: app/templates/moderator/events.html:43
 #: app/templates/moderator/gebruiker.html:97
 msgid "by a deleted account"
 msgstr "durch ein gelöschtes Konto"
 
 #. the moderator page with all events, when there are none.
-#: app/templates/moderator/events.html:54
+#: app/templates/moderator/events.html:59
 msgid "There are no events yet."
 msgstr "Es gibt noch keine Veranstaltungen."
+
+#. a line in the log of deleted events; %(who)s is who did it, %(name)s the
+#. name of the event, %(num)d the number of issues that went along.
+#: app/templates/moderator/events.html:71
+#, python-format
+msgid "deleted the event \"%(name)s\" with %(num)d issue"
+msgid_plural "deleted the event \"%(name)s\" with %(num)d issues"
+msgstr[0] "hat die Veranstaltung \"%(name)s\" mit %(num)d Fragestellung gelöscht"
+msgstr[1] "hat die Veranstaltung \"%(name)s\" mit %(num)d Fragestellungen gelöscht"
 
 #: app/templates/moderator/gebruiker.html:27
 msgid "Contribution moved to the background"

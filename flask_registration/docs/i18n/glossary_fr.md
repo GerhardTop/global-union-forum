@@ -109,6 +109,7 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Settings saved. | Instellingen opgeslagen. | Paramètres enregistrés. | De melding na Opslaan in de eventinstellingen. |
 | Start voting | Het stemmen starten | Lancer le vote | Titel van de bevestiging voor de stap naar Stemmen (stap 1k). |
 | Yes, start voting | Ja, start het stemmen | Oui, lancer le vote | De knop op die bevestiging (stap 1k). |
+| Delete event | Event verwijderen | Supprimer l'événement | De sectie onderaan de eventinstellingen en de knop (stap 1m, K21). |
 | publicly accessible | publiek toegankelijk | accessible au public | "accessibles au public sur le Global Union Forum"; de merknaam blijft. |
 | Take part in this event | Doe mee met dit event | Participez à cet événement | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
 | Create account | Account aanmaken | Créer un compte | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |

@@ -33,6 +33,7 @@
             <th scope="col">{{ pgettext('events table column', 'Public') }}</th>
             <th scope="col">{{ _('Issues') }}</th>
             <th scope="col">{{ _('Archived') }}</th>
+            {% if deletable %}<th scope="col"><span class="gu-sr-only">{{ _('Actions') }}</span></th>{% endif %}
           </tr>
         </thead>
         <tbody>
@@ -44,6 +45,10 @@
             <td>{{ _('Yes') if ev.shared_at else _('No') }}</td>
             <td>{{ n_issues }}</td>
             <td>{{ _('Yes') if ev.archived_at else _('No') }}</td>
+            {% if deletable %}
+            {# Step 1m (K21): only for whoever may delete this event. #}
+            <td>{% if ev.id in deletable %}<a href="{{ url_for('events.delete', code=ev.code, next=url_for('admin.moderator_events')) }}">{{ _('Delete') }}</a>{% endif %}</td>
+            {% endif %}
           </tr>
           {% endfor %}
         </tbody>
@@ -52,6 +57,22 @@
     {% else %}
     {# TRANSLATORS: the moderator page with all events, when there are none. #}
     <p class="gu-events__text">{{ _('There are no events yet.') }}</p>
+    {% endif %}
+    {% if log %}
+    {# Step 1m (K21): the log of deleted events (the events themselves are gone). #}
+    <section class="gu-events__card gu-events__log" aria-labelledby="eventsLogHead">
+      {# TRANSLATORS: heading of the log of deleted events on the moderator page with all events. #}
+      <h2 class="gu-eyebrow" id="eventsLogHead">{{ _('Log') }}</h2>
+      <ul class="gu-events__loglist">
+        {% for a in log %}
+        {% set actor = people.get(a.actor_id) %}
+        {% set who = _('You') if a.actor_id == current_user.id else (actor.public_name if actor and not actor.is_deleted else _('deleted account')) %}
+        {# TRANSLATORS: a line in the log of deleted events; %(who)s is who did it, %(name)s the name of the event, %(num)d the number of issues that went along. #}
+        <li><b>{{ who }}</b> {{ ngettext('deleted the event "%(name)s" with %(num)d issue', 'deleted the event "%(name)s" with %(num)d issues', a.amount or 0, name=(a.snapshot or '') | truncate(60, killwords=True, end='...')) }}
+          <span class="gu-events__logtime">{{ ago(a.created_at) }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
     {% endif %}
   </div>
 </div>

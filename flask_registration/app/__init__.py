@@ -398,7 +398,9 @@ _POLISH_COLUMNS = {
     'issue_proposals': (('hidden_at', 'TIMESTAMP NULL'),
                         ('hidden_by_id', 'INTEGER NULL REFERENCES users(id)')),
     # Delete rights step 2: the issue of a logged action (for the manage screen).
-    'moderation_actions': (('issue_id', 'INTEGER NULL'),),
+    'moderation_actions': (('issue_id', 'INTEGER NULL'),
+                           # Events step 1m (K21): how many issues went with a deleted event.
+                           ('amount', 'INTEGER NULL')),
     # Background figures step 1e: the name of the average as the source writes
     # it (English), translated with the fact (the table came in step 1b).
     # Step 3a: the chosen value per dimension of a Eurostat table (JSON).

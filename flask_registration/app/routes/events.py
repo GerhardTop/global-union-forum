@@ -38,7 +38,7 @@ from flask_login import current_user, login_required
 
 from app import content_i18n, db, events, i18n, issues, limiter
 from app.routes.forum import _require_csrf, _rules_first_redirect, refuse_if_suspended
-from app.utils import _pop_form_state, _stash_form_state, real_client_ip
+from app.utils import _pop_form_state, _stash_form_state, real_client_ip, safe_next
 
 events_bp = Blueprint('events', __name__)
 
@@ -98,7 +98,9 @@ def _render(event, errors, data):
                            add_issue=events.can_add_issue(event, current_user) if event is not None else False,
                            event_days_max=issues.EVENT_DAYS_MAX, can_share=events.can_share(event, current_user)
                            if event is not None else False, timezones=events.timezone_choices(),
-                           default_timezone=events.DEFAULT_TIMEZONE, **_inject_phase_labels())
+                           default_timezone=events.DEFAULT_TIMEZONE,
+                           can_delete=events.can_delete(event, current_user) if event is not None else False,
+                           **_inject_phase_labels())
 
 
 @events_bp.route('/events/nieuw', methods=['GET', 'POST'])
@@ -152,6 +154,36 @@ def settings(code):
         return redirect(url_for('events.page', code=event.code), code=303)
     errors, data = _pop_form_state(key)
     return _render(event, errors, data or _data_of(event))
+
+
+@events_bp.route('/events/<code>/verwijderen', methods=['GET', 'POST'])
+@login_required
+def delete(code):
+    """Events step 1m (K21, docs/design/event-verwijderen.html B): delete the
+    event with all its issues, behind a confirmation where the name is typed
+    over. Only for whoever events.can_delete allows (404 otherwise). Cancel
+    goes back to ?next (internal paths only), else to the settings."""
+    event = events.by_code(code)
+    if event is None or not events.can_delete(event, current_user):
+        abort(404)
+    raw = request.values.get('next')
+    back = safe_next(raw, None) if raw else None
+    key = f'event_delete_{event.id}'
+    if request.method == 'POST':
+        _require_csrf()
+        typed = (request.form.get('confirm_name') or '').strip()
+        if typed != (event.name or '').strip():
+            _stash_form_state(key, {'confirm_name': True}, {'confirm_name': request.form.get('confirm_name', '')})
+            return redirect(url_for('events.delete', code=event.code, next=back), code=303)
+        events.delete(event, current_user)
+        # TRANSLATORS: message on the page Events after deleting an event with its issues.
+        flash(gettext('The event has been deleted.'), 'success')
+        return redirect(url_for('events.lookup'), code=303)
+    errors, data = _pop_form_state(key)
+    content_i18n.preload([event], 'name')
+    return render_template('events/delete.html', event=event, counts=events.delete_counts(event),
+                           role=events.delete_role(event, current_user), errors=errors or {},
+                           form_data=data or {}, back_url=back or url_for('events.settings', code=event.code))
 
 
 @events_bp.route('/events/<code>/volgorde', methods=['POST'])
