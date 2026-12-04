@@ -98,6 +98,14 @@ def make_user(db):
     from app import events as _events
     _events.delete_empty(event_ids)
     db.session.commit()
+    # An event of these users that still has issues of someone else: delete it
+    # fully (events step 1m), or a later user with the same id inherits it.
+    from app import issues as _issues
+    left = [e for (e,) in db.session.query(Event.id).filter(Event.created_by_id.in_(made))]
+    for issue in Issue.query.filter(Issue.event_id.in_(left)).all() if left else []:
+        _issues.purge(issue, commit=False)
+    _events._remove(left)
+    db.session.commit()
     from app import issue_proposals as _ip
     for uid in made:
         _events.delete_requests_for(uid)   # events step 1g: requests to organise events
