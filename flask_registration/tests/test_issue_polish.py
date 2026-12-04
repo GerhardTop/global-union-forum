@@ -91,6 +91,9 @@ def make_user(db):
         from app.models import IssueEventDay
         IssueEventDay.query.filter(IssueEventDay.issue_id.in_(issue_ids)).delete(synchronize_session=False)
         IssueFollow.query.filter(IssueFollow.issue_id.in_(issue_ids)).delete(synchronize_session=False)
+        # The follow-up timeline goes too, or a later issue with the same id inherits it.
+        from app import issue_lifecycle as _lifecycle
+        _lifecycle.delete_followups(issue_ids)
         Issue.query.filter(Issue.id.in_(issue_ids)).delete(synchronize_session=False)
     from app import events as _events
     _events.delete_empty(event_ids)
