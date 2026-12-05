@@ -16,6 +16,10 @@
 
 `docs/events.md` is de bouw-specificatie voor events (een eigen ruimte per bijeenkomst, op een locatie of online, met een link (alleen de code: /<code>), eventcode en QR-code die niet te raden zijn; de pagina Events en de andere eventpagina's onder /events; alleen zichtbaar voor de deelnemers tot de organisator het na afloop deelt; met de instellingen "Iedereen mag stemmen" en "Deelnemers mogen vraagstukken toevoegen") en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/event-pagina.html` (de eventpagina met het menu-item Event, en een vraagstuk binnen het event), `docs/design/event-stemblok.html`, `docs/design/event-formulier.html`, `docs/design/event-leeg.html` (de eventpagina zonder vraagstukken), `docs/design/event-geen-account.html` (de eventpagina voor een bezoeker zonder account), `docs/design/event-fase.html` (één fase voor het hele event, en een gepland event), `docs/design/event-vraagstuk.html` (een nieuw vraagstuk binnen een event), `docs/design/event-fase-bevestig.html` (de bevestiging bij een volgende fase), `docs/design/event-verwijderen.html` (een event verwijderen), `docs/design/denkmee-deelnemer.html` (vervallen sinds 1o3), `docs/design/event-events.html` (de pagina Events: eventcode, Jouw events, niet meer meedoen) en `docs/design/event-delen.html`.
 
+## Meldingen
+
+`docs/meldingen.md` beschrijft de meldingen (het belletje in de kop met het aantal ongelezen meldingen, de pagina Meldingen, gelezen per melding, en de korte ondertekende link in de e-mail) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/meldingen.html`.
+
 ## Toegankelijkheid
 
 `docs/toegankelijkheid.md` is leidend voor kleuren, focus en toegankelijkheid op de hele site (WCAG 2.2 AA: de tokens voor knoppen, links, secundaire tekst en veldranden, de focuslijn, onderstreepte links, paginatitels, de sprong naar de inhoud, meldingen) en geldt voor elk nieuw artboard en elke bouwstap met schermen. Artboards in `docs/design/` zijn leidend voor de indeling en de teksten; maten en kleuren komen altijd uit de klassen en tokens in `app/static/css/kit.css` en `app/static/css/colors_and_type.css`. tests/test_contrast.py en tests/test_accessibility.py bewaken de regels die automatisch te controleren zijn.
@@ -43,7 +47,7 @@ Besluit Gerhard, 5 december 2026. Deze regels gelden voor elke pagina en elke bo
 - T12. Een tijdzone als klein icoon achter de tijd, niet voluit (behalve in tekst om te plakken).
 - Uitzondering: altijd een korte waarschuwing als iets niet terug kan of anderen raakt.
 - B1. Geen kruimelpad. Elke pagina onder een hoofdpagina heeft bovenaan één link terug naar het niveau erboven: "‹ <naam>" (pijltje aria-hidden, de link leest als de naam). Eén macro (`templates/_back.html`), één opmaak, op één regel, lange namen afgekapt met ... (volledige naam in title).
-- B2. Geen link terug op de hoofdpagina's: Denk mee, Event of Events (/events en de eventpagina), Het gesprek (/forum), Manifest, FAQ, Over ons, Profiel, Moderator, Admin.
+- B2. Geen link terug op de hoofdpagina's: Denk mee, Event of Events (/events en de eventpagina), Het gesprek (/forum), Manifest, FAQ, Over ons, Profiel, Meldingen, Moderator, Admin.
 - B3. Altijd één niveau omhoog, nooit de vorige pagina van de browser.
 
 ## Communicatie
