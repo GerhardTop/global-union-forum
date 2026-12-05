@@ -282,3 +282,18 @@ def make_reset_token(email: str, secret_key: str = "test-secret-do-not-use-in-pr
     """Genereer een geldig wachtwoordresettoken."""
     s = URLSafeTimedSerializer(secret_key)
     return s.dumps(email, salt="password-reset")
+
+
+def remove_events_of(user_ids):
+    """The events these users made, with their issues, fully (events step 1m).
+    For make_user fixtures: SQLite reuses ids, so a later user with the same
+    id would otherwise inherit the event (and see the choice Event)."""
+    from app import db, events, issues
+    from app.models import Event, Issue
+    left = [e for (e,) in db.session.query(Event.id).filter(Event.created_by_id.in_(list(user_ids)))]
+    if not left:
+        return
+    for issue in Issue.query.filter(Issue.event_id.in_(left)).all():
+        issues.purge(issue, commit=False)
+    events._remove(left)
+    db.session.commit()

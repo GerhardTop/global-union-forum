@@ -69,6 +69,8 @@ def make_user(db):
     if row is not None:
         db.session.delete(row)
     db.session.commit()
+    from tests.conftest import remove_events_of
+    remove_events_of(made)   # an issue of kind event made an Event
     from app import issue_proposals as _ip
     for uid in made:
         quality.detach_user(uid)

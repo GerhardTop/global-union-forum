@@ -43,6 +43,8 @@ def make_user(db):
         _delete_thread(db.session.get(Thread, tid))
     Issue.query.filter(Issue.created_by_id.in_(made)).delete(synchronize_session=False)
     db.session.commit()
+    from tests.conftest import remove_events_of
+    remove_events_of(made)   # an issue of kind event made an Event
     for uid in made:
         quality.detach_user(uid)
         db.session.delete(db.session.get(User, uid))
