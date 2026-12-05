@@ -145,6 +145,7 @@ def test_no_progress_line_with_the_right_to_vote(app, make_user):
 ABOUT_ME = re.compile(r'About me|Over mij|Über mich|Sobre mí|À propos de moi', re.I)
 WHO_VOTES = {'nl': 'Wie stemt er mee?', 'en': 'Who votes?', 'de': 'Wer stimmt mit ab?', 'es': '¿Quién vota?',
              'fr': 'Qui vote ?'}
+QUOTES = {'nl': ('‘', '’'), 'en': ('‘', '’'), 'de': ('‚', '‘'), 'es': ('«', '»'), 'fr': ('«\u00a0', '\u00a0»')}
 
 
 @pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
@@ -171,12 +172,14 @@ def test_card_after_the_first_vote_and_privacy_refer_to_who_votes(app, db, make_
         start = page.index('class="gu-ppcard"')
         card = html.unescape(page[start:page.index('</form>', start)])
         assert not ABOUT_ME.search(card)
-        assert f'"<a href="/profile#over-mij">{who}</a>"' in card
+        # Step 1o5 (T11): the quotes of the language around the name of the card.
+        q1, q2 = QUOTES[lang]
+        assert f'{q1}<a href="/profile#over-mij">{who}</a>{q2}' in card
         _req(client, 'POST', '/profiel/over-mij', data={'action': 'save', 'next': path + '#stemming', 'gender': 'f'})
         saved = _req(client, 'GET', path).get_data(as_text=True)
         start = saved.index('gu-ppcard__saved')
         line = html.unescape(saved[start:saved.index('</p>', start)])
-        assert not ABOUT_ME.search(line) and f'"{who}"' in line
+        assert not ABOUT_ME.search(line) and f'{q1}{who}{q2}' in line
     finally:
         _cleanup(issue.id)
     privacy = html.unescape(_page(app, None, lang, '/privacy'))
