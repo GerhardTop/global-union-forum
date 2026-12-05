@@ -282,8 +282,7 @@
   flex-direction: column;
   gap: 20px;
 }
-.gu-chartpage__crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #6c7683; }
-.gu-chartpage__crumbs a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: #1b74b8; text-decoration: none; }
+.gu-chartpage .gu-back { margin: 0; }
 .gu-chartpage__grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
 .gu-chartpage__main,
 .gu-chartpage__card {

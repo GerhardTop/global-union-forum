@@ -10,7 +10,7 @@ nothing yet; it is there for steps 1c to 1f.
 """
 import logging
 import secrets
-from datetime import datetime, timezone as _utc_tz
+from datetime import datetime, timedelta, timezone as _utc_tz
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
@@ -169,11 +169,12 @@ def _remove(event_ids):
     notifications about them (event_key event:<id>:...). Their issues must be
     gone already. A bulk delete; does not commit."""
     from app import content_i18n
-    from app.models import Event, EventDay, EventFollow, Notification
+    from app.models import Event, EventDay, EventFollow, EventParticipant, Notification
     if not event_ids:
         return
     EventDay.query.filter(EventDay.event_id.in_(event_ids)).delete(synchronize_session=False)
     EventFollow.query.filter(EventFollow.event_id.in_(event_ids)).delete(synchronize_session=False)
+    EventParticipant.query.filter(EventParticipant.event_id.in_(event_ids)).delete(synchronize_session=False)
     for event_id in event_ids:
         Notification.query.filter(Notification.event_key.like(f'event:{event_id}:%')) \
             .delete(synchronize_session=False)
@@ -245,29 +246,27 @@ def delete_role(event, user):
 def delete_counts(event):
     """What delete(event) removes, for the confirmation: [(key, count)] in
     display order, in a fixed number of queries. Read-only."""
-    from app.models import (FACT_KIND, EventFollow, Issue, IssueFollow, IssueProposal, IssueProposalVote,
-                            Post)
+    from app.models import (FACT_KIND, EventParticipant, Issue, IssueProposal, IssueProposalVote, Post)
     rows = db.session.query(Issue.id, Issue.thread_id).filter(Issue.event_id == event.id).all()
     issue_ids = [i for i, _t in rows]
     thread_ids = [t for _i, t in rows if t is not None]
-    proposals = votes = facts = messages = issue_followers = 0
+    proposals = votes = facts = messages = 0
     if issue_ids:
         proposals = db.session.query(db.func.count(IssueProposal.id)) \
             .filter(IssueProposal.issue_id.in_(issue_ids)).scalar()
         votes = db.session.query(db.func.count(IssueProposalVote.id)) \
             .join(IssueProposal, IssueProposalVote.proposal_id == IssueProposal.id) \
             .filter(IssueProposal.issue_id.in_(issue_ids)).scalar()
-        issue_followers = db.session.query(db.func.count(IssueFollow.id)) \
-            .filter(IssueFollow.issue_id.in_(issue_ids)).scalar()
     if thread_ids:
         is_fact = db.case((Post.kind == FACT_KIND, 1), else_=0)
         total, facts = db.session.query(db.func.count(Post.id), db.func.coalesce(db.func.sum(is_fact), 0)) \
             .filter(Post.thread_id.in_(thread_ids)).one()
         messages = total - facts
-    followers = issue_followers + db.session.query(db.func.count(EventFollow.id)) \
-        .filter(EventFollow.event_id == event.id).scalar()
+    # Step 1o3: the participants (the organiser counts too) instead of the followers.
+    participants = db.session.query(db.func.count(EventParticipant.id)) \
+        .filter(EventParticipant.event_id == event.id).scalar()
     return [('issues', len(issue_ids)), ('proposals', proposals), ('facts', facts), ('messages', messages),
-            ('votes', votes), ('followers', followers)]
+            ('votes', votes), ('participants', participants)]
 
 
 def delete(event, user):
@@ -298,10 +297,14 @@ def deleted_log(limit=10):
 def can_add_issue(event, user):
     """Who may add an issue to the event: whoever manages it, or, with
     "Participants may add issues" on, anyone who may contribute. Nobody for
-    an archived event, and nobody once the event has ended (step 1o)."""
+    an archived event, and nobody once the event has ended (step 1o). Step
+    1o3: before the first day only whoever manages it (they prepare the
+    issues); participants only read."""
     if event is None or event.archived_at is not None or has_ended(event):
         return False
-    return can_manage(event, user) or (bool(event.open_for_issues) and _contributor(user))
+    if can_manage(event, user):
+        return True
+    return bool(event.open_for_issues) and _contributor(user) and not has_not_begun(event)
 
 
 def votes_locked(event):
@@ -561,43 +564,11 @@ def can_view(issue, user):
         return True
     if not _active(user):
         return False
-    # Step 1n (K22): a follower of the event too, as in Have your say (accessible_event_ids).
-    if is_following(event, user):
+    # Step 1o3: a participant of the event too.
+    if is_participant(event, user):
         return True
     from app import issue_lifecycle
     return user.id in issue_lifecycle.participants(issue) or issue_lifecycle.is_following(issue, user)
-
-
-_ACCESSIBLE = 'guf_accessible_event_ids'
-
-
-def accessible_event_ids(user):
-    """Events step 1n (K22): the ids of the events that are not public and
-    not archived that this reader has access to, by the rules of can_view
-    (K2b): the organiser, moderators (all of them), the followers of the event
-    (K20) and whoever opened the link or the code in this browser (the cookie
-    of K20). An empty set without EVENTS, and for a reader without any of
-    these (also a search engine: no cookie, no account). One query, once per
-    request."""
-    from flask import has_request_context, request
-    from app.models import Event, EventFollow
-    if not enabled():
-        return set()
-    if has_request_context() and _ACCESSIBLE in request.environ:
-        return request.environ[_ACCESSIBLE]
-    query = db.session.query(Event.id).filter(Event.shared_at.is_(None), Event.archived_at.is_(None))
-    seen = remembered_ids()
-    if _active(user) and user.can_moderate():
-        found = {i for (i,) in query}
-    else:
-        ways = [Event.id.in_(seen)] if seen else []
-        if _active(user):
-            followed = db.session.query(EventFollow.event_id).filter(EventFollow.user_id == user.id)
-            ways += [Event.created_by_id == user.id, Event.id.in_(followed)]
-        found = {i for (i,) in query.filter(db.or_(*ways))} if ways else set()
-    if has_request_context():
-        request.environ[_ACCESSIBLE] = found
-    return found
 
 
 def refuse():
@@ -614,9 +585,9 @@ def refuse():
 
 def check_view(issue, user):
     """can_view, else refuse(); marks the page noindex for an event that is
-    not shared. Step 1e: such an event becomes the current event of the
-    session, with the bar on the page. The event is loaded with its days in
-    one query (the only extra query of an issue page)."""
+    not shared. Step 1o3: such a page belongs to its event in the menu (no bar
+    any more). The event is loaded with its days in one query (the only extra
+    query of an issue page)."""
     if issue is not None and issue.event_id is not None and enabled():
         from sqlalchemy.orm import joinedload
         from sqlalchemy.orm.attributes import set_committed_value
@@ -628,7 +599,7 @@ def check_view(issue, user):
         refuse()
     if noindex(issue):
         mark_noindex()
-        enter(issue.event)
+        _mark_event_context(issue.event)
 
 
 def mark_noindex():
@@ -642,19 +613,16 @@ def noindex(issue):
     return enabled() and issue is not None and issue.event_id is not None and not is_shared(issue.event)
 
 
-def listed_filter(query, extra_ids=None):
+def listed_filter(query):
     """The one filter for every public list of issues (K10): no issues of an
-    event that is not shared, or archived. Only with EVENTS on. Step 1n
-    (K22): extra_ids are the events that are not public which the reader has
-    access to (accessible_event_ids); their issues are listed too."""
+    event that is not shared, or archived. Only with EVENTS on. Step 1o3:
+    for everyone, also for its participants (K22 is gone); those issues are
+    listed on the event page only."""
     from app.models import Event, Issue
     if not enabled():
         return query
     listed = db.session.query(Event.id).filter(Event.shared_at.isnot(None), Event.archived_at.is_(None))
-    ways = [Issue.event_id.is_(None), Issue.event_id.in_(listed)]
-    if extra_ids:
-        ways.append(Issue.event_id.in_(sorted(extra_ids)))
-    return query.filter(db.or_(*ways))
+    return query.filter(db.or_(Issue.event_id.is_(None), Issue.event_id.in_(listed)))
 
 
 def hidden_thread_ids():
@@ -685,6 +653,12 @@ def first_start(event):
 
 def last_end(event):
     return max(day.ends_at for day in event.days) if event.days else None
+
+
+def has_not_begun(event, now=None):
+    """Step 1o3: is the first day of the event still to come? Without days never."""
+    start = first_start(event) if event is not None and event.days else None
+    return start is not None and (now or datetime.utcnow()) < start
 
 
 def has_ended(event, now=None):
@@ -769,6 +743,15 @@ def where(event):
     return event.location or ''
 
 
+def place(event):
+    """Step 1o3 (K24): the place on its own line: the location (it may be
+    long, with an address), with "and online" for hybrid, or "Online"."""
+    from flask_babel import gettext
+    if event.format == 'online':
+        return gettext('Online')
+    return where(event)
+
+
 def issue_rows(issues_list):
     """[(issue, proposals, participants)] for a list of issues, in a fixed
     number of queries (as issues.overview)."""
@@ -777,51 +760,53 @@ def issue_rows(issues_list):
 
 
 def your_events(user, now=None):
-    """Your events (K10) for the overview: planned and running events you
-    take part in (logged in and took part or follow an issue, or opened the
-    link or the code in this browser: the cookie of K20), the events you
-    follow (K20, also when finished) and the events you organise that are
-    not shared. Returns [(event, organiser, was_there, state, n_issues)], in
-    a fixed number of queries."""
+    """Step 1o3 (docs/events.md K24): the list on /events. Logged in: the
+    events you organise or take part in; without an account: the events
+    opened in this browser (the cookie of K20). Not archived. Returns
+    [(event, organiser, state, n_issues)], upcoming first, in a fixed number
+    of queries."""
     from sqlalchemy.orm import selectinload
-    from app.models import (Event, EventFollow, Issue, IssueFollow, IssueProposal, IssueProposalSupport,
-                            IssueProposalVote, Post)
-    seen = set(remembered_ids())
-    took_part, own, followed = set(), set(), set()
+    from app.models import Event, EventParticipant
     if _active(user):
-        uid = user.id
-        posts = db.session.query(Post.thread_id).filter(Post.user_id == uid)
-        proposals = db.session.query(IssueProposal.issue_id).filter(IssueProposal.created_by_id == uid)
-        supports = db.session.query(IssueProposal.issue_id).join(
-            IssueProposalSupport, IssueProposalSupport.proposal_id == IssueProposal.id).filter(
-            IssueProposalSupport.user_id == uid)
-        votes = db.session.query(IssueProposal.issue_id).join(
-            IssueProposalVote, IssueProposalVote.proposal_id == IssueProposal.id).filter(
-            IssueProposalVote.user_id == uid)
-        follows = db.session.query(IssueFollow.issue_id).filter(IssueFollow.user_id == uid)
-        took_part = {e for (e,) in db.session.query(Issue.event_id).filter(
-            Issue.event_id.isnot(None),
-            db.or_(Issue.created_by_id == uid, Issue.thread_id.in_(posts), Issue.id.in_(proposals),
-                   Issue.id.in_(supports), Issue.id.in_(votes), Issue.id.in_(follows))).distinct()}
-        own = {e for (e,) in db.session.query(Event.id).filter(
-            Event.created_by_id == uid, Event.shared_at.is_(None), Event.archived_at.is_(None))}
-        followed = {e for (e,) in db.session.query(EventFollow.event_id).filter(EventFollow.user_id == uid)}
-    ids = (seen | took_part | own | followed)
-    if not ids:
-        return []
+        joined = db.session.query(EventParticipant.event_id).filter(EventParticipant.user_id == user.id)
+        which = db.or_(Event.created_by_id == user.id, Event.id.in_(joined))
+    else:
+        seen = remembered_ids()
+        if not seen:
+            return []
+        which = Event.id.in_(seen)
     found = Event.query.options(selectinload(Event.days), selectinload(Event.issues)) \
-        .filter(Event.id.in_(ids), Event.archived_at.is_(None)).all()
+        .filter(which, Event.archived_at.is_(None)).all()
     from app import content_i18n
     content_i18n.preload(found, 'name')
-    out = []
-    for event in found:
-        organiser = event.id in own
-        st = state(event, now=now)
-        if not organiser and st == 'finished' and event.id not in followed:
-            continue
-        out.append((event, organiser, event.id in seen or organiser, st, len(event.issues)))
-    out.sort(key=lambda row: (first_start(row[0]) is None, first_start(row[0]) or datetime.max, -row[0].id))
+    uid = user.id if _active(user) else None
+    out = [(event, event.created_by_id == uid, state(event, now=now), len(event.issues)) for event in found]
+    out.sort(key=lambda row: (row[2] == 'finished', first_start(row[0]) is None,
+                              first_start(row[0]) or datetime.max, -row[0].id))
     return out
+
+
+def dates_short(event, lang=None):
+    """Step 1o3 (K24): the first line on /events: one day "12 Dec 2026, 19:00
+    to 22:00", more days only the dates "9 to 10 Jan 2027", in the time zone
+    of the event; None without days."""
+    from flask_babel import format_date, format_datetime, gettext
+    days = list(event.days)
+    if not days:
+        return None
+    first, last = to_event_time(event, days[0].starts_at), to_event_time(event, days[-1].ends_at)
+    if len(days) == 1:
+        # TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
+        return gettext('%(day)s, %(start)s to %(end)s', day=format_date(first, 'd MMM y'),
+                       start=format_datetime(first, 'HH:mm'), end=format_datetime(last, 'HH:mm'))
+    if first.year != last.year:
+        start = format_date(first, 'd MMM y')
+    elif first.month != last.month:
+        start = format_date(first, 'd MMM')
+    else:
+        start = format_date(first, 'd')
+    # TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan 2027".
+    return gettext('%(first)s to %(last)s', first=start, last=format_date(last, 'd MMM y'))
 
 
 def qr(url, kind):
@@ -837,64 +822,31 @@ def qr(url, kind):
     return out.getvalue()
 
 
-# ── Step 1e: the current event of the session and the bar (K9) ──────────
+# ── Step 1o3: the event of this page, for the menu (no bar, K9 is gone) ──
 
-CURRENT_KEY = 'current_event'
-_BAR = 'guf.event_bar'
-_CURRENT = 'guf.current_event'
+_CONTEXT = 'guf.event_context'
 
 
-def enter(event):
-    """The event becomes the current one of this session and gets the bar on
-    this page. Not for a shared or archived event (K10): no bar, no session."""
-    from flask import request, session
-    if not enabled() or event is None or is_shared(event) or event.archived_at is not None:
-        return
-    session[CURRENT_KEY] = event.id
-    request.environ[_BAR] = event
-    request.environ[_CURRENT] = event
-
-
-def leave():
-    """"See the issues outside this event": the session forgets the current
-    event; the access of K2b (the cookie of K20) stays."""
-    from flask import session
-    session.pop(CURRENT_KEY, None)
-
-
-def current_event():
-    """The current event of the session, only when it exists, is not shared
-    and not archived; otherwise None (and the key goes). Once per request."""
-    from flask import has_request_context, request, session
-    if not enabled() or not has_request_context():
-        return None
-    if _CURRENT in request.environ:
-        return request.environ[_CURRENT]
-    event = None
-    event_id = session.get(CURRENT_KEY)
-    if event_id is not None:
-        from app.models import Event
-        event = db.session.get(Event, event_id)
-        if event is None or is_shared(event) or event.archived_at is not None:
-            session.pop(CURRENT_KEY, None)
-            event = None
-    request.environ[_CURRENT] = event
-    return event
-
-
-def bar_event():
-    """The event of the bar on this page, or None. Step 1h (K9): never on
-    the event page itself (the title says where you are); the session still
-    remembers the event, so the pages of its issues keep the bar."""
+def _mark_event_context(event):
+    """An issue page of an event that is not public belongs to that event:
+    the menu item for events is active there, not Have your say."""
     from flask import has_request_context, request
-    if not has_request_context() or request.endpoint == 'events.page':
+    if has_request_context() and event is not None:
+        request.environ[_CONTEXT] = event
+
+
+def page_event():
+    """The event this page belongs to (its event page or a page of one of its
+    issues), or None."""
+    from flask import has_request_context, request
+    if not has_request_context():
         return None
-    return request.environ.get(_BAR)
+    return request.environ.get(_CONTEXT)
 
 
 def inside(issue):
-    """An issue of an event that is not shared, with EVENTS on: no breadcrumb
-    from Have your say; the bar takes its place."""
+    """An issue of an event that is not shared, with EVENTS on: the link back
+    goes to the event, not to Have your say."""
     return (enabled() and issue is not None and issue.event_id is not None
             and issue.event is not None and not is_shared(issue.event))
 
@@ -927,63 +879,7 @@ def lock_votes(issue, start):
         event.everyone_votes_locked_at = start
 
 
-# ── Step 1g: the right to organise events, on request (K14) ──────────────
-
-def can_request(user):
-    """Who may ask for the right: whoever may contribute and does not have it."""
-    return _contributor(user) and not can_create(user)
-
-
-def open_request(user):
-    """The user's open request to organise events, or None."""
-    from app.models import EventOrganiserRequest
-    if not _active(user):
-        return None
-    return (EventOrganiserRequest.query.filter_by(user_id=user.id, status='open')
-            .order_by(EventOrganiserRequest.id.desc()).first())
-
-
-def last_request(user):
-    """The user's latest request that is not withdrawn (open, granted or
-    rejected), for the block "Organise an event yourself?"; None if none."""
-    from app.models import EventOrganiserRequest
-    if not _active(user):
-        return None
-    return (EventOrganiserRequest.query.filter(EventOrganiserRequest.user_id == user.id,
-                                               EventOrganiserRequest.status != 'withdrawn')
-            .order_by(EventOrganiserRequest.id.desc()).first())
-
-
-def parse_request(text):
-    """(text, error): the explanation of a request, 1 to 500 characters
-    after stripping. error is 'empty' or 'long', or None."""
-    from app.models import ORGANISER_REQUEST_MAX
-    text = (text or '').strip()
-    if not text:
-        return text, 'empty'
-    if len(text) > ORGANISER_REQUEST_MAX:
-        return text, 'long'
-    return text, None
-
-
-def submit_request(user, text, lang=None):
-    """A new open request; None when the user already has one open. The
-    moderators get a notification (category melding). Does not commit."""
-    from app import notifications
-    from app.models import EventOrganiserRequest
-    if open_request(user) is not None:
-        return None
-    req = EventOrganiserRequest(user_id=user.id, text=text, status='open', lang=lang)
-    db.session.add(req)
-    db.session.flush()
-    notifications.emit('melding', notifications.moderators(), actor_id=user.id, organiser_request_id=req.id)
-    return req
-
-
-def withdraw_request(req, now=None):
-    req.status = 'withdrawn'
-    req.decided_at = now or datetime.utcnow()
-
+# ── Step 1g: the right to organise events (K14; the request flow went in step 1o3) ──
 
 def _log_user(actor, action, user):
     from app import issues
@@ -1006,33 +902,6 @@ def revoke_right(user, actor):
     _log_user(actor, 'revoke_organise', user)
 
 
-def decide_request(req, actor, allow, reason=None, now=None):
-    """Allow or reject an open request: allowing gives the right. Logs it.
-    The caller commits and then notifies the user (notify_system)."""
-    now = now or datetime.utcnow()
-    req.status = 'granted' if allow else 'rejected'
-    req.decided_by_id = actor.id
-    req.decided_at = now
-    req.reason = None if allow else ((reason or '').strip() or None)
-    if allow:
-        grant_right(req.user, actor, now=now, action='allow_request')
-    else:
-        _log_user(actor, 'reject_request', req.user)
-
-
-def open_requests():
-    """The open requests, oldest first, with their users (one query)."""
-    from sqlalchemy.orm import joinedload
-    from app.models import EventOrganiserRequest
-    return (EventOrganiserRequest.query.options(joinedload(EventOrganiserRequest.user))
-            .filter_by(status='open').order_by(EventOrganiserRequest.created_at, EventOrganiserRequest.id).all())
-
-
-def open_request_count():
-    from app.models import EventOrganiserRequest
-    return EventOrganiserRequest.query.filter_by(status='open').count()
-
-
 def all_events():
     """Every event for the moderators' overview, newest first: [(event,
     first_day, n_issues)] in a fixed number of queries."""
@@ -1048,8 +917,9 @@ def all_events():
 
 
 def delete_requests_for(user_id):
-    """An account that is deleted: its requests go (with the notifications
-    that point at them); requests it decided keep no name. Does not commit."""
+    """An account that is deleted: its old requests go (with the notifications
+    that point at them); requests it decided keep no name. The request flow
+    went in step 1o3, the table stays until step 1p. Does not commit."""
     from app.models import EventOrganiserRequest, Notification, User
     ids = [i for (i,) in db.session.query(EventOrganiserRequest.id).filter_by(user_id=user_id)]
     if ids:
@@ -1165,17 +1035,27 @@ def time_in(event, lang=None):
     return gettext('time in %(city)s', city=timezone_city(event.timezone or DEFAULT_TIMEZONE, lang or i18n.current()))
 
 
-def _day_line(event, day, lang):
+def _day_line(event, day, lang, zone=True):
+    """One day; with zone "(time in <city>)" after it (the invitation, T12); without it
+    the page shows the time zone as an icon."""
     from flask_babel import format_datetime, gettext
     start = format_datetime(to_event_time(event, day.starts_at), 'EEEE d MMMM y, HH:mm')
     end = format_datetime(to_event_time(event, day.ends_at), 'HH:mm')
-    return f"{start[:1].upper()}{start[1:]} {gettext('to')} {end} ({time_in(event, lang)})"
+    line = f"{start[:1].upper()}{start[1:]} {gettext('to')} {end}"
+    return f"{line} ({time_in(event, lang)})" if zone else line
 
 
-def when_lines(event, lang=None):
+def city(event, lang=None):
+    """Step 1o3 (T12): the city of the event's time zone in the reader's language, for the time zone icon."""
+    from app import i18n
+    return timezone_city(event.timezone or DEFAULT_TIMEZONE, lang or i18n.current())
+
+
+def when_lines(event, lang=None, zone=True):
     """Per day "Saturday 12 December 2026, 19:00 to 22:00 (time in
-    Amsterdam)", in the time zone of the event (K16)."""
-    return [_day_line(event, day, lang) for day in event.days]
+    Amsterdam)", in the time zone of the event (K16); without zone the part
+    in brackets goes (the page shows the icon, step 1o3)."""
+    return [_day_line(event, day, lang, zone) for day in event.days]
 
 
 def when_short(event, lang=None):
@@ -1197,13 +1077,11 @@ def local_days(event):
 def invitation_text(event, lang=None, link=None):
     """The invitation (K17): plain text in the language of the page, to paste
     into an invitation of Teams or Zoom, a mail or an app."""
-    from urllib.parse import urlsplit
     from flask import url_for
     from flask_babel import gettext
     from app import content_i18n, i18n
     lang = lang or i18n.current()
     link = link or url_for('events.page', code=event.code, _external=True, _scheme='https')
-    host = urlsplit(link).netloc
     name = content_i18n.text_for(event, 'name', lang) or event.name
     note = (content_i18n.text_for(event, 'note', lang) or event.note or '').strip()
     # TRANSLATORS: first line of the invitation text an organiser copies; %(name)s is the name of the event.
@@ -1217,10 +1095,10 @@ def invitation_text(event, lang=None, link=None):
         lines += ['\n'.join(line.rstrip() for line in note.splitlines()), '']
     # TRANSLATORS: in the invitation text, followed on the next line by the full link to the event.
     lines += [gettext('Join via this link:'), link, '']
-    # TRANSLATORS: in the invitation text; %(site)s is the address of the site, %(code)s the event code.
-    lines += [gettext('Or go to %(site)s/events and enter the event code: %(code)s', site=host, code=event.code), '']
+    # TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3: no reference to a page).
+    lines += [gettext('Event code: %(code)s', code=event.code), '']
     # TRANSLATORS: in the invitation text, for people without an account.
-    lines += [gettext('No account yet? Create one via the link. It takes a few minutes.'), '']
+    lines += [gettext('No account yet? You create one via the link.'), '']
     if event.created_by:
         # TRANSLATORS: last line of the invitation text: who organises the event.
         lines.append(gettext('Organiser: %(name)s', name=event.created_by.public_name))
@@ -1337,83 +1215,154 @@ def migrate_rules(now=None):
 # ── Step 1j: the line per state of the event (K20) ───────────────────────
 
 def state_line(event, now=None):
-    """(strong, rest) for the line under the explanation on the event page,
-    in the reader's language and the time zone of the event; None without
-    days. Planned, running (until the end of today's day), between two days
-    (the next day), finished."""
+    """Step 1o3 (F-3): the line under the explanation on the event page, as
+    plain text in the reader's language and the time zone of the event; None
+    without days. Before the first day, running, between two days (the next
+    day), finished."""
     from flask_babel import format_datetime, gettext
     if not event.days:
         return None
     now = now or datetime.utcnow()
-
-    def day(moment):
-        return format_datetime(to_event_time(event, moment), 'EEEE d MMMM')
-
-    def hour(moment):
-        return format_datetime(to_event_time(event, moment), 'HH:mm')
     days = list(event.days)
     if now < days[0].starts_at:
-        # TRANSLATORS: on the event page before the event; %(day)s is a day such as "Saturday 12 December", %(time)s a time such as "19:00".
-        return (gettext('This event starts on %(day)s at %(time)s.', day=day(days[0].starts_at),
-                        time=hour(days[0].starts_at)),
-                # TRANSLATORS: on the event page before the event, after "This event starts on ...".
-                gettext('You can already read the issues; you can take part from the start.'))
+        # TRANSLATORS: on the event page before the first day; participants can only read until then.
+        return gettext('You can take part from the start of the event.')
     if now > last_end(event):
         # TRANSLATORS: on the event page after the last day of the event.
-        return gettext('This event is over.'), None
-    today = next((d for d in days if d.starts_at <= now <= d.ends_at), None)
-    if today is not None:
-        # TRANSLATORS: on the event page during a day of the event; %(time)s is the end of today, such as "22:00".
-        return (gettext('The event is running.'), gettext('You can take part now until %(time)s.',
-                                                            time=hour(today.ends_at)))
+        return gettext('This event is over.')
+    if any(d.starts_at <= now <= d.ends_at for d in days):
+        # TRANSLATORS: on the event page during a day of the event.
+        return gettext('The event is running.')
     coming = next(d for d in days if d.starts_at > now)
+    when = to_event_time(event, coming.starts_at)
     # TRANSLATORS: on the event page between two days of the event; %(day)s is a day such as "Sunday 13 December", %(time)s a time.
-    strong = gettext('The event continues on %(day)s at %(time)s.', day=day(coming.starts_at),
-                     time=hour(coming.starts_at))
-    # TRANSLATORS: on the event page between two days, when the platform stays open between the days.
-    return strong, (gettext('Until then you can continue online.') if event.online_between else None)
+    line = gettext('The event continues on %(day)s at %(time)s.', day=format_datetime(when, 'EEEE d MMMM'),
+                   time=format_datetime(when, 'HH:mm'))
+    if event.online_between:
+        # TRANSLATORS: on the event page between two days, when the platform stays open between the days.
+        line += ' ' + gettext('Until then you can continue online.')
+    return line
 
 
-# ── Step 1j: following an event (K20) ────────────────────────────────────
+# ── Step 1o3: taking part in an event (replaces following, K20) ───────────
 
-def can_follow(event, user):
-    """"Follow this event": logged in, not a former account, not the organiser."""
-    return event is not None and _active(user) and event.created_by_id != user.id
-
-
-def is_following(event, user):
-    from app.models import EventFollow
-    if not _active(user):
+def is_participant(event, user):
+    """The organiser always; otherwise a row in event_participants."""
+    from app.models import EventParticipant
+    if event is None or not _active(user):
         return False
-    return db.session.query(EventFollow.id).filter_by(event_id=event.id, user_id=user.id).first() is not None
+    if event.created_by_id == user.id:
+        return True
+    return db.session.query(EventParticipant.id).filter_by(event_id=event.id, user_id=user.id).first() is not None
 
 
-def toggle_follow(event, user):
-    """On or off; True when the user follows now. Does not commit."""
-    from app.models import EventFollow
-    row = EventFollow.query.filter_by(event_id=event.id, user_id=user.id).first()
-    if row is not None:
-        db.session.delete(row)
+def can_stop(event, user):
+    """"Stop taking part": a participant who is not the organiser."""
+    return event is not None and _active(user) and event.created_by_id != user.id and is_participant(event, user)
+
+
+def join(event, user):
+    """The user takes part from now on (opening the link, the QR code or the
+    code). Nothing for a visitor without an account, the organiser, an
+    archived event or someone who already takes part. Does not commit."""
+    from app.models import EventParticipant
+    if event is None or not _active(user) or event.created_by_id == user.id or event.archived_at is not None:
         return False
-    db.session.add(EventFollow(event_id=event.id, user_id=user.id))
+    if is_participant(event, user):
+        return False
+    db.session.add(EventParticipant(event_id=event.id, user_id=user.id))
     return True
 
 
-def delete_follows_for(user_id):
-    """An account that is deleted: it follows no event any more. Does not commit."""
-    from app.models import EventFollow
+def stop(event, user):
+    """"Stop taking part": the row goes (not for the organiser). Does not commit."""
+    from app.models import EventParticipant
+    if not can_stop(event, user):
+        return False
+    EventParticipant.query.filter_by(event_id=event.id, user_id=user.id).delete(synchronize_session=False)
+    return True
+
+
+def join_remembered(user):
+    """At login: the events opened in this browser without an account (the
+    cookie of K20) become participations. Does not commit."""
+    from app.models import Event
+    ids = remembered_ids()
+    if not enabled() or not ids or not _active(user):
+        return 0
+    found = Event.query.filter(Event.id.in_(ids), Event.archived_at.is_(None)).all()
+    return sum(1 for event in found if join(event, user))
+
+
+def delete_participations_for(user_id):
+    """An account that is deleted takes part in no event any more (also the
+    old follows of step 1j). Does not commit."""
+    from app.models import EventFollow, EventParticipant
+    EventParticipant.query.filter_by(user_id=user_id).delete(synchronize_session=False)
     EventFollow.query.filter_by(user_id=user_id).delete(synchronize_session=False)
 
 
-def followers(event):
-    from app.models import EventFollow, User
-    return (User.query.join(EventFollow, EventFollow.user_id == User.id)
-            .filter(EventFollow.event_id == event.id).order_by(User.id).all())
+def participants(event):
+    """Everyone who takes part: the organiser and the rows, for the notifications."""
+    from app.models import EventParticipant, User
+    found = (User.query.join(EventParticipant, EventParticipant.user_id == User.id)
+             .filter(EventParticipant.event_id == event.id).order_by(User.id).all())
+    if event.created_by is not None and all(u.id != event.created_by_id for u in found):
+        found.insert(0, event.created_by)
+    return found
+
+
+def migrate_participants():
+    """Step 1o3: every follow of step 1j becomes a participation (idempotent:
+    only the pairs that are not there yet). Returns the number added."""
+    from app.models import EventFollow, EventParticipant
+    have = {(e, u) for e, u in db.session.query(EventParticipant.event_id, EventParticipant.user_id)}
+    added = 0
+    for event_id, user_id in db.session.query(EventFollow.event_id, EventFollow.user_id):
+        if (event_id, user_id) not in have:
+            db.session.add(EventParticipant(event_id=event_id, user_id=user_id))
+            have.add((event_id, user_id))
+            added += 1
+    if added:
+        db.session.commit()
+    return added
+
+
+MENU_DAYS = 30
+_MENU = 'guf.event_menu'
+
+
+def menu_entry(user, now=None):
+    """Step 1o3: the item for events in the main menu, after Have your say:
+    None, or (label key, url). Only for whoever takes part in at least one
+    event whose last day is at most 30 days over, or may organise events.
+    With exactly one such event 'event' and its page; otherwise 'events' and
+    /events. Once per request, a fixed number of queries."""
+    from flask import has_request_context, request, url_for
+    from app.models import Event, EventParticipant
+    if not enabled() or not _active(user):
+        return None
+    if has_request_context() and _MENU in request.environ:
+        return request.environ[_MENU]
+    now = now or datetime.utcnow()
+    from sqlalchemy.orm import selectinload
+    joined = db.session.query(EventParticipant.event_id).filter(EventParticipant.user_id == user.id)
+    found = (Event.query.options(selectinload(Event.days))
+             .filter(Event.archived_at.is_(None), db.or_(Event.created_by_id == user.id, Event.id.in_(joined))).all())
+    recent = [e for e in found if not e.days or last_end(e) >= now - timedelta(days=MENU_DAYS)]
+    entry = None
+    if len(recent) == 1:
+        entry = ('event', url_for('events.page', code=recent[0].code), recent[0].id)
+    elif recent or has_right(user):
+        entry = ('events', url_for('events.lookup'), None)
+    if has_request_context():
+        request.environ[_MENU] = entry
+    return entry
 
 
 def notify_new_issue(issue, actor_id=None):
-    """The followers of the event of `issue` (not who added it): a new issue
-    in the event. Only with EVENTS on. Does not commit."""
+    """The participants of the event of `issue` (not who added it): a new
+    issue in the event. Only with EVENTS on. Does not commit."""
     from app import notifications
     if not enabled() or issue.event_id is None:
         return
@@ -1421,12 +1370,12 @@ def notify_new_issue(issue, actor_id=None):
     event = db.session.get(Event, issue.event_id)
     if event is None:
         return
-    notifications.emit('gevolgd', followers(event), actor_id=actor_id, issue_id=issue.id,
+    notifications.emit('event', participants(event), actor_id=actor_id, issue_id=issue.id,
                        event_key=f'event:{event.id}:issue:{issue.id}')
 
 
 def notify_phase(event, phase, start, actor_id=None):
-    """The followers of the event (not who moved it): the event is in a new phase. Does not commit."""
+    """The participants of the event (not who moved it): the event is in a new phase. Does not commit."""
     from app import notifications
-    notifications.emit('gevolgd', followers(event), actor_id=actor_id,
+    notifications.emit('event', participants(event), actor_id=actor_id,
                        event_key=f'event:{event.id}:phase:{phase}:{start.isoformat(timespec="seconds")}')

@@ -1096,6 +1096,25 @@ class EventFollow(db.Model):
     __table_args__ = (db.UniqueConstraint('user_id', 'event_id', name='uq_event_follow'),)
 
 
+class EventParticipant(db.Model):
+    """Events step 1o3: a logged in user takes part in an event once they
+    open the event page via the link, the QR code or the event code (also
+    after logging in or signing up there; the events in the cookie of K20
+    become participations at login). Participants get the notifications of
+    the event and see it in the menu and on /events. "Stop taking part"
+    removes the row; opening the link again adds it. The organiser always
+    takes part without a row. Replaces following (event_follows, kept until
+    the clean up of step 1p)."""
+    __tablename__ = "event_participants"
+
+    id        = db.Column(db.Integer, primary_key=True)
+    event_id  = db.Column(db.Integer, db.ForeignKey('events.id'), nullable=False, index=True)
+    user_id   = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    joined_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    __table_args__ = (db.UniqueConstraint('event_id', 'user_id', name='uq_event_participant'),)
+
+
 # Events step 1g (K14): the states of a request to organise events.
 ORGANISER_REQUEST_STATES = ('open', 'granted', 'rejected', 'withdrawn')
 ORGANISER_REQUEST_MAX = 500

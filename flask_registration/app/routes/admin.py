@@ -243,7 +243,6 @@ def moderator_dashboard():
 
     from app.routes.forum import _auto_translate
     from app import events as _events
-    organise_open = _events.open_request_count() if _events.enabled() else 0
     # Events step 1j (K19): an issue of an event has no phase button of its
     # own here, but a link to its event (the codes in one query).
     from app.models import Event
@@ -252,7 +251,6 @@ def moderator_dashboard():
                     if event_ids and _events.enabled() else {})
     return render_template(
         'moderator/dashboard.html',
-        organise_open=organise_open,
         auto_translate=_auto_translate(),  # the dispute notes: "always translate"
         meldingen=meldingen,
         stroom=stroom,
@@ -352,7 +350,6 @@ def rights_settings():
         for key in RIGHTS_SWITCHES:
             issues.set_delete_setting(key, request.form.get(key) == '1', user_id=current_user.id)
         db.session.commit()
-        flash(gettext('Rights saved.'), 'success')
         return redirect(url_for('admin.rights_settings'))
     return render_template('moderator/rechten.html', admin_action_form=form,
                            settings={key: issues.delete_setting(key) for key in RIGHTS_SWITCHES})
@@ -671,7 +668,6 @@ def admin_thresholds():
                 values[key] = int(raw)
         if not errors:
             status.set_thresholds(values, user_id=current_user.id)
-            flash(gettext('Thresholds saved.'), 'success')
             return redirect(url_for('admin.admin_thresholds'))
     return render_template('admin/thresholds.html', thresholds=status.get_thresholds(),
                            labels=status.THRESHOLD_LABELS, defaults=status.DEFAULT_THRESHOLDS,
@@ -702,7 +698,6 @@ def admin_proposal_limits():
                 values[phase] = int(raw)
         if not errors:
             proposals.set_max_days(values, user_id=current_user.id)
-            flash(gettext('Maximum durations saved.'), 'success')
             return redirect(url_for('admin.admin_proposal_limits'))
     from app import issue_lifecycle
     return render_template('admin/proposal_limits.html', max_days=proposals.get_max_days(),
@@ -727,7 +722,6 @@ def admin_issue_silence():
         flash(gettext('Enter a whole number from 1 to 365.'), 'error')
     else:
         issue_lifecycle.set_silence_days(int(raw), user_id=current_user.id)
-        flash(gettext('Saved.'), 'success')
     return redirect(url_for('admin.admin_proposal_limits') + '#stilte')
 
 
@@ -815,63 +809,6 @@ def _events_moderator():
         abort(403)
 
 
-def _reason_error():
-    # TRANSLATORS: error under the field Reason when rejecting a request to organise events.
-    return gettext('Use at most 500 characters.')
-
-
-@admin_bp.route('/moderator/verzoeken')
-@login_required
-def moderator_requests():
-    """The open requests to organise events: the user (with a link), their
-    status, the date and the explanation, with Allow and Reject (an optional
-    reason). A fixed number of queries."""
-    _events_moderator()
-    from app import content_i18n, events
-    from app.utils import _pop_form_state
-    rows = events.open_requests()
-    content_i18n.preload(rows, 'text')
-    errors, data = _pop_form_state('organise_reject')
-    return render_template('moderator/verzoeken.html', rows=rows, errors=errors or {}, form_data=data or {})
-
-
-@admin_bp.route('/moderator/verzoeken/<int:req_id>', methods=['POST'])
-@login_required
-def moderator_request_decide(req_id):
-    _events_moderator()
-    from app import events, notifications
-    from app.models import ORGANISER_REQUEST_MAX, EventOrganiserRequest
-    from app.routes.forum import _require_csrf
-    from app.utils import _stash_form_state
-    _require_csrf()
-    req = db.session.get(EventOrganiserRequest, req_id)
-    if req is None:
-        abort(404)
-    if req.status != 'open':
-        # TRANSLATORS: a moderator acts on a request to organise events that was already decided or withdrawn.
-        flash(gettext('This request has already been handled.'), 'error')
-        return redirect(url_for('admin.moderator_requests'), code=303)
-    action = request.form.get('action')
-    if action not in ('allow', 'reject'):
-        abort(400)
-    reason = (request.form.get('reason') or '').strip()
-    if action == 'reject' and len(reason) > ORGANISER_REQUEST_MAX:
-        _stash_form_state('organise_reject', {str(req.id): _reason_error()}, {str(req.id): reason})
-        return redirect(url_for('admin.moderator_requests') + f'#verzoek-{req.id}', code=303)
-    events.decide_request(req, current_user, action == 'allow', reason=reason)
-    db.session.commit()
-    # The user hears the outcome, in their own language (in the app and by email).
-    notifications.notify_system(req.user, 'organiseren_ja' if action == 'allow' else 'organiseren_nee',
-                                organiser_request=req)
-    if action == 'allow':
-        # TRANSLATORS: message to a moderator after allowing a request; %(username)s is the user.
-        flash(gettext('@%(username)s may organise events now.', username=req.user.username), 'success')
-    else:
-        # TRANSLATORS: message to a moderator after rejecting a request; %(username)s is the user.
-        flash(gettext('The request of @%(username)s has been rejected.', username=req.user.username), 'success')
-    return redirect(url_for('admin.moderator_requests'), code=303)
-
-
 @admin_bp.route('/moderator/events')
 @login_required
 def moderator_events():
@@ -894,10 +831,10 @@ def moderator_events():
 @admin_bp.route('/moderator/gebruiker/<int:user_id>/organiseren', methods=['POST'])
 @login_required
 def gebruiker_organiseren(user_id):
-    """Give or take away the right "May organise events" without a request
-    (K14). Giving it while a request is open allows that request."""
+    """Give or take away the right "May organise events" (K14; the request
+    flow went in step 1o3)."""
     _events_moderator()
-    from app import events, notifications
+    from app import events
     from app.routes.forum import _require_csrf
     _require_csrf()
     user = db.session.get(User, user_id)
@@ -907,20 +844,9 @@ def gebruiker_organiseren(user_id):
         abort(400)   # they have the right anyway
     action = request.form.get('action')
     if action == 'give' and not user.can_organise_events:
-        req = events.open_request(user)
-        if req is not None:
-            events.decide_request(req, current_user, True)
-        else:
-            events.grant_right(user, current_user)
+        events.grant_right(user, current_user)
         db.session.commit()
-        if req is not None:
-            notifications.notify_system(user, 'organiseren_ja', organiser_request=req)
-        # TRANSLATORS: message to a moderator after giving the right to organise events; %(username)s is the user.
-        flash(gettext('@%(username)s may organise events now.', username=user.username), 'success')
     elif action == 'revoke' and user.can_organise_events:
         events.revoke_right(user, current_user)
         db.session.commit()
-        # TRANSLATORS: message to a moderator after taking away the right to organise events.
-        flash(gettext('@%(username)s may no longer organise events. Existing events stay.', username=user.username),
-              'success')
     return redirect(url_for('admin.gebruiker', user_id=user.id) + '#organiseren', code=303)

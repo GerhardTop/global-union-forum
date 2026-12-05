@@ -7,9 +7,17 @@
   </a>
 
   <nav class="gu-header__nav" id="siteNav" aria-label="{{ _('Navigation') }}">
-    {%- set here_event = header_event() %}
-    <a href="{{ url_for('events.page', code=here_event.code) if here_event else url_for('issues.index') }}"
-       {% if request.endpoint and (request.endpoint.startswith('issues.') or (here_event and request.endpoint == 'events.page')) %}class="is-active"{% endif %}>{{ _('Have your say') }}</a>
+    {#- Step 1o3 (K24): Have your say always goes to the overview; after it the item for events, only for
+        whoever takes part in a recent event or may organise events. Active on the event pages, the pages of
+        the issues of an event that is not public, and /events. #}
+    {%- set menu_ev = event_menu(current_user) if events_on else none %}
+    {%- set in_event = events_on and (page_event() is not none or (request.endpoint or '').startswith('events.')) %}
+    <a href="{{ url_for('issues.index') }}"
+       {% if request.endpoint and request.endpoint.startswith('issues.') and not in_event %}class="is-active"{% endif %}>{{ _('Have your say') }}</a>
+    {%- if menu_ev %}
+    {# TRANSLATORS: main menu item: "Event" goes to the one event you take part in, "Events" to the page Events. #}
+    <a href="{{ menu_ev[1] }}"{% if in_event %} class="is-active"{% endif %}>{{ _('Event') if menu_ev[0] == 'event' else _('Events') }}</a>
+    {%- endif %}
     <a href="{{ url_for('main.manifest') }}"
        {% if request.endpoint == 'main.manifest' %}class="is-active"{% endif %}>{{ _('Manifesto') }}</a>
     <a href="{{ url_for('main.faq') }}"

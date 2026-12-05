@@ -2,7 +2,7 @@ from datetime import datetime
 
 from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify, abort, session
 from flask_login import login_required, current_user
-from flask_babel import gettext, gettext as _, get_locale
+from flask_babel import gettext as _, get_locale
 
 from app import db, bcrypt
 from app.forms import ForumActionForm
@@ -92,14 +92,10 @@ def over_mij():
     # proposal page). Only an internal path counts; else back to the profile.
     back = safe_next(request.form.get("next"), None)
     action = request.form.get("action")
-    message = None
     if action == "save":
         participants.save(current_user, request.form)
-        message = gettext('Saved.')
     elif action == "clear":
         participants.clear(current_user)
-        # TRANSLATORS: profile, About me: the message after "Clear answers".
-        message = gettext('Your answers have been cleared.')
     elif action != "skip":   # skip: nothing to save, asked_at is already set
         abort(400)
     db.session.commit()
@@ -109,8 +105,7 @@ def over_mij():
             from app.routes.issues import PP_SAVED
             session[PP_SAVED] = back.split("#")[0].split("?")[0]
         return redirect(back, code=303)
-    if message:
-        flash(message, "success")
+    # Step 1o3 (R1): back to the section, where the answers show; no message.
     return redirect(url_for("profile.profile") + "#over-mij", code=303)
 
 
@@ -171,7 +166,6 @@ def profiel_naamweergave():
     db.session.commit()
     if is_xhr:
         return jsonify({'ok': True, 'show_real_name': want_real})
-    flash(gettext('Saved.'), "success")
     return redirect(url_for("profile.profile") + "#guNameDisplay", code=303)
 
 
@@ -214,8 +208,8 @@ def notificaties():
         _require_csrf()
         notifications.save_from_form(current_user, request.form)
         db.session.commit()
-        flash(gettext('Saved'), "success")
-        return redirect(url_for("profile.notificaties"))
+        # Step 1o3 (R1): saving the settings goes back to the page they came from, Profile.
+        return redirect(url_for("profile.profile"), code=303)
     allowed = set(notifications.allowed_categories(current_user))
     return render_template(
         "notificaties.html",

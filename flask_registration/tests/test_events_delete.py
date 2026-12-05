@@ -16,7 +16,7 @@ import pytest
 
 from app import content_i18n, db as _db, events, issue_lifecycle, issues
 from app import issue_proposals as ip
-from app.models import (ContentTranslation, Event, EventDay, EventFollow, Issue, IssueFollow, IssueProposal,
+from app.models import (ContentTranslation, Event, EventDay, EventParticipant, Issue, IssueFollow, IssueProposal,
                         IssueProposalVote, ModerationAction, Post, Thread)
 from tests.test_delete_issue import _clean_session  # noqa: F401  (autouse fixture)
 from tests.test_events_manage import _event, _issue_in, _uid
@@ -51,7 +51,7 @@ def _full_event(organiser, member, n_issues=2):
         issue_lifecycle.toggle_follow(issue, member)
         content_i18n.set_translation(issue, 'title', 'en', f'Question {_uid()}')
         found.append(issue)
-    events.toggle_follow(event, member)
+    events.join(event, member)
     content_i18n.set_translation(event, 'name', 'en', f'Event {_uid()}')
     _db.session.commit()
     return event, found
@@ -73,8 +73,8 @@ def test_the_organiser_deletes_an_event_with_everything(app, make_user, on):
     settings = _get(client, f'/events/{code}/instellingen')[1]
     section = settings.split('<section class="gu-eventdel"')[1].split('</section>')[0]
     assert '<h2 id="eventDelHead">Event verwijderen</h2>' in section
-    assert ('Het event verdwijnt met alle vraagstukken, voorstellen en stemmen. Je krijgt eerst te zien wat er '
-            'verdwijnt.') in section
+    assert 'Het event verdwijnt met alle vraagstukken, voorstellen en stemmen.</p>' in section
+    assert 'Je krijgt eerst te zien' not in section
     assert f'href="/events/{code}/verwijderen?next=/events/{code}/instellingen"' in section
     assert 'class="gu-btn gu-del__btn">Event verwijderen</a>' in section
     status, page = _get(client, _url(event, f'/events/{code}/instellingen'))
@@ -83,17 +83,17 @@ def test_the_organiser_deletes_an_event_with_everything(app, make_user, on):
     assert '<span class="gu-pill gu-del__admin">Organisator</span>' in page
     counts = dict(events.delete_counts(event))
     assert [k for k, _n in events.delete_counts(event)] == ['issues', 'proposals', 'facts', 'messages', 'votes',
-                                                             'followers']
-    assert {k: counts[k] for k in ('issues', 'proposals', 'facts', 'votes', 'followers')} == \
-        {'issues': 2, 'proposals': 4, 'facts': 2, 'votes': 2, 'followers': 3}
+                                                             'participants']
+    assert {k: counts[k] for k in ('issues', 'proposals', 'facts', 'votes', 'participants')} == \
+        {'issues': 2, 'proposals': 4, 'facts': 2, 'votes': 2, 'participants': 1}
     assert counts['messages'] >= 2   # the messages, also the opening post of each discussion
     assert '<b>2</b> vraagstukken' in page and '<b>4</b> voorstellen' in page and '<b>2</b> feiten' in page
-    assert '<b>2</b> stemmen' in page and '<b>3</b> volgers worden ontkoppeld' in page
+    assert '<b>2</b> stemmen' in page and '<b>1</b> deelnemer wordt ontkoppeld' in page
     assert ('<strong>Dit kun je niet terugdraaien.</strong> Ook de bijdragen van andere deelnemers '
             'verdwijnen.') in page
     assert f'Typ de naam van het event om te bevestigen: <strong lang="nl">{name}</strong>' in page
     assert f'class="gu-btn gu-btn--ghost" href="/events/{code}/instellingen">Annuleren' in page
-    assert 'De knop wordt pas actief als de naam exact klopt.' in page
+    assert 'De knop wordt pas actief' not in page   # step 1o3 (T4)
     resp = _req(client, 'POST', _url(event), data={'confirm_name': f'  {name} '})
     assert resp.status_code == 303 and resp.location.endswith('/events')
     _db.session.expire_all()
@@ -103,7 +103,7 @@ def test_the_organiser_deletes_an_event_with_everything(app, make_user, on):
     assert Post.query.filter(Post.thread_id.in_(thread_ids)).count() == 0
     assert IssueProposal.query.filter(IssueProposal.issue_id.in_(issue_ids)).count() == 0
     assert IssueFollow.query.filter(IssueFollow.issue_id.in_(issue_ids)).count() == 0
-    assert EventFollow.query.filter_by(event_id=event_id).count() == 0
+    assert EventParticipant.query.filter_by(event_id=event_id).count() == 0
     assert EventDay.query.filter_by(event_id=event_id).count() == 0
     assert ContentTranslation.query.filter_by(object_type='events', object_id=event_id).count() == 0
     assert ContentTranslation.query.filter(ContentTranslation.object_type == 'issues',

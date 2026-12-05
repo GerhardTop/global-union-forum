@@ -1,16 +1,20 @@
 {% extends "base.html" %}
-{# TRANSLATORS: the title of the page Events (/events): the event code, your events, and asking to organise one. #}
+{# TRANSLATORS: the title of the page Events (/events): the event code and your events. #}
 {% block title %}{{ _('Events') }} · Global Union{% endblock %}
 {#
-  Events step 1g (docs/events.md, K14, K15), built to
-  docs/design/event-events.html: the title "Events" (with "+ New event" for
-  whoever may organise), the block "Do you have an event code?", "Your
-  events", and without the right "Organise an event yourself?" with the
-  request. A visitor without an account sees the title and the code block.
-  Context: can_create, your_events, request_block, last, errors, form_data.
+  Events step 1g (K15), step 1o3 (K24, docs/design/event-events.html): the
+  title "Events" (with "+ New event" for whoever may organise), the card
+  with the field "Event code", and the list of your events: the date (with
+  the time zone icon), the name, the place, the pill Organiser, the state
+  and the number of issues; on the right "Go to the event", a pencil to the
+  settings for whoever manages it and a bin to stop taking part (the
+  question then appears in the row; without JavaScript its own page). No
+  heading above the list, no request to organise events any more.
+  Context: can_create, your_events, can_manage.
 #}
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt_inline with context %}
+{% from 'events/_tz.html' import tz_icon with context %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner gu-events">
 
@@ -30,76 +34,76 @@
     {% include 'events/_code_form.html' %}
 
     {% if your_events %}
-    {# TRANSLATORS: the state of an event in "Your events": the first day has not begun yet. #}
+    {# TRANSLATORS: the state of an event on /events: the first day has not begun yet. #}
     {% set state_labels = {'planned': _('Planned'), 'running': _('Ongoing'), 'finished': _('Finished')} %}
-    <section class="gu-yourevents" aria-labelledby="yourEvents">
-      <h2 class="gu-events__h2" id="yourEvents">{{ _('Your events') }}</h2>
-      <ul class="gu-yourevents__list">
-        {% for ev, organiser, was_there, st, n_issues in your_events %}
-        {% set first = event_when_short(ev) %}
-        {% set place = event_where(ev) %}
-        <li class="gu-yourevents__item">
-          <div class="gu-yourevents__body">
-            <p class="gu-yourevents__eyebrow">{{ _('Event') }}{% if first %} · {{ first }}{% endif %}{% if place %}{{ ', ' if first else ' · ' }}{{ place }}{% endif %}</p>
-            <span class="gu-yourevents__name">{{ mt_inline(ev, 'name') }}</span>
-            <span class="gu-yourevents__meta">
-              {% if organiser %}<span class="gu-yourevents__pill">{{ _('Organiser') }}</span>{% endif %}
-              <span class="gu-yourevents__state">{{ state_labels[st] }}</span>
-              <span>{{ ngettext('%(num)d issue', '%(num)d issues', n_issues) }}</span>
-            </span>
-          </div>
-          {# Step 1g: always the same words (the bar links back with the name of the event). Step 1n: always on the right. #}
+    {# TRANSLATORS: accessible name of the list of your events on /events (it has no visible heading). #}
+    <ul class="gu-yourevents__list" aria-label="{{ _('Your events') }}">
+      {% for ev, organiser, st, n_issues in your_events %}
+      {% set name = content_i18n.text_for(ev, 'name', lang) or ev.name %}
+      {% set dates = event_dates(ev) %}
+      {% set place = event_place(ev) %}
+      {#- Logged in, every row that is not your own is an event you take part in (events.your_events): no query per row. #}
+      {% set stoppable = current_user.is_authenticated and not organiser %}
+      <li class="gu-yourevents__item">
+        <div class="gu-yourevents__body">
+          {% if dates %}<p class="gu-yourevents__date">{{ dates }} {{ tz_icon(event_city(ev), 'tz' ~ ev.id) }}</p>{% endif %}
+          <span class="gu-yourevents__name">{{ mt_inline(ev, 'name') }}</span>
+          {% if place %}<p class="gu-yourevents__place">{{ place }}</p>{% endif %}
+          <span class="gu-yourevents__meta">
+            {% if organiser %}<span class="gu-yourevents__pill">{{ _('Organiser') }}</span>{% endif %}
+            <span class="gu-yourevents__state">{{ state_labels[st] }}</span>
+            <span>{{ ngettext('%(num)d issue', '%(num)d issues', n_issues) }}</span>
+          </span>
+        </div>
+        <div class="gu-yourevents__end" data-stop-end>
           <a class="gu-btn gu-btn--ghost gu-btn--sm gu-yourevents__go" href="{{ url_for('events.page', code=ev.code) }}">{{ _('Go to the event') }}</a>
-        </li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endif %}
-
-    {% if request_block %}
-    {% set pending = last is not none and last.status == 'open' %}
-    <section class="gu-events__card" id="organiseren" aria-labelledby="organiseTitle">
-      {# TRANSLATORS: heading of the block on the page Events for asking the right to organise events. #}
-      <h2 class="gu-events__h2" id="organiseTitle">{{ _('Organise an event yourself?') }}</h2>
-      {% if pending %}
-      {# TRANSLATORS: on the page Events after sending a request; %(date)s is a date such as "28 November 2026". #}
-      <p class="gu-events__text">{{ _('Your request was sent on %(date)s. A moderator will look at it.', date=last.created_at | local | dateformat('long')) }}</p>
-      <div class="gu-events__request">
-        {# TRANSLATORS: label above the text of your own request to organise events. #}
-        <span class="gu-events__requestlabel">{{ _('Your request') }}</span>
-        <p class="gu-events__requesttext" lang="{{ last.lang or lang }}">{{ last.text }}</p>
-      </div>
-      <div class="gu-events__actions">
-        {# TRANSLATORS: button: change your open request to organise events. #}
-        <a href="{{ url_for('events.request_edit') }}" class="gu-btn gu-btn--ghost">{{ _('Change request') }}</a>
-        {# TRANSLATORS: link: withdraw your open request to organise events (asks for a confirmation first). #}
-        <a href="{{ url_for('events.request_withdraw') }}" class="gu-events__textbtn">{{ _('Withdraw request') }}</a>
-      </div>
-      {% else %}
-      {# TRANSLATORS: in the block "Organise an event yourself?". #}
-      <p class="gu-events__text">{{ _('You need permission from a moderator for this.') }}</p>
-      {% if last is not none and last.status == 'rejected' %}
-      <div class="gu-events__request" role="status">
-        {# TRANSLATORS: in the block "Organise an event yourself?" after a moderator rejected the request. #}
-        <p class="gu-events__requesttext">{{ _('Your request has been rejected.') }}{% if last.reason %} {{ _('Reason: %(reason)s', reason=last.reason) }}{% endif %}</p>
-      </div>
-      {% endif %}
-      {% set err = errors.get('text') %}
-      <form method="POST" action="{{ url_for('events.request_new') }}" class="gu-events__form" novalidate>
-        {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-        {# TRANSLATORS: label of the field in a request to organise events (at most 500 characters). #}
-        <label for="organiseText" class="gu-events__label">{{ _('What do you want to organise an event for?') }}</label>
-        <textarea id="organiseText" name="text" rows="3" maxlength="500" required
-                  class="gu-composer__input{% if err %} gu-input--error{% endif %}"
-                  {% if err %}aria-invalid="true" aria-describedby="organiseTextError"{% endif %}>{{ form_data.get('text', '') }}</textarea>
-        {% if err %}<p class="gu-join__formError" id="organiseTextError">{{ err }}</p>{% endif %}
-        {# TRANSLATORS: button: send a request to organise events. #}
-        <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Send request') }}</button></div>
-      </form>
-      {% endif %}
-    </section>
+          {% if can_manage(ev) %}
+          {# TRANSLATORS: accessible name of the pencil on /events that opens the settings of an event; %(name)s is its name. #}
+          <a class="gu-yourevents__icon" href="{{ url_for('events.settings', code=ev.code, next=url_for('events.lookup')) }}"
+             aria-label="{{ _('Settings of %(name)s', name=name) }}" title="{{ _('Settings') }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
+          {% endif %}
+          {% if stoppable %}
+          {# TRANSLATORS: accessible name of the bin on /events; %(name)s is the name of the event. #}
+          <a class="gu-yourevents__icon" href="{{ url_for('events.stop', code=ev.code) }}" data-stop-open
+             aria-label="{{ _('Stop taking part in %(name)s', name=name) }}" title="{{ _('Stop taking part') }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></a>
+          {% endif %}
+        </div>
+        {% if stoppable %}
+        <form method="POST" action="{{ url_for('events.stop', code=ev.code) }}" class="gu-yourevents__confirm" hidden data-stop-confirm>
+          {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+          <p class="gu-yourevents__question" tabindex="-1">{{ _('Stop taking part in %(name)s?', name=name) }}</p>
+          <span class="gu-yourevents__confirmbtns">
+            <button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" data-stop-cancel>{{ _('Cancel') }}</button>
+            <button type="submit" class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Stop taking part') }}</button>
+          </span>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
     {% endif %}
 
   </div>
 </div>
+{% include 'events/_tz_script.html' %}
+<script nonce="{{ csp_nonce() }}">
+  /* Step 1o3 (K24): "Stop taking part" asks the question in the row itself; without JavaScript the bin
+     opens its own small confirmation page. */
+  (function () {
+    document.querySelectorAll('[data-stop-open]').forEach(function (bin) {
+      var row = bin.closest('li'), form = row.querySelector('[data-stop-confirm]'), end = row.querySelector('[data-stop-end]');
+      bin.addEventListener('click', function (e) {
+        e.preventDefault();
+        end.hidden = true;
+        form.hidden = false;
+        form.querySelector('.gu-yourevents__question').focus();
+      });
+      form.querySelector('[data-stop-cancel]').addEventListener('click', function () {
+        form.hidden = true;
+        end.hidden = false;
+        bin.focus();
+      });
+    });
+  })();
+</script>
 {% endblock %}{% endblock %}

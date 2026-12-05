@@ -179,7 +179,7 @@ def anonymise(user, actor, reason):
     # Events step 1g (K14): the requests to organise events go, and the right.
     from app import events as _events
     _events.delete_requests_for(user.id)
-    _events.delete_follows_for(user.id)   # step 1j (K20): the events they followed
+    _events.delete_participations_for(user.id)   # step 1o3: the events they took part in (and old follows)
     user.can_organise_events = False
     user.organise_granted_by_id = None
     user.organise_granted_at = None

@@ -25,13 +25,8 @@
 <div class="gu-mod gu-del" lang="{{ lang }}">
   <div class="gu-mod__wrap">
 
-    <nav class="gu-modrev__crumbs gu-del__crumbs" aria-label="{{ _('Breadcrumb') }}">
-      <a href="{{ url_for('issues.index') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> {{ _('Issues') }}</a>
-      <span class="gu-modrev__sep">/</span>
-      <a href="{{ url_for('issues.show', issue_id=issue.id) }}" lang="{{ issue.lang or lang }}">{{ issue.title }}</a>
-      <span class="gu-modrev__sep">/</span>
-      <span>{{ _('Delete') }}</span>
-    </nav>
+    {% from '_back.html' import back_issue with context %}
+    {{ back_issue(issue) }}
 
     <section class="gu-del__card" aria-labelledby="delTitle">
       <div class="gu-del__top">

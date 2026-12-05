@@ -11,11 +11,8 @@
 {% from '_mt.html' import mt_inline with context %}
 <div class="gu-mod" lang="{{ lang }}">
   <div class="gu-mod__wrap gu-events">
-    <nav class="gu-modrev__crumbs" aria-label="{{ _('Breadcrumb') }}">
-      <a href="{{ url_for('admin.moderator_dashboard') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> {{ _('Moderator') }}</a>
-      <span class="gu-modrev__sep" aria-hidden="true">/</span>
-      <span aria-current="page">{{ _('All events') }}</span>
-    </nav>
+    {% from '_back.html' import back with context %}
+    {{ back(_('Moderator'), url_for('admin.moderator_dashboard')) }}
     <h1 class="gu-forum__title">{{ _('All events') }}</h1>
     {% if rows %}
     <div class="gu-events__card gu-events__tablewrap">

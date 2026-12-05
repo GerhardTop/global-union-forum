@@ -1,0 +1,29 @@
+{# Step 1o3 (T12): the label of the time zone icons (events/_tz.html): hover, focus or a tap opens it; Escape or a tap elsewhere closes it. #}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    var buttons = document.querySelectorAll('[data-tz-toggle]');
+    if (!buttons.length) return;
+    function tip(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
+    function show(btn, on) {
+      var el = tip(btn);
+      if (!el) return;
+      el.hidden = !on;
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    function closeAll(except) { buttons.forEach(function (b) { if (b !== except) show(b, false); }); }
+    buttons.forEach(function (btn) {
+      btn.removeAttribute('title');   /* the label replaces the title tooltip */
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeAll(btn);
+        show(btn, btn.getAttribute('aria-expanded') !== 'true');
+      });
+      btn.addEventListener('mouseenter', function () { closeAll(btn); show(btn, true); });
+      btn.addEventListener('mouseleave', function () { show(btn, false); });
+      btn.addEventListener('focus', function () { closeAll(btn); show(btn, true); });
+      btn.addEventListener('blur', function () { show(btn, false); });
+    });
+    document.addEventListener('click', function () { closeAll(null); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+  })();
+</script>

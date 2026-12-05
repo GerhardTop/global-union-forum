@@ -123,9 +123,10 @@ CORE = {
     '/forum': {'nl': ('Het gesprek', 'reacties · laatst'), 'en': ('The conversation', 'replies · last'),
                'de': ('Das Gespräch', 'Antworten · zuletzt'), 'es': ('La conversación', 'respuestas · última'),
                'fr': ('La conversation', 'réponses · dernier message')},
-    'thread': {'nl': ('Het gesprek ›', 'reacties · laatst'), 'en': ('The conversation ›', 'replies · last'),
-               'de': ('Das Gespräch ›', 'Antworten · zuletzt'), 'es': ('La conversación ›', 'respuestas · última'),
-               'fr': ('La conversation ›', 'réponses · dernier message')},
+    # Step 1o3 (B1): the one link back "‹ The conversation" replaces the breadcrumb.
+    'thread': {'nl': ('‹ Het gesprek', 'reacties · laatst'), 'en': ('‹ The conversation', 'replies · last'),
+               'de': ('‹ Das Gespräch', 'Antworten · zuletzt'), 'es': ('‹ La conversación', 'respuestas · última'),
+               'fr': ('‹ La conversation', 'réponses · dernier message')},
     'issue': {'nl': ('Feiten en achtergrond', 'Discussie', 'Voorstellen'),
               'en': ('Facts and background', 'Discussion', 'Proposals'),
               'de': ('Fakten und Hintergrund', 'Diskussion', 'Vorschläge'),

@@ -7,8 +7,8 @@
   the location come from issue.event. Step 1d: the name links to the event
   page, and an issue without an event is "For everyone" instead of "Online".
   Step 1h (K16): the first day in the time zone of the event, with its city.
-  Step 1o2 (K9): with kind_short (the pages with the event bar) only "Event
-  · <name>"; the overviews keep the day and the place.
+  Step 1o3 (T10): not on the pages of an issue of an event that is not
+  public (the link back names the event there).
 #}
 <span class="gu-issue-kind gu-issue-kind--{{ issue.kind }}">
   {%- if issue.kind == 'event' and events_on and issue.event -%}
@@ -17,7 +17,7 @@
     {%- set days = ev.days -%}
     {%- set when = event_when_short(ev) -%}
     {%- set place = event_where(ev) -%}
-    {{ _('Event') }} · <a href="{{ url_for('events.page', code=ev.code) }}" class="gu-issue-kind__event">{{ mt_inline(ev, 'name') }}</a>{% if kind_short %}{% elif when %} · {{ when }}{% if days | length > 1 %} ({{ _('%(num)s days', num=days | length) }}){% endif %}{% endif %}{% if place and not kind_short %}{{ ', ' if when else ' · ' }}{{ place }}{% endif %}
+    {{ _('Event') }} · <a href="{{ url_for('events.page', code=ev.code) }}" class="gu-issue-kind__event">{{ mt_inline(ev, 'name') }}</a>{% if when %} · {{ when }}{% if days | length > 1 %} ({{ _('%(num)s days', num=days | length) }}){% endif %}{% endif %}{% if place %}{{ ', ' if when else ' · ' }}{{ place }}{% endif %}
   {%- elif issue.kind == 'event' -%}
     {%- set days = issue.event_days if issue.id else [] -%}
     {%- set when = (days[0].starts_at | local) if days else issue.event_date -%}

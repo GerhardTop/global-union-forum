@@ -110,7 +110,8 @@ class TestThreadPage:
         assert resp.status_code == 200 and 'Reactie 3' in resp.get_data(as_text=True)
         assert sum(1 for q in queries if 'FROM posts' in q) == 1, queries
         assert sum(1 for q in queries if 'FROM conduct_cases' in q) == 1, queries
-        assert len(queries) <= 5, queries
+        # Step 1o3 (B1): one fixed query more, for the link back (the issue of the conversation, if any).
+        assert len(queries) <= 6, queries
 
     def test_branch_view_uses_the_same_posts(self, app, threads):
         t = threads(n_replies=1)

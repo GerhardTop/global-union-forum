@@ -64,10 +64,10 @@ def test_links_go_to_the_cockpit(app, db, world):
     issue, proposal, host = world
     enlarged = f'href="/vraagstuk/{issue.id}?vergroot=voorstellen#panel-proposals"'
     detail = _get(app, f'/vraagstuk/{issue.id}/voorstel/{proposal.id}', host)
-    assert f'{enlarged}>Voorstellen</a>' in detail.split('class="gu-pv__crumbs"')[1].split('</nav>')[0]
+    # Step 1o3 (B1): one link back to the issue instead of the breadcrumb with "Proposals".
+    assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link"' in detail and enlarged not in detail.split('<main')[1][:2000]
     new = _get(app, f'/vraagstuk/{issue.id}/voorstellen/nieuw', host)
-    crumbs = new.split('gu-forum__crumbs gu-issue-crumbs')[1].split('</nav>')[0]
-    assert enlarged in crumbs
+    assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link"' in new and 'gu-forum__crumbs' not in new
     assert re.search(rf'<a href="/vraagstuk/{issue.id}" class="gu-btn gu-btn--ghost">Annuleren</a>', new)
     assert re.search(rf'<a href="/vraagstuk/{issue.id}" class="gu-btn gu-btn--ghost">Cancel</a>',
                      _get(app, f'/vraagstuk/{issue.id}/voorstellen/nieuw', host, 'en'))

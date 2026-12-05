@@ -107,20 +107,25 @@ def test_the_css_of_events_step_1h_is_logical():
     with open(os.path.join(CSS_DIR, 'kit.css'), encoding='utf-8') as f:
         text = f.read()
     for selector in ('.gu-eventdays--event', '.gu-eventdays__add', '.gu-eventdays__tz', '.gu-eventform__between',
-                     '.gu-eventpage__local', '.gu-eventpage__emptybox', '.gu-eventpage__invitebox',
+                     '.gu-eventpage__local', '.gu-eventpage__invitebox',
                      # Step 1i (K18): the block "Take part in this event".
                      '.gu-eventpage__join', '.gu-eventpage__joinbtns',
                      # Step 1j (K19, K20): the phase card, the line per state, Follow this event.
-                     '.gu-eventfase', '.gu-eventfase__head', '.gu-eventfase__move', '.gu-eventstate',
-                     '.gu-eventpage__followform', '.gu-eventform__ruleshint', '.gu-cockpit__eventphase',
+                     '.gu-eventfase', '.gu-eventfase__move', '.gu-eventstate',
+                     '.gu-eventform__ruleshint', '.gu-cockpit__eventphase',
                      # Step 1k: the warning before an irreversible step.
                      '.gu-alert--warn',
                      # Step 1m (K21): the section "Delete event" and the log of deleted events.
                      '.gu-eventdel', '.gu-events__log', '.gu-events__loglist', '.gu-events__logtime',
                      # Step 1n (K22): the pill in Have your say, the button in Your events.
-                     '.gu-issuelist__private', '.gu-yourevents__item', '.gu-yourevents__go',
+                     '.gu-yourevents__item', '.gu-yourevents__go',
                      # Step 1o (K23): room in Voting rules, the strip of the organiser.
-                     '.gu-eventform__rules', '.gu-eventpage__invitecopied'):
+                     '.gu-eventform__rules', '.gu-eventpage__invitecopied',
+                     # Step 1o3: the link back, the time zone icon, the messages, /events and the event page.
+                     '.gu-back', '.gu-back__link', '.gu-back__label', '.gu-tz', '.gu-tz__btn', '.gu-tz__tip',
+                     '.gu-flashes', '.gu-flash', '.gu-flash__close', '.gu-alert--success', '.gu-yourevents__end',
+                     '.gu-yourevents__icon', '.gu-yourevents__confirm', '.gu-yourevents__date',
+                     '.gu-eventpage__where', '.gu-eventpage__newissue', '.gu-eventpage__empty'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

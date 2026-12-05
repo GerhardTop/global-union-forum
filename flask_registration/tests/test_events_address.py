@@ -67,11 +67,11 @@ def test_the_routes_under_events(app, make_user, on):
         assert _req(other, 'GET', path).status_code in (302, 403, 404), path
     resp = _req(_client(app), 'GET', '/events?code=' + event.code.lower())
     assert resp.status_code == 302 and resp.location.endswith(f'/{event.code}')
-    resp = _req(org, 'GET', '/events/verlaten')
-    assert resp.status_code == 302 and resp.location.endswith('/gesprekken')
+    # Step 1o3: no leaving and no requests any more; Stop taking part instead.
+    assert _req(org, 'GET', '/events/verlaten').status_code == 404
+    assert _req(other, 'POST', '/events/verzoek', data={'text': ''}).status_code == 404
     # No right to organise: a 404 (step 1j; the button is not shown either).
     assert _req(other, 'GET', '/events/nieuw').status_code == 404
-    assert _req(other, 'POST', '/events/verzoek', data={'text': ''}).status_code == 303
     assert _req(org, 'POST', f'/events/{event.code}/delen', data={'action': 'later'}).status_code in (303, 400)
 
 
@@ -140,10 +140,10 @@ def test_the_link_the_qr_code_and_the_invitation_use_the_bare_code(app, make_use
     assert f'value="http://localhost/{event.code}"' in page
     assert f'src="/events/{event.code}/qr.svg"' in page and f'href="/events/{event.code}/qr.png"' in page
     assert f'https://localhost/{event.code}\n' in page
-    assert f'Of ga naar localhost/events en vul de eventcode in: {event.code}' in page
+    assert f'Eventcode: {event.code}' in page
     assert f'/e/{event.code}' not in page and 'localhost/e ' not in page
     from tests.test_events_invite import _text
-    assert f'Or go to localhost/events and enter the event code: {event.code}' in _text(app, event, 'en')
+    assert f'Event code: {event.code}' in _text(app, event, 'en')
     import segno  # noqa: F401  (the QR code encodes the bare address)
     with app.test_request_context(base_url='https://localhost'):
         from flask import url_for
@@ -157,14 +157,13 @@ def test_the_join_block_for_a_visitor_without_an_account(app, make_user, on):
     event = _event(organiser, note='Uitleg.')
     status, page = _get(_client(app), f'/{event.code}')
     block = page.split('<section class="gu-eventpage__join" aria-labelledby="joinTitle">')[1].split('</section>')[0]
-    assert '<h2 id="joinTitle" class="gu-eventpage__h2">Doe mee met dit event</h2>' in block
-    assert ('Om voorstellen te doen, steun te geven en te stemmen heb je een account nodig. Dat duurt een paar '
-            'minuten. Daarna kom je terug bij dit event.') in block
+    assert '<h2 id="joinTitle" class="gu-eventpage__h2">Doe mee</h2>' in block
+    assert '<p>Om mee te doen heb je een account nodig.</p>' in block
     assert f'<a href="/aanmelden?next=/{event.code}" class="gu-btn gu-btn--primary">Account aanmaken</a>' in block
     assert f'<a href="/login?next=/{event.code}" class="gu-btn gu-btn--ghost">Inloggen</a>' in block
     # In the head card, after the note, before the list (and with no issues the empty box below it).
     order = [page.index(m) for m in ('id="eventTitle"', 'Uitleg.', 'id="joinTitle"', 'id="listTitle"',
-                                     'gu-eventpage__emptybox')]
+                                     'Nog geen vraagstukken.')]
     assert order == sorted(order)
     assert 'joinTitle' not in _get(_client(app, make_user()), f'/{event.code}')[1]
     assert 'joinTitle' not in _get(_client(app, organiser), f'/{event.code}')[1]

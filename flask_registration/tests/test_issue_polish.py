@@ -191,16 +191,15 @@ def test_breadcrumb_names_the_issue(app, db, make_user):
     # (de volledige weergave) ook niet; het voorstel-detail en de formulieren wel.
     for path in (f'/vraagstuk/{issue.id}', f'/vraagstuk/{issue.id}?vergroot=feiten'):
         assert 'gu-issue-crumbs' not in _get(app, path)
-    crumbs = _get(app, f'/vraagstuk/{issue.id}/voorstellen/nieuw', host).split('gu-forum__crumbs gu-issue-crumbs')[1].split('</nav>')[0]
-    assert '>Denk mee</a>' in crumbs and f'href="/vraagstuk/{issue.id}"' in crumbs
-    # "Voorstellen" leads to the enlarged proposals in the cockpit (the separate list is gone).
-    assert f'href="/vraagstuk/{issue.id}?vergroot=voorstellen#panel-proposals">Voorstellen</a>' in crumbs
-    # Het voorstel (docs/design/voorstel.html): terug naar het vraagstuk, dan Denk mee / Voorstellen / Voorstel.
-    crumbs = _get(app, f'/vraagstuk/{issue.id}/voorstel/{proposal.id}', host).split('class="gu-pv__crumbs"')[1].split('</nav>')[0]
-    assert f'href="/vraagstuk/{issue.id}"' in crumbs and 'Terug naar het vraagstuk' in crumbs
-    assert '>Denk mee</a>' in crumbs and f'href="/vraagstuk/{issue.id}?vergroot=voorstellen#panel-proposals"' in crumbs
-    assert f'/vraagstuk/{issue.id}/voorstellen"' not in crumbs
-    assert crumbs.rstrip().endswith('<span aria-current="page">Voorstel</span>')
+    # Step 1o3 (B1 to B3): the forms and the proposal have one link back, to the issue by its title.
+    for path in (f'/vraagstuk/{issue.id}/voorstellen/nieuw', f'/vraagstuk/{issue.id}/voorstel/{proposal.id}'):
+        page = _get(app, path, host)
+        back = page.split('<p class="gu-back">')[1].split('</p>')[0]
+        assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link" title="Wat doen we met het plein?">' in back
+        assert 'gu-pv__crumbs' not in page and 'Kruimelpad' not in page
+    # The cockpit: back to Have your say; enlarged: back to the issue.
+    assert '<a href="/gesprekken" class="gu-back__link" title="Denk mee">' in _get(app, f'/vraagstuk/{issue.id}')
+    assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link"' in _get(app, f'/vraagstuk/{issue.id}?vergroot=feiten')
     assert 'Feiten en achtergrond' in _get(app, f'/vraagstuk/{issue.id}?vergroot=feiten')
 
 

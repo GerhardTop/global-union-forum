@@ -117,7 +117,8 @@ def test_page_in_english_and_mobile_tabs(app, db, make_user):
     proposal = ip.create(issue, host, 'Plant trees.')
     db.session.commit()
     page = _get(app, _detail(issue, proposal), host, 'en')
-    for text in ('Back to the issue', 'Have your say', '<span aria-current="page">Proposal</span>',
+    assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link"' in page   # step 1o3: one link back
+    for text in (
                  'Facts and background', 'With this proposal', 'Voting rules</span>', 'Current version', 'Reactions to version 1',
                  '0 supporters', 'Write a reaction', '0 reactions'):
         assert text in page

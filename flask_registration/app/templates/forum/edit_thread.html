@@ -2,21 +2,13 @@
 {% block title %}{%- set tp, ta, ts = thread.title(lang) -%}{{ _('Edit conversation') }} · {{ tp }}{% if ta %} {{ ta }}{% endif %}{{ ts }} · Global Union{% endblock %}
 
 {% block content_outer %}{% block content %}
+{% from '_back.html' import back, back_issue, back_event with context %}
 <div class="gu-forum" lang="{{ lang }}">
   <div class="gu-forum__inner">
 
-    <nav class="gu-forum__crumbs" aria-label="breadcrumb">
-      <a href="{{ url_for('forum.forum') }}">{{ _('The conversation') }}</a>
-      <span aria-hidden="true">›</span>
-      <a href="{{ url_for('forum.forum_thread', thread_id=thread.id) }}">
-        {{ thread.title(lang)[0] }}
-      </a>
-      <span aria-hidden="true">›</span>
-      <span>{{ _('Edit') }}</span>
-    </nav>
+    {{ back(thread.title_text(lang), url_for('forum.forum_thread', thread_id=thread.id)) }}
 
     <header class="gu-forum__threadhead">
-      <p class="gu-eyebrow">{{ _('Forum') }}</p>
       <h1 class="gu-forum__title">
         {{ _('Edit conversation') }}
       </h1>

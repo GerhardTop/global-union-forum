@@ -132,7 +132,7 @@ def index():
     aantallen, te filteren op soort (online, event) en op lopend of afgerond."""
     which = request.args.get('filter')
     which = which if which in issues.OVERVIEW_FILTERS else 'alle'
-    rows = issues.overview(which, current_user)
+    rows = issues.overview(which)
     content_i18n.preload([row[0] for row in rows], 'title')  # the translated titles in one query
     from app import events
     if events.enabled():
@@ -146,10 +146,8 @@ def index():
         content_i18n.preload(loaded, 'name')
     else:
         loaded = []
-    # Step 1n (K22): the rows of an event that is not public get the pill "Only for participants".
-    private = {ev.id for ev in loaded if ev.shared_at is None}
     # Events step 1g (K15): Your events and the event code are on the page Events (/events).
-    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded, private=private)
+    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded)
 
 
 @issues_bp.route('/gesprekken/nieuw', methods=['GET', 'POST'])
@@ -198,10 +196,7 @@ def new():
         from app import quality
         for post in ([op] if op is not None else []) + made:
             quality.schedule_judgement(post.id)
-        if form_event is not None:
-            # TRANSLATORS: message on the event page after starting a new issue for the event.
-            flash(gettext('The issue has been started.'), 'success')
-            return redirect(url_for('events.page', code=form_event.code), code=303)
+        # Step 1o3 (R1): to the new issue, also inside an event, without a message.
         return redirect(url_for('issues.show', issue_id=issue.id))
     errors, data = _pop_form_state('issue_new')
     # Events step 1c: with EVENTS on an event issue chooses an existing event.
@@ -868,7 +863,6 @@ def next_phase(issue_id):
         abort(403)
     lifecycle.step_forward(issue)
     db.session.commit()
-    flash(gettext('The issue is now in the next phase.'), 'success')
     return redirect(safe_next(request.form.get('next'), url_for('issues.show', issue_id=issue.id)))
 
 
@@ -941,7 +935,6 @@ def reopen(issue_id):
                         code=303)
     lifecycle.reopen(issue)
     db.session.commit()
-    flash(gettext('The issue is open again for discussion.'), 'success')
     return redirect(back)
 
 
@@ -963,7 +956,6 @@ def archive_issue(issue_id):
     if issue.thread is not None:
         issue.thread.is_closed = True
     db.session.commit()
-    flash(gettext('The issue has been archived.'), 'success')
     return redirect(url_for('issues.show', issue_id=issue.id))
 
 
@@ -978,7 +970,6 @@ def unarchive_issue(issue_id):
     _require_csrf()
     issue.archived_at = None
     db.session.commit()
-    flash(gettext('The issue is back from the archive.'), 'success')
     return redirect(url_for('issues.show', issue_id=issue.id))
 
 
@@ -1152,7 +1143,6 @@ def _hide_toggle(issue_id, proposal_id, hide):
     changed = issues.hide(proposal, current_user) if hide else issues.unhide(proposal, current_user)
     if changed:
         db.session.commit()
-        flash(gettext('The proposal is hidden.') if hide else gettext('The proposal is visible again.'), 'success')
     return redirect(safe_next(request.form.get('next'),
                               url_for('issues.proposal', issue_id=issue.id, proposal_id=proposal.id)))
 

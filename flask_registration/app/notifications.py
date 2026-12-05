@@ -39,6 +39,8 @@ CATEGORIES = (
     ('gevolgd', 'deelname', lazy_gettext('An issue you follow changes phase or voting is about to close'), None, False),
     ('uitslag', 'deelname', lazy_pgettext('notification setting', 'The outcome of an issue you follow'), None, False),
     ('feit', 'deelname', lazy_gettext('Your fact is challenged or resolved'), None, False),
+    # Events step 1o3 (K24): news of an event you take part in (a new issue, the next phase); only with EVENTS on.
+    ('event', 'deelname', lazy_gettext('News about an event you take part in'), None, False),
     ('melding', 'moderatie', lazy_pgettext('notification setting', 'A new report to handle'), None, False),
     ('bezwaar', 'moderatie', lazy_pgettext('notification setting', 'A new objection to a decision'),
      lazy_gettext('Senior moderators'), True),
@@ -49,7 +51,7 @@ CATEGORY_KEYS = tuple(c[0] for c in CATEGORIES)
 # Defaults per category: (app, email).
 DEFAULTS = {
     'reactie': (True, False), 'voorstel': (True, True), 'gevolgd': (True, False), 'uitslag': (True, True),
-    'feit': (True, False), 'melding': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
+    'feit': (True, False), 'event': (True, False), 'melding': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
 }
 
 
@@ -88,8 +90,11 @@ def allowed_categories(user):
     """The categories this user may see and set: the moderation ones only for
     a moderator, bezwaar and betwist only for a senior moderator (or admin)."""
     keys = []
+    from app import events
     for key, section, *_rest, senior_only in CATEGORIES:
         if section == 'moderatie' and not user.can_moderate():
+            continue
+        if key == 'event' and not events.enabled():
             continue
         if senior_only and not user.is_senior_moderator:
             continue
@@ -248,10 +253,6 @@ def _notification_line(n, lang):
         return _system_line(n, lang)
     if n.event_key:
         return _tick_line(n, lang)
-    if n.category == 'melding' and n.organiser_request_id is not None:
-        # Events step 1g (K14): a new request to organise events, to the moderators.
-        # TRANSLATORS: notification to moderators: someone asks for the right to organise events.
-        return gettext('A new request to organise events.'), url_for('admin.moderator_requests')
     key = 'feit_resolved' if n.category == 'feit' and n.dispute_id is not None else n.category
     text = str(_LINES[key]) if key in _LINES else gettext('New notification.')
     post = db.session.get(Post, n.post_id) if n.post_id is not None else None
@@ -468,7 +469,7 @@ def _tick_line(n, lang):
 
 
 def _event_line(n, parts, lang):
-    """Events step 1j (K20): (text, url) for a follower of an event: a new
+    """Events step 1j (K20), step 1o3: (text, url) for a participant of an event: a new
     issue in the event (event:<id>:issue:<issue id>) or the next phase
     (event:<id>:phase:<phase>:<moment>). The names in the reader's language."""
     from flask import url_for
@@ -482,14 +483,14 @@ def _event_line(n, parts, lang):
         issue = db.session.get(Issue, n.issue_id) if n.issue_id is not None else None
         if issue is not None:
             url = url_for('issues.show', issue_id=issue.id)
-            # TRANSLATORS: notification to a follower of an event; %(name)s is the event, %(title)s the new issue, both in quotes.
+            # TRANSLATORS: notification to a participant of an event; %(name)s is the event, %(title)s the new issue, both in quotes.
             return gettext('A new issue in the event %(name)s: %(title)s.', name=name,
                            title=f'‘{content_i18n.display(issue, "title", lang)}’'), url
-        # TRANSLATORS: notification to a follower of an event when the new issue is gone again.
+        # TRANSLATORS: notification to a participant of an event when the new issue is gone again.
         return gettext('A new issue was added to the event %(name)s.', name=name), url
     phase = parts[3] if len(parts) > 3 else ''
     label = str(_PHASES[phase]) if phase in _PHASES else phase
-    # TRANSLATORS: notification to a follower of an event; %(name)s is the event in quotes, %(phase)s the name of the phase.
+    # TRANSLATORS: notification to a participant of an event; %(name)s is the event in quotes, %(phase)s the name of the phase.
     return gettext('All issues of the event %(name)s have moved to a new phase: %(phase)s.', name=name,
                    phase=label), url
 
@@ -502,6 +503,7 @@ _SUBJECTS = {
     'gevolgd': lazy_gettext('News about an issue you follow'),
     'uitslag': lazy_pgettext('email subject', 'The outcome of an issue you follow'),
     'feit': lazy_gettext('News about your fact'),
+    'event': lazy_gettext('News about an event you take part in'),
     'melding': lazy_pgettext('email subject', 'A new report to handle'),
     'bezwaar': lazy_pgettext('email subject', 'A new objection to a decision'),
     'betwist': lazy_gettext('A fact is being challenged'),
@@ -522,10 +524,7 @@ def email_for(user, n):
             url = base + url
         system = n.category in SYSTEM_CATEGORIES
         subject = str((_SYSTEM_SUBJECTS if system else _SUBJECTS)[n.category])
-        if (n.event_key or '').startswith('event:'):
-            # TRANSLATORS: email subject for a follower of an event (events step 1j).
-            subject = gettext('News about an event you follow')
-        note = str(_SYSTEM_NOTES[n.category]) if system else None
+        note = (str(_SYSTEM_NOTES[n.category]) if n.category in _SYSTEM_NOTES else None) if system else None
         html = render_template('email/notification.html', lang=lang, text=text, url=url, note=note,
                                system=system, settings_url=url_for('profile.notificaties', _external=True))
     return subject, html
@@ -551,7 +550,8 @@ def send_notification_email(user, n):
 # and not switchable: no preference gate, no actor skip, no event_key.
 
 # Events step 1g (K14): the outcome of a request to organise events
-# (organiseren_ja: allowed, organiseren_nee: rejected), the same way.
+# (organiseren_ja: allowed, organiseren_nee: rejected), the same way. The
+# request flow went in step 1o3; these stay for the rows that exist.
 SYSTEM_CATEGORIES = ('waarschuwing', 'schorsing', 'organiseren_ja', 'organiseren_nee')
 _SYSTEM_SUBJECTS = {
     'waarschuwing': lazy_gettext('You have received a warning'),
@@ -566,8 +566,6 @@ _SYSTEM_NOTES = {
     'schorsing': lazy_gettext('Until then you can still read, but not contribute or vote.'),
     # TRANSLATORS: email, under the line that you may organise events now.
     'organiseren_ja': lazy_gettext('You can make a new event on the page Events.'),
-    # TRANSLATORS: email, under the line that your request to organise events was rejected.
-    'organiseren_nee': lazy_gettext('You can send a new request on the page Events.'),
 }
 
 

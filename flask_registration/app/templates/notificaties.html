@@ -12,12 +12,8 @@
 <div class="gu-notif" lang="{{ lang }}">
   <div class="gu-notif__wrap">
 
-    <nav class="gu-notif__crumbs" aria-label="{{ _('Breadcrumb') }}">
-      <a href="{{ url_for('profile.profile') }}">{{ _('Profile') }}</a>
-      <span aria-hidden="true">/</span>
-      <span>{{ _('Notifications') }}</span>
-    </nav>
-    <p class="gu-eyebrow">{{ _('Settings') }}</p>
+    {% from '_back.html' import back with context %}
+    {{ back(_('Profile'), url_for('profile.profile')) }}
     <h1 class="gu-notif__title">{{ _('Notifications') }}</h1>
     <p class="gu-notif__intro">{{ _('Choose what you hear about, and where. In the app you see everything under your notifications. The most important things you can also get by email.') }}</p>
 

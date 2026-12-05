@@ -55,8 +55,8 @@ def test_the_invitation_line_by_line_in_dutch(app, make_user, on):
         'Forum, Groningen en online', '',
         note.split('\n')[0], 'Neem een vriend mee.', '',
         'Doe mee via deze link:', f'https://localhost/{event.code}', '',
-        f'Of ga naar localhost/events en vul de eventcode in: {event.code}', '',
-        'Heb je nog geen account? Maak er een aan via de link. Dat duurt een paar minuten.', '',
+        f'Eventcode: {event.code}', '',
+        'Nog geen account? Die maak je via de link.', '',
         f'Organisator: {organiser.public_name}']
     assert not any(d in '\n'.join(lines) for d in DASHES)
 
@@ -71,8 +71,8 @@ def test_the_invitation_in_english_without_a_note(app, make_user, on):
         'Saturday 12 December 2026, 19:00 to 22:00 (time in New York)',
         'online', '',
         'Join via this link:', f'https://localhost/{event.code}', '',
-        f'Or go to localhost/events and enter the event code: {event.code}', '',
-        'No account yet? Create one via the link. It takes a few minutes.', '',
+        f'Event code: {event.code}', '',
+        'No account yet? You create one via the link.', '',
         f'Organiser: {organiser.public_name}']
     assert not any(d in text for d in DASHES) and '!' not in text
 
@@ -100,12 +100,11 @@ def test_the_button_and_the_details_only_for_whoever_sees_the_strip(app, make_us
         textarea = strip.split('<textarea id="inviteText"')[1].split('</textarea>')[0]
         assert 'readonly' in textarea and f'Uitnodiging: {event.name}' in textarea
         assert 'role="status"' in strip and 'data-intro="Gekopieerd. Dit is de tekst die je plakt:"' in strip
-        # Aanvulling 1j: the short hint, no "(to type in on the page Events)".
-        assert 'Plak de tekst in je eigen uitnodiging, mail of app.' in strip
+        # Step 1o3 (F-7): one short line, no hint under the button.
+        assert 'Plak de tekst in je eigen uitnodiging' not in strip
         assert 'om in te typen' not in strip and 'Je stuurt zelf de uitnodiging' not in strip
-        assert ('Deel de link of de QR-code met de deelnemers, bijvoorbeeld op een dia of in je uitnodiging.') in strip
-        order = [strip.index(m) for m in ('Eventcode:', 'id="copyInvite"',
-                                          'Plak de tekst in je eigen uitnodiging', 'Nieuwe link maken')]
+        assert '>Deel de link of de QR-code met de deelnemers.</p>' in strip
+        order = [strip.index(m) for m in ('Eventcode:', 'id="copyInvite"', 'Nieuwe link maken')]
         assert order == sorted(order)
         assert 'navigator.clipboard.writeText(inviteText.value)' in page
     for user in (member, None):
@@ -115,44 +114,23 @@ def test_the_button_and_the_details_only_for_whoever_sees_the_strip(app, make_us
 
 # ── The empty event page (artboard 1b) ───────────────────────────────────
 
-def test_the_empty_list_in_three_states(app, make_user, on):
+def test_the_empty_list_the_same_for_everyone(app, make_user, on):
+    """Step 1o3 (T8, F-5): "No issues yet." without a hint; "+ New issue" in the head of the list only for
+    whoever may add one now; no bar and no "You are at" (K9 is gone)."""
     organiser, member = make_user(organise=True), make_user()
     event = _event(organiser)
-    box_of = lambda page: page.split('<div class="gu-eventpage__emptybox">')[1].split('</div>')[0]  # noqa: E731
-    page = _get(_client(app, organiser), f'/{event.code}')
-    assert '<span class="gu-eventpage__count">0</span>' in page
-    box = box_of(page)
-    assert '<p class="gu-eventpage__emptytitle">Er zijn nog geen vraagstukken bij dit event.</p>' in box
-    assert 'Voeg het eerste vraagstuk toe. Deelnemers met de link zien het meteen.' in box
-    assert f'<a href="/vraagstuk/nieuw?event={event.code}" class="gu-btn gu-btn--primary">' in box \
-        or f'href="/gesprekken/nieuw?event={event.code}" class="gu-btn gu-btn--primary">' in box
-    assert '+</span> Nieuw vraagstuk bij dit event</a>' in box
-    box = box_of(_get(_client(app, member), f'/{event.code}'))
-    assert 'De organisator voegt de vraagstukken nog toe. Volg dit event, dan krijg je een melding.' in box
-    box = box_of(_get(_client(app), f'/{event.code}'))
-    assert '<p class="gu-composer__hint">De organisator voegt de vraagstukken nog toe.</p>' in box
-    assert 'gu-btn' not in box
-    event.open_for_issues = True
-    _db.session.commit()
-    box = box_of(_get(_client(app, member), f'/{event.code}'))
-    assert 'Voeg het eerste vraagstuk toe.' in box and 'Nieuw vraagstuk bij dit event' in box
-    assert 'There are no issues' not in page and 'Er zijn nog geen vraagstukken voor dit event' not in page
-    _issue_in(event, organiser)
-    assert 'gu-eventpage__emptybox' not in _get(_client(app, member), f'/{event.code}')
-
-
-# ── No bar on the event page (K9) ────────────────────────────────────────
-
-def test_no_bar_on_the_event_page_but_on_the_issue(app, make_user, on):
-    organiser = make_user(organise=True)
-    event = _event(organiser)
-    issue = _issue_in(event, organiser)
-    client = _client(app, organiser)
-    page = _get(client, f'/{event.code}')
-    assert 'class="gu-eventbar"' not in page and 'Je bent bij:' not in page
-    # The session remembers the event: the bar on the issue, and Have your say points to the event.
-    cockpit = _get(client, f'/vraagstuk/{issue.id}')
-    assert 'class="gu-eventbar"' in cockpit and f'<a href="/{event.code}" class="gu-eventbar__back"' in cockpit
+    for user in (organiser, member, None):
+        page = _get(_client(app, user), f'/{event.code}')
+        assert '<span class="gu-eventpage__count">0</span>' in page
+        assert '<p class="gu-threadlist__empty gu-eventpage__empty">Nog geen vraagstukken.</p>' in page
+        assert 'Voeg het eerste vraagstuk toe' not in page and 'De organisator voegt' not in page
+        assert 'Volg dit event' not in page and 'class="gu-eventbar"' not in page and 'Je bent bij:' not in page
+        head = page.split('<div class="gu-eventpage__listhead">')[1].split('</div>')[0]
+        assert ('Nieuw vraagstuk' in head) is (user is organiser)
+        if user is organiser:
+            assert f'href="/vraagstuk/nieuw?event={event.code}"' in head or \
+                f'href="/gesprekken/nieuw?event={event.code}"' in head
+            assert 'gu-btn gu-btn--primary gu-btn--sm' in head
 
 
 # ── Make public (K10) ────────────────────────────────────────────────────
@@ -165,18 +143,18 @@ def test_make_public_in_the_card_the_settings_and_the_messages(app, make_user, o
     _issue_in(event, organiser)
     client = _client(app, organiser)
     card = _get(client, f'/{event.code}').split('id="shareTitle"')[1].split('</section>')[0]
-    assert 'Wil je de vraagstukken publiek toegankelijk maken in het Global Union forum?' in card
+    assert 'Vraagstukken publiek maken?' in card
     assert '>Publiek maken</button>' in card and '>Nu niet</button>' in card
     assert 'Delen' not in card and 'gedeeld' not in card
     resp = _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'share'})
     page = _get(client, resp.location)
-    assert 'De vraagstukken zijn nu publiek toegankelijk.' in page
+    assert 'De vraagstukken zijn nu publiek toegankelijk.' not in page   # step 1o3 (R1): no message
     assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in page
     beheer = _get(_client(app, make_user('moderator')), '/moderator/events')
     assert '<th scope="col">Publiek</th>' in beheer and 'Gedeeld' not in beheer
     resp = _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'unshare', 'back': 'settings'})
     page = _get(client, resp.location)
-    assert 'Het event is weer alleen zichtbaar voor de deelnemers.' in page and '>Publiek maken</button>' in page
+    assert 'Het event is weer alleen zichtbaar voor de deelnemers.' not in page and '>Publiek maken</button>' in page
     _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'share'})
     overview = _get(_client(app), '/gesprekken')
     # Step 1n (K22): the sentence under the list only with a row with the pill.

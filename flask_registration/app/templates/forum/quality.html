@@ -38,17 +38,23 @@
 {% endmacro %}
 
 {% block content_outer %}{% block content %}
+{% from '_back.html' import back, back_issue, back_event with context %}
 <div class="gu-forum" lang="{{ lang }}">
   <div class="gu-forum__inner">
 
-    <nav class="gu-forum__crumbs" aria-label="breadcrumb">
-      <a href="{{ post_url(post) }}">
-        {{ _('Back to the contribution') }}
-      </a>
-    </nav>
+    {# Step 1o3 (B1, C-2): back to the page of the contribution, with its name. #}
+    {% set back_kind, back_obj, back_url = post_back(post) %}
+    {% if back_kind == 'proposal' %}
+    {% from '_mt.html' import mt_inline with context %}
+    {{ back(mt_inline(back_obj, 'statement'), back_url, title=content_i18n.text_for(back_obj, 'statement', lang) or back_obj.statement) }}
+    {% elif back_kind == 'issue' %}
+    {% from '_mt.html' import mt_inline with context %}
+    {{ back(mt_inline(back_obj, 'title'), back_url, title=content_i18n.text_for(back_obj, 'title', lang) or back_obj.title) }}
+    {% else %}
+    {{ back(back_obj.title_text(lang), back_url) }}
+    {% endif %}
 
     <header class="gu-forum__threadhead">
-      <p class="gu-eyebrow">{{ _('Quality') }}</p>
       <h1 class="gu-forum__title">{{ _('Quality judgement') }}</h1>
       <blockquote class="gu-qthread__post">
         <p class="gu-quality__meta">{{ post.public_author_name() }} · {{ post.time_ago }}</p>

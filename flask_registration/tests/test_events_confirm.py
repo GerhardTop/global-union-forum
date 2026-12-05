@@ -55,12 +55,13 @@ def test_to_adjust_the_proposals(app, make_user, on):
     status, page = _get(_client(app, organiser), f'/events/{event.code}/volgende-fase')
     assert status == 200
     main = _main(page)
-    assert '<h1 class="gu-forum__title">Alle vraagstukken naar Voorstellen aanpassen</h1>' in main
-    assert ('Alle vraagstukken van dit event gaan naar Voorstellen aanpassen. Deelnemers kunnen dan geen nieuwe '
-            'voorstellen of feiten meer toevoegen. Dit kun je niet terugdraaien.') in main
+    assert '<h1 class="gu-forum__title">Alle vraagstukken naar "Voorstellen aanpassen"</h1>' in main
+    assert ('<p>Deelnemers kunnen dan geen nieuwe voorstellen of feiten meer toevoegen. Dit kun je niet '
+            'terugdraaien.</p>') in main
+    assert '<p class="gu-eyebrow">' not in main.split('</main>')[0]
     assert 'gu-alert--warn' not in main and 'melding' not in main
     marks = [f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren',
-             '<button type="submit" class="gu-btn gu-btn--primary">Alle vraagstukken naar Voorstellen aanpassen</button>']
+             '<button type="submit" class="gu-btn gu-btn--primary">Alle vraagstukken naar "Voorstellen aanpassen"</button>']
     found = [main.index(m) for m in marks]
     assert found == sorted(found)
 
@@ -71,23 +72,22 @@ def test_to_voting_a_stronger_warning(app, make_user, on, everyone):
     event, issues = _in_phase(organiser, 'bijstellen', everyone_votes=everyone)
     client = _client(app, organiser)
     page = _get(client, f'/{event.code}')[1]
-    assert 'Alle vraagstukken naar Stemmen' in page
+    assert 'Alle vraagstukken naar "Stemmen"' in page
     status, page = _get(client, f'/events/{event.code}/volgende-fase')
     assert status == 200
     main = _main(page)
-    assert '<h1 class="gu-forum__title">Het stemmen starten</h1>' in main
-    assert '<title>Het stemmen starten · ' in page
+    assert '<h1 class="gu-forum__title">Alle vraagstukken naar "Stemmen"</h1>' in main
+    assert '<title>Alle vraagstukken naar "Stemmen" · ' in page
     alert = main.split('<div class="gu-alert gu-alert--warn" role="note">')[1].split('</form>')[0]
     assert '<svg' in alert and 'aria-hidden="true"' in alert
-    assert '<strong>Het stemmen begint voor alle vraagstukken van dit event.</strong>' in alert
-    rules = ('De stemregels en Iedereen mag stemmen liggen dan vast.' if everyone
-             else 'De stemregels liggen dan vast.')
+    assert 'Het stemmen begint voor alle vraagstukken' not in alert
+    rules = 'De stemregels liggen vast. Iedereen mag stemmen.' if everyone else 'De stemregels liggen vast.'
     text = ' '.join(alert.split())
     assert f'De voorstellen gaan naar de stemming. {rules} Dit kun je niet terugdraaien.' in text
     if not everyone:
         assert 'Iedereen mag stemmen' not in alert
     marks = [f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren',
-             '<button type="submit" class="gu-btn gu-btn--primary">Ja, start het stemmen</button>']
+             '<button type="submit" class="gu-btn gu-btn--primary">Alle vraagstukken naar "Stemmen"</button>']
     found = [main.index(m) for m in marks]
     assert found == sorted(found)
     # POST works as in 1j.
@@ -103,24 +103,25 @@ def test_after_voting_and_after_the_summary_proposal(app, make_user, on):
     client = _client(app, organiser)
     event, _issues = _in_phase(organiser, 'stemmen')
     main = _main(_get(client, f'/events/{event.code}/volgende-fase')[1])
-    assert ('Alle vraagstukken van dit event gaan naar Vervolg. Het stemmen over de voorstellen sluit en de '
-            'uitslagen liggen dan vast. Dit kun je niet terugdraaien.') in ' '.join(main.split())
+    assert 'Alle vraagstukken naar "Vervolg"</h1>' in main
+    assert 'Het stemmen sluit en de uitslagen liggen vast. Dit kun je niet terugdraaien.' in ' '.join(main.split())
     assert 'gu-alert--warn' not in main
     event, _issues = _in_phase(organiser, 'stemmen', final_vote=True)
     main = _main(_get(client, f'/events/{event.code}/volgende-fase')[1])
-    assert ('Alle vraagstukken van dit event gaan naar Samenvattend voorstel. Het stemmen over de voorstellen '
-            'sluit en de uitslagen liggen dan vast. Dit kun je niet terugdraaien.') in ' '.join(main.split())
+    assert 'Alle vraagstukken naar "Samenvattend voorstel"</h1>' in main
+    assert 'Het stemmen sluit en de uitslagen liggen vast. Dit kun je niet terugdraaien.' in ' '.join(main.split())
     event, _issues = _in_phase(organiser, 'samenvatten', final_vote=True)
     main = _main(_get(client, f'/events/{event.code}/volgende-fase')[1])
-    assert ('Alle vraagstukken van dit event gaan naar Vervolg. Het stemmen over het samenvattend voorstel sluit '
-            'en de uitslag ligt dan vast. Dit kun je niet terugdraaien.') in ' '.join(main.split())
+    assert ('Het stemmen over het samenvattende voorstel sluit en de uitslag ligt vast. Dit kun je niet '
+            'terugdraaien.') in ' '.join(main.split())
 
 
 def test_in_english(app, make_user, on):
     organiser = make_user(organise=True)
     event, _issues = _in_phase(organiser, 'bijstellen')
     main = _main(_get(_client(app, organiser, 'en'), f'/events/{event.code}/volgende-fase')[1])
-    assert '<h1 class="gu-forum__title">Start voting</h1>' in main and '>Yes, start voting</button>' in main
+    assert '<h1 class="gu-forum__title">All issues to &#34;Voting&#34;</h1>' in main or \
+        '<h1 class="gu-forum__title">All issues to "Voting"</h1>' in main
     assert 'You cannot undo this.' in main
 
 

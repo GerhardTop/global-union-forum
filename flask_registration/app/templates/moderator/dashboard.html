@@ -407,12 +407,10 @@
             <div class="gu-ministat__num">{{ open_issues }}</div>
             <div class="gu-ministat__lbl">{{ _('Open issues') }}</div>
           </div>
-        </div>{% if events_on %}{# Events step 1g (K14, K15): the requests to organise events and all events. #}
+        </div>{% if events_on %}{# Events step 1g (K15): all events (the requests went in step 1o3). #}
         <section class="gu-mod__block" id="events" aria-labelledby="eventsTitle">
-          {# TRANSLATORS: heading in the moderator overview: the links to the requests to organise events and to all events. #}
-          <div class="gu-mod__blockhead"><h2 id="eventsTitle">{{ _('Events') }}</h2>{% if organise_open %}<span class="gu-pill">{{ organise_open }}</span>{% endif %}</div>
-          {# TRANSLATORS: link in the moderator overview; %(num)d is the number of open requests. #}
-          <a class="gu-mgmt-entry__all" href="{{ url_for('admin.moderator_requests') }}">{{ _('Requests to organise events (%(num)d)', num=organise_open) }} &rsaquo;</a>
+          {# TRANSLATORS: heading in the moderator overview: the link to all events. #}
+          <div class="gu-mod__blockhead"><h2 id="eventsTitle">{{ _('Events') }}</h2></div>
           {# TRANSLATORS: link in the moderator overview to the list of all events. #}
           <a class="gu-mgmt-entry__all" href="{{ url_for('admin.moderator_events') }}">{{ _('All events') }} &rsaquo;</a>
         </section>{% endif %}

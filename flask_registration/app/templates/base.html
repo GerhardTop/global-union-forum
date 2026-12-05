@@ -19,68 +19,59 @@
     {# TRANSLATORS: the first link on every page, visible on keyboard focus: jumps past the menu to the main content. #}
     <a href="#inhoud" class="gu-skiplink">{{ _('Skip to the content') }}</a>
     <div class="page-wrapper">
-        {% include '_header.html' %}{% set bar = event_bar() %}{% if bar %}{% include '_event_bar.html' %}{% endif %}
+        {% include '_header.html' %}
 
         <main class="main-content" id="inhoud" tabindex="-1">
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
+                {# Step 1o3 (R1, docs/toegankelijkheid.md): a message is small at the top of the content, never a
+                   window over the page. An error (role alert) stays until it is closed; any other message (role
+                   status, polite) stays at least 6 seconds, pauses on hover and focus, and has a close button. #}
+                <div class="gu-flashes">
                     {% for category, message in messages %}
-                    {# Accessibility (docs/toegankelijkheid.md): a success message is read out
-                       without taking over the page and stays at least 6 seconds; an error
-                       stays until it is closed. Both pause on hover and focus. #}
-                    <div class="gu-modal-overlay gu-flash-modal"
-                         id="guFlash{{ loop.index }}"
-                         {% if category == 'error' %}role="alert"{% else %}data-delay="6000" role="status" aria-live="polite"{% endif %}>
-                      <div class="gu-modal gu-modal--{{ category if category in ('success', 'error') else 'success' }}">
-                        <button type="button" class="gu-modal__close" aria-label="{{ _('Close') }}">✕</button>
-                        {% if category == 'success' %}
-                        <svg class="gu-modal__icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
-                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                          <polyline points="22 4 12 14.01 9 11.01"/>
-                        </svg>
-                        {% else %}
-                        <svg class="gu-modal__icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
-                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <circle cx="12" cy="12" r="10"/>
-                          <line x1="12" y1="8" x2="12" y2="12"/>
-                          <line x1="12" y1="16" x2="12.01" y2="16"/>
-                        </svg>
-                        {% endif %}
-                        <p class="gu-modal__body">{{ message }}</p>
-                      </div>
+                    {% set error = category == 'error' %}
+                    <div class="gu-alert {{ 'gu-alert--error' if error else 'gu-alert--success' }} gu-flash"
+                         {% if error %}role="alert"{% else %}role="status" aria-live="polite" data-delay="6000"{% endif %}>
+                      {% if error %}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                      {% else %}
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                      {% endif %}
+                      <p class="gu-flash__text">{{ message }}</p>
+                      <button type="button" class="gu-flash__close" aria-label="{{ _('Close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                     </div>
                     {% endfor %}
-                    <script nonce="{{ csp_nonce() }}">
-                      (function () {
-                        document.querySelectorAll('.gu-flash-modal').forEach(function (overlay) {
-                          var btn = overlay.querySelector('.gu-modal__close');
-                          var box = overlay.querySelector('.gu-modal');
-                          var left = parseInt(overlay.dataset.delay, 10);
-                          var timer = null, started = 0, hover = false, focus = false;
-                          function close() { clearTimeout(timer); overlay.style.display = 'none'; }
-                          function run() {
-                            if (!left || hover || focus || timer) return;
-                            started = Date.now();
-                            timer = setTimeout(close, Math.max(left, 0));
-                          }
-                          function pause() {
-                            if (!timer) return;
-                            clearTimeout(timer); timer = null;
-                            left -= Date.now() - started;
-                          }
-                          btn.addEventListener('click', close);
-                          overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
-                          box.addEventListener('mouseenter', function () { hover = true; pause(); });
-                          box.addEventListener('mouseleave', function () { hover = false; run(); });
-                          box.addEventListener('focusin', function () { focus = true; pause(); });
-                          box.addEventListener('focusout', function () { focus = false; run(); });
-                          run();
-                        });
-                      })();
-                    </script>
+                </div>
+                <script nonce="{{ csp_nonce() }}">
+                  (function () {
+                    document.querySelectorAll('.gu-flash').forEach(function (box) {
+                      var left = parseInt(box.dataset.delay, 10);
+                      var timer = null, started = 0, hover = false, focus = false;
+                      function close() {
+                        clearTimeout(timer);
+                        var list = box.parentNode;
+                        box.remove();
+                        if (list && !list.children.length) list.remove();
+                      }
+                      function run() {
+                        if (!left || hover || focus || timer) return;
+                        started = Date.now();
+                        timer = setTimeout(close, Math.max(left, 0));
+                      }
+                      function pause() {
+                        if (!timer) return;
+                        clearTimeout(timer); timer = null;
+                        left -= Date.now() - started;
+                      }
+                      box.querySelector('.gu-flash__close').addEventListener('click', close);
+                      box.addEventListener('mouseenter', function () { hover = true; pause(); });
+                      box.addEventListener('mouseleave', function () { hover = false; run(); });
+                      box.addEventListener('focusin', function () { focus = true; pause(); });
+                      box.addEventListener('focusout', function () { focus = false; run(); });
+                      run();
+                    });
+                  })();
+                </script>
                 {% endif %}
             {% endwith %}
 

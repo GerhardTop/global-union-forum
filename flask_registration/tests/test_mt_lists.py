@@ -102,7 +102,9 @@ def test_lists_show_the_translation_or_the_original_with_a_language_code(app, vo
     item = cockpit[cockpit.index('gu-cockpit__proposallist'):]
     assert '<span lang="en">Make the square car-free.</span>' in item[:item.index('</ul>')]
     detail = _page(app, voter, 'en', f'/vraagstuk/{issue.id}/voorstel/{proposal.id}')
-    assert 'class="gu-pv__question"' in detail and '<span lang="en">What do we do with the square?</span>' in detail
+    # Step 1o3 (B1): the issue title is in the link back.
+    back = detail.split('<p class="gu-back">')[1].split('</p>')[0]
+    assert '<span lang="en">What do we do with the square?</span>' in back
     # A reader of German: nothing translated, the originals with their code.
     de = _page(app, voter, 'de', f'/vraagstuk/{issue.id}')
     item = de[de.index('gu-cockpit__proposallist'):]

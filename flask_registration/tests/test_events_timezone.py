@@ -70,14 +70,18 @@ def test_the_lines_with_the_city_of_the_time_zone(app, make_user, on):
     event = _event(make_user(), timezone='America/New_York', event_day='2026-12-12', event_from='19:00',
                    event_to='22:00')
     page = html.unescape(_req(_client(app, None, 'nl'), 'GET', f'/{event.code}').get_data(as_text=True))
-    assert 'Zaterdag 12 december 2026, 19:00 tot 22:00 (tijd in New York)' in page
+    # Step 1o3 (T12): the city in the icon after the time (and in the invitation text, to paste).
+    assert 'Zaterdag 12 december 2026, 19:00 tot 22:00 <span class="gu-tz">' in page
+    assert 'aria-label="Tijdzone: New York" title="Tijd in New York"' in page
+    assert '>Tijd in New York</span>' in page
     en = html.unescape(_req(_client(app, None, 'en'), 'GET', f'/{event.code}').get_data(as_text=True))
-    assert 'Saturday 12 December 2026, 19:00 to 22:00 (time in New York)' in en
+    assert 'Saturday 12 December 2026, 19:00 to 22:00 <span class="gu-tz">' in en
+    assert 'aria-label="Time zone: New York" title="Time in New York"' in en
     brussels = _event(make_user(), timezone='Europe/Brussels', event_day='2026-12-12')
     de = html.unescape(_req(_client(app, None, 'de'), 'GET', f'/{brussels.code}').get_data(as_text=True))
     from babel.dates import get_timezone_location
     city = get_timezone_location('Europe/Brussels', locale='de', return_city=True)
-    assert city == 'Brüssel' and f'(Zeit in {city})' in de
+    assert city == 'Brüssel' and f'title="Zeit in {city}"' in de
 
 
 def test_the_label_lists_and_moderators_use_the_time_zone(app, make_user, on):
@@ -87,7 +91,9 @@ def test_the_label_lists_and_moderators_use_the_time_zone(app, make_user, on):
     label = '15 jan 2027 19:00 (tijd in New York)'
     # Step 1o2 (K9): the issue page has the bar, so above the title only "Event · <name>", without the day.
     assert label not in _page(_client(app, organiser), f'/vraagstuk/{issue.id}')
-    assert label in _page(_client(app, organiser), '/events')
+    events_page = _page(_client(app, organiser), '/events')
+    assert '15 jan 2027, 19:00 tot 22:00 <span class="gu-tz">' in events_page   # step 1o3 (E-3)
+    assert 'aria-label="Tijdzone: New York"' in events_page
     assert label in _page(_client(app, make_user('moderator')), '/moderator/events')
     event.shared_at = datetime.utcnow()
     _db.session.commit()
@@ -138,7 +144,7 @@ def test_the_form_has_the_time_zone_and_no_link_to_the_video_call(app, make_user
     assert ('<p class="gu-composer__hint" id="evTzHint">De tijdzone is ingevuld op basis van de instelling van je '
             'browser. Je kunt deze wijzigen.</p>') in page
     assert 'Intl.DateTimeFormat().resolvedOptions().timeZone' in page
-    assert 'Per dag de tijden dat het platform open is.' in page and 'in Nederlandse tijd' not in page
+    assert 'Per dag de tijden dat het platform open is.' not in page and 'in Nederlandse tijd' not in page
     # The grid: "Add a day" as the last item of the list, in the column of "to".
     days = page.split('<ol class="gu-eventdays gu-eventdays--event" id="eventDays">')[1].split('</ol>')[0]
     assert '<li class="gu-eventdays__addrow"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm gu-eventdays__add" id="addEventDay"' in days
@@ -175,14 +181,12 @@ def test_open_between_the_days_only_with_two_days(app, make_user, on):
 def test_the_hints_of_issues_right_to_vote_and_visibility(app, make_user, on):
     organiser = make_user(organise=True)
     page = _page(_client(app, organiser), '/events/nieuw')
-    assert ('Iedere deelnemer kan een vraagstuk aan dit event toevoegen. Anders kan alleen de organisator '
-            'vraagstukken toevoegen.</span>') in page
+    assert 'Staat dit uit, dan voegt alleen de organisator vraagstukken toe.</span>' in page
     assert ('Iedere deelnemer mag stemmen, ook zonder kwaliteitsbijdragen. Zet je dit uit, dan gelden de '
             '<a href="/faq#stemrecht">normale regels voor stemrecht</a> van het platform.</span>') in page
     assert 'Je kunt dit wijzigen' not in page
-    # Aanvulling 1j: only the first sentence of the introduction.
-    assert ('<p class="gu-composer__hint">Een event is een bijeenkomst op vaste dagen en tijden, op een locatie '
-            'of online.</p>') in page
+    # Step 1o3 (T3): no explanation of what an event is.
+    assert 'Een event is een bijeenkomst' not in page
     # Step 1j: no section Visibility in the form "New event".
     assert 'Zichtbaarheid' not in page and 'Die verschijnen zodra je het event maakt' not in page
     assert 'Na het opslaan krijg je' not in page

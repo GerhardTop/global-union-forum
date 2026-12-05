@@ -347,7 +347,8 @@ def test_beoordelen_layout_follows_artboard(app, db):
     _report_fact(db, reply, reporter, 'te fel')
     c = _client(app, mod)
     page = _req(c, 'GET', f'/moderator/melding/bijdrage/{reply.id}').get_data(as_text=True)
-    assert 'Gemelde bijdrage' in page and 'Bijdrage in <span class="gu-modrev__accent"' in page
+    assert '<a href="/moderator" class="gu-back__link" title="Moderator">' in page   # step 1o3
+    assert 'Bijdrage in <span class="gu-modrev__accent"' in page
     assert 'Jij behandelt dit nu' in page and 'te fel' in page
     dim = page[page.index('gu-modrev__msg--dim'):page.index('gu-modrev__msg--reported')]
     assert 'Een feit.' in dim

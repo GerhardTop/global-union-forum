@@ -38,11 +38,8 @@
   <div class="gu-mod__wrap">
 
     <div class="gu-mod__head">
-      <nav class="gu-modrev__crumbs" aria-label="{{ _('Breadcrumb') }}">
-        <a href="{{ url_for('admin.moderator_dashboard') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> Moderator</a>
-        {% if m.issue %}<span class="gu-modrev__sep">/</span> <a href="{{ url_for('issues.show', issue_id=m.issue.id) }}" lang="{{ m.issue.lang or lang }}">{{ m.issue.title }}</a>{% endif %}
-        <span class="gu-modrev__sep">/</span> <span>{{ say.reported }}</span>
-      </nav>
+      {% from '_back.html' import back with context %}
+      {{ back(_('Moderator'), url_for('admin.moderator_dashboard')) }}
       <p class="gu-eyebrow">{{ _('Review report') }}</p>
       <h1 class="gu-mod__title">
         {{- say.title }}

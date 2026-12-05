@@ -871,9 +871,34 @@ def _issue_post_url(issue_id, thread, post):
     return url_for('issues.show', issue_id=issue.id) + f'#post-{post.id}'
 
 
+def thread_issue(thread):
+    """Step 1o3 (B1): the issue a conversation belongs to (its own discussion,
+    or the conversation of a proposal's issue), or None for a plain one."""
+    from app import facts
+    issue = facts.issue_for_thread(thread.id)
+    if issue is None and getattr(thread, 'proposal', None) is not None:
+        issue = getattr(thread.proposal, 'issue', None)
+    return issue
+
+
+def post_back(post):
+    """Step 1o3 (B1): the page of a contribution for the link back on its
+    quality page: ('proposal', proposal, url), ('issue', issue, url) or
+    ('thread', thread, url)."""
+    url = post_url(post)
+    if not post.is_op and not post.is_fact:
+        proposal = _proposal_of(post)
+        if proposal is not None:
+            return 'proposal', proposal, url
+    issue = thread_issue(post.thread)
+    if issue is not None:
+        return 'issue', issue, url_for('issues.show', issue_id=issue.id) + f'#post-{post.id}'
+    return 'thread', post.thread, url
+
+
 @forum_bp.app_context_processor
 def _inject_post_url():
-    return {'post_url': post_url}
+    return {'post_url': post_url, 'post_back': post_back, 'thread_issue': thread_issue}
 
 
 def _abort_if_thread_removed(thread):

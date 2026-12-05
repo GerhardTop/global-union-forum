@@ -18,22 +18,22 @@
   (event_choices), and the link "New event" only with the right.
 #}
 {% block content_outer %}{% block content %}
-{% from 'issues/_crumbs.html' import crumbs with context %}
+{% from '_back.html' import back with context %}
 {% from 'forum/_fact_fields.html' import fact_fields with context %}
 {% from '_event_days.html' import event_days with context %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner">
 
-    {% if not form_event %}{{ crumbs(None, [(_('New issue'), None)]) }}{% endif %}
+    {# Step 1o3 (B1, T10): one link back (Have your say, or the event), no eyebrow, no "For the event". #}
+    {% if form_event %}
+    {% from '_mt.html' import mt_inline with context %}
+    {{ back(mt_inline(form_event, 'name'), url_for('events.page', code=form_event.code), title=content_i18n.text_for(form_event, 'name', lang) or form_event.name) }}
+    {% else %}
+    {{ back(_('Have your say'), url_for('issues.index')) }}
+    {% endif %}
 
     <header class="gu-forum__threadhead">
-      <p class="gu-eyebrow">{{ _('Issue') }}</p>
       <h1 class="gu-forum__title">{{ _('Start a new issue') }}</h1>
-      {% if form_event %}
-      {% from '_mt.html' import mt_inline with context %}
-      {# TRANSLATORS: under the title of the issue form inside an event, followed by the name of the event as a link. #}
-      <p class="gu-composer__hint">{{ _('For the event:') }} <a href="{{ url_for('events.page', code=form_event.code) }}">{{ mt_inline(form_event, 'name') }}</a></p>
-      {% endif %}
     </header>
 
     {% set fd = form_data or {} %}
@@ -211,7 +211,6 @@
       {# Feiten al bij het aanmaken (optioneel), in een eigen sectie. #}
       <div class="gu-newissue__section">
         <p class="gu-newissue__sectionhead">{{ _('Facts, research and media') }} <span class="gu-join__badge">{{ _('optional') }}</span></p>
-        <p class="gu-composer__hint">{{ _('You can already add facts that the discussion can build on.') }}</p>
       {% set fact_rows = fd.get('facts') or [{}] %}
       {% set fact_errs = errs.get('facts') or {} %}
       <div class="gu-newissue__facts" id="newFacts" data-max="{{ new_facts_max }}">

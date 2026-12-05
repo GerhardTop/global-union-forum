@@ -17,28 +17,25 @@
   the settings only after the last day or when the event is public.
 #}
 {% block content_outer %}{% block content %}
-{% from 'events/_crumbs.html' import event_crumbs with context %}
+{% from '_back.html' import back with context %}
 {% from '_event_days.html' import event_days with context %}
 {% from '_mt.html' import mt_inline with context %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner">
 
+    {# Step 1o3 (B1, T10): one link back, no eyebrow, no explanation. #}
     {% if event %}
-    {{ event_crumbs(event, [(_('Settings'), None)]) }}
+    {{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=content_i18n.text_for(event, 'name', lang) or event.name) }}
     {% else %}
-    {# TRANSLATORS: the title of the form to make an event, also the button in "Have your say". #}
-    {{ event_crumbs(None, [(_('New event'), None)]) }}
+    {{ back(_('Events'), url_for('events.lookup')) }}
     {% endif %}
 
     <header class="gu-forum__threadhead">
-      <p class="gu-eyebrow">{{ _('Event') }}</p>
       {% if event %}
-      <h1 class="gu-forum__title">{{ mt_inline(event, 'name') }}</h1>
-      <p class="gu-composer__hint">{{ _('Settings') }}</p>
+      <h1 class="gu-forum__title">{{ _('Settings') }}</h1>
       {% else %}
+      {# TRANSLATORS: the title of the form to make an event, also the button on the page Events. #}
       <h1 class="gu-forum__title">{{ _('New event') }}</h1>
-      {# TRANSLATORS: the explanation at the top of the form "New event". #}
-      <p class="gu-composer__hint">{{ _('An event is a gathering on fixed days and times, at a location or online.') }}</p>
       {% endif %}
     </header>
 
@@ -51,7 +48,8 @@
 
       <div class="gu-newissue__section">
         <div class="gu-forum__newfield">
-          <label for="evName">{{ _('Name of the event') }}</label>
+          {# TRANSLATORS: label of the name in the event form (T1: one or two words). #}
+          <label for="evName">{{ _('Name') }}</label>
           <input type="text" id="evName" name="name" maxlength="200" autocomplete="off"
                  class="gu-input{% if errs.get('name') %} gu-input--error{% endif %}" value="{{ fd.get('name', '') }}">
           {# TRANSLATORS: error under the name in the form "New event". #}
@@ -63,8 +61,8 @@
         </div>
 
         <fieldset class="gu-forum__newfield gu-newtype">
-          {# TRANSLATORS: the question above the three formats of an event. #}
-          <legend>{{ _('Where does the event take place?') }}</legend>
+          {# TRANSLATORS: the label above the three formats of an event (T1: one word, not a question). #}
+          <legend>{{ pgettext('event form', 'Place') }}</legend>
           {# TRANSLATORS: the three formats of an event: at a location, online, or at a location and online. #}
           {% set at_location = _('At a location') %}
           {# TRANSLATORS: the format of an event that takes place both at a location and online. #}
@@ -107,7 +105,7 @@
           {# TRANSLATORS: setting of an event; off by default. #}
           <span><strong>{{ _('Participants may add issues') }}</strong>
           {# TRANSLATORS: explanation under "Participants may add issues", for the organiser. #}
-          <span class="gu-composer__hint">{{ _('Every participant can add an issue to this event. Otherwise only the organiser can add issues.') }}</span></span>
+          <span class="gu-composer__hint">{{ _('If this is off, only the organiser adds issues.') }}</span></span>
         </label>
       </div>
 
@@ -131,8 +129,6 @@
       {% set rl = ' disabled aria-describedby="rulesLocked"' | safe if locked else '' %}
       <div class="gu-newissue__section gu-eventform__rules">
         <p class="gu-newissue__sectionhead">{{ _('Voting rules') }}</p>
-        {# TRANSLATORS: under the section head "Voting rules" in the event form. #}
-        <p class="gu-composer__hint gu-eventform__ruleshint">{{ _('These rules and the phases apply to all issues of this event.') }}</p>
         <div class="gu-forum__newfield gu-threshold">
           <label for="support_threshold">{{ _('Support needed for a proposal') }}</label>
           <div class="gu-threshold__row">
@@ -142,7 +138,7 @@
             {# TRANSLATORS: the unit next to the number of supporters a proposal needs; reads well after 1 and after more ("1 support", "5 support"). #}
             <span>{{ pgettext('support unit', 'support') }}</span>
           </div>
-          <span class="gu-composer__hint">{{ _('A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away.') }}</span>
+          <span class="gu-composer__hint">{{ _('With 0 a proposal goes to the vote straight away.') }}</span>
           {% if errs.get('support_threshold') %}<p class="gu-join__formError">{{ _('Enter a whole number from 0 to 1000.') }}</p>{% endif %}
         </div>
         <div class="gu-forum__newfield gu-threshold">
@@ -260,7 +256,7 @@
       {# TRANSLATORS: heading of the section at the bottom of the event settings, and its button. #}
       <h2 id="eventDelHead">{{ _('Delete event') }}</h2>
       {# TRANSLATORS: in the section "Delete event" at the bottom of the event settings. #}
-      <p>{{ _('The event disappears with all its issues, proposals and votes. You first see what will be removed.') }}</p>
+      <p>{{ _('The event disappears with all its issues, proposals and votes.') }}</p>
       <a href="{{ url_for('events.delete', code=event.code, next=url_for('events.settings', code=event.code)) }}" class="gu-btn gu-del__btn">{{ _('Delete event') }}</a>
     </section>
     {% endif %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Stop taking part') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{#
+  Events step 1o3 (K24, docs/design/event-events.html): "Stop taking part"
+  without JavaScript, a small confirmation with the same question as in the
+  row on /events. Back to /events after confirming (R1: no message).
+  Context: event.
+#}
+{% block content_outer %}{% block content %}
+{% from '_back.html' import back with context %}
+{% set name = content_i18n.text_for(event, 'name', lang) or event.name %}
+<div class="gu-forum gu-forum--soft" lang="{{ lang }}">
+  <div class="gu-forum__inner gu-events">
+    {{ back(_('Events'), url_for('events.lookup')) }}
+    {# TRANSLATORS: the question before stopping to take part in an event; %(name)s is its name. #}
+    <h1 class="gu-forum__title">{{ _('Stop taking part in %(name)s?', name=name) }}</h1>
+    <form method="POST" action="{{ url_for('events.stop', code=event.code) }}" class="gu-forum__newactions">
+      {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+      <a href="{{ url_for('events.lookup') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+      {# TRANSLATORS: button that confirms stopping to take part in an event. #}
+      <button type="submit" class="gu-btn gu-btn--primary">{{ _('Stop taking part') }}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}{% endblock %}

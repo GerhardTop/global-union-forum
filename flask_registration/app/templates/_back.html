@@ -1,0 +1,26 @@
+{#
+  Macro: _back.html (step 1o3, interface rules B1 to B3 in CLAUDE.md).
+  The one link back to the level above, at the top of every page under a
+  main page: "‹ <name>". The arrow is aria-hidden, so the link reads as the
+  name. One line; a long name is cut off with ... and the full name is in
+  the title. Replaces every breadcrumb.
+  Use: {% from '_back.html' import back with context %}
+       {{ back(_('Have your say'), url_for('issues.index')) }}
+       {{ back(mt_inline(issue, 'title'), url, title=plain_title) }}
+#}
+{% macro back(label, url, title=None) %}
+<p class="gu-back"><a href="{{ url }}" class="gu-back__link" title="{{ title if title is not none else (label | striptags) }}"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">{{ label }}</span></a></p>
+{%- endmacro %}
+
+
+{#- The link back to the cockpit of an issue: "‹ <issue title>". #}
+{% macro back_issue(issue) %}
+{%- from '_mt.html' import mt_inline with context -%}
+{{ back(mt_inline(issue, 'title'), url_for('issues.show', issue_id=issue.id), title=content_i18n.text_for(issue, 'title', lang) or issue.title) }}
+{%- endmacro %}
+
+{#- The link back to an event page: "‹ <event name>". #}
+{% macro back_event(event) %}
+{%- from '_mt.html' import mt_inline with context -%}
+{{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=content_i18n.text_for(event, 'name', lang) or event.name) }}
+{%- endmacro %}

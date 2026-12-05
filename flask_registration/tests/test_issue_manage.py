@@ -159,7 +159,7 @@ def test_header_pills_rights_and_log(app, db, world):
     issues.unhide(p1, w['senior'])
     db.session.commit()
     page = _page(app, w['mod'], _path(issue))
-    assert 'Moderator</a>' in page and '<span aria-current="page">Beheer</span>' in page
+    assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link"' in page   # step 1o3: back to the issue
     assert 'Jouw vraagstuk' in page and '1 open melding' in page and 'Aangemaakt door jou' in page
     rights = page.split('id="mgmtRights"')[1].split('</section>')[0]
     assert 'dit is jouw vraagstuk' in rights and '>Moderator</span>' in rights

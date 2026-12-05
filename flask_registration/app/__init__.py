@@ -188,6 +188,10 @@ def _migrate_columns():
     synced = events.migrate_rules()
     if synced:
         events.log.info('Rules and phase set for existing events: %d', synced)
+    # Events step 1o3 (K24): every follow becomes a participation (idempotent).
+    joined = events.migrate_participants()
+    if joined:
+        events.log.info('Follows of events made participations: %d', joined)
     # Polijstronde P6: een lopende stemming over een samenvattend voorstel
     # uit de vervolgfase naar de eigen fase samenvatten (idempotent).
     from app import issue_lifecycle
@@ -845,6 +849,14 @@ def create_app():
             session['lang'] = user.lang
             i18n.remember(user.lang)
 
+    @user_logged_in.connect_via(app)
+    def _join_remembered_events(sender, user, **extra):
+        # Events step 1o3 (K24): the events opened in this browser without an
+        # account (the cookie of K20) become participations at login.
+        from app import events as _events
+        if _events.join_remembered(user):
+            db.session.commit()
+
     oauth.init_app(app)
     def get_locale():
         # In this order: the session's language, the language cookie (the
@@ -1038,9 +1050,11 @@ def create_app():
             event_where=_events.where,
             # Step 1h (K16): the first day of an event in its own time zone, with the city.
             event_when_short=_events.when_short,
-            # Step 1e: the event bar, the current event for the menu,
-            # and whether an issue is inside an event that is not shared.
-            event_bar=_events.bar_event, header_event=_events.current_event, event_inside=_events.inside,
+            # Step 1o3 (K24): the place on its own line, the menu item for events and the
+            # event of this page; whether an issue is inside an event that is not shared.
+            event_place=_events.place, event_menu=_events.menu_entry, page_event=_events.page_event,
+            event_dates=_events.dates_short, event_city=_events.city,
+            event_inside=_events.inside,
             event_return_path=_events.return_path,
         )
 

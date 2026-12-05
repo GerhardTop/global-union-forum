@@ -18,15 +18,15 @@
   'proposals': '<path d="M4 3h8v10H4z M6 6h4 M6 8.5h4" />',
   'messages': '<path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" />',
   'facts': '<path d="M8 2.5v.5 M8 6v6 M5.5 13.5h5" /><circle cx="8" cy="4" r=".6" />',
-  'followers': '<path d="M4.5 7a3.5 3.5 0 0 1 7 0c0 3.5 1.5 4.5 1.5 4.5H3s1.5-1 1.5-4.5 M7 13.5h2" />',
+  'participants': '<path d="M4.5 7a3.5 3.5 0 0 1 7 0c0 3.5 1.5 4.5 1.5 4.5H3s1.5-1 1.5-4.5 M7 13.5h2" />',
   'votes': '<path d="M3 3h10v10H3z M5.5 8l1.8 1.8L10.5 6" />',
 } %}
 {% set err = errors.get('confirm_name') %}
 <div class="gu-mod gu-del" lang="{{ lang }}">
   <div class="gu-mod__wrap">
 
-    {% from 'events/_crumbs.html' import event_crumbs with context %}
-    {{ event_crumbs(event, [(_('Delete'), None)], 'gu-del__crumbs') }}
+    {% from '_back.html' import back with context %}
+    {{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=shown) }}
 
     <section class="gu-del__card" aria-labelledby="delTitle">
       <div class="gu-del__top">
@@ -42,12 +42,13 @@
       <p class="gu-eyebrow gu-del__eyebrow">{{ _('What will be removed') }}</p>
       <ul class="gu-del__list">
         {% for key, n in counts %}
+        {# TRANSLATORS: on the confirmation to delete an event; "participant is detached": the participants lose the event. #}
         {% set label = {
           'issues': npgettext('delete count', 'issue', 'issues', n),
           'proposals': npgettext('delete count', 'proposal', 'proposals', n),
           'messages': npgettext('delete count', 'message in the discussion', 'messages in the discussion', n),
           'facts': npgettext('delete count', 'fact', 'facts', n),
-          'followers': npgettext('delete count', 'follower is detached', 'followers are detached', n),
+          'participants': npgettext('delete count', 'participant is detached', 'participants are detached', n),
           'votes': npgettext('delete count', 'vote', 'votes', n),
         }[key] %}
         <li class="gu-del__row" data-count="{{ key }}">
@@ -79,8 +80,6 @@
           <a class="gu-btn gu-btn--ghost" href="{{ back_url }}">{{ _('Cancel') }}</a>
           <button type="submit" class="gu-btn gu-del__btn" data-confirm-button>{{ _('Delete permanently') }}</button>
         </div>
-        {# TRANSLATORS: under the button on the confirmation to delete an event. #}
-        <p class="gu-del__hint">{{ _('The button only becomes active when the name matches exactly.') }}</p>
       </form>
     </section>
 

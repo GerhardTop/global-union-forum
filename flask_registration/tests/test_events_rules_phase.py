@@ -66,7 +66,7 @@ def test_changing_the_rules_reaches_every_issue_and_goes_back_to_the_event(app, 
     _db.session.expire_all()
     assert _rules(_db.session.get(Event, event.id)) == (3, 75, True, False)
     assert _rules(_db.session.get(Issue, first.id)) == _rules(_db.session.get(Issue, second.id)) == (3, 75, True, False)
-    assert 'Instellingen opgeslagen.' in _get(client, f'/{event.code}')[1]
+    assert 'Instellingen opgeslagen.' not in _get(client, f'/{event.code}')[1]   # step 1o3 (R1): no message
     # Cancel in the settings goes to the event page too; an error keeps you on the form.
     page = _get(client, f'/events/{event.code}/instellingen')[1]
     assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in page
@@ -116,18 +116,21 @@ def test_all_issues_to_the_next_phase(app, make_user, on):
     _db.session.commit()
     client = _client(app, organiser)
     page = _get(client, f'/{event.code}')[1]
-    card = page.split('class="gu-eventpage__card gu-eventfase"')[1].split('</section>')[0]
-    assert '<h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase van het event</h2>' in card
-    assert 'Alle vraagstukken van dit event zijn in dezelfde fase.' in card
+    # Step 1o3 (F-4): the phase in the block of the event, under a thin line, with the heading "Phase".
+    head = page.split('<section class="gu-eventpage__card gu-eventpage__head"')[1].split('</section>\n')[0]
+    card = page.split('<div class="gu-eventfase"')[1].split('id="listTitle"')[0]
+    assert 'class="gu-eventfase"' in head
+    assert '<h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>' in card
+    assert 'Alle vraagstukken van dit event zijn in dezelfde fase.' not in card
     assert 'aria-current="step"' in card and 'Voorstellen maken' in card
-    assert f'href="/events/{event.code}/volgende-fase"' in card and 'Alle vraagstukken naar Voorstellen aanpassen' in card
-    assert '<p class="gu-composer__hint">Je krijgt eerst een bevestiging.</p>' in card
+    assert f'href="/events/{event.code}/volgende-fase"' in card and 'Alle vraagstukken naar "Voorstellen aanpassen"' in card
+    assert 'Je krijgt eerst een bevestiging.' not in card
     # The confirmation: its own page with an h1.
     status, confirm = _get(client, f'/events/{event.code}/volgende-fase')
     assert status == 200
-    assert '<h1 class="gu-forum__title">Alle vraagstukken naar Voorstellen aanpassen</h1>' in confirm
-    assert ('Alle vraagstukken van dit event gaan naar Voorstellen aanpassen. Deelnemers kunnen dan geen nieuwe '
-            'voorstellen of feiten meer toevoegen. Dit kun je niet terugdraaien.') in confirm
+    assert '<h1 class="gu-forum__title">Alle vraagstukken naar "Voorstellen aanpassen"</h1>' in confirm
+    assert ('Deelnemers kunnen dan geen nieuwe voorstellen of feiten meer toevoegen. Dit kun je niet '
+            'terugdraaien.') in confirm
     assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in confirm
     resp = _req(client, 'POST', f'/events/{event.code}/volgende-fase')
     assert resp.status_code == 303 and resp.location.endswith(f'/{event.code}')
@@ -137,7 +140,7 @@ def test_all_issues_to_the_next_phase(app, make_user, on):
         ['bijstellen', 'bijstellen', 'feiten', 'feiten']
     assert ModerationAction.query.filter_by(action='event_next_phase', target_id=event.id,
                                            snapshot=event.name).count() == 4
-    assert 'Alle vraagstukken zijn nu in de fase Voorstellen aanpassen.' in _get(client, f'/{event.code}')[1]
+    assert 'Alle vraagstukken zijn nu in de fase' not in _get(client, f'/{event.code}')[1]   # step 1o3 (R1)
 
 
 def test_the_phase_button_only_for_organiser_and_moderators(app, make_user, on):
@@ -145,9 +148,8 @@ def test_the_phase_button_only_for_organiser_and_moderators(app, make_user, on):
     event = _event(organiser, open_for_issues='1')
     _issue_in(event, member)
     page = _get(_client(app, member), f'/{event.code}')[1]
-    card = page.split('gu-eventfase"')[1].split('</section>')[0]
-    assert 'Fase van het event' in card and 'volgende-fase' not in card
-    assert 'Alle vraagstukken van dit event zijn in dezelfde fase.' not in card
+    card = page.split('<div class="gu-eventfase"')[1].split('id="listTitle"')[0]
+    assert '>Fase</h2>' in card and 'volgende-fase' not in card
     assert _req(_client(app, member), 'GET', f'/events/{event.code}/volgende-fase').status_code == 403
     assert _req(_client(app, member), 'POST', f'/events/{event.code}/volgende-fase').status_code == 403
     assert _get(_client(app), f'/{event.code}')[1].count('volgende-fase') == 0
@@ -216,14 +218,15 @@ def test_the_issue_form_inside_an_event(app, make_user, on):
     status, form = _get(client, f'/gesprekken/nieuw?event={event.code}')
     assert status == 200
     main = form[form.index('<main'):]
-    marks = ['Vraagstuk', 'Nieuw vraagstuk starten', 'Bij het event:', event.name, 'Het vraagstuk', 'De vraag',
+    marks = [event.name, 'Nieuw vraagstuk starten', 'Het vraagstuk', 'De vraag',
              'Feiten, onderzoek en media',
              'Annuleren', 'Vraagstuk starten']
     found = [main.index(m) for m in marks]
     assert found == sorted(found)
     for absent in ('name="kind" value="online"', '<select id="event_id"', 'id="onlineFields"', 'starts_at_date',
                    'name="support_threshold"', 'Online of event', 'gu-crumbs', 'Fasen en stemregels',
-                   'De fasen en de stemregels zijn die van het event'):
+                   'De fasen en de stemregels zijn die van het event', 'Bij het event:', '<p class="gu-eyebrow">Vraagstuk</p>',
+                   'Je kunt al feiten toevoegen'):
         assert absent not in main, absent
     assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in main
     # The kind and the event are fixed, whatever is sent.
@@ -232,10 +235,11 @@ def test_the_issue_form_inside_an_event(app, make_user, on):
     resp = _req(client, 'POST', f'/gesprekken/nieuw?event={event.code}',
                 data={'title': title, 'intro': 'Uitleg.', 'kind': 'online', 'event_id': str(other.id),
                       'starts_at_date': '2027-01-01'})
-    assert resp.status_code == 303 and resp.location.endswith(f'/{event.code}')
     issue = Issue.query.filter_by(title=title).one()
+    # Step 1o3 (R1, B-3): to the new issue, without a message.
+    assert resp.status_code == 302 and resp.location.endswith(f'/vraagstuk/{issue.id}')
     assert issue.kind == 'event' and issue.event_id == event.id
-    assert 'Het vraagstuk is gestart.' in _get(client, f'/{event.code}')[1]
+    assert 'Het vraagstuk is gestart.' not in _get(client, f'/vraagstuk/{issue.id}')[1]
     # An error stays in the form of the event.
     resp = _req(client, 'POST', f'/gesprekken/nieuw?event={event.code}', data={'title': '', 'intro': ''})
     assert resp.location.endswith(f'/gesprekken/nieuw?event={event.code}')
@@ -316,24 +320,20 @@ def test_the_line_per_state(app, make_user, on, tz):
 
     def local(moment, fmt):
         return format_datetime(moment.replace(tzinfo=ZoneInfo('UTC')).astimezone(ZoneInfo(tz)), fmt, locale='nl')
+    # Step 1o3 (F-3): plain text, no box and no bold.
     _days(event, (30, 33))
-    start = event.days[0].starts_at
-    assert _line(app, client, event) == (
-        f'<strong>Dit event begint op {local(start, "EEEE d MMMM")} om {local(start, "HH:mm")}.</strong> '
-        'Je kunt de vraagstukken alvast lezen; meedoen kan vanaf het begin.')
+    assert _line(app, client, event) == 'Meedoen kan vanaf het begin van het event.'
     _days(event, (-1, 2), (30, 33))
-    end = event.days[0].ends_at
-    assert _line(app, client, event) == (f'<strong>Het event loopt.</strong> Je kunt nu meedoen tot '
-                                         f'{local(end, "HH:mm")}.')
+    assert _line(app, client, event) == 'Het event loopt.'
     _days(event, (-10, -7), (30, 33))
     nxt = event.days[1].starts_at
-    assert _line(app, client, event) == (f'<strong>Het event gaat verder op {local(nxt, "EEEE d MMMM")} om '
-                                         f'{local(nxt, "HH:mm")}.</strong>')
+    assert _line(app, client, event) == (f'Het event gaat verder op {local(nxt, "EEEE d MMMM")} om '
+                                         f'{local(nxt, "HH:mm")}.')
     event.online_between = True
     _db.session.commit()
-    assert _line(app, client, event).endswith('</strong> Tot dan kun je online verder.')
+    assert _line(app, client, event).endswith('. Tot dan kun je online verder.')
     _days(event, (-10, -7))
-    assert _line(app, client, event) == '<strong>Dit event is afgelopen.</strong>'
+    assert _line(app, client, event) == 'Dit event is afgelopen.'
     page = _get(client, f'/{event.code}')[1]
     assert 'Het platform is nu niet open voor bijdragen' not in page
     event.days = []
@@ -346,7 +346,7 @@ def test_the_line_in_english(app, make_user, on):
     event = _event(organiser)
     _days(event, (-1, 2))
     page = _get(_client(app, None, 'en'), f'/{event.code}')[1]
-    assert '<p class="gu-eventstate"><strong>The event is running.</strong> You can take part now until ' in page
+    assert '<p class="gu-eventstate">The event is running.</p>' in page
 
 
 # ── Fixed numbers of queries ─────────────────────────────────────────────

@@ -491,7 +491,7 @@ def detach_user(user_id):
     from app import issue_lifecycle
     issue_lifecycle.delete_follows(user_id=user_id)  # polijstronde P3: gevolgde vraagstukken
     from app import events
-    events.delete_follows_for(user_id)  # events step 1j (K20): gevolgde events
+    events.delete_participations_for(user_id)  # events step 1o3: deelnames (en oude volgers)
     # Stemmen zijn persoonlijk; een vastgelegde uitslag houdt zijn aantallen.
     from app.models import ProposalVote
     ProposalVote.query.filter_by(user_id=user_id).delete(synchronize_session='evaluate')

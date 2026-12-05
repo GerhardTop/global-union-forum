@@ -1,0 +1,19 @@
+{#
+  Macro: events/_tz.html (events step 1o3, T12, docs/events.md K24).
+  The time zone as a small globe after a time: a button with the accessible
+  name "Time zone: <city>" and the title "Time in <city>"; on hover or after
+  a tap the label "Time in <city>" appears (events/_tz_script.html), Escape
+  or a tap elsewhere closes it. Without JavaScript the title shows it.
+  Use: {% from 'events/_tz.html' import tz_icon with context %}
+       {{ tz_icon(city, 'eventTz') }}
+#}
+{% macro tz_icon(city, id) %}
+{%- set label = _('Time in %(city)s', city=city) -%}
+<span class="gu-tz">
+  {# TRANSLATORS: accessible name of the globe icon after the times of an event; %(city)s is the city of its time zone. #}
+  <button type="button" class="gu-tz__btn" aria-label="{{ _('Time zone: %(city)s', city=city) }}" title="{{ label }}"
+          aria-expanded="false" aria-controls="{{ id }}" data-tz-toggle><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
+  {# TRANSLATORS: the label of the time zone icon after the times of an event; %(city)s is the city of its time zone. #}
+  <span class="gu-tz__tip" id="{{ id }}" role="tooltip" hidden>{{ label }}</span>
+</span>
+{%- endmacro %}

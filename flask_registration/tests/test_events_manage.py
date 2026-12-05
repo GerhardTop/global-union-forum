@@ -10,7 +10,7 @@ texts. make_user removes the users with their issues and events.
 """
 import html
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -95,22 +95,26 @@ def test_with_events_off_the_routes_are_404_and_the_forms_unchanged(app, make_us
 def test_new_event_form_follows_the_artboard(app, make_user, on):
     page = _page(_client(app, make_user(organise=True)), '/events/nieuw')
     page = page[page.index('<main'):]
-    marks = ['Events', 'Nieuw event', 'Een event is een bijeenkomst op vaste dagen en tijden',
-             'Naam van het event', 'Toelichting', 'Waar vindt het event plaats?', 'Op een locatie',
-             'Op een locatie en online', 'Locatie', 'Dagen', 'Per dag de tijden dat het platform open is.',
-             'Tijdzone', 'Nederland (Amsterdam)',
+    marks = ['Events', 'Nieuw event', '>Naam</label>', 'Toelichting', 'Plaats', 'Op een locatie',
+             'Op een locatie en online', 'Locatie', 'Dagen', 'Tijdzone', 'Nederland (Amsterdam)',
              'De tijdzone is ingevuld op basis van de instelling van je browser. Je kunt deze wijzigen.',
              'Dag toevoegen',
              'Het platform blijft open tussen de eerste en de laatste dag, zodat deelnemers online kunnen doorgaan.',
-             'Deelnemers mogen vraagstukken toevoegen', 'Stemrecht', 'Iedereen mag stemmen',
+             'Deelnemers mogen vraagstukken toevoegen',
+             'Staat dit uit, dan voegt alleen de organisator vraagstukken toe.', 'Stemrecht', 'Iedereen mag stemmen',
              # Step 1j (K19): the voting rules of the event; no section Visibility.
-             'Stemregels', 'Deze regels en de fasen gelden voor alle vraagstukken van dit event.',
+             'Stemregels',
              # The labels of the issue form (the same msgids).
-             'Steun nodig voor een voorstel', 'Drempel voor aannemen', 'Tussenstand tonen tijdens het stemmen',
+             'Steun nodig voor een voorstel', 'Bij 0 gaat een voorstel meteen naar de stemming.', 'Drempel voor aannemen', 'Tussenstand tonen tijdens het stemmen',
              'Afsluiten met een samenvattend voorstel', 'Annuleren', 'Event maken']
     found = [page.index(m) for m in marks]
     assert found == sorted(found)
     assert 'Zichtbaarheid' not in page and 'href="/events" class="gu-btn gu-btn--ghost">Annuleren' in page
+    # Step 1o3 (G-1, T10): no eyebrow, no explanation of what an event is, no hint under Days or Voting rules.
+    for gone in ('Een event is een bijeenkomst', 'Per dag de tijden', 'Waar vindt het event plaats?',
+                 'Deze regels en de fasen gelden', '<p class="gu-eyebrow">Event</p>'):
+        assert gone not in page, gone
+    assert '<a href="/events" class="gu-back__link" title="Events">' in page
     # Step 1h: no link to the video call any more (K13).
     assert 'name="online_url"' not in page and 'videogesprek' not in page
     # Defaults: everyone may vote on, participants may add issues off.
@@ -358,15 +362,21 @@ def test_another_members_event_only_with_open_for_issues(app, make_user, on):
     assert 'Je hebt nog geen event' not in form and '/events/nieuw' not in form
     resp, issue = _new_issue(client, event.id)
     assert issue is None and resp.status_code == 303
-    # Open for issues: with ?event= the form inside the event (kind and event fixed).
+    # Open for issues, but before the first day (step 1o3, D-5): a participant only reads.
     event.open_for_issues = True
     _db.session.commit()
+    assert _req(client, 'GET', f'/gesprekken/nieuw?event={event.code}').status_code == 404
+    # During the event: with ?event= the form inside the event (kind and event fixed).
+    event.days[0].starts_at = datetime.utcnow() - timedelta(hours=1)
+    event.days[0].ends_at = datetime.utcnow() + timedelta(hours=2)
+    _db.session.commit()
     form = _page(client, f'/gesprekken/nieuw?event={event.code}')
-    assert 'Bij het event:' in form and f'name="event_id" value="{event.id}"' in form
+    assert 'Bij het event:' not in form and f'name="event_id" value="{event.id}"' in form
+    assert f'<a href="/{event.code}" class="gu-back__link"' in form
     assert 'name="kind" value="event"' in form and '<select id="event_id"' not in form
     resp, issue = _new_issue(client, event.id, f'/gesprekken/nieuw?event={event.code}')
     assert issue is not None and issue.event_id == event.id
-    assert resp.location.endswith(f'/{event.code}')
+    assert resp.location.endswith(f'/vraagstuk/{issue.id}')   # step 1o3 (R1): to the new issue
     # Without ?event= the open event of someone else is not offered.
     assert f'<option value="{event.id}"' not in _page(client, '/gesprekken/nieuw')
     # Archived: nobody adds to it.
@@ -412,11 +422,11 @@ def test_the_label_and_the_cockpit_read_the_event(app, make_user, on):
 # ── The new texts in every language ──────────────────────────────────────
 
 TEXTS = {
-    'nl': ('Nieuw event', 'Iedereen mag stemmen', 'Waar vindt het event plaats?'),
-    'en': ('New event', 'Everyone may vote', 'Where does the event take place?'),
-    'de': ('Neue Veranstaltung', 'Alle dürfen abstimmen', 'Wo findet die Veranstaltung statt?'),
-    'es': ('Nuevo evento', 'Todos pueden votar', '¿Dónde tiene lugar el evento?'),
-    'fr': ('Nouvel événement', 'Tout le monde peut voter', "Où a lieu l'événement ?"),
+    'nl': ('Nieuw event', 'Iedereen mag stemmen', '<legend>Plaats</legend>'),
+    'en': ('New event', 'Everyone may vote', '<legend>Place</legend>'),
+    'de': ('Neue Veranstaltung', 'Alle dürfen abstimmen', '<legend>Ort</legend>'),
+    'es': ('Nuevo evento', 'Todos pueden votar', '<legend>Lugar</legend>'),
+    'fr': ('Nouvel événement', 'Tout le monde peut voter', '<legend>Lieu</legend>'),
 }
 
 

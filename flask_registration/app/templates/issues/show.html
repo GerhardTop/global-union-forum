@@ -20,11 +20,14 @@
 <div class="gu-forum gu-cockpit{% if big.expanded %} gu-cockpit--expanded{% endif %}" lang="{{ lang }}" id="cockpit"{% if big.expanded %} data-expanded="{{ big.expanded }}"{% endif %}>
   <div class="gu-cockpit__inner">
 
-    {# Teruglink naar het overzicht boven de titel; geen volledig kruimelpad. #}
+    {# Step 1o3 (B1, C-2): one link back: the enlarged view to the issue, inside an event that is not public to
+       the event, else to Have your say. #}
+    {% from '_back.html' import back, back_issue, back_event with context %}
     <header class="gu-cockpit__head">
-      {% if not event_inside(issue) %}<a class="gu-backlink" href="{{ url_for('issues.index') }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>{{ _('Issues') }}</a>{% endif %}{% if events_on and issue.event %}
-      {# Events step 1e (artboard 2): the label with the event's name as a link; no back link inside an event that is not shared. #}
-      <p class="gu-eyebrow gu-cockpit__eventlabel">{% with kind_short=event_bar() is not none %}{% include 'issues/_kind.html' %}{% endwith %}</p>{% endif %}
+      {% if big.expanded %}{{ back_issue(issue) }}{% elif events_on and event_inside(issue) %}{{ back_event(issue.event) }}{% else %}{{ back(_('Have your say'), url_for('issues.index')) }}{% endif %}
+      {% if events_on and issue.event and not event_inside(issue) %}
+      {# Events step 1e: the label with the event's name as a link, for an issue of a public event; step 1o3 (T10): not inside an event that is not public (the link back names it). #}
+      <p class="gu-eyebrow gu-cockpit__eventlabel">{% include 'issues/_kind.html' %}</p>{% endif %}
       <div class="gu-cockpit__titlerow">
         {% call mt(issue, 'title', 'h1', 'gu-forum__title') %}{% if issue.is_closed %} <span class="gu-forum__closed-badge">{{ _('Closed') }}</span>{% endif %}{% endcall %}
         <div class="gu-cockpit__actions">

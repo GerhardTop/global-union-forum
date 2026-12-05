@@ -14,8 +14,7 @@
 {% macro event_days(fd, errs, event_days_max, timezones=none, tz_hint=false) %}
           <span class="gu-newissue__label">{{ _('Days') }}</span>
           {%- if timezones %}
-          {# TRANSLATORS: hint under "Days" in the event form; the times are in the time zone chosen below. #}
-          <p class="gu-composer__hint">{{ _('Per day the times the platform is open.') }}</p>
+          {# Step 1o3 (T4): no hint under "Days" in the event form. #}
           <div class="gu-forum__newfield gu-eventdays__tz">
             {# TRANSLATORS: label of the list of time zones in the event form. #}
             <label for="evTz">{{ _('Time zone') }}</label>

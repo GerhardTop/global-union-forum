@@ -98,16 +98,19 @@ def test_no_overlap_of_the_label_and_the_title(app):
 # ── 4. The place once ────────────────────────────────────────────────────
 
 def test_the_place_once_under_the_days(app, make_user, on):
+    """Step 1o3 (F-1): the days, the time zone icon after the last one, the place on its own grey line, once."""
     organiser = make_user(organise=True)
     event = _event(organiser, format='hybrid', event_day=['2027-01-15', '2027-01-16'], event_from=['19:00', '10:00'],
                    event_to=['22:00', '16:00'])
     page = _get(_client(app, organiser), f'/{event.code}')
     lines = [x.split('</p>')[0] for x in page.split('<p class="gu-eventpage__when">')[1:]]
-    assert lines == ['Vrijdag 15 januari 2027, 19:00 tot 22:00 (tijd in Amsterdam)',
-                     'Zaterdag 16 januari 2027, 10:00 tot 16:00 (tijd in Amsterdam)',
-                     'Forum, Groningen en online']
+    assert lines[0] == 'Vrijdag 15 januari 2027, 19:00 tot 22:00'
+    assert lines[1].startswith('Zaterdag 16 januari 2027, 10:00 tot 16:00 <span class="gu-tz">')
+    assert len(lines) == 2 and 'tijd in Amsterdam' not in lines[1]
+    assert '<p class="gu-eventpage__where">Forum, Groningen en online</p>' in page
+    assert page.count('Forum, Groningen en online') == 2   # the line and the invitation text
     invitation = _text(app, event, 'nl')
-    assert invitation.count('Forum, Groningen en online') == 1
+    assert invitation.count('Forum, Groningen en online') == 1 and '(tijd in Amsterdam)' in invitation
     assert _get(_client(app, organiser), '/events').count('Forum, Groningen en online') == 1
 
 
@@ -116,36 +119,31 @@ def test_one_day_keeps_one_line(app, make_user, on):
     event = _event(organiser)
     page = _get(_client(app, organiser), f'/{event.code}')
     lines = [x.split('</p>')[0] for x in page.split('<p class="gu-eventpage__when">')[1:]]
-    assert lines == ['Vrijdag 15 januari 2027, 19:00 tot 22:00 (tijd in Amsterdam) <span aria-hidden="true">·</span> '
-                     'Forum, Groningen']
+    assert len(lines) == 1 and lines[0].startswith('Vrijdag 15 januari 2027, 19:00 tot 22:00 <span class="gu-tz">')
+    assert '<p class="gu-eventpage__where">Forum, Groningen</p>' in page
 
 
-# ── 5. The breadcrumb starts with Events ─────────────────────────────────
+# ── 5. One link back on every event page (step 1o3, B1 to B3) ────────────
 
-def test_the_breadcrumb_of_every_event_page(app, make_user, on):
+def test_the_link_back_of_every_event_page(app, make_user, on):
     organiser = make_user(organise=True)
     event = _event(organiser)
     _issue_in(event, organiser)
     client = _client(app, organiser)
-    _req(client, 'POST', '/events/verzoek', data={'text': f'Graag {_uid()}'})
-    paths = {'/events/nieuw': ['Nieuw event'],
-             f'/events/{event.code}/instellingen': [event.name, 'Instellingen'],
-             f'/events/{event.code}/nieuwe-link': [event.name, 'Nieuwe link maken'],
-             f'/events/{event.code}/verwijderen': [event.name, 'Verwijderen'],
-             f'/events/{event.code}/volgende-fase': [event.name]}
-    for path, trail in paths.items():
+    paths = {'/events/nieuw': ('/events', 'Events'),
+             f'/events/{event.code}/instellingen': (f'/{event.code}', event.name),
+             f'/events/{event.code}/nieuwe-link': (f'/{event.code}', event.name),
+             f'/events/{event.code}/verwijderen': (f'/{event.code}', event.name),
+             f'/events/{event.code}/volgende-fase': (f'/{event.code}', event.name),
+             f'/gesprekken/nieuw?event={event.code}': (f'/{event.code}', event.name)}
+    for path, (url, name) in paths.items():
         page = _get(client, path)
-        nav = page.split('<nav class="gu-forum__crumbs gu-issue-crumbs')[1].split('</nav>')[0]
-        assert 'Denk mee' not in nav, path
-        first = nav.split('<a href="')[1]
-        assert first.startswith('/events">Events</a>'), (path, nav)
-        found = [nav.index(t) for t in trail]
-        assert found == sorted(found), path
-        if event.name in trail:
-            assert f'<a href="/{event.code}">' in nav
-    for template in ('request_edit.html', 'request_withdraw.html', 'delete.html'):
-        source = open(f'{app.root_path}/{app.template_folder}/events/{template}', encoding='utf-8').read()
-        assert '<nav' not in source and 'event_crumbs(' in source, template
+        assert 'gu-forum__crumbs' not in page and 'Kruimelpad' not in page, path
+        back = page.split('<p class="gu-back">')[1].split('</p>')[0]
+        assert back.startswith(f'<a href="{url}" class="gu-back__link" title="{name}">'), (path, back)
+        assert '<span class="gu-back__arrow" aria-hidden="true">‹</span>' in back and name in back
+        assert page.count('<p class="gu-back">') == 1, path
+    assert '<p class="gu-back">' not in _get(client, f'/{event.code}') and '<p class="gu-back">' not in _get(client, '/events')
 
 
 # ── 6. The order of the issues ───────────────────────────────────────────
@@ -217,34 +215,30 @@ def test_room_in_the_block_voting_rules(app, make_user, on):
     assert '.gu-eventform__rules > .gu-join__check { margin-block-end: 12px; }' in css
 
 
-# ── Step 1o2: the bar, the short event line, the unit of support ─────────
+# ── Step 1o3: no bar; the link back names the event, no event line above the title ──
 
-@pytest.mark.parametrize('lang, label, region', [('nl', 'Terug naar het event', 'Event'),
-                                                 ('en', 'Back to the event', 'Event'),
-                                                 ('fr', "Retour à l'événement", 'Événement')])
-def test_the_bar_is_one_link_back_with_the_name(app, make_user, on, lang, label, region):
+@pytest.mark.parametrize('lang', ['nl', 'en', 'fr'])
+def test_inside_the_event_the_link_back_names_it(app, make_user, on, lang):
     organiser = make_user(organise=True)
     event = _event(organiser, format='hybrid', event_day=['2027-01-15', '2027-01-16'], event_from=['19:00', '10:00'],
                    event_to=['22:00', '16:00'])
     issue = _issue_in(event, organiser)
     client = _client(app, organiser, lang)
     _req(client, 'GET', f'/{event.code}')
-    for path in (f'/vraagstuk/{issue.id}', f'/vraagstuk/{issue.id}/voorstellen/nieuw'):
-        page = _get(client, path)
-        bar = page.split('class="gu-eventbar"')[1].split('</div>\n</div>')[0]
-        assert f'role="region" aria-label="{region}"' in page
-        assert (f'<a href="/{event.code}" class="gu-eventbar__back" aria-label="{label} {event.name}">'
-                f'<span aria-hidden="true">‹</span> <strong class="gu-eventbar__name">') in bar
-        assert 'Je bent bij' not in bar and 'You are at' not in bar
-        # The short line above the title: only "Event · <name>", no day and no place.
-        main = page[page.index('<main'):]
-        kind = main.split('<span class="gu-issue-kind gu-issue-kind--event">')[1].split('</p>')[0]
-        assert kind.rstrip().endswith('</a></span>') and f'href="/{event.code}" class="gu-issue-kind__event"' in kind
-        assert '2027' not in kind and 'Groningen' not in kind, (path, kind)
-    # The overview keeps the long line with the day and the place.
-    overview = _get(client, '/gesprekken')
-    assert '15 jan 2027 19:00' in overview or '15 Jan 2027 19:00' in overview or 'janv. 2027' in overview
-    assert 'Forum, Groningen' in overview
+    cockpit = _get(client, f'/vraagstuk/{issue.id}')
+    assert 'class="gu-eventbar"' not in cockpit and 'role="region"' not in cockpit.split('<main')[1].split('gu-cockpit__titlerow')[0]
+    assert f'<a href="/{event.code}" class="gu-back__link" title="{event.name}">' in cockpit
+    head = cockpit.split('<header class="gu-cockpit__head">')[1].split('gu-cockpit__titlerow')[0]
+    assert 'gu-issue-kind' not in head and 'gu-eyebrow' not in head
+    page = _get(client, f'/vraagstuk/{issue.id}/voorstellen/nieuw')
+    assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link" title="{issue.title}">' in page
+    assert 'gu-issue-kind--event' not in page.split('<main')[1].split('<form')[0]
+    # The overview does not list the issues of an event that is not public (step 1o3, D-4).
+    assert issue.title not in _get(client, '/gesprekken')
+    # Have your say goes to the overview; the menu item Event is active on the event pages.
+    nav = cockpit.split('id="siteNav"')[1].split('</nav>')[0]
+    assert 'href="/gesprekken"' in nav and 'href="/gesprekken" class="is-active"' not in nav
+    assert f'<a href="/{event.code}" class="is-active">' in nav
 
 
 @pytest.mark.parametrize('lang, unit', [('nl', 'steun'), ('en', 'support'), ('de', 'Unterstützung'),

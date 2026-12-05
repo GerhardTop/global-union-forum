@@ -50,8 +50,9 @@ _EVENT_DOUBLE_VOTING = lazy_gettext('At an event with Everyone may vote a new ac
 # TRANSLATORS: faq, question added to theme 3 when events are on.
 _EVENT_ORGANISE_Q = lazy_gettext('How do I organise an event?')
 # TRANSLATORS: faq, answer to "How do I organise an event?"; "Events" is the name of the page the link opens. Keep the <a> tag.
-_EVENT_ORGANISE = lazy_gettext('You need permission from a moderator for this. Send a request on the page '
-                               '<a href="%(url)s">Events</a>; you will get a notification of the outcome.')
+# Step 1o3: no request any more; a moderator gives the right.
+_EVENT_ORGANISE = lazy_gettext('You need permission from a moderator for this. With it, you make an event on the '
+                               'page <a href="%(url)s">Events</a>.')
 _DOUBLE_VOTING = lazy_gettext('It cannot be prevented completely. A new account starts at zero and has to earn the '
                               'right to vote first, with quality contributions. One account per person is a rule, and '
                               'moderation steps in when there is abuse. This makes mass fake voting a lot of work for '

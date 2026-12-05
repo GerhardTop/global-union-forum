@@ -274,8 +274,13 @@ def test_the_time_zone_field_and_the_invitation_by_the_rules(app, db, make_user,
     assert '<div id="inviteCopied" role="status"' in page
     local = page.split('id="eventLocal"')[1].split('></p>')[0]
     assert 'aria-live' not in local and 'role=' not in local
-    box = page.split('class="gu-eventpage__emptybox"')[1].split('</div>')[0]
-    assert '<a href="' in box and '<button' not in box
+    # Step 1o3 (T8): the empty list is one line; "+ New issue" is a real link in the head of the list.
+    head = page.split('<div class="gu-eventpage__listhead">')[1].split('</div>')[0]
+    assert '<a href="' in head and '<button' not in head and 'Nog geen vraagstukken.' in page
+    # The time zone icon: a real button with an accessible name, the globe aria-hidden.
+    tz = page.split('<span class="gu-tz">')[1].split('</span>\n</span>')[0]
+    assert '<button type="button"' in tz and 'aria-label="Tijdzone: Amsterdam"' in tz and 'aria-expanded="false"' in tz
+    assert 'aria-hidden="true"' in tz and 'role="tooltip"' in tz
 
 
 @pytest.mark.parametrize('lang', ['nl', 'en'])
@@ -315,6 +320,9 @@ def pages_1j(app, make_user, lang):
     organiser, member = make_user(organise=True), make_user()
     event = _event(organiser, open_for_issues='1')
     _issue_in(event, organiser)
+    # Step 1o3 (D-5): running, so that a participant may add an issue.
+    event.days[0].starts_at = datetime.utcnow() - timedelta(hours=1)
+    event.days[0].ends_at = datetime.utcnow() + timedelta(hours=2)
     locked = _event(organiser)
     locked.everyone_votes_locked_at = datetime.utcnow()
     locked.days[0].starts_at = datetime.utcnow() - timedelta(hours=1)
@@ -333,29 +341,40 @@ def pages_1j(app, make_user, lang):
 
 
 def pages_1n(app, make_user, lang):
-    """Events step 1n: (client, path) of Have your say with a row with the
-    pill "Only for participants" (as the organiser), and Your events."""
+    """Events step 1n, step 1o3: (client, path) of Have your say with an issue
+    of a public event, /events as the organiser (the pencil) and as a
+    participant (the bin and the question), and the page Stop taking part."""
     from tests.test_events_manage import _event, _issue_in
-    organiser = make_user(organise=True)
+    from app import db as _db, events
+    organiser, member = make_user(organise=True), make_user()
     event = _event(organiser, format='hybrid')
     _issue_in(event, organiser)
-    client = _client(app, organiser, lang)
-    return [(client, '/gesprekken'), (client, '/gesprekken?filter=event'), (client, '/events')]
+    shared = _event(organiser)
+    _issue_in(shared, organiser)
+    events.share(shared, organiser)
+    _db.session.commit()
+    client, other = _client(app, organiser, lang), _client(app, member, lang)
+    _req(other, 'GET', f'/{event.code}')
+    return [(client, '/gesprekken'), (client, '/gesprekken?filter=event'), (client, '/events'), (other, '/events'),
+            (other, f'/events/{event.code}/niet-meer-meedoen')]
 
 
 @pytest.mark.parametrize('lang', ['nl', 'en'])
 def test_the_pages_of_events_step_1n(app, db, make_user, monkeypatch, lang):
-    """Events step 1n: the pill is text with a lock that is aria-hidden, and
-    the pages pass the general checks."""
+    """Events step 1n, step 1o3: the pencil and the bin on /events are links
+    with an accessible name and an aria-hidden icon; the question in the row
+    gets the focus; the pages pass the general checks."""
     monkeypatch.setitem(app.config, 'EVENTS', True)
     found = {}
     for n, (client, path) in enumerate(pages_1n(app, make_user, lang)):
         resp = _req(client, 'GET', path)
         assert resp.status_code == 200, (lang, path, resp.status_code)
         page = resp.get_data(as_text=True)
-        if n < 2:
-            pill = page.split('<span class="gu-issuelist__private">')[1].split('</span>')[0]
-            assert '<svg' in pill and 'aria-hidden="true"' in pill and pill.rsplit('>', 1)[1].strip()
+        if n in (2, 3):
+            for icon in re.findall(r'<a class="gu-yourevents__icon"[^>]*>.*?</a>', page, re.S):
+                assert 'aria-label="' in icon and 'title="' in icon and 'aria-hidden="true"' in icon
+        if n == 3:
+            assert 'class="gu-yourevents__question" tabindex="-1"' in page
         for problem in problems(page):
             found.setdefault(f'{n} {path}', []).append(problem)
     assert found == {}, _report(found)
@@ -417,10 +436,10 @@ def test_the_pages_of_events_step_1j(app, db, make_user, monkeypatch, lang):
         assert resp.status_code == 200, (lang, path, resp.status_code)
         page = resp.get_data(as_text=True)
         if n in (0, 1):
-            card = page.split('gu-eventfase"')[1].split('</section>')[0]
+            card = page.split('<div class="gu-eventfase"')[1].split('id="listTitle"')[0]
             assert '<h2 id="eventPhaseTitle"' in card and 'aria-current="step"' in card
         if n == 1:
-            assert 'aria-pressed="false"' in page.split('gu-eventpage__followform')[1].split('</form>')[0]
+            assert 'gu-eventpage__followform' not in page   # step 1o3: no following
         if n == 2:
             assert re.findall(r'<(h[1-6])\b', page[page.index('<main'):])[:1] == ['h1']
         if n == 5:
@@ -430,7 +449,7 @@ def test_the_pages_of_events_step_1j(app, db, make_user, monkeypatch, lang):
         if n == 8:
             # Step 1k: the warning is not colour alone (an icon and text), role note, an h1.
             alert = page.split('class="gu-alert gu-alert--warn" role="note">')[1].split('</form>')[0]
-            assert '<svg' in alert and '<strong>' in alert
+            assert '<svg' in alert and 'aria-hidden="true"' in alert and '<p>' in alert
             assert re.findall(r'<(h[1-6])\b', page[page.index('<main'):])[:1] == ['h1']
         if n == 6:
             line = page.split('<p class="gu-eventstate">')[1].split('</p>')[0]

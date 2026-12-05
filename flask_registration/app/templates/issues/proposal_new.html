@@ -2,15 +2,15 @@
 {% block title %}{{ _('Make a new proposal') }} · {{ content_i18n.display(issue, 'title', lang) }} · Global Union{% endblock %}
 
 {% block content_outer %}{% block content %}
-{% from 'issues/_crumbs.html' import crumbs with context %}
+{% from '_back.html' import back_issue with context %}
 {% from 'issues/_ip_fields.html' import ip_fields with context %}
 <div class="gu-forum" lang="{{ lang }}">
   <div class="gu-forum__inner">
 
-    {{ crumbs(issue, [(_('Proposals'), url_for('issues.show', issue_id=issue.id, vergroot='voorstellen', _anchor='panel-proposals')), (_('New'), None)]) }}
+    {{ back_issue(issue) }}
 
     <header class="gu-forum__threadhead">
-      <p class="gu-eyebrow">{% with kind_short=event_bar() is not none %}{% include 'issues/_kind.html' %}{% endwith %}</p>
+      {% if not event_inside(issue) %}<p class="gu-eyebrow">{% include 'issues/_kind.html' %}</p>{% endif %}
       <h1 class="gu-forum__title">{{ _('Make a new proposal') }}</h1>
       <div class="gu-newproposal__issue">
         <p class="gu-newproposal__issuelabel">{{ _('Issue') }}</p>

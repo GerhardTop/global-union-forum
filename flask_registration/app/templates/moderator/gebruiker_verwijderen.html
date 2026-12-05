@@ -18,13 +18,8 @@
 <div class="gu-mod gu-del" lang="{{ lang }}">
   <div class="gu-mod__wrap">
 
-    <nav class="gu-modrev__crumbs gu-del__crumbs" aria-label="{{ _('Breadcrumb') }}">
-      <a href="{{ url_for('admin.moderator_dashboard') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> Moderator</a>
-      <span class="gu-modrev__sep">/</span>
-      <a href="{{ url_for('admin.gebruiker', user_id=user.id) }}">@{{ user.username }}</a>
-      <span class="gu-modrev__sep">/</span>
-      <span>{{ _('Delete') }}</span>
-    </nav>
+    {% from '_back.html' import back with context %}
+    {{ back('@' ~ user.username, url_for('admin.gebruiker', user_id=user.id)) }}
 
     <section class="gu-del__card" aria-labelledby="delTitle">
       <div class="gu-del__top">

@@ -39,15 +39,10 @@
   <div class="gu-cockpit__inner">
 
     <header class="gu-pv__head">
-      <nav class="gu-pv__crumbs" aria-label="{{ _('Breadcrumb') }}">
-        <a class="gu-pv__back" href="{{ url_for('issues.show', issue_id=issue.id) }}">&lsaquo; {{ _('Back to the issue') }}</a>
-        <span class="gu-pv__crumbsep" aria-hidden="true">|</span>
-        {% if not event_inside(issue) %}<a href="{{ url_for('issues.index') }}">{{ _('Have your say') }}</a><span aria-hidden="true">/</span>{% endif %}
-        <a href="{{ url_for('issues.show', issue_id=issue.id, vergroot='voorstellen', _anchor='panel-proposals') }}">{{ _('Proposals') }}</a><span aria-hidden="true">/</span>
-        <span aria-current="page">{{ _('Proposal') }}</span>
-      </nav>
+      {# Step 1o3 (B1, C-2): one link back, to the issue by its title. #}
+      {% from '_back.html' import back_issue with context %}
+      {{ back_issue(issue) }}
       <p class="gu-eyebrow">{{ _('Proposal') }}{% if proposal.is_final %} · <span class="gu-ip-final">{{ _('Summary proposal') }}</span>{% endif %}</p>
-      <a class="gu-pv__question" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>
 
       <section class="gu-pv__phase" aria-label="{{ _('Phases of the issue') }}">
         {% include 'issues/_steps.html' %}

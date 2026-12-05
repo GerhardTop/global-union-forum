@@ -14,11 +14,10 @@
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt with context %}
 <div class="gu-chartpage" lang="{{ lang }}">
-  <nav class="gu-chartpage__crumbs" aria-label="{{ _('Breadcrumb') }}">
-    <a href="{{ url_for('issues.show', issue_id=issue.id, vergroot='feiten', _anchor='post-' ~ fact.id) }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>{{ _('Back to the issue') }}</a>
-    <span aria-hidden="true">·</span><span>{{ content_i18n.display(issue, 'title', lang) }}</span>
-    <span aria-hidden="true">·</span><span>{{ _('Facts and background') }}</span>
-  </nav>
+  {# Step 1o3 (B1, C-2): back to the issue, by its title. #}
+  {% from '_back.html' import back with context %}
+  {% from '_mt.html' import mt_inline with context %}
+  {{ back(mt_inline(issue, 'title'), url_for('issues.show', issue_id=issue.id, vergroot='feiten', _anchor='post-' ~ fact.id), title=content_i18n.text_for(issue, 'title', lang) or issue.title) }}
 
   <div class="gu-chartpage__grid">
     <article class="gu-chartpage__main gu-fact gu-fact--neutraal" id="post-{{ fact.id }}">

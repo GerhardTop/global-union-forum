@@ -81,7 +81,7 @@ def test_saving_flips_the_settings_and_changes_the_permissions(app, db, world):
     assert not issues.can_delete_issue(w['senior'], w['issue'])
     assert issues.can_delete_proposal(w['mod'], w['proposal'])
     resp = _save(app, w['admin'], **{SENIOR_KEY: True, MOD_KEY: False})
-    assert resp.status_code == 200 and 'Rechten opgeslagen.' in resp.get_data(as_text=True)
+    assert resp.status_code == 200 and 'Rechten opgeslagen.' not in resp.get_data(as_text=True)   # 1o3 (R1)
     db.session.expire_all()
     assert issues.delete_setting(SENIOR_KEY) is True and issues.delete_setting(MOD_KEY) is False
     assert db.session.get(AppSetting, SENIOR_KEY).updated_by_id == w['admin'].id
@@ -98,7 +98,7 @@ def test_saving_flips_the_settings_and_changes_the_permissions(app, db, world):
     # The English confirmation.
     c = _client(app, w['admin'], 'en')
     resp = _req(c, 'POST', PATH, data={MOD_KEY: '1'}, follow_redirects=True)
-    assert 'Rights saved.' in resp.get_data(as_text=True)
+    assert 'Rights saved.' not in resp.get_data(as_text=True)   # step 1o3 (R1): the settings show it
 
 
 def test_non_admins_get_403(app, db, world):

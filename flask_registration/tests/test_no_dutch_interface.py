@@ -383,7 +383,7 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
         if path == f'/{event.code}':
             assert 'shareTitle' in page and 'organiserStrip' in page   # the card and the strip are checked too
         if path == f'/vraagstuk/{issue.id}':
-            assert 'class="gu-eventbar"' in page   # step 1e: the bar is checked too (step 1h: not on the event page)
+            assert 'class="gu-back__link"' in page   # step 1o3: the link back with the event's name is checked too
         if path == f'/{event.code}':
             assert 'id="inviteText"' in page and 'id="eventLocal"' in page   # step 1h: the invitation and "At yours" too
         for text in _interface_texts(page, content):

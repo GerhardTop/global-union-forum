@@ -2464,20 +2464,29 @@ select[size="0"]:not([multiple]) {
   padding: 0 24px;
 }
 
-/* Breadcrumbs */
-.gu-forum__crumbs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
-  color: var(--gu-fg-3);
-  margin-bottom: 28px;
-}
-.gu-forum__crumbs a {
-  color: var(--gu-link);
-  text-decoration: none;
-}
-.gu-forum__crumbs a:hover { text-decoration: underline; }
+/* Step 1o3 (B1 to B3 in CLAUDE.md): the one link back to the level above,
+   at the top of every page under a main page (templates/_back.html). One
+   line; a long name ends in ... (the full name is in the title). */
+.gu-forum__topbar .gu-back { margin: 0; }
+.gu-del .gu-back { padding-block-start: 28px; }
+.gu-user .gu-back { padding-block-start: 22px; }
+.gu-back { margin: 0 0 20px; font-size: 0.875rem; line-height: 1.5; max-inline-size: 100%; }
+.gu-back__link { display: inline-flex; align-items: baseline; gap: 6px; max-inline-size: 100%;
+  color: var(--gu-link); text-decoration: none; }
+.gu-back__link:hover .gu-back__label { text-decoration-line: underline; }
+.gu-back__arrow { flex: none; }
+.gu-back__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Step 1o3 (T12): the time zone as a small globe after a time (events/_tz.html). */
+.gu-tz { position: relative; display: inline-flex; vertical-align: middle; }
+.gu-tz__btn { display: inline-flex; align-items: center; justify-content: center; padding: 2px; border: 0;
+  border-radius: 999px; background: none; color: var(--gu-fg-3); cursor: pointer; }
+.gu-tz__btn:hover { color: var(--gu-link); }
+.gu-tz__tip { position: absolute; inset-block-start: calc(100% + 4px); inset-inline-start: 50%; transform: translateX(-50%);
+  z-index: 5; padding: 3px 8px; border-radius: 6px; background: var(--gu-fg-1); color: #fff; font-size: .75rem;
+  font-weight: 500; white-space: nowrap; }
+.gu-tz__tip[hidden] { display: none; }
+
 
 /* Thread header */
 .gu-forum__threadhead { margin-bottom: 40px; }
@@ -2734,7 +2743,6 @@ select[size="0"]:not([multiple]) {
   margin-bottom: 28px;
   flex-wrap: wrap;
 }
-.gu-forum__topbar .gu-forum__crumbs { margin-bottom: 0; }
 .gu-forum__newbtn {
   font-size: 0.8125rem;
   padding: 7px 14px;
@@ -3367,29 +3375,6 @@ select[size="0"]:not([multiple]) {
   .gu-verify-banner { padding: 10px 20px; flex-wrap: wrap; gap: 6px; }
 }
 
-/* ── Success modal variant ─────────────────────────────── */
-.gu-modal--success .gu-modal__icon {
-  display: block;
-  margin: 0 auto 16px;
-  color: #16a34a;
-}
-.gu-modal--success .gu-modal__body {
-  text-align: center;
-  font-weight: 500;
-}
-
-/* ── Error modal variant ─────────────────────────────── */
-.gu-modal--error .gu-modal__icon {
-  display: block;
-  margin: 0 auto 16px;
-  color: #dc2626;
-}
-.gu-modal--error .gu-modal__body {
-  text-align: center;
-  font-weight: 500;
-  color: #991b1b;
-}
-
 /* ── Inline error alert ────────────────────────────────── */
 .gu-alert--error {
   display: flex;
@@ -3410,6 +3395,31 @@ select[size="0"]:not([multiple]) {
   color: #dc2626;
 }
 
+/* ── Step 1o3 (R1, docs/toegankelijkheid.md): the messages at the top of the
+   content (base.html): an error stays until closed, any other message is a
+   gu-alert--success that stays at least 6 seconds, both with a close button. */
+.gu-flashes { box-sizing: border-box; inline-size: 100%; max-inline-size: 1200px; margin-inline: auto;
+  padding-block-start: 16px; padding-inline: 40px; display: flex; flex-direction: column; gap: 8px; }
+.gu-flash { margin: 0; align-items: center; }
+.gu-flash__text { flex: 1 1 auto; margin: 0; }
+.gu-flash__close { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 28px;
+  block-size: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+.gu-flash__close:hover { background: rgba(0, 0, 0, .06); }
+.gu-alert--success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #ecfdf3;
+  border-inline-start: 3px solid var(--gu-success);
+  border-start-start-radius: 0; border-start-end-radius: 4px; border-end-end-radius: 4px; border-end-start-radius: 0;
+  color: #14532d;
+  font-size: var(--gu-fs-sm, 14px);
+  line-height: 1.5;
+}
+.gu-alert--success svg { flex-shrink: 0; color: #15803d; }
+@media (max-width: 600px) { .gu-flashes { padding-inline: 16px; } }
+
 /* ── Events step 1m (K21, docs/design/event-verwijderen.html A): the section
    "Delete event" at the bottom of the event settings. Logical properties. */
 .gu-eventdel { display: flex; flex-direction: column; gap: 8px; margin-block-start: 28px; padding: 18px 20px;
@@ -3422,11 +3432,6 @@ select[size="0"]:not([multiple]) {
 .gu-events__log { margin-block-start: 20px; }
 .gu-events__loglist { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .875rem; color: var(--gu-fg-2); }
 .gu-events__logtime { margin-inline-start: 6px; color: var(--gu-fg-3); }
-
-/* Step 1n (K22, docs/design/denkmee-deelnemer.html): the pill "Only for
-   participants" on a row in Have your say. Text with a lock (aria-hidden). */
-.gu-issuelist__private { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 999px;
-  font-size: .75rem; font-weight: 500; background: var(--gu-n-100); border: 1px solid var(--gu-n-200); color: var(--gu-n-600); }
 
 /* ── Inline warning (events step 1k, docs/design/event-fase-bevestig.html) ──
    Before an irreversible step: not colour alone (a triangle icon and the text). */
@@ -3657,13 +3662,6 @@ select[size="0"]:not([multiple]) {
 
 
 /* ── Polijstronde P1: kruimelpad en het overzicht "Denk mee" ─────────────── */
-.gu-issue-crumbs { flex-wrap: wrap; row-gap: 4px; min-width: 0; }
-.gu-issue-crumbs__issue {
-  max-width: min(42ch, 60vw);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .gu-issuelist__filter { margin: 4px 0 20px; }
 .gu-issuelist__meta { flex-wrap: wrap; column-gap: 14px; row-gap: 4px; align-items: center; }
 .gu-issuelist__phase {
@@ -4090,13 +4088,6 @@ select[size="0"]:not([multiple]) {
 }
 .gu-fact__more[hidden] { display: none; }
 .gu-fact__more:hover { text-decoration: underline; }
-/* Teruglink naar het vraagstukken-overzicht, boven de titel. */
-.gu-backlink {
-  display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px;
-  font-size: 0.875rem; color: var(--gu-fg-3); text-decoration: none;
-}
-.gu-backlink:hover { color: var(--gu-link); }
-.gu-backlink svg { flex: none; }
 .gu-cockpit__by { margin: 0 0 16px; font-size: 0.8125rem; color: var(--gu-fg-3); }
 
 /* ─────────────────────────────────────────────────────────────
@@ -4222,11 +4213,6 @@ select[size="0"]:not([multiple]) {
 .gu-mod__dim { color:var(--mod-n500); }
 
 /* Fase 2c: het beoordeelscherm naar het artboard Beoordelen.dc.html (docs/design/README.md). */
-.gu-modrev__crumbs { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:13px; color:var(--mod-n500); margin-bottom:14px; }
-.gu-modrev__crumbs a { color:var(--mod-n600); text-decoration:none; }
-.gu-modrev__crumbs a:hover { color:var(--mod-accent); text-decoration:underline; }
-.gu-modrev__chev { font-size:16px; line-height:1; }
-.gu-modrev__sep { color:var(--mod-border); }
 .gu-modrev__accent { color:var(--mod-accent); }
 .gu-modrev__pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 .gu-modrev__cols { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:26px; align-items:start; }
@@ -4264,7 +4250,6 @@ select[size="0"]:not([multiple]) {
 .gu-modrev__tip { padding:14px 16px; background:#f7fbfe; border:1px solid #cfe6f7; border-radius:12px; font-size:13px; line-height:1.5; color:var(--mod-n600); }
 
 /* Verwijderen.dc.html: de rode bevestigingskaart (docs/design/README.md). */
-.gu-del__crumbs { padding-top:28px; }
 .gu-del__card { max-width:640px; margin:8px auto 0; box-sizing:border-box; background:#fff; border:1px solid #f0c9cb; border-radius:14px;
   padding:26px 28px; box-shadow:0 1px 2px rgba(15,25,35,.04), 0 6px 20px rgba(163,40,44,.07); }
 .gu-del__top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
@@ -4310,7 +4295,6 @@ select[size="0"]:not([multiple]) {
 }
 
 /* ── User moderation dossier (docs/design/gebruiker.html) ─────────────── */
-.gu-user__crumbs { padding-top:22px; margin-bottom:16px; }
 .gu-user__id { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:20px 24px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,25,35,.04), 0 6px 20px rgba(15,25,35,.05); }
 .gu-user__who { display:flex; align-items:center; gap:16px; min-width:0; }
 .gu-user__avatar { flex:0 0 auto; width:52px; height:52px; border-radius:50%; background:var(--mod-n100); color:var(--mod-n600); font-size:18px; font-weight:600; display:flex; align-items:center; justify-content:center; }
@@ -4421,9 +4405,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-notif { --nt-ink:#141b22; --nt-accent:#1b74b8; --nt-border:var(--gu-border,#e4e9ef);
   --nt-n50:#f5f7f9; --nt-n100:#eef1f5; --nt-n300:#d3dae2; --nt-n500:#6c7683; --nt-n600:#525c69; color:var(--nt-ink); }
 .gu-notif__wrap { max-width:860px; margin:0 auto; padding:30px 24px 64px; box-sizing:border-box; }
-.gu-notif__crumbs { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--nt-n500); margin-bottom:14px; }
-.gu-notif__crumbs a { color:var(--nt-n600); text-decoration:none; }
-.gu-notif__crumbs a:hover { color:var(--nt-accent); }
 .gu-notif__title { margin:7px 0 0; font-size:28px; font-weight:600; letter-spacing:-.02em; }
 .gu-notif__intro { margin:9px 0 0; font-size:14.5px; color:var(--nt-n600); max-width:70ch; line-height:1.5; }
 .gu-notif__form { margin:18px 0 0; }
@@ -4494,14 +4475,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 /* The page sits in the issue page's cockpit frame (.gu-cockpit__inner and
    .gu-cockpit__grid: 1280px, 280px / wide / 280px, gap 20px). */
 .gu-pv__head { margin-bottom: 24px; }
-.gu-pv__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 0.8125rem; color: var(--gu-fg-3); }
-.gu-pv__crumbs a { color: var(--gu-fg-2); text-decoration: none; }
-.gu-pv__crumbs a:hover { color: var(--gu-link); }
-.gu-pv__crumbs a.gu-pv__back { color: var(--gu-link); font-weight: 500; }
-.gu-pv__crumbsep { color: var(--gu-n-300); }
 .gu-pv .gu-eyebrow { margin: 0; }
-.gu-pv__question { display: block; max-width: 80ch; margin-top: 7px; font-size: 0.9375rem; color: var(--gu-fg-2); text-decoration: none; overflow-wrap: anywhere; }
-.gu-pv__question:hover { color: var(--gu-link); }
 .gu-pv__phase { margin-top: 20px; }
 
 .gu-pv__cnt { font-size: 0.75rem; font-weight: 500; color: var(--gu-fg-3); }
@@ -4622,10 +4596,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-mgmt__ico { flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
 .gu-mgmt .gu-eyebrow { margin:0; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--mod-n500); }
 .gu-mgmt__head { padding:24px 0 16px; }
-.gu-mgmt__crumb { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12.5px; color:var(--mod-n500); }
-.gu-mgmt__crumb a { color:var(--mod-n500); text-decoration:none; }
-.gu-mgmt__crumb a:hover { color:var(--mod-accent); }
-.gu-mgmt__crumb [aria-current] { color:#3a434e; }
 .gu-mgmt .gu-mgmt__eyebrow { margin-top:16px; }
 .gu-mgmt__title { margin:7px 0 0; font-size:25px; font-weight:600; letter-spacing:-.02em; overflow-wrap:anywhere; }
 .gu-mgmt__pills { display:flex; align-items:center; gap:8px; margin-top:11px; flex-wrap:wrap; }
@@ -4965,6 +4935,8 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__when { margin: 0; font-size: .9375rem; color: var(--gu-fg-2); }
 /* Step 1h (K16): "At yours", filled in by the script; plain text. */
 .gu-eventpage__local { margin: 0; font-size: .875rem; color: var(--gu-fg-2); }
+/* Step 1o3 (F-1): the place on its own grey line under the days. */
+.gu-eventpage__where { margin: 0; font-size: .875rem; color: var(--gu-fg-3); }
 .gu-eventpage__by { margin: 0; font-size: .8125rem; color: var(--gu-fg-3); }
 .gu-eventpage__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .gu-eventpage__note { font-size: .9375rem; line-height: 1.6; max-inline-size: 64ch; }
@@ -4997,6 +4969,9 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__sharebtns { display: flex; gap: 10px; flex-wrap: wrap; }
 .gu-eventpage__list { padding: 0; gap: 0; overflow: hidden; }
 .gu-eventpage__listhead { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-block-end: 1px solid var(--gu-border); }
+/* Step 1o3 (F-5): "+ New issue" at the end of the head of the list. */
+.gu-eventpage__newissue { margin-inline-start: auto; }
+.gu-eventpage__empty { margin: 0; padding: 20px; }
 .gu-eventpage__count { display: inline-flex; padding: 2px 9px; border-radius: 999px; background: var(--gu-bg-soft);
   border: 1px solid var(--gu-border); font-size: .75rem; font-weight: 600; }
 .gu-eventpage__issues { list-style: none; margin: 0; padding: 0; }
@@ -5015,11 +4990,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__join p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--gu-fg-2); }
 .gu-eventpage__joinbtns { display: flex; gap: 10px; flex-wrap: wrap; margin-block-start: 4px; }
 /* Step 1h (docs/design/event-leeg.html, artboard 1b): the empty list. */
-.gu-eventpage__emptybox { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 20px;
-  padding: 28px 24px; border: 1px dashed var(--gu-border-field); border-radius: 10px; background: var(--gu-bg-soft); }
-.gu-eventpage__emptybox p { margin: 0; }
-.gu-eventpage__emptybox .gu-btn { margin-block-start: 6px; }
-.gu-eventpage__emptytitle { font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
 /* Step 1h (K17): the invitation in the organiser's strip. */
 .gu-eventpage__invite { margin: 0; }
 .gu-eventpage__invite[hidden] { display: none; }
@@ -5034,25 +5004,16 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventpage__invitecopied p { margin: 0 0 6px; font-size: .875rem; }
 .gu-eventpage__invitebox { margin: 0; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: .8125rem;
   line-height: 1.5; background: var(--gu-paper); border: 1px solid var(--gu-border); border-radius: 8px; }
-.gu-eventpage__foot { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px;
-  font-size: .875rem; color: var(--gu-fg-3); }
-.gu-eventpage__foot p { margin: 0; }
-.gu-eventpage__out { display: inline-flex; align-items: center; gap: 6px; }
 /* Step 1j (docs/design/event-fase.html, K19, K20): the card "Phase of the event",
    the line per state of the event, "Follow this event", and the line in the
    cockpit of an issue of an event. Logical properties throughout. */
-.gu-eventfase { display: flex; flex-direction: column; gap: 14px; }
-.gu-eventfase__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-.gu-eventfase__hint { font-size: .8125rem; color: var(--gu-fg-3); }
-.gu-eventfase__move { display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-  padding-block-start: 6px; border-block-start: 1px solid var(--gu-n-100); }
+/* Step 1o3 (F-4): the phase in the block of the event, under a thin line. */
+.gu-eventfase { display: flex; flex-direction: column; gap: 14px; padding-block-start: 18px;
+  border-block-start: 1px solid var(--gu-n-100); }
+.gu-eventfase__move { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .gu-eventfase__move p { margin: 0; }
-.gu-eventstate { margin: 0; padding: 12px 16px; border-radius: 8px; background: var(--gu-bg-soft);
-  border: 1px solid var(--gu-border); font-size: .9375rem; line-height: 1.5; color: var(--gu-fg-2); }
-.gu-eventstate strong { color: var(--gu-fg-1); font-weight: 600; }
-.gu-eventpage__followform { margin: 0; display: inline-flex; }
-.gu-eventpage__follow { gap: 6px; }
-.gu-eventpage__follow[aria-pressed="true"] { border-color: var(--gu-action); color: var(--gu-action-hover); }
+/* Step 1o3 (F-3): the line per state is plain text, no frame. */
+.gu-eventstate { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--gu-fg-2); }
 .gu-eventform__ruleshint { margin: 0 0 16px; }
 /* Step 1o: the same room in the block Voting rules as in the other blocks: between the fields, the two
    checkboxes and the line "Fixed since voting began". */
@@ -5079,13 +5040,24 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-yourevents__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
   padding: 14px 18px; border-block-start: 1px solid var(--gu-border); }
 .gu-yourevents__go { white-space: nowrap; }
+/* Step 1o3 (K24): on the right the button, the pencil and the bin; the question replaces them in the row. */
+.gu-yourevents__end { display: flex; align-items: center; gap: 6px; }
+.gu-yourevents__end[hidden] { display: none; }
+.gu-yourevents__icon { display: inline-flex; align-items: center; justify-content: center; inline-size: 34px; block-size: 34px;
+  border-radius: 8px; color: var(--gu-fg-3); }
+.gu-yourevents__icon:hover { background: var(--gu-bg-soft); color: var(--gu-fg-1); }
+.gu-yourevents__confirm { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; margin: 0; }
+.gu-yourevents__confirm[hidden] { display: none; }
+.gu-yourevents__question { margin: 0; font-size: .9375rem; font-weight: 500; color: var(--gu-fg-1); }
+.gu-yourevents__confirmbtns { display: flex; gap: 8px; }
+.gu-yourevents__date, .gu-yourevents__place { margin: 0; overflow-wrap: anywhere; font-size: .8125rem; color: var(--gu-fg-3); }
 @media (max-width: 480px) {
   .gu-yourevents__item { grid-template-columns: minmax(0, 1fr); }
-  .gu-yourevents__go { justify-self: start; }
+  .gu-yourevents__end { justify-self: start; }
 }
 .gu-yourevents__item:first-child { border-block-start: 0; }
 .gu-yourevents__body { display: flex; flex-direction: column; gap: 4px; min-inline-size: 0; }
-.gu-yourevents__eyebrow { overflow-wrap: anywhere; margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gu-link); }
 .gu-yourevents__name { font-size: 1rem; font-weight: 500; }
 .gu-yourevents__meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8125rem; color: var(--gu-fg-3); }
 .gu-yourevents__pill { display: inline-flex; padding: 1px 9px; border-radius: 999px; background: var(--gu-bg-soft);
@@ -5096,21 +5068,9 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventcode__input { text-transform: uppercase; letter-spacing: .04em; }
 .gu-eventcode__input::placeholder { text-transform: none; letter-spacing: 0; }
 
-/* Events step 1e: the bar "You are at" under the header (docs/design/event-pagina.html). */
-.gu-eventbar { background: #eaf2fb; border-block-end: 1px solid #c5dcf4; color: #1b5e9a; font-size: .875rem; }
-.gu-eventbar__inner { max-inline-size: 1200px; margin-inline: auto; padding-block: 10px; padding-inline: 40px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; box-sizing: border-box; }
-.gu-eventbar__where { margin: 0; }
-.gu-eventbar__name { font-weight: 600; color: var(--gu-fg-1); }
-.gu-eventbar a { color: #1b74b8; }
-/* Step 1o2 (K9): the link back shows the name of the event, in the colour of the link. */
-.gu-eventbar__back .gu-eventbar__name { color: inherit; }
-.gu-eventbar__out { display: inline-flex; align-items: center; gap: 6px; }
 .gu-cockpit__eventlabel a { color: var(--gu-link); text-decoration: none; }
 .gu-cockpit__eventlabel a:hover { text-decoration: underline; }
-@media (max-width: 559px) {
-  .gu-eventbar__inner { flex-direction: column; align-items: flex-start; padding-inline: 16px; }
-}
+
 
 /* Events step 1g: the page Events (/e) with the code, Your events and the
    request to organise (docs/design/event-events.html), the confirmations,
@@ -5120,22 +5080,12 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-events .gu-yourevents { margin-block-end: 0; }
 .gu-events__card { margin: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px 24px;
   background: var(--gu-paper); border: 1px solid var(--gu-border); border-radius: 14px; box-shadow: var(--gu-shadow-sm); }
-.gu-events__codelabel, .gu-events__h2 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
-.gu-events__hint { margin: 0; font-size: .8125rem; line-height: 1.5; color: var(--gu-fg-3); }
+.gu-events__codelabel { margin: 0; font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
 .gu-events__text { margin: 0; font-size: .875rem; color: var(--gu-fg-2); }
-.gu-events__label { font-size: .875rem; font-weight: 500; }
 .gu-events__coderow { display: flex; gap: 10px; flex-wrap: wrap; }
 .gu-events__code { flex: 1 1 260px; inline-size: auto; min-block-size: 46px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
 .gu-events__code::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; }
-.gu-events__coderow .gu-btn, .gu-events__actions .gu-btn, .gu-events__form .gu-btn { min-block-size: 44px; }
-.gu-events__form { display: flex; flex-direction: column; gap: 12px; }
-.gu-events__request { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
-  background: var(--gu-bg-soft); border: 1px solid var(--gu-border); border-radius: 8px; }
-.gu-events__requestlabel { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gu-fg-3); }
-.gu-events__requesttext { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--gu-fg-1); white-space: pre-line; }
-.gu-events__actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.gu-events__textbtn { display: inline-flex; align-items: center; min-block-size: 44px; padding: 10px 6px;
-  font-size: .875rem; font-weight: 500; color: var(--gu-link); }
+.gu-events__coderow .gu-btn { min-block-size: 44px; }
 .gu-events__table { inline-size: 100%; border-collapse: collapse; font-size: .875rem; }
 .gu-events__table caption { text-align: start; font-weight: 600; padding-block-end: 8px; }
 .gu-events__table th, .gu-events__table td { text-align: start; padding: 10px 12px; border-block-start: 1px solid var(--gu-border); vertical-align: top; }

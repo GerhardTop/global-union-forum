@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% block content_outer %}{% block content %}
+{% from '_back.html' import back, back_issue, back_event with context %}
 {# Sjabloon voor het kwaliteitskeurmerk, gebruikt door de statuspoll (punt 8). #}
 <template id="gu-quality-mark-template">{% include 'forum/_quality_mark.html' %}</template>
 <div class="gu-forum" lang="{{ lang }}">
@@ -12,12 +13,9 @@
 
     {# Breadcrumbs + "Nieuw gesprek" toolbar #}
     <div class="gu-forum__topbar">
-      <nav class="gu-forum__crumbs" aria-label="breadcrumb">
-        <a href="{{ url_for('forum.forum') }}">{{ _('The conversation') }}</a>
-        <span aria-hidden="true">›</span>
-        {% set tp, ta, ts = thread.title(lang) %}
-        <span>{{ tp }}{% if ta %} {{ ta }}{% endif %}{{ ts }}</span>
-      </nav>
+      {# Step 1o3 (B1, C-2): the issue the conversation belongs to, else The conversation. #}
+      {% set back_issue_obj = thread_issue(thread) %}
+      {% if back_issue_obj %}{{ back_issue(back_issue_obj) }}{% else %}{{ back(_('The conversation'), url_for('forum.forum')) }}{% endif %}
       {% if current_user.can_contribute() %}
       <a href="{{ url_for('forum.forum_nieuw') }}" class="gu-btn gu-btn--ghost gu-forum__newbtn">
         <span style="font-size:1.1em;line-height:1">+</span>

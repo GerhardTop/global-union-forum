@@ -76,7 +76,7 @@ def test_a_visitor_sees_the_page(app, db, make_user, made, started, watched):
     assert 'Total military expenditure divided by gross domestic product' in page          # the definition
     assert 'https://creativecommons.org/licenses/by/4.0/' in page
     assert 'It shows what each country spends on defence' in page                          # the reason
-    assert 'Terug naar het vraagstuk' in page
+    assert 'class="gu-back__link"' in page and 'Terug naar het vraagstuk' not in page   # step 1o3
     assert f'/vraagstuk/{issue.id}?vergroot=feiten#post-{chart.post_id}' in page
     assert 'Stockholm International Peace Research Institute (2026), via Our World in Data' in page
     for gone in ('Koppelen aan een voorstel', 'grafiek-verwijderen', 'Gekoppeld aan', 'Spanje toevoegen',

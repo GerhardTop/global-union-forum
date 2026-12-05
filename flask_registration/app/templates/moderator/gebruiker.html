@@ -38,11 +38,8 @@
 <div class="gu-mod gu-user" lang="{{ lang }}">
   <div class="gu-mod__wrap">
 
-    <nav class="gu-modrev__crumbs gu-user__crumbs" aria-label="{{ _('Breadcrumb') }}">
-      <a href="{{ url_for('admin.moderator_dashboard') }}"><span class="gu-modrev__chev" aria-hidden="true">&lsaquo;</span> Moderator</a>
-      <span class="gu-modrev__sep">/</span>
-      <span>{{ _('User') }}</span>
-    </nav>
+    {% from '_back.html' import back with context %}
+    {{ back(_('Moderator'), url_for('admin.moderator_dashboard')) }}
 
     {# ── Identity ─────────────────────────────────────────────── #}
     <section class="gu-mod-card gu-user__id">
