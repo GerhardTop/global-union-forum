@@ -20,6 +20,17 @@ Besluit Gerhard, 5 december 2026 (bouwstap M1). De meldingen zelf (de soorten, d
 - Geen meldingen: alleen "Nog geen meldingen."
 - Het openen van de pagina markeert niets als gelezen.
 
+## De instellingen (/profiel/meldingen)
+
+- Bovenaan altijd de link terug "‹ Meldingen", want daar staat de knop Instellingen (B1, B3).
+- Na opslaan (R1) kom je terug waar je vandaan kwam: een veilige `next` (verborgen veld) of de referrer binnen de site, anders de pagina Meldingen. Nooit naar een andere site (`safe_next`).
+
+## De namen van de fasen (stap 1o4)
+
+- Een melding, de e-mail per melding en de samenvatting noemen een fase met de naam van de fasebalk, tussen aanhalingstekens (T11): "Voorstellen maken", "Voorstellen aanpassen", "Stemmen", "Samenvattend voorstel", "Vervolg" (`issue_lifecycle.PHASE_LABELS`, één bron voor de fasebalk, de moderatorschermen en de meldingen). Een oud publiek voorstel in het forum gebruikt de namen van zijn eigen fasebalk ("Feiten en discussie", "Voorstel bijstellen", "Stemmen", "Vervolg").
+- In de samenvatting is een nieuwe fase één regel: "De fase ‘<naam>’ is begonnen" (bij Stemmen met "tot <datum>").
+- Opgeslagen meldingen bevatten codes, geen tekst: ze tonen vanzelf de nieuwe namen.
+
 ## Wanneer een melding gelezen is
 
 - Een regel in de lijst linkt via /meldingen/<id>/open: dat zet read_at voor die melding (alleen je eigen; anders 404) en stuurt door naar haar pagina. Werkt zonder JavaScript.
