@@ -4,6 +4,10 @@ Beheer-commando's voor de flask CLI.
     flask --app run reset-content              # dry-run: toont alleen wat er zou gebeuren
     flask --app run reset-content --list-users # idem, plus de te verwijderen accounts
     flask --app run reset-content --execute    # verwijdert echt (vraagt om bevestiging)
+    flask --app run reset-for-test --keep-username gt01 --keep-username gt021
+                                               # dry-run: per table now, gone, kept
+    flask --app run reset-for-test --keep-username gt01 --execute   # deletes (asks for the database name)
+    flask --app run seed-test-issues           # the two demo issues for a test with real users
     flask --app run remove-issue TEST          # dry-run: toont vraagstukken waarvan de titel met TEST begint
     flask --app run remove-issue TEST --execute  # verwijdert ze echt (vraagt om bevestiging)
 
@@ -25,10 +29,13 @@ niet in de database; het commando telt ze alleen.
 """
 import click
 from sqlalchemy import false, func, or_
+from sqlalchemy import select as sa_select
 
 
 def register_cli(app):
     app.cli.add_command(reset_content)
+    app.cli.add_command(reset_for_test)
+    app.cli.add_command(seed_test_issues)
     app.cli.add_command(proposals_tick)
     app.cli.add_command(seed_demo_issues)
     app.cli.add_command(seed_demo_voorbeeld)
@@ -274,6 +281,157 @@ def reset_content(execute, yes, list_users):
 
     _execute(plan)
     click.echo('\nKlaar: verwijderd en gecommit.')
+
+
+# ── Step O1 (6 December 2026): everything away for a test with real users ──
+#
+# Kept: the accounts named with --keep-username, the six demo characters
+# (DEMO_USER_EMAILS) and the settings of the platform. Everything else goes,
+# demo content included. Every table of models.py is in exactly one group
+# below; tests/test_reset_for_test.py fails when a new table is in none.
+
+# The settings of the platform: kept whole (thresholds and other settings, the
+# Eurostat catalogue and the remembered rejected charts as sources).
+RESET_KEEP_TABLES = ('app_settings', 'eurostat_catalog', 'owid_rejected_slugs')
+# Rows of an account: kept for a kept account, gone with every other account.
+RESET_USER_TABLES = {'participant_profiles': 'user_id', 'event_organiser_requests': 'user_id',
+                     'quality_promotions': 'user_id'}
+# Columns of kept rows that may point at a deleted account: set to NULL.
+RESET_DETACH = (('users', 'deleted_by_id'), ('users', 'organise_granted_by_id'),
+                ('app_settings', 'updated_by_id'), ('event_organiser_requests', 'decided_by_id'))
+
+
+def _reset_tables():
+    """All tables of the models, children first (the order to delete in)."""
+    from app import db
+    return list(reversed(db.metadata.sorted_tables))
+
+
+def _reset_plan(keep_usernames):
+    from app import db
+    from app.models import User
+    from app.routes.forum import DEMO_USER_EMAILS
+
+    wanted = [u.strip().lower() for u in keep_usernames if u.strip()]
+    by_name = User.query.filter(func.lower(User.username).in_(wanted)).all() if wanted else []
+    missing = sorted(set(wanted) - {u.username.lower() for u in by_name})
+    demo_emails = {e.lower() for e in DEMO_USER_EMAILS.values()}
+    demo = User.query.filter(func.lower(User.email).in_(demo_emails)).all()
+    keep = sorted({u.id: u for u in by_name + demo}.values(), key=lambda u: u.id)
+    keep_ids = {u.id for u in keep}
+    rows = []
+    for table in _reset_tables():
+        total = db.session.execute(sa_select(func.count()).select_from(table)).scalar()
+        if table.name in RESET_KEEP_TABLES:
+            kept = total
+        elif table.name == 'users':
+            kept = len(keep)
+        elif table.name in RESET_USER_TABLES:
+            column = table.c[RESET_USER_TABLES[table.name]]
+            kept = db.session.execute(sa_select(func.count()).select_from(table)
+                                      .where(column.in_(keep_ids))).scalar() if keep_ids else 0
+        else:
+            kept = 0
+        rows.append((table, total, total - kept, kept))
+    return {'keep': keep, 'keep_ids': keep_ids, 'missing': missing, 'rows': rows,
+            'demo_emails': demo_emails, 'wanted': wanted}
+
+
+def _reset_report(plan):
+    click.echo('\nACCOUNTS THAT STAY:')
+    for u in plan['keep']:
+        why = 'demo' if u.email.lower() in plan['demo_emails'] else 'kept by username'
+        rights = ', '.join(r for r, on in (('admin', u.is_admin), (f'role {u.role}', bool(u.role)),
+                                           ('may organise events', getattr(u, 'can_organise_events', False))) if on)
+        click.echo(f'  #{u.id:<5} @{u.username:<20} {u.email:<40} {why}' + (f' ({rights})' if rights else ''))
+    if plan['missing']:
+        click.echo(f'  NOT FOUND: {", ".join(plan["missing"])}')
+    missing_demo = plan['demo_emails'] - {u.email.lower() for u in plan['keep']}
+    if missing_demo:
+        click.echo(f'  Demo accounts not found: {", ".join(sorted(missing_demo))}')
+    from app.models import AppSetting
+    settings = AppSetting.query.order_by(AppSetting.key).all()
+    click.echo('\nSETTINGS THAT STAY: ' + (', '.join(f'{r.key}={r.value}' for r in settings) or 'none (the defaults)'))
+    click.echo(f'\n{"table":<28}{"now":>8}{"gone":>8}{"stays":>8}')
+    for table, total, gone, kept in sorted(plan['rows'], key=lambda r: r[0].name):
+        click.echo(f'{table.name:<28}{total:>8}{gone:>8}{kept:>8}')
+    click.echo(f'{"total":<28}{sum(r[1] for r in plan["rows"]):>8}{sum(r[2] for r in plan["rows"]):>8}'
+               f'{sum(r[3] for r in plan["rows"]):>8}')
+
+
+def _reset_execute(plan):
+    from app import db
+    keep_ids = plan['keep_ids']
+    tables = {t.name: t for t, *_ in plan['rows']}
+    try:
+        # Kept rows that point at an account that goes: loose first.
+        for name, column in RESET_DETACH:
+            col = tables[name].c[column]
+            db.session.execute(tables[name].update().where(col.isnot(None)).where(col.notin_(keep_ids))
+                               .values({column: None}))
+        # Posts point at each other (parent_id): loose, then everything in order.
+        posts = tables['posts']
+        db.session.execute(posts.update().values(parent_id=None))
+        for table, _total, _gone, _kept in plan['rows']:
+            if table.name in RESET_KEEP_TABLES:
+                continue
+            if table.name == 'users':
+                db.session.execute(table.delete().where(table.c.id.notin_(keep_ids)))
+            elif table.name in RESET_USER_TABLES:
+                db.session.execute(table.delete().where(table.c[RESET_USER_TABLES[table.name]].notin_(keep_ids)))
+            else:
+                db.session.execute(table.delete())
+        # Check before the commit: anything else than planned, and nothing is deleted.
+        problems = []
+        for table, _total, _gone, kept in plan['rows']:
+            now = db.session.execute(sa_select(func.count()).select_from(table)).scalar()
+            if now != kept:
+                problems.append(f'{table.name}: {now} instead of {kept}')
+        if problems:
+            raise RuntimeError('Check failed, rolled back: ' + '; '.join(problems))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+
+
+@click.command('reset-for-test')
+@click.option('--keep-username', 'keep_usernames', multiple=True,
+              help='Keep the account with this username (repeat for more).')
+@click.option('--execute', is_flag=True, help='Really delete. Without it: only a dry-run.')
+@click.option('--yes', is_flag=True, help='Skip the confirmation (only with --execute; for tests).')
+def reset_for_test(keep_usernames, execute, yes):
+    """Delete all content (demo too), all events and every account except
+    --keep-username and the demo characters; the settings of the platform stay.
+    One transaction: when one step fails, nothing is deleted."""
+    from app import db
+
+    url = db.engine.url
+    click.echo(f'Database: {url.render_as_string(hide_password=True)}')
+    plan = _reset_plan(keep_usernames)
+    _reset_report(plan)
+    if not plan['wanted']:
+        raise click.ClickException('Give at least one --keep-username; nothing is deleted.')
+    if plan['missing']:
+        raise click.ClickException(f'Accounts not found: {", ".join(plan["missing"])}; nothing is deleted.')
+    if not execute:
+        click.echo('\nDRY-RUN: nothing was deleted. Add --execute to delete.')
+        return
+    if not yes:
+        expected = url.database or 'database'
+        typed = click.prompt(f'\nThis cannot be undone. Type the name of the database ({expected}) to go on')
+        if typed != expected:
+            raise click.ClickException('The confirmation does not match; nothing is deleted.')
+    _reset_execute(plan)
+    click.echo('\nDone: deleted and committed.')
+
+
+@click.command('seed-test-issues')
+def seed_test_issues():
+    """Step O1: the two demo issues for the test of 6 December (one in the
+    phase to make proposals, one in voting), dated from now."""
+    from app.demo_test import seed_test_issues as run
+    click.echo(run())
 
 
 @click.command('achtergrondcijfers-proef')

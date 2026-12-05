@@ -215,12 +215,25 @@ def _demo_thread(translations=None, **values):
     return thread
 
 
+# Step O1: set once the demo conversations were made (or were there already).
+FORUM_DEMO_SEEDED = 'forum_demo_seeded'
+
+
 def _seed_forum():
     """Seed 4 demo threads with demo users on first run. Alleen bij het
     opstarten (create_app), niet per verzoek: dat kostte op elke forumpagina
-    een databaseronde. reset-content laat de democontent staan."""
-    if Thread.query.filter_by(is_demo=True).first():
+    een databaseronde. reset-content laat de democontent staan.
+
+    Step O1: only once per database (the setting FORUM_DEMO_SEEDED, kept by
+    reset-for-test), so the conversations do not come back after a reset."""
+    from app.models import AppSetting
+    if db.session.get(AppSetting, FORUM_DEMO_SEEDED) is not None:
         return
+    if Thread.query.filter_by(is_demo=True).first():
+        db.session.add(AppSetting(key=FORUM_DEMO_SEEDED, value=1))
+        db.session.commit()
+        return
+    db.session.add(AppSetting(key=FORUM_DEMO_SEEDED, value=1))
 
     old = Thread.query.filter_by(eyebrow='Het idee · scorecard').first()
     if old:
