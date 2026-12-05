@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-05 15:59+0100\n"
+"POT-Creation-Date: 2026-12-05 16:47+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -1410,7 +1410,7 @@ msgstr "n.v.t."
 msgid "separate status"
 msgstr "aparte status"
 
-#: app/routes/main.py:219
+#: app/routes/main.py:223
 msgid "Thank you! You can now join the conversation."
 msgstr "Bedankt! Je kunt nu meedoen aan het gesprek."
 
@@ -1796,8 +1796,8 @@ msgstr "Het doel is helder. Het idee staat op hoofdlijnen. Dit willen we verder 
 #. about, tekst 4
 #: app/templates/about.html:22
 #, python-format
-msgid "No membership. No fees. Just an online space where the thinking happens. The first site has now been set up by <a href=\"%(value)s\">Gerhard Top</a>. The next step is gathering feedback from a handful of beta users and involving a few co-initiators, both experts and other enthusiasts. After that we'll build on the discussion with an improved version, invite many more people to join, and set up a foundation with the goal of growing into a movement that makes the Global Union happen, and succeed."
-msgstr "Geen lidmaatschap. Geen contributie. Wel een online plek waar het denken gebeurt. De eerste site is nu opgezet door <a href=\"%(value)s\">Gerhard Top</a>. De eerst volgende stap is feedback verzamelen van enkele Bèta gebruikers en het betrekken van enkele mede-initiatiefnemers, zowel experts als andere enthousiastelingen. Hierna zullen we met een verbeterde versie voortbouwen op de discussie, veel meer mensen uitnodigen mee te doen en een stichting oprichten met als doel uit te groeien tot een beweging die veroorzaakt dat de Globale Unie er komt én succesvol wordt."
+msgid "No membership. No fees. Just an online space where the thinking happens. The first site has now been set up by <a href=\"%(value)s\" rel=\"noopener\">Gerhard Top</a>. The next step is gathering feedback from a handful of beta users and involving a few co-initiators, both experts and other enthusiasts. After that we'll build on the discussion with an improved version, invite many more people to join, and set up a foundation with the goal of growing into a movement that makes the Global Union happen, and succeed."
+msgstr "Geen lidmaatschap. Geen contributie. Wel een online plek waar het denken gebeurt. De eerste site is nu opgezet door <a href=\"%(value)s\" rel=\"noopener\">Gerhard Top</a>. De eerst volgende stap is feedback verzamelen van enkele Bèta gebruikers en het betrekken van enkele mede-initiatiefnemers, zowel experts als andere enthousiastelingen. Hierna zullen we met een verbeterde versie voortbouwen op de discussie, veel meer mensen uitnodigen mee te doen en een stichting oprichten met als doel uit te groeien tot een beweging die veroorzaakt dat de Globale Unie er komt én succesvol wordt."
 
 #. about, tekst 5
 #: app/templates/about.html:31
@@ -2076,42 +2076,42 @@ msgstr "Bericht"
 
 #. initiatiefnemer, tekst 1
 #. initiatiefnemer, tekst 2
-#: app/templates/initiatiefnemer.html:2 app/templates/initiatiefnemer.html:18
+#: app/templates/initiatiefnemer.html:3 app/templates/initiatiefnemer.html:19
 msgid "The initiator"
 msgstr "De initiatiefnemer"
 
 #. initiatiefnemer, tekst 3
-#: app/templates/initiatiefnemer.html:20
+#: app/templates/initiatiefnemer.html:21
 msgid "Initiator · Global Union Forum"
 msgstr "Initiatiefnemer · Global Union Forum"
 
 #. initiatiefnemer, alinea 1
-#: app/templates/initiatiefnemer.html:23
+#: app/templates/initiatiefnemer.html:24
 msgid "At the end of my student years the Wall fell. At the moment of the breakthrough I was working on a Land Rover. Over the radio I heard the jubilant East Germans, and then a German version of a song by the Dutch singer Boudewijn de Groot: 'Nur die Vögel fliegen von Ost nach West Berlin...'. Goosebumps! Unexpected, unimaginable, that dictatorship simply collapsed."
 msgstr "Aan het eind van mijn studietijd viel de Muur. Op het moment van de doorbraak lag ik te sleutelen aan een Landrover. Ik hoorde op de radio de enthousiaste Oost-Duitsers en daarna een Duitse versie van het lied van Boudewijn de Groot: 'Nur die Vögel fliegen von Ost nach West Berlin...'. Kippenvel! Onverwacht, onvoorstelbaar, die dictatuur stortte gewoon in."
 
 #. initiatiefnemer, alinea 2
-#: app/templates/initiatiefnemer.html:24
+#: app/templates/initiatiefnemer.html:25
 msgid "With that Land Rover the four of us drove to Cape Town. Straight through Africa. I saw the beauty and the poverty. The cheerfulness and the enormous corruption and political repression."
 msgstr "Met die Landrover zijn we met vier man naar Kaapstad gereden. Dwars door Afrika. Ik zag de schoonheid én de armoede. De vrolijkheid en de enorme corruptie en politieke onderdrukking."
 
 #. initiatiefnemer, alinea 3
-#: app/templates/initiatiefnemer.html:25
+#: app/templates/initiatiefnemer.html:26
 msgid "Ten years after that Africa trip I took part in a meeting of the D66 Business Club. We discussed the misuse of development funds, the difficulties for businesses that refused to participate in corruption, clientelism and how deeply it was embedded in the culture. The atmosphere turned somewhat hopeless, but no one had a solution."
 msgstr "Tien jaar na die Afrikareis nam ik deel aan een bijeenkomst van de Business Club van D66. We spraken over misbruik van ontwikkelingsgelden, moeilijkheden voor bedrijven die niet wilden bijdragen aan corruptie, cliëntalisme en de inbedding in de cultuur. De sfeer werd wat hopeloos, maar niemand had een oplossing."
 
 #. initiatiefnemer, alinea 4
-#: app/templates/initiatiefnemer.html:26
+#: app/templates/initiatiefnemer.html:27
 msgid "This spring I attended a member meeting of Transparency International. The all-corrupting rot is still widespread in Africa and in many other countries. This lack of development, and the negative trend in the growing number of countries that undermine the rule of law, including the United States, means that a counterforce is needed. A powerful cooperation between functioning democracies, a geopolitical force that can also serve as a magnet for other countries. With the Global Union Forum I want to make a contribution by facilitating a meaningful conversation, enriching the idea along the way, and broadening support for it."
 msgstr "Dit voorjaar bezocht ik een ledenvergadering van Transparency International. De allesondermijnende corruptie is nog alom aanwezig in Afrika en in heel veel andere landen. Dit gebrek aan ontwikkeling, en de negatieve tendens in het groeiend aantal landen dat de rechtsstaat ondermijnt, waaronder de Verenigde Staten, maakt dat er een tegenkracht nodig is. Een krachtige samenwerking tussen functionerende democratieën, een geopolitieke macht die tevens als magneet kan dienen voor andere landen. Met het Global Union Forum wil ik een bijdrage leveren door een goed gesprek te faciliteren, het idee te verrijken en het draagvlak te vergroten."
 
 #. initiatiefnemer, alinea 5
-#: app/templates/initiatiefnemer.html:27
+#: app/templates/initiatiefnemer.html:28
 msgid "Since Covid I have been a lecturer at the University of Applied Sciences in Amsterdam. After years in leadership roles in software and telecom I wanted a more socially engaged role. I succeeded, I work with students from all kinds of backgrounds, including refugees. Sometimes I have conversations with them that move me. They make me want more and more countries to be places where young people grow up in freedom, with prospects for growth in prosperity and wellbeing."
 msgstr "Sinds Covid ben ik docent aan de Hogeschool van Amsterdam. Na jaren in leidinggevende rollen in software en telecom wilde ik graag een meer maatschappelijke rol. Dat is gelukt, ik begeleid studenten met allerlei achtergrond, waaronder ook vluchtelingen. Soms heb ik gesprekken met hen die me raken. Die maken dat ik wil dat in steeds meer landen jongeren opgroeien in vrijheid met perspectief op groei in welvaart en welzijn."
 
 #. initiatiefnemer, tekst 4
-#: app/templates/initiatiefnemer.html:31
+#: app/templates/initiatiefnemer.html:32
 msgid "Absurdly grand, many people will think. I believe we can work it out together."
 msgstr "Idioot groots, zullen veel mensen denken. Ik geloof dat we het samen kunnen uitwerken."
 

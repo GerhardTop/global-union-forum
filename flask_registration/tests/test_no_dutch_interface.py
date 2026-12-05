@@ -52,7 +52,7 @@ TRANSLATIONS = os.path.join(os.path.dirname(__file__), '..', 'app', 'translation
 
 PAGES = [
     # public
-    '/', '/about', '/faq', '/manifest', '/manifest/landen', '/spelregels', '/privacy', '/initiatiefnemer',
+    '/', '/about', '/faq', '/manifest', '/manifest/landen', '/spelregels', '/privacy', '/gerhardtop',
     '/achtergrond',
     # forum and issue
     '/forum', '/forum/gesloten', '{thread}', '/gesprekken', '{issue}', '{issue}?vergroot=feiten', '{issue}?vergroot=voorstellen',

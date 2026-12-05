@@ -30,7 +30,7 @@ from tests.test_no_dutch_interface import ANONYMOUS_PAGES, PAGES, world  # noqa:
 
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 # Public pages a visitor opens (the pages of PAGES that need no login).
-PUBLIC = ['/', '/about', '/faq', '/manifest', '/manifest/landen', '/spelregels', '/privacy', '/initiatiefnemer',
+PUBLIC = ['/', '/about', '/faq', '/manifest', '/manifest/landen', '/spelregels', '/privacy', '/gerhardtop',
           '/achtergrond', '/forum', '{thread}', '/gesprekken', '{issue}', '{issue}?vergroot=feiten',
           '{issue}?vergroot=voorstellen', '{proposal}']
 FORBIDDEN_TEXT_COLOUR = re.compile(

@@ -147,8 +147,12 @@ def about():
     return render_template("about.html")
 
 
-@main.route("/initiatiefnemer")
+@main.route("/gerhardtop")
 def initiatiefnemer():
+    """The page about the initiator (about-1, 5 December 2026): nothing links
+    to it, not in a sitemap or menu; noindex via base.html. /initiatiefnemer
+    is gone (404, no redirect)."""
+    request.environ['guf.noindex'] = True
     return render_template("initiatiefnemer.html")
 
 
