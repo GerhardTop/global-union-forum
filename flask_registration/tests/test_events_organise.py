@@ -292,7 +292,7 @@ def test_the_privacy_statement(app, monkeypatch, on):
     assert 'dat je meedoet aan het event' in page and 'Volg dit event' not in page
     monkeypatch.setitem(app.config, 'EVENTS', False)
     page = _get(_client(app), '/privacy')
-    assert 'de toelichting die je bij je verzoek schrijft' not in page and '5 december 2026' not in page
+    assert 'de toelichting die je bij je verzoek schrijft' not in page   # step M1: the general date is 5 December 2026 too
 
 
 def test_the_line_under_the_result_after_sharing(app, make_user, on):
