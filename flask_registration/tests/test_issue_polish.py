@@ -477,7 +477,9 @@ def test_online_times_are_shown_in_dutch_time(app, db, make_user):
             vote_ends_at_date='2027-01-20')})
     issue = Issue.query.filter_by(created_by_id=host.id).one()
     page = _get(app, f'/vraagstuk/{issue.id}', host)
-    assert '4 jan. 2027 00:00' in page or '4 jan 2027 00:00' in page
+    # Step 1o6 (T13, T12): before the start the state after the maker, with the time zone icon.
+    assert '<span class="gu-cockpit__state">Open vanaf maandag 4 januari om 00:00 <span class="gu-tz">' in page
+    assert 'gu-cockpit__closednote' not in page
     assert r.status_code == 302
 
 

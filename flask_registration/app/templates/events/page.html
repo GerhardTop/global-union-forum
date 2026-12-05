@@ -25,14 +25,6 @@
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner gu-eventpage">
 
-    {% if archived %}
-    <div class="gu-archived" role="status">
-      <p class="gu-archived__text"><strong>{{ _('Archived') }}</strong> ·
-        {# TRANSLATORS: on the page of an archived event. #}
-        {{ _('This event is archived: it is no longer listed.') }}</p>
-    </div>
-    {% endif %}
-
     <section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="eventTitle">
       <div class="gu-eventpage__top">
         <div class="gu-eventpage__intro">
@@ -50,9 +42,9 @@
           {% endif %}
           {% set place = event_place(event) %}
           {% if place %}<p class="gu-eventpage__where">{{ place }}</p>{% endif %}
-          {% if event.created_by %}
-          {# TRANSLATORS: on the event page: who organises the event. #}
-          <p class="gu-eventpage__by">{{ _('Organiser: %(name)s', name=event.created_by.public_name) }}</p>
+          {#- Step 1o6 (T13): "Archived" small after the organiser, no box. #}
+          {% if event.created_by or archived %}
+          <p class="gu-eventpage__by">{% if event.created_by %}{# TRANSLATORS: on the event page: who organises the event. #}{{ _('Organiser: %(name)s', name=event.created_by.public_name) }}{% endif %}{% if event.created_by and archived %} <span aria-hidden="true">·</span> {% endif %}{% if archived %}<span class="gu-cockpit__state">{{ _('Archived') }}</span>{% endif %}</p>
           {% endif %}
         </div>
         {% if manage %}
@@ -65,7 +57,8 @@
       {% if event.note %}{{ mt(event, 'note', 'div', 'gu-eventpage__note', rich=true) }}{% endif %}
       {% if state_line %}
       {# Step 1o3 (F-3): before the start, running, between two days, finished; a plain line of text. #}
-      <p class="gu-eventstate">{{ state_line }}</p>
+      {#- Step 1o6 (T12): the time zone icon right after the clock time. #}
+      <p class="gu-eventstate">{{ state_line.text }}{% if state_line.zone %} {{ tz_icon(city) }}.{% endif %}{% if state_line.after %} {{ state_line.after }}{% endif %}</p>
       {% endif %}
       {% if not current_user.is_authenticated and not archived %}
       {# Step 1i (K18, docs/design/event-geen-account.html): reading is open, taking part needs an account; both links come back here (next). #}
@@ -220,7 +213,6 @@
 </div>
 {% endblock %}
 
-{% include 'events/_tz_script.html' %}
 {% if local_days %}
 <script nonce="{{ csp_nonce() }}">
   /* Step 1h (K16): "At yours": the days in the time zone of this browser, only when that gives

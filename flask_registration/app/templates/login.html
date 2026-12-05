@@ -27,7 +27,7 @@
     var form = document.getElementById('guResendForm');
     var body = document.getElementById('guUnverifiedBody');
     var msgTooManyAttempts = {{ _('Too many attempts. Please try again in an hour.')|tojson }};
-    var msgResent = {{ _('Confirmation email resent (check your inbox).')|tojson }};
+    var msgResent = {{ _('Confirmation email resent.')|tojson }};
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = form.querySelector('button[type="submit"]');

@@ -122,7 +122,7 @@ def test_the_css_of_events_step_1h_is_logical():
                      # Step 1o (K23): room in Voting rules, the strip of the organiser.
                      '.gu-eventform__rules', '.gu-eventpage__invitecopied',
                      # Step 1o3: the link back, the time zone icon, the messages, /events and the event page.
-                     '.gu-back', '.gu-back__link', '.gu-back__label', '.gu-tz', '.gu-tz__btn', '.gu-tz__tip',
+                     '.gu-back', '.gu-back__link', '.gu-back__label', '.gu-tz', '.gu-tz__btn', '.gu-tz__tip', '.gu-tz--static',
                      '.gu-flashes', '.gu-flash', '.gu-flash__close', '.gu-flash__line', '.gu-flash__form', '.gu-alert--success', '.gu-yourevents__end',
                      '.gu-yourevents__icon', '.gu-yourevents__confirm', '.gu-yourevents__date',
                      '.gu-eventpage__where', '.gu-eventpage__newissue', '.gu-eventpage__empty',

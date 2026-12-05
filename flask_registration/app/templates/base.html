@@ -59,7 +59,7 @@
             {# User moderation: while suspended, a standing notice on every page. #}
             {% if current_user.is_authenticated and current_user.is_suspended %}
             <div class="gu-suspended-banner" role="status">
-              {{ _('You are suspended until') }} <strong>{{ (current_user.suspended_until|local).strftime('%d-%m-%Y %H:%M') }}</strong>.
+              {{ _('You are suspended until') }} {% from 'events/_tz.html' import tz_after with context %}<strong>{{ (current_user.suspended_until|local).strftime('%d-%m-%Y %H:%M') }}</strong> {{ tz_after() }}.
               {{ _('You can read, but not contribute or vote.') }}
             </div>
             {% endif %}
@@ -86,6 +86,8 @@
         {% include '_footer.html' %}
     </div>
     {% include '_mt_script.html' %}
+    {# Step 1o6 (T12): the label of the time zone icons after every clock time (events/_tz.html). #}
+    {% include 'events/_tz_script.html' %}
     {# Accessibility: fields with an error are linked to their error text (static/js/field_errors.js). #}
     <script src="{{ static_v('js/field_errors.js') }}" nonce="{{ csp_nonce() }}" defer></script>
 </body>

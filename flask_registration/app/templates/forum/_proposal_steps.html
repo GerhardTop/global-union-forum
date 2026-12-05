@@ -5,6 +5,7 @@
   de vaste datums, bij een event zonder.
   Context: proposal.
 #}
+{% from 'events/_tz.html' import tz_icon, tz_after with context %}
 {% set steps = [
   ('feiten', _('Facts and discussion'), _('Bring in facts and arguments and discuss the proposal.')),
   ('bijstellen', _('Revise the proposal'), _('The proposer revises the proposal based on the discussion.')),
@@ -21,9 +22,10 @@
     {% if proposal.kind == 'publiek' %}
     {% set w = proposal.window(key) %}
     {% if w[0] and w[1] %}
-    <span class="gu-proposal-steps__when">{{ _('%(start)s to %(end)s', start=w[0] | datetimeformat('d MMM y HH:mm'), end=w[1] | datetimeformat('d MMM y HH:mm')) }}</span>
+    {#- Step 1o6 (T12): in the time of the platform, with the time zone icon. #}
+    <span class="gu-proposal-steps__when">{{ _('%(start)s to %(end)s', start=w[0] | local | datetimeformat('d MMM y HH:mm'), end=w[1] | local | datetimeformat('d MMM y HH:mm')) }} {{ tz_after() }}</span>
     {% elif w[0] %}
-    <span class="gu-proposal-steps__when">{{ _('from %(start)s', start=w[0] | datetimeformat('d MMM y HH:mm')) }}</span>
+    <span class="gu-proposal-steps__when">{{ _('from %(start)s', start=w[0] | local | datetimeformat('d MMM y HH:mm')) }} {{ tz_after() }}</span>
     {% endif %}
     {% endif %}
   </li>

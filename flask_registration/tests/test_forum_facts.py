@@ -113,7 +113,8 @@ class TestAddFact:
                     data={'text': 'Toch anders.', 'direction': 'voor', 'source': 'x'}).status_code == 403
         assert _req(_client(app, anna), 'POST', f'/forum/feit/{fact.id}/verwijderen').status_code == 403
         block = _facts_block(_get(app, anna, f'/forum/{t.id}').get_data(as_text=True))
-        assert 'Vast feit.' in block and 'De feitenfase is voorbij; de feiten staan vast.' in block
+        # Step 1o6 (T13): no sentence that the facts phase is over.
+        assert 'Vast feit.' in block and 'De feitenfase is voorbij' not in block
         assert 'action="/forum/' not in block  # geen formulieren meer
 
     def test_not_on_a_regular_conversation(self, app, db, make_user, make_thread, fake_ai):

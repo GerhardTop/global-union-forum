@@ -138,7 +138,9 @@ def test_an_archived_event_has_no_buttons(app, make_user, on):
     event.archived_at = datetime.utcnow()
     _db.session.commit()
     _status, page = _get(_client(app, organiser), f'/{event.code}')
-    assert 'Gearchiveerd' in page and 'Dit event is gearchiveerd' in page
+    # Step 1o6 (T13): small after the organiser, no box.
+    assert '<span aria-hidden="true">·</span> <span class="gu-cockpit__state">Gearchiveerd</span></p>' in page
+    assert 'Dit event is gearchiveerd' not in page and 'gu-archived' not in page
     assert 'Alleen zichtbaar voor jou als organisator' not in page and 'Nieuw vraagstuk' not in page
 
 
@@ -386,7 +388,10 @@ def test_have_your_say_labels_and_filters(app, make_user, on):
     row = page.split(issue.title)[0].rsplit('<li', 1)[1]
     assert f'<a href="/{event.code}" class="gu-issue-kind__event">' in row
     assert event.name in row.split('gu-issue-kind__event')[1].split('</a>')[0]
-    assert '15 jan 2027 19:00 (tijd in Amsterdam), Forum, Groningen' in row
+    # Step 1o6 (T12): the globe after the time, not the zone in words; a picture inside the row.
+    assert '15 jan 2027 19:00 <span class="gu-tz gu-tz--static" title="Tijd in Amsterdam">' in row
+    assert '<span class="gu-sr-only">(Tijd in Amsterdam)</span></span>, Forum, Groningen' in row
+    assert '(tijd in Amsterdam)' not in row
     # No link inside a link: the row is no anchor, the title is its own link.
     assert '<a class="gu-threadlist__link' not in row
     assert f'href="/vraagstuk/{issue.id}"' in page.split(issue.title)[0].rsplit('<li', 1)[1]

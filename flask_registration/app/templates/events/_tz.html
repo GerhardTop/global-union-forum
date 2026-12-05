@@ -1,19 +1,30 @@
 {#
-  Macro: events/_tz.html (events step 1o3, T12, docs/events.md K24).
-  The time zone as a small globe after a time: a button with the accessible
-  name "Time zone: <city>" and the title "Time in <city>"; on hover or after
-  a tap the label "Time in <city>" appears (events/_tz_script.html), Escape
-  or a tap elsewhere closes it. Without JavaScript the title shows it.
-  Use: {% from 'events/_tz.html' import tz_icon with context %}
-       {{ tz_icon(city, 'eventTz') }}
+  Macro: events/_tz.html (events step 1o3, T12, docs/events.md K24; step 1o6).
+  The time zone as a small globe after a clock time: a button with the
+  accessible name "Time zone: <city>" and the title "Time in <city>"; on hover
+  or after a tap the label "Time in <city>" appears (events/_tz_script.html,
+  in base.html), Escape or a tap elsewhere closes it. Without JavaScript the
+  title shows it. Every icon gets its own id on the page (tz_next_id).
+  Inside a link (a row of a list) a button is not allowed: there the globe is
+  a plain picture with the title, and screen readers read "Time in <city>".
+  Use: {% from 'events/_tz.html' import tz_icon, tz_after with context %}
+       {{ tz_icon(city) }}            the city of an event (event_city(ev))
+       {{ tz_after(zone) }}           the zone by its name; without a zone the platform (Europe/Amsterdam)
 #}
-{% macro tz_icon(city, id) %}
+{% set _globe %}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>{% endset %}
+{% macro tz_icon(city, id=none, static=false) %}
+{#- TRANSLATORS: the label of the time zone icon after a clock time; %(city)s is the city of its time zone. -#}
 {%- set label = _('Time in %(city)s', city=city) -%}
+{%- if static -%}
+<span class="gu-tz gu-tz--static" title="{{ label }}">{{ _globe }}<span class="gu-sr-only">({{ label }})</span></span>
+{%- else -%}
+{%- set id = id or tz_next_id() -%}
 <span class="gu-tz">
-  {# TRANSLATORS: accessible name of the globe icon after the times of an event; %(city)s is the city of its time zone. #}
+  {# TRANSLATORS: accessible name of the globe icon after a clock time; %(city)s is the city of its time zone. #}
   <button type="button" class="gu-tz__btn" aria-label="{{ _('Time zone: %(city)s', city=city) }}" title="{{ label }}"
-          aria-expanded="false" aria-controls="{{ id }}" data-tz-toggle><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
-  {# TRANSLATORS: the label of the time zone icon after the times of an event; %(city)s is the city of its time zone. #}
+          aria-expanded="false" aria-controls="{{ id }}" data-tz-toggle>{{ _globe }}</button>
   <span class="gu-tz__tip" id="{{ id }}" role="tooltip" hidden>{{ label }}</span>
 </span>
+{%- endif -%}
 {%- endmacro %}
+{% macro tz_after(zone=none, static=false) %}{{ tz_icon(tz_city(zone or platform_tz), static=static) }}{% endmacro %}

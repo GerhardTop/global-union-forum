@@ -44,13 +44,9 @@
   {% endfor %}
 </div>
 
-{# Composer / closed notice (niet in de doorlinkweergave: reageer daar
-   via de reageerknop bij een bericht) #}
-{% if branch_root %}
-{% elif thread.is_closed %}
-  <div class="gu-composer gu-composer--closed">
-    <p>{{ _('This conversation is closed.') }}</p>
-  </div>
+{# Composer (not in the branch view: reply there with the reply button of a post).
+   Step 1o6 (T13): a closed conversation has no composer and no sentence; the line under the title says it. #}
+{% if branch_root or thread.is_closed %}
 {% elif current_user.can_contribute() and (contrib_open is not defined or contrib_open) %}
 {#- Step 1o5 (T13, R5): no composer while the platform is closed (an event between its days). #}
 <form class="gu-composer" id="composer" method="POST" action="{{ url_for('forum.forum_thread', thread_id=thread.id) }}" enctype="multipart/form-data">

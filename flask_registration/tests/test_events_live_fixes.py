@@ -218,7 +218,7 @@ def test_room_in_the_block_voting_rules(app, make_user, on):
 # ── Step 1o3: no bar; the link back names the event, no event line above the title ──
 
 @pytest.mark.parametrize('lang', ['nl', 'en', 'fr'])
-def test_inside_the_event_the_link_back_names_it(app, make_user, on, lang):
+def test_inside_the_event_the_link_back_names_it(app, make_user, on, lang, monkeypatch):
     organiser = make_user(organise=True)
     event = _event(organiser, format='hybrid', event_day=['2027-01-15', '2027-01-16'], event_from=['19:00', '10:00'],
                    event_to=['22:00', '16:00'])
@@ -230,6 +230,9 @@ def test_inside_the_event_the_link_back_names_it(app, make_user, on, lang):
     assert f'<a href="/{event.code}" class="gu-back__link" title="{event.name}">' in cockpit
     head = cockpit.split('<header class="gu-cockpit__head">')[1].split('gu-cockpit__titlerow')[0]
     assert 'gu-issue-kind' not in head and 'gu-eyebrow' not in head
+    # Step 1o6: the form only while proposing is possible (the event is in January 2027).
+    from app import issue_proposals
+    monkeypatch.setattr(issue_proposals, 'can_propose', lambda *a, **k: True)
     page = _get(client, f'/vraagstuk/{issue.id}/voorstellen/nieuw')
     assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link" title="{issue.title}">' in page
     assert 'gu-issue-kind--event' not in page.split('<main')[1].split('<form')[0]

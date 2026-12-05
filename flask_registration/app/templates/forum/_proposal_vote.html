@@ -9,6 +9,7 @@
   Context: thread, proposal, vote_tally, vote_mine, vote_round, round_max_days,
            fact_errors, fact_data, forum_action_form.
 #}
+{% from 'events/_tz.html' import tz_icon, tz_after with context %}
 {% set choice_labels = {'voor': _('For'), 'tegen': _('Against'), 'onthouding': _('Abstain')} %}
 {% set kind_labels = {'publiek': _('public'), 'event': _('event')} %}
 
@@ -37,7 +38,7 @@
 {% if (proposal.phase == 'stemmen' or vote_round) and vote_tally is not none %}
 <div class="gu-vote" id="stemmen">
   <p class="gu-vote__title">{{ _('Cast your vote') }}
-    {% if vote_round %}<span class="gu-vote__round">{{ _('Round %(n)s (%(kind)s)', n=vote_round.number, kind=kind_labels['publiek']) }} · {{ _('Voting open until %(date)s', date=vote_round.voting_end | datetimeformat('d MMMM y HH:mm')) }}</span>{% endif %}
+    {% if vote_round %}<span class="gu-vote__round">{{ _('Round %(n)s (%(kind)s)', n=vote_round.number, kind=kind_labels['publiek']) }} · {{ _('Voting open until %(date)s', date=vote_round.voting_end | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after() }}</span>{% endif %}
   </p>
   {% if current_user.is_authenticated and current_user.can_vote() %}
   <form method="POST" action="{{ url_for('forum.proposal_vote', thread_id=thread.id) }}" class="gu-vote__choices">

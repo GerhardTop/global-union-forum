@@ -7,6 +7,7 @@
   huidige fase de deadline en de resterende tijd als die bekend zijn.
   Context: issue, remaining (optioneel, uit issues.remaining).
 #}
+{% from 'events/_tz.html' import tz_icon, tz_after with context %}
 {% set n_props = issue.issue_proposals | rejectattr('is_final') | rejectattr('is_hidden') | list | length %}
 {% set all_steps = {
   'feiten': ((_('Making proposals')), issue.days_facts),
@@ -42,7 +43,9 @@
     <span class="gu-proposal-steps__left">{{ ngettext('%(num)d day left', '%(num)d days left', remaining[0]) }}</span>
     {% elif issue.phase_deadline %}
     {% set dl = issue.phase_deadline | local %}
-    <span class="gu-proposal-steps__when">{{ _('until %(date)s', date=(dl | datetimeformat('d MMM y HH:mm')) if (dl.hour, dl.minute) not in ((0, 0), (23, 59)) else (dl | end_day | datetimeformat('d MMM y'))) }}</span>
+    {#- Step 1o6 (T12): a clock time gets the time zone icon, a date alone not. #}
+    {%- set with_time = (dl.hour, dl.minute) not in ((0, 0), (23, 59)) %}
+    <span class="gu-proposal-steps__when">{{ _('until %(date)s', date=(dl | datetimeformat('d MMM y HH:mm')) if with_time else (dl | end_day | datetimeformat('d MMM y'))) }}{% if with_time %} {{ tz_after() }}{% endif %}</span>
     {% endif %}
     {% elif issue.kind == 'online' and key in plan %}
     <span class="gu-proposal-steps__when">{{ _('%(start)s to %(end)s', start=plan[key][0] | local | datetimeformat('d MMM'), end=plan[key][1] | local | end_day | datetimeformat('d MMM y')) }}</span>

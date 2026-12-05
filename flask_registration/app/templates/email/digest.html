@@ -2,7 +2,8 @@
 <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1d1f24;">
   <p style="margin:0 0 12px;font-weight:600;">{{ _('Your weekly summary') if freq == 'weekly' else _('Your daily summary') }}</p>
   <p style="margin:0 0 14px;">{{ _('What changed in the proposals you follow:') }}</p>
-  {% include 'forum/_digest_items.html' %}
+  {#- Step 1o6 (T12): no time zone icon in an e-mail. #}
+  {% with in_mail=true %}{% include 'forum/_digest_items.html' %}{% endwith %}
   {# Step M1: the short signed link marks the summary read and opens it in the app. #}
   {% if open_url %}<p style="margin:18px 0 0;"><a href="{{ open_url }}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#1b74b8;color:#ffffff;text-decoration:none;font-weight:600;">{{ pgettext('email button', 'View') }}</a></p>{% endif %}
   <p style="margin:16px 0 0;font-size:13px;color:#6b7080;">{{ _('You receive this because you follow these proposals. You can turn off the email in your profile:') }} <a href="{{ profile_url }}">{{ profile_url }}</a></p>

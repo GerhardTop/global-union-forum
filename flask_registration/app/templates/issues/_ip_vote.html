@@ -6,6 +6,7 @@
   na het stemmen; de algemene stemregels staan daar in de linkerkolom.
   Context: proposal, issue, vote (zie _vote_context in routes/issues.py).
 #}
+{% from 'events/_tz.html' import tz_icon, tz_after with context %}
 {% set choice_labels = {'voor': _('For'), 'tegen': _('Against'), 'onthouding': _('Abstain')} %}
 <section class="gu-ipdetail__section gu-ipdetail__vote{% if vote.open %} is-open{% endif %}" id="stemming" aria-labelledby="voteTitle">
   <h2 class="gu-cockpit__title" id="voteTitle">{% if proposal.is_final %}{{ _('Final vote') }}{% else %}{{ _('Vote') }}{% endif %}</h2>
@@ -53,7 +54,7 @@
     </p>
     <p class="gu-vote__original" id="voteOriginal-{{ proposal.id }}" lang="{{ sv.source }}" hidden>{{ sv.original }}</p>
     {% endif %}
-    {% if proposal.is_final %}<p class="gu-composer__hint">{{ _('Voting open until %(date)s', date=vote.final_end | datetimeformat('d MMMM y HH:mm')) }}</p>{% endif %}
+    {% if proposal.is_final %}<p class="gu-composer__hint">{{ _('Voting open until %(date)s', date=vote.final_end | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after() }}</p>{% endif %}
     {% if vote.can_vote %}
     <form method="POST" action="{{ url_for('issues.proposal_vote', issue_id=issue.id, proposal_id=proposal.id) }}" class="gu-vote__choices">
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}

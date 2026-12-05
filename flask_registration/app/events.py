@@ -969,6 +969,17 @@ def valid_timezone(name):
     return bool(name) and name in _zone_names()
 
 
+# Step 1o6 (T12): the time zone of the platform (issues.LOCAL_TZ), for a clock time outside an event.
+PLATFORM_TIMEZONE = 'Europe/Amsterdam'
+
+
+def tz_next_id():
+    """Step 1o6: a new id for a time zone icon, unique on the page (one counter per request)."""
+    from flask import g
+    g.tz_icons = getattr(g, 'tz_icons', 0) + 1
+    return f'tzi{g.tz_icons}'
+
+
 def zone_of(event):
     """The ZoneInfo of the event; an unknown name (never stored by the form) is Amsterdam."""
     name = getattr(event, 'timezone', None) or DEFAULT_TIMEZONE
@@ -1059,13 +1070,13 @@ def when_lines(event, lang=None, zone=True):
 
 
 def when_short(event, lang=None):
-    """The first day, short, for labels and lists: "12 Dec 2026 19:00 (time
-    in Amsterdam)"; None without days."""
+    """The first day, short, for labels and lists: "12 Dec 2026 19:00" in the
+    time zone of the event (step 1o6, T12: the template puts the time zone
+    icon after it, not the zone in words); None without days."""
     from flask_babel import format_datetime
     if not event.days:
         return None
-    first = format_datetime(to_event_time(event, event.days[0].starts_at), 'd MMM y HH:mm')
-    return f'{first} ({time_in(event, lang)})'
+    return format_datetime(to_event_time(event, event.days[0].starts_at), 'd MMM y HH:mm')
 
 
 def local_days(event):
@@ -1214,53 +1225,125 @@ def migrate_rules(now=None):
 
 # ── Step 1o5 (T13): the state of the event, small under the title of an issue ──
 
+class State(str):
+    """Step 1o6: a state after the maker, as its text, with the name of the
+    time zone of the clock time in it (`zone`, None without a time) for the
+    time zone icon (T12), and a sentence after the icon (`after`, the event
+    page between two days)."""
+
+    def __new__(cls, text, zone=None, after=None):
+        state = str.__new__(cls, text)
+        state.zone, state.after = zone, after
+        return state
+
+    @property
+    def text(self):
+        return str(self)
+
+
+@lru_cache(maxsize=32)
+def _date_pattern(kind, lang):
+    """Step 1o6: Babel's own date pattern of the language without the year:
+    'full' gives a weekday and a date ("Freitag, 15. Januar", "Friday,
+    January 15", "vrijdag 15 januari"), 'long' a date ("15. Januar")."""
+    import re
+    from babel.dates import get_date_format
+    pattern = get_date_format(kind, locale=lang).pattern
+    return re.sub(r"(?:[\s,]|'[^']*')*\by+\b", '', pattern).strip(' ,')
+
+
+def day_and_date(local):
+    """A weekday and a date in the reader's language, as Babel writes it ("Freitag, 15. Januar")."""
+    from flask_babel import format_datetime, get_locale
+    return format_datetime(local, _date_pattern('full', str(get_locale())))
+
+
+def date_only(local):
+    """A date without the year in the reader's language ("15. Januar")."""
+    from flask_babel import format_datetime, get_locale
+    return format_datetime(local, _date_pattern('long', str(get_locale())))
+
+
+def opens_from(local, zone):
+    """Step 1o6: "Open from Friday 15 January at 19:00", for an event before its
+    first day and an issue for everyone before its start (in `zone`)."""
+    from flask_babel import format_datetime, gettext
+    # TRANSLATORS: small, after the maker under the title of an issue before it opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon follows it).
+    return State(gettext('Open from %(day)s at %(time)s', day=day_and_date(local),
+                         time=format_datetime(local, 'HH:mm')), zone)
+
+
 def issue_state(event, now=None):
     """The state of the event after the maker under the title of one of its
-    issues, in the reader's language and the time zone of the event (no time
-    zone icon); None without days. During a day (or between days when the
-    platform stays open): "Open until 16:00", with the day when it closes on
-    another day. Between two days: "Open again on Saturday at 10:00" (the date
-    when it is more than six days away). Before the first day: "Open from
-    Saturday 12 December at 19:00". After the last day: "The event has ended"."""
+    issues, in the reader's language and the time zone of the event (a State,
+    with the zone when it has a clock time); None without days. During a day
+    (or between days when the platform stays open): "Open until 16:00", with
+    the day when it closes on another day. Between two days: "Open again on
+    Saturday at 10:00" (the date when it is more than six days away). Before
+    the first day: "Open from Saturday 12 December at 19:00". After the last
+    day: "The event has ended"."""
     from flask_babel import format_datetime, gettext
     if event is None or not event.days:
         return None
     now = now or datetime.utcnow()
     days = list(event.days)
     here = to_event_time(event, now)
+    zone = event.timezone or DEFAULT_TIMEZONE
 
     def day_of(local):
-        return format_datetime(local, 'EEEE' if (local.date() - here.date()).days <= 6 else 'd MMMM')
+        if (local.date() - here.date()).days <= 6:
+            return format_datetime(local, 'EEEE')
+        return date_only(local)
 
     if now < days[0].starts_at:
-        start = to_event_time(event, days[0].starts_at)
-        # TRANSLATORS: small, after the maker under the title of an issue of an event, before its first day; %(day)s such as "Saturday 12 December", %(time)s a time.
-        return gettext('Open from %(day)s at %(time)s', day=format_datetime(start, 'EEEE d MMMM'),
-                       time=format_datetime(start, 'HH:mm'))
+        return opens_from(to_event_time(event, days[0].starts_at), zone)
     if now > last_end(event):
         # TRANSLATORS: small, after the maker under the title of an issue of an event, after its last day.
-        return gettext('The event has ended')
+        return State(gettext('The event has ended'))
     if open_now(event, now):
         current = next((d for d in days if d.starts_at <= now <= d.ends_at), None)
         closes = last_end(event) if event.online_between or current is None else current.ends_at
         until = to_event_time(event, closes)
         if until.date() == here.date():
-            # TRANSLATORS: small, after the maker under the title of an issue of an event, while it is open; %(time)s the time it closes.
-            return gettext('Open until %(time)s', time=format_datetime(until, 'HH:mm'))
-        # TRANSLATORS: small, after the maker under the title of an issue of an event, while it is open until another day; %(day)s a weekday (or a date), %(time)s a time.
-        return gettext('Open until %(day)s at %(time)s', day=day_of(until), time=format_datetime(until, 'HH:mm'))
+            # TRANSLATORS: small, after the maker under the title of an issue of an event, while it is open; %(time)s the time it closes (a globe icon follows it).
+            return State(gettext('Open until %(time)s', time=format_datetime(until, 'HH:mm')), zone)
+        # TRANSLATORS: small, after the maker under the title of an issue of an event, while it is open until another day; %(day)s a weekday (or a date), %(time)s a time (a globe icon follows it).
+        return State(gettext('Open until %(day)s at %(time)s', day=day_of(until),
+                             time=format_datetime(until, 'HH:mm')), zone)
     coming = to_event_time(event, next(d for d in days if d.starts_at > now).starts_at)
-    # TRANSLATORS: small, after the maker under the title of an issue of an event, between two days; %(day)s a weekday such as "Saturday" (or a date such as "12 December" when it is more than six days away), %(time)s a time.
-    return gettext('Open again on %(day)s at %(time)s', day=day_of(coming), time=format_datetime(coming, 'HH:mm'))
+    # TRANSLATORS: small, after the maker under the title of an issue of an event, between two days; %(day)s a weekday such as "Saturday" (or a date such as "12 December" when it is more than six days away), %(time)s a time (a globe icon follows it).
+    return State(gettext('Open again on %(day)s at %(time)s', day=day_of(coming),
+                         time=format_datetime(coming, 'HH:mm')), zone)
+
+
+def cockpit_state(issue, now=None):
+    """Step 1o6 (T13): the state after the maker under the title of an issue:
+    "Archived" (not also "Closed"), "Closed", the state of its event, or for an
+    issue for everyone before its start "Open from ..." in the time zone of
+    the platform; None when there is nothing to say."""
+    from flask_babel import gettext
+    from app import issues as _issues
+    if issue.is_archived:
+        # TRANSLATORS: small, after the maker under the title of an archived issue or event.
+        return State(gettext('Archived'))
+    if issue.is_closed:
+        # TRANSLATORS: small, after the maker under the title of a closed issue.
+        return State(gettext('Closed'))
+    if issue.event_id is not None and issue.event is not None:
+        return issue_state(issue.event, now)
+    now = now or datetime.utcnow()
+    if issue.kind == 'online' and issue.starts_at is not None and now < issue.starts_at:
+        return opens_from(_issues.to_local(issue.starts_at), PLATFORM_TIMEZONE)
+    return None
 
 
 # ── Step 1j: the line per state of the event (K20) ───────────────────────
 
 def state_line(event, now=None):
-    """Step 1o3 (F-3): the line under the explanation on the event page, as
-    plain text in the reader's language and the time zone of the event; None
-    without days. Before the first day, running, between two days (the next
-    day), finished."""
+    """Step 1o3 (F-3): the line under the explanation on the event page, in
+    the reader's language and the time zone of the event (a State; step 1o6:
+    with the zone when it has a clock time, for the icon); None without days.
+    Before the first day, running, between two days (the next day), finished."""
     from flask_babel import format_datetime, gettext
     if not event.days:
         return None
@@ -1268,22 +1351,21 @@ def state_line(event, now=None):
     days = list(event.days)
     if now < days[0].starts_at:
         # TRANSLATORS: on the event page before the first day; participants can only read until then.
-        return gettext('You can take part from the start of the event.')
+        return State(gettext('You can take part from the start of the event.'))
     if now > last_end(event):
         # TRANSLATORS: on the event page after the last day of the event.
-        return gettext('This event is over.')
+        return State(gettext('This event is over.'))
     if any(d.starts_at <= now <= d.ends_at for d in days):
         # TRANSLATORS: on the event page during a day of the event.
-        return gettext('The event is running.')
+        return State(gettext('The event is running.'))
     coming = next(d for d in days if d.starts_at > now)
     when = to_event_time(event, coming.starts_at)
-    # TRANSLATORS: on the event page between two days of the event; %(day)s is a day such as "Sunday 13 December", %(time)s a time.
-    line = gettext('The event continues on %(day)s at %(time)s.', day=format_datetime(when, 'EEEE d MMMM'),
+    # TRANSLATORS: on the event page between two days of the event; %(day)s is a day such as "Sunday 13 December", %(time)s a time. A globe icon for the time zone and a full stop follow.
+    line = gettext('The event continues on %(day)s at %(time)s', day=day_and_date(when),
                    time=format_datetime(when, 'HH:mm'))
-    if event.online_between:
-        # TRANSLATORS: on the event page between two days, when the platform stays open between the days.
-        line += ' ' + gettext('Until then you can continue online.')
-    return line
+    # TRANSLATORS: on the event page between two days, when the platform stays open between the days.
+    after = gettext('Until then you can continue online.') if event.online_between else None
+    return State(line, event.timezone or DEFAULT_TIMEZONE, after)
 
 
 # ── Step 1o3: taking part in an event (replaces following, K20) ───────────

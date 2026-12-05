@@ -6,6 +6,7 @@
   Context: proposal, count (aantal steunbetuigingen); vote_tallies (optional:
   the counts of all proposals on the page after voting, one query).
 #}
+{% from 'events/_tz.html' import tz_icon, tz_after with context %}
 {% set st = ip_status(proposal, count, vote_tallies | default(none)) %}
 {% if st[0] in ('aangenomen', 'verworpen') %}
 <span class="gu-ip-status gu-ip-status--{{ st[0] }}">
@@ -14,7 +15,7 @@
   {%- else -%}{{ _('Rejected with %(pct)s%% in favour', pct=st[1].pct_for | decimalformat('0.#')) }}{%- endif -%}
 </span>
 {% elif st[0] == 'ultiem_stemmen' %}
-<span class="gu-ip-status gu-ip-status--list">{{ _('Voting open until %(date)s', date=st[1] | datetimeformat('d MMMM y HH:mm')) }}</span>
+<span class="gu-ip-status gu-ip-status--list">{{ _('Voting open until %(date)s', date=st[1] | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after(static=(in_link | default(false))) }}</span>
 {% elif st[0] == 'stemlijst' %}
 <span class="gu-ip-status gu-ip-status--list">{{ _('On the voting list') }}</span>
 {% elif st[0] == 'niet_op_lijst' %}

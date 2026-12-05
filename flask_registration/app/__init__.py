@@ -1064,6 +1064,9 @@ def create_app():
             # event of this page; whether an issue is inside an event that is not shared.
             event_place=_events.place, event_menu=_events.menu_entry, page_event=_events.page_event,
             event_dates=_events.dates_short, event_city=_events.city,
+            # Step 1o6 (T12): the city of a time zone by its name, in the reader's language.
+            tz_city=lambda name: _events.timezone_city(name, i18n.current()),
+            platform_tz=_events.PLATFORM_TIMEZONE, tz_next_id=_events.tz_next_id,
             event_inside=_events.inside,
             event_return_path=_events.return_path,
         )

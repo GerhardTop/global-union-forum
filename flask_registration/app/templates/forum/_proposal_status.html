@@ -5,9 +5,10 @@
   gewoon gesprek heeft geen statuslabel.
   Context: proposal.
 #}
+{% from 'events/_tz.html' import tz_icon, tz_after with context %}
 {% set st = proposal_status(proposal) %}
 <span class="gu-proposal-status gu-proposal-status--{{ st[0] }}">
-  {%- if st[0] == 'stemmen_tot' -%}{{ _('Voting open until %(date)s', date=st[1] | datetimeformat('d MMMM y HH:mm')) }}
+  {%- if st[0] == 'stemmen_tot' -%}{{ _('Voting open until %(date)s', date=st[1] | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after(static=(in_link | default(false))) }}
   {%- elif st[0] == 'stemmen_open' -%}{{ _('Voting open') }}
   {%- elif st[0] == 'bijstellen' -%}{{ _('Being revised') }}
   {%- elif st[0] == 'aangenomen' -%}{{ _('Adopted') }}

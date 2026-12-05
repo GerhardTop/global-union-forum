@@ -54,10 +54,10 @@ D3 = (datetime(2027, 1, 30, 9), datetime(2027, 1, 30, 15))
 
 
 @pytest.mark.parametrize('now, nl, en', [
-    (datetime(2027, 1, 10, 12), 'Open vanaf vrijdag 15 januari om 19:00', 'Open from Friday 15 January at 19:00'),
+    (datetime(2027, 1, 10, 12), 'Open vanaf vrijdag 15 januari om 19:00', 'Open from Friday, January 15 at 19:00'),
     (datetime(2027, 1, 15, 19), 'Open tot 22:00', 'Open until 22:00'),
     (datetime(2027, 1, 15, 21, 30), 'Weer open op zaterdag om 10:00', 'Open again on Saturday at 10:00'),
-    (datetime(2027, 1, 16, 16), 'Weer open op 30 januari om 10:00', 'Open again on 30 January at 10:00'),
+    (datetime(2027, 1, 16, 16), 'Weer open op 30 januari om 10:00', 'Open again on January 30 at 10:00'),
     (datetime(2027, 1, 31, 12), 'Het event is afgelopen', 'The event has ended'),
 ])
 def test_the_four_states_under_the_title(app, make_user, on, now, nl, en):
@@ -103,7 +103,7 @@ def test_the_cockpit_shows_the_state_small_and_no_bar_or_buttons(app, make_user,
     status, page = _get(_client(app, w.member), f'/vraagstuk/{w.issue.id}')
     assert status == 200
     by = page.split('class="gu-cockpit__by"')[1].split('</p>')[0]
-    assert f'{w.organiser.public_name} · <span class="gu-cockpit__state">Open vanaf ' in by
+    assert f'{w.organiser.public_name} <span aria-hidden="true">·</span> <span class="gu-cockpit__state">Open vanaf ' in by
     for gone in ('gu-cockpit__closednote', 'Het platform is nu niet open', 'Een voorstel doen kan tijdens',
                  'Zie de dagen van het event'):
         assert gone not in page, gone

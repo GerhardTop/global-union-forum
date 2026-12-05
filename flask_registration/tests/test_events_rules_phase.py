@@ -328,11 +328,15 @@ def test_the_line_per_state(app, make_user, on, tz):
     assert _line(app, client, event) == 'Het event loopt.'
     _days(event, (-10, -7), (30, 33))
     nxt = event.days[1].starts_at
-    assert _line(app, client, event) == (f'Het event gaat verder op {local(nxt, "EEEE d MMMM")} om '
-                                         f'{local(nxt, "HH:mm")}.')
+    # Step 1o6 (T12): the time zone icon right after the time, then the full stop.
+    line = _line(app, client, event)
+    city = 'Amsterdam' if tz == 'Europe/Amsterdam' else 'New York'
+    assert line.startswith(f'Het event gaat verder op {local(nxt, "EEEE d MMMM")} om {local(nxt, "HH:mm")} '
+                           f'<span class="gu-tz">') and f'aria-label="Tijdzone: {city}"' in line
+    assert line.endswith('</span>.')
     event.online_between = True
     _db.session.commit()
-    assert _line(app, client, event).endswith('. Tot dan kun je online verder.')
+    assert _line(app, client, event).endswith('</span>. Tot dan kun je online verder.')
     _days(event, (-10, -7))
     assert _line(app, client, event) == 'Dit event is afgelopen.'
     page = _get(client, f'/{event.code}')[1]

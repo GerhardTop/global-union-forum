@@ -6,6 +6,7 @@
   Context: items, base (voor absolute links in de e-mail, anders leeg),
            optioneel existing_threads (gesprekken die nog bestaan).
 #}
+{% from 'events/_tz.html' import tz_icon, tz_after with context %}
 <ul style="list-style:none;margin:0;padding:0;" class="gu-digest__items">
   {% for item in items %}
   <li style="margin:0 0 14px;" class="gu-digest__item">
@@ -20,10 +21,10 @@
       {% set until = digest_dt(c.get('until')) %}
       <li>
         {#- Step 1o4: the phases by the names of the phase bar, in quotes (T11). -#}
-        {%- if c.type == 'stemmen_open' -%}{{ _('The phase %(phase)s has started, until %(date)s', phase=quoted_phase('stemmen'), date=until | datetimeformat('d MMMM y HH:mm')) if until else _('The phase %(phase)s has started', phase=quoted_phase('stemmen')) }}
-        {%- elif c.type == 'sluit_binnenkort' -%}{{ _('Voting closes soon: %(date)s', date=until | datetimeformat('d MMMM y HH:mm')) }}
+        {%- if c.type == 'stemmen_open' -%}{{ _('The phase %(phase)s has started, until %(date)s', phase=quoted_phase('stemmen'), date=until | local | datetimeformat('d MMMM y HH:mm')) if until else _('The phase %(phase)s has started', phase=quoted_phase('stemmen')) }}{% if until and not (in_mail | default(false)) %} {{ tz_after() }}{% endif %}
+        {%- elif c.type == 'sluit_binnenkort' -%}{{ _('Voting closes soon: %(date)s', date=until | local | datetimeformat('d MMMM y HH:mm')) }}{% if until and not (in_mail | default(false)) %} {{ tz_after() }}{% endif %}
         {%- elif c.type == 'bijstellen' -%}{{ _('The phase %(phase)s has started', phase=quoted_phase('bijstellen', true)) }}
-        {%- elif c.type == 'ronde_open' -%}{{ _('Round %(n)s opened, voting until %(date)s', n=c.number, date=until | datetimeformat('d MMMM y HH:mm')) }}
+        {%- elif c.type == 'ronde_open' -%}{{ _('Round %(n)s opened, voting until %(date)s', n=c.number, date=until | local | datetimeformat('d MMMM y HH:mm')) }}{% if until and not (in_mail | default(false)) %} {{ tz_after() }}{% endif %}
         {%- elif c.type == 'ronde_uitslag' -%}
           {%- if c.pct is none -%}{{ _('Round %(n)s: rejected, no valid votes', n=c.number) }}
           {%- elif c.result == 'aangenomen' -%}{{ _('Round %(n)s: adopted with %(pct)s%% in favour', n=c.number, pct=c.pct | decimalformat('0.#')) }}
@@ -43,7 +44,7 @@
             {%- endfor -%}
           </ul>
           {%- else %} {{ _('no proposals were on the voting list.') }}{%- endif -%}
-        {%- elif c.type == 'ultiem_open' -%}{{ _('Summary proposal %(statement)s: voting open until %(date)s', statement=quoted(c.statement), date=until | datetimeformat('d MMMM y HH:mm')) }}
+        {%- elif c.type == 'ultiem_open' -%}{{ _('Summary proposal %(statement)s: voting open until %(date)s', statement=quoted(c.statement), date=until | local | datetimeformat('d MMMM y HH:mm')) }}{% if until and not (in_mail | default(false)) %} {{ tz_after() }}{% endif %}
         {%- elif c.type == 'ultiem_uitslag' -%}
           {%- if c.pct is none -%}{{ _('Summary proposal %(statement)s: rejected, no valid votes', statement=quoted(c.statement)) }}
           {%- elif c.adopted -%}{{ _('Summary proposal %(statement)s: adopted with %(pct)s%% in favour', statement=quoted(c.statement), pct=c.pct | decimalformat('0.#')) }}

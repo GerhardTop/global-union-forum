@@ -347,8 +347,9 @@ def test_propose_and_support_only_in_facts_phase(app, db, make_user, phase, clos
     assert IssueProposalSupport.query.filter_by(proposal_id=proposal.id).count() == 0
 
     # Weergave: geen knoppen op het formulier, het detail en in de cockpit.
-    form = _req(_client(app, a), 'GET', f'/vraagstuk/{issue.id}/voorstellen/nieuw').get_data(as_text=True)
-    assert 'alleen in de feitenfase' in form and 'Voorstel indienen' not in form
+    # Step 1o6 (T13): the form is only there when proposing is possible; otherwise back to the issue.
+    form = _req(_client(app, a), 'GET', f'/vraagstuk/{issue.id}/voorstellen/nieuw')
+    assert form.status_code == 303 and form.headers['Location'].endswith(f'/vraagstuk/{issue.id}')
     detail = _req(_client(app, a), 'GET', f'/vraagstuk/{issue.id}/voorstel/{proposal.id}').get_data(as_text=True)
     assert '>Steunen<' not in detail
     cockpit = _req(_client(app, a), 'GET', f'/vraagstuk/{issue.id}').get_data(as_text=True)

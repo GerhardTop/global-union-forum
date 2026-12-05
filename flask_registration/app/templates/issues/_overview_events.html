@@ -28,7 +28,7 @@
   {% for issue, n_proposals, n_people in rows %}
   <li class="gu-threadlist__row">
     <div class="gu-threadlist__link gu-issuelist__card">
-      <span class="gu-threadlist__eyebrow">{% include 'issues/_kind.html' %}</span>
+      <span class="gu-threadlist__eyebrow">{% with in_link=true %}{% include 'issues/_kind.html' %}{% endwith %}</span>
       <a class="gu-threadlist__title gu-issuelist__titlelink" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>
       {% if issue.created_by %}<span class="gu-issuelist__by">{{ _('submitted by') }} {{ issue.created_by.public_name }}</span>{% endif %}
       <span class="gu-threadlist__meta gu-issuelist__meta">

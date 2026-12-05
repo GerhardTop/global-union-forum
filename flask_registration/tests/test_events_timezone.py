@@ -88,16 +88,19 @@ def test_the_label_lists_and_moderators_use_the_time_zone(app, make_user, on):
     organiser = make_user(organise=True)
     event = _event(organiser, timezone='America/New_York', event_day='2027-01-15', event_from='19:00')
     issue = _issue_in(event, organiser)
-    label = '15 jan 2027 19:00 (tijd in New York)'
+    # Step 1o6 (T12): the time with the globe, not the zone in words.
+    label = '15 jan 2027 19:00 <span class="gu-tz'
     # Step 1o2 (K9): the issue page has the bar, so above the title only "Event · <name>", without the day.
     assert label not in _page(_client(app, organiser), f'/vraagstuk/{issue.id}')
     events_page = _page(_client(app, organiser), '/events')
     assert '15 jan 2027, 19:00 tot 22:00 <span class="gu-tz">' in events_page   # step 1o3 (E-3)
     assert 'aria-label="Tijdzone: New York"' in events_page
-    assert label in _page(_client(app, make_user('moderator')), '/moderator/events')
+    moderators = _page(_client(app, make_user('moderator')), '/moderator/events')
+    assert label in moderators and 'aria-label="Tijdzone: New York"' in moderators and '(tijd in New York)' not in moderators
     event.shared_at = datetime.utcnow()
     _db.session.commit()
-    assert label in _page(_client(app), '/gesprekken?filter=event')
+    listed = _page(_client(app), '/gesprekken?filter=event')
+    assert label in listed and 'title="Tijd in New York"' in listed and '(tijd in New York)' not in listed
 
 
 def test_the_list_of_time_zones(app):

@@ -195,7 +195,7 @@
           </div>
           <p class="gu-user__measuretext">{{ _('The user cannot contribute or vote for a while, but stays a member.') }}</p>
           {% if user.is_suspended %}
-          <p class="gu-user__measuretext gu-user__dim">{{ _('Suspended now until') }} {{ (user.suspended_until|local).strftime('%d-%m-%Y %H:%M') }}. {{ _('A new suspension counts from now.') }}</p>
+          <p class="gu-user__measuretext gu-user__dim">{% from 'events/_tz.html' import tz_after with context %}{{ _('Suspended now until') }} {{ (user.suspended_until|local).strftime('%d-%m-%Y %H:%M') }} {{ tz_after() }}. {{ _('A new suspension counts from now.') }}</p>
           {% endif %}
           <form method="POST" action="{{ url_for('admin.gebruiker_schorsen', user_id=user.id) }}" data-suspend-form>
             {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}

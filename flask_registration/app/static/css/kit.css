@@ -2513,6 +2513,8 @@ select[size="0"]:not([multiple]) {
   z-index: 5; padding: 3px 8px; border-radius: 6px; background: var(--gu-fg-1); color: #fff; font-size: .75rem;
   font-weight: 500; white-space: nowrap; }
 .gu-tz__tip[hidden] { display: none; }
+/* Step 1o6 (T12): inside a link (a row of a list) the globe is a plain picture with the title. */
+.gu-tz--static { padding: 2px; color: var(--gu-fg-3); }
 
 
 /* Thread header */
@@ -2824,13 +2826,6 @@ select[size="0"]:not([multiple]) {
 .gu-forum__modbtn--close { color: #c0392b; border-color: #c0392b33; }
 .gu-forum__modbtn--close:hover { background: #fdf2f2; }
 
-.gu-composer--closed {
-  border-top-color: var(--gu-border);
-  color: var(--gu-fg-3);
-  font-size: 0.9375rem;
-  font-style: italic;
-}
-.gu-composer--closed p { margin: 0; }
 
 /* New thread form */
 .gu-forum__newform { margin-top: 8px; }
@@ -3759,10 +3754,6 @@ select[size="0"]:not([multiple]) {
 .gu-beheer__item svg { flex: 0 0 auto; color: #525c69; }
 .gu-beheer__item--danger, .gu-beheer__item--danger svg { color: #a3282c; }
 .gu-beheer__item--danger:hover, .gu-beheer__item--danger:focus-visible { background: #fcecec; color: #a3282c; }
-.gu-archived { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 14px;
-  padding: 10px 14px; background: #fff3e0; border: 1px solid #f0d9b0; border-radius: 10px; color: #8a5a12; }
-.gu-archived__text { margin: 0; font-size: 13.5px; line-height: 1.45; }
-.gu-archived__form { margin: 0; }
 @media (max-width: 560px) {
   .gu-beheer__menu { inset-inline-end: auto; inset-inline-start: 0; }
 }
@@ -3830,7 +3821,6 @@ select[size="0"]:not([multiple]) {
   .gu-eventdays--event .gu-eventdays__row > label:first-child { grid-column: 1 / -1; }
   .gu-eventdays__add { grid-column: 2; inline-size: 100%; }
 }
-.gu-cockpit__closednote { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--gu-bg-soft); font-size: 0.875rem; color: var(--gu-fg-1); }
 .gu-cockpit__event { margin-top: 10px; }
 .gu-cockpit__eventname { font-weight: 600; margin: 0 0 4px; }
 .gu-cockpit__eventdays { margin: 6px 0; padding-inline-start: 18px; }

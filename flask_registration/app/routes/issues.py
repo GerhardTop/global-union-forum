@@ -260,8 +260,7 @@ def show(issue_id):
                            following=lifecycle.is_following(issue, current_user),
                            can_add_fact=_can_add_fact(issue), open_now=issues.is_open_now(issue),
                            # Step 1o5 (T13): the state of the event, small after the maker under the title.
-                           event_state=(events.issue_state(issue.event) if issue.event_id is not None
-                                        and issue.event is not None and not issue.is_closed else None),
+                           cockpit_state=events.cockpit_state(issue),
                            return_to=issue.id, chart_views=chart_views,
                            my_reported_proposal_ids=my_reported_proposal_ids, **discussion)
 
@@ -478,6 +477,9 @@ def proposal_new(issue_id):
             from app import quality
             quality.schedule_judgement(fact.id)
         return redirect(url_for('issues.proposal', issue_id=issue.id, proposal_id=proposal.id))
+    if not ip.can_propose(issue, current_user):
+        # Step 1o6 (T13): no page and no message when proposing is not possible now.
+        return redirect(url_for('issues.show', issue_id=issue.id), code=303)
     errors, data = _pop_form_state(form_key)
     _preload_facts(issue)  # the facts to link, in the reader's language
     return render_template('issues/proposal_new.html', issue=issue, errors=errors, form_data=data,

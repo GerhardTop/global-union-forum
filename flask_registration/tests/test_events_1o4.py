@@ -64,7 +64,7 @@ def test_no_line_on_the_phases_under_the_phase_bar(app, make_user, on):
 
 # ── 2. The menu item for events is active on every page of the event ─────
 
-def test_the_menu_item_for_events_is_active_on_every_page_of_an_event(app, make_user, on):
+def test_the_menu_item_for_events_is_active_on_every_page_of_an_event(app, make_user, on, monkeypatch):
     organiser = make_user(organise=True)
     event = _event(organiser, name=f'Menu {_uid()}')
     issue = _issue_in(event, organiser)
@@ -84,6 +84,9 @@ def test_the_menu_item_for_events_is_active_on_every_page_of_an_event(app, make_
         'next phase': f'/events/{event.code}/volgende-fase',
         'delete event': f'/events/{event.code}/verwijderen',
     }
+    # Step 1o6: the new proposal form only while proposing is possible (the event is in January 2027).
+    from app import issue_proposals
+    monkeypatch.setattr(issue_proposals, 'can_propose', lambda *a, **k: True)
     for kind, path in pages.items():
         status, page = _get(client, path)
         assert status == 200, (kind, path, status)

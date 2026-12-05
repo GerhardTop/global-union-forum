@@ -95,7 +95,5 @@
     {% else %}
     <p class="gu-facts__note"><a href="{{ url_for('auth.login') }}">{{ _('Log in to add a fact.') }}</a></p>
     {% endif %}
-  {% else %}
-  <p class="gu-facts__note">{{ _('The facts phase is over; the facts are fixed.') }}</p>
   {% endif %}
 </section>

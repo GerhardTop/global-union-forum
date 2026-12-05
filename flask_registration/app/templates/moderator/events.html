@@ -8,6 +8,7 @@
   of issues, archived. Context: rows.
 #}
 {% block content_outer %}{% block content %}
+{% from 'events/_tz.html' import tz_icon with context %}
 {% from '_mt.html' import mt_inline with context %}
 <div class="gu-mod" lang="{{ lang }}">
   <div class="gu-mod__wrap gu-events">
@@ -38,7 +39,7 @@
           <tr>
             <td><a href="{{ url_for('events.page', code=ev.code) }}">{{ mt_inline(ev, 'name') }}</a></td>
             <td>{% if ev.created_by %}<a href="{{ url_for('admin.gebruiker', user_id=ev.created_by.id) }}">{{ ev.created_by.handle }}</a>{% else %}{{ _('by a deleted account') }}{% endif %}</td>
-            <td>{% if first %}{{ event_when_short(ev) }}{% endif %}</td>
+            <td>{% if first %}{{ event_when_short(ev) }} {{ tz_icon(event_city(ev)) }}{% endif %}</td>
             <td>{{ _('Yes') if ev.shared_at else _('No') }}</td>
             <td>{{ n_issues }}</td>
             <td>{{ _('Yes') if ev.archived_at else _('No') }}</td>

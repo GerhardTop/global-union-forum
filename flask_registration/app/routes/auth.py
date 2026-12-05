@@ -489,7 +489,7 @@ def verify_resend_onbevestigd():
     if xhr:
         return jsonify({'ok': True})
     # TRANSLATORS: message at the top of the login page after the confirmation email was sent again.
-    flash(gettext('Confirmation email resent (check your inbox).'), 'success')
+    flash(gettext('Confirmation email resent.'), 'success')
     return redirect(url_for('auth.login'), code=303)
 
 
