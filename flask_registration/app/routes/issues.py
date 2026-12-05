@@ -52,11 +52,7 @@ FOLLOWUP_MAX = 5000
 @issues_bp.context_processor
 def _inject_phase_labels():
     # Per request, so in the reader's language; the keys stay the phase codes.
-    return {'phase_labels': {'feiten': gettext('Making proposals'),
-                             'bijstellen': gettext('Adjust the proposals'),
-                             'stemmen': gettext('Voting'),
-                             'samenvatten': gettext('Summary proposal'),
-                             'vervolg': gettext('Follow-up')},
+    return {'phase_labels': {code: lifecycle.phase_name(code) for code in lifecycle.PHASE_LABELS},
             'ip_status': ip.status,
             'ip_can_support': lambda p, n, supported: ip.can_support(p, current_user, n, supported)}
 
@@ -169,6 +165,8 @@ def new():
             return redirect(url_for('events.page', code=form_event.code), code=303)
         if form_event is None or not events.can_add_issue(form_event, current_user):
             abort(404)
+        if not events.is_shared(form_event):
+            events.mark_event_context(form_event)   # step 1o4: the menu item for events is active here
     back_args = {'event': form_event.code} if form_event is not None else {}
     if request.method == 'POST':
         _require_csrf()
@@ -258,7 +256,6 @@ def show(issue_id):
                            # Events step 1j (K19): no phase buttons for an issue of an event.
                            can_reopen=(lifecycle.can_reopen(issue, current_user) and lifecycle.is_initiator(issue, current_user)
                                        and not lifecycle.in_event(issue)),
-                           phases_with_event=lifecycle.in_event(issue),
                            can_add_followup=lifecycle.can_add_followup(issue, current_user),
                            following=lifecycle.is_following(issue, current_user),
                            can_add_fact=_can_add_fact(issue), open_now=issues.is_open_now(issue),

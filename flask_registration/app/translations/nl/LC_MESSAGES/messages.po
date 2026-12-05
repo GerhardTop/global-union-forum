@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-05 15:22+0100\n"
+"POT-Creation-Date: 2026-12-05 15:59+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -22,11 +22,11 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Log in om deze pagina te bekijken."
 
-#: app/__init__.py:937
+#: app/__init__.py:941
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Te veel pogingen. Probeer het over een minuut opnieuw."
 
-#: app/__init__.py:970
+#: app/__init__.py:974
 msgid "Your session has expired. Please log in again."
 msgstr "Je sessie is verlopen. Log opnieuw in."
 
@@ -81,7 +81,7 @@ msgstr "%(place)s en online"
 
 #: app/events.py:751 app/templates/events/form.html:70
 #: app/templates/issues/_kind.html:26 app/templates/issues/index.html:40
-#: app/templates/issues/new.html:64 app/templates/moderator/beheer.html:30
+#: app/templates/issues/new.html:64 app/templates/moderator/beheer.html:29
 #: app/templates/moderator/dashboard.html:464
 msgid "Online"
 msgstr "Online"
@@ -452,6 +452,51 @@ msgstr "Wachtwoord: 8 tot 72 tekens, met minstens een hoofdletter, een cijfer en
 msgid "Passwords do not match."
 msgstr "Wachtwoorden komen niet overeen."
 
+#: app/issue_lifecycle.py:52 app/templates/issues/_steps.html:12
+#: app/templates/issues/new.html:105
+msgid "Making proposals"
+msgstr "Voorstellen maken"
+
+#: app/issue_lifecycle.py:53 app/templates/issues/new.html:105
+msgid "Adjust the proposals"
+msgstr "Voorstellen aanpassen"
+
+#: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62
+#: app/templates/admin/proposal_limits.html:6
+#: app/templates/forum/_proposal_steps.html:11
+#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:120
+#: app/templates/issues/_steps.html:14 app/templates/issues/new.html:106
+msgid "Voting"
+msgstr "Stemmen"
+
+# Herontwerp stap 6: stemmen, uitslag en het samenvattende voorstel
+#: app/issue_lifecycle.py:55 app/templates/issues/_ip_final.html:8
+#: app/templates/issues/_ip_final.html:15
+#: app/templates/issues/_ip_final.html:25
+#: app/templates/issues/_proposals_big.html:43
+#: app/templates/issues/_steps.html:15 app/templates/issues/proposal.html:45
+#: app/templates/moderator/beheer.html:98
+msgid "Summary proposal"
+msgstr "Samenvattend voorstel"
+
+#: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63
+#: app/templates/forum/_proposal_steps.html:12
+#: app/templates/forum/thread.html:120 app/templates/issues/_steps.html:16
+msgid "Follow-up"
+msgstr "Vervolg"
+
+#: app/issue_lifecycle.py:60 app/templates/admin/proposal_limits.html:6
+#: app/templates/forum/_proposal_steps.html:9
+#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:120
+msgid "Facts and discussion"
+msgstr "Feiten en discussie"
+
+#: app/issue_lifecycle.py:61 app/templates/admin/proposal_limits.html:6
+#: app/templates/forum/_proposal_steps.html:10
+#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:120
+msgid "Revise the proposal"
+msgstr "Voorstel bijstellen"
+
 #. TRANSLATORS: shown instead of the author's name when the account no longer
 #. exists (deleted by the person or by moderation). Neutral: it does not say
 #. who deleted it.
@@ -459,7 +504,7 @@ msgstr "Wachtwoorden komen niet overeen."
 msgid "Former account"
 msgstr "Voormalig account"
 
-#: app/models.py:278
+#: app/models.py:278 app/templates/forum/thread.html:33
 msgid "Forum · conversation"
 msgstr "Forum · gesprek"
 
@@ -468,8 +513,8 @@ msgid "Forum · proposal"
 msgstr "Forum · voorstel"
 
 # Herontwerp stap 1: vraagstukken (Issue)
-#: app/models.py:280 app/templates/issues/proposal_new.html:16
-#: app/templates/issues/show.html:110
+#: app/models.py:280 app/templates/forum/thread.html:33
+#: app/templates/issues/proposal_new.html:16 app/templates/issues/show.html:105
 #: app/templates/moderator/melding_beoordelen.html:65
 msgid "Issue"
 msgstr "Vraagstuk"
@@ -525,7 +570,7 @@ msgstr "De uitslag van een vraagstuk dat je volgt"
 msgid "Your fact is challenged or resolved"
 msgstr "Je feit wordt betwist of afgehandeld"
 
-#: app/notifications.py:52 app/notifications.py:617
+#: app/notifications.py:52 app/notifications.py:620
 msgid "News about an event you take part in"
 msgstr "Nieuws over een event waaraan je meedoet"
 
@@ -547,253 +592,228 @@ msgstr "Senior moderators"
 msgid "A challenged fact"
 msgstr "Een betwist feit"
 
-#: app/notifications.py:343
+#: app/notifications.py:346
 msgid "Someone replied to your contribution."
 msgstr "Er is op je bijdrage gereageerd."
 
-#: app/notifications.py:344
+#: app/notifications.py:347
 msgid "Your fact is being challenged."
 msgstr "Je feit wordt betwist."
 
-#: app/notifications.py:345
+#: app/notifications.py:348
 msgid "Your challenged fact has been resolved."
 msgstr "Je betwiste feit is afgehandeld."
 
-#: app/notifications.py:346
+#: app/notifications.py:349
 msgid "A new report to handle."
 msgstr "Er is een nieuwe melding om te behandelen."
 
-#: app/notifications.py:347
+#: app/notifications.py:350
 msgid "A new objection to a decision."
 msgstr "Er is een nieuw bezwaar tegen een beslissing."
 
-#: app/notifications.py:348
+#: app/notifications.py:351
 msgid "A fact is being challenged."
 msgstr "Een feit wordt betwist."
 
-#: app/notifications.py:368
+#: app/notifications.py:371
 msgid "New notification."
 msgstr "Nieuwe melding."
 
-#: app/notifications.py:518
-msgctxt "notification phase"
-msgid "Facts"
-msgstr "Feiten"
-
-#: app/notifications.py:519
-msgctxt "notification phase"
-msgid "Adjusting"
-msgstr "Bijstellen"
-
-#: app/notifications.py:520
-msgctxt "notification phase"
-msgid "Voting"
-msgstr "Stemmen"
-
-#: app/notifications.py:521
-msgctxt "notification phase"
-msgid "Summarising"
-msgstr "Samenvatten"
-
-#: app/notifications.py:522
-msgctxt "notification phase"
-msgid "Follow-up"
-msgstr "Vervolg"
-
-#: app/notifications.py:549
+#: app/notifications.py:552
 msgctxt "notification subject"
 msgid "an issue"
 msgstr "een vraagstuk"
 
-#: app/notifications.py:551
+#: app/notifications.py:554
 msgctxt "notification subject"
 msgid "a proposal"
 msgstr "een voorstel"
 
-#: app/notifications.py:556
+#: app/notifications.py:559
 #, python-format
 msgid "Your proposal on %(title)s has enough support and is on the voting list."
 msgstr "Je voorstel bij %(title)s heeft genoeg steun en staat op de stemlijst."
 
-#: app/notifications.py:559
+#: app/notifications.py:562
 #, python-format
 msgid "The final vote on %(title)s has started."
 msgstr "De eindstemming over %(title)s is begonnen."
 
-#: app/notifications.py:561
+#: app/notifications.py:564
 #, python-format
 msgid "The final vote on %(title)s has concluded."
 msgstr "De eindstemming over %(title)s is afgerond."
 
-#: app/notifications.py:563
+#: app/notifications.py:566
 #, python-format
 msgid "Voting on %(title)s closes within 24 hours."
 msgstr "De stemming over %(title)s sluit binnen 24 uur."
 
-#: app/notifications.py:565
+#: app/notifications.py:568
 #, python-format
 msgid "The outcome of %(title)s is in."
 msgstr "De uitslag van %(title)s is bekend."
 
-#: app/notifications.py:569
+#: app/notifications.py:572
 #, python-format
 msgid "A new voting round on your proposal %(title)s has opened."
 msgstr "Er is een nieuwe stemronde over je voorstel %(title)s."
 
-#: app/notifications.py:570
+#: app/notifications.py:573
 #, python-format
 msgid "A new voting round on your issue %(title)s has opened."
 msgstr "Er is een nieuwe stemronde over je vraagstuk %(title)s."
 
-#: app/notifications.py:571
+#: app/notifications.py:574
 #, python-format
 msgid "A new voting round on %(title)s has opened."
 msgstr "Er is een nieuwe stemronde over %(title)s."
 
-#: app/notifications.py:576
+#: app/notifications.py:579
 #, python-format
 msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
 msgstr "Je voorstel %(title)s gaat een fase verder: %(phase)s."
 
-#: app/notifications.py:577
+#: app/notifications.py:580
 #, python-format
 msgid "Your issue %(title)s moves on to the next phase: %(phase)s."
 msgstr "Je vraagstuk %(title)s gaat een fase verder: %(phase)s."
 
-#: app/notifications.py:578
+#: app/notifications.py:581
 #, python-format
 msgid "%(title)s has moved to a new phase: %(phase)s."
 msgstr "%(title)s is in een nieuwe fase: %(phase)s."
 
 #. TRANSLATORS: in a notification, when the event no longer exists: "an event"
 #. instead of its name.
-#: app/notifications.py:591
+#: app/notifications.py:594
 msgctxt "notification subject"
 msgid "an event"
 msgstr "een event"
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event, %(title)s the new issue, both in quotes.
-#: app/notifications.py:598
+#: app/notifications.py:601
 #, python-format
 msgid "A new issue in the event %(name)s: %(title)s."
 msgstr "Een nieuw vraagstuk bij het event %(name)s: %(title)s."
 
 #. TRANSLATORS: notification to a participant of an event when the new issue is
 #. gone again.
-#: app/notifications.py:601
+#: app/notifications.py:604
 #, python-format
 msgid "A new issue was added to the event %(name)s."
 msgstr "Er is een vraagstuk bijgekomen bij het event %(name)s."
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event in quotes, %(phase)s the name of the phase.
-#: app/notifications.py:605
+#: app/notifications.py:608
 #, python-format
 msgid "All issues of the event %(name)s have moved to a new phase: %(phase)s."
 msgstr "Alle vraagstukken van het event %(name)s zijn naar een nieuwe fase gegaan: %(phase)s."
 
-#: app/notifications.py:612
+#: app/notifications.py:615
 msgctxt "email subject"
 msgid "A reply to your contribution"
 msgstr "Er is op je bijdrage gereageerd"
 
-#: app/notifications.py:613
+#: app/notifications.py:616
 msgid "News about your proposal"
 msgstr "Nieuws over je voorstel"
 
-#: app/notifications.py:614
+#: app/notifications.py:617
 msgid "News about an issue you follow"
 msgstr "Nieuws over een vraagstuk dat je volgt"
 
-#: app/notifications.py:615
+#: app/notifications.py:618
 msgctxt "email subject"
 msgid "The outcome of an issue you follow"
 msgstr "De uitslag van een vraagstuk dat je volgt"
 
-#: app/notifications.py:616
+#: app/notifications.py:619
 msgid "News about your fact"
 msgstr "Nieuws over je feit"
 
-#: app/notifications.py:618
+#: app/notifications.py:621
 msgctxt "email subject"
 msgid "A new report to handle"
 msgstr "Een nieuwe melding om te behandelen"
 
-#: app/notifications.py:619
+#: app/notifications.py:622
 msgctxt "email subject"
 msgid "A new objection to a decision"
 msgstr "Een nieuw bezwaar tegen een beslissing"
 
-#: app/notifications.py:620
+#: app/notifications.py:623
 msgid "A fact is being challenged"
 msgstr "Een feit wordt betwist"
 
-#: app/notifications.py:667
+#: app/notifications.py:670
 msgid "You have received a warning"
 msgstr "Je hebt een waarschuwing gekregen"
 
-#: app/notifications.py:668
+#: app/notifications.py:671
 msgid "You have been suspended"
 msgstr "Je bent geschorst"
 
 #. TRANSLATORS: email subject: a moderator allowed your request to organise
 #. events.
-#: app/notifications.py:670
+#: app/notifications.py:673
 msgid "You may organise events"
 msgstr "Je mag events organiseren"
 
 #. TRANSLATORS: email subject: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:672
+#: app/notifications.py:675
 msgid "Your request to organise events"
 msgstr "Je verzoek om events te organiseren"
 
-#: app/notifications.py:675
+#: app/notifications.py:678
 msgid "This warning is about the forum rules."
 msgstr "Deze waarschuwing gaat over de spelregels van het forum."
 
-#: app/notifications.py:676
+#: app/notifications.py:679
 msgid "Until then you can still read, but not contribute or vote."
 msgstr "Tot dan kun je blijven lezen, maar niet bijdragen of stemmen."
 
 #. TRANSLATORS: email, under the line that you may organise events now.
-#: app/notifications.py:678
+#: app/notifications.py:681
 msgid "You can make a new event on the page Events."
 msgstr "Je kunt een nieuw event maken op de pagina Events."
 
-#: app/notifications.py:716
+#: app/notifications.py:719
 msgid "A moderator has sent you a warning."
 msgstr "Een moderator heeft je een waarschuwing gestuurd."
 
-#: app/notifications.py:717
+#: app/notifications.py:720
 #, python-format
 msgid "A moderator has sent you a warning: “%(message)s”"
 msgstr "Een moderator heeft je een waarschuwing gestuurd: “%(message)s”"
 
-#: app/notifications.py:720
+#: app/notifications.py:723
 msgid "You have been suspended."
 msgstr "Je bent geschorst."
 
-#: app/notifications.py:721 app/notifications.py:733
+#: app/notifications.py:724 app/notifications.py:736
 #, python-format
 msgid "Reason: %(reason)s"
 msgstr "Reden: %(reason)s"
 
-#: app/notifications.py:722
+#: app/notifications.py:725
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "Je bent geschorst tot %(until)s."
 
 #. TRANSLATORS: notification: a moderator allowed your request; "Events" is the
 #. page /events.
-#: app/notifications.py:728
+#: app/notifications.py:731
 msgid "Your request has been allowed: you may organise events now."
 msgstr "Je verzoek is toegestaan: je mag nu events organiseren."
 
 #. TRANSLATORS: notification: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:731
+#: app/notifications.py:734
 msgid "Your request to organise events has been rejected."
 msgstr "Je verzoek om events te organiseren is afgewezen."
 
@@ -984,62 +1004,26 @@ msgstr "Moderator"
 msgid "Senior"
 msgstr "Senior"
 
-#: app/utils.py:227
+#: app/utils.py:226
 msgid "Global Union Forum: confirm your email"
 msgstr "Global Union Forum: bevestig je e-mailadres"
 
-#: app/routes/auth.py:51 app/utils.py:229
+#: app/routes/auth.py:51 app/utils.py:228
 #, python-format
 msgid "Hi %(name)s,"
 msgstr "Hoi %(name)s,"
 
-#: app/utils.py:230
+#: app/utils.py:229
 msgid "Please confirm your email address by clicking the link below:"
 msgstr "Bevestig je e-mailadres via de onderstaande link:"
 
-#: app/utils.py:231
+#: app/utils.py:230
 msgid "This link expires in 24 hours."
 msgstr "Deze link verloopt na 24 uur."
 
-#: app/utils.py:232
+#: app/utils.py:231
 msgid "If you did not create an account, you can ignore this email."
 msgstr "Als je geen account hebt aangemaakt, kun je deze e-mail negeren."
-
-#: app/routes/admin.py:103 app/templates/admin/proposal_limits.html:6
-#: app/templates/forum/_proposal_steps.html:9
-#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:115
-msgid "Facts and discussion"
-msgstr "Feiten en discussie"
-
-#: app/routes/admin.py:103 app/templates/admin/proposal_limits.html:6
-#: app/templates/forum/_proposal_steps.html:10
-#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:115
-msgid "Revise the proposal"
-msgstr "Voorstel bijstellen"
-
-#: app/routes/admin.py:104 app/routes/issues.py:57
-#: app/templates/admin/proposal_limits.html:6
-#: app/templates/forum/_proposal_steps.html:11
-#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:115
-#: app/templates/issues/_steps.html:14
-msgid "Voting"
-msgstr "Stemmen"
-
-# Herontwerp stap 6: stemmen, uitslag en het samenvattende voorstel
-#: app/routes/admin.py:104 app/routes/issues.py:58
-#: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
-#: app/templates/issues/_ip_final.html:25
-#: app/templates/issues/_proposals_big.html:43
-#: app/templates/issues/_steps.html:15 app/templates/issues/proposal.html:45
-#: app/templates/moderator/beheer.html:99
-msgid "Summary proposal"
-msgstr "Samenvattend voorstel"
-
-#: app/routes/admin.py:105 app/routes/issues.py:59
-#: app/templates/forum/_proposal_steps.html:12
-#: app/templates/forum/thread.html:115 app/templates/issues/_steps.html:16
-msgid "Follow-up"
-msgstr "Vervolg"
 
 #: app/routes/admin.py:361
 msgctxt "month"
@@ -1154,10 +1138,10 @@ msgstr "Vraagstukken"
 
 #: app/routes/admin.py:751 app/templates/issues/proposal.html:58
 #: app/templates/issues/proposal.html:316
-#: app/templates/issues/proposal.html:318 app/templates/issues/show.html:113
-#: app/templates/issues/show.html:164 app/templates/issues/show.html:166
-#: app/templates/issues/show.html:167 app/templates/issues/show.html:206
-#: app/templates/moderator/beheer.html:79
+#: app/templates/issues/proposal.html:318 app/templates/issues/show.html:108
+#: app/templates/issues/show.html:159 app/templates/issues/show.html:161
+#: app/templates/issues/show.html:162 app/templates/issues/show.html:201
+#: app/templates/moderator/beheer.html:78
 msgid "Proposals"
 msgstr "Voorstellen"
 
@@ -1181,7 +1165,7 @@ msgstr "Feiten"
 #: app/routes/admin.py:756 app/templates/_header.html:19
 #: app/templates/_header.html:75 app/templates/events/form.html:30
 #: app/templates/events/index.html:3 app/templates/events/index.html:23
-#: app/templates/events/notice.html:21 app/templates/events/stop.html:14
+#: app/templates/events/notice.html:20 app/templates/events/stop.html:14
 #: app/templates/moderator/dashboard.html:413
 msgid "Events"
 msgstr "Events"
@@ -1254,23 +1238,25 @@ msgstr "Deze verificatielink is verlopen. Vraag een nieuwe aan."
 msgid "Invalid verification link."
 msgstr "Ongeldige verificatielink."
 
-#: app/routes/auth.py:434 app/templates/index.html:84
-msgid "Email address confirmed!"
-msgstr "E-mailadres bevestigd!"
+#. TRANSLATORS: message at the top of the page after clicking the confirmation
+#. link in the email.
+#: app/routes/auth.py:434
+msgid "Email address confirmed. You are now logged in."
+msgstr "E-mailadres bevestigd. Je bent nu ingelogd."
 
-#: app/routes/auth.py:455
+#: app/routes/auth.py:453
 msgid "Verification email resent: check your inbox."
 msgstr "Verificatiemail opnieuw verzonden: check je inbox."
 
-#: app/routes/auth.py:499
+#: app/routes/auth.py:497
 msgid "Admin accounts cannot be deleted."
 msgstr "Adminaccounts kunnen niet worden verwijderd."
 
-#: app/routes/auth.py:515
+#: app/routes/auth.py:513
 msgid "An error occurred. Please try again."
 msgstr "Er is een fout opgetreden. Probeer het opnieuw."
 
-#: app/routes/auth.py:525
+#: app/routes/auth.py:523
 msgid "Your account has been deleted."
 msgstr "Je account is verwijderd."
 
@@ -1286,7 +1272,7 @@ msgid "This link no longer works. Ask the organiser for the new link."
 msgstr "Deze link werkt niet meer. Vraag de organisator om de nieuwe link."
 
 #. TRANSLATORS: after typing an event code that does not exist.
-#: app/routes/events.py:285
+#: app/routes/events.py:286
 msgid "We do not know this event code. Check the code or ask the organiser."
 msgstr "Deze eventcode kennen we niet. Controleer de code of vraag de organisator."
 
@@ -1329,11 +1315,11 @@ msgid "edited %(when)s"
 msgstr "bewerkt %(when)s"
 
 # Polijststap P7: volledige pagina vanuit de grote weergave
-#: app/routes/forum.py:1582 app/routes/issues.py:420
+#: app/routes/forum.py:1582 app/routes/issues.py:417
 msgid "Give a reason for your report."
 msgstr "Geef een reden voor je melding."
 
-#: app/routes/forum.py:1591 app/routes/issues.py:426
+#: app/routes/forum.py:1591 app/routes/issues.py:423
 msgid "Thanks, your report has been sent to a moderator."
 msgstr "Bedankt, je melding is doorgegeven aan een moderator."
 
@@ -1349,50 +1335,42 @@ msgstr "Je hebt dit feit al betwist; een moderator kijkt ernaar."
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Dank je. Een moderator kijkt naar je bezwaar; het feit blijft zolang zichtbaar."
 
-#: app/routes/issues.py:55 app/templates/issues/_steps.html:12
-msgid "Making proposals"
-msgstr "Voorstellen maken"
-
-#: app/routes/issues.py:56
-msgid "Adjust the proposals"
-msgstr "Voorstellen aanpassen"
-
 #. TRANSLATORS: message on the event page after trying to add an issue to an
 #. event that has ended.
-#: app/routes/issues.py:168
+#: app/routes/issues.py:164
 msgid "This event has ended. You can no longer add new issues."
 msgstr "Dit event is afgelopen. Je kunt geen nieuwe vraagstukken meer toevoegen."
 
-#: app/routes/issues.py:673
+#: app/routes/issues.py:670
 msgid "You already support this proposal."
 msgstr "Je steunt dit voorstel al."
 
-#: app/routes/issues.py:734
+#: app/routes/issues.py:731
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Kies minstens één feit dat nog niet gekoppeld is."
 
-#: app/routes/issues.py:885 app/routes/issues.py:905
+#: app/routes/issues.py:882 app/routes/issues.py:902
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "De tekst kan hooguit %(n)s tekens zijn."
 
-#: app/routes/issues.py:937
+#: app/routes/issues.py:934
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Vink het vakje aan om te bevestigen dat je het vraagstuk opnieuw wilt openstellen."
 
-#: app/routes/issues.py:995
+#: app/routes/issues.py:992
 msgid "Type the exact title to confirm."
 msgstr "Typ de titel precies over om te bevestigen."
 
-#: app/routes/issues.py:1001
+#: app/routes/issues.py:998
 msgid "The issue has been deleted."
 msgstr "Het vraagstuk is verwijderd."
 
-#: app/routes/issues.py:1023
+#: app/routes/issues.py:1020
 msgid "Type the exact text to confirm."
 msgstr "Typ de tekst precies over om te bevestigen."
 
-#: app/routes/issues.py:1030
+#: app/routes/issues.py:1027
 msgid "The proposal has been deleted."
 msgstr "Het voorstel is verwijderd."
 
@@ -1432,7 +1410,7 @@ msgstr "n.v.t."
 msgid "separate status"
 msgstr "aparte status"
 
-#: app/routes/main.py:220
+#: app/routes/main.py:219
 msgid "Thank you! You can now join the conversation."
 msgstr "Bedankt! Je kunt nu meedoen aan het gesprek."
 
@@ -1446,11 +1424,11 @@ msgstr "Wachtwoord succesvol gewijzigd."
 
 #. TRANSLATORS: one row in the list of notifications that opens the latest
 #. summary.
-#: app/routes/profile.py:241
+#: app/routes/profile.py:260
 msgid "Your weekly summary."
 msgstr "Je wekelijkse samenvatting."
 
-#: app/routes/profile.py:241
+#: app/routes/profile.py:260
 msgid "Your daily summary."
 msgstr "Je dagelijkse samenvatting."
 
@@ -1495,6 +1473,10 @@ msgstr "Bedankt voor je feedback!"
 #: app/routes/social.py:183
 msgid "Please fill in all fields."
 msgstr "Vul alle velden in."
+
+#: app/routes/social.py:255 app/routes/social.py:336
+msgid "Check your inbox for a confirmation link."
+msgstr "Check je inbox voor een bevestigingslink."
 
 #: app/templates/404.html:2
 msgid "Page not found"
@@ -1592,7 +1574,7 @@ msgid "Participate"
 msgstr "Meedoen"
 
 #: app/templates/_footer.html:24 app/templates/about.html:105
-#: app/templates/index.html:38 app/templates/index.html:197
+#: app/templates/index.html:38 app/templates/index.html:161
 #: app/templates/manifest.html:344 app/templates/spelregels.html:26
 msgid "Join the thinking"
 msgstr "Denk mee"
@@ -1635,7 +1617,7 @@ msgid "Navigation"
 msgstr "Navigatie"
 
 # Polijstronde P1: Denk mee, overzicht, kruimelpad, termen
-#: app/templates/_header.html:16 app/templates/events/notice.html:24
+#: app/templates/_header.html:16 app/templates/events/notice.html:23
 #: app/templates/issues/index.html:2 app/templates/issues/index.html:18
 #: app/templates/issues/new.html:32 app/templates/issues/show.html:27
 msgid "Have your say"
@@ -1645,12 +1627,11 @@ msgstr "Denk mee"
 #. the page Events.
 #. hint under the choice Event in the issue form (events step 1j).
 #: app/templates/_header.html:19 app/templates/events/notice.html:2
-#: app/templates/events/notice.html:14 app/templates/forum/new_thread.html:62
-#: app/templates/forum/thread.html:57 app/templates/issues/_kind.html:20
-#: app/templates/issues/_kind.html:24 app/templates/issues/index.html:40
-#: app/templates/issues/new.html:70 app/templates/issues/new.html:72
-#: app/templates/issues/new.html:127 app/templates/issues/new.html:147
-#: app/templates/moderator/beheer.html:30
+#: app/templates/forum/new_thread.html:62 app/templates/forum/thread.html:62
+#: app/templates/issues/_kind.html:20 app/templates/issues/_kind.html:24
+#: app/templates/issues/index.html:40 app/templates/issues/new.html:70
+#: app/templates/issues/new.html:72 app/templates/issues/new.html:128
+#: app/templates/issues/new.html:148 app/templates/moderator/beheer.html:29
 #: app/templates/moderator/dashboard.html:464
 #: app/templates/moderator/melding_beoordelen.html:50
 msgid "Event"
@@ -1670,11 +1651,12 @@ msgstr[1] "Meldingen, %(num)d nieuw"
 
 #: app/templates/_header.html:61 app/templates/meldingen.html:13
 #: app/templates/meldingen.html:18 app/templates/meldingen_samenvatting.html:12
-#: app/templates/notificaties.html:17 app/templates/profile.html:196
+#: app/templates/notificaties.html:17 app/templates/notificaties.html:18
+#: app/templates/profile.html:196
 msgid "Notifications"
 msgstr "Meldingen"
 
-#: app/templates/_header.html:74 app/templates/notificaties.html:16
+#: app/templates/_header.html:74
 msgid "Profile"
 msgstr "Profiel"
 
@@ -1692,8 +1674,8 @@ msgid "Log out"
 msgstr "Uitloggen"
 
 #: app/templates/_header.html:88 app/templates/events/page.html:81
-#: app/templates/login.html:2 app/templates/login.html:13
-#: app/templates/login.html:65 app/templates/success.html:11
+#: app/templates/login.html:2 app/templates/login.html:61
+#: app/templates/login.html:113 app/templates/success.html:11
 msgid "Log in"
 msgstr "Inloggen"
 
@@ -1771,8 +1753,8 @@ msgstr "Eén account per persoon"
 msgid "Everyone speaks with one voice. More than one account per person is not allowed, not even under another username."
 msgstr "Iedereen spreekt met één stem. Meerdere accounts per persoon zijn niet toegestaan, ook niet onder een andere gebruikersnaam."
 
-#: app/templates/_rules_list.html:43 app/templates/forum/_proposal_vote.html:58
-#: app/templates/issues/_ip_vote.html:98
+#: app/templates/_rules_list.html:43 app/templates/forum/_proposal_vote.html:56
+#: app/templates/issues/_ip_vote.html:96
 msgid "Quality guidelines"
 msgstr "Kwaliteitsrichtlijnen"
 
@@ -1894,37 +1876,37 @@ msgstr "Content vrij beschikbaar voor iedereen."
 msgid "Skip to the content"
 msgstr "Naar de inhoud"
 
-#: app/templates/base.html:41 app/templates/index.html:72
-#: app/templates/index.html:235 app/templates/index.html:291
-#: app/templates/issues/_facts_big.html:31 app/templates/login.html:104
+#: app/templates/base.html:41 app/templates/index.html:199
+#: app/templates/index.html:255 app/templates/issues/_facts_big.html:31
+#: app/templates/login.html:20
 msgid "Close"
 msgstr "Sluiten"
 
-#: app/templates/base.html:80
+#: app/templates/base.html:51
 msgid "Confirm your email address (check your inbox)."
 msgstr "Bevestig je e-mailadres (check je inbox)."
 
-#: app/templates/base.html:83
+#: app/templates/base.html:54
 msgid "Resend"
 msgstr "Stuur opnieuw"
 
-#: app/templates/base.html:91
+#: app/templates/base.html:62
 msgid "You are suspended until"
 msgstr "Je bent geschorst tot"
 
-#: app/templates/base.html:92
+#: app/templates/base.html:63
 msgid "You can read, but not contribute or vote."
 msgstr "Je kunt lezen, maar niet bijdragen of stemmen."
 
-#: app/templates/base.html:101
+#: app/templates/base.html:72
 msgid "Congratulations! Based on your quality contributions you now have the status"
 msgstr "Gefeliciteerd! Op basis van je kwaliteitsbijdragen heb je nu de status"
 
-#: app/templates/base.html:102
+#: app/templates/base.html:73
 msgid ", with the right to vote"
 msgstr ", met stemrecht"
 
-#: app/templates/base.html:107
+#: app/templates/base.html:78
 msgid "Dismiss"
 msgstr "Sluiten"
 
@@ -1980,127 +1962,115 @@ msgstr "Mark Carney, premier van Canada, World Economic Forum, Davos, januari 20
 msgid "A global movement"
 msgstr "Een wereldwijde beweging"
 
-#: app/templates/index.html:76
-msgid "Almost there!"
-msgstr "Bijna klaar!"
-
-#: app/templates/index.html:79
-msgid "Check your inbox for a confirmation link."
-msgstr "Check je inbox voor een bevestigingslink."
-
-#: app/templates/index.html:87
-msgid "You are now logged in."
-msgstr "Je bent nu ingelogd."
-
-#: app/templates/index.html:110
+#: app/templates/index.html:74
 msgid "The idea, in four pieces"
 msgstr "Het idee, in vier stukken"
 
-#: app/templates/index.html:111
+#: app/templates/index.html:75
 msgid "Not by coercion,"
 msgstr "Niet uit dwang,"
 
-#: app/templates/index.html:111
+#: app/templates/index.html:75
 msgid "but by attraction."
 msgstr "maar uit aantrekkingskracht."
 
-#: app/templates/index.html:113
+#: app/templates/index.html:77
 msgid "Those who participate gain perspective and prosperity. Those who stay out feel pressure from below. The same mechanism that pulled Eastern Europe out of dictatorships, but applied worldwide."
 msgstr "Wie meedoet, wint perspectief en welvaart. Wie buiten blijft, voelt de druk van onderaf. Hetzelfde mechanisme dat Oost-Europa uit dictaturen heeft getrokken, maar dan toegepast op de wereld."
 
-#: app/templates/index.html:123
+#: app/templates/index.html:87
 msgid "Act on behaviour"
 msgstr "Handelen op gedrag"
 
-#: app/templates/index.html:125
+#: app/templates/index.html:89
 #, python-format
 msgid "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
 msgstr "Eén tarievensysteem per land op basis van waarden die wij delen: voor vrijheid, corruptiebestrijding, internationale rechtsorde, mensenrechten en duurzaamheid. Voldoe je volledig? %(rate)s invoerrechten. Pleeg je agressie? Uitgesloten."
 
-#: app/templates/index.html:134
+#: app/templates/index.html:98
 msgid "Peaceful, but not naive"
 msgstr "Een vreedzame geopolitieke macht"
 
-#: app/templates/index.html:136
+#: app/templates/index.html:100
 msgid "No war, but strategic independence. The GU invests heavily in raw materials, energy, defence and its own AI capabilities. If regimes misbehave, we support the opposition."
 msgstr "Geen oorlog, wel strategische onafhankelijkheid. De GU investeert fors in grondstoffen, energie, defensie en eigen AI-capaciteit. Als regimes zich misdragen steunen wij de oppositie."
 
-#: app/templates/index.html:145
+#: app/templates/index.html:109
 msgid "Free information"
 msgstr "Vrije informatie"
 
-#: app/templates/index.html:147
+#: app/templates/index.html:111
 msgid "Independent journalism in local languages, following the BBC model. Protected technology that frees people from state-controlled internet. Freedom begins with knowledge."
 msgstr "Onafhankelijke journalistiek in lokale talen, naar het model van de BBC. Beschermde technologie die mensen losmaakt van staatsgecontroleerd internet. Vrijheid begint bij weten."
 
 #. manifest, tekst 22
-#: app/templates/index.html:156 app/templates/manifest.html:140
+#: app/templates/index.html:120 app/templates/manifest.html:140
 msgid "A single trade zone, limited free movement of people"
 msgstr "Eén handelszone, beperkt vrij verkeer van personen"
 
-#: app/templates/index.html:158
+#: app/templates/index.html:122
 msgid "Common tariffs, yes. Full free movement of people, no. For scarce talent, temporary visas for high-value work apply. The GU invests in remote training programmes and internships to develop talent, and facilitates remote working. Experience and knowledge flow back to the home country."
 msgstr "Voor hoogwaardig werk verstrekken we tijdelijke werkvisa aan schaars talent uit GU-landen én daarbuiten. De GU investeert in opleidingsprogramma's om talent te ontwikkelen, zodat kennis en ervaring terugvloeien naar het land van herkomst."
 
-#: app/templates/index.html:180
+#: app/templates/index.html:144
 msgid "I know someone who would most probably like to join the conversation."
 msgstr "Ik ken iemand die het vast leuk vindt om mee te denken."
 
-#: app/templates/index.html:184
+#: app/templates/index.html:148
 msgid "Invite"
 msgstr "Nodig uit"
 
-#: app/templates/index.html:193
+#: app/templates/index.html:157
 msgid "Are you enthusiastic or critical? Think along with us."
 msgstr "Ben je enthousiast of juist kritisch? Denk met ons mee."
 
-#: app/templates/index.html:210
+#: app/templates/index.html:174
 msgid "This site was designed and built with the help of AI. Do you have feedback about the site itself? I'd love to hear it! Substantive reactions to the idea are welcome in the forum. Thanks in advance."
 msgstr "Deze site is ontworpen en gebouwd met behulp van AI. Heb je feedback over de site zelf? Ik hoor het graag! Inhoudelijke reacties op het idee zijn welkom in het forum. Alvast bedankt."
 
-#: app/templates/index.html:215 app/templates/index.html:293
-#: app/templates/index.html:334
+#: app/templates/index.html:179 app/templates/index.html:257
+#: app/templates/index.html:298
 msgid "Send feedback"
 msgstr "Stuur feedback"
 
-#: app/templates/index.html:220
+#: app/templates/index.html:184
 msgid "Log in to send feedback"
 msgstr "Log in om feedback te sturen"
 
-#: app/templates/index.html:237
+#: app/templates/index.html:201
 msgid "Invite someone"
 msgstr "Iemand uitnodigen"
 
-#: app/templates/aanmelden/aanmelden.html:46 app/templates/index.html:252
-#: app/templates/index.html:318 app/templates/login.html:20
+#: app/templates/aanmelden/aanmelden.html:46 app/templates/index.html:216
+#: app/templates/index.html:282 app/templates/login.html:68
 #: app/templates/profile.html:24 app/templates/wachtwoord_vergeten.html:35
 msgid "Email address"
 msgstr "E-mailadres"
 
-#: app/templates/aanmelden/aanmelden.html:49 app/templates/index.html:255
-#: app/templates/index.html:321
+#: app/templates/aanmelden/aanmelden.html:49 app/templates/index.html:219
+#: app/templates/index.html:285
 msgid "name@example.com"
 msgstr "naam@voorbeeld.nl"
 
-#: app/templates/index.html:259
+#: app/templates/index.html:223
 msgid "Personal message (optional)"
 msgstr "Persoonlijk bericht (optioneel)"
 
-#: app/templates/index.html:264
+#: app/templates/index.html:228
 msgid "Write a short message…"
 msgstr "Schrijf een kort bericht…"
 
-#: app/templates/index.html:267
+#: app/templates/index.html:231
 msgid "Send invitation"
 msgstr "Verstuur uitnodiging"
 
 #. label of the name in the event form (T1: one or two words).
 #: app/templates/admin/dashboard.html:65 app/templates/events/form.html:52
-#: app/templates/index.html:311 app/templates/moderator/events.html:24
+#: app/templates/index.html:275 app/templates/moderator/events.html:24
 msgid "Name"
 msgstr "Naam"
 
-#: app/templates/index.html:326
+#: app/templates/index.html:290
 msgid "Message"
 msgstr "Bericht"
 
@@ -2294,92 +2264,90 @@ msgstr "Activiteit"
 msgid "Settings"
 msgstr "Instellingen"
 
-#: app/templates/login.html:14
+#. message at the top of the login page when the email address of the account
+#. is not confirmed yet; followed by the button "Resend confirmation email".
+#: app/templates/login.html:13
+msgid "Your email address is not confirmed yet. Check your inbox."
+msgstr "Je e-mailadres is nog niet bevestigd. Kijk in je inbox."
+
+#: app/templates/login.html:17
+msgid "Resend confirmation email"
+msgstr "Bevestigingsmail opnieuw versturen"
+
+#: app/templates/login.html:28 app/templates/login.html:184
+msgid "Too many attempts. Please try again in an hour."
+msgstr "Te veel pogingen. Probeer het over een uur opnieuw."
+
+#: app/templates/login.html:29
+msgid "Confirmation email resent (check your inbox)."
+msgstr "Bevestigingsmail opnieuw verzonden (check je inbox)."
+
+#: app/templates/login.html:62
 msgid "Welcome back."
 msgstr "Welkom terug."
 
-#: app/templates/login.html:23 app/templates/wachtwoord_vergeten.html:37
+#: app/templates/login.html:71 app/templates/wachtwoord_vergeten.html:37
 msgid "john.doe@example.com"
 msgstr "jan.jansen@voorbeeld.nl"
 
-#: app/templates/aanmelden/aanmelden.html:53 app/templates/login.html:26
+#: app/templates/aanmelden/aanmelden.html:53 app/templates/login.html:74
 msgid "Enter a valid email address."
 msgstr "Vul een geldig e-mailadres in."
 
-#: app/templates/aanmelden/aanmelden.html:57 app/templates/login.html:34
-#: app/templates/login.html:35
+#: app/templates/aanmelden/aanmelden.html:57 app/templates/login.html:82
+#: app/templates/login.html:83
 msgid "Password"
 msgstr "Wachtwoord"
 
 #: app/templates/aanmelden/aanmelden.html:62
-#: app/templates/aanmelden/aanmelden.html:82 app/templates/login.html:37
+#: app/templates/aanmelden/aanmelden.html:82 app/templates/login.html:85
 #: app/templates/profile.html:217 app/templates/profile.html:235
 #: app/templates/profile.html:256 app/templates/wachtwoord_reset.html:41
 #: app/templates/wachtwoord_reset.html:62
 msgid "Show password"
 msgstr "Wachtwoord tonen"
 
-#: app/templates/login.html:52
+#: app/templates/login.html:100
 msgid "Invalid email or password."
 msgstr "Ongeldig e-mailadres of wachtwoord."
 
-#: app/templates/login.html:58
+#: app/templates/login.html:106
 msgid "Forgot password?"
 msgstr "Wachtwoord vergeten?"
 
-#: app/templates/aanmelden/aanmelden.html:162 app/templates/login.html:70
+#: app/templates/aanmelden/aanmelden.html:162 app/templates/login.html:118
 msgid "or"
 msgstr "of"
 
-#: app/templates/login.html:81
+#: app/templates/login.html:129
 msgid "Sign in with Google"
 msgstr "Inloggen met Google"
 
-#: app/templates/login.html:87
+#: app/templates/login.html:135
 msgid "No account yet?"
 msgstr "Nog geen account?"
 
-#: app/templates/login.html:88
+#: app/templates/login.html:136
 msgid "Register here"
 msgstr "Registreer hier"
 
 #. on the login and sign-up pages; followed by the link "Enter your event
 #. code." to the page Events.
-#: app/templates/aanmelden/aanmelden.html:183 app/templates/login.html:93
+#: app/templates/aanmelden/aanmelden.html:183 app/templates/login.html:141
 msgid "Are you at an event?"
 msgstr "Ben je bij een event?"
 
 #. link on the login and sign-up pages to the page Events, after "Are you at an
 #. event?".
-#: app/templates/aanmelden/aanmelden.html:185 app/templates/login.html:95
+#: app/templates/aanmelden/aanmelden.html:185 app/templates/login.html:143
 msgid "Enter your event code."
 msgstr "Vul je eventcode in."
 
-#: app/templates/login.html:107
-msgid "Confirm your email first"
-msgstr "Bevestig eerst je e-mailadres"
-
-#: app/templates/login.html:110
-msgid "Your email address is not confirmed yet. Check your inbox, or resend the confirmation email below."
-msgstr "Je e-mailadres is nog niet bevestigd. Controleer je inbox of verstuur de bevestigingsmail hieronder opnieuw."
-
-#: app/templates/login.html:117
-msgid "Resend confirmation email"
-msgstr "Bevestigingsmail opnieuw versturen"
-
-#: app/templates/login.html:130 app/templates/login.html:193
-msgid "Too many attempts. Please try again in an hour."
-msgstr "Te veel pogingen. Probeer het over een uur opnieuw."
-
-#: app/templates/login.html:131
-msgid "Confirmation email resent (check your inbox)."
-msgstr "Bevestigingsmail opnieuw verzonden (check je inbox)."
-
-#: app/templates/login.html:178
+#: app/templates/login.html:169
 msgid "Please enter your email address first."
 msgstr "Vul eerst je e-mailadres in."
 
-#: app/templates/login.html:196 app/templates/wachtwoord_vergeten.html:28
+#: app/templates/login.html:187 app/templates/wachtwoord_vergeten.html:28
 msgid "Reset link sent (check your inbox)."
 msgstr "Reset link verstuurd (check je inbox)."
 
@@ -2595,7 +2563,7 @@ msgstr "Wetgeving nemen we gefaseerd over. Eenvoudige, technische regels komen e
 #. manifest, tekst 26
 #. heading on the event page above the phase all its issues are in.
 #: app/templates/events/page.html:89 app/templates/issues/show.html:88
-#: app/templates/manifest.html:177 app/templates/moderator/beheer.html:29
+#: app/templates/manifest.html:177 app/templates/moderator/beheer.html:28
 msgid "Phase"
 msgstr "Fase"
 
@@ -2957,7 +2925,7 @@ msgid "No notifications yet."
 msgstr "Nog geen meldingen."
 
 #: app/templates/meldingen_samenvatting.html:7
-#: app/templates/meldingen_samenvatting.html:13
+#: app/templates/meldingen_samenvatting.html:13 app/templates/profile.html:196
 msgid "Summaries"
 msgstr "Samenvattingen"
 
@@ -3074,59 +3042,59 @@ msgstr "Mede-indienen of steunen"
 msgid "Notification settings"
 msgstr "Meldingen instellen"
 
-#: app/templates/notificaties.html:18
+#: app/templates/notificaties.html:19
 msgid "Choose what you hear about, and where. In the app you see everything under your notifications. The most important things you can also get by email."
 msgstr "Kies waarover je bericht krijgt, en waar. In de app zie je alles bij je meldingen. De belangrijkste dingen kun je ook per e-mail krijgen."
 
-#: app/templates/notificaties.html:25
+#: app/templates/notificaties.html:27
 msgctxt "notification settings"
 msgid "About"
 msgstr "Waarover"
 
-#: app/templates/notificaties.html:26 app/templates/notificaties.html:44
+#: app/templates/notificaties.html:28 app/templates/notificaties.html:46
 msgid "In the app"
 msgstr "In de app"
 
-#: app/templates/admin/dashboard.html:66 app/templates/notificaties.html:27
-#: app/templates/notificaties.html:44
+#: app/templates/admin/dashboard.html:66 app/templates/notificaties.html:29
+#: app/templates/notificaties.html:46
 msgid "Email"
 msgstr "E-mail"
 
-#: app/templates/notificaties.html:35
+#: app/templates/notificaties.html:37
 msgid "Your participation"
 msgstr "Jouw deelname"
 
-#: app/templates/notificaties.html:36
+#: app/templates/notificaties.html:38
 msgid "Moderation"
 msgstr "Moderatie"
 
-#: app/templates/notificaties.html:36
+#: app/templates/notificaties.html:38
 msgid "for moderators"
 msgstr "voor moderators"
 
-#: app/templates/notificaties.html:59 app/templates/profile.html:195
+#: app/templates/notificaties.html:61 app/templates/profile.html:195
 msgid "Summary by email"
 msgstr "Samenvatting per e-mail"
 
-#: app/templates/notificaties.html:60
+#: app/templates/notificaties.html:62
 msgid "One email with an overview of the changes you follow."
 msgstr "Eén e-mail met een overzicht van de veranderingen die je volgt."
 
-#: app/templates/notificaties.html:63
+#: app/templates/notificaties.html:65
 msgid "How often"
 msgstr "Hoe vaak"
 
-#: app/templates/notificaties.html:64
+#: app/templates/notificaties.html:66
 msgctxt "summary frequency"
 msgid "Off"
 msgstr "Uit"
 
-#: app/templates/notificaties.html:64
+#: app/templates/notificaties.html:66
 msgctxt "summary frequency"
 msgid "Daily"
 msgstr "Dagelijks"
 
-#: app/templates/notificaties.html:64
+#: app/templates/notificaties.html:66
 msgctxt "summary frequency"
 msgid "Weekly"
 msgstr "Wekelijks"
@@ -3137,9 +3105,9 @@ msgstr "Wekelijks"
 #: app/templates/admin/thresholds.html:31 app/templates/events/form.html:234
 #: app/templates/forum/_facts.html:62 app/templates/forum/_post.html:224
 #: app/templates/issues/_fact_card.html:111
-#: app/templates/issues/_ip_vote.html:85
+#: app/templates/issues/_ip_vote.html:83
 #: app/templates/issues/_lifecycle.html:55
-#: app/templates/moderator/rechten.html:43 app/templates/notificaties.html:71
+#: app/templates/moderator/rechten.html:43 app/templates/notificaties.html:73
 #: app/templates/profile.html:99 app/templates/profile.html:149
 msgid "Save"
 msgstr "Opslaan"
@@ -3367,7 +3335,7 @@ msgstr "Hoe werkt dit?"
 msgid "On the way to the right to vote: %(quality_count)s of %(needed)s quality contributions."
 msgstr "Op weg naar stemrecht: %(quality_count)s van %(needed)s kwaliteitsbijdragen."
 
-#: app/templates/issues/show.html:228 app/templates/profile.html:40
+#: app/templates/issues/show.html:223 app/templates/profile.html:40
 msgid "Progress to the right to vote"
 msgstr "Voortgang naar stemrecht"
 
@@ -3414,8 +3382,8 @@ msgstr "Vul je achternaam in."
 msgid "LinkedIn profile"
 msgstr "LinkedIn-profiel"
 
-#: app/templates/events/form.html:59 app/templates/issues/new.html:155
-#: app/templates/issues/new.html:213 app/templates/issues/proposal_new.html:31
+#: app/templates/events/form.html:59 app/templates/issues/new.html:156
+#: app/templates/issues/new.html:214 app/templates/issues/proposal_new.html:31
 #: app/templates/profile.html:83
 msgid "optional"
 msgstr "optioneel"
@@ -3445,24 +3413,24 @@ msgstr "Optioneel"
 
 #. profile, About me: the title of the voluntary questions (who takes part in
 #. the votes).
-#: app/templates/issues/_ip_vote.html:79 app/templates/issues/_ip_vote.html:88
-#: app/templates/issues/_ip_vote.html:92 app/templates/profile.html:140
+#: app/templates/issues/_ip_vote.html:77 app/templates/issues/_ip_vote.html:86
+#: app/templates/issues/_ip_vote.html:90 app/templates/profile.html:140
 msgid "Who votes?"
 msgstr "Wie stemt er mee?"
 
 #. a small label: answering is voluntary.
-#: app/templates/issues/_ip_vote.html:79 app/templates/profile.html:141
+#: app/templates/issues/_ip_vote.html:77 app/templates/profile.html:141
 msgid "Voluntary"
 msgstr "Vrijwillig"
 
 #. profile, About me: why we ask. "results": the outcome of the votes of an
 #. issue.
-#: app/templates/issues/_ip_vote.html:80 app/templates/profile.html:143
+#: app/templates/issues/_ip_vote.html:78 app/templates/profile.html:143
 msgid "When results are shown, we show how the group of voters is made up, only in groups of at least 10 people. Never who voted what."
 msgstr "Bij de uitslag laten we zien hoe de groep stemmers is samengesteld, alleen in groepen van minstens 10 mensen. Nooit wie wat stemde."
 
 #. a link to the privacy statement.
-#: app/templates/issues/_ip_vote.html:81
+#: app/templates/issues/_ip_vote.html:79
 #: app/templates/issues/_participation.html:18
 #: app/templates/issues/_participation.html:69 app/templates/profile.html:144
 msgid "Why we ask this"
@@ -3491,10 +3459,6 @@ msgstr "Vertaal berichten automatisch naar het Nederlands"
 #: app/templates/profile.html:189
 msgid "Posts in another language are automatically translated when you open a conversation."
 msgstr "Berichten in een andere taal worden bij het openen van een gesprek automatisch vertaald."
-
-#: app/templates/profile.html:196
-msgid "View your daily summaries"
-msgstr "Bekijk je dagelijkse samenvattingen"
 
 #: app/templates/profile.html:196
 msgid "choose what you hear about, and where"
@@ -3577,7 +3541,7 @@ msgstr "Verwijder mijn account"
 #: app/templates/forum/edit_thread.html:50
 #: app/templates/forum/new_thread.html:124
 #: app/templates/issues/_facts_big.html:41
-#: app/templates/issues/final_new.html:57 app/templates/issues/new.html:227
+#: app/templates/issues/final_new.html:57 app/templates/issues/new.html:228
 #: app/templates/issues/proposal.html:210
 #: app/templates/issues/proposal_new.html:46
 #: app/templates/issues/verwijderen.html:76
@@ -3778,8 +3742,8 @@ msgid "Proposals: maximum duration per phase"
 msgstr "Voorstellen: maximale doorlooptijd per fase"
 
 #: app/templates/admin/dashboard.html:15
+#: app/templates/moderator/beheer.html:163
 #: app/templates/moderator/beheer.html:164
-#: app/templates/moderator/beheer.html:165
 #: app/templates/moderator/rechten.html:5
 #: app/templates/moderator/rechten.html:20
 msgid "Rights"
@@ -4076,7 +4040,7 @@ msgid "Event code"
 msgstr "Eventcode"
 
 #: app/templates/events/_code_form.html:13 app/templates/events/index.html:59
-#: app/templates/issues/show.html:93 app/templates/moderator/dashboard.html:469
+#: app/templates/moderator/dashboard.html:469
 msgid "Go to the event"
 msgstr "Naar het event"
 
@@ -4112,7 +4076,7 @@ msgstr "Tijdzone: %(city)s"
 #: app/templates/issues/_fact_card.html:120
 #: app/templates/issues/_lifecycle.html:61 app/templates/issues/chart.html:114
 #: app/templates/issues/verwijderen.html:2
-#: app/templates/moderator/beheer.html:126
+#: app/templates/moderator/beheer.html:125
 #: app/templates/moderator/events.html:47
 msgid "Delete"
 msgstr "Verwijderen"
@@ -4209,7 +4173,7 @@ msgstr "Definitief verwijderen"
 
 #. the title of the form to make an event, also the button on the page Events.
 #: app/templates/events/form.html:2 app/templates/events/form.html:38
-#: app/templates/events/index.html:28 app/templates/issues/new.html:139
+#: app/templates/events/index.html:28 app/templates/issues/new.html:140
 msgid "New event"
 msgstr "Nieuw event"
 
@@ -4219,7 +4183,7 @@ msgid "Give the event a name of at most 200 characters."
 msgstr "Geef het event een naam van hoogstens 200 tekens."
 
 #: app/templates/events/form.html:59 app/templates/issues/_ip_fields.html:16
-#: app/templates/issues/new.html:155 app/templates/issues/proposal.html:265
+#: app/templates/issues/new.html:156 app/templates/issues/proposal.html:265
 #: app/templates/moderator/dashboard.html:201
 msgid "Explanation"
 msgstr "Toelichting"
@@ -4247,7 +4211,7 @@ msgstr "Op een locatie en online"
 msgid "Choose where the event takes place."
 msgstr "Kies waar het event plaatsvindt."
 
-#: app/templates/events/form.html:84 app/templates/issues/new.html:166
+#: app/templates/events/form.html:84 app/templates/issues/new.html:167
 msgid "Location"
 msgstr "Locatie"
 
@@ -4295,17 +4259,17 @@ msgid "Fixed since voting began."
 msgstr "Vastgelegd sinds het stemmen begon."
 
 #: app/templates/events/form.html:131 app/templates/issues/_rules_card.html:11
-#: app/templates/issues/new.html:175
+#: app/templates/issues/new.html:176
 msgid "Voting rules"
 msgstr "Stemregels"
 
-#: app/templates/events/form.html:133 app/templates/issues/new.html:177
+#: app/templates/events/form.html:133 app/templates/issues/new.html:178
 msgid "Support needed for a proposal"
 msgstr "Steun nodig voor een voorstel"
 
 #. the unit next to the number of supporters a proposal needs; reads well after
 #. 1 and after more ("1 support", "5 support").
-#: app/templates/events/form.html:139 app/templates/issues/new.html:183
+#: app/templates/events/form.html:139 app/templates/issues/new.html:184
 msgctxt "support unit"
 msgid "support"
 msgstr "steun"
@@ -4314,35 +4278,35 @@ msgstr "steun"
 msgid "With 0 a proposal goes to the vote straight away."
 msgstr "Bij 0 gaat een voorstel meteen naar de stemming."
 
-#: app/templates/events/form.html:142 app/templates/issues/new.html:186
+#: app/templates/events/form.html:142 app/templates/issues/new.html:187
 msgid "Enter a whole number from 0 to 1000."
 msgstr "Vul een geheel getal van 0 tot en met 1000 in."
 
 #: app/templates/events/form.html:145 app/templates/forum/new_thread.html:93
-#: app/templates/issues/new.html:189
+#: app/templates/issues/new.html:190
 msgid "Threshold for adoption"
 msgstr "Drempel voor aannemen"
 
 #: app/templates/events/form.html:147 app/templates/forum/new_thread.html:95
-#: app/templates/issues/new.html:191
+#: app/templates/issues/new.html:192
 msgid "more than"
 msgstr "meer dan"
 
 #: app/templates/events/form.html:151 app/templates/forum/new_thread.html:99
-#: app/templates/issues/new.html:195
+#: app/templates/issues/new.html:196
 msgid "percent in favour"
 msgstr "procent voor"
 
 #: app/templates/events/form.html:153 app/templates/forum/new_thread.html:102
-#: app/templates/issues/new.html:197
+#: app/templates/issues/new.html:198
 msgid "Choose a threshold from 50 to 99 percent."
 msgstr "Kies een drempel van 50 tot en met 99 procent."
 
-#: app/templates/events/form.html:157 app/templates/issues/new.html:201
+#: app/templates/events/form.html:157 app/templates/issues/new.html:202
 msgid "Show the interim result during voting"
 msgstr "Tussenstand tonen tijdens het stemmen"
 
-#: app/templates/events/form.html:161 app/templates/issues/new.html:205
+#: app/templates/events/form.html:161 app/templates/issues/new.html:206
 msgid "End with a summary proposal"
 msgstr "Afsluiten met een samenvattend voorstel"
 
@@ -4383,10 +4347,10 @@ msgstr "Vraagstukken van dit event"
 #: app/templates/events/form.html:204 app/templates/events/page.html:202
 #: app/templates/forum/_proposal_status.html:15
 #: app/templates/forum/closed.html:27 app/templates/forum/index.html:48
-#: app/templates/forum/thread.html:47
+#: app/templates/forum/thread.html:52
 #: app/templates/issues/_overview_events.html:36
 #: app/templates/issues/index.html:57 app/templates/issues/show.html:32
-#: app/templates/moderator/beheer.html:29
+#: app/templates/moderator/beheer.html:28
 #: app/templates/moderator/dashboard.html:433
 #: app/templates/moderator/dashboard.html:463
 msgid "Closed"
@@ -4542,7 +4506,7 @@ msgid "Voting on the summary proposal closes and the result is fixed."
 msgstr "Het stemmen over het samenvattende voorstel sluit en de uitslag ligt vast."
 
 #: app/templates/events/page.html:30 app/templates/issues/show.html:48
-#: app/templates/moderator/beheer.html:30
+#: app/templates/moderator/beheer.html:29
 #: app/templates/moderator/events.html:32
 msgid "Archived"
 msgstr "Gearchiveerd"
@@ -4689,7 +4653,7 @@ msgstr "ingebracht door"
 
 #: app/templates/events/page.html:206
 #: app/templates/issues/_overview_events.html:38
-#: app/templates/issues/index.html:59 app/templates/moderator/beheer.html:48
+#: app/templates/issues/index.html:59 app/templates/moderator/beheer.html:47
 #, python-format
 msgid "%(num)d proposal"
 msgid_plural "%(num)d proposals"
@@ -4820,145 +4784,127 @@ msgstr "Bezwaartermijn verlopen"
 msgid "Summary of %(date)s"
 msgstr "Samenvatting van %(date)s"
 
-#: app/templates/forum/_digest_items.html:22
+#: app/templates/forum/_digest_items.html:23
 #, python-format
-msgid "Voting has opened, until %(date)s"
-msgstr "Het stemmen is geopend, tot %(date)s"
-
-#: app/templates/forum/_digest_items.html:22
-msgid "Voting has opened"
-msgstr "Het stemmen is geopend"
+msgid "The phase %(phase)s has started, until %(date)s"
+msgstr "De fase %(phase)s is begonnen, tot %(date)s"
 
 #: app/templates/forum/_digest_items.html:23
+#: app/templates/forum/_digest_items.html:25
+#: app/templates/forum/_digest_items.html:31
+#: app/templates/forum/_digest_items.html:33
+#: app/templates/forum/_digest_items.html:34
+#, python-format
+msgid "The phase %(phase)s has started"
+msgstr "De fase %(phase)s is begonnen"
+
+#: app/templates/forum/_digest_items.html:24
 #, python-format
 msgid "Voting closes soon: %(date)s"
 msgstr "Het stemmen sluit binnenkort: %(date)s"
 
-#: app/templates/forum/_digest_items.html:24
-msgid "The proposal is being revised"
-msgstr "Het voorstel wordt bijgesteld"
-
-#: app/templates/forum/_digest_items.html:25
+#: app/templates/forum/_digest_items.html:26
 #, python-format
 msgid "Round %(n)s opened, voting until %(date)s"
 msgstr "Ronde %(n)s geopend, stemmen tot %(date)s"
 
-#: app/templates/forum/_digest_items.html:27
+#: app/templates/forum/_digest_items.html:28
 #, python-format
 msgid "Round %(n)s: rejected, no valid votes"
 msgstr "Ronde %(n)s: verworpen, geen geldige stemmen"
 
-#: app/templates/forum/_digest_items.html:28
+#: app/templates/forum/_digest_items.html:29
 #, python-format
 msgid "Round %(n)s: adopted with %(pct)s%% in favour"
 msgstr "Ronde %(n)s: aangenomen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:29
+#: app/templates/forum/_digest_items.html:30
 #, python-format
 msgid "Round %(n)s: rejected with %(pct)s%% in favour"
 msgstr "Ronde %(n)s: verworpen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:30
-msgid "The revision phase has started: proposers can refine their proposals"
-msgstr "De bijstelfase is begonnen: inbrengers kunnen hun voorstellen verfijnen"
-
-#: app/templates/forum/_digest_items.html:31
+#: app/templates/forum/_digest_items.html:32
 msgid "The issue has been reopened for discussion"
 msgstr "Het vraagstuk is opnieuw opengesteld voor discussie"
 
 #. in the summary of notifications, for an issue of an event (events step 1l):
-#. the initiator or the organiser makes it.
-#: app/templates/forum/_digest_items.html:33
-msgid "Now the summary proposal is made, which is voted on again"
-msgstr "Nu wordt het samenvattende voorstel gemaakt, waarover opnieuw wordt gestemd"
-
-# Polijstronde P6: fase samenvattend voorstel
-#: app/templates/forum/_digest_items.html:34
-msgid "The initiator now makes the summary proposal, which is voted on again"
-msgstr "De initiatiefnemer doet nu het samenvattende voorstel, waarover opnieuw wordt gestemd"
-
-#: app/templates/forum/_digest_items.html:35
-msgid "The deliberation has ended. The issue is in the follow-up phase"
-msgstr "Het beraad is afgerond. Het vraagstuk is in de vervolgfase"
-
-#. in the summary of notifications, for an issue of an event (events step 1l):
 #. the initiator or the organiser wrote it.
-#: app/templates/forum/_digest_items.html:37
+#: app/templates/forum/_digest_items.html:36
 msgid "There is a new update on what happens next"
 msgstr "Er is een nieuwe update over wat er nu gebeurt"
 
-#: app/templates/forum/_digest_items.html:38
+#: app/templates/forum/_digest_items.html:37
 msgid "The initiator has described what happens next"
 msgstr "De initiatiefnemer heeft beschreven wat er nu gebeurt"
 
-#: app/templates/forum/_digest_items.html:39
+#: app/templates/forum/_digest_items.html:38
 msgid "Voting has closed. The results:"
 msgstr "Het stemmen is gesloten. De uitslagen:"
 
-#: app/templates/forum/_digest_items.html:43
+#: app/templates/forum/_digest_items.html:42
 msgid "rejected, no valid votes"
 msgstr "verworpen, geen geldige stemmen"
 
-#: app/templates/forum/_digest_items.html:43
+#: app/templates/forum/_digest_items.html:42
 #, python-format
 msgid "adopted with %(pct)s%% in favour"
 msgstr "aangenomen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:43
+#: app/templates/forum/_digest_items.html:42
 #, python-format
 msgid "rejected with %(pct)s%% in favour"
 msgstr "verworpen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:46
+#: app/templates/forum/_digest_items.html:45
 msgid "no proposals were on the voting list."
 msgstr "er stonden geen voorstellen op de stemlijst."
 
-#: app/templates/forum/_digest_items.html:47
+#: app/templates/forum/_digest_items.html:46
 #, python-format
 msgid "Summary proposal \"%(statement)s\": voting open until %(date)s"
 msgstr "Samenvattend voorstel \"%(statement)s\": stemmen open tot %(date)s"
 
-#: app/templates/forum/_digest_items.html:49
+#: app/templates/forum/_digest_items.html:48
 #, python-format
 msgid "Summary proposal \"%(statement)s\": rejected, no valid votes"
 msgstr "Samenvattend voorstel \"%(statement)s\": verworpen, geen geldige stemmen"
 
-#: app/templates/forum/_digest_items.html:50
+#: app/templates/forum/_digest_items.html:49
 #, python-format
 msgid "Summary proposal \"%(statement)s\": adopted with %(pct)s%% in favour"
 msgstr "Samenvattend voorstel \"%(statement)s\": aangenomen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:51
+#: app/templates/forum/_digest_items.html:50
 #, python-format
 msgid "Summary proposal \"%(statement)s\": rejected with %(pct)s%% in favour"
 msgstr "Samenvattend voorstel \"%(statement)s\": verworpen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:53
+#: app/templates/forum/_digest_items.html:52
 msgid "Result: rejected, no valid votes"
 msgstr "Uitslag: verworpen, geen geldige stemmen"
 
-#: app/templates/forum/_digest_items.html:54
+#: app/templates/forum/_digest_items.html:53
 #, python-format
 msgid "Result: adopted with %(pct)s%% in favour"
 msgstr "Uitslag: aangenomen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:55
+#: app/templates/forum/_digest_items.html:54
 #, python-format
 msgid "Result: rejected with %(pct)s%% in favour"
 msgstr "Uitslag: verworpen met %(pct)s%% voor"
 
-#: app/templates/forum/_digest_items.html:59
+#: app/templates/forum/_digest_items.html:58
 #, python-format
 msgid "New replies: %(n)s"
 msgstr "Nieuwe reacties: %(n)s"
 
-#: app/templates/forum/_digest_items.html:60
+#: app/templates/forum/_digest_items.html:59
 #, python-format
 msgid "New facts: %(n)s"
 msgstr "Nieuwe feiten: %(n)s"
 
 #: app/templates/forum/_discussion.html:21 app/templates/forum/closed.html:36
-#: app/templates/forum/index.html:59 app/templates/forum/thread.html:36
+#: app/templates/forum/index.html:59 app/templates/forum/thread.html:41
 #, python-format
 msgid "%(num)d reply"
 msgid_plural "%(num)d replies"
@@ -5037,17 +4983,16 @@ msgstr "Tegen"
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23
 #: app/templates/issues/_facts_big.html:48 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:124
+#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:119
 msgid "Neutral"
 msgstr "Neutraal"
 
-#: app/templates/forum/_fact_fields.html:11
-msgid "Title (the core)"
-msgstr "Titel (de kern)"
-
-#: app/templates/forum/_fact_fields.html:13
-msgid "A short headline, at most 80 characters"
-msgstr "Een korte kopregel, maximaal 80 tekens"
+#. label of the short title of a fact (step 1o4: one word; the field itself
+#. stops at 80 characters).
+#: app/templates/forum/_fact_fields.html:12
+msgctxt "fact field"
+msgid "Headline"
+msgstr "Kop"
 
 #: app/templates/forum/_fact_fields.html:14
 msgid "Give a short title (at most 80 characters)."
@@ -5114,11 +5059,13 @@ msgstr "Video"
 msgid "Source"
 msgstr "Bron"
 
-#: app/templates/forum/_fact_fields.html:49
-msgid "A link, and where in the source it can be found (page, chapter or time)"
-msgstr "Een link, en waar het in de bron staat (pagina, hoofdstuk of tijdstip)"
-
+#. example in the empty source field of a fact: a link and where in the source
+#. (here a page); use the usual abbreviation for "page" in your language.
 #: app/templates/forum/_fact_fields.html:50
+msgid "https://… p. 12"
+msgstr "https://… p. 12"
+
+#: app/templates/forum/_fact_fields.html:51
 msgid "Give a source."
 msgstr "Geef een bron."
 
@@ -5385,116 +5332,111 @@ msgid "Cast your vote"
 msgstr "Breng je stem uit"
 
 #: app/templates/forum/_proposal_vote.html:40
-#: app/templates/forum/_proposal_vote.html:94
-#: app/templates/forum/_proposal_vote.html:100
+#: app/templates/forum/_proposal_vote.html:92
+#: app/templates/forum/_proposal_vote.html:98
 #, python-format
 msgid "Round %(n)s (%(kind)s)"
 msgstr "Ronde %(n)s (%(kind)s)"
 
 #: app/templates/forum/_proposal_vote.html:51
-#: app/templates/issues/_ip_vote.html:66
+#: app/templates/issues/_ip_vote.html:40 app/templates/issues/_ip_vote.html:66
 #, python-format
-msgid "Your vote: %(choice)s. You can change it until voting closes."
-msgstr "Je stem: %(choice)s. Je kunt je stem wijzigen tot het stemmen sluit."
+msgid "Your vote: %(choice)s."
+msgstr "Je stem: %(choice)s."
 
-#: app/templates/forum/_proposal_vote.html:52
-#: app/templates/issues/_ip_vote.html:67
-msgid "You can change your vote until voting closes."
-msgstr "Je kunt je stem wijzigen tot het stemmen sluit."
-
-#: app/templates/forum/_proposal_vote.html:56
-#: app/templates/issues/_ip_vote.html:96
+#: app/templates/forum/_proposal_vote.html:54
+#: app/templates/issues/_ip_vote.html:94
 msgid "You do not have voting rights yet"
 msgstr "Je hebt nog geen stemrecht"
 
-#: app/templates/forum/_proposal_vote.html:57
+#: app/templates/forum/_proposal_vote.html:55
 msgid "You earn voting rights with quality contributions: contributions that receive the quality mark."
 msgstr "Stemrecht verdien je met kwaliteitsbijdragen: bijdragen die het kwaliteitskeurmerk krijgen."
 
-#: app/templates/forum/_proposal_vote.html:61
-#: app/templates/issues/_ip_vote.html:101
+#: app/templates/forum/_proposal_vote.html:59
+#: app/templates/issues/_ip_vote.html:99
 msgid "Log in to vote."
 msgstr "Log in om te stemmen."
 
-#: app/templates/forum/_proposal_vote.html:67
-#: app/templates/issues/_ip_vote.html:106
+#: app/templates/forum/_proposal_vote.html:65
+#: app/templates/issues/_ip_vote.html:104
 msgid "Running tally"
 msgstr "Tussenstand"
 
-#: app/templates/forum/_proposal_vote.html:74
-#: app/templates/issues/_ip_vote.html:112
+#: app/templates/forum/_proposal_vote.html:72
+#: app/templates/issues/_ip_vote.html:110
 #, python-format
 msgid "%(pct)s%% in favour of the valid votes"
 msgstr "%(pct)s%% voor van de geldige stemmen"
 
-#: app/templates/forum/_proposal_vote.html:77
-#: app/templates/issues/_ip_vote.html:115
+#: app/templates/forum/_proposal_vote.html:75
+#: app/templates/issues/_ip_vote.html:113
 msgid "Nobody has voted yet."
 msgstr "Er is nog niet gestemd."
 
-#: app/templates/forum/_proposal_vote.html:78
-#: app/templates/issues/_ip_vote.html:116
+#: app/templates/forum/_proposal_vote.html:76
+#: app/templates/issues/_ip_vote.html:114
 #, python-format
 msgid "One person has voted so far."
 msgid_plural "%(num)d people have voted so far."
 msgstr[0] "Eén persoon heeft al gestemd."
 msgstr[1] "%(num)d mensen hebben al gestemd."
 
-#: app/templates/forum/_proposal_vote.html:79
-#: app/templates/issues/_ip_vote.html:117
+#: app/templates/forum/_proposal_vote.html:77
+#: app/templates/issues/_ip_vote.html:115
 msgid "The tally is shown when voting closes."
 msgstr "De verdeling volgt als het stemmen sluit."
 
-#: app/templates/forum/_proposal_vote.html:90
+#: app/templates/forum/_proposal_vote.html:88
 msgid "Results per round"
 msgstr "Uitslagen per ronde"
 
-#: app/templates/forum/_proposal_vote.html:108
+#: app/templates/forum/_proposal_vote.html:106
 msgid "Result"
 msgstr "Uitslag"
 
-#: app/templates/forum/_proposal_vote.html:118
+#: app/templates/forum/_proposal_vote.html:116
 msgid "Open a new public voting round"
 msgstr "Nieuwe publieke stemronde openen"
 
-#: app/templates/forum/_proposal_vote.html:121
+#: app/templates/forum/_proposal_vote.html:119
 msgid "Lay the proposal before the public again: a new voting period on the same statement. Facts and discussion stay."
 msgstr "Leg het voorstel opnieuw aan het publiek voor: een nieuwe stemperiode op dezelfde stelling. Feiten en discussie blijven staan."
 
-#: app/templates/forum/_proposal_vote.html:123
-#: app/templates/forum/_proposal_vote.html:126
+#: app/templates/forum/_proposal_vote.html:121
+#: app/templates/forum/_proposal_vote.html:124
 msgid "Voting period"
 msgstr "Stemperiode"
 
-#: app/templates/forum/_proposal_vote.html:127
+#: app/templates/forum/_proposal_vote.html:125
 #: app/templates/forum/new_thread.html:77
 #: app/templates/moderator/gebruiker.html:205
 msgid "days"
 msgstr "dagen"
 
-#: app/templates/forum/_proposal_vote.html:128
+#: app/templates/forum/_proposal_vote.html:126
 #: app/templates/forum/new_thread.html:78
 msgid "hours"
 msgstr "uren"
 
-#: app/templates/forum/_proposal_vote.html:130
+#: app/templates/forum/_proposal_vote.html:128
 #: app/templates/forum/new_thread.html:80
 #, python-format
 msgid "At most %(days)s days"
 msgstr "Maximaal %(days)s dagen"
 
-#: app/templates/forum/_proposal_vote.html:131
+#: app/templates/forum/_proposal_vote.html:129
 #: app/templates/forum/new_thread.html:81
 msgid "Enter a whole number greater than zero."
 msgstr "Vul een geheel getal groter dan nul in."
 
-#: app/templates/forum/_proposal_vote.html:132
+#: app/templates/forum/_proposal_vote.html:130
 #: app/templates/forum/new_thread.html:82
 #, python-format
 msgid "At most %(days)s days for this phase."
 msgstr "Voor deze fase maximaal %(days)s dagen."
 
-#: app/templates/forum/_proposal_vote.html:134
+#: app/templates/forum/_proposal_vote.html:132
 msgid "Open the round"
 msgstr "Ronde openen"
 
@@ -5635,7 +5577,7 @@ msgid "← Back"
 msgstr "← Terug"
 
 #: app/templates/forum/closed.html:39 app/templates/forum/index.html:62
-#: app/templates/forum/thread.html:39
+#: app/templates/forum/thread.html:44
 msgid "last"
 msgstr "laatst"
 
@@ -5704,7 +5646,7 @@ msgstr "Een voorstel"
 msgid "A statement that goes to a vote in four phases."
 msgstr "Een stelling die in vier fasen naar een stemming gaat."
 
-#: app/templates/forum/new_thread.html:39 app/templates/forum/thread.html:100
+#: app/templates/forum/new_thread.html:39 app/templates/forum/thread.html:105
 #: app/templates/issues/_ip_fields.html:9
 msgid "Statement"
 msgstr "Stelling"
@@ -5717,7 +5659,7 @@ msgstr "Formuleer je vraag of stelling…"
 msgid "Kind of proposal"
 msgstr "Soort voorstel"
 
-#: app/templates/forum/new_thread.html:58 app/templates/forum/thread.html:57
+#: app/templates/forum/new_thread.html:58 app/templates/forum/thread.html:62
 msgid "Public proposal"
 msgstr "Publiek voorstel"
 
@@ -5819,7 +5761,7 @@ msgstr "Taal van de bijdrage"
 msgid "The AI judges the English (translated) text and leaves style, spelling and fluency out of consideration."
 msgstr "De AI oordeelt op de Engelse (vertaalde) tekst en laat stijl, spelling en vlotheid buiten beschouwing."
 
-#: app/templates/forum/thread.html:54 app/templates/issues/proposal.html:45
+#: app/templates/forum/thread.html:59 app/templates/issues/proposal.html:45
 #: app/templates/issues/proposal.html:55 app/templates/issues/proposal.html:57
 #: app/templates/issues/proposal.html:172
 #: app/templates/issues/proposal.html:173
@@ -5827,94 +5769,94 @@ msgstr "De AI oordeelt op de Engelse (vertaalde) tekst en laat stijl, spelling e
 msgid "Proposal"
 msgstr "Voorstel"
 
-#: app/templates/forum/thread.html:61
+#: app/templates/forum/thread.html:66
 #, python-format
 msgid "Adopted with more than %(pct)s%% in favour"
 msgstr "Aangenomen bij meer dan %(pct)s%% voor"
 
-#: app/templates/forum/thread.html:62
+#: app/templates/forum/thread.html:67
 msgid "Running tally visible during voting"
 msgstr "Tussenstand zichtbaar tijdens het stemmen"
 
-#: app/templates/forum/thread.html:62
+#: app/templates/forum/thread.html:67
 msgid "Tally hidden until voting closes"
 msgstr "Tussenstand verborgen tot het stemmen sluit"
 
-#: app/templates/forum/thread.html:72
+#: app/templates/forum/thread.html:77
 msgid "You follow this proposal. You get at most one summary a day."
 msgstr "Je volgt dit voorstel. Je krijgt hoogstens één samenvatting per dag."
 
-#: app/templates/forum/thread.html:73
+#: app/templates/forum/thread.html:78
 msgid "Unfollow"
 msgstr "Ontvolgen"
 
-#: app/templates/forum/thread.html:75
+#: app/templates/forum/thread.html:80
 msgid "Follow this proposal"
 msgstr "Volg dit voorstel"
 
-#: app/templates/forum/thread.html:86
+#: app/templates/forum/thread.html:91
 msgid "Revised"
 msgstr "Bijgesteld"
 
-#: app/templates/forum/thread.html:87
+#: app/templates/forum/thread.html:92
 #, python-format
 msgid "The statement was revised on %(date)s."
 msgstr "De stelling is bijgesteld op %(date)s."
 
-#: app/templates/forum/thread.html:88
+#: app/templates/forum/thread.html:93
 msgid "Original statement:"
 msgstr "Oorspronkelijke stelling:"
 
-#: app/templates/forum/thread.html:96 app/templates/forum/thread.html:107
+#: app/templates/forum/thread.html:101 app/templates/forum/thread.html:112
 msgid "Revise the statement"
 msgstr "Stelling bijstellen"
 
-#: app/templates/forum/thread.html:104
+#: app/templates/forum/thread.html:109
 msgid "You can revise the statement once. After that it is fixed."
 msgstr "Je kunt de stelling één keer bijstellen. Daarna staat hij vast."
 
-#: app/templates/forum/thread.html:105
+#: app/templates/forum/thread.html:110
 msgid "Enter a statement (at most 300 characters) that differs from the current one."
 msgstr "Vul een stelling in (maximaal 300 tekens) die verschilt van de huidige."
 
-#: app/templates/forum/thread.html:114
+#: app/templates/forum/thread.html:119
 msgid "Close facts and open revision"
 msgstr "Feiten sluiten en bijstellen openen"
 
-#: app/templates/forum/thread.html:114
+#: app/templates/forum/thread.html:119
 msgid "Close revision and open voting"
 msgstr "Bijstellen sluiten en stemmen openen"
 
-#: app/templates/forum/thread.html:114
+#: app/templates/forum/thread.html:119
 msgid "Close voting and go to the follow-up"
 msgstr "Stemmen sluiten en naar vervolg"
 
-#: app/templates/forum/thread.html:117
+#: app/templates/forum/thread.html:122
 msgid "You host this event: you move it through the phases."
 msgstr "Jij bent host van dit event: jij stuurt de fasen."
 
-#: app/templates/forum/thread.html:130
+#: app/templates/forum/thread.html:135
 #, python-format
 msgid "Back to %(phase)s"
 msgstr "Terug naar %(phase)s"
 
-#: app/templates/forum/thread.html:146
+#: app/templates/forum/thread.html:151
 msgid "Reopen conversation"
 msgstr "Heropen gesprek"
 
-#: app/templates/forum/thread.html:153
+#: app/templates/forum/thread.html:158
 msgid "Close conversation"
 msgstr "Sluit gesprek"
 
-#: app/templates/forum/thread.html:164
+#: app/templates/forum/thread.html:169
 msgid "You are viewing part of this conversation."
 msgstr "Je bekijkt een deel van dit gesprek."
 
-#: app/templates/forum/thread.html:165
+#: app/templates/forum/thread.html:170
 msgid "Back to the previous level"
 msgstr "Terug naar het vorige niveau"
 
-#: app/templates/forum/thread.html:166
+#: app/templates/forum/thread.html:171
 msgid "To the whole conversation"
 msgstr "Naar het hele gesprek"
 
@@ -6141,13 +6083,13 @@ msgstr "minder"
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23
 #: app/templates/issues/_facts_big.html:47 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:124
+#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:119
 msgid "Argues for"
 msgstr "Pleit voor"
 
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:124
+#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:119
 msgid "Argues against"
 msgstr "Pleit tegen"
 
@@ -6196,7 +6138,7 @@ msgid "No facts with this direction."
 msgstr "Geen feiten met deze richting."
 
 #: app/templates/issues/_facts_big.html:77
-#: app/templates/issues/proposal.html:135 app/templates/issues/show.html:134
+#: app/templates/issues/proposal.html:135 app/templates/issues/show.html:129
 msgid "No facts yet."
 msgstr "Nog geen feiten."
 
@@ -6257,7 +6199,7 @@ msgstr "Verworpen met %(pct)s%% voor"
 
 #: app/templates/issues/_ip_status.html:19
 #: app/templates/issues/_proposals_big.html:22
-#: app/templates/moderator/beheer.html:106
+#: app/templates/moderator/beheer.html:105
 msgid "On the voting list"
 msgstr "Op de stemlijst"
 
@@ -6316,11 +6258,6 @@ msgstr[1] "%(num)d deelnemers in dit vraagstuk"
 msgid "Who voted"
 msgstr "Wie stemde mee"
 
-#: app/templates/issues/_ip_vote.html:40
-#, python-format
-msgid "Your vote: %(choice)s."
-msgstr "Je stem: %(choice)s."
-
 #. in the vote block, under a proposal statement shown in a translation.
 #. %(language)s is the original language in its base form, e.g. "Dutch".
 #: app/templates/issues/_ip_vote.html:50
@@ -6333,45 +6270,45 @@ msgid "Hide original"
 msgstr "Origineel verbergen"
 
 #. the card with the voluntary questions, right after the first vote.
-#: app/templates/issues/_ip_vote.html:80
+#: app/templates/issues/_ip_vote.html:78
 msgid "Your vote has been saved. May we ask you something else?"
 msgstr "Je stem is opgeslagen. Mogen we nog iets vragen?"
 
 #. the card after the first vote: answering the questions has no effect on the
 #. vote.
-#: app/templates/issues/_ip_vote.html:81
+#: app/templates/issues/_ip_vote.html:79
 msgid "Your vote counts either way."
 msgstr "Je stem telt hoe dan ook."
 
 #. a button on the card after the first vote: do not answer the voluntary
 #. questions.
-#: app/templates/issues/_ip_vote.html:86
+#: app/templates/issues/_ip_vote.html:84
 msgid "Skip"
 msgstr "Overslaan"
 
 #. the card after the first vote; %(about_me)s is a link, in quotes, to the
 #. card "Who votes?" in the profile (a heading, so: "in your profile, at
 #. <heading>").
-#: app/templates/issues/_ip_vote.html:89
+#: app/templates/issues/_ip_vote.html:87
 #, python-format
 msgid "We only ask this once. You can always fill it in, change it or clear it in your profile, under %(about_me)s."
 msgstr "We vragen dit maar één keer. Je kunt het altijd invullen, wijzigen of wissen in je profiel, bij %(about_me)s."
 
 #. after saving the voluntary questions from the card after the first vote;
 #. %(section)s is the heading of the card in the profile ("Who votes?").
-#: app/templates/issues/_ip_vote.html:92
+#: app/templates/issues/_ip_vote.html:90
 #, python-format
 msgid "Thank you. Your answers are in your profile, under \"%(section)s\"."
 msgstr "Dank je. Je antwoorden staan in je profiel, bij \"%(section)s\"."
 
-#: app/templates/issues/_ip_vote.html:97 app/templates/issues/_ip_vote.html:101
+#: app/templates/issues/_ip_vote.html:95 app/templates/issues/_ip_vote.html:99
 #, python-format
 msgid "You may vote after %(num)d quality contribution: a contribution that receives the quality mark."
 msgid_plural "You may vote after %(num)d quality contributions: contributions that receive the quality mark."
 msgstr[0] "Je mag meestemmen na %(num)d kwaliteitsbijdrage: een bijdrage die het keurmerk krijgt."
 msgstr[1] "Je mag meestemmen na %(num)d kwaliteitsbijdragen: bijdragen die het keurmerk krijgen."
 
-#: app/templates/issues/_ip_vote.html:122
+#: app/templates/issues/_ip_vote.html:120
 msgid "Voting on proposals on the voting list opens in the voting phase."
 msgstr "Het stemmen over voorstellen op de stemlijst gaat open in de stemfase."
 
@@ -6384,7 +6321,7 @@ msgstr "%(num)s dagen"
 #. above such an issue.
 #: app/templates/issues/_kind.html:26
 #: app/templates/issues/_overview_events.html:19
-#: app/templates/moderator/beheer.html:30
+#: app/templates/moderator/beheer.html:29
 msgid "For everyone"
 msgstr "Voor iedereen"
 
@@ -6560,7 +6497,7 @@ msgid "No proposals with this status."
 msgstr "Geen voorstellen met deze status."
 
 #: app/templates/issues/_proposals_big.html:57
-#: app/templates/issues/show.html:201 app/templates/moderator/beheer.html:132
+#: app/templates/issues/show.html:196 app/templates/moderator/beheer.html:131
 msgid "No proposals yet."
 msgstr "Nog geen voorstellen."
 
@@ -6587,8 +6524,8 @@ msgid "You can make a proposal once the issue is open."
 msgstr "Een voorstel doen kan zodra het vraagstuk open is."
 
 #: app/templates/issues/_reaction_count.html:6
-#: app/templates/moderator/beheer.html:49
-#: app/templates/moderator/beheer.html:105
+#: app/templates/moderator/beheer.html:48
+#: app/templates/moderator/beheer.html:104
 #, python-format
 msgid "%(num)d reaction"
 msgid_plural "%(num)d reactions"
@@ -6825,95 +6762,83 @@ msgstr "Planning per fase"
 msgid "Times are in Dutch time."
 msgstr "De tijden zijn in Nederlandse tijd."
 
-#: app/templates/issues/new.html:104
-msgid "Facts and discussion start"
-msgstr "Feiten en discussie beginnen"
-
-#: app/templates/issues/new.html:104
-msgid "Revising starts"
-msgstr "Bijstellen begint"
-
-#: app/templates/issues/new.html:105
-msgid "Voting starts"
-msgstr "Stemmen begint"
-
-#: app/templates/issues/new.html:105
+#: app/templates/issues/new.html:106
 msgid "Voting closes"
 msgstr "Stemmen sluit"
 
-#: app/templates/issues/new.html:112
+#: app/templates/issues/new.html:113
 msgid "time"
 msgstr "tijd"
 
-#: app/templates/issues/new.html:114
+#: app/templates/issues/new.html:115
 msgid "This moment has to come after the previous one."
 msgstr "Dit moment moet na het vorige komen."
 
-#: app/templates/issues/new.html:115
+#: app/templates/issues/new.html:116
 msgid "Voting has to close in the future."
 msgstr "Het stemmen moet in de toekomst sluiten."
 
-#: app/templates/issues/new.html:116
+#: app/templates/issues/new.html:117
 msgid "Enter a valid date and time."
 msgstr "Vul een geldige datum en tijd in."
 
 #. label of the list of events an event issue can belong to.
-#: app/templates/issues/new.html:131
+#: app/templates/issues/new.html:132
 msgid "Which event?"
 msgstr "Bij welk event?"
 
 #. the empty first option of the list of events.
-#: app/templates/issues/new.html:134
+#: app/templates/issues/new.html:135
 msgid "Choose an event"
 msgstr "Kies een event"
 
 #. error when no event (or one you may not add to) is chosen.
-#: app/templates/issues/new.html:142
+#: app/templates/issues/new.html:143
 msgid "Choose an event."
 msgstr "Kies een event."
 
-#: app/templates/issues/new.html:149
+#: app/templates/issues/new.html:150
 msgid "Name of the event"
 msgstr "Naam van het event"
 
-#: app/templates/issues/new.html:152
+#: app/templates/issues/new.html:153
 msgid "Give the event a name."
 msgstr "Geef het event een naam."
 
-#: app/templates/issues/new.html:163
+#: app/templates/issues/new.html:164
 msgid "Online contributions open between the first and the last day"
 msgstr "Online bijdragen open tussen de eerste en laatste dag"
 
-#: app/templates/issues/new.html:185
+#: app/templates/issues/new.html:186
 msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
 msgstr "Een voorstel gaat naar de stemming zodra het zoveel steunbetuigingen heeft. Bij 0 gaat het meteen naar de stemming."
 
-#: app/templates/issues/new.html:213
+#: app/templates/issues/new.html:214
 msgid "Facts, research and media"
 msgstr "Feiten, onderzoek en media"
 
-#: app/templates/issues/new.html:223
+#: app/templates/issues/new.html:224
 msgid "Add another fact"
 msgstr "Nog een feit toevoegen"
 
-#: app/templates/issues/new.html:229
+#: app/templates/issues/new.html:230
 msgid "Start issue"
 msgstr "Vraagstuk starten"
 
-#: app/templates/issues/proposal.html:35 app/templates/issues/show.html:120
-#: app/templates/issues/show.html:149 app/templates/issues/show.html:166
+#: app/templates/issues/proposal.html:35 app/templates/issues/show.html:115
+#: app/templates/issues/show.html:144 app/templates/issues/show.html:161
 msgid "Enlarge"
 msgstr "Vergroten"
 
-#: app/templates/issues/proposal.html:36 app/templates/issues/show.html:121
-#: app/templates/issues/show.html:150 app/templates/issues/show.html:167
+#: app/templates/issues/proposal.html:36 app/templates/issues/show.html:116
+#: app/templates/issues/show.html:145 app/templates/issues/show.html:162
 msgid "Reduce"
 msgstr "Verkleinen"
 
 #: app/templates/issues/proposal.html:56 app/templates/issues/proposal.html:64
-#: app/templates/issues/proposal.html:66 app/templates/issues/show.html:111
-#: app/templates/issues/show.html:118 app/templates/issues/show.html:120
-#: app/templates/issues/show.html:121 app/templates/issues/show.html:138
+#: app/templates/issues/proposal.html:66 app/templates/issues/show.html:106
+#: app/templates/issues/show.html:113 app/templates/issues/show.html:115
+#: app/templates/issues/show.html:116 app/templates/issues/show.html:133
 msgid "Facts and background"
 msgstr "Feiten en achtergrond"
 
@@ -6939,9 +6864,9 @@ msgid "Unlink"
 msgstr "Ontkoppelen"
 
 #: app/templates/issues/proposal.html:99 app/templates/issues/proposal.html:133
-#: app/templates/issues/proposal.html:331 app/templates/issues/show.html:138
-#: app/templates/issues/show.html:139 app/templates/issues/show.html:206
-#: app/templates/issues/show.html:207
+#: app/templates/issues/proposal.html:331 app/templates/issues/show.html:133
+#: app/templates/issues/show.html:134 app/templates/issues/show.html:201
+#: app/templates/issues/show.html:202
 msgid "Show more"
 msgstr "Toon meer"
 
@@ -7070,7 +6995,7 @@ msgstr "Voorstel intrekken"
 msgid "You can withdraw your own proposal as long as nobody has reacted yet."
 msgstr "Je kunt je eigen voorstel intrekken zolang er nog geen reacties zijn."
 
-#: app/templates/issues/proposal.html:317 app/templates/issues/show.html:165
+#: app/templates/issues/proposal.html:317 app/templates/issues/show.html:160
 msgid "New proposal"
 msgstr "Nieuw voorstel"
 
@@ -7130,7 +7055,7 @@ msgstr "Volgers krijgen de meldingen van dit vraagstuk in hun dagelijkse samenva
 msgid "This issue is archived: it is closed and no longer listed publicly."
 msgstr "Dit vraagstuk staat in het archief: het is gesloten en niet meer te vinden in de openbare lijsten."
 
-#: app/templates/issues/show.html:53 app/templates/moderator/beheer.html:58
+#: app/templates/issues/show.html:53 app/templates/moderator/beheer.html:57
 msgid "Restore from archive"
 msgstr "Terug uit archief"
 
@@ -7146,48 +7071,42 @@ msgstr "Nog geen toelichting."
 msgid "Online contributions are open between the first and the last day."
 msgstr "Online bijdragen staan open tussen de eerste en de laatste dag."
 
-#. in the cockpit of an issue of an event, under the phase bar; followed by the
-#. link "Go to the event".
-#: app/templates/issues/show.html:93
-msgid "The phases move together for the whole event."
-msgstr "De fasen lopen gelijk voor het hele event."
-
-#: app/templates/issues/show.html:96
+#: app/templates/issues/show.html:91
 #, python-format
 msgid "The platform opens for contributions on %(date)s."
 msgstr "Het platform gaat open voor bijdragen op %(date)s."
 
-#: app/templates/issues/show.html:96
+#: app/templates/issues/show.html:91
 msgid "The platform is not open for contributions right now. See the days of the event in the introduction."
 msgstr "Het platform is nu niet open voor bijdragen. Zie de dagen van het event in de toelichting."
 
-#: app/templates/issues/show.html:112 app/templates/issues/show.html:148
-#: app/templates/issues/show.html:149 app/templates/issues/show.html:150
+#: app/templates/issues/show.html:107 app/templates/issues/show.html:143
+#: app/templates/issues/show.html:144 app/templates/issues/show.html:145
 msgid "Discussion"
 msgstr "Discussie"
 
-#: app/templates/issues/show.html:155
+#: app/templates/issues/show.html:150
 msgid "This issue has no discussion yet."
 msgstr "Dit vraagstuk heeft nog geen discussie."
 
-#: app/templates/issues/show.html:219
+#: app/templates/issues/show.html:214
 msgid "Your right to vote"
 msgstr "Jouw stemrecht"
 
-#: app/templates/issues/show.html:224
+#: app/templates/issues/show.html:219
 msgid "You have the right to vote."
 msgstr "Je hebt stemrecht."
 
-#: app/templates/issues/show.html:226
+#: app/templates/issues/show.html:221
 #, python-format
 msgid "%(count)s of %(needed)s quality marks for the right to vote"
 msgstr "%(count)s van %(needed)s keurmerken voor stemrecht"
 
-#: app/templates/issues/show.html:229
+#: app/templates/issues/show.html:224
 msgid "You earn a quality mark with a well argued contribution to a discussion."
 msgstr "Een keurmerk verdien je met een goed onderbouwde bijdrage aan een discussie."
 
-#: app/templates/issues/show.html:232
+#: app/templates/issues/show.html:227
 msgid "to see your right to vote."
 msgstr "om je stemrecht te zien."
 
@@ -7270,15 +7189,11 @@ msgstr "De knop wordt pas actief als de titel exact klopt."
 msgid "Manage"
 msgstr "Beheer"
 
-#: app/templates/moderator/beheer.html:26
-msgid "Issue management"
-msgstr "Vraagstukbeheer"
-
-#: app/templates/moderator/beheer.html:31
+#: app/templates/moderator/beheer.html:30
 msgid "Your issue"
 msgstr "Jouw vraagstuk"
 
-#: app/templates/moderator/beheer.html:32
+#: app/templates/moderator/beheer.html:31
 #: app/templates/moderator/dashboard.html:430
 #, python-format
 msgid "%(num)d open report"
@@ -7286,205 +7201,205 @@ msgid_plural "%(num)d open reports"
 msgstr[0] "%(num)d open melding"
 msgstr[1] "%(num)d open meldingen"
 
-#: app/templates/moderator/beheer.html:34
+#: app/templates/moderator/beheer.html:33
 msgid "The delete and hide actions are here, no longer on the public page. Hiding can be undone. Deleting cannot be undone and also removes the reactions. What you may do depends on your role and whether this is your issue."
 msgstr "De verwijder- en verberg-acties staan hier, niet meer op de openbare pagina. Verbergen is omkeerbaar. Verwijderen is onomkeerbaar en haalt ook de reacties weg. Wat je mag, hangt af van je rol en of dit jouw vraagstuk is."
 
-#: app/templates/moderator/beheer.html:42
+#: app/templates/moderator/beheer.html:41
 msgid "This issue"
 msgstr "Dit vraagstuk"
 
-#: app/templates/moderator/beheer.html:47
+#: app/templates/moderator/beheer.html:46
 msgid "Created by you"
 msgstr "Aangemaakt door jou"
 
-#: app/templates/moderator/beheer.html:47
+#: app/templates/moderator/beheer.html:46
 msgid "Created by"
 msgstr "Aangemaakt door"
 
-#: app/templates/moderator/beheer.html:47
+#: app/templates/moderator/beheer.html:46
 msgid "Created by a deleted account"
 msgstr "Aangemaakt door een verwijderd account"
 
-#: app/templates/moderator/beheer.html:63
+#: app/templates/moderator/beheer.html:62
 msgid "Archive"
 msgstr "Archiveren"
 
-#: app/templates/moderator/beheer.html:68
+#: app/templates/moderator/beheer.html:67
 msgid "Delete issue"
 msgstr "Vraagstuk verwijderen"
 
-#: app/templates/moderator/beheer.html:82
+#: app/templates/moderator/beheer.html:81
 msgid "Which proposals"
 msgstr "Welke voorstellen"
 
-#: app/templates/moderator/beheer.html:83
+#: app/templates/moderator/beheer.html:82
 msgctxt "filter"
 msgid "All"
 msgstr "Alle"
 
-#: app/templates/moderator/beheer.html:83
+#: app/templates/moderator/beheer.html:82
 msgctxt "filter"
 msgid "Visible"
 msgstr "Zichtbaar"
 
-#: app/templates/moderator/beheer.html:83
+#: app/templates/moderator/beheer.html:82
 msgctxt "filter"
 msgid "Hidden"
 msgstr "Verborgen"
 
-#: app/templates/moderator/beheer.html:95
+#: app/templates/moderator/beheer.html:94
 msgid "Hidden"
 msgstr "Verborgen"
 
-#: app/templates/moderator/beheer.html:97
+#: app/templates/moderator/beheer.html:96
 msgid "Visible"
 msgstr "Zichtbaar"
 
-#: app/templates/moderator/beheer.html:103
-#: app/templates/moderator/beheer.html:181
+#: app/templates/moderator/beheer.html:102
+#: app/templates/moderator/beheer.html:180
 #: app/templates/moderator/events.html:66
 msgid "deleted account"
 msgstr "verwijderd account"
 
-#: app/templates/moderator/beheer.html:108
+#: app/templates/moderator/beheer.html:107
 msgctxt "hidden by"
 msgid "you"
 msgstr "jou"
 
-#: app/templates/moderator/beheer.html:108
+#: app/templates/moderator/beheer.html:107
 msgctxt "hidden by"
 msgid "a deleted account"
 msgstr "een verwijderd account"
 
-#: app/templates/moderator/beheer.html:108
+#: app/templates/moderator/beheer.html:107
 #, python-format
 msgid "Hidden by %(name)s, %(date)s"
 msgstr "Verborgen door %(name)s, %(date)s"
 
-#: app/templates/moderator/beheer.html:119
+#: app/templates/moderator/beheer.html:118
 msgid "Make visible"
 msgstr "Zichtbaar maken"
 
-#: app/templates/moderator/beheer.html:121
+#: app/templates/moderator/beheer.html:120
 #: app/templates/moderator/melding_beoordelen.html:138
 msgid "Hide"
 msgstr "Verbergen"
 
-#: app/templates/moderator/beheer.html:132
+#: app/templates/moderator/beheer.html:131
 msgid "No hidden proposals."
 msgstr "Geen verborgen voorstellen."
 
-#: app/templates/moderator/beheer.html:132
+#: app/templates/moderator/beheer.html:131
 msgid "No visible proposals."
 msgstr "Geen zichtbare voorstellen."
 
-#: app/templates/moderator/beheer.html:140
+#: app/templates/moderator/beheer.html:139
 msgid "Who may do what"
 msgstr "Wie mag wat"
 
-#: app/templates/moderator/beheer.html:143
+#: app/templates/moderator/beheer.html:142
 msgid "this is your issue"
 msgstr "dit is jouw vraagstuk"
 
-#: app/templates/moderator/beheer.html:146
+#: app/templates/moderator/beheer.html:145
 msgid "Hide proposals here and make them visible again"
 msgstr "Voorstellen hier verbergen en weer zichtbaar maken"
 
-#: app/templates/moderator/beheer.html:147
+#: app/templates/moderator/beheer.html:146
 msgid "Delete proposals under this issue"
 msgstr "Voorstellen onder dit vraagstuk verwijderen"
 
-#: app/templates/moderator/beheer.html:148
+#: app/templates/moderator/beheer.html:147
 msgid "Delete this issue itself"
 msgstr "Dit vraagstuk zelf verwijderen"
 
-#: app/templates/moderator/beheer.html:149
+#: app/templates/moderator/beheer.html:148
 msgid "Archive issues and set the rights"
 msgstr "Vraagstukken archiveren en de rechten instellen"
 
-#: app/templates/moderator/beheer.html:152
+#: app/templates/moderator/beheer.html:151
 msgid "Deleting proposals is turned off for moderators"
 msgstr "Voorstellen verwijderen staat voor moderators uit"
 
-#: app/templates/moderator/beheer.html:153
+#: app/templates/moderator/beheer.html:152
 msgid "Only an admin can set the rights"
 msgstr "De rechten instellen kan alleen een admin"
 
-#: app/templates/moderator/beheer.html:154
+#: app/templates/moderator/beheer.html:153
 msgid "Only an admin can delete someone else's issue"
 msgstr "Andermans vraagstuk verwijderen kan alleen een admin"
 
-#: app/templates/moderator/beheer.html:166
+#: app/templates/moderator/beheer.html:165
 #, python-format
 msgid "A senior moderator may delete all proposals. An admin may do everything. You set these rights under %(rights_word)s."
 msgstr "Senior moderator mag alle voorstellen verwijderen. Admin mag alles. Jij stelt deze rechten in bij %(rights_word)s."
 
-#: app/templates/moderator/beheer.html:166
+#: app/templates/moderator/beheer.html:165
 #, python-format
 msgid "A senior moderator may delete all proposals. An admin may do everything. An admin sets these rights under %(rights_word)s."
 msgstr "Senior moderator mag alle voorstellen verwijderen. Admin mag alles. Een admin stelt deze rechten in bij %(rights_word)s."
 
 #. heading of the log of deleted events on the moderator page with all events.
-#: app/templates/moderator/beheer.html:171
+#: app/templates/moderator/beheer.html:170
 #: app/templates/moderator/events.html:62
 msgid "Log"
 msgstr "Logboek"
 
-#: app/templates/moderator/beheer.html:181
+#: app/templates/moderator/beheer.html:180
 #: app/templates/moderator/events.html:66
 msgid "You"
 msgstr "Jij"
 
-#: app/templates/moderator/beheer.html:186
+#: app/templates/moderator/beheer.html:185
 #, python-format
 msgid "hid \"%(snap)s\""
 msgstr "verborg \"%(snap)s\""
 
-#: app/templates/moderator/beheer.html:187
+#: app/templates/moderator/beheer.html:186
 #, python-format
 msgid "made \"%(snap)s\" visible again"
 msgstr "maakte \"%(snap)s\" weer zichtbaar"
 
-#: app/templates/moderator/beheer.html:188
+#: app/templates/moderator/beheer.html:187
 #, python-format
 msgid "deleted \"%(snap)s\""
 msgstr "verwijderde \"%(snap)s\""
 
 #. log of the issue management: the organiser chose "Make public" for the event
 #. "snap".
-#: app/templates/moderator/beheer.html:190
+#: app/templates/moderator/beheer.html:189
 #, python-format
 msgid "made the issues of the event \"%(snap)s\" publicly accessible"
 msgstr "maakte de vraagstukken van het event \"%(snap)s\" publiek toegankelijk"
 
 #. log of the issue management: the organiser chose "No longer public" for the
 #. event "snap".
-#: app/templates/moderator/beheer.html:192
+#: app/templates/moderator/beheer.html:191
 #, python-format
 msgid "made the event \"%(snap)s\" visible only to its participants again"
 msgstr "maakte het event \"%(snap)s\" weer alleen zichtbaar voor de deelnemers"
 
 #. log of the issue management: a new link (code) was made for the event
 #. "snap".
-#: app/templates/moderator/beheer.html:194
+#: app/templates/moderator/beheer.html:193
 #, python-format
 msgid "made a new link for the event \"%(snap)s\""
 msgstr "maakte een nieuwe link voor het event \"%(snap)s\""
 
 #. log of the issue management (events step 1j): all issues of the event "snap"
 #. went to the next phase.
-#: app/templates/moderator/beheer.html:196
+#: app/templates/moderator/beheer.html:195
 #, python-format
 msgid "moved all issues of the event \"%(snap)s\" to the next phase"
 msgstr "zette alle vraagstukken van het event \"%(snap)s\" naar de volgende fase"
 
-#: app/templates/moderator/beheer.html:197
+#: app/templates/moderator/beheer.html:196
 #, python-format
 msgid "deleted the issue \"%(snap)s\""
 msgstr "verwijderde het vraagstuk \"%(snap)s\""
 
-#: app/templates/moderator/beheer.html:201
+#: app/templates/moderator/beheer.html:200
 msgid "Nothing hidden or deleted yet."
 msgstr "Nog niets verborgen of verwijderd."
 

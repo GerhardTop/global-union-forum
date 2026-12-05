@@ -23,7 +23,6 @@
     <header class="gu-mgmt__head">
       {% from '_back.html' import back_issue with context %}
       {{ back_issue(issue) }}
-      <p class="gu-eyebrow gu-mgmt__eyebrow">{{ _('Issue management') }}</p>
       <h1 class="gu-mgmt__title" lang="{{ issue.lang or lang }}">{{ issue.title }}</h1>
       <div class="gu-mgmt__pills">
         <span class="gu-pill gu-mgmt__pill--phase">{% if issue.is_closed and not issue.is_archived %}{{ _('Closed') }}{% else %}{{ _('Phase') }} {{ phase_labels_all.get(issue.phase, issue.phase) }}{% endif %}</span>

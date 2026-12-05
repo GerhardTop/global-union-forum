@@ -392,7 +392,7 @@ def test_start_form_layout(app, db, make_user):
     user = make_user()
     page = _get(app, '/gesprekken/nieuw', user)
     assert 'Toelichting' in page and 'eerste bericht' not in page.lower()
-    for text in ('Feiten en discussie beginnen', 'Stemmen sluit', 'placeholder="23:59"', 'Naam van het event', 'Dag toevoegen',
+    for text in ('Voorstellen maken', 'Voorstellen aanpassen', 'Stemmen sluit', 'placeholder="23:59"', 'Naam van het event', 'Dag toevoegen',
                  'Online bijdragen open tussen de eerste en laatste dag', 'Locatie', 'Afsluiten met een samenvattend voorstel',
                  'name="fact_0_text"', 'data-draft-key', 'beforeunload', 'min="0"'):
         assert text in page, text

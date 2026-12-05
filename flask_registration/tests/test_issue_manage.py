@@ -176,7 +176,7 @@ def test_header_pills_rights_and_log(app, db, world):
     log = _page(app, w['mod'], _path(issue)).split('id="mgmtLog"')[1].split('</section>')[0]
     assert 'verwijderde "Tweede voorstel bij de' in log
     en = _page(app, w['senior'], _path(issue), 'en')
-    assert 'Issue management' in en and 'Who may do what' in en and 'Senior moderator' in en and 'made "' in en
+    assert 'Issue management' not in en and 'Who may do what' in en and 'Senior moderator' in en and 'made "' in en
 
 
 def test_delete_from_the_screen_returns_to_it(app, db, world):

@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 import pytest
 from flask_babel import force_locale
 
-from app import digest, notifications, quality, reports, status
+from app import digest, issue_lifecycle, notifications, quality, reports, status
 from app.models import Notification, time_ago
 from tests.test_issue_polish import _client, _req, make_user  # noqa: F401  (fixture)
 
@@ -37,7 +37,7 @@ def _both(app, fn):
     (lambda: notifications._SUBJECTS['voorstel'], 'Nieuws over je voorstel', 'News about your proposal'),
     (lambda: notifications._SYSTEM_NOTES['schorsing'], 'Tot dan kun je blijven lezen, maar niet bijdragen of stemmen.',
      'Until then you can still read, but not contribute or vote.'),
-    (lambda: notifications._PHASES['stemmen'], 'Stemmen', 'Voting'),
+    (lambda: issue_lifecycle.quoted_phase('stemmen'), '‘Stemmen’', '‘Voting’'),
     (lambda: reports.wait_bucket(datetime.utcnow() - timedelta(days=3))['label'], '3 dagen', '3 days'),
     (lambda: time_ago(datetime.utcnow() - timedelta(days=1, hours=1)), '1 dag geleden', '1 day ago'),
     (lambda: time_ago(datetime.utcnow() - timedelta(hours=2, minutes=5)), '2 uur geleden', '2 hours ago'),

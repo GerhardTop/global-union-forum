@@ -8,9 +8,9 @@
 {# name_prefix (stap 5): voor een feitblok binnen een ander formulier, bijvoorbeeld 'fact_'. #}
 {% macro fact_fields(prefix, data, errs, name_prefix='') %}
   <div class="gu-fact-form__field">
-    <label for="{{ prefix }}-title">{{ _('Title (the core)') }}</label>
+    {# TRANSLATORS: label of the short title of a fact (step 1o4: one word; the field itself stops at 80 characters). #}
+    <label for="{{ prefix }}-title">{{ pgettext('fact field', 'Headline') }}</label>
     <input type="text" class="gu-input{% if errs.get('title') %} gu-input--error{% endif %}" id="{{ prefix }}-title" name="{{ name_prefix }}title" maxlength="80" required value="{{ data.get('title', '') }}">
-    <span class="gu-composer__hint">{{ _('A short headline, at most 80 characters') }}</span>
     {% if errs.get('title') %}<p class="gu-join__formError">{{ _('Give a short title (at most 80 characters).') }}</p>{% endif %}
   </div>
   <div class="gu-fact-form__field">
@@ -45,8 +45,9 @@
   </fieldset>
   <div class="gu-fact-form__field">
     <label for="{{ prefix }}-source">{{ _('Source') }}</label>
-    <input type="text" class="gu-input{% if errs.get('source') %} gu-input--error{% endif %}" id="{{ prefix }}-source" name="{{ name_prefix }}source" maxlength="500" required value="{{ data.get('source', '') }}">
-    <span class="gu-composer__hint">{{ _('A link, and where in the source it can be found (page, chapter or time)') }}</span>
+    <input type="text" class="gu-input{% if errs.get('source') %} gu-input--error{% endif %}" id="{{ prefix }}-source" name="{{ name_prefix }}source" maxlength="500" required
+           {# TRANSLATORS: example in the empty source field of a fact: a link and where in the source (here a page); use the usual abbreviation for "page" in your language. #}
+           placeholder="{{ _('https://… p. 12') }}" value="{{ data.get('source', '') }}">
     {% if errs.get('source') %}<p class="gu-join__formError">{{ _('Give a source.') }}</p>{% endif %}
   </div>
 {% endmacro %}

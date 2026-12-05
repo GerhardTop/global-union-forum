@@ -354,10 +354,12 @@ class TestLogin:
         })
 
         # Blokker 1: correcte credentials, maar niet-bevestigd account —
-        # geen redirect (blijft op de pagina), geen sessie, wél de modal.
+        # geen redirect (blijft op de pagina), geen sessie. Step 1o4: a small
+        # error message at the top of the content, no window.
         assert response.status_code == 200
         html = response.get_data(as_text=True)
-        assert 'guUnverifiedModal' in html
+        assert 'id="guUnverified"' in html and 'role="alert"' in html
+        assert 'gu-modal' not in html
         with client.session_transaction() as sess:
             assert '_user_id' not in sess
     

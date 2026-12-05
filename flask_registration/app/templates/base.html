@@ -42,36 +42,7 @@
                     </div>
                     {% endfor %}
                 </div>
-                <script nonce="{{ csp_nonce() }}">
-                  (function () {
-                    document.querySelectorAll('.gu-flash').forEach(function (box) {
-                      var left = parseInt(box.dataset.delay, 10);
-                      var timer = null, started = 0, hover = false, focus = false;
-                      function close() {
-                        clearTimeout(timer);
-                        var list = box.parentNode;
-                        box.remove();
-                        if (list && !list.children.length) list.remove();
-                      }
-                      function run() {
-                        if (!left || hover || focus || timer) return;
-                        started = Date.now();
-                        timer = setTimeout(close, Math.max(left, 0));
-                      }
-                      function pause() {
-                        if (!timer) return;
-                        clearTimeout(timer); timer = null;
-                        left -= Date.now() - started;
-                      }
-                      box.querySelector('.gu-flash__close').addEventListener('click', close);
-                      box.addEventListener('mouseenter', function () { hover = true; pause(); });
-                      box.addEventListener('mouseleave', function () { hover = false; run(); });
-                      box.addEventListener('focusin', function () { focus = true; pause(); });
-                      box.addEventListener('focusout', function () { focus = false; run(); });
-                      run();
-                    });
-                  })();
-                </script>
+                {% include '_flash_script.html' %}
                 {% endif %}
             {% endwith %}
 

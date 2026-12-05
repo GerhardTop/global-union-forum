@@ -62,10 +62,8 @@
               aria-pressed="{{ 'true' if vote.mine == c else 'false' }}">{{ choice_labels[c] }}</button>
       {% endfor %}
     </form>
-    <p class="gu-composer__hint">
-      {% if vote.mine %}{{ _('Your vote: %(choice)s. You can change it until voting closes.', choice=choice_labels[vote.mine]) }}
-      {% else %}{{ _('You can change your vote until voting closes.') }}{% endif %}
-    </p>
+    {#- Step 1o4 (T4): no line on changing the vote; the chosen button can be pressed again. #}
+    {% if vote.mine %}<p class="gu-composer__hint">{{ _('Your vote: %(choice)s.', choice=choice_labels[vote.mine]) }}</p>{% endif %}
     {%- if vote.ask_participant %}
     {# Representativeness 1c (docs/representativiteit.md K1, K2; artboard
        docs/design/representativiteit-vragen.html): once, right after the

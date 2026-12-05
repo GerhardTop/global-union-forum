@@ -40,9 +40,40 @@ from datetime import datetime, timedelta
 
 from sqlalchemy import func
 
+from flask_babel import lazy_gettext
+
 from app import db
 from app.models import (AppSetting, Issue, IssueFollow, IssueProposal, IssueProposalSupport, IssueProposalVote,
                         Post, QualityAward)
+
+
+# Step 1o4: the names of the phases, as on the phase bar (issues/_steps.html),
+# also in the notifications, the emails and the summary (in quotes, T11).
+PHASE_LABELS = {'feiten': lazy_gettext('Making proposals'),
+                'bijstellen': lazy_gettext('Adjust the proposals'),
+                'stemmen': lazy_gettext('Voting'),
+                'samenvatten': lazy_gettext('Summary proposal'),
+                'vervolg': lazy_gettext('Follow-up')}
+
+
+# The phase bar of an old public proposal in the forum (forum/_proposal_steps.html).
+FORUM_PHASE_LABELS = {'feiten': lazy_gettext('Facts and discussion'),
+                      'bijstellen': lazy_gettext('Revise the proposal'),
+                      'stemmen': lazy_gettext('Voting'),
+                      'vervolg': lazy_gettext('Follow-up')}
+
+
+def phase_name(code, forum=False):
+    """The name of a phase in the current language, as on the phase bar
+    (forum: the bar of an old public proposal)."""
+    labels = FORUM_PHASE_LABELS if forum else PHASE_LABELS
+    return str(labels[code]) if code in labels else (code or '')
+
+
+def quoted_phase(code, forum=False):
+    """The name of a phase in quotes, for running text (T11)."""
+    return f'\u2018{phase_name(code, forum)}\u2019'
+
 
 SILENCE_KEY = 'issue_facts_silence_days'
 DEFAULT_SILENCE_DAYS = 5

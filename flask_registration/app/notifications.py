@@ -518,11 +518,11 @@ def emit_tick(now=None):
     return made
 
 
-_PHASES = {'feiten': lazy_pgettext('notification phase', 'Facts'),
-           'bijstellen': lazy_pgettext('notification phase', 'Adjusting'),
-           'stemmen': lazy_pgettext('notification phase', 'Voting'),
-           'samenvatten': lazy_pgettext('notification phase', 'Summarising'),
-           'vervolg': lazy_pgettext('notification phase', 'Follow-up')}
+def _phase(code, forum=False):
+    """Step 1o4: the name of the phase as on the phase bar, in quotes (T11);
+    forum: an old public proposal, with the names of its own phase bar."""
+    from app import issue_lifecycle
+    return issue_lifecycle.quoted_phase(code, forum)
 
 
 def _tick_line(n, lang):
@@ -573,7 +573,7 @@ def _tick_line(n, lang):
             return gettext('A new voting round on your issue %(title)s has opened.', title=t), url
         return gettext('A new voting round on %(title)s has opened.', title=t), url
     phase = parts[4] if kind == 'voorstel' else parts[3]
-    label = str(_PHASES[phase]) if phase in _PHASES else phase
+    label = _phase(phase, forum=source == 'proposal')
     if kind == 'voorstel':
         if source == 'proposal':
             return gettext('Your proposal %(title)s moves on to the next phase: %(phase)s.', title=t, phase=label), url
@@ -603,7 +603,7 @@ def _event_line(n, parts, lang):
         # TRANSLATORS: notification to a participant of an event when the new issue is gone again.
         return gettext('A new issue was added to the event %(name)s.', name=name), url
     phase = parts[3] if len(parts) > 3 else ''
-    label = str(_PHASES[phase]) if phase in _PHASES else phase
+    label = _phase(phase)
     # TRANSLATORS: notification to a participant of an event; %(name)s is the event in quotes, %(phase)s the name of the phase.
     return gettext('All issues of the event %(name)s have moved to a new phase: %(phase)s.', name=name,
                    phase=label), url

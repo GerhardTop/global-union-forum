@@ -84,8 +84,8 @@ def login():
     form = LoginForm()
     login_error = False
     # Gevuld i.p.v. ingelogd wanneer credentials kloppen maar het account nog
-    # niet bevestigd is (Blokker 1) — login.html toont dan een modal i.p.v.
-    # de gebruiker in te loggen.
+    # niet bevestigd is (Blokker 1). Step 1o4: login.html shows a small error
+    # message at the top of the content (no window), with the resend button.
     unverified_email = None
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data.lower().strip()).first()
@@ -429,11 +429,9 @@ def verify_email(token):
             session.clear()
             session['lang'] = lang
             login_user(user)
-        if back:
-            # Events step 1g: back to the event, with the confirmation as a message.
-            flash(gettext('Email address confirmed!'), 'success')
-            return redirect(back)
-        session['modal'] = 'verified'
+        # Step 1o4: a small message at the top of the content, no window (also back at the event, step 1g).
+        # TRANSLATORS: message at the top of the page after clicking the confirmation link in the email.
+        flash(gettext('Email address confirmed. You are now logged in.'), 'success')
     return redirect(back or url_for('main.index'))
 
 
@@ -466,7 +464,7 @@ def verify_resend():
 def verify_resend_onbevestigd():
     """
     Verificatiemail opnieuw versturen voor een gebruiker die NOG NIET is
-    ingelogd — het pad vanuit de modal die login() toont wanneer credentials
+    ingelogd: het pad vanuit de melding die login() toont wanneer credentials
     kloppen maar het account niet bevestigd is (Blokker 1). Bewust GEEN
     @login_required: 'verify_resend' hierboven werkt hier niet, want de
     gebruiker mag op dit punt per ontwerp nog niet ingelogd zijn.

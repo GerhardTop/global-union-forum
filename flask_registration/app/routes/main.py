@@ -125,8 +125,7 @@ def set_lang(code):
 
 @main.route("/")
 def index():
-    modal = session.pop('modal', None)
-    return render_template("index.html", modal=modal)
+    return render_template("index.html")
 
 
 @main.route("/manifest")

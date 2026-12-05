@@ -143,8 +143,8 @@ def test_the_summary_mentions_no_initiator_inside_an_event(app, make_user, on):
     with app.test_request_context():
         out = render_template('forum/_digest_items.html', base='',
                               items=[{'issue_id': issue.id, 'title': issue.title, 'changes': [types['issue_samenvatten']]}])
-    assert 'Now the summary proposal is made, which is voted on again' in out or \
-        'Nu wordt het samenvattende voorstel gemaakt' in out
+    # Step 1o4: the name of the phase as on the phase bar, the same inside and outside an event.
+    assert 'The phase ‘Summary proposal’ has started' in out or 'De fase ‘Samenvattend voorstel’ is begonnen' in out
 
 
 # ── Outside an event and with EVENTS off: as before ──────────────────────

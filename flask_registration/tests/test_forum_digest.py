@@ -166,13 +166,14 @@ class TestDigest:
         return anna, t
 
     @pytest.mark.parametrize('lang,expected,absent', [
-        ('nl', ('Je dagelijkse samenvatting', 'Het stemmen is geopend, tot ', 'Nieuwe reacties: 1'),
-         ('Your daily summary', 'Voting has opened', 'New replies')),
-        ('en', ('Your daily summary', 'Voting has opened, until ', 'New replies: 1'),
-         ('Je dagelijkse samenvatting', 'Het stemmen is geopend', 'Nieuwe reacties')),
+        # Step 1o4: the phase by the name of the phase bar, in quotes (T11).
+        ('nl', ('Je dagelijkse samenvatting', 'De fase ‘Stemmen’ is begonnen, tot ', 'Nieuwe reacties: 1'),
+         ('Your daily summary', 'The phase', 'New replies')),
+        ('en', ('Your daily summary', 'The phase ‘Voting’ has started, until ', 'New replies: 1'),
+         ('Je dagelijkse samenvatting', 'De fase', 'Nieuwe reacties')),
         # No stored preference yet: Dutch.
-        (None, ('Je dagelijkse samenvatting', 'Het stemmen is geopend, tot ', 'Nieuwe reacties: 1'),
-         ('Your daily summary', 'Voting has opened', 'New replies')),
+        (None, ('Je dagelijkse samenvatting', 'De fase ‘Stemmen’ is begonnen, tot ', 'Nieuwe reacties: 1'),
+         ('Your daily summary', 'The phase', 'New replies')),
     ])
     def test_summarises_phase_change_and_activity(self, app, db, make_user, make_proposal, mails,
                                                   lang, expected, absent):
@@ -303,7 +304,7 @@ class TestDigest:
         assert 'data-category="samenvatting" data-unread' in page
         assert f'aria-label="Meldingen, {rows + 1} nieuw"' in _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
         page = _req(_client(app, anna), 'GET', '/meldingen/samenvatting').get_data(as_text=True)
-        assert 'Het voorstel wordt bijgesteld' in page and '<a href="/meldingen" class="gu-back__link"' in page
+        assert 'De fase ‘Voorstel bijstellen’ is begonnen' in page and '<a href="/meldingen" class="gu-back__link"' in page
         after = _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
         assert (f'aria-label="Meldingen, {rows} nieuw"' if rows else 'aria-label="Meldingen"') in after
 

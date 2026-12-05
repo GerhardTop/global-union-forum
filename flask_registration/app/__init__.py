@@ -192,6 +192,10 @@ def _migrate_columns():
     joined = events.migrate_participants()
     if joined:
         events.log.info('Follows of events made participations: %d', joined)
+    # Events step 1o4 (K24): moderators and admins no longer take part by opening a page (once).
+    left = events.remove_staff_participations()
+    if left:
+        events.log.info('Participations of moderators and admins by opening removed: %d', left)
     # Polijstronde P6: een lopende stemming over een samenvattend voorstel
     # uit de vervolgfase naar de eigen fase samenvatten (idempotent).
     from app import issue_lifecycle
@@ -1023,6 +1027,9 @@ def create_app():
         from app import notifications
         return notifications.unread_total(current_user)
     app.jinja_env.globals['unread_notifications'] = unread_notifications
+    # Step 1o4: the name of a phase as on the phase bar, in quotes (T11), also in the summary email.
+    from app.issue_lifecycle import quoted_phase
+    app.jinja_env.globals['quoted_phase'] = quoted_phase
     from app.models import deleted_label
     app.jinja_env.globals['deleted_label'] = deleted_label
 

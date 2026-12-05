@@ -250,6 +250,7 @@ def test_every_extracted_msgid_is_in_the_catalog(lang):
 # NL translations identical to their msgid, on purpose. Anything else that
 # stays identical is a Dutch msgid or an untranslated English text.
 SAME_IN_DUTCH = {
+    'https://… p. 12': 'voorbeeld in het bronveld: een link en p. voor pagina, zoals in het Nederlands',
     '%(citation)s, via Our World in Data': 'bronvermelding, via is ook Nederlands',
     'Freedom for all': 'slogan, niet vertalen',
     'Dashboard': 'leenwoord', 'Privacy': 'leenwoord', 'Cookies': 'leenwoord', 'Spam': 'leenwoord',
@@ -294,6 +295,7 @@ SAME_IN_GERMAN = {
 # Spanish translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_es.md).
 SAME_IN_SPANISH = {
+    'https://… p. 12': 'ejemplo en el campo de la fuente: p. es la abreviatura de página',
     'Freedom for all': 'eslogan, no se traduce',
     'Spam': 'préstamo', 'Cookies': 'préstamo',
     'No': 'igual en español', 'no': 'igual en español', 'Neutral': 'igual en español',
@@ -306,6 +308,7 @@ SAME_IN_SPANISH = {
 # French translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_fr.md).
 SAME_IN_FRENCH = {
+    'https://… p. 12': 'exemple dans le champ de la source : p. abrège page',
     'Licence': 'identique en français',
     '%(citation)s, via Our World in Data': 'mention de la source, via est aussi français',
     'Freedom for all': 'slogan, non traduit',

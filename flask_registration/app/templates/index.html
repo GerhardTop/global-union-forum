@@ -66,42 +66,6 @@
   </div>
 </section>
 
-{% if modal %}
-<div class="gu-modal-overlay" id="guModal" role="dialog" aria-modal="true">
-  <div class="gu-modal">
-    <button class="gu-modal__close" id="guModalClose" aria-label="{{ _('Close') }}">✕</button>
-    {% if modal == 'email_sent' %}
-      <p class="gu-eyebrow">Global Union Forum</p>
-      <h2 class="gu-modal__title">
-        {{ _('Almost there!') }}
-      </h2>
-      <p class="gu-modal__body">
-        {{ _('Check your inbox for a confirmation link.') }}
-      </p>
-    {% elif modal == 'verified' %}
-      <p class="gu-eyebrow">Global Union Forum</p>
-      <h2 class="gu-modal__title">
-        {{ _('Email address confirmed!') }}
-      </h2>
-      <p class="gu-modal__body">
-        {{ _('You are now logged in.') }}
-      </p>
-    {% endif %}
-  </div>
-</div>
-<script nonce="{{ csp_nonce() }}">
-  (function () {
-    var overlay = document.getElementById('guModal');
-    var closeBtn = document.getElementById('guModalClose');
-    function closeModal() { overlay.style.display = 'none'; }
-    closeBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
-    {% if modal == 'verified' %}
-    setTimeout(closeModal, 2000);
-    {% endif %}
-  })();
-</script>
-{% endif %}
 
 {# ── CampaignGrid ─────────────────────────────────────── #}
 <section class="gu-section gu-section--soft" id="idee">

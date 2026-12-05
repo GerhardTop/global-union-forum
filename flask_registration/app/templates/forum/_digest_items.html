@@ -19,20 +19,19 @@
       {% for c in item.changes %}
       {% set until = digest_dt(c.get('until')) %}
       <li>
-        {%- if c.type == 'stemmen_open' -%}{{ _('Voting has opened, until %(date)s', date=until | datetimeformat('d MMMM y HH:mm')) if until else _('Voting has opened') }}
+        {#- Step 1o4: the phases by the names of the phase bar, in quotes (T11). -#}
+        {%- if c.type == 'stemmen_open' -%}{{ _('The phase %(phase)s has started, until %(date)s', phase=quoted_phase('stemmen'), date=until | datetimeformat('d MMMM y HH:mm')) if until else _('The phase %(phase)s has started', phase=quoted_phase('stemmen')) }}
         {%- elif c.type == 'sluit_binnenkort' -%}{{ _('Voting closes soon: %(date)s', date=until | datetimeformat('d MMMM y HH:mm')) }}
-        {%- elif c.type == 'bijstellen' -%}{{ _('The proposal is being revised') }}
+        {%- elif c.type == 'bijstellen' -%}{{ _('The phase %(phase)s has started', phase=quoted_phase('bijstellen', true)) }}
         {%- elif c.type == 'ronde_open' -%}{{ _('Round %(n)s opened, voting until %(date)s', n=c.number, date=until | datetimeformat('d MMMM y HH:mm')) }}
         {%- elif c.type == 'ronde_uitslag' -%}
           {%- if c.pct is none -%}{{ _('Round %(n)s: rejected, no valid votes', n=c.number) }}
           {%- elif c.result == 'aangenomen' -%}{{ _('Round %(n)s: adopted with %(pct)s%% in favour', n=c.number, pct=c.pct | decimalformat('0.#')) }}
           {%- else -%}{{ _('Round %(n)s: rejected with %(pct)s%% in favour', n=c.number, pct=c.pct | decimalformat('0.#')) }}{%- endif -%}
-        {%- elif c.type == 'issue_bijstellen' -%}{{ _('The revision phase has started: proposers can refine their proposals') }}
+        {%- elif c.type == 'issue_bijstellen' -%}{{ _('The phase %(phase)s has started', phase=quoted_phase('bijstellen')) }}
         {%- elif c.type == 'issue_heropend' -%}{{ _('The issue has been reopened for discussion') }}
-        {#- TRANSLATORS: in the summary of notifications, for an issue of an event (events step 1l): the initiator or the organiser makes it. -#}
-        {%- elif c.type == 'issue_samenvatten' and c.event -%}{{ _('Now the summary proposal is made, which is voted on again') }}
-        {%- elif c.type == 'issue_samenvatten' -%}{{ _('The initiator now makes the summary proposal, which is voted on again') }}
-        {%- elif c.type == 'issue_vervolg' -%}{{ _('The deliberation has ended. The issue is in the follow-up phase') }}
+        {%- elif c.type == 'issue_samenvatten' -%}{{ _('The phase %(phase)s has started', phase=quoted_phase('samenvatten')) }}
+        {%- elif c.type == 'issue_vervolg' -%}{{ _('The phase %(phase)s has started', phase=quoted_phase('vervolg')) }}
         {#- TRANSLATORS: in the summary of notifications, for an issue of an event (events step 1l): the initiator or the organiser wrote it. -#}
         {%- elif c.type == 'issue_vervolgtekst' and c.event -%}{{ _('There is a new update on what happens next') }}
         {%- elif c.type == 'issue_vervolgtekst' -%}{{ _('The initiator has described what happens next') }}

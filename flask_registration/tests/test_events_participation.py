@@ -186,7 +186,7 @@ def test_notifications_for_a_new_issue_and_the_next_phase(app, make_user, on):
     phase_rows = [n for n in _rows(participant) if ':phase:' in n.event_key]
     assert len(phase_rows) == 1 and len([n for n in _rows(organiser) if ':phase:' in n.event_key]) == 0
     text, url = notifications.notification_line(phase_rows[0], 'en')
-    assert text == f'All issues of the event ‘{event.name}’ have moved to a new phase: Adjusting.'
+    assert text == f'All issues of the event ‘{event.name}’ have moved to a new phase: ‘Adjust the proposals’.'
     assert url.endswith(f'/{event.code}')
     with app.test_request_context():
         subject, _html = notifications.email_for(_db.session.get(User, participant.id), phase_rows[0])
@@ -196,7 +196,7 @@ def test_notifications_for_a_new_issue_and_the_next_phase(app, make_user, on):
 def test_the_notifications_can_be_switched_off_in_the_profile(app, make_user, on, monkeypatch):
     member = make_user()
     page = _get(_client(app, member), '/profiel/meldingen')[1]
-    assert 'Nieuws over een event waaraan je meedoet' in page and '<a href="/profile" class="gu-back__link"' in page
+    assert 'Nieuws over een event waaraan je meedoet' in page and '<a href="/meldingen" class="gu-back__link"' in page
     assert notifications.DEFAULTS['event'] == (True, False)
     monkeypatch.setitem(app.config, 'EVENTS', False)
     assert 'Nieuws over een event waaraan je meedoet' not in _get(_client(app, member), '/profiel/meldingen')[1]

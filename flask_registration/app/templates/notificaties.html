@@ -13,12 +13,14 @@
   <div class="gu-notif__wrap">
 
     {% from '_back.html' import back with context %}
-    {{ back(_('Profile'), url_for('profile.profile')) }}
+    {#- Step 1o4: always one level up to Notifications, where the button Settings is (B1, B3). #}
+    {{ back(_('Notifications'), url_for('profile.meldingen')) }}
     <h1 class="gu-notif__title">{{ _('Notifications') }}</h1>
     <p class="gu-notif__intro">{{ _('Choose what you hear about, and where. In the app you see everything under your notifications. The most important things you can also get by email.') }}</p>
 
     <form method="POST" action="{{ url_for('profile.notificaties') }}" class="gu-notif__form">
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+      <input type="hidden" name="next" value="{{ back_url }}">
 
       <div class="gu-notif__card gu-notif__matrix">
         <div class="gu-notif__head" aria-hidden="true">

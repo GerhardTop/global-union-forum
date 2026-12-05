@@ -150,8 +150,7 @@ def _password_strong(pw):
 
 # ── PRG (Post/Redirect/Get) form-state ──────────────────────────────────────
 #
-# Generaliseert het bestaande session['modal']-eenmalig-poppen-patroon
-# (zie main.index()) naar formuliervalidatie: na een mislukte POST bewaren
+# Een eenmalig-poppen-patroon in de sessie, voor formuliervalidatie: na een mislukte POST bewaren
 # we fouten + niet-gevoelige old-input één GET lang, redirecten (303), en de
 # GET popt het weer. Zo blijft de rest van de request-cyclus — inline rode
 # velden, scroll-naar-fout, blur-JS — precies zoals bij de oude in-place

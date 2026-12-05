@@ -251,7 +251,8 @@ def aanmelden():
         # aanmaken, geen mail versturen — zodat bots niet leren dat ze
         # gefilterd worden. Zelfde patroon als /feedback.
         if request.form.get('website', '').strip():
-            session['modal'] = 'email_sent'
+            # Step 1o4: a small message at the top of the content, no window.
+            flash(gettext('Check your inbox for a confirmation link.'), 'success')
             return redirect(url_for("main.index"))
 
         errors = {}
@@ -331,7 +332,8 @@ def aanmelden():
             else:
                 _send_verify_email(user, i18n.current(), current_app.config['SECRET_KEY'],
                                    next_path=session.get('return_to') if current_app.config.get('EVENTS') else None)
-            session['modal'] = 'email_sent'
+            # Step 1o4: a small message at the top of the content, no window.
+            flash(gettext('Check your inbox for a confirmation link.'), 'success')
             return redirect(url_for("main.index"))
 
         # PRG: fouten + old input (nooit het wachtwoord) één GET lang bewaren

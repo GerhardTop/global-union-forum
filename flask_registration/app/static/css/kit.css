@@ -3429,6 +3429,8 @@ select[size="0"]:not([multiple]) {
   padding-block-start: 16px; padding-inline: 40px; display: flex; flex-direction: column; gap: 8px; }
 .gu-flash { margin: 0; align-items: center; }
 .gu-flash__text { flex: 1 1 auto; margin: 0; }
+.gu-flash__line { margin: 0; }
+.gu-flash__form { margin-block-start: 8px; }
 .gu-flash__close { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 28px;
   block-size: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; }
 .gu-flash__close:hover { background: rgba(0, 0, 0, .06); }
@@ -4629,7 +4631,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-mgmt__ico { flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
 .gu-mgmt .gu-eyebrow { margin:0; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--mod-n500); }
 .gu-mgmt__head { padding:24px 0 16px; }
-.gu-mgmt .gu-mgmt__eyebrow { margin-top:16px; }
 .gu-mgmt__title { margin:7px 0 0; font-size:25px; font-weight:600; letter-spacing:-.02em; overflow-wrap:anywhere; }
 .gu-mgmt__pills { display:flex; align-items:center; gap:8px; margin-top:11px; flex-wrap:wrap; }
 .gu-mgmt__pill--phase { background:#eaf2fb; border-color:#c5dcf4; color:#1b5e9a; font-weight:600; }
@@ -5053,7 +5054,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventform__rules > .gu-join__check { margin-block-end: 12px; }
 .gu-eventform__rules > .gu-join__check:last-child { margin-block-end: 0; }
 .gu-eventform__rules > .gu-eventform__locked { margin-block-start: 4px; }
-.gu-cockpit__eventphase { margin: 8px 0 0; font-size: .875rem; color: var(--gu-fg-2); }
 @media (max-width: 559px) {
   .gu-eventpage__card { padding: 20px; }
   .gu-eventpage__title { font-size: 1.75rem; }

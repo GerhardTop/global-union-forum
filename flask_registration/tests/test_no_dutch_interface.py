@@ -456,7 +456,7 @@ def test_no_dutch_on_the_pages_of_events_step_1j(app, db, make_user, monkeypatch
     from app.models import Issue
     issue = Issue.query.filter(Issue.event_id.isnot(None)).order_by(Issue.id.desc()).first()
     page = _req(pages[0][0], 'GET', f'/vraagstuk/{issue.id}').get_data(as_text=True)
-    assert 'gu-cockpit__eventphase' in page
+    assert 'gu-cockpit__eventphase' not in page   # step 1o4: the link back names the event
     for text in _interface_texts(page, content):
         if WORD.search(text):
             found.setdefault('cockpit', []).append(text)

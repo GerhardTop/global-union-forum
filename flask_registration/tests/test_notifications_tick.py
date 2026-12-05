@@ -71,15 +71,15 @@ def test_phase_advance_once_and_initiator_gets_voorstel(app, db, make_user, mail
     assert len(rows) == 1 and rows[0].issue_id == issue.id
     assert rows[0].event_key == f'issue:{issue.id}:phase:bijstellen:{issue.phase_started_at.isoformat()}'
     text, url = notifications.notification_line(rows[0], 'nl')
-    assert text == f'‘{issue.title}’ is in een nieuwe fase: Bijstellen.' and url.endswith(f'/vraagstuk/{issue.id}')
+    assert text == f'‘{issue.title}’ is in een nieuwe fase: ‘Voorstellen aanpassen’.' and url.endswith(f'/vraagstuk/{issue.id}')
     assert notifications.notification_line(rows[0], 'en')[0] == \
-        f'‘{issue.title}’ has moved to a new phase: Adjusting.'
+        f'‘{issue.title}’ has moved to a new phase: ‘Adjust the proposals’.'
     # The initiator hears it as 'voorstel', not also as 'gevolgd'.
     assert _rows(host, 'gevolgd') == []
     own = _rows(host, 'voorstel')
     assert len(own) == 1
     assert notifications.notification_line(own[0], 'nl')[0] == \
-        f'Je vraagstuk ‘{issue.title}’ gaat een fase verder: Bijstellen.'
+        f'Je vraagstuk ‘{issue.title}’ gaat een fase verder: ‘Voorstellen aanpassen’.'
     # The in-app switch for 'gevolgd' is off: nothing.
     assert _rows(quiet) == []
 
@@ -172,7 +172,7 @@ def test_old_public_proposal_is_mirrored(app, db, make_user, mails):
     assert [n.category for n in _rows(fan)] == ['gevolgd']
     assert [n.category for n in _rows(host)] == ['voorstel']
     assert notifications.notification_line(_rows(host)[0], 'nl')[0] == \
-        f'Je voorstel ‘{title}’ gaat een fase verder: Stemmen.'
+        f'Je voorstel ‘{title}’ gaat een fase verder: ‘Stemmen’.'
     p = Proposal.query.filter_by(thread_id=t.id).one()
     p.phase, p.phase_changed_at, p.result, p.result_pct, p.result_at = 'vervolg', now, 'aangenomen', 70.0, now
     db.session.commit()
@@ -261,6 +261,6 @@ def test_email_only_tick_category_mails_once_and_stays_out_of_the_app(app, db, m
     sent = [(to, subject, html) for to, subject, html in mails if to == fan.email]
     assert len(sent) == 1                                    # the later ticks do not email again
     assert sent[0][1] == 'News about an issue you follow'    # in the user's language
-    assert 'has moved to a new phase: Adjusting.' in sent[0][2]
+    assert 'has moved to a new phase: ‘Adjust the proposals’.' in sent[0][2]
     token = sent[0][2].split('http://localhost/m/')[1].split('"')[0]   # step M1: the short link
     assert _req(_client(app), 'GET', f'/m/{token}').location.endswith(f'/vraagstuk/{issue.id}')

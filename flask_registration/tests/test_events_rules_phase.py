@@ -180,7 +180,8 @@ def test_no_phase_buttons_in_the_cockpit_also_not_for_the_initiator(app, make_us
     assert not issue_lifecycle.can_step(issue, member) and not issue_lifecycle.can_step(issue, organiser)
     page = _get(_client(app, member), f'/vraagstuk/{issue.id}')[1]
     assert f'/vraagstuk/{issue.id}/volgende-fase' not in page and 'id="beheer"' not in page
-    assert 'De fasen lopen gelijk voor het hele event.' in page and f'href="/{event.code}">Naar het event' in page
+    # Step 1o4 (R3, R4): no line on the phases; the link back names the event.
+    assert 'De fasen lopen gelijk' not in page and 'gu-back__link' in page
     assert _req(_client(app, member), 'POST', f'/vraagstuk/{issue.id}/volgende-fase').status_code == 403
     # The moderators' list: no button of its own, a link to the event.
     dashboard = _get(_client(app, make_user('moderator')), '/moderator')[1].split('id="vraagstukken"')[1]

@@ -43,8 +43,8 @@ def test_saving_persists_prefs_and_ignores_unentitled_categories(app, db):
         'reactie_app': '1', 'reactie_email': '1', 'voorstel_app': '1',   # voorstel email off
         'melding_app': '1', 'melding_email': '1',                        # not a moderator: ignored
         'summary_frequency': 'daily'})
-    # Step 1o3 (R1): saving the settings goes back to the profile.
-    assert r.status_code == 303 and r.headers['Location'].endswith('/profile')
+    # Step 1o4 (R1): saving the settings goes back to where you came from, by default Notifications.
+    assert r.status_code == 303 and r.headers['Location'].endswith('/meldingen')
     db.session.expire_all()
     user = db.session.get(User, plain.id)
     stored = json.loads(user.notif_prefs)

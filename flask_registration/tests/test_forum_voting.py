@@ -96,7 +96,7 @@ class TestCasting:
         votes = ProposalVote.query.filter_by(proposal_id=t.proposal.id).all()
         assert [(v.user_id, v.choice) for v in votes] == [(anna.id, 'tegen')]
         html = _page(app, anna, t)
-        assert 'Je stem: Tegen. Je kunt je stem wijzigen tot het stemmen sluit.' in html
+        assert 'Je stem: Tegen.' in html and 'Je kunt je stem wijzigen' not in html
         assert 'value="tegen" class="gu-vote__btn gu-vote__btn--tegen is-mine"' in html
         assert 'aria-pressed="true">Tegen</button>' in html
         assert _vote(app, anna, t, 'misschien').status_code == 400

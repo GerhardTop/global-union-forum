@@ -112,7 +112,7 @@ def test_the_css_of_events_step_1h_is_logical():
                      '.gu-eventpage__join', '.gu-eventpage__joinbtns',
                      # Step 1j (K19, K20): the phase card, the line per state, Follow this event.
                      '.gu-eventfase', '.gu-eventfase__move', '.gu-eventstate',
-                     '.gu-eventform__ruleshint', '.gu-cockpit__eventphase',
+                     '.gu-eventform__ruleshint',
                      # Step 1k: the warning before an irreversible step.
                      '.gu-alert--warn',
                      # Step 1m (K21): the section "Delete event" and the log of deleted events.
@@ -123,7 +123,7 @@ def test_the_css_of_events_step_1h_is_logical():
                      '.gu-eventform__rules', '.gu-eventpage__invitecopied',
                      # Step 1o3: the link back, the time zone icon, the messages, /events and the event page.
                      '.gu-back', '.gu-back__link', '.gu-back__label', '.gu-tz', '.gu-tz__btn', '.gu-tz__tip',
-                     '.gu-flashes', '.gu-flash', '.gu-flash__close', '.gu-alert--success', '.gu-yourevents__end',
+                     '.gu-flashes', '.gu-flash', '.gu-flash__close', '.gu-flash__line', '.gu-flash__form', '.gu-alert--success', '.gu-yourevents__end',
                      '.gu-yourevents__icon', '.gu-yourevents__confirm', '.gu-yourevents__date',
                      '.gu-eventpage__where', '.gu-eventpage__newissue', '.gu-eventpage__empty',
                      # Step M1: the bell and the page Notifications.

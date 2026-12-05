@@ -236,6 +236,7 @@ def page(code):
         return redirect(url_for('events.page', code=event.code), code=301)
     events.grant(event)
     # Step 1o3 (K24): a logged in visitor takes part from now on (the link, the QR code or the code).
+    # Step 1o4: not a moderator or admin; they take part by typing the code on /events.
     if events.join(event, current_user):
         db.session.commit()
     if not events.is_shared(event):
@@ -284,6 +285,9 @@ def lookup():
             # TRANSLATORS: after typing an event code that does not exist.
             flash(gettext('We do not know this event code. Check the code or ask the organiser.'), 'error')
             return redirect(url_for('events.lookup') + '#eventcode')
+        # Step 1o4 (K24): typing the code is how a moderator or admin takes part (opening a page is not).
+        if events.join(event, current_user, by_code=True):
+            db.session.commit()
         return redirect(url_for('events.page', code=event.code))
     rows = events.your_events(current_user)
     return render_template('events/index.html', can_create=events.can_create(current_user), your_events=rows,

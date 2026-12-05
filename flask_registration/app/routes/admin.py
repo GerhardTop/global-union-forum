@@ -99,10 +99,10 @@ def _arrange(items, title_of, at_of, count_of=None, zoek='', sorteer='wachtend',
 
 
 def _phase_labels():
-    """De leesbare naam van elke vraagstukfase (overzicht en beoordeelscherm)."""
-    return {'feiten': gettext('Facts and discussion'), 'bijstellen': gettext('Revise the proposal'),
-            'stemmen': gettext('Voting'), 'samenvatten': gettext('Summary proposal'),
-            'vervolg': gettext('Follow-up')}
+    """De leesbare naam van elke vraagstukfase (overzicht en beoordeelscherm).
+    Step 1o4: the names of the phase bar (issue_lifecycle.PHASE_LABELS)."""
+    from app import issue_lifecycle
+    return {code: issue_lifecycle.phase_name(code) for code in issue_lifecycle.PHASE_LABELS}
 
 
 @admin_bp.route('/moderator')

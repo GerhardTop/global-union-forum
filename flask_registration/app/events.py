@@ -599,7 +599,7 @@ def check_view(issue, user):
         refuse()
     if noindex(issue):
         mark_noindex()
-        _mark_event_context(issue.event)
+        mark_event_context(issue.event)
 
 
 def mark_noindex():
@@ -827,7 +827,7 @@ def qr(url, kind):
 _CONTEXT = 'guf.event_context'
 
 
-def _mark_event_context(event):
+def mark_event_context(event):
     """An issue page of an event that is not public belongs to that event:
     the menu item for events is active there, not Have your say."""
     from flask import has_request_context, request
@@ -1261,12 +1261,22 @@ def can_stop(event, user):
     return event is not None and _active(user) and event.created_by_id != user.id and is_participant(event, user)
 
 
-def join(event, user):
+def _staff(user):
+    """A moderator or an admin (also while suspended)."""
+    return bool(getattr(user, 'is_admin', False) or getattr(user, 'is_moderator', False)
+                or getattr(user, 'role', None) in ('moderator', 'senior_moderator'))
+
+
+def join(event, user, by_code=False):
     """The user takes part from now on (opening the link, the QR code or the
     code). Nothing for a visitor without an account, the organiser, an
-    archived event or someone who already takes part. Does not commit."""
+    archived event or someone who already takes part. Step 1o4 (K24): a
+    moderator or admin takes part only by typing the event code on /events
+    (by_code), not by opening a page of the event. Does not commit."""
     from app.models import EventParticipant
     if event is None or not _active(user) or event.created_by_id == user.id or event.archived_at is not None:
+        return False
+    if _staff(user) and not by_code:
         return False
     if is_participant(event, user):
         return False
@@ -1275,11 +1285,14 @@ def join(event, user):
 
 
 def stop(event, user):
-    """"Stop taking part": the row goes (not for the organiser). Does not commit."""
-    from app.models import EventParticipant
+    """"Stop taking part": the row goes (not for the organiser). Step 1o4:
+    an old follow of step 1j goes too, else migrate_participants would make
+    it a participation again at the next start. Does not commit."""
+    from app.models import EventFollow, EventParticipant
     if not can_stop(event, user):
         return False
     EventParticipant.query.filter_by(event_id=event.id, user_id=user.id).delete(synchronize_session=False)
+    EventFollow.query.filter_by(event_id=event.id, user_id=user.id).delete(synchronize_session=False)
     return True
 
 
@@ -1310,6 +1323,33 @@ def participants(event):
     if event.created_by is not None and all(u.id != event.created_by_id for u in found):
         found.insert(0, event.created_by)
     return found
+
+
+STAFF_CLEANUP_KEY = 'events_1o4_staff_participations'
+
+
+def remove_staff_participations():
+    """Step 1o4 (K24): in step 1o3 a moderator or admin who opened an event
+    page became a participant. Those participations go: the rows of
+    moderators and admins who are not the organiser and did not follow the
+    event in step 1j. Once (a mark in app_settings), so a participation by
+    the event code after this step stays. Returns the number removed."""
+    from app.models import AppSetting, Event, EventFollow, EventParticipant, User
+    if db.session.get(AppSetting, STAFF_CLEANUP_KEY) is not None:
+        return 0
+    staff = db.or_(User.is_admin.is_(True), User.is_moderator.is_(True),
+                   User.role.in_(('moderator', 'senior_moderator')))
+    followed = {(e, u) for e, u in db.session.query(EventFollow.event_id, EventFollow.user_id)}
+    rows = (db.session.query(EventParticipant)
+            .join(User, User.id == EventParticipant.user_id)
+            .join(Event, Event.id == EventParticipant.event_id)
+            .filter(staff, Event.created_by_id != EventParticipant.user_id).all())
+    gone = [row for row in rows if (row.event_id, row.user_id) not in followed]
+    for row in gone:
+        db.session.delete(row)
+    db.session.add(AppSetting(key=STAFF_CLEANUP_KEY, value=len(gone)))
+    db.session.commit()
+    return len(gone)
 
 
 def migrate_participants():

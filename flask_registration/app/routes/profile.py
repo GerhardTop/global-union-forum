@@ -196,6 +196,22 @@ def profiel_vertaalvoorkeur():
 
 # ── Fase E, stap 5b: de dagelijkse samenvatting ──────────────────────────
 
+def _came_from(fallback, this_page):
+    """The page to go back to after saving: ?next (or the hidden field next),
+    else the referrer if it is a page of this site, else fallback. Never this
+    page itself."""
+    from urllib.parse import urlparse
+    raw = request.values.get('next')
+    if not raw and request.referrer:
+        ref = urlparse(request.referrer)
+        if ref.netloc == request.host:
+            raw = ref.path + (f'?{ref.query}' if ref.query else '')
+    target = safe_next(raw, None)
+    if not target or target.split('?')[0] == this_page:
+        return fallback
+    return target
+
+
 @profile_bp.route("/profiel/meldingen", methods=["GET", "POST"])
 @login_required
 def notificaties():
@@ -204,15 +220,18 @@ def notificaties():
     nothing sends notifications yet."""
     from app import notifications
     from app.routes.forum import _require_csrf
+    # Step 1o4 (R1): after saving back to the page you came from (a safe ?next or
+    # the referrer within this site, the same way as the event settings), else
+    # the page Notifications, where the button Settings is.
+    back = _came_from(url_for("profile.meldingen"), url_for("profile.notificaties"))
     if request.method == "POST":
         _require_csrf()
         notifications.save_from_form(current_user, request.form)
         db.session.commit()
-        # Step 1o3 (R1): saving the settings goes back to the page they came from, Profile.
-        return redirect(url_for("profile.profile"), code=303)
+        return redirect(back, code=303)
     allowed = set(notifications.allowed_categories(current_user))
     return render_template(
-        "notificaties.html",
+        "notificaties.html", back_url=back,
         categories=[c for c in notifications.CATEGORIES if c[0] in allowed],
         prefs=notifications.effective_prefs(current_user),
         frequency=notifications.summary_frequency(current_user),

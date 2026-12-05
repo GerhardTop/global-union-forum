@@ -101,8 +101,9 @@
         <p class="gu-newissue__sectionhead">{{ _('Schedule per phase') }}</p>
         <p class="gu-composer__hint">{{ _('Times are in Dutch time.') }}</p>
         <fieldset class="gu-schedule">
-        {% set schedule_labels = {'starts_at': _('Facts and discussion start'), 'adjust_starts_at': _('Revising starts'),
-                                  'vote_starts_at': _('Voting starts'), 'vote_ends_at': _('Voting closes')} %}
+        {#- Step 1o4: the start of each phase under the name of the phase bar (T1). #}
+        {% set schedule_labels = {'starts_at': _('Making proposals'), 'adjust_starts_at': _('Adjust the proposals'),
+                                  'vote_starts_at': _('Voting'), 'vote_ends_at': _('Voting closes')} %}
         {% for name, default_time in schedule_fields %}
         {% set err = errs.get(name) %}
         <div class="gu-schedule__row">

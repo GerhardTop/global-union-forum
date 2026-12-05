@@ -2,6 +2,54 @@
 {% block title %}{{ _('Log in') }} · Global Union{% endblock %}
 
 {% block content_outer %}{% block content %}
+{% if unverified_email %}
+{# Step 1o4 (R1): the address is not confirmed yet: a small error message at the top of the content, no
+   window; it stays until it is closed. The button sends the confirmation email again (fetch). #}
+<div class="gu-flashes">
+  <div class="gu-alert gu-alert--error gu-flash" role="alert" id="guUnverified">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+    <div class="gu-flash__text">
+      {# TRANSLATORS: message at the top of the login page when the email address of the account is not confirmed yet; followed by the button "Resend confirmation email". #}
+      <p class="gu-flash__line" id="guUnverifiedBody">{{ _('Your email address is not confirmed yet. Check your inbox.') }}</p>
+      <form id="guResendForm" class="gu-flash__form">
+        {{ verify_resend_form.hidden_tag() }}
+        <input type="hidden" name="email" value="{{ unverified_email }}">
+        <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Resend confirmation email') }}</button>
+      </form>
+    </div>
+    <button type="button" class="gu-flash__close" aria-label="{{ _('Close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</div>
+{% include '_flash_script.html' %}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    var form = document.getElementById('guResendForm');
+    var body = document.getElementById('guUnverifiedBody');
+    var msgTooManyAttempts = {{ _('Too many attempts. Please try again in an hour.')|tojson }};
+    var msgResent = {{ _('Confirmation email resent (check your inbox).')|tojson }};
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      fetch('{{ url_for("auth.verify_resend_onbevestigd") }}', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      }).then(function (response) {
+        if (response.status === 429) {
+          body.textContent = msgTooManyAttempts;
+          btn.disabled = false;
+        } else {
+          body.textContent = msgResent;
+          form.remove();
+        }
+      }).catch(function () {
+        btn.disabled = false;
+      });
+    });
+  })();
+</script>
+{% endif %}
 <div class="gu-auth-page">
   <div class="gu-auth-panel">
 
@@ -98,63 +146,6 @@
   </div>
 </div>
 
-{% if unverified_email %}
-<div class="gu-modal-overlay" id="guUnverifiedModal" role="dialog" aria-modal="true">
-  <div class="gu-modal gu-modal--error">
-    <button class="gu-modal__close" id="guUnverifiedModalClose" aria-label="{{ _('Close') }}">✕</button>
-    <p class="gu-eyebrow">Global Union Forum</p>
-    <h2 class="gu-modal__title">
-      {{ _('Confirm your email first') }}
-    </h2>
-    <p class="gu-modal__body" id="guUnverifiedBody">
-      {{ _('Your email address is not confirmed yet. Check your inbox, or resend the confirmation email below.') }}
-    </p>
-    <form id="guResendForm" style="margin-top: 16px;">
-      {{ verify_resend_form.hidden_tag() }}
-      <input type="hidden" name="email" value="{{ unverified_email }}">
-      <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg"
-              style="width: 100%; justify-content: center;">
-        {{ _('Resend confirmation email') }}
-      </button>
-    </form>
-  </div>
-</div>
-<script nonce="{{ csp_nonce() }}">
-  (function () {
-    var overlay = document.getElementById('guUnverifiedModal');
-    var closeBtn = document.getElementById('guUnverifiedModalClose');
-    var form = document.getElementById('guResendForm');
-    var body = document.getElementById('guUnverifiedBody');
-    // Server-side vertaald via _() — geen taal-ternary in JS, zodat deze
-    // teksten via de .po/.mo-catalogi lopen i.p.v. hardcoded in JavaScript.
-    var msgTooManyAttempts = {{ _('Too many attempts. Please try again in an hour.')|tojson }};
-    var msgResent = {{ _('Confirmation email resent (check your inbox).')|tojson }};
-    function closeModal() { overlay.style.display = 'none'; }
-    closeBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      fetch('{{ url_for("auth.verify_resend_onbevestigd") }}', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-      }).then(function (response) {
-        if (response.status === 429) {
-          body.textContent = msgTooManyAttempts;
-          btn.disabled = false;
-        } else {
-          body.textContent = msgResent;
-          form.style.display = 'none';
-        }
-      }).catch(function () {
-        btn.disabled = false;
-      });
-    });
-  })();
-</script>
-{% endif %}
 
 <script nonce="{{ csp_nonce() }}">
   document.querySelectorAll('.gu-pw-toggle').forEach(function (btn) {
