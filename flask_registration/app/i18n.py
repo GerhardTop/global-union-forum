@@ -110,3 +110,16 @@ def auto_translate_default(code):
     """Automatic translation is on by default for readers whose language is not
     the default language (they read the mostly Dutch conversation translated)."""
     return normalize(code) != default_language()
+
+
+def quoted(text):
+    """Step 1o5 (T11): a name or title in the quotes of the current language:
+    ‘ ’ in nl and en, ‚ ‘ in de, « » in es, « » with no-break spaces in fr.
+    Keeps markup safe: quoting a Markup link gives Markup."""
+    from flask_babel import pgettext
+    from markupsafe import Markup, escape
+    # TRANSLATORS: the quotes around a name or a title in running text (a phase, an issue, an event). Use the usual quotes of your language; keep %(text)s.
+    before, _sep, after = pgettext('quotes', '‘%(text)s’', text='\x00').partition('\x00')
+    if isinstance(text, Markup):
+        return Markup(escape(before)) + text + Markup(escape(after))
+    return f'{before}{text}{after}'

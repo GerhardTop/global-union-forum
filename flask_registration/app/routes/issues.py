@@ -27,7 +27,7 @@ from flask import Blueprint, abort, flash, jsonify, redirect, render_template, r
 from flask_babel import gettext
 from flask_login import current_user, login_required
 
-from app import conduct, content_i18n, db, i18n, issues, limiter, notifications, participants
+from app import conduct, content_i18n, db, events, i18n, issues, limiter, notifications, participants
 from app import facts as fact_signals
 from app import issue_lifecycle as lifecycle
 from app import issue_proposals as ip
@@ -220,7 +220,7 @@ def show(issue_id):
     issue = _issue_or_404(issue_id)
     # De middenkolom hergebruikt de discussie van de gesprekspagina, met
     # dezelfde context (boom, keurmerken, eens/oneens, handhaving, feiten).
-    discussion = _thread_context(issue.thread) if issue.thread is not None else {}
+    discussion = _thread_context(issue.thread, issue=issue) if issue.thread is not None else {}
     visible = [f for f in discussion.get('facts', ())
                if f.id not in discussion['hidden_ids'] and f.id not in discussion['moved_ids']]
     top = fact_signals.listing(visible, order='kwaliteit')  # kwaliteit eerst: merk, dan een link als bron
@@ -259,6 +259,9 @@ def show(issue_id):
                            can_add_followup=lifecycle.can_add_followup(issue, current_user),
                            following=lifecycle.is_following(issue, current_user),
                            can_add_fact=_can_add_fact(issue), open_now=issues.is_open_now(issue),
+                           # Step 1o5 (T13): the state of the event, small after the maker under the title.
+                           event_state=(events.issue_state(issue.event) if issue.event_id is not None
+                                        and issue.event is not None and not issue.is_closed else None),
                            return_to=issue.id, chart_views=chart_views,
                            my_reported_proposal_ids=my_reported_proposal_ids, **discussion)
 

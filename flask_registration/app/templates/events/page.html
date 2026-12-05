@@ -92,7 +92,7 @@
         {% set next_label = phase_labels.get(next_phase, next_phase) %}
         <div class="gu-eventfase__move">
           {# TRANSLATORS: button on the event page; %(phase)s is the name of the next phase, in quotes (T11): All issues to "Adjust the proposals". #}
-          <a href="{{ url_for('events.next_phase', code=event.code) }}" class="gu-btn gu-btn--primary">{{ _('All issues to "%(phase)s"', phase=next_label) }} <span class="gu-arrow"></span></a>
+          <a href="{{ url_for('events.next_phase', code=event.code) }}" class="gu-btn gu-btn--primary">{{ _('All issues to %(phase)s', phase=quoted(next_label)) }} <span class="gu-arrow"></span></a>
         </div>
         {% endif %}
       </div>

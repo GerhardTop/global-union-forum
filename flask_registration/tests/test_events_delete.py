@@ -202,7 +202,7 @@ def test_the_log_of_deleted_events(app, make_user, on):
     _req(_client(app, organiser), 'POST', _url(event), data={'confirm_name': name})
     page = _get(_client(app, admin), '/moderator/events')[1]
     log = page.split('id="eventsLogHead"')[1].split('</section>')[0]
-    assert f'<b>{organiser.public_name}</b> verwijderde het event "{name}" met 1 vraagstuk' in log
+    assert f'<b>{organiser.public_name}</b> verwijderde het event ‘{name}’ met 1 vraagstuk' in log
 
 
 def test_participants_and_moderators_do_not_see_the_section(app, make_user, on):

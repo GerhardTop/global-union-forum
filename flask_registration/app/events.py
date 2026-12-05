@@ -1212,6 +1212,48 @@ def migrate_rules(now=None):
     return len(todo)
 
 
+# ── Step 1o5 (T13): the state of the event, small under the title of an issue ──
+
+def issue_state(event, now=None):
+    """The state of the event after the maker under the title of one of its
+    issues, in the reader's language and the time zone of the event (no time
+    zone icon); None without days. During a day (or between days when the
+    platform stays open): "Open until 16:00", with the day when it closes on
+    another day. Between two days: "Open again on Saturday at 10:00" (the date
+    when it is more than six days away). Before the first day: "Open from
+    Saturday 12 December at 19:00". After the last day: "The event has ended"."""
+    from flask_babel import format_datetime, gettext
+    if event is None or not event.days:
+        return None
+    now = now or datetime.utcnow()
+    days = list(event.days)
+    here = to_event_time(event, now)
+
+    def day_of(local):
+        return format_datetime(local, 'EEEE' if (local.date() - here.date()).days <= 6 else 'd MMMM')
+
+    if now < days[0].starts_at:
+        start = to_event_time(event, days[0].starts_at)
+        # TRANSLATORS: small, after the maker under the title of an issue of an event, before its first day; %(day)s such as "Saturday 12 December", %(time)s a time.
+        return gettext('Open from %(day)s at %(time)s', day=format_datetime(start, 'EEEE d MMMM'),
+                       time=format_datetime(start, 'HH:mm'))
+    if now > last_end(event):
+        # TRANSLATORS: small, after the maker under the title of an issue of an event, after its last day.
+        return gettext('The event has ended')
+    if open_now(event, now):
+        current = next((d for d in days if d.starts_at <= now <= d.ends_at), None)
+        closes = last_end(event) if event.online_between or current is None else current.ends_at
+        until = to_event_time(event, closes)
+        if until.date() == here.date():
+            # TRANSLATORS: small, after the maker under the title of an issue of an event, while it is open; %(time)s the time it closes.
+            return gettext('Open until %(time)s', time=format_datetime(until, 'HH:mm'))
+        # TRANSLATORS: small, after the maker under the title of an issue of an event, while it is open until another day; %(day)s a weekday (or a date), %(time)s a time.
+        return gettext('Open until %(day)s at %(time)s', day=day_of(until), time=format_datetime(until, 'HH:mm'))
+    coming = to_event_time(event, next(d for d in days if d.starts_at > now).starts_at)
+    # TRANSLATORS: small, after the maker under the title of an issue of an event, between two days; %(day)s a weekday such as "Saturday" (or a date such as "12 December" when it is more than six days away), %(time)s a time.
+    return gettext('Open again on %(day)s at %(time)s', day=day_of(coming), time=format_datetime(coming, 'HH:mm'))
+
+
 # ── Step 1j: the line per state of the event (K20) ───────────────────────
 
 def state_line(event, now=None):

@@ -169,14 +169,14 @@ def test_header_pills_rights_and_log(app, db, world):
     assert 'Een admin stelt deze rechten in bij Rechten.' in rights
     log = page.split('id="mgmtLog"')[1].split('</section>')[0]
     assert log.index('weer zichtbaar') < log.index('verborg')  # newest first
-    assert f'<b>{w["senior"].public_name}</b>' in log and '<b>Jij</b> verborg "Eerste voorstel bij de moderator."' in log
+    assert f'<b>{w["senior"].public_name}</b>' in log and '<b>Jij</b> verborg ‘Eerste voorstel bij de moderator.’' in log
     # A deleted proposal stays in the log of its issue.
     _req(_client(app, w['mod']), 'POST', f'/vraagstuk/{issue.id}/voorstel/{w["p2"].id}/verwijderen',
          data={'confirm_title': 'Tweede voorstel bij de moderator.', 'next': _path(issue)})
     log = _page(app, w['mod'], _path(issue)).split('id="mgmtLog"')[1].split('</section>')[0]
-    assert 'verwijderde "Tweede voorstel bij de' in log
+    assert 'verwijderde ‘Tweede voorstel bij de' in log
     en = _page(app, w['senior'], _path(issue), 'en')
-    assert 'Issue management' not in en and 'Who may do what' in en and 'Senior moderator' in en and 'made "' in en
+    assert 'Issue management' not in en and 'Who may do what' in en and 'Senior moderator' in en and 'made ‘' in en
 
 
 def test_delete_from_the_screen_returns_to_it(app, db, world):

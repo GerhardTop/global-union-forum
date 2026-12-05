@@ -72,7 +72,8 @@ def phase_name(code, forum=False):
 
 def quoted_phase(code, forum=False):
     """The name of a phase in quotes, for running text (T11)."""
-    return f'\u2018{phase_name(code, forum)}\u2019'
+    from app import i18n
+    return i18n.quoted(phase_name(code, forum))
 
 
 SILENCE_KEY = 'issue_facts_silence_days'

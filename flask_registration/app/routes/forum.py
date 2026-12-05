@@ -923,10 +923,19 @@ def forum_branch(thread_id, post_id):
 
 def _render_thread(thread, branch_root_id=None):
     """De gesprekspagina (of een tak)."""
-    return render_template('forum/thread.html', **_thread_context(thread, branch_root_id))
+    # One query for the issue: the link back (step 1o3) and the buttons to contribute (step 1o5).
+    issue = thread_issue(thread)
+    own = issue if issue is not None and issue.thread_id == thread.id else None
+    return render_template('forum/thread.html', page_issue=issue, **_thread_context(thread, branch_root_id, issue=own))
 
 
-def _thread_context(thread, branch_root_id=None):
+def _contrib_open(issue):
+    """Step 1o5: may one contribute to this issue now (None: a plain conversation)?"""
+    from app import issues
+    return issue is None or issues.is_open_now(issue)
+
+
+def _thread_context(thread, branch_root_id=None, issue=None):
     """De templatecontext van de discussie (de gesprekspagina, een tak of de
     cockpit van een vraagstuk). De berichten en de handhavingsgegevens worden
     hier één keer opgehaald en overal hergebruikt."""
@@ -1082,6 +1091,9 @@ def _thread_context(thread, branch_root_id=None):
         my_quality_reports=my_quality_reports,
         my_reported_ids=my_reported_ids,
         auto_translate=_auto_translate(),
+        # Step 1o5 (T13, R5): while the platform of the issue is closed (an event
+        # between its days, an online issue before its start) no buttons to contribute.
+        contrib_open=_contrib_open(issue),
     )
 
 
@@ -1166,6 +1178,10 @@ def forum_stance(post_id):
         return jsonify({'error': 'not allowed'}), 403
     if post.user_id == current_user.id:
         return jsonify({'error': 'cannot vote on own post'}), 400
+    # Step 1o5: not while the platform of its issue is closed (an event between its days).
+    from app import facts
+    if not _contrib_open(facts.issue_for_thread(post.thread_id)):
+        return jsonify({'error': 'not open'}), 403
     stance = request.form.get('stance', '')
     if stance not in STANCES:
         return jsonify({'error': 'invalid stance'}), 400

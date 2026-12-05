@@ -65,7 +65,7 @@
         {% set actor = people.get(a.actor_id) %}
         {% set who = _('You') if a.actor_id == current_user.id else (actor.public_name if actor and not actor.is_deleted else _('deleted account')) %}
         {# TRANSLATORS: a line in the log of deleted events; %(who)s is who did it, %(name)s the name of the event, %(num)d the number of issues that went along. #}
-        <li><b>{{ who }}</b> {{ ngettext('deleted the event "%(name)s" with %(num)d issue', 'deleted the event "%(name)s" with %(num)d issues', a.amount or 0, name=(a.snapshot or '') | truncate(60, killwords=True, end='...')) }}
+        <li><b>{{ who }}</b> {{ ngettext('deleted the event %(name)s with %(num)d issue', 'deleted the event %(name)s with %(num)d issues', a.amount or 0, name=quoted((a.snapshot or '') | truncate(60, killwords=True, end='...'))) }}
           <span class="gu-events__logtime">{{ ago(a.created_at) }}</span></li>
         {% endfor %}
       </ul>

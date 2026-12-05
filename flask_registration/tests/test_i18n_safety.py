@@ -250,6 +250,7 @@ def test_every_extracted_msgid_is_in_the_catalog(lang):
 # NL translations identical to their msgid, on purpose. Anything else that
 # stays identical is a Dutch msgid or an untranslated English text.
 SAME_IN_DUTCH = {
+    '‘%(text)s’': 'de aanhalingstekens rond een naam of titel zijn in het Nederlands dezelfde als in het Engels (T11)',
     'https://… p. 12': 'voorbeeld in het bronveld: een link en p. voor pagina, zoals in het Nederlands',
     '%(citation)s, via Our World in Data': 'bronvermelding, via is ook Nederlands',
     'Freedom for all': 'slogan, niet vertalen',

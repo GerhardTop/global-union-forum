@@ -50,7 +50,8 @@
       <p class="gu-composer__hint gu-newproposal__threshold">{{ _('Others can support your proposal.') }} {# TRANSLATORS: %(num)d is the number of supporters a proposal needs to go to the voting list. #}{{ ngettext('With %(num)d supporter it goes to the voting list.', 'With %(num)d supporters it goes to the voting list.', issue.support_threshold) }}</p>
       {% endif %}
     </form>
-    {% else %}
+    {% elif open_now %}
+    {#- Step 1o5 (T13): no sentence while the platform is closed (an event between its days). #}
     <p class="gu-facts__note">{{ _('New proposals can only be made during the facts phase. After that the voting list is fixed.') }}</p>
     {% endif %}
 

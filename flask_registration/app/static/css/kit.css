@@ -3133,6 +3133,8 @@ select[size="0"]:not([multiple]) {
 
 /* Eens/oneens (forum fase B) */
 .gu-stance { display: inline-flex; gap: 4px; }
+.gu-stance--static { margin: 0; gap: 12px; align-items: center; font-size: .8125rem; color: var(--gu-fg-2); }
+.gu-stance__static { display: inline-flex; gap: 4px; padding-block: 4px; }
 .gu-stance__btn {
   display: inline-flex;
   align-items: center;

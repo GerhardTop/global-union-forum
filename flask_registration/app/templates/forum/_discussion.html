@@ -51,7 +51,8 @@
   <div class="gu-composer gu-composer--closed">
     <p>{{ _('This conversation is closed.') }}</p>
   </div>
-{% elif current_user.can_contribute() %}
+{% elif current_user.can_contribute() and (contrib_open is not defined or contrib_open) %}
+{#- Step 1o5 (T13, R5): no composer while the platform is closed (an event between its days). #}
 <form class="gu-composer" id="composer" method="POST" action="{{ url_for('forum.forum_thread', thread_id=thread.id) }}" enctype="multipart/form-data">
   {% if reply_form.meta.csrf %}{{ reply_form.csrf_token(id=False) }}{% endif %}
   {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}

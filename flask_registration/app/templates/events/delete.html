@@ -37,7 +37,7 @@
       {# TRANSLATORS: title of the confirmation to delete an event with all its issues. #}
       <h1 class="gu-del__title" id="delTitle">{{ _('Permanently delete event') }}</h1>
       {% set what_lang = lang if shown != event.name else (event.lang or lang) %}
-      <p class="gu-del__sub">{% trans what_lang=what_lang, what=shown %}You are about to delete <strong lang="{{ what_lang }}">"{{ what }}"</strong>, with everything attached to it.{% endtrans %}</p>
+      <p class="gu-del__sub">{% trans what_lang=what_lang, what=quoted(shown) %}You are about to delete <strong lang="{{ what_lang }}">{{ what }}</strong>, with everything attached to it.{% endtrans %}</p>
 
       <p class="gu-eyebrow gu-del__eyebrow">{{ _('What will be removed') }}</p>
       <ul class="gu-del__list">

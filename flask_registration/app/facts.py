@@ -47,8 +47,12 @@ def issue_phase_open(issue, now=None):
 # ── Betwisten ────────────────────────────────────────────────────────────
 
 def can_dispute(fact, user):
-    return (getattr(user, 'is_authenticated', False) and user.can_contribute()
-            and fact.user_id != user.id)
+    """Step 1o5: not while the platform of its issue is closed (an event between its days)."""
+    if not (getattr(user, 'is_authenticated', False) and user.can_contribute() and fact.user_id != user.id):
+        return False
+    from app import issues
+    issue = issue_for_thread(fact.thread_id)
+    return issue is None or issues.is_open_now(issue)
 
 
 def parse_dispute(form):

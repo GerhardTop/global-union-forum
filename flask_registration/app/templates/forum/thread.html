@@ -14,7 +14,7 @@
     {# Breadcrumbs + "Nieuw gesprek" toolbar #}
     <div class="gu-forum__topbar">
       {# Step 1o3 (B1, C-2): the issue the conversation belongs to, else The conversation. #}
-      {% set back_issue_obj = thread_issue(thread) %}
+      {% set back_issue_obj = page_issue if page_issue is defined else thread_issue(thread) %}
       {% if back_issue_obj %}{{ back_issue(back_issue_obj) }}{% else %}{{ back(_('The conversation'), url_for('forum.forum')) }}{% endif %}
       {% if current_user.can_contribute() %}
       <a href="{{ url_for('forum.forum_nieuw') }}" class="gu-btn gu-btn--ghost gu-forum__newbtn">

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ _('All issues to "%(phase)s"', phase=phase_label) }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{% block title %}{{ _('All issues to %(phase)s', phase=quoted(phase_label)) }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
 {#
   Events step 1j (K19): confirm moving all issues of the event to the next
   phase at once. Its own page with an h1; only for whoever manages the event.
@@ -13,7 +13,7 @@
 {% block content_outer %}{% block content %}
 {% from '_back.html' import back with context %}
 {% from '_mt.html' import mt_inline with context %}
-{% set heading = _('All issues to "%(phase)s"', phase=phase_label) %}
+{% set heading = _('All issues to %(phase)s', phase=quoted(phase_label)) %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner">
     {{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=content_i18n.text_for(event, 'name', lang) or event.name) }}

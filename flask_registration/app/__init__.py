@@ -1030,6 +1030,9 @@ def create_app():
     # Step 1o4: the name of a phase as on the phase bar, in quotes (T11), also in the summary email.
     from app.issue_lifecycle import quoted_phase
     app.jinja_env.globals['quoted_phase'] = quoted_phase
+    # Step 1o5 (T11): a name or title in the quotes of the reader's language.
+    from app.i18n import quoted as _quoted
+    app.jinja_env.globals['quoted'] = _quoted
     from app.models import deleted_label
     app.jinja_env.globals['deleted_label'] = deleted_label
 

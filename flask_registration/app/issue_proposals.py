@@ -175,8 +175,9 @@ def support(proposal, user):
 def can_revise(proposal, user):
     """De inbrenger, in de bijstelfase, zo vaak als nodig."""
     issue = proposal.issue
+    from app import issues
     return (not proposal.is_final and getattr(user, 'is_authenticated', False) and proposal.created_by_id == user.id
-            and not issue.is_closed and issue.phase == 'bijstellen')
+            and not issue.is_closed and issue.phase == 'bijstellen' and issues.is_open_now(issue))
 
 
 def versions(proposal):
@@ -277,7 +278,8 @@ def delete_reads(proposal_ids=None, user_id=None):
 # ── Feiten koppelen (stap 5) ─────────────────────────────────────────────
 
 def _link_open(issue):
-    return not issue.is_closed and issue.phase in LINK_PHASES
+    from app import issues
+    return not issue.is_closed and issue.phase in LINK_PHASES and issues.is_open_now(issue)  # step 1o5
 
 
 def can_link(proposal, user):

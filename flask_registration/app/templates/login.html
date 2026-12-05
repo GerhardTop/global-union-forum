@@ -4,14 +4,15 @@
 {% block content_outer %}{% block content %}
 {% if unverified_email %}
 {# Step 1o4 (R1): the address is not confirmed yet: a small error message at the top of the content, no
-   window; it stays until it is closed. The button sends the confirmation email again (fetch). #}
+   window; it stays until it is closed. The button sends the confirmation email again: a plain form (POST
+   with CSRF) that works without JavaScript (step 1o5); with JavaScript without reloading. #}
 <div class="gu-flashes">
   <div class="gu-alert gu-alert--error gu-flash" role="alert" id="guUnverified">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
     <div class="gu-flash__text">
       {# TRANSLATORS: message at the top of the login page when the email address of the account is not confirmed yet; followed by the button "Resend confirmation email". #}
       <p class="gu-flash__line" id="guUnverifiedBody">{{ _('Your email address is not confirmed yet. Check your inbox.') }}</p>
-      <form id="guResendForm" class="gu-flash__form">
+      <form id="guResendForm" class="gu-flash__form" method="POST" action="{{ url_for('auth.verify_resend_onbevestigd') }}">
         {{ verify_resend_form.hidden_tag() }}
         <input type="hidden" name="email" value="{{ unverified_email }}">
         <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Resend confirmation email') }}</button>

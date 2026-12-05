@@ -471,18 +471,26 @@ def verify_resend_onbevestigd():
 
     Reageert ALTIJD hetzelfde (ok: True) ongeacht of het account bestaat of
     al bevestigd is — zelfde anti-enumeration-aanpak als wachtwoord_vergeten().
-    Uitsluitend bedoeld voor de AJAX-aanroep vanuit login.html; geen niet-JS
-    fallback nodig (net als de 'wachtwoord vergeten'-link op diezelfde pagina).
+    Step 1o5: a plain form in login.html. With JavaScript (fetch) a JSON
+    answer; without JavaScript back to the login page with a small message at
+    the top (the result is not visible, so R1 allows it).
     """
+    xhr = request.headers.get('X-Requested-With') == 'XMLHttpRequest'
     form = VerifyResendForm()
     if not form.validate_on_submit():
-        return jsonify({'ok': False}), 400
+        if xhr:
+            return jsonify({'ok': False}), 400
+        abort(400)
     lang = i18n.current()
     email = (request.form.get('email') or '').strip().lower()
     user = User.query.filter_by(email=email).first()
     if user and not user.verified:
         _send_verify_email(user, lang, current_app.config['SECRET_KEY'])
-    return jsonify({'ok': True})
+    if xhr:
+        return jsonify({'ok': True})
+    # TRANSLATORS: message at the top of the login page after the confirmation email was sent again.
+    flash(gettext('Confirmation email resent (check your inbox).'), 'success')
+    return redirect(url_for('auth.login'), code=303)
 
 
 @auth.route("/account/verwijderen", methods=["POST"])

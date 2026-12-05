@@ -464,7 +464,9 @@ def test_event_platform_is_open_only_on_the_days(app, db, make_user):
     r = _req(_client(app, anna), 'POST', f'/forum/{issue.thread_id}/feiten',
              data={'text': 'Te vroeg feit.', 'direction': 'voor', 'source': 'https://x.example'})
     assert r.status_code == 403
-    assert 'Het platform is nu niet open voor bijdragen' in _get(app, f'/vraagstuk/{issue.id}', anna)
+    # Step 1o5 (T13): the state small after the maker, no bar.
+    page = _get(app, f'/vraagstuk/{issue.id}', anna)
+    assert '<span class="gu-cockpit__state">Open vanaf ' in page and 'Het platform is nu niet open' not in page
 
 
 def test_online_times_are_shown_in_dutch_time(app, db, make_user):

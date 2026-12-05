@@ -547,7 +547,7 @@ def _tick_line(n, lang):
         title = content_i18n.display(thread, 'title_prefix', i18n.normalize(lang))
         url = url_for('forum.forum_thread', thread_id=thread.id)
     if title:
-        t = f'‘{title}’'
+        t = i18n.quoted(title)
     elif source == 'issue':
         t = pgettext('notification subject', 'an issue')
     else:
@@ -591,7 +591,7 @@ def _event_line(n, parts, lang):
     event = db.session.get(Event, int(parts[1])) if parts[1].isdigit() else None
     lang = i18n.normalize(lang)
     # TRANSLATORS: in a notification, when the event no longer exists: "an event" instead of its name.
-    name = f'‘{content_i18n.display(event, "name", lang)}’' if event is not None else pgettext('notification subject', 'an event')
+    name = i18n.quoted(content_i18n.display(event, "name", lang)) if event is not None else pgettext('notification subject', 'an event')
     url = url_for('events.page', code=event.code) if event is not None else url_for('profile.meldingen')
     if parts[2] == 'issue':
         issue = db.session.get(Issue, n.issue_id) if n.issue_id is not None else None
@@ -599,7 +599,7 @@ def _event_line(n, parts, lang):
             url = url_for('issues.show', issue_id=issue.id)
             # TRANSLATORS: notification to a participant of an event; %(name)s is the event, %(title)s the new issue, both in quotes.
             return gettext('A new issue in the event %(name)s: %(title)s.', name=name,
-                           title=f'‘{content_i18n.display(issue, "title", lang)}’'), url
+                           title=i18n.quoted(content_i18n.display(issue, "title", lang))), url
         # TRANSLATORS: notification to a participant of an event when the new issue is gone again.
         return gettext('A new issue was added to the event %(name)s.', name=name), url
     phase = parts[3] if len(parts) > 3 else ''

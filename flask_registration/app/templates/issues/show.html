@@ -55,7 +55,8 @@
         {% endif %}
       </div>
       {% endif %}
-      {% if issue.created_by %}<p class="gu-cockpit__by">{{ issue.created_by.public_name }}</p>{% endif %}
+      {#- Step 1o5 (T13): the state of the event small after the maker, in the time zone of the event. #}
+      {% if issue.created_by or event_state %}<p class="gu-cockpit__by">{% if issue.created_by %}{{ issue.created_by.public_name }}{% endif %}{% if issue.created_by and event_state %} · {% endif %}{% if event_state %}<span class="gu-cockpit__state">{{ event_state }}</span>{% endif %}</p>{% endif %}
       {# P7: alleen een klein pijltje vóór de tekst om in en uit te klappen (zonder JavaScript staat alles open). #}
       <div class="gu-cockpit__about" id="toelichting" data-issue="{{ issue.id }}">
         <button type="button" class="gu-disclosure gu-cockpit__abouttoggle" aria-expanded="true" aria-controls="aboutBody"
@@ -87,8 +88,9 @@
       <section class="gu-cockpit__phase" aria-labelledby="issuePhase">
         <h2 id="issuePhase" class="gu-sr-only">{{ _('Phase') }}: {{ phase_labels.get(issue.phase, issue.phase) }}</h2>
         {% include 'issues/_steps.html' %}
-        {% if not open_now and not issue.is_closed %}
-        <p class="gu-cockpit__closednote">{% if issue.kind == 'online' and issue.starts_at %}{{ _('The platform opens for contributions on %(date)s.', date=issue.starts_at | local | datetimeformat('d MMM y HH:mm')) }}{% else %}{{ _('The platform is not open for contributions right now. See the days of the event in the introduction.') }}{% endif %}</p>
+        {#- Step 1o5 (T13): an issue of an event says its state under the title; no bar here. #}
+        {% if not open_now and not issue.is_closed and issue.kind == 'online' and issue.starts_at %}
+        <p class="gu-cockpit__closednote">{{ _('The platform opens for contributions on %(date)s.', date=issue.starts_at | local | datetimeformat('d MMM y HH:mm')) }}</p>
         {% endif %}
       </section>
       {% include 'issues/_lifecycle.html' %}

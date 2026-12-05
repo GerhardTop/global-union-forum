@@ -182,18 +182,18 @@
             <div class="gu-mgmt__logrow">
               {{ icon(log_icons[a.action][0], 15, 'gu-mgmt__logico ' ~ log_icons[a.action][1]) }}
               <div><b>{{ who }}</b>
-                {% if a.action == 'hide' %}{% trans snap=snap %}hid "{{ snap }}"{% endtrans %}
-                {% elif a.action == 'unhide' %}{% trans snap=snap %}made "{{ snap }}" visible again{% endtrans %}
-                {% elif a.action in ('delete_proposal', 'delete_chart') %}{% trans snap=snap %}deleted "{{ snap }}"{% endtrans %}
+                {% if a.action == 'hide' %}{% trans snap=quoted(snap) %}hid {{ snap }}{% endtrans %}
+                {% elif a.action == 'unhide' %}{% trans snap=quoted(snap) %}made {{ snap }} visible again{% endtrans %}
+                {% elif a.action in ('delete_proposal', 'delete_chart') %}{% trans snap=quoted(snap) %}deleted {{ snap }}{% endtrans %}
                 {# TRANSLATORS: log of the issue management: the organiser chose "Make public" for the event "snap". #}
-                {% elif a.action == 'share_event' %}{% trans snap=snap %}made the issues of the event "{{ snap }}" publicly accessible{% endtrans %}
+                {% elif a.action == 'share_event' %}{% trans snap=quoted(snap) %}made the issues of the event {{ snap }} publicly accessible{% endtrans %}
                 {# TRANSLATORS: log of the issue management: the organiser chose "No longer public" for the event "snap". #}
-                {% elif a.action == 'unshare_event' %}{% trans snap=snap %}made the event "{{ snap }}" visible only to its participants again{% endtrans %}
+                {% elif a.action == 'unshare_event' %}{% trans snap=quoted(snap) %}made the event {{ snap }} visible only to its participants again{% endtrans %}
                 {# TRANSLATORS: log of the issue management: a new link (code) was made for the event "snap". #}
-                {% elif a.action == 'event_new_link' %}{% trans snap=snap %}made a new link for the event "{{ snap }}"{% endtrans %}
+                {% elif a.action == 'event_new_link' %}{% trans snap=quoted(snap) %}made a new link for the event {{ snap }}{% endtrans %}
                 {# TRANSLATORS: log of the issue management (events step 1j): all issues of the event "snap" went to the next phase. #}
-                {% elif a.action == 'event_next_phase' %}{% trans snap=snap %}moved all issues of the event "{{ snap }}" to the next phase{% endtrans %}
-                {% else %}{% trans snap=snap %}deleted the issue "{{ snap }}"{% endtrans %}{% endif %}
+                {% elif a.action == 'event_next_phase' %}{% trans snap=quoted(snap) %}moved all issues of the event {{ snap }} to the next phase{% endtrans %}
+                {% else %}{% trans snap=quoted(snap) %}deleted the issue {{ snap }}{% endtrans %}{% endif %}
                 <span class="gu-mgmt__logtime">{{ ago(a.created_at) }}</span></div>
             </div>
             {% else %}

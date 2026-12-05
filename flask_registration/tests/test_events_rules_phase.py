@@ -123,12 +123,12 @@ def test_all_issues_to_the_next_phase(app, make_user, on):
     assert '<h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>' in card
     assert 'Alle vraagstukken van dit event zijn in dezelfde fase.' not in card
     assert 'aria-current="step"' in card and 'Voorstellen maken' in card
-    assert f'href="/events/{event.code}/volgende-fase"' in card and 'Alle vraagstukken naar "Voorstellen aanpassen"' in card
+    assert f'href="/events/{event.code}/volgende-fase"' in card and 'Alle vraagstukken naar ‘Voorstellen aanpassen’' in card
     assert 'Je krijgt eerst een bevestiging.' not in card
     # The confirmation: its own page with an h1.
     status, confirm = _get(client, f'/events/{event.code}/volgende-fase')
     assert status == 200
-    assert '<h1 class="gu-forum__title">Alle vraagstukken naar "Voorstellen aanpassen"</h1>' in confirm
+    assert '<h1 class="gu-forum__title">Alle vraagstukken naar ‘Voorstellen aanpassen’</h1>' in confirm
     assert ('Deelnemers kunnen dan geen nieuwe voorstellen of feiten meer toevoegen. Dit kun je niet '
             'terugdraaien.') in confirm
     assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in confirm

@@ -34,7 +34,7 @@
         <span class="gu-pill gu-del__admin">{{ _('Admin') }}</span>
       </div>
       <h1 class="gu-del__title" id="delTitle">{% if is_prop %}{{ _('Permanently delete proposal') }}{% else %}{{ _('Permanently delete issue') }}{% endif %}</h1>
-      <p class="gu-del__sub">{% trans what_lang=what_lang, what=what %}You are about to delete <strong lang="{{ what_lang }}">"{{ what }}"</strong>, with everything attached to it.{% endtrans %}{% if is_prop %} {{ _('The issue itself stays.') }}{% endif %}</p>
+      <p class="gu-del__sub">{% trans what_lang=what_lang, what=quoted(what) %}You are about to delete <strong lang="{{ what_lang }}">{{ what }}</strong>, with everything attached to it.{% endtrans %}{% if is_prop %} {{ _('The issue itself stays.') }}{% endif %}</p>
 
       {% if counts %}
       <p class="gu-eyebrow gu-del__eyebrow">{{ _('What will be removed') }}</p>

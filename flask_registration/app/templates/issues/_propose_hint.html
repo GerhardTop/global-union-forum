@@ -1,9 +1,10 @@
 {#
-  Korte uitleg waarom je nu geen voorstel kunt doen, met zo nodig een link.
-  Alleen tonen als can_propose onwaar is. Tekst tweetalig, zodat het klopt
-  zonder vertaalbestand. Context: can_propose, issue, current_user.
+  What you can do to be able to make a proposal (log in, accept the rules),
+  only when can_propose is false. Step 1o5 (T13): no sentence on the phase or
+  on the platform being closed; the button is simply not there.
+  Context: can_propose, issue, current_user.
 #}
-{% if not can_propose %}
+{% if not can_propose and open_now and not issue.is_closed and issue.phase == 'feiten' and (not current_user.is_authenticated or current_user.is_suspended or not current_user.can_contribute()) %}
 <p class="gu-composer__hint gu-propose-hint">
   {%- if not current_user.is_authenticated -%}
     {% trans url=url_for('auth.login', next=request.path) %}<a href="{{ url }}">Log in</a> to make a proposal.{% endtrans %}
@@ -11,12 +12,6 @@
     {{ _('You are suspended and cannot contribute right now') }}.
   {%- elif not current_user.can_contribute() -%}
     {% trans url=url_for('main.spelregels', next=request.path) %}<a href="{{ url }}">Accept the conduct rules</a> to make a proposal.{% endtrans %}
-  {%- elif issue.is_closed or issue.phase != 'feiten' -%}
-    {{ _('New proposals can only be added in the facts and discussion phase.') }}
-  {%- elif issue.kind == 'event' -%}
-    {{ _('You can make a proposal during the days of the event.') }}
-  {%- else -%}
-    {{ _('You can make a proposal once the issue is open.') }}
   {%- endif -%}
 </p>
 {% endif %}
