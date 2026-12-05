@@ -1259,7 +1259,11 @@ select[size="0"]:not([multiple]) {
 .gu-admin-list__badge--warn { background: #fef3cd; color: #856404; }
 
 /* ── Profile ───────────────────────────────────────────── */
-.gu-profile { padding: 56px 0; max-width: 640px; }
+/* Step 1o7: every narrow page (text, forms, lists) in the same column of 720px in the middle as the forum pages
+   (.gu-forum__inner); the page sits inside .gu-container, which already gives the room at the sides. */
+.gu-profile { padding: 56px 0; max-inline-size: 720px; margin-inline: auto; }
+/* The same text column as the forum (720px with 24px at the sides); on a phone the room of .gu-container stays. */
+@media (min-width: 768px) { .gu-profile { padding-inline: 24px; } }
 .gu-profile__head { margin-bottom: 32px; }
 .gu-profile__title {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
@@ -4475,7 +4479,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 
 /* Notifications step 3a-1, step M1 (docs/design/meldingen.html): the page
    Notifications, one list in one card; unread with a blue dot and a little bolder. */
-.gu-inbox { max-inline-size: 720px; }
 .gu-inbox__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .gu-inbox__title { margin: 0; }
 .gu-inbox__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -5183,3 +5186,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* Step 1o7: no inline widths in templates. The error pages: a narrow column in the middle. */
+.gu-errorpage { padding: 80px 0; text-align: center; }
+.gu-errorpage__inner { max-inline-size: 560px; }
+.gu-errorpage .gu-h2 { margin-block-end: 20px; }
+.gu-errorpage .gu-lead { margin-block-end: 40px; }
+.gu-lead--narrow { max-inline-size: 64ch; }
+.gu-modal--narrow { max-inline-size: 480px; text-align: start; }

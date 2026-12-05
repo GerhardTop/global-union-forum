@@ -77,6 +77,8 @@ Pushen gaat altijd via `scripts/check_and_push.sh`, nooit met een losse `git pus
 
 Afgeronde design-artboards zijn leidend voor de vormgeving. De artboards staan als statische referentie-HTML in `docs/design/` (bijvoorbeeld `docs/design/gebruiker.html`), met `docs/design/README.md` als overzicht (artboard per scherm, tokens, componenten). Bouw elk UI-scherm visueel conform het betreffende artboardbestand in `docs/design/`; hergebruik niet standaard de bestaande code-markup. De schermopdracht noemt het artboardbestand waar naartoe gebouwd wordt.
 
+Elke pagina staat in het midden (besluit Gerhard, 5 december 2026, stap 1o7). De inhoud staat in één kolom met een vaste maximale breedte en margin-inline auto, nooit links in de brede container (gu-container, 1280px). Smalle pagina's (tekst, formulieren, lijsten) gebruiken dezelfde kolom van 720px als de forumpagina's (gu-forum__inner); brede pagina's (moderator, beheer, tabellen) hun eigen brede kolom, ook in het midden. Geen inline max-width in een template; de breedte komt uit één klasse in kit.css. tests/test_page_column.py bewaakt dat.
+
 ## Vertalingen (i18n)
 
 Alle tekst voor de gebruiker gaat via gettext; geen `{% if lang == 'nl' %}`-knips meer (tests/test_i18n_safety.py bewaakt dat). De msgid is Engels, de Nederlandse tekst staat in de catalogus.
