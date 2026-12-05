@@ -136,8 +136,13 @@ Niet meer gebruiken: "Volg dit event" (nu meedoen), "Je bent bij" en "Bekijk de 
 
 ## Stap 1o4 (5 december 2026)
 
-- Fasen in meldingen, e-mails en de samenvatting: altijd de naam van de fasebalk (Making proposals, Adjust the proposals, Voting, Summary proposal, Follow-up), door de code tussen ‘ ’ gezet zoals de titels in meldingen (T11). Vertaal "The phase %(phase)s has started" dus zonder eigen aanhalingstekens, bijvoorbeeld de fase « Faire des propositions » zonder de tekens. Een oud publiek voorstel in het forum houdt de namen van zijn eigen fasebalk (Facts and discussion, Revise the proposal, Voting, Follow-up).
+- Fasen in meldingen, e-mails en de samenvatting: altijd de naam van de fasebalk (Making proposals, Adjust the proposals, Voting, Summary proposal, Follow-up), door de code tussen de aanhalingstekens van de taal gezet (T11, zie stap 1o5). Vertaal "The phase %(phase)s has started" dus zonder eigen aanhalingstekens, bijvoorbeeld de fase « Faire des propositions » zonder de tekens. Een oud publiek voorstel in het forum houdt de namen van zijn eigen fasebalk (Facts and discussion, Revise the proposal, Voting, Follow-up).
 - "Headline" (pgettext "fact field"): het label boven de korte titel van een feit, één woord: Titre.
 - "https://… p. 12": het voorbeeld in het lege bronveld; gebruik de gewone afkorting voor pagina (p.).
 
 Niet meer gebruiken: "Almost there!", "Email address confirmed!" (geen uitroeptekens; nu één melding "Email address confirmed. You are now logged in."), "Title (the core)", "A short headline, at most 80 characters", "You can change your vote until voting closes.", "The phases move together for the whole event.", "Issue management".
+
+## Stap 1o5 (5 december 2026): aanhalingstekens
+
+- Eén soort aanhalingstekens rond namen van fasen en geciteerde titels (T11): « » avec une espace insécable à l’intérieur, par exemple « Faire des propositions ». Ze staan één keer in de catalogus, in het item met context "quotes" (`‘%(text)s’`); de code zet ze overal om de naam heen. Zet in andere vertalingen dus geen eigen aanhalingstekens rond %(phase)s, %(title)s, %(name)s, %(statement)s, %(what)s, %(snap)s, %(section)s of %(label)s.
+- De toestand van het event klein onder de titel van een vraagstuk (T13): "Open until 16:00", "Open again on Saturday at 10:00", "Open from Saturday 12 December at 19:00", "The event has ended". Kort, zonder punt.

@@ -43,8 +43,9 @@ Besluit Gerhard, 5 december 2026. Deze regels gelden voor elke pagina en elke bo
 - T8. Een lege lijst is "Nog geen <dingen>."
 - T9. Samenvatten, niet opsommen.
 - T10. Een kleine regel boven de titel (gu-eyebrow) alleen als hij iets zegt wat niet al in menu, link terug of titel staat.
-- T11. Namen van fasen in lopende tekst en op knoppen tussen aanhalingstekens.
+- T11. Namen van fasen en geciteerde titels (een vraagstuk, een event, een voorstel) in lopende tekst en op knoppen tussen enkele aanhalingstekens, één soort per taal: nl en en ‘ ’, de ‚ ‘, es « », fr « » met een vaste spatie binnen de tekens. Altijd via `i18n.quoted()` (in templates `quoted()`), nooit met de hand in een msgid (stap 1o5).
 - T12. Een tijdzone als klein icoon achter de tijd, niet voluit (behalve in tekst om te plakken).
+- T13. A state (open, closed, ended, open again on ...) is shown small next to the data it belongs to (for example under the title, after the author), never as a separate bar or box. When something is not possible now, its buttons are not shown; no sentence explaining why.
 - Uitzondering: altijd een korte waarschuwing als iets niet terug kan of anderen raakt.
 - B1. Geen kruimelpad. Elke pagina onder een hoofdpagina heeft bovenaan één link terug naar het niveau erboven: "‹ <naam>" (pijltje aria-hidden, de link leest als de naam). Eén macro (`templates/_back.html`), één opmaak, op één regel, lange namen afgekapt met ... (volledige naam in title).
 - B2. Geen link terug op de hoofdpagina's: Denk mee, Event of Events (/events en de eventpagina), Het gesprek (/forum), Manifest, FAQ, Over ons, Profiel, Meldingen, Moderator, Admin.
