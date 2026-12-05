@@ -339,7 +339,7 @@ def test_participants_get_phase_changes_and_results(app, db, make_user, mails):
     assert row is not None and any(i.get('issue_id') == issue.id for i in row.items)
     html = next(h for to, _s, h in mails if to == voter.email)
     assert f'/vraagstuk/{issue.id}' in html and 'Meer bomen op het plein.' in html
-    page = _req(_client(app, voter), 'GET', '/meldingen').get_data(as_text=True)
+    page = _req(_client(app, voter), 'GET', '/meldingen/samenvatting').get_data(as_text=True)
     assert 'Het stemmen is gesloten. De uitslagen:' in page
 
 

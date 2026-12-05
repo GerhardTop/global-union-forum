@@ -1,20 +1,31 @@
 {% extends "base.html" %}
 {#
-  Notifications step 3a-1: your notifications, newest first, with an unread
-  marker (the page marks them read on load), and below them the summaries of
-  the proposals you follow (Fase E, stap 5b). No artboard: forum style.
-  Context: notification_items (dicts: category, text, url, unread, when),
-  digest_cards (rendered Markup or None).
+  Notifications (step 3a-1; step M1, docs/meldingen.md and docs/design/meldingen.html):
+  a main page (no link back, no eyebrow). The title with two small white
+  buttons: "Mark all as read" (only with something unread; POST with CSRF)
+  and "Settings". One list in one card, newest first: one line of text per
+  notification and the time on the right; unread with a blue dot, a little
+  bolder and "New:" for screen readers. Each row opens /meldingen/<id>/open
+  (read, then its page); the summary row opens /meldingen/samenvatting.
+  Opening this page marks nothing as read.
+  Context: notification_items (dicts: category, text, url, unread, when), any_unread.
 #}
 {% block title %}{{ _('Notifications') }} · Global Union{% endblock %}
 
 {% block content %}
-<div class="gu-profile gu-inbox" style="max-width: 720px;">
-  <div class="gu-profile__head">
-    <p class="gu-eyebrow">Global Union Forum</p>
-    <h1 class="gu-profile__title">{{ _('Notifications') }}</h1>
-    <p class="gu-digest__intro">{% if current_user.can_moderate() %}{{ _('What happened around your contributions and moderation.') }}{% else %}{{ _('What happened around your contributions.') }}{% endif %}
-      <a href="{{ url_for('profile.notificaties') }}">{{ _('Settings') }}</a></p>
+<div class="gu-profile gu-inbox">
+  <div class="gu-inbox__head">
+    <h1 class="gu-profile__title gu-inbox__title">{{ _('Notifications') }}</h1>
+    <div class="gu-inbox__actions">
+      {% if any_unread %}
+      <form method="POST" action="{{ url_for('profile.meldingen_alles_gelezen') }}">
+        {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+        {# TRANSLATORS: small button on the page Notifications: mark every notification as read. #}
+        <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm gu-inbox__btn">{{ _('Mark all as read') }}</button>
+      </form>
+      {% endif %}
+      <a href="{{ url_for('profile.notificaties') }}" class="gu-btn gu-btn--ghost gu-btn--sm gu-inbox__btn">{{ _('Settings') }}</a>
+    </div>
   </div>
 
   {% if notification_items %}
@@ -29,17 +40,8 @@
     </li>
     {% endfor %}
   </ul>
-  {% endif %}
-
-  {% if digest_cards %}
-  <h2 class="gu-inbox__heading" id="samenvattingen">{{ _('Summaries') }}</h2>
-  {{ digest_cards }}
-  {% endif %}
-
-  {% if not notification_items and not digest_cards %}
-  <div class="gu-join__panel gu-inbox__empty">
-    <p>{{ _('No notifications yet. You hear here when someone replies to your contribution or challenges your fact, and the summaries of what you follow appear here too.') }}</p>
-  </div>
+  {% else %}
+  <p class="gu-inbox__empty">{{ _('No notifications yet.') }}</p>
   {% endif %}
 </div>
 {% endblock %}

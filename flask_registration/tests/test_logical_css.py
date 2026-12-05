@@ -125,7 +125,10 @@ def test_the_css_of_events_step_1h_is_logical():
                      '.gu-back', '.gu-back__link', '.gu-back__label', '.gu-tz', '.gu-tz__btn', '.gu-tz__tip',
                      '.gu-flashes', '.gu-flash', '.gu-flash__close', '.gu-alert--success', '.gu-yourevents__end',
                      '.gu-yourevents__icon', '.gu-yourevents__confirm', '.gu-yourevents__date',
-                     '.gu-eventpage__where', '.gu-eventpage__newissue', '.gu-eventpage__empty'):
+                     '.gu-eventpage__where', '.gu-eventpage__newissue', '.gu-eventpage__empty',
+                     # Step M1: the bell and the page Notifications.
+                     '.gu-header__bell', '.gu-header__badge', '.gu-inbox', '.gu-inbox__head', '.gu-inbox__actions',
+                     '.gu-inbox__item', '.gu-inbox__dot', '.gu-inbox__link', '.gu-inbox__empty'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

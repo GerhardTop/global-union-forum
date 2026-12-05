@@ -200,7 +200,7 @@ class TestDigest:
             assert snippet not in text, (lang, snippet)
         # In the forum the summary uses the same language, whatever the session language.
         other = 'nl' if lang == 'en' else 'en'
-        page = _req(_client(app, anna, other), 'GET', '/meldingen').get_data(as_text=True)
+        page = _req(_client(app, anna, other), 'GET', '/meldingen/samenvatting').get_data(as_text=True)
         assert expected[1] in page and absent[1] not in page
         # Absolute links (de host komt uit SERVER_NAME of het verzoek).
         assert f'/forum/{t.id}"' in mail['html'] and 'href="https://' in mail['html']
@@ -261,7 +261,7 @@ class TestDigest:
         assert {'type': 'uitslag', 'result': 'aangenomen', 'pct': 66.7} in items[0]['changes']
         with app.test_request_context():
             digest.send_for(db.session.get(User, anna.id), now + timedelta(minutes=1))
-        page = _req(_client(app, anna), 'GET', '/meldingen').get_data(as_text=True)
+        page = _req(_client(app, anna), 'GET', '/meldingen/samenvatting').get_data(as_text=True)
         assert 'Uitslag: aangenomen met 66,7% voor' in page and 'Samenvatting van ' in page
 
     def test_frequency_off_sends_nothing(self, app, db, make_user, make_proposal, mails):
@@ -288,15 +288,24 @@ class TestDigest:
             digest.tick()
         assert Digest.query.filter_by(user_id=anna.id).count() == 0
 
-    def test_banner_until_summary_is_opened(self, app, db, make_user, make_proposal, mails):
+    def test_the_bell_counts_the_summary_until_it_is_opened(self, app, db, make_user, make_proposal, mails):
+        # Step M1: no banner; an unread summary counts as one on the bell and is one row on /meldingen.
         anna, t = self._setup(db, make_user, make_proposal, minutes_ago=90)
         with app.test_request_context():
             digest.tick()
+        from app import notifications
+        rows = notifications.unread_count(db.session.get(User, anna.id))    # the phase change, in the app too
         home = _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
-        assert 'Je hebt een nieuwe dagelijkse samenvatting.' in home and 'href="/meldingen"' in home
+        assert f'aria-label="Meldingen, {rows + 1} nieuw"' in home and 'gu-digest-banner' not in home
         page = _req(_client(app, anna), 'GET', '/meldingen').get_data(as_text=True)
-        assert 'Het voorstel wordt bijgesteld' in page
-        assert 'Je hebt een nieuwe dagelijkse samenvatting.' not in _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
+        row = page.split('data-category="samenvatting"')[1].split('</li>')[0]
+        assert 'href="/meldingen/samenvatting"' in row and ('Je dagelijkse samenvatting.' in row or 'Je wekelijkse samenvatting.' in row)
+        assert 'data-category="samenvatting" data-unread' in page
+        assert f'aria-label="Meldingen, {rows + 1} nieuw"' in _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
+        page = _req(_client(app, anna), 'GET', '/meldingen/samenvatting').get_data(as_text=True)
+        assert 'Het voorstel wordt bijgesteld' in page and '<a href="/meldingen" class="gu-back__link"' in page
+        after = _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
+        assert (f'aria-label="Meldingen, {rows} nieuw"' if rows else 'aria-label="Meldingen"') in after
 
 
 class TestMigration:

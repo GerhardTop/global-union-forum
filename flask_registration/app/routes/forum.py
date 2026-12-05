@@ -659,6 +659,9 @@ def forum_gesloten():
                key_func=lambda: f"forum-reply-user-{current_user.get_id()}",
                exempt_when=lambda: not current_user.is_authenticated)
 def forum_thread(thread_id):
+    if request.method == 'GET':
+        from app import notifications
+        notifications.mark_read_for_thread(current_user, thread_id)   # step M1, before anything is loaded
     thread = Thread.query.get_or_404(thread_id)
     reply_form = ForumReplyForm()
     if request.method == 'POST' and current_user.is_authenticated and not thread.is_closed:

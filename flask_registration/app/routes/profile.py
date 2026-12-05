@@ -222,28 +222,105 @@ def notificaties():
 @profile_bp.route("/meldingen")
 @login_required
 def meldingen():
-    """Your notifications (step 3a-1), newest first, and below them the
-    summaries of the proposals you follow. Opening the page marks both as
-    read. The summaries themselves are rendered in the user's stored language
-    (users.lang, Dutch by default), like the email."""
-    from flask_babel import force_locale
-    from markupsafe import Markup
+    """Your notifications (step 3a-1; step M1, docs/meldingen.md): one list,
+    newest first, each row opening its page via /meldingen/<id>/open; the
+    latest summary is one row of the list too and opens /meldingen/samenvatting.
+    Opening this page marks nothing as read."""
     from app import digest, notifications
     from app.models import time_ago
     lang = str(get_locale() or 'nl')
     items = []
     for n in notifications.recent_notifications(current_user):
-        text, url = notifications.notification_line(n, lang)
-        items.append({'category': n.category, 'text': text, 'url': url, 'unread': n.read_at is None,
-                      'when': time_ago(n.created_at), 'at': n.created_at})
+        text, _url = notifications.notification_line(n, lang)
+        items.append({'category': n.category, 'text': text, 'url': url_for('profile.open_notification', notification_id=n.id),
+                      'unread': n.read_at is None, 'when': time_ago(n.created_at), 'at': n.created_at})
+    latest = digest.recent_for(current_user, limit=1)
+    if latest:
+        weekly = notifications.summary_frequency(current_user) == 'weekly'
+        # TRANSLATORS: one row in the list of notifications that opens the latest summary.
+        text = _('Your weekly summary.') if weekly else _('Your daily summary.')
+        items.append({'category': 'samenvatting', 'text': text, 'url': url_for('profile.meldingen_samenvatting'),
+                      'unread': bool(current_user.has_unread_digest), 'when': time_ago(latest[0].created_at),
+                      'at': latest[0].created_at})
+        items.sort(key=lambda i: i['at'], reverse=True)
+    any_unread = any(i['unread'] for i in items) or notifications.unread_total(current_user) > 0
+    return render_template("meldingen.html", notification_items=items, any_unread=any_unread)
+
+
+@profile_bp.route("/meldingen/<int:notification_id>/open")
+@login_required
+def open_notification(notification_id):
+    """Step M1: one notification read, then its page. Only your own."""
+    from app import notifications
+    from app.models import Notification
+    n = db.session.get(Notification, notification_id)
+    if n is None or n.user_id != current_user.id:
+        abort(404)
+    _text, url = notifications.notification_line(n, str(get_locale() or 'nl'))
+    notifications.mark_one_read(n)
+    db.session.commit()
+    return redirect(url)
+
+
+@profile_bp.route("/meldingen/alles-gelezen", methods=["POST"])
+@login_required
+def meldingen_alles_gelezen():
+    """Step M1: "Mark all as read", then back to the page without a message (R1)."""
+    from app import notifications
+    if not ForumActionForm().validate_on_submit():
+        abort(400)
+    notifications.mark_all_read(current_user)  # also email-only rows (step 3b), so they never pile up
+    current_user.has_unread_digest = False
+    db.session.commit()
+    return redirect(url_for("profile.meldingen"), code=303)
+
+
+@profile_bp.route("/meldingen/samenvatting")
+@login_required
+def meldingen_samenvatting():
+    """Step M1: the summaries of the proposals you follow (Fase E, stap 5b),
+    on their own page under Notifications. Opening it reads the summary. The
+    summaries are rendered in the user's stored language, like the email."""
+    from flask_babel import force_locale
+    from markupsafe import Markup
+    from app import digest
     digests = digest.recent_for(current_user)
     existing = digest.thread_exists({i['thread_id'] for d in digests for i in d.items})
     cards = None
     if digests:
         with force_locale(digest.lang_for(current_user)):
             cards = Markup(render_template("forum/_digest_cards.html", digests=digests, existing_threads=existing))
-    notifications.mark_all_read(current_user)  # also email-only rows (step 3b), so they never pile up
     if current_user.has_unread_digest:
         current_user.has_unread_digest = False
-    db.session.commit()
-    return render_template("meldingen.html", notification_items=items, digest_cards=cards)
+        db.session.commit()
+    return render_template("meldingen_samenvatting.html", digest_cards=cards)
+
+
+@profile_bp.route("/m/<token>")
+def open_from_email(token):
+    """Step M1: the short link in an email (signed, 30 days). It marks the
+    notification (or the summary) read, also without being logged in, and
+    goes on to its page, which asks to log in as before when that is needed.
+    An expired or unknown link goes to the page Notifications, without an
+    error. Only a click counts: nothing tracks whether an email is opened."""
+    from app import notifications
+    from app.models import Digest, Notification, User
+    data = notifications.read_token(token)
+    target = url_for('profile.meldingen')
+    if data and isinstance(data.get('n'), int):
+        n = db.session.get(Notification, data['n'])
+        if n is not None:
+            owner = db.session.get(User, n.user_id)
+            _text, target = notifications.notification_line(n, getattr(owner, 'lang', None) or str(get_locale() or 'nl'))
+            notifications.mark_one_read(n)
+            db.session.commit()
+    elif data and isinstance(data.get('d'), int):
+        d = db.session.get(Digest, data['d'])
+        if d is not None:
+            target = url_for('profile.meldingen_samenvatting')
+            newest = Digest.query.filter_by(user_id=d.user_id).order_by(Digest.created_at.desc(), Digest.id.desc()).first()
+            owner = db.session.get(User, d.user_id)
+            if owner is not None and newest is not None and newest.id == d.id and owner.has_unread_digest:
+                owner.has_unread_digest = False
+                db.session.commit()
+    return redirect(target)

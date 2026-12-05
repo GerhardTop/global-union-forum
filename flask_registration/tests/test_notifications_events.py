@@ -131,25 +131,31 @@ def test_meldingen_page_lists_and_marks_read(app, db, make_user, make_thread, fa
     _reply(app, bram, t, 'Tweede reactie', parent=top)
     assert notifications.unread_count(anna) == 2
 
-    # The banner on another page carries the count.
+    # Step M1: the bell on another page carries the count.
     other = _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
-    assert 'Je hebt 2 nieuwe meldingen.' in other and 'data-unread-notifications="2"' in other
+    assert 'aria-label="Meldingen, 2 nieuw"' in other
     en = _req(_client(app, anna, 'en'), 'GET', '/forum').get_data(as_text=True)
-    assert 'You have 2 new notifications.' in en
+    assert 'aria-label="Notifications, 2 new"' in en
 
     page = _req(_client(app, anna), 'GET', '/meldingen').get_data(as_text=True)
     assert page.count('Er is op je bijdrage gereageerd.') == 2
     assert page.count('gu-inbox__item--unread') == 2 and 'Nog geen meldingen' not in page
+    # Opening the page marks nothing (step M1); "Mark all as read" does.
+    _db.session.expire_all()
+    assert notifications.unread_count(anna) == 2
+    client = _client(app, anna)
+    assert _req(client, 'POST', '/meldingen/alles-gelezen').status_code == 303
     _db.session.expire_all()
     assert notifications.unread_count(anna) == 0
     page = _req(_client(app, anna), 'GET', '/meldingen').get_data(as_text=True)
     assert 'gu-inbox__item--unread' not in page and page.count('gu-inbox__item') >= 2
-    assert 'data-unread-notifications' not in _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
+    assert 'gu-header__badge' not in _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
 
 
 def test_meldingen_empty_state(app, db, make_user):
     page = _req(_client(app, make_user()), 'GET', '/meldingen').get_data(as_text=True)
-    assert 'Nog geen meldingen' in page and 'gu-inbox__list' not in page
+    assert '<p class="gu-inbox__empty">Nog geen meldingen.</p>' in page and 'gu-inbox__list' not in page
+    assert 'Alles gelezen' not in page and 'href="/profiel/meldingen"' in page
 
 
 def test_deleting_a_user_or_post_removes_their_notifications(app, db, make_user, make_thread, fake_ai):
@@ -209,11 +215,14 @@ def test_email_only_sends_mail_and_stays_out_of_the_app(app, db, make_user, make
     assert notifications.unread_count(anna) == 0 and notifications.recent_notifications(anna) == []
     page = _req(_client(app, anna), 'GET', '/meldingen').get_data(as_text=True)
     assert 'gu-inbox__item' not in page
-    assert 'data-unread-notifications' not in _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
+    assert 'gu-header__badge' not in _req(_client(app, anna), 'GET', '/forum').get_data(as_text=True)
     assert [(to, subject) for to, subject, _ in sent] == [(anna.email, 'A reply to your contribution')]
     html = sent[0][2]
-    assert 'Someone replied to your contribution.' in html and f'#post-{reply.id}' in html
-    assert 'http://localhost/' in html and '/profiel/meldingen' in html
+    assert 'Someone replied to your contribution.' in html and 'http://localhost/m/' in html and '/profiel/meldingen' in html
+    # Step M1: the short link reads the notification and goes on to the reply.
+    token = html.split('http://localhost/m/')[1].split('"')[0]
+    resp = _req(_client(app), 'GET', f'/m/{token}')
+    assert resp.status_code == 302 and resp.location.endswith(f'#post-{reply.id}')
 
 
 def test_app_and_email_both_on(app, db, make_user, make_thread, fake_ai, monkeypatch):

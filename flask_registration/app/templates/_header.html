@@ -52,6 +52,16 @@
       </div>
     </div>
     {% if current_user.is_authenticated %}
+    {#- Step M1 (docs/meldingen.md): the bell, between the language choice and the profile button, also on
+        mobile. The number (an unread summary counts as one; from 10 on "9+") is aria-hidden: the name of the
+        link says it. #}
+    {% set gu_unread = unread_notifications() %}
+    <a href="{{ url_for('profile.meldingen') }}" class="gu-header__bell"
+       {% if request.endpoint == 'profile.meldingen' %}aria-current="page" {% endif %}
+       aria-label="{% if gu_unread %}{{ ngettext('Notifications, %(num)d new', 'Notifications, %(num)d new', gu_unread) }}{% else %}{{ _('Notifications') }}{% endif %}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      {% if gu_unread %}<span class="gu-header__badge" aria-hidden="true">{{ '9+' if gu_unread > 9 else gu_unread }}</span>{% endif %}
+    </a>
     {% set gu_display_name = (current_user.first_name ~ ' ' ~ current_user.last_name) if current_user.first_name else ('@' ~ current_user.username) %}
     {% set gu_avatar_initials = ((current_user.first_name[0] ~ current_user.last_name[0]) if current_user.first_name else current_user.username[:2]) | upper %}
     <div class="gu-header__avatar-wrap" id="avatarWrap">

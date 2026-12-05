@@ -53,7 +53,7 @@ def test_warning_always_reaches_the_user(app, db, mails):
         assert [(to, subject) for to, subject, _ in mails] == [(target.email, 'Je hebt een waarschuwing gekregen')]
         html = mails[0][2]
         assert 'Blijf op de inhoud, niet op de persoon.' in html
-        assert 'spelregels van het forum' in html and 'http://localhost/spelregels' in html
+        assert 'spelregels van het forum' in html and 'http://localhost/m/' in html   # step M1: the short link
         assert 'altijd verstuurd' in html
 
         # In the app: on /meldingen, and counted in the header.
@@ -87,7 +87,7 @@ def test_suspension_always_reaches_the_user_in_their_language(app, db, mails):
 
         # The suspended banner still shows, next to the unread count; /meldingen lists it.
         forum = _req(_client(app, target), 'GET', '/forum').get_data(as_text=True)
-        assert 'gu-suspended-banner' in forum and 'Je hebt 1 nieuwe melding.' in forum
+        assert 'gu-suspended-banner' in forum and 'aria-label="Meldingen, 1 nieuw"' in forum
         page = _req(_client(app, target), 'GET', '/meldingen').get_data(as_text=True)
         assert f'Je bent geschorst tot {until}.' in page
     finally:

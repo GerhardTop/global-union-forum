@@ -169,7 +169,7 @@ def success():
 # The date of the last change in substance to the privacy statement. Update it
 # with every such change (CLAUDE.md, Vertalingen); the page shows it in the
 # reader's language.
-PRIVACY_UPDATED = date(2026, 11, 24)
+PRIVACY_UPDATED = date(2026, 12, 5)   # step M1: read per notification, only a click on the email link counts
 # Representativeness 1e: the date of the text about the voluntary questions,
 # which only shows with PARTICIPANT_PROFILE on. Then the page shows the later
 # of the two dates; with the switch off nothing changes.

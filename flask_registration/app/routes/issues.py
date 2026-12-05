@@ -27,7 +27,7 @@ from flask import Blueprint, abort, flash, jsonify, redirect, render_template, r
 from flask_babel import gettext
 from flask_login import current_user, login_required
 
-from app import conduct, content_i18n, db, i18n, issues, limiter, participants
+from app import conduct, content_i18n, db, i18n, issues, limiter, notifications, participants
 from app import facts as fact_signals
 from app import issue_lifecycle as lifecycle
 from app import issue_proposals as ip
@@ -216,6 +216,9 @@ def new():
 
 @issues_bp.route('/vraagstuk/<int:issue_id>')
 def show(issue_id):
+    # Step M1: opened directly, the notifications that point here are read
+    # (first, so the commit expires nothing that is loaded below).
+    notifications.mark_read_for_issue(current_user, issue_id)
     issue = _issue_or_404(issue_id)
     # De middenkolom hergebruikt de discussie van de gesprekspagina, met
     # dezelfde context (boom, keurmerken, eens/oneens, handhaving, feiten).
@@ -491,6 +494,7 @@ def proposal(issue_id, proposal_id):
     versions collapsed above the current one and the reactions grouped per
     version in the middle, the issue's proposals with their reaction counts on
     the right."""
+    notifications.mark_read_for_proposal(current_user, proposal_id)   # step M1, before anything is loaded
     issue = _issue_or_404(issue_id)
     proposal = _proposal_or_404(issue, proposal_id)
     # Discussie stap 3: eerst het openen onthouden, zodat dit voorstel in de

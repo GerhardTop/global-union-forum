@@ -215,12 +215,14 @@ def lang_for(user):
     return i18n.normalize(getattr(user, 'lang', None))
 
 
-def _email(items, lang, freq='daily'):
-    """Subject and body of the digest email, in one language."""
+def _email(items, lang, freq='daily', open_url=None):
+    """Subject and body of the digest email, in one language. Step M1:
+    open_url is the short signed link (/m/<token>) that marks the summary
+    read and opens it in the app."""
     from flask_babel import gettext
     with force_locale(lang):
         subject = gettext('Your weekly summary') if freq == 'weekly' else gettext('Your daily summary')
-        html = render_template('email/digest.html', items=items, lang=lang, freq=freq,
+        html = render_template('email/digest.html', items=items, lang=lang, freq=freq, open_url=open_url,
                                base=url_for('main.index', _external=True).rstrip('/'),
                                profile_url=url_for('profile.profile', _external=True))
     return subject, html
@@ -258,7 +260,8 @@ def send_for(user, now=None, issue_participants=None):
     if user.verified and user.email:
         # Choosing daily or weekly means "email me" ('off' returned above).
         # Subject and body in the user's stored language (Dutch by default).
-        subject, html = _email(items, lang_for(user), freq)
+        from app import notifications
+        subject, html = _email(items, lang_for(user), freq, open_url=notifications.open_url(digest=digest))
         if send_email(user.email, subject, html):
             digest.emailed_at = datetime.utcnow()
             db.session.commit()

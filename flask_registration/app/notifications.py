@@ -20,7 +20,16 @@ per language when rendering.
 Step 3a-2/3a-3 add the tick-driven events (gevolgd, uitslag, voorstel), made
 idempotent by event_key. Step 3b adds the per-event email: the in-app and
 email switches are independent; a row exists whenever either is on (in_app
-says whether it shows in the app), so event_key de-dups both channels."""
+says whether it shows in the app), so event_key de-dups both channels.
+
+Step M1 (docs/meldingen.md): the bell in the header with the number of
+unread notifications (an unread summary counts as one), counted once per
+request (unread_total, kept on the request). Nothing is marked read by opening
+the page Notifications: a notification is read when it is opened (its row
+via /meldingen/<id>/open, or the short signed link /m/<token> in its email),
+when the page it points to is opened directly (mark_read_for_issue,
+mark_read_for_proposal, mark_read_for_thread: one small UPDATE, only when
+there is something unread), or with "Mark all as read"."""
 import json
 from flask_babel import force_locale, gettext, lazy_gettext, lazy_pgettext, pgettext
 from datetime import datetime, timedelta
@@ -203,6 +212,111 @@ def moderators():
 
 def senior_moderators():
     return [u for u in moderators() if u.is_senior_moderator]
+
+
+def unread_total(user):
+    """The number on the bell: the unread notifications in the app plus one
+    for an unread summary. One COUNT per request (kept on the request, so
+    the pages that mark notifications read first and the header share it;
+    not in flask.g, which can outlive a request); 0 for a visitor."""
+    from flask import has_request_context, request
+    if not getattr(user, 'is_authenticated', False):
+        return 0
+    if not has_request_context():
+        return unread_count(user) + (1 if user.has_unread_digest else 0)
+    cached = getattr(request, '_gu_unread', None)
+    if cached is None or cached[0] != user.id:
+        cached = (user.id, unread_count(user))
+        request._gu_unread = cached
+    return cached[1] + (1 if user.has_unread_digest else 0)
+
+
+def _forget_total():
+    from flask import has_request_context, request
+    if has_request_context():
+        request._gu_unread = None
+
+
+def _mark_read_where(user, *conditions):
+    """Step M1: mark this user's unread notifications that match as read, in
+    one UPDATE, and only when the bell has anything unread (no query when it
+    has not). The bell counts again afterwards. Commits."""
+    from app.models import Notification
+    if not getattr(user, 'is_authenticated', False) or unread_total(user) - (1 if user.has_unread_digest else 0) == 0:
+        return 0
+    done = (Notification.query.filter(Notification.user_id == user.id, Notification.read_at.is_(None), *conditions)
+            .update({Notification.read_at: datetime.utcnow()}, synchronize_session=False))
+    if done:
+        db.session.commit()
+        _forget_total()
+    return done
+
+
+def mark_read_for_issue(user, issue_id):
+    """The issue page (the cockpit) opened directly: the notifications whose
+    link is that page (the tick events of the issue and a new issue in an
+    event)."""
+    from app.models import Notification
+    from sqlalchemy import or_
+    return _mark_read_where(user, or_(Notification.event_key.like(f'issue:{int(issue_id)}:%'),
+                                      Notification.event_key.like(f'event:%:issue:{int(issue_id)}')))
+
+
+def mark_read_for_proposal(user, proposal_id):
+    """The page of a proposal of an issue opened directly: its threshold notification."""
+    from app.models import Notification
+    return _mark_read_where(user, Notification.event_key.like(f'issueproposal:{int(proposal_id)}:%'))
+
+
+def mark_read_for_thread(user, thread_id):
+    """A conversation opened directly: the tick events of its old public
+    proposal, whose link is the conversation."""
+    from app.models import Notification
+    return _mark_read_where(user, Notification.thread_id == int(thread_id), Notification.issue_id.is_(None),
+                            Notification.event_key.like('proposal:%'))
+
+
+def mark_one_read(n):
+    """Step M1: one notification opened (from the list or from its email)."""
+    if n.read_at is None:
+        n.read_at = datetime.utcnow()
+        _forget_total()
+
+
+# The short link in an email (step M1): /m/<token>, signed with its own salt,
+# valid for 30 days. It carries the notification id ({'n': id}) or the
+# summary ({'d': digest id}); only a click counts, there is no pixel.
+OPEN_SALT = 'notification-open'
+OPEN_MAX_AGE = 30 * 24 * 3600
+
+
+def _serializer():
+    from flask import current_app
+    from itsdangerous import URLSafeTimedSerializer
+    return URLSafeTimedSerializer(current_app.config['SECRET_KEY'], salt=OPEN_SALT)
+
+
+def open_token(*, notification=None, digest=None):
+    if notification is not None:
+        return _serializer().dumps({'n': notification.id})
+    return _serializer().dumps({'d': digest.id})
+
+
+def open_url(*, notification=None, digest=None):
+    """The absolute short link for an email."""
+    from flask import url_for
+    return url_for('profile.open_from_email', token=open_token(notification=notification, digest=digest),
+                   _external=True)
+
+
+def read_token(token):
+    """The payload of a valid token, or None (expired, forged, other salt)."""
+    from itsdangerous import BadSignature
+    try:
+        data = _serializer().loads(token, max_age=OPEN_MAX_AGE)
+    except (BadSignature, ValueError, TypeError):
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def unread_count(user):
@@ -518,10 +632,9 @@ def email_for(user, n):
     from app import digest
     lang = digest.lang_for(user)
     with force_locale(lang):
-        text, url = notification_line(n, lang)
-        base = url_for('main.index', _external=True).rstrip('/')
-        if url.startswith('/'):
-            url = base + url
+        text, _url = notification_line(n, lang)
+        # Step M1: the short signed link that marks the notification read and then opens its page.
+        url = open_url(notification=n)
         system = n.category in SYSTEM_CATEGORIES
         subject = str((_SYSTEM_SUBJECTS if system else _SUBJECTS)[n.category])
         note = (str(_SYSTEM_NOTES[n.category]) if n.category in _SYSTEM_NOTES else None) if system else None

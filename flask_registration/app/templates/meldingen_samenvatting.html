@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{#
+  Step M1 (docs/meldingen.md): the summaries of the proposals you follow
+  (Fase E, stap 5b), on their own page under Notifications, with the link
+  back. Opening it reads the summary. Context: digest_cards (Markup or None).
+#}
+{% block title %}{{ _('Summaries') }} · Global Union{% endblock %}
+
+{% block content %}
+<div class="gu-profile gu-inbox">
+  {% from '_back.html' import back with context %}
+  {{ back(_('Notifications'), url_for('profile.meldingen')) }}
+  <h1 class="gu-profile__title gu-inbox__title">{{ _('Summaries') }}</h1>
+  {% if digest_cards %}
+  {{ digest_cards }}
+  {% else %}
+  <p class="gu-inbox__empty">{{ _('No summaries yet.') }}</p>
+  {% endif %}
+</div>
+{% endblock %}

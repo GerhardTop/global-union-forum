@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 13:26+0100\n"
+"POT-Creation-Date: 2026-12-05 15:22+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -51,11 +51,11 @@ msgstr "Über die Idee, nicht über die Person"
 msgid "Spam or abuse"
 msgstr "Spam oder Missbrauch"
 
-#: app/digest.py:222 app/templates/email/digest.html:3
+#: app/digest.py:224 app/templates/email/digest.html:3
 msgid "Your weekly summary"
 msgstr "Deine wöchentliche Zusammenfassung"
 
-#: app/digest.py:222 app/templates/email/digest.html:3
+#: app/digest.py:224 app/templates/email/digest.html:3
 msgid "Your daily summary"
 msgstr "Deine tägliche Zusammenfassung"
 
@@ -502,297 +502,297 @@ msgstr "vor %(num)d Min."
 msgid "just now"
 msgstr "gerade eben"
 
-#: app/notifications.py:37
+#: app/notifications.py:46
 msgctxt "notification setting"
 msgid "A reply to your contribution"
 msgstr "Eine Antwort auf deinen Beitrag"
 
-#: app/notifications.py:38
+#: app/notifications.py:47
 msgid "Your proposal reaches the threshold or moves a phase on"
 msgstr "Dein Vorschlag erreicht die Schwelle oder kommt in die nächste Phase"
 
-#: app/notifications.py:39
+#: app/notifications.py:48
 msgid "An issue you follow changes phase or voting is about to close"
 msgstr "Eine Fragestellung, der du folgst, wechselt die Phase oder die Abstimmung endet bald"
 
-#: app/notifications.py:40
+#: app/notifications.py:49
 msgctxt "notification setting"
 msgid "The outcome of an issue you follow"
 msgstr "Das Ergebnis einer Fragestellung, der du folgst"
 
-#: app/notifications.py:41
+#: app/notifications.py:50
 msgid "Your fact is challenged or resolved"
 msgstr "Dein Fakt wird angezweifelt oder geklärt"
 
-#: app/notifications.py:43 app/notifications.py:506
+#: app/notifications.py:52 app/notifications.py:617
 msgid "News about an event you take part in"
 msgstr "Neues zu einer Veranstaltung, bei der du mitmachst"
 
-#: app/notifications.py:44
+#: app/notifications.py:53
 msgctxt "notification setting"
 msgid "A new report to handle"
 msgstr "Eine neue Meldung zum Bearbeiten"
 
-#: app/notifications.py:45
+#: app/notifications.py:54
 msgctxt "notification setting"
 msgid "A new objection to a decision"
 msgstr "Ein neuer Einspruch gegen eine Entscheidung"
 
-#: app/notifications.py:46 app/notifications.py:47
+#: app/notifications.py:55 app/notifications.py:56
 msgid "Senior moderators"
 msgstr "Senior-Moderatoren"
 
-#: app/notifications.py:47
+#: app/notifications.py:56
 msgid "A challenged fact"
 msgstr "Ein angezweifelter Fakt"
 
-#: app/notifications.py:232
+#: app/notifications.py:343
 msgid "Someone replied to your contribution."
 msgstr "Jemand hat auf deinen Beitrag geantwortet."
 
-#: app/notifications.py:233
+#: app/notifications.py:344
 msgid "Your fact is being challenged."
 msgstr "Dein Fakt wird angezweifelt."
 
-#: app/notifications.py:234
+#: app/notifications.py:345
 msgid "Your challenged fact has been resolved."
 msgstr "Dein angezweifelter Fakt wurde geklärt."
 
-#: app/notifications.py:235
+#: app/notifications.py:346
 msgid "A new report to handle."
 msgstr "Es gibt eine neue Meldung zum Bearbeiten."
 
-#: app/notifications.py:236
+#: app/notifications.py:347
 msgid "A new objection to a decision."
 msgstr "Es gibt einen neuen Einspruch gegen eine Entscheidung."
 
-#: app/notifications.py:237
+#: app/notifications.py:348
 msgid "A fact is being challenged."
 msgstr "Ein Fakt wird angezweifelt."
 
-#: app/notifications.py:257
+#: app/notifications.py:368
 msgid "New notification."
 msgstr "Neue Benachrichtigung."
 
-#: app/notifications.py:407
+#: app/notifications.py:518
 msgctxt "notification phase"
 msgid "Facts"
 msgstr "Fakten"
 
-#: app/notifications.py:408
+#: app/notifications.py:519
 msgctxt "notification phase"
 msgid "Adjusting"
 msgstr "Überarbeiten"
 
-#: app/notifications.py:409
+#: app/notifications.py:520
 msgctxt "notification phase"
 msgid "Voting"
 msgstr "Abstimmung"
 
-#: app/notifications.py:410
+#: app/notifications.py:521
 msgctxt "notification phase"
 msgid "Summarising"
 msgstr "Zusammenfassen"
 
-#: app/notifications.py:411
+#: app/notifications.py:522
 msgctxt "notification phase"
 msgid "Follow-up"
 msgstr "Weiteres Vorgehen"
 
-#: app/notifications.py:438
+#: app/notifications.py:549
 msgctxt "notification subject"
 msgid "an issue"
 msgstr "eine Fragestellung"
 
-#: app/notifications.py:440
+#: app/notifications.py:551
 msgctxt "notification subject"
 msgid "a proposal"
 msgstr "einen Vorschlag"
 
-#: app/notifications.py:445
+#: app/notifications.py:556
 #, python-format
 msgid "Your proposal on %(title)s has enough support and is on the voting list."
 msgstr "Dein Vorschlag zu %(title)s hat genug Unterstützung und steht auf der Abstimmungsliste."
 
-#: app/notifications.py:448
+#: app/notifications.py:559
 #, python-format
 msgid "The final vote on %(title)s has started."
 msgstr "Die Schlussabstimmung über %(title)s hat begonnen."
 
-#: app/notifications.py:450
+#: app/notifications.py:561
 #, python-format
 msgid "The final vote on %(title)s has concluded."
 msgstr "Die Schlussabstimmung über %(title)s ist abgeschlossen."
 
-#: app/notifications.py:452
+#: app/notifications.py:563
 #, python-format
 msgid "Voting on %(title)s closes within 24 hours."
 msgstr "Die Abstimmung über %(title)s endet innerhalb von 24 Stunden."
 
-#: app/notifications.py:454
+#: app/notifications.py:565
 #, python-format
 msgid "The outcome of %(title)s is in."
 msgstr "Das Ergebnis von %(title)s steht fest."
 
-#: app/notifications.py:458
+#: app/notifications.py:569
 #, python-format
 msgid "A new voting round on your proposal %(title)s has opened."
 msgstr "Es gibt eine neue Abstimmungsrunde über deinen Vorschlag %(title)s."
 
-#: app/notifications.py:459
+#: app/notifications.py:570
 #, python-format
 msgid "A new voting round on your issue %(title)s has opened."
 msgstr "Es gibt eine neue Abstimmungsrunde über deine Fragestellung %(title)s."
 
-#: app/notifications.py:460
+#: app/notifications.py:571
 #, python-format
 msgid "A new voting round on %(title)s has opened."
 msgstr "Es gibt eine neue Abstimmungsrunde über %(title)s."
 
-#: app/notifications.py:465
+#: app/notifications.py:576
 #, python-format
 msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
 msgstr "Dein Vorschlag %(title)s kommt in die nächste Phase: %(phase)s."
 
-#: app/notifications.py:466
+#: app/notifications.py:577
 #, python-format
 msgid "Your issue %(title)s moves on to the next phase: %(phase)s."
 msgstr "Deine Fragestellung %(title)s kommt in die nächste Phase: %(phase)s."
 
-#: app/notifications.py:467
+#: app/notifications.py:578
 #, python-format
 msgid "%(title)s has moved to a new phase: %(phase)s."
 msgstr "%(title)s ist in einer neuen Phase: %(phase)s."
 
 #. TRANSLATORS: in a notification, when the event no longer exists: "an event"
 #. instead of its name.
-#: app/notifications.py:480
+#: app/notifications.py:591
 msgctxt "notification subject"
 msgid "an event"
 msgstr "eine Veranstaltung"
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event, %(title)s the new issue, both in quotes.
-#: app/notifications.py:487
+#: app/notifications.py:598
 #, python-format
 msgid "A new issue in the event %(name)s: %(title)s."
 msgstr "Eine neue Fragestellung in der Veranstaltung %(name)s: %(title)s."
 
 #. TRANSLATORS: notification to a participant of an event when the new issue is
 #. gone again.
-#: app/notifications.py:490
+#: app/notifications.py:601
 #, python-format
 msgid "A new issue was added to the event %(name)s."
 msgstr "Der Veranstaltung %(name)s wurde eine Fragestellung hinzugefügt."
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event in quotes, %(phase)s the name of the phase.
-#: app/notifications.py:494
+#: app/notifications.py:605
 #, python-format
 msgid "All issues of the event %(name)s have moved to a new phase: %(phase)s."
 msgstr "Alle Fragestellungen der Veranstaltung %(name)s sind in eine neue Phase gekommen: %(phase)s."
 
-#: app/notifications.py:501
+#: app/notifications.py:612
 msgctxt "email subject"
 msgid "A reply to your contribution"
 msgstr "Jemand hat auf deinen Beitrag geantwortet"
 
-#: app/notifications.py:502
+#: app/notifications.py:613
 msgid "News about your proposal"
 msgstr "Neues zu deinem Vorschlag"
 
-#: app/notifications.py:503
+#: app/notifications.py:614
 msgid "News about an issue you follow"
 msgstr "Neues zu einer Fragestellung, der du folgst"
 
-#: app/notifications.py:504
+#: app/notifications.py:615
 msgctxt "email subject"
 msgid "The outcome of an issue you follow"
 msgstr "Das Ergebnis einer Fragestellung, der du folgst"
 
-#: app/notifications.py:505
+#: app/notifications.py:616
 msgid "News about your fact"
 msgstr "Neues zu deinem Fakt"
 
-#: app/notifications.py:507
+#: app/notifications.py:618
 msgctxt "email subject"
 msgid "A new report to handle"
 msgstr "Eine neue Meldung zum Bearbeiten"
 
-#: app/notifications.py:508
+#: app/notifications.py:619
 msgctxt "email subject"
 msgid "A new objection to a decision"
 msgstr "Ein neuer Einspruch gegen eine Entscheidung"
 
-#: app/notifications.py:509
+#: app/notifications.py:620
 msgid "A fact is being challenged"
 msgstr "Ein Fakt wird angezweifelt"
 
-#: app/notifications.py:557
+#: app/notifications.py:667
 msgid "You have received a warning"
 msgstr "Du hast eine Verwarnung erhalten"
 
-#: app/notifications.py:558
+#: app/notifications.py:668
 msgid "You have been suspended"
 msgstr "Du bist gesperrt"
 
 #. TRANSLATORS: email subject: a moderator allowed your request to organise
 #. events.
-#: app/notifications.py:560
+#: app/notifications.py:670
 msgid "You may organise events"
 msgstr "Du darfst Veranstaltungen organisieren"
 
 #. TRANSLATORS: email subject: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:562
+#: app/notifications.py:672
 msgid "Your request to organise events"
 msgstr "Deine Anfrage, Veranstaltungen zu organisieren"
 
-#: app/notifications.py:565
+#: app/notifications.py:675
 msgid "This warning is about the forum rules."
 msgstr "Diese Verwarnung betrifft die Spielregeln des Forums."
 
-#: app/notifications.py:566
+#: app/notifications.py:676
 msgid "Until then you can still read, but not contribute or vote."
 msgstr "Bis dahin kannst du weiter lesen, aber nichts beitragen und nicht abstimmen."
 
 #. TRANSLATORS: email, under the line that you may organise events now.
-#: app/notifications.py:568
+#: app/notifications.py:678
 msgid "You can make a new event on the page Events."
 msgstr "Du kannst auf der Seite Veranstaltungen eine neue Veranstaltung anlegen."
 
-#: app/notifications.py:606
+#: app/notifications.py:716
 msgid "A moderator has sent you a warning."
 msgstr "Ein Moderator hat dir eine Verwarnung geschickt."
 
-#: app/notifications.py:607
+#: app/notifications.py:717
 #, python-format
 msgid "A moderator has sent you a warning: “%(message)s”"
 msgstr "Ein Moderator hat dir eine Verwarnung geschickt: „%(message)s“"
 
-#: app/notifications.py:610
+#: app/notifications.py:720
 msgid "You have been suspended."
 msgstr "Du bist gesperrt."
 
-#: app/notifications.py:611 app/notifications.py:623
+#: app/notifications.py:721 app/notifications.py:733
 #, python-format
 msgid "Reason: %(reason)s"
 msgstr "Grund: %(reason)s"
 
-#: app/notifications.py:612
+#: app/notifications.py:722
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "Du bist gesperrt bis %(until)s."
 
 #. TRANSLATORS: notification: a moderator allowed your request; "Events" is the
 #. page /events.
-#: app/notifications.py:618
+#: app/notifications.py:728
 msgid "Your request has been allowed: you may organise events now."
 msgstr "Deine Anfrage wurde angenommen: Du darfst jetzt Veranstaltungen organisieren."
 
 #. TRANSLATORS: notification: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:621
+#: app/notifications.py:731
 msgid "Your request to organise events has been rejected."
 msgstr "Deine Anfrage, Veranstaltungen zu organisieren, wurde abgelehnt."
 
@@ -967,7 +967,7 @@ msgstr "Mitwirkender"
 msgid "Voter"
 msgstr "Stimmberechtigter"
 
-#: app/status.py:51 app/templates/_header.html:67
+#: app/status.py:51 app/templates/_header.html:77
 #: app/templates/admin/dashboard.html:75
 #: app/templates/moderator/dashboard.html:4
 #: app/templates/moderator/dashboard.html:76
@@ -1177,7 +1177,7 @@ msgstr "Fakten"
 #. the title of the page Events (/events): the event code and your events.
 #. heading in the moderator overview: the link to all events.
 #: app/routes/admin.py:756 app/templates/_header.html:19
-#: app/templates/_header.html:65 app/templates/events/form.html:30
+#: app/templates/_header.html:75 app/templates/events/form.html:30
 #: app/templates/events/index.html:3 app/templates/events/index.html:23
 #: app/templates/events/notice.html:21 app/templates/events/stop.html:14
 #: app/templates/moderator/dashboard.html:413
@@ -1297,52 +1297,52 @@ msgstr "Du bist gesperrt bis %(until)s. Du kannst lesen, aber nichts beitragen u
 msgid "Accept the conduct rules first to take part."
 msgstr "Akzeptiere zuerst die Verhaltensregeln, um mitzumachen."
 
-#: app/routes/forum.py:674
+#: app/routes/forum.py:677
 msgid "The platform is not open for contributions to this issue right now."
 msgstr "Die Plattform ist für Beiträge zu dieser Fragestellung gerade nicht geöffnet."
 
-#: app/routes/forum.py:696
+#: app/routes/forum.py:699
 msgid "You cannot reply to your own post."
 msgstr "Du kannst nicht auf deinen eigenen Beitrag antworten."
 
-#: app/routes/forum.py:704
+#: app/routes/forum.py:707
 msgid "Invalid reply: the post you are replying to does not exist in this conversation."
 msgstr "Ungültige Antwort: Den Beitrag, auf den du antwortest, gibt es in diesem Gespräch nicht."
 
-#: app/routes/forum.py:1307
+#: app/routes/forum.py:1310
 msgid "The statement of a proposal can only be changed in the revision phase."
 msgstr "Die These eines Vorschlags kann nur in der Überarbeitungsphase geändert werden."
 
-#: app/routes/forum.py:1309
+#: app/routes/forum.py:1312
 msgid "This post already has replies, so it can no longer be edited."
 msgstr "Dieser Beitrag hat schon Antworten und kann deshalb nicht mehr bearbeitet werden."
 
-#: app/routes/forum.py:1310
+#: app/routes/forum.py:1313
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Einen verschobenen oder verborgenen Beitrag kannst du nicht bearbeiten. Du kannst aber Einspruch einlegen."
 
-#: app/routes/forum.py:1387 app/templates/forum/_post.html:70
+#: app/routes/forum.py:1390 app/templates/forum/_post.html:70
 #, python-format
 msgid "edited %(when)s"
 msgstr "bearbeitet %(when)s"
 
-#: app/routes/forum.py:1579 app/routes/issues.py:417
+#: app/routes/forum.py:1582 app/routes/issues.py:420
 msgid "Give a reason for your report."
 msgstr "Gib einen Grund für deine Meldung an."
 
-#: app/routes/forum.py:1588 app/routes/issues.py:423
+#: app/routes/forum.py:1591 app/routes/issues.py:426
 msgid "Thanks, your report has been sent to a moderator."
 msgstr "Danke, deine Meldung wurde an einen Moderator weitergegeben."
 
-#: app/routes/forum.py:1993
+#: app/routes/forum.py:1996
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Wähle einen Grund (und halte die Erläuterung unter 500 Zeichen)."
 
-#: app/routes/forum.py:1995
+#: app/routes/forum.py:1998
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Du hast diesen Fakt schon angezweifelt; ein Moderator schaut ihn sich an."
 
-#: app/routes/forum.py:1999
+#: app/routes/forum.py:2002
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Danke. Ein Moderator schaut sich deinen Einspruch an; der Fakt bleibt so lange sichtbar."
 
@@ -1360,36 +1360,36 @@ msgstr "Vorschläge anpassen"
 msgid "This event has ended. You can no longer add new issues."
 msgstr "Diese Veranstaltung ist vorbei. Du kannst keine neuen Fragestellungen mehr hinzufügen."
 
-#: app/routes/issues.py:669
+#: app/routes/issues.py:673
 msgid "You already support this proposal."
 msgstr "Du unterstützt diesen Vorschlag schon."
 
-#: app/routes/issues.py:730
+#: app/routes/issues.py:734
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Wähle mindestens einen Fakt, der noch nicht verknüpft ist."
 
-#: app/routes/issues.py:881 app/routes/issues.py:901
+#: app/routes/issues.py:885 app/routes/issues.py:905
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "Der Text darf höchstens %(n)s Zeichen lang sein."
 
-#: app/routes/issues.py:933
+#: app/routes/issues.py:937
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Setz das Häkchen, um zu bestätigen, dass du die Fragestellung wieder öffnen willst."
 
-#: app/routes/issues.py:991
+#: app/routes/issues.py:995
 msgid "Type the exact title to confirm."
 msgstr "Gib den Titel genau ein, um zu bestätigen."
 
-#: app/routes/issues.py:997
+#: app/routes/issues.py:1001
 msgid "The issue has been deleted."
 msgstr "Die Fragestellung wurde gelöscht."
 
-#: app/routes/issues.py:1019
+#: app/routes/issues.py:1023
 msgid "Type the exact text to confirm."
 msgstr "Gib den Text genau ein, um zu bestätigen."
 
-#: app/routes/issues.py:1026
+#: app/routes/issues.py:1030
 msgid "The proposal has been deleted."
 msgstr "Der Vorschlag wurde gelöscht."
 
@@ -1440,6 +1440,16 @@ msgstr "Das aktuelle Passwort ist falsch."
 #: app/routes/profile.py:36
 msgid "Password changed successfully."
 msgstr "Passwort erfolgreich geändert."
+
+#. TRANSLATORS: one row in the list of notifications that opens the latest
+#. summary.
+#: app/routes/profile.py:241
+msgid "Your weekly summary."
+msgstr "Deine wöchentliche Zusammenfassung."
+
+#: app/routes/profile.py:241
+msgid "Your daily summary."
+msgstr "Deine tägliche Zusammenfassung."
 
 #: app/routes/social.py:97
 msgid "Please enter a valid email address."
@@ -1647,11 +1657,24 @@ msgstr "Veranstaltung"
 msgid "About"
 msgstr "Über uns"
 
-#: app/templates/_header.html:64 app/templates/notificaties.html:16
+#: app/templates/_header.html:61
+#, python-format
+msgid "Notifications, %(num)d new"
+msgid_plural "Notifications, %(num)d new"
+msgstr[0] "Benachrichtigungen, %(num)d neu"
+msgstr[1] "Benachrichtigungen, %(num)d neu"
+
+#: app/templates/_header.html:61 app/templates/meldingen.html:13
+#: app/templates/meldingen.html:18 app/templates/meldingen_samenvatting.html:12
+#: app/templates/notificaties.html:17 app/templates/profile.html:196
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+#: app/templates/_header.html:74 app/templates/notificaties.html:16
 msgid "Profile"
 msgstr "Profil"
 
-#: app/templates/_header.html:70 app/templates/admin/dashboard.html:77
+#: app/templates/_header.html:80 app/templates/admin/dashboard.html:77
 #: app/templates/admin/dashboard.html:122
 #: app/templates/admin/proposal_limits.html:10
 #: app/templates/admin/thresholds.html:9
@@ -1660,17 +1683,17 @@ msgstr "Profil"
 msgid "Admin"
 msgstr "Admin"
 
-#: app/templates/_header.html:73
+#: app/templates/_header.html:83
 msgid "Log out"
 msgstr "Abmelden"
 
-#: app/templates/_header.html:78 app/templates/events/page.html:81
+#: app/templates/_header.html:88 app/templates/events/page.html:81
 #: app/templates/login.html:2 app/templates/login.html:13
 #: app/templates/login.html:65 app/templates/success.html:11
 msgid "Log in"
 msgstr "Anmelden"
 
-#: app/templates/_header.html:83
+#: app/templates/_header.html:93
 msgid "Menu"
 msgstr "Menü"
 
@@ -1881,38 +1904,23 @@ msgstr "Bestätige deine E-Mail-Adresse (schau in dein Postfach)."
 msgid "Resend"
 msgstr "Erneut senden"
 
-#: app/templates/base.html:94
-#, python-format
-msgid "You have %(num)d new notification."
-msgid_plural "You have %(num)d new notifications."
-msgstr[0] "Du hast %(num)d neue Benachrichtigung."
-msgstr[1] "Du hast %(num)d neue Benachrichtigungen."
-
-#: app/templates/base.html:94
-msgid "You have a new daily summary."
-msgstr "Du hast eine neue tägliche Zusammenfassung."
-
-#: app/templates/base.html:95 app/templates/issues/_chart_block.html:25
-msgid "View"
-msgstr "Ansehen"
-
-#: app/templates/base.html:103
+#: app/templates/base.html:91
 msgid "You are suspended until"
 msgstr "Du bist gesperrt bis"
 
-#: app/templates/base.html:104
+#: app/templates/base.html:92
 msgid "You can read, but not contribute or vote."
 msgstr "Du kannst lesen, aber nichts beitragen und nicht abstimmen."
 
-#: app/templates/base.html:113
+#: app/templates/base.html:101
 msgid "Congratulations! Based on your quality contributions you now have the status"
 msgstr "Glückwunsch! Aufgrund deiner Qualitätsbeiträge hast du jetzt den Status"
 
-#: app/templates/base.html:114
+#: app/templates/base.html:102
 msgid ", with the right to vote"
 msgstr ", mit Stimmrecht"
 
-#: app/templates/base.html:119
+#: app/templates/base.html:107
 msgid "Dismiss"
 msgstr "Ausblenden"
 
@@ -2277,7 +2285,7 @@ msgstr "Aktivität"
 #. the summary by email.
 #: app/templates/events/form.html:2 app/templates/events/form.html:35
 #: app/templates/events/index.html:63 app/templates/events/page.html:60
-#: app/templates/landing.html:33 app/templates/meldingen.html:17
+#: app/templates/landing.html:33 app/templates/meldingen.html:27
 #: app/templates/profile.html:161
 msgid "Settings"
 msgstr "Einstellungen"
@@ -2931,30 +2939,27 @@ msgstr "So weit dieses Manifest."
 msgid "This is a writing exercise, a first attempt. Not a blueprint, not a party programme. But a direction. Have your say. Improve the manifesto, write your own counter-position, or carry it further in a working session."
 msgstr "Das ist eine Schreibübung, ein erster Entwurf. Kein Bauplan, kein Parteiprogramm. Aber eine Richtung. Denk mit. Verbessere das Manifest, schreib eine eigene Gegenposition oder bring es in einer Arbeitssitzung weiter."
 
-#: app/templates/meldingen.html:9 app/templates/meldingen.html:15
-#: app/templates/notificaties.html:17 app/templates/profile.html:196
-msgid "Notifications"
-msgstr "Benachrichtigungen"
+#. small button on the page Notifications: mark every notification as read.
+#: app/templates/meldingen.html:24
+msgid "Mark all as read"
+msgstr "Alles gelesen"
 
-#: app/templates/meldingen.html:16
-msgid "What happened around your contributions and moderation."
-msgstr "Was rund um deine Beiträge und die Moderation passiert ist."
-
-#: app/templates/meldingen.html:16
-msgid "What happened around your contributions."
-msgstr "Was rund um deine Beiträge passiert ist."
-
-#: app/templates/meldingen.html:26
+#: app/templates/meldingen.html:37
 msgid "New:"
 msgstr "Neu:"
 
-#: app/templates/meldingen.html:35
+#: app/templates/meldingen.html:44
+msgid "No notifications yet."
+msgstr "Noch keine Benachrichtigungen."
+
+#: app/templates/meldingen_samenvatting.html:7
+#: app/templates/meldingen_samenvatting.html:13
 msgid "Summaries"
 msgstr "Zusammenfassungen"
 
-#: app/templates/meldingen.html:41
-msgid "No notifications yet. You hear here when someone replies to your contribution or challenges your fact, and the summaries of what you follow appear here too."
-msgstr "Noch keine Benachrichtigungen. Hier erfährst du, wenn jemand auf deinen Beitrag antwortet oder deinen Fakt anzweifelt, und hier stehen auch die Zusammenfassungen von dem, was du verfolgst."
+#: app/templates/meldingen_samenvatting.html:17
+msgid "No summaries yet."
+msgstr "Noch keine Zusammenfassungen."
 
 #. motie_d66, tekst 1
 #: app/templates/motie_d66.html:2
@@ -3173,140 +3178,146 @@ msgstr "Welche Daten wir erheben"
 msgid "Your username, which is public. Your email address, which is private and not visible to other users. Your password, which we store encrypted. If you fill them in yourself: your first and last name and your LinkedIn address, which stay private unless you choose in your profile to show your real name. What you write on the forum, your replies, and your agree and disagree votes; your contributions are public under your username. And your IP address and technical log data, which we use to prevent abuse."
 msgstr "Dein Benutzername, der öffentlich ist. Deine E-Mail-Adresse, die privat ist und die andere nicht sehen. Dein Passwort, das wir verschlüsselt speichern. Wenn du sie selbst ausfüllst: dein Vor- und Nachname und deine LinkedIn-Adresse, die privat bleiben, außer du entscheidest dich in deinem Profil dafür, deinen echten Namen zu zeigen. Was du im Forum schreibst, deine Antworten und deine Stimmen für Zustimmen und Nicht zustimmen; deine Beiträge sind unter deinem Benutzernamen öffentlich. Und deine IP-Adresse und technische Protokolldaten, die wir nutzen, um Missbrauch zu verhindern."
 
+#. privacy, alinea 4e (notifications step M1: read per notification, no
+#. tracking of opened emails)
+#: app/templates/privacy.html:31
+msgid "Whether you have read a notification: when you open it on the site or click the link in its email. We do not track whether you open an email."
+msgstr "Ob du eine Benachrichtigung gelesen hast: wenn du sie auf der Website öffnest oder auf den Link in ihrer E-Mail klickst. Wir erfassen nicht, ob du eine E-Mail öffnest."
+
 #. privacy, alinea 4c (events: the explanation with a request to organise
 #. events; "Events" is the name of a page)
-#: app/templates/privacy.html:32
+#: app/templates/privacy.html:33
 msgid "If you ask for the right to organise events: the explanation you write with your request. A moderator reads it to judge the request; we use it for nothing else. We keep it as long as your account exists. If you delete your account, it is deleted too."
 msgstr "Wenn du darum bittest, Veranstaltungen organisieren zu dürfen: die Erläuterung, die du zu deiner Anfrage schreibst. Eine Moderatorin oder ein Moderator liest sie, um die Anfrage zu prüfen; wir verwenden sie für nichts anderes. Wir bewahren sie auf, solange dein Konto besteht. Löschst du dein Konto, wird sie ebenfalls gelöscht."
 
 #. privacy, alinea 4d (events step 1o3: taking part in an event; "Events" is
 #. the name of a page)
-#: app/templates/privacy.html:33
+#: app/templates/privacy.html:34
 msgid "If you open the page of an event with your account: that you take part in the event. We use it only to send you notifications about the event and to show it on the page Events. We keep it until you stop taking part or delete your account."
 msgstr "Wenn du mit deinem Konto die Seite einer Veranstaltung öffnest: dass du bei der Veranstaltung mitmachst. Wir nutzen das nur, um dir Benachrichtigungen zur Veranstaltung zu senden und sie auf der Seite Veranstaltungen zu zeigen. Wir speichern es, bis du nicht mehr mitmachst oder dein Konto löschst."
 
 #. privacy, alinea 4b (representativeness: the voluntary questions after the
 #. first vote; "Who votes?" is the heading of the card in the profile,
 #. translate it as that heading)
-#: app/templates/privacy.html:36
+#: app/templates/privacy.html:37
 msgid "If you fill it in yourself: your year of birth, your gender, your level of education and the country you live in. This is voluntary. We ask once, after your first vote. You can change or clear it at any time in your profile, under \"Who votes?\". Nobody else sees your answers, not even a moderator."
 msgstr "Wenn du es selbst ausfüllst: dein Geburtsjahr, dein Geschlecht, deine Bildung und das Land, in dem du wohnst. Das ist freiwillig. Wir fragen einmal, nach deiner ersten Stimme. Du kannst es jederzeit in deinem Profil bei \"Wer stimmt mit ab?\" ändern oder löschen. Niemand sonst sieht deine Antworten, auch kein Moderator."
 
 #. privacy, kop 5
-#: app/templates/privacy.html:41
+#: app/templates/privacy.html:42
 msgid "What we use it for"
 msgstr "Wofür wir sie nutzen"
 
 #. privacy, alinea 6
-#: app/templates/privacy.html:42
+#: app/templates/privacy.html:43
 msgid "To make your account work and sign you in, to run the forum, to prevent abuse and overload, to translate your contributions and give them a quality assessment, and to send you emails that relate to your account."
 msgstr "Damit dein Konto funktioniert und du dich anmelden kannst, damit das Forum läuft, um Missbrauch und Überlastung zu verhindern, um deine Beiträge zu übersetzen und mit einem Qualitätsurteil zu versehen, und um dir E-Mails zu schicken, die zu deinem Konto gehören."
 
 #. privacy, kop 6b (representativeness: why we ask voters about their age,
 #. gender, education and country)
-#: app/templates/privacy.html:47
+#: app/templates/privacy.html:48
 msgid "Why we ask who votes"
 msgstr "Warum wir fragen, wer abstimmt"
 
 #. privacy, alinea 6c
-#: app/templates/privacy.html:48
+#: app/templates/privacy.html:49
 msgid "We want to show how diverse the group is that votes on an issue, so that everyone can see whether a group is missing. Your vote counts either way, whether you answer the questions or not."
 msgstr "Wir möchten zeigen, wie vielfältig die Gruppe ist, die über eine Fragestellung abstimmt, damit alle sehen können, ob eine Gruppe fehlt. Deine Stimme zählt so oder so, ob du die Fragen beantwortest oder nicht."
 
 #. privacy, alinea 6d
-#: app/templates/privacy.html:49
+#: app/templates/privacy.html:50
 msgid "At the end of the voting phase we add up the answers of all voters. We only show totals: in groups of at least 10 people, and only if at least 30 people voted. We combine smaller groups. We never show who voted what, and we do not split the votes by group. We never show your year of birth or your age."
 msgstr "Am Ende der Abstimmung zählen wir die Antworten aller Abstimmenden zusammen. Wir zeigen nur Summen: in Gruppen von mindestens 10 Personen und nur, wenn mindestens 30 Personen abgestimmt haben. Kleinere Gruppen fassen wir zusammen. Wir zeigen nie, wer wie abgestimmt hat, und wir schlüsseln die Stimmen nicht nach Gruppen auf. Dein Geburtsjahr und dein Alter zeigen wir nirgends."
 
 #. privacy, alinea 6e (the legal basis: consent)
-#: app/templates/privacy.html:50
+#: app/templates/privacy.html:51
 msgid "We use these answers only for this, based on your consent. You give it by answering the questions and withdraw it by clearing your answers. We keep them as long as your account exists. If you delete your account, they are deleted too. Totals already shown with a result stay; you cannot be found in them."
 msgstr "Wir verwenden diese Antworten nur dafür, auf Grundlage deiner Einwilligung. Du gibst sie, indem du die Fragen beantwortest, und widerrufst sie, indem du deine Antworten löschst. Wir bewahren sie auf, solange dein Konto besteht. Löschst du dein Konto, werden sie ebenfalls gelöscht. Summen, die bereits bei einem Ergebnis stehen, bleiben bestehen; darin bist du nicht wiederzufinden."
 
 #. privacy, kop 7
-#: app/templates/privacy.html:55
+#: app/templates/privacy.html:56
 msgid "Who we share data with"
 msgstr "Mit wem wir Daten teilen"
 
 #. privacy, alinea 8
-#: app/templates/privacy.html:56
+#: app/templates/privacy.html:57
 msgid "We do not sell your data. We do use service providers that process data on our behalf: Neon (database), Render (hosting), Cloudflare (traffic and security), Resend (email) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn only if you choose so."
 msgstr "Wir verkaufen deine Daten nicht. Wir nutzen aber Dienstleister, die in unserem Auftrag Daten verarbeiten: Neon (Datenbank), Render (Hosting), Cloudflare (Datenverkehr und Sicherheit), Resend (E-Mail) und Anthropic (automatische Übersetzung und das Qualitätsurteil). Für Letzteres wird der Text deines Beitrags an Anthropic geschickt, um ihn zu übersetzen und zu beurteilen. Einige dieser Dienste können Daten außerhalb der Europäischen Union verarbeiten; in diesem Fall sorgen wir für geeignete Garantien, etwa die Standardvertragsklauseln der Europäischen Kommission. Deine öffentlichen Beiträge sind für alle sichtbar; dein echter Name und LinkedIn nur, wenn du dich selbst dafür entscheidest."
 
 #. privacy, kop 9
-#: app/templates/privacy.html:60
+#: app/templates/privacy.html:61
 msgid "How long we keep it"
 msgstr "Wie lange wir sie speichern"
 
 #. privacy, alinea 10
-#: app/templates/privacy.html:61
+#: app/templates/privacy.html:62
 msgid "We keep your account data as long as your account exists. If you ask for deletion, we delete your personal data; your public contributions we anonymise, so the conversation stays readable. We keep technical log data for six months."
 msgstr "Wir speichern deine Kontodaten, solange dein Konto besteht. Wenn du die Löschung verlangst, löschen wir deine personenbezogenen Daten; deine öffentlichen Beiträge anonymisieren wir, damit das Gespräch lesbar bleibt. Technische Protokolldaten speichern wir sechs Monate lang."
 
 #. privacy, kop 11
-#: app/templates/privacy.html:65
+#: app/templates/privacy.html:66
 msgid "Minimum age"
 msgstr "Mindestalter"
 
 #. privacy, alinea 12
-#: app/templates/privacy.html:66
+#: app/templates/privacy.html:67
 msgid "You must be at least 16 years old to create an account."
 msgstr "Du musst mindestens 16 Jahre alt sein, um ein Konto anzulegen."
 
 #. privacy, kop 13
-#: app/templates/privacy.html:70
+#: app/templates/privacy.html:71
 msgid "Cookies"
 msgstr "Cookies"
 
 #. privacy, alinea 14
-#: app/templates/privacy.html:71
+#: app/templates/privacy.html:72
 msgid "We use only functional cookies, for example to keep you signed in and to remember your language choice. We do not use cookies to track you or for advertising."
 msgstr "Wir nutzen nur funktionale Cookies, zum Beispiel damit du angemeldet bleibst und deine Sprachwahl gespeichert wird. Wir nutzen keine Cookies, um dich zu verfolgen oder für Werbung."
 
 #. privacy, cookie list; "session" is the cookie's name and stays untranslated
-#: app/templates/privacy.html:73
+#: app/templates/privacy.html:74
 msgid "keeps you signed in and remembers your choices during your visit. Functional, no consent needed."
 msgstr "hält dich angemeldet und speichert deine Auswahl während deines Besuchs. Funktional, keine Einwilligung nötig."
 
 #. privacy, cookie list; "lang" is the cookie's name and stays untranslated
-#: app/templates/privacy.html:74
+#: app/templates/privacy.html:75
 msgid "remembers your language choice for one year, also when you are not signed in. Functional, no consent needed."
 msgstr "speichert deine Sprachwahl ein Jahr lang, auch wenn du nicht angemeldet bist. Funktional, keine Einwilligung nötig."
 
 #. privacy, cookie list (events step 1j); "guf_events" is the cookie's name and
 #. stays untranslated; "Your events" is the block on the page Events
-#: app/templates/privacy.html:76
+#: app/templates/privacy.html:77
 msgid "remembers for 90 days which events you opened via their link or event code in this browser, so they stay under Your events and you can open their issues. Nothing of this is stored on our server. Functional, no consent needed."
 msgstr "merkt sich 90 Tage lang, welche Veranstaltungen du in diesem Browser über ihren Link oder Veranstaltungscode geöffnet hast, damit sie unter Deine Veranstaltungen bleiben und du ihre Fragestellungen öffnen kannst. Davon wird nichts auf unserem Server gespeichert. Funktional, keine Einwilligung nötig."
 
 #. privacy, kop 15
-#: app/templates/privacy.html:82
+#: app/templates/privacy.html:83
 msgid "Security"
 msgstr "Sicherheit"
 
 #. privacy, alinea 16
-#: app/templates/privacy.html:83
+#: app/templates/privacy.html:84
 msgid "We store passwords encrypted, use a secure connection (https) and limit the number of attempts to prevent abuse."
 msgstr "Wir speichern Passwörter verschlüsselt, nutzen eine sichere Verbindung (https) und begrenzen die Zahl der Versuche, um Missbrauch zu verhindern."
 
 #. privacy, kop 17
-#: app/templates/privacy.html:87
+#: app/templates/privacy.html:88
 msgid "Your rights"
 msgstr "Deine Rechte"
 
 #. privacy, alinea 18
-#: app/templates/privacy.html:88
+#: app/templates/privacy.html:89
 #, python-format
 msgid "You may access, correct or delete your data, object to its use, and withdraw your consent. Email %(mail)s for this. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
 msgstr "Du darfst deine Daten einsehen, berichtigen oder löschen lassen, der Nutzung widersprechen und deine Einwilligung widerrufen. Schreib dafür an %(mail)s. Bist du nicht einverstanden damit, wie wir mit deinen Daten umgehen, kannst du dich bei der niederländischen Datenschutzbehörde (Autoriteit Persoonsgegevens) beschweren."
 
 #. privacy, kop 19
-#: app/templates/privacy.html:92
+#: app/templates/privacy.html:93
 msgid "Changes"
 msgstr "Änderungen"
 
 #. privacy, alinea 20
-#: app/templates/privacy.html:93
+#: app/templates/privacy.html:94
 msgid "We may update this statement. The date at the top shows when we last did so."
 msgstr "Wir können diese Erklärung ändern. Das Datum oben zeigt, wann wir das zuletzt getan haben."
 
@@ -4038,14 +4049,14 @@ msgstr "Höchstens %(num)d Felder, in kleinen Portionen mit einer kurzen Pause, 
 msgid "What changed in the proposals you follow:"
 msgstr "Was sich bei den Vorschlägen geändert hat, denen du folgst:"
 
-#: app/templates/email/digest.html:6
-msgid "You receive this because you follow these proposals. You can turn off the email in your profile:"
-msgstr "Du bekommst diese E-Mail, weil du diesen Vorschlägen folgst. In deinem Profil kannst du die E-Mail abschalten:"
-
-#: app/templates/email/notification.html:7
+#: app/templates/email/digest.html:7 app/templates/email/notification.html:7
 msgctxt "email button"
 msgid "View"
 msgstr "Ansehen"
+
+#: app/templates/email/digest.html:8
+msgid "You receive this because you follow these proposals. You can turn off the email in your profile:"
+msgstr "Du bekommst diese E-Mail, weil du diesen Vorschlägen folgst. In deinem Profil kannst du die E-Mail abschalten:"
 
 #: app/templates/email/notification.html:9
 msgid "This message is about your account and is always sent."
@@ -5967,6 +5978,10 @@ msgstr "%(name)s ausgeblendet"
 #, python-format
 msgid "%(name)s shown"
 msgstr "%(name)s eingeblendet"
+
+#: app/templates/issues/_chart_block.html:25
+msgid "View"
+msgstr "Ansehen"
 
 #: app/templates/issues/_chart_block.html:26
 msgid "Chart"

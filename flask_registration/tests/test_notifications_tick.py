@@ -16,6 +16,7 @@ import pytest
 from app import digest, issue_lifecycle as lifecycle, issue_proposals as ip, notifications, proposals
 from app.models import IssueFollow, Notification, Post, Proposal, Thread
 from tests.test_issue_lifecycle import _issue, mails, make_user  # noqa: F401
+from tests.test_issue_polish import _client, _req
 
 
 @pytest.fixture(autouse=True)
@@ -261,4 +262,5 @@ def test_email_only_tick_category_mails_once_and_stays_out_of_the_app(app, db, m
     assert len(sent) == 1                                    # the later ticks do not email again
     assert sent[0][1] == 'News about an issue you follow'    # in the user's language
     assert 'has moved to a new phase: Adjusting.' in sent[0][2]
-    assert f'http://localhost/vraagstuk/{issue.id}' in sent[0][2]
+    token = sent[0][2].split('http://localhost/m/')[1].split('"')[0]   # step M1: the short link
+    assert _req(_client(app), 'GET', f'/m/{token}').location.endswith(f'/vraagstuk/{issue.id}')

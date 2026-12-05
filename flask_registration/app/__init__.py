@@ -1017,11 +1017,11 @@ def create_app():
     app.jinja_env.filters['linkify'] = linkify
 
     def unread_notifications():
-        """Notifications step 3a-1: one COUNT on the current user's unread
-        notifications, for the banner in base.html."""
+        """Step M1: the number on the bell in the header (notifications.unread_total:
+        one COUNT per request, an unread summary counts as one)."""
         from flask_login import current_user
         from app import notifications
-        return notifications.unread_count(current_user)
+        return notifications.unread_total(current_user)
     app.jinja_env.globals['unread_notifications'] = unread_notifications
     from app.models import deleted_label
     app.jinja_env.globals['deleted_label'] = deleted_label

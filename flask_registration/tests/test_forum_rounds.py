@@ -196,7 +196,7 @@ class TestDigest:
         assert ('ronde_open', 2) in types and ('uitslag', None) in types
         with app.test_request_context():
             digest.send_for(host)
-        page = _req(_client(app, host), 'GET', '/meldingen').get_data(as_text=True)
+        page = _req(_client(app, host), 'GET', '/meldingen/samenvatting').get_data(as_text=True)
         assert 'Ronde 2 geopend, stemmen tot ' in page
         # Na sluiten: de uitslag van de ronde.
         _vote(app, voter(), t, 'voor')
@@ -211,5 +211,5 @@ class TestDigest:
         with app.test_request_context():
             digest.send_for(host_db, later)
         assert Digest.query.filter_by(user_id=host.id).count() == 2
-        page = _req(_client(app, host), 'GET', '/meldingen').get_data(as_text=True)
+        page = _req(_client(app, host), 'GET', '/meldingen/samenvatting').get_data(as_text=True)
         assert 'Ronde 2: aangenomen met 100% voor' in page
