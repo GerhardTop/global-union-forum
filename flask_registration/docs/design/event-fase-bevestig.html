@@ -1,15 +1,10 @@
 <!doctype html>
 <html lang="nl">
 <!--
-  Design-referentie (artboard "1f. Bevestiging bij een volgende fase" op het
-  canvas "Events, eventpagina met de balk en Iedereen mag stemmen"). Statisch;
-  geen app-code. VOORBEELDDATA. Spec: docs/events.md (K19). Gebouwd met de
-  echte klassen van kit.css; nieuw is gu-alert--warn.
-  - A: naar een volgende fase anders dan Stemmen: de zin over wat er
-    verandert en "Dit kun je niet terugdraaien."
-  - B: naar Stemmen: een opvallende waarschuwing en de knop "Ja, start het
-    stemmen".
-  - Geen stap terug (besluit 4 december).
+  Design-referentie (stap 1o3, 5 december 2026). Statisch; geen app-code.
+  VOORBEELDDATA. Gemaakt uit de gebouwde pagina's, met de echte klassen van
+  kit.css. Spec: docs/events.md (K24) en de interface rules in CLAUDE.md.
+  Titel met de fase tussen aanhalingstekens (T11).
 -->
 <head>
 <meta charset="utf-8">
@@ -17,35 +12,30 @@
 <link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
 <link rel="stylesheet" href="../../app/static/css/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
-<style>
-body{margin:0}
-.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
-.ab-page{margin:0 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}
-.gu-alert--warn{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;background:#fff7e6;border-inline-start:3px solid #b45309;border-radius:0 6px 6px 0;color:#5c2b07;font-size:15px;line-height:1.5}
-.gu-alert--warn svg{flex-shrink:0;margin-top:2px;color:#b45309}
-.gu-alert--warn strong{color:#3d1d05}
-</style>
+<style>body{margin:0}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}.ab-page{margin:0 24px 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}</style>
 </head>
 <body>
-<div style="width:1000px;box-sizing:border-box;padding-bottom:24px;font-family:Inter,system-ui,sans-serif">
-<p class="ab-label">A. Naar een volgende fase (hier Voorstellen aanpassen)</p>
-<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding:24px 0 32px"><div class="gu-forum__inner">
-<nav class="gu-crumbs" aria-label="Kruimelpad" style="font-size:14px;color:#5e6877;margin-bottom:12px"><a href="#event">Global Union Avond Groningen</a> <span aria-hidden="true">›</span> Alle vraagstukken naar Voorstellen aanpassen</nav>
-<header class="gu-forum__threadhead"><p class="gu-eyebrow">Event</p><h1 class="gu-forum__title">Alle vraagstukken naar Voorstellen aanpassen</h1></header>
-<form class="gu-forum__newform gu-newissue" action="#">
-<div class="gu-newissue__section"><p style="margin:0">Alle vraagstukken van dit event gaan naar Voorstellen aanpassen. Deelnemers kunnen dan geen nieuwe voorstellen of feiten meer toevoegen. Dit kun je niet terugdraaien.</p></div>
-<div class="gu-forum__newactions"><a href="#event" class="gu-btn gu-btn--ghost">Annuleren</a><button type="button" class="gu-btn gu-btn--primary">Alle vraagstukken naar Voorstellen aanpassen</button></div>
-</form>
-</div></div></div>
-<p class="ab-label">B. Naar Stemmen: een zwaardere waarschuwing</p>
-<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding:24px 0 32px"><div class="gu-forum__inner">
-<nav class="gu-crumbs" aria-label="Kruimelpad" style="font-size:14px;color:#5e6877;margin-bottom:12px"><a href="#event">Global Union Avond Groningen</a> <span aria-hidden="true">›</span> Het stemmen starten</nav>
-<header class="gu-forum__threadhead"><p class="gu-eyebrow">Event</p><h1 class="gu-forum__title">Het stemmen starten</h1></header>
-<form class="gu-forum__newform gu-newissue" action="#">
-<div class="gu-newissue__section"><div class="gu-alert gu-alert--warn" role="note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><div><p style="margin:0 0 6px"><strong>Het stemmen begint voor alle vraagstukken van dit event.</strong></p><p style="margin:0">De voorstellen gaan naar de stemming. De stemregels en Iedereen mag stemmen liggen dan vast. Dit kun je niet terugdraaien.</p></div></div></div>
-<div class="gu-forum__newactions"><a href="#event" class="gu-btn gu-btn--ghost">Annuleren</a><button type="button" class="gu-btn gu-btn--primary">Ja, start het stemmen</button></div>
-</form>
-</div></div></div>
+<p class="ab-label">Volgende fase</p>
+<div class="ab-page">
+<main class="main-content" id="inhoud" tabindex="-1">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner">
+<p class="gu-back"><a href="/E85WTGA2" class="gu-back__link" title="Global Union Avond Groningen"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label"><span lang="nl">Global Union Avond Groningen</span></span></a></p>
+    <header class="gu-forum__threadhead">
+      <h1 class="gu-forum__title">Alle vraagstukken naar &#34;Voorstellen aanpassen&#34;</h1>
+    </header>
+    <form method="POST" action="/events/E85WTGA2/volgende-fase" class="gu-forum__newform gu-newissue">
+      <div class="gu-newissue__section">
+        <p>Deelnemers kunnen dan geen nieuwe voorstellen of feiten meer toevoegen. Dit kun je niet terugdraaien.</p>
+      </div>
+      <div class="gu-forum__newactions">
+        <a href="/E85WTGA2" class="gu-btn gu-btn--ghost">Annuleren</a>
+        <button type="submit" class="gu-btn gu-btn--primary">Alle vraagstukken naar &#34;Voorstellen aanpassen&#34;</button>
+      </div>
+    </form>
+  </div>
+</div>
+        </main>
 </div>
 </body>
 </html>

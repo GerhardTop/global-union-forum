@@ -1,41 +1,189 @@
 <!doctype html>
-<!--
-  Design-referentie (artboard "6. Na afloop: publiek maken").
-  Statisch; geen app-code. VOORBEELDDATA.
-  Spec: docs/events.md (K10; woorden besloten 29 november, eerder "Delen met
-  alle deelnemers").
-  - Een kaart op de eventpagina, alleen voor de organisator, na het einde van
-    de laatste dag, zolang het event niet publiek is.
-  - "Publiek maken": de vraagstukken komen in Denk mee, elk als eigen regel
-    met het event erboven, en iedereen kan ze lezen, ook zonder account. De
-    zin over een vraagstuk dat nog niet is afgerond, verschijnt alleen als dat
-    zo is.
-  - "Nu niet": de kaart gaat weg; publiek maken kan later via Instellingen,
-    en daar staat dan ook "Niet meer publiek", alleen voor de organisator.
--->
 <html lang="nl">
+<!--
+  Design-referentie (stap 1o3, 5 december 2026). Statisch; geen app-code.
+  VOORBEELDDATA. Gemaakt uit de gebouwde pagina's, met de echte klassen van
+  kit.css. Spec: docs/events.md (K24) en de interface rules in CLAUDE.md.
+  De kaart voor de organisator na de laatste dag.
+-->
 <head>
-<meta charset="utf-8"><title>Na afloop publiek maken</title>
+<meta charset="utf-8">
+<title>Na afloop publiek maken</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
-<style>
-body{margin:0;background:#eef1f5}
-a{color:#1b74b8}a:hover{color:#155e96}
-.hint{margin:0;font-size:13px;line-height:1.5;color:#525c69}
-</style>
+<style>body{margin:0}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}.ab-page{margin:0 24px 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}</style>
 </head>
 <body>
-<div style="width:760px;box-sizing:border-box;padding:24px;font-family:Inter,system-ui,sans-serif;color:#141b22;display:flex;flex-direction:column;gap:14px">
-<p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6c7683">Op de eventpagina, alleen voor de organisator, na de laatste dag</p>
-<section aria-labelledby="shareTitle" style="background:#fff;border:1px solid #c5dcf4;border-radius:14px;box-shadow:0 1px 2px rgba(15,25,35,.04),0 6px 20px rgba(15,25,35,.05);padding:22px 24px;display:flex;flex-direction:column;gap:12px">
-<h2 id="shareTitle" style="margin:0;font-size:18px;font-weight:600">Het event is afgelopen. Wil je de vraagstukken publiek toegankelijk maken in het Global Union forum?</h2>
-<p style="margin:0;font-size:14px;line-height:1.6;color:#3a434e">De vraagstukken komen dan in het overzicht Denk mee, met de naam van het event erbij. Iedereen kan ze lezen, ook zonder account, met de uitslagen en het vervolg.</p>
-<p class="hint">Eén vraagstuk is nog niet afgerond (Feiten). Na het publiek maken kan iedereen daar meedoen.</p>
-<form style="display:flex;gap:10px;flex-wrap:wrap" action="#delen">
-<button type="button" style="min-height:44px;background:#1b74b8;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:500 14px Inter,system-ui,sans-serif">Publiek maken</button>
-<button type="button" style="min-height:44px;background:#fff;color:#141b22;border:1px solid #d3dae2;border-radius:8px;padding:10px 18px;font:500 14px Inter,system-ui,sans-serif">Nu niet</button>
-</form>
-<p class="hint">Je kunt dit later nog doen via Instellingen.</p>
-</section>
+<p class="ab-label">Na afloop</p>
+<div class="ab-page">
+<main class="main-content" id="inhoud" tabindex="-1">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner gu-eventpage">
+    <section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="eventTitle">
+      <div class="gu-eventpage__top">
+        <div class="gu-eventpage__intro">
+          <h1 class="gu-eventpage__title" id="eventTitle" lang="nl">Global Union Avond Groningen</h1>
+          <p class="gu-eventpage__when">Donderdag 3 december 2026, 10:34 tot 13:34 <span class="gu-tz">
+  <button type="button" class="gu-tz__btn" aria-label="Tijdzone: Amsterdam" title="Tijd in Amsterdam"
+          aria-expanded="false" aria-controls="eventTz" data-tz-toggle><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
+  <span class="gu-tz__tip" id="eventTz" role="tooltip" hidden>Tijd in Amsterdam</span>
+</span></p>
+          <p class="gu-eventpage__local" id="eventLocal" hidden data-tz="Europe/Amsterdam" data-lang="nl"
+             data-days="[[&#34;2026-12-03T09:34:00Z&#34;, &#34;2026-12-03T12:34:00Z&#34;]]" data-label="Bij jou:" data-to="tot"
+             data-timein="tijd in %(city)s"></p>
+          <p class="gu-eventpage__where">Forum, Groningen en online</p>
+          <p class="gu-eventpage__by">Organisator: @Sanne de Vries</p>
+        </div>
+        <div class="gu-eventpage__actions">
+          <a href="/events/E85WTGA2/instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a>
+        </div>
+      </div>
+      <div class="gu-eventpage__note" lang="nl">Een avond over de toekomst van Europa.</div>
+      <p class="gu-eventstate">Dit event is afgelopen.</p>
+      <div class="gu-eventfase" aria-labelledby="eventPhaseTitle" role="group">
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>
+<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="Fasen van het event" style="--steps: 4">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen maken<span class="gu-sr-only"> (huidige fase)</span></span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen aanpassen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Stemmen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Vervolg</span>
+    </span>
+  </li>
+</ol>
+        <div class="gu-eventfase__move">
+          <a href="/events/E85WTGA2/volgende-fase" class="gu-btn gu-btn--primary">Alle vraagstukken naar &#34;Voorstellen aanpassen&#34; <span class="gu-arrow"></span></a>
+        </div>
+      </div>
+      <div class="gu-eventpage__strip" id="organiserStrip">
+        <p class="gu-eventpage__striphead">Alleen zichtbaar voor jou als organisator</p>
+        <div class="gu-eventpage__stripbody">
+          <div class="gu-eventpage__linkcol">
+            <label for="eventLink" class="gu-eventpage__label">Link naar dit event</label>
+            <div class="gu-eventpage__linkrow">
+              <input id="eventLink" type="text" readonly value="http://localhost/E85WTGA2" class="gu-input gu-eventpage__link">
+              <button type="button" class="gu-eventpage__iconbtn" id="copyLink" hidden
+                      aria-label="Link kopiëren" title="Link kopiëren"
+                      data-copied="Link gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+            </div>
+            <p class="gu-sr-only" id="copyStatus" aria-live="polite"></p>
+            <p class="gu-composer__hint">Deel de link of de QR-code met de deelnemers.</p>
+            <p class="gu-eventpage__code">Eventcode: <strong>E85WTGA2</strong></p>
+            <p class="gu-eventpage__invite" id="copyInviteRow" hidden><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite"
+                 data-copied="Uitnodiging gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> <span class="gu-eventpage__invitelabel">Uitnodiging kopiëren</span></button></p>
+            <details class="gu-eventpage__invitedetails" id="inviteDetails">
+              <summary>Uitnodiging bekijken</summary>
+              <label for="inviteText" class="gu-eventpage__label">Tekst van de uitnodiging</label>
+              <textarea id="inviteText" class="gu-composer__input gu-eventpage__invitetext" rows="12" readonly>Uitnodiging: Global Union Avond Groningen
+Donderdag 3 december 2026, 10:34 tot 13:34 (tijd in Amsterdam)
+Forum, Groningen en online
+Een avond over de toekomst van Europa.
+Doe mee via deze link:
+https://localhost/E85WTGA2
+Eventcode: E85WTGA2
+Nog geen account? Die maak je via de link.
+Organisator: @Sanne de Vries</textarea>
+            </details>
+            <div id="inviteCopied" role="status" class="gu-eventpage__invitecopied" data-intro="Gekopieerd. Dit is de tekst die je plakt:"></div>
+            <p class="gu-eventpage__small"><a href="/events/E85WTGA2/nieuwe-link">Nieuwe link maken</a></p>
+          </div>
+          <div class="gu-eventpage__qrcol">
+            <img src="/events/E85WTGA2/qr.svg" width="132" height="132" class="gu-eventpage__qr"
+                 alt="QR-code van de link naar dit event">
+            <span class="gu-eventpage__muted">Scan om mee te doen</span>
+            <div class="gu-eventpage__qrbtns">
+              <button type="button" class="gu-eventpage__iconbtn" id="copyQr" hidden data-src="/events/E85WTGA2/qr.png"
+                      aria-label="QR-code kopiëren" title="QR-code kopiëren"
+                      data-copied="QR-code gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+              <a href="/events/E85WTGA2/qr.png" download="event-E85WTGA2.png" class="gu-eventpage__iconbtn"
+                 aria-label="QR-code downloaden" title="QR-code downloaden"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gu-eventpage__card gu-eventpage__share" aria-labelledby="shareTitle">
+      <h2 id="shareTitle" class="gu-eventpage__h2">Vraagstukken publiek maken?</h2>
+      <p>Iedereen kan ze dan lezen in Denk mee.</p>
+      <p class="gu-composer__hint">3 vraagstukken zijn nog niet afgerond (Voorstellen maken). Na het publiek maken kan iedereen daar meedoen.</p>
+      <form method="POST" action="/events/E85WTGA2/delen" class="gu-eventpage__sharebtns">
+        <button type="submit" name="action" value="share" class="gu-btn gu-btn--primary">Publiek maken</button>
+        <button type="submit" name="action" value="later" class="gu-btn gu-btn--ghost">Nu niet</button>
+      </form>
+    </section>
+    <section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="listTitle">
+      <div class="gu-eventpage__listhead">
+        <h2 id="listTitle" class="gu-eventpage__h2">Vraagstukken</h2>
+        <span class="gu-eventpage__count">3</span>
+      </div>
+      <ol class="gu-eventpage__issues">
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">1</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/1"><span lang="nl">Hoe maken we de binnenstad autoluw?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">2</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/2"><span lang="nl">Wie betaalt de energietransitie?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">3</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/3"><span lang="nl">Moet de binnenstad om 22:00 dicht?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+      </ol>
+    </section>
+  </div>
+</div>
+        </main>
 </div>
 </body>
 </html>

@@ -1,67 +1,136 @@
 <!doctype html>
 <html lang="nl">
 <!--
-  Design-referentie (artboard "1c. De eventpagina voor een bezoeker zonder
-  account" op het canvas "Events, eventpagina met de balk en Iedereen mag
-  stemmen"). Statisch; geen app-code. VOORBEELDDATA. Spec: docs/events.md
-  (K2, K18). Gebouwd met de echte klassen van kit.css; alleen het blok
-  gu-eventpage__join is nieuw.
-  - Alleen voor een bezoeker zonder account; ingelogd geen blok.
-  - "Account aanmaken" en "Inloggen" brengen je daarna terug bij het event.
-  - Meelezen kan zonder account; meedoen niet.
+  Design-referentie (stap 1o3, 5 december 2026). Statisch; geen app-code.
+  VOORBEELDDATA. Gemaakt uit de gebouwde pagina's, met de echte klassen van
+  kit.css. Spec: docs/events.md (K24) en de interface rules in CLAUDE.md.
+  Het lichtblauwe blok "Doe mee" (K18).
 -->
 <head>
 <meta charset="utf-8">
-<title>De eventpagina voor een bezoeker zonder account</title>
+<title>Eventpagina voor een bezoeker zonder account</title>
 <link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
 <link rel="stylesheet" href="../../app/static/css/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
-<style>
-body{margin:0}
-.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
-.ab-page{margin:0 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}
-.gu-eventpage__join{display:flex;flex-direction:column;gap:10px;padding:20px 22px;border:1px solid #c5dcf4;border-radius:10px;background:#eaf2fb}
-.gu-eventpage__join h2{margin:0;font-size:18px;font-weight:600;color:#1a1a1a}
-.gu-eventpage__join p{margin:0;font-size:15px;line-height:1.55;color:#3f4753}
-.gu-eventpage__joinbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
-</style>
+<style>body{margin:0}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}.ab-page{margin:0 24px 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}</style>
 </head>
 <body>
-<div style="width:1200px;box-sizing:border-box;padding-bottom:24px;font-family:Inter,system-ui,sans-serif">
-<p class="ab-label">Bezoeker zonder account, via de link, de QR-code of de eventcode</p>
-<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding:24px 0 32px"><div class="gu-forum__inner gu-eventpage">
-<section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="t1">
-<div class="gu-eventpage__top"><div class="gu-eventpage__intro">
-<p class="gu-eyebrow">Event</p>
-<h1 class="gu-eventpage__title" id="t1">Global Union Avond Groningen</h1>
-<p class="gu-eventpage__when">Zaterdag 12 december 2026, 19:00 tot 22:00 (tijd in Amsterdam) <span aria-hidden="true">·</span> Forum, Groningen en online</p>
-<p class="gu-eventpage__by">Organisator: Sanne Bakker</p>
-</div></div>
-<div class="gu-eventpage__note"><p>Een avond over de vraag hoe democratieën beter kunnen samenwerken.</p></div>
-<section class="gu-eventpage__join" aria-labelledby="joinTitle">
-<h2 id="joinTitle">Doe mee met dit event</h2>
-<p>Om voorstellen te doen, steun te geven en te stemmen heb je een account nodig. Dat duurt een paar minuten. Daarna kom je terug bij dit event.</p>
-<div class="gu-eventpage__joinbtns">
-<a href="#aanmelden" class="gu-btn gu-btn--primary">Account aanmaken</a>
-<a href="#inloggen" class="gu-btn gu-btn--ghost">Inloggen</a>
-</div>
-</section>
-</section>
-<section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="l1">
-<div class="gu-eventpage__listhead"><h2 id="l1" class="gu-eventpage__h2">Vraagstukken van dit event</h2><span class="gu-eventpage__count">2</span></div>
-<ol class="gu-eventpage__issues">
-<li class="gu-eventpage__issue"><span class="gu-eventpage__pos">1</span><span class="gu-eventpage__issuebody">
-<span><span class="gu-issuelist__phase">Voorstellen</span></span>
-<a class="gu-eventpage__issuetitle" href="#v1">Hoe betrekken we jongeren bij de VN?</a>
-<span class="gu-threadlist__meta gu-issuelist__meta"><span>ingediend door Sanne Bakker</span><span>4 voorstellen</span><span>12 deelnemers</span></span></span></li>
-<li class="gu-eventpage__issue"><span class="gu-eventpage__pos">2</span><span class="gu-eventpage__issuebody">
-<span><span class="gu-issuelist__phase">Feiten</span></span>
-<a class="gu-eventpage__issuetitle" href="#v2">Moet de EU een eigen leger krijgen?</a>
-<span class="gu-threadlist__meta gu-issuelist__meta"><span>ingediend door Sanne Bakker</span><span>0 voorstellen</span><span>7 deelnemers</span></span></span></li>
+<p class="ab-label">Bezoeker zonder account</p>
+<div class="ab-page">
+<main class="main-content" id="inhoud" tabindex="-1">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner gu-eventpage">
+    <section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="eventTitle">
+      <div class="gu-eventpage__top">
+        <div class="gu-eventpage__intro">
+          <h1 class="gu-eventpage__title" id="eventTitle" lang="nl">Global Union Avond Groningen</h1>
+          <p class="gu-eventpage__when">Zaterdag 5 december 2026, 12:33 tot 15:33 <span class="gu-tz">
+  <button type="button" class="gu-tz__btn" aria-label="Tijdzone: Amsterdam" title="Tijd in Amsterdam"
+          aria-expanded="false" aria-controls="eventTz" data-tz-toggle><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
+  <span class="gu-tz__tip" id="eventTz" role="tooltip" hidden>Tijd in Amsterdam</span>
+</span></p>
+          <p class="gu-eventpage__local" id="eventLocal" hidden data-tz="Europe/Amsterdam" data-lang="nl"
+             data-days="[[&#34;2026-12-05T11:33:59Z&#34;, &#34;2026-12-05T14:33:59Z&#34;]]" data-label="Bij jou:" data-to="tot"
+             data-timein="tijd in %(city)s"></p>
+          <p class="gu-eventpage__where">Forum, Groningen en online</p>
+          <p class="gu-eventpage__by">Organisator: @Sanne de Vries</p>
+        </div>
+      </div>
+      <div class="gu-eventpage__note" lang="nl">Een avond over de toekomst van Europa.</div>
+      <p class="gu-eventstate">Het event loopt.</p>
+      <section class="gu-eventpage__join" aria-labelledby="joinTitle">
+        <h2 id="joinTitle" class="gu-eventpage__h2">Doe mee</h2>
+        <p>Om mee te doen heb je een account nodig.</p>
+        <div class="gu-eventpage__joinbtns">
+          <a href="/aanmelden?next=/E85WTGA2" class="gu-btn gu-btn--primary">Account aanmaken</a>
+          <a href="/login?next=/E85WTGA2" class="gu-btn gu-btn--ghost">Inloggen</a>
+        </div>
+      </section>
+      <div class="gu-eventfase" aria-labelledby="eventPhaseTitle" role="group">
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>
+<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="Fasen van het event" style="--steps: 4">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen maken<span class="gu-sr-only"> (huidige fase)</span></span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen aanpassen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Stemmen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Vervolg</span>
+    </span>
+  </li>
 </ol>
-</section>
-<div class="gu-eventpage__foot"><a href="#buiten" class="gu-eventpage__out">Bekijk de vraagstukken buiten dit event <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></div>
-</div></div></div>
+      </div>
+    </section>
+    <section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="listTitle">
+      <div class="gu-eventpage__listhead">
+        <h2 id="listTitle" class="gu-eventpage__h2">Vraagstukken</h2>
+        <span class="gu-eventpage__count">3</span>
+      </div>
+      <ol class="gu-eventpage__issues">
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">1</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/1"><span lang="nl">Hoe maken we de binnenstad autoluw?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">2</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/2"><span lang="nl">Wie betaalt de energietransitie?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">3</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/3"><span lang="nl">Moet de binnenstad om 22:00 dicht?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+      </ol>
+    </section>
+  </div>
+</div>
+        </main>
 </div>
 </body>
 </html>

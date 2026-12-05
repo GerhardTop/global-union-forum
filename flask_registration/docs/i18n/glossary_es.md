@@ -87,7 +87,6 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Scan to take part | Scan om mee te doen | Escanea para participar | Onder de QR-code. |
 | Make a new link | Nieuwe link maken | Crear un enlace nuevo | De oude link en QR-code werken daarna niet meer. |
 | May organise events | Mag events organiseren | Puede organizar eventos | Het recht (K14) op de gebruikerspagina in het beheer; een moderator geeft het, op verzoek of zonder. |
-| Organise an event yourself? | Zelf een event organiseren? | ¿Quieres organizar un evento? | De kop van het blok op de pagina Events voor wie het recht nog niet heeft. |
 | Send request | Verzoek indienen | Enviar la solicitud | De knop onder het veld van het verzoek. Een verzoek is overal "Anfrage", "solicitud", "demande". |
 | Change request | Verzoek wijzigen | Modificar la solicitud | Zolang het verzoek open is. |
 | Withdraw request | Verzoek intrekken | Retirar la solicitud | Vraagt eerst een bevestiging. |
@@ -95,7 +94,6 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Reject | Afwijzen | Rechazar | Idem, met een optionele reden. |
 | Give the right | Recht geven | Dar el derecho | Op de gebruikerspagina, zonder verzoek. |
 | Take away the right | Recht intrekken | Retirar el derecho | Op de gebruikerspagina; bestaande events blijven staan. |
-| Time zone | Tijdzone | Zona horaria | Het veld bij Dagen in het eventformulier (K16). |
 | Your local time: | Bij jou: | En tu zona horaria: | De regel onder de tijden van een online of hybride event, in de tijdzone van de lezer (K16). |
 | time in <city> | tijd in <stad> | hora de <ciudad> | Achter de tijden van een event, tussen haakjes; de stad via Babel. |
 | Copy invitation | Uitnodiging kopiëren | Copiar invitación | De knop in de strook van de organisator (K17). |
@@ -104,7 +102,6 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Make public / No longer public | Publiek maken / Niet meer publiek | Hacer público / Dejar de ser público | Na afloop, alleen de organisator (K10; vervangt "Compartir con todos los participantes"). |
 | Phase of the event | Fase van het event | Fase del evento | De kaart op de eventpagina (K19): één fase voor alle vraagstukken. |
 | All issues to <phase> | Alle vraagstukken naar <fase> | Todas las cuestiones a <fase> | De knop van de organisator; de fase met haar gewone naam. |
-| Follow this event / You follow this event | Volg dit event / Je volgt dit event | Seguir este evento / Sigues este evento | De knop op de eventpagina (K20), zoals seguir bij een cuestión. |
 | Voting rules | Stemregels | Reglas de votación | Sinds stap 1j ook een sectie van het event (K19). |
 | Settings saved. | Instellingen opgeslagen. | Configuración guardada. | De melding na Opslaan in de eventinstellingen. |
 | Start voting | Het stemmen starten | Iniciar la votación | Titel van de bevestiging voor de stap naar Stemmen (stap 1k). |
@@ -113,6 +110,11 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Only for participants | Alleen voor deelnemers | Solo para participantes | De pil in Denk mee bij een vraagstuk van een event dat niet publiek is (stap 1n, K22). |
 | publicly accessible | publiek toegankelijk | de acceso público | "de acceso público en el Global Union Forum"; de merknaam blijft. |
 | Take part in this event | Doe mee met dit event | Participa en este evento | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
+| Take part | Meedoen / Doe mee | Participar / Participa | Stap 1o3 (K24): wie de link of code met een account opent, doet mee; ook de kop van het blok voor een bezoeker zonder account. |
+| Stop taking part | Niet meer meedoen | Dejar de participar | Stap 1o3 (K24): het prullenbakje in Jouw events en de bevestiging. |
+| Event code | Eventcode | Código del evento | Stap 1o3: het label van het veld op /events (T1: één of twee woorden). |
+| Time in <city> | Tijd in <stad> | Hora de <ciudad> | Stap 1o3 (T12): de tooltip van het tijdzone-icoon achter de tijd. |
+| Time zone | Tijdzone | Zona horaria | Het veld bij Dagen in het eventformulier (K16); sinds 1o3 ook de toegankelijke naam van het tijdzone-icoon ("Tijdzone: <stad>"). |
 | Create account | Account aanmaken | Crear cuenta | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |
 | initiator | initiatiefnemer | Promotor | Vaste label voor wie een cuestión start; de gangbare term bij burgerinitiatieven. |
 | think tank | denktank | laboratorio de ideas | De door de RAE aanbevolen term. |
@@ -127,3 +129,8 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | Not filled in | Niet ingevuld | Sin respuesta | Niets ingevuld, "zeg ik liever niet" of samengevoegd. |
 | Smaller groups combined / Other countries combined | Kleinere groepen samen / Andere landen samen | Grupos pequeños agrupados / Otros países juntos | Groepen onder de 10 mensen, samen getoond. |
 | Frozen (the totals at the end of voting) | Bevroren | Fijado | De totalen worden één keer vastgelegd aan het eind van de stemfase en daarna niet meer gewijzigd. |
+
+
+## Vervallen in stap 1o3 (5 december 2026)
+
+Niet meer gebruiken: "Volg dit event" (nu meedoen), "Je bent bij" en "Bekijk de vraagstukken buiten dit event" (de balk is weg; één link terug), "Zelf een event organiseren?" (het verzoek is weg).

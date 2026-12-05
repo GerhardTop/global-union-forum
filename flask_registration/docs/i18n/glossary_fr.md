@@ -86,7 +86,6 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Scan to take part | Scan om mee te doen | Scannez pour participer | Onder de QR-code. |
 | Make a new link | Nieuwe link maken | Créer un nouveau lien | De oude link en QR-code werken daarna niet meer. |
 | May organise events | Mag events organiseren | Peut organiser des événements | Het recht (K14) op de gebruikerspagina in het beheer; een moderator geeft het, op verzoek of zonder. |
-| Organise an event yourself? | Zelf een event organiseren? | Organiser vous-même un événement ? | De kop van het blok op de pagina Events voor wie het recht nog niet heeft. |
 | Send request | Verzoek indienen | Envoyer la demande | De knop onder het veld van het verzoek. Een verzoek is overal "Anfrage", "solicitud", "demande". |
 | Change request | Verzoek wijzigen | Modifier la demande | Zolang het verzoek open is. |
 | Withdraw request | Verzoek intrekken | Retirer la demande | Vraagt eerst een bevestiging. |
@@ -94,7 +93,6 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Reject | Afwijzen | Refuser | Idem, met een optionele reden. |
 | Give the right | Recht geven | Accorder le droit | Op de gebruikerspagina, zonder verzoek. |
 | Take away the right | Recht intrekken | Retirer le droit | Op de gebruikerspagina; bestaande events blijven staan. |
-| Time zone | Tijdzone | Fuseau horaire | Het veld bij Dagen in het eventformulier (K16). |
 | Your local time: | Bij jou: | Chez vous : | De regel onder de tijden van een online of hybride event, in de tijdzone van de lezer (K16); vaste spatie voor de dubbele punt. |
 | time in <city> | tijd in <stad> | heure de <ville> | Achter de tijden van een event, tussen haakjes; de stad via Babel. |
 | Copy invitation | Uitnodiging kopiëren | Copier l'invitation | De knop in de strook van de organisator (K17). |
@@ -103,7 +101,6 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Make public / No longer public | Publiek maken / Niet meer publiek | Rendre public / Ne plus rendre public | Na afloop, alleen de organisator (K10; vervangt "Partager avec tous les participants"). |
 | Phase of the event | Fase van het event | Phase de l'événement | De kaart op de eventpagina (K19): één fase voor alle vraagstukken. |
 | All issues to <phase> | Alle vraagstukken naar <fase> | Tous les dossiers vers <phase> | De knop van de organisator; de fase met haar gewone naam. |
-| Follow this event / You follow this event | Volg dit event / Je volgt dit event | Suivre cet événement / Vous suivez cet événement | De knop op de eventpagina (K20), zoals suivre bij een dossier. |
 | Voting rules | Stemregels | Règles de vote | Sinds stap 1j ook een sectie van het event (K19). |
 | Settings saved. | Instellingen opgeslagen. | Paramètres enregistrés. | De melding na Opslaan in de eventinstellingen. |
 | Start voting | Het stemmen starten | Lancer le vote | Titel van de bevestiging voor de stap naar Stemmen (stap 1k). |
@@ -112,6 +109,11 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Only for participants | Alleen voor deelnemers | Réservé aux participants | De pil in Denk mee bij een vraagstuk van een event dat niet publiek is (stap 1n, K22). |
 | publicly accessible | publiek toegankelijk | accessible au public | "accessibles au public sur le Global Union Forum"; de merknaam blijft. |
 | Take part in this event | Doe mee met dit event | Participez à cet événement | Kop van het blok op de eventpagina voor een bezoeker zonder account (K18). |
+| Take part | Meedoen / Doe mee | Participer / Participez | Stap 1o3 (K24): wie de link of code met een account opent, doet mee; ook de kop van het blok voor een bezoeker zonder account. |
+| Stop taking part | Niet meer meedoen | Ne plus participer | Stap 1o3 (K24): het prullenbakje in Jouw events en de bevestiging. |
+| Event code | Eventcode | Code de l'événement | Stap 1o3: het label van het veld op /events (T1: één of twee woorden). |
+| Time in <city> | Tijd in <stad> | Heure de <ville> | Stap 1o3 (T12): de tooltip van het tijdzone-icoon achter de tijd. |
+| Time zone | Tijdzone | Fuseau horaire | Het veld bij Dagen in het eventformulier (K16); sinds 1o3 ook de toegankelijke naam van het tijdzone-icoon ("Tijdzone: <stad>"). |
 | Create account | Account aanmaken | Créer un compte | Bestaande vertaling van de aanmeldpagina; ook in het blok van K18. |
 | initiator | initiatiefnemer | Initiateur | Vaste label voor wie een dossier start. |
 | think tank | denktank | laboratoire d'idées | De aanbevolen Franse term (FranceTerme). |
@@ -126,3 +128,8 @@ De Franse vertaling is een machinevertaling (fase 1). `docs/i18n/review_fr.csv` 
 | Not filled in | Niet ingevuld | Non renseigné | Niets ingevuld, "zeg ik liever niet" of samengevoegd. |
 | Smaller groups combined / Other countries combined | Kleinere groepen samen / Andere landen samen | Petits groupes regroupés / Autres pays regroupés | Groepen onder de 10 mensen, samen getoond. |
 | Frozen (the totals at the end of voting) | Bevroren | Arrêté | De totalen worden één keer vastgelegd aan het eind van de stemfase en daarna niet meer gewijzigd. |
+
+
+## Vervallen in stap 1o3 (5 december 2026)
+
+Niet meer gebruiken: "Volg dit event" (nu meedoen), "Je bent bij" en "Bekijk de vraagstukken buiten dit event" (de balk is weg; één link terug), "Zelf een event organiseren?" (het verzoek is weg).

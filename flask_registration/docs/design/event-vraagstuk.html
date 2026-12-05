@@ -1,16 +1,10 @@
 <!doctype html>
 <html lang="nl">
 <!--
-  Design-referentie (artboard "1e. Nieuw vraagstuk binnen een event" op het
-  canvas "Events, eventpagina met de balk en Iedereen mag stemmen"). Statisch;
-  geen app-code. VOORBEELDDATA. Spec: docs/events.md (K19). Gebouwd met de
-  echte klassen van kit.css.
-  - Via "Nieuw vraagstuk bij dit event": geen keuze Voor iedereen of Event,
-    geen keuzelijst met events, geen planning, geen stemregels en geen
-    zin over de fasen: alleen "Bij het event: <naam>" onder de titel.
-  - Feiten zoals in het gewone formulier, met "+ Nog een feit toevoegen".
-  - Annuleren en na het starten: terug naar de eventpagina.
-  - Titel en veldlabels zoals in het bestaande vraagstukformulier.
+  Design-referentie (stap 1o3, 5 december 2026). Statisch; geen app-code.
+  VOORBEELDDATA. Gemaakt uit de gebouwde pagina's, met de echte klassen van
+  kit.css. Spec: docs/events.md (K24) en de interface rules in CLAUDE.md.
+  Link terug naar het event; na maken naar het nieuwe vraagstuk (R1).
 -->
 <head>
 <meta charset="utf-8">
@@ -18,38 +12,108 @@
 <link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
 <link rel="stylesheet" href="../../app/static/css/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
-<style>
-body{margin:0}
-.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
-</style>
+<style>body{margin:0}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}.ab-page{margin:0 24px 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}</style>
 </head>
 <body>
-<div style="width:760px;box-sizing:border-box;padding:24px 24px 48px;font-family:Inter,system-ui,sans-serif">
-<p class="ab-label" style="margin:0 0 12px">Nieuw vraagstuk via "Nieuw vraagstuk bij dit event"</p>
-<div class="gu-forum__inner" style="padding:0">
-<header class="gu-forum__threadhead">
-<p class="gu-eyebrow">Vraagstuk</p>
-<h1 class="gu-forum__title">Nieuw vraagstuk starten</h1>
-<p class="gu-composer__hint">Bij het event: <a href="#event">Global Union Avond Groningen</a></p>
-</header>
-<form class="gu-forum__newform gu-newissue" action="#opslaan">
-<div class="gu-newissue__section">
-<p class="gu-newissue__sectionhead">Het vraagstuk</p>
-<div class="gu-forum__newfield"><label for="title">De vraag</label><input type="text" id="title" class="gu-input" placeholder="Formuleer de vraag waar dit vraagstuk over gaat"></div>
-<div class="gu-forum__newfield"><label for="intro">Toelichting</label><textarea id="intro" rows="6" class="gu-composer__input" placeholder="Leg de vraag uit. Geef context en waarom het ertoe doet."></textarea></div>
+<p class="ab-label">Nieuw vraagstuk</p>
+<div class="ab-page">
+<main class="main-content" id="inhoud" tabindex="-1">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner">
+<p class="gu-back"><a href="/E85WTGA2" class="gu-back__link" title="Global Union Avond Groningen"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label"><span lang="nl">Global Union Avond Groningen</span></span></a></p>
+    <header class="gu-forum__threadhead">
+      <h1 class="gu-forum__title">Nieuw vraagstuk starten</h1>
+    </header>
+    <form class="gu-forum__newform gu-newissue" id="newIssueForm" method="POST" action="/gesprekken/nieuw?event=E85WTGA2"
+          data-draft-key="guf-new-issue-5-E85WTGA2" data-fresh="1" data-event-rules="1" novalidate>
+      <p class="gu-composer__hint gu-newissue__restored" id="draftRestored" hidden>We hebben teruggezet wat je eerder had ingevuld.
+        <button type="button" class="gu-post__action gu-post__action--ghost" id="draftClear">Leeg beginnen</button></p>
+      <div class="gu-newissue__section">
+        <p class="gu-newissue__sectionhead">Het vraagstuk</p>
+        <input type="hidden" name="kind" value="event">
+        <input type="hidden" name="event_id" value="1">
+        <div class="gu-forum__newfield">
+          <label for="title">De vraag</label>
+          <input type="text" name="title" id="title" required maxlength="300" autocomplete="off"
+                 class="gu-input"
+                 value="" placeholder="Formuleer de vraag waar dit vraagstuk over gaat">
+        </div>
+        <div class="gu-forum__newfield">
+          <label for="intro">Toelichting</label>
+          <textarea name="intro" id="intro" class="gu-composer__input" required rows="6"
+                    placeholder="Licht de vraag toe. Geef context en waarom het ertoe doet."></textarea>
+        </div>
+      </div>
+      <div class="gu-newissue__section">
+        <p class="gu-newissue__sectionhead">Feiten, onderzoek en media <span class="gu-join__badge">optioneel</span></p>
+      <div class="gu-newissue__facts" id="newFacts" data-max="10">
+        <div class="gu-fact-form gu-newissue__fact" data-index="0">
+  <div class="gu-fact-form__field">
+    <label for="fact-0-title">Titel (de kern)</label>
+    <input type="text" class="gu-input" id="fact-0-title" name="fact_0_title" maxlength="80" required value="">
+    <span class="gu-composer__hint">Een korte kopregel, maximaal 80 tekens</span>
+  </div>
+  <div class="gu-fact-form__field">
+    <label for="fact-0-text">Toelichting of conclusies</label>
+    <textarea class="gu-composer__input" id="fact-0-text" name="fact_0_text" rows="3" maxlength="1000" required placeholder="Wat is de kern, of wat concludeer je?"></textarea>
+  </div>
+  <fieldset class="gu-fact-form__field gu-fact-form__dirs gu-fact-form__chips">
+    <legend>Richting ten opzichte van de stelling</legend>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_direction" value="voor" required>
+      <span><span class="gu-fact-form__dot gu-fact-form__dot--voor" aria-hidden="true"></span>Voor</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_direction" value="tegen" required>
+      <span><span class="gu-fact-form__dot gu-fact-form__dot--tegen" aria-hidden="true"></span>Tegen</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_direction" value="neutraal" required>
+      <span><span class="gu-fact-form__dot gu-fact-form__dot--neutraal" aria-hidden="true"></span>Neutraal</span>
+    </label>
+  </fieldset>
+  <fieldset class="gu-fact-form__field gu-fact-form__dirs gu-fact-form__kinds gu-fact-form__chips">
+    <legend>Soort</legend>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_type" value="feit" checked>
+      <span>Feit</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_type" value="onderzoek">
+      <span>Onderzoek</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_type" value="nieuwsartikel">
+      <span>Nieuwsartikel</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_type" value="podcast">
+      <span>Podcast</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="fact_0_type" value="video">
+      <span>Video</span>
+    </label>
+  </fieldset>
+  <div class="gu-fact-form__field">
+    <label for="fact-0-source">Bron</label>
+    <input type="text" class="gu-input" id="fact-0-source" name="fact_0_source" maxlength="500" required value="">
+    <span class="gu-composer__hint">Een link, en waar het in de bron staat (pagina, hoofdstuk of tijdstip)</span>
+  </div>
+        </div>
+      </div>
+      <button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="addFact" hidden><span aria-hidden="true">+</span> Nog een feit toevoegen</button>
+      </div>
+      <div class="gu-forum__newactions">
+        <a href="/E85WTGA2" class="gu-btn gu-btn--ghost">Annuleren</a>
+        <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
+          Vraagstuk starten <span class="gu-arrow"></span>
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
-<div class="gu-newissue__section">
-<p class="gu-newissue__sectionhead">Feiten, onderzoek en media <span class="gu-join__badge">optioneel</span></p>
-<p class="gu-composer__hint">Je kunt alvast feiten toevoegen waarop de discussie kan voortbouwen.</p>
-<div class="gu-forum__newfield"><label for="f1">Feit of bron</label><input type="text" id="f1" class="gu-input"></div>
-<p style="margin:0"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm"><span aria-hidden="true">+</span> Nog een feit toevoegen</button></p>
-</div>
-<div class="gu-forum__newactions">
-<a href="#event" class="gu-btn gu-btn--ghost">Annuleren</a>
-<button type="button" class="gu-btn gu-btn--primary gu-btn--lg">Vraagstuk starten <span class="gu-arrow"></span></button>
-</div>
-</form>
-</div>
+        </main>
 </div>
 </body>
 </html>

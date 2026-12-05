@@ -27,7 +27,7 @@ Status: besloten, 28 november 2026. Norm: WCAG 2.2 niveau AA. Dit bestand is lei
 - Een link "Naar de inhoud" als eerste element, zichtbaar bij focus, naar de main.
 - Velden met een label; een fout gekoppeld aan het veld (aria-invalid, aria-describedby); bij een fout de focus op het eerste veld met een fout.
 - Knoppen met alleen een icoon hebben een naam (aria-label).
-- Meldingen: een schermlezer leest ze voor; ze blijven minstens 6 seconden staan, pauzeren bij hover en focus, en hebben een sluitknop. Foutmeldingen sluiten niet vanzelf.
+- Meldingen (stap 1o3, interfaceregel R1): alleen bij een fout of als het resultaat niet te zien is, klein bovenaan de inhoud (base.html, `gu-flashes`), nooit een venster over de pagina. Een fout is `gu-alert--error` met `role="alert"` en blijft staan tot hij gesloten wordt. Elke andere melding is `gu-alert--success` met `role="status"` en `aria-live="polite"`: hij blijft minstens 6 seconden staan en pauzeert bij hover en focus. Beide hebben een sluitknop ("Sluiten") en een icoon naast de tekst, niet alleen kleur. `gu-modal` blijft alleen voor bevestigingen.
 
 ## Controle
 - tests/test_contrast.py rekent de kleurparen uit dit bestand na.

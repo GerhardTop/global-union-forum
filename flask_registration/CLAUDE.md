@@ -14,11 +14,37 @@
 
 ## Events
 
-`docs/events.md` is de bouw-specificatie voor events (een eigen ruimte per bijeenkomst, op een locatie of online, met een link (alleen de code: /<code>), eventcode en QR-code die niet te raden zijn; de pagina Events en de andere eventpagina's onder /events; alleen zichtbaar voor de deelnemers tot de organisator het na afloop deelt; met de instellingen "Iedereen mag stemmen" en "Deelnemers mogen vraagstukken toevoegen") en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/event-pagina.html` (de eventpagina met de balk, en een vraagstuk binnen het event), `docs/design/event-stemblok.html`, `docs/design/event-formulier.html`, `docs/design/event-leeg.html` (de eventpagina zonder vraagstukken), `docs/design/event-geen-account.html` (de eventpagina voor een bezoeker zonder account), `docs/design/event-fase.html` (één fase voor het hele event, en een gepland event), `docs/design/event-vraagstuk.html` (een nieuw vraagstuk binnen een event), `docs/design/event-fase-bevestig.html` (de bevestiging bij een volgende fase), `docs/design/event-verwijderen.html` (een event verwijderen), `docs/design/denkmee-deelnemer.html` (Denk mee voor een deelnemer van een event dat niet publiek is), `docs/design/event-events.html` (de pagina Events: eventcode, Jouw events, zelf organiseren) en `docs/design/event-delen.html`.
+`docs/events.md` is de bouw-specificatie voor events (een eigen ruimte per bijeenkomst, op een locatie of online, met een link (alleen de code: /<code>), eventcode en QR-code die niet te raden zijn; de pagina Events en de andere eventpagina's onder /events; alleen zichtbaar voor de deelnemers tot de organisator het na afloop deelt; met de instellingen "Iedereen mag stemmen" en "Deelnemers mogen vraagstukken toevoegen") en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/event-pagina.html` (de eventpagina met het menu-item Event, en een vraagstuk binnen het event), `docs/design/event-stemblok.html`, `docs/design/event-formulier.html`, `docs/design/event-leeg.html` (de eventpagina zonder vraagstukken), `docs/design/event-geen-account.html` (de eventpagina voor een bezoeker zonder account), `docs/design/event-fase.html` (één fase voor het hele event, en een gepland event), `docs/design/event-vraagstuk.html` (een nieuw vraagstuk binnen een event), `docs/design/event-fase-bevestig.html` (de bevestiging bij een volgende fase), `docs/design/event-verwijderen.html` (een event verwijderen), `docs/design/denkmee-deelnemer.html` (vervallen sinds 1o3), `docs/design/event-events.html` (de pagina Events: eventcode, Jouw events, niet meer meedoen) en `docs/design/event-delen.html`.
 
 ## Toegankelijkheid
 
 `docs/toegankelijkheid.md` is leidend voor kleuren, focus en toegankelijkheid op de hele site (WCAG 2.2 AA: de tokens voor knoppen, links, secundaire tekst en veldranden, de focuslijn, onderstreepte links, paginatitels, de sprong naar de inhoud, meldingen) en geldt voor elk nieuw artboard en elke bouwstap met schermen. Artboards in `docs/design/` zijn leidend voor de indeling en de teksten; maten en kleuren komen altijd uit de klassen en tokens in `app/static/css/kit.css` en `app/static/css/colors_and_type.css`. tests/test_contrast.py en tests/test_accessibility.py bewaken de regels die automatisch te controleren zijn.
+
+## Interface rules (5 December 2026)
+
+Besluit Gerhard, 5 december 2026. Deze regels gelden voor elke pagina en elke bouwstap.
+
+- R1. Na maken of opslaan sluit het formulier en kom je op wat je maakte (nieuw vraagstuk: het vraagstuk; nieuw event: het event; opslaan van instellingen: de pagina waar je vandaan kwam). Geen bevestiging als je het resultaat ziet. Een melding alleen bij een fout of als het resultaat niet te zien is (na verwijderen, kopiëren); dan klein bovenaan de inhoud (gu-alert), nooit een venster over de pagina.
+- R2. Navigatie via het menu en één link terug. Geen extra balken bovenaan.
+- R3. Niets dubbel op één pagina: geen regel die herhaalt wat titel, link terug, menu, kop of knop al zegt.
+- R4. Elke hulpzin en uitlegregel: mist de gebruiker iets als hij weg is? Nee, dan weg.
+- R5. Toon alleen knoppen, links en keuzes die de gebruiker mag gebruiken.
+- T1. Een label is één of twee woorden, geen vraag.
+- T2. Geen hulpregel als label, voorbeeld in het veld of knop het al zegt.
+- T3. Geen uitleg van wat iets is.
+- T4. Geen uitleg over hoe het systeem werkt (hoofdletters, bevestigingen, knop pas actief, duur).
+- T5. Geen verwijzing naar later of elders.
+- T6. Niets herhalen wat al op de pagina staat.
+- T7. Uitleg bij een vinkje: één zin, alleen wat niet vanzelf spreekt.
+- T8. Een lege lijst is "Nog geen <dingen>."
+- T9. Samenvatten, niet opsommen.
+- T10. Een kleine regel boven de titel (gu-eyebrow) alleen als hij iets zegt wat niet al in menu, link terug of titel staat.
+- T11. Namen van fasen in lopende tekst en op knoppen tussen aanhalingstekens.
+- T12. Een tijdzone als klein icoon achter de tijd, niet voluit (behalve in tekst om te plakken).
+- Uitzondering: altijd een korte waarschuwing als iets niet terug kan of anderen raakt.
+- B1. Geen kruimelpad. Elke pagina onder een hoofdpagina heeft bovenaan één link terug naar het niveau erboven: "‹ <naam>" (pijltje aria-hidden, de link leest als de naam). Eén macro (`templates/_back.html`), één opmaak, op één regel, lange namen afgekapt met ... (volledige naam in title).
+- B2. Geen link terug op de hoofdpagina's: Denk mee, Event of Events (/events en de eventpagina), Het gesprek (/forum), Manifest, FAQ, Over ons, Profiel, Moderator, Admin.
+- B3. Altijd één niveau omhoog, nooit de vorige pagina van de browser.
 
 ## Communicatie
 

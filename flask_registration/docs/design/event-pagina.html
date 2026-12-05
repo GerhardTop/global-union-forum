@@ -1,198 +1,813 @@
 <!doctype html>
-<!--
-  Design-referentie (artboards "1. De eventpagina met de balk" en "2. Een
-  vraagstuk binnen het event" op het canvas "Events, eventpagina met de balk en
-  Iedereen mag stemmen"). Statisch, alleen om naar te kijken en naartoe te
-  bouwen; geen app-code. VOORBEELDDATA: namen, aantallen en de code zijn niet echt.
-  Spec: docs/events.md (K2, K4, K8, K9, K10, K13, K16, K17, Weergave). Leidend zijn de
-  vormgeving, de volgorde, de teksten en de regels hieronder.
-  - Het menu is het bestaande (_header.html). Binnen een niet gedeeld event staat
-    Denk mee actief en wijst het naar de eventpagina (sessie, K9).
-  - Geen balk op de eventpagina zelf (K9, besluit 29 november): de titel zegt
-    al waar je bent. De balk "Je bent bij: <event> · Terug naar het event" en
-    "Bekijk de vraagstukken buiten dit event" (haalt het event uit de sessie)
-    staat alleen op de pagina's van een vraagstuk (artboard 2). Geen
-    kruimelpad op de eventpagina en de cockpit van een eventvraagstuk.
-  - Tijden in de tijdzone van het event, met "(tijd in <stad>)"; bij online en
-    hybride events voor een lezer in een andere tijdzone ook "Bij jou: ..."
-    (K16).
-  - Geen link naar het videogesprek (K13, besluit 29 november).
-  - In de strook de knop "Uitnodiging kopiëren" met een kant-en-klare tekst
-    (K17).
-  - Adres /<code>, code van 8 tekens die niet te raden is (K2; sinds stap 1i
-    alleen de code, direct achter de domeinnaam).
-  - Deelnemers zien geen melding over stemrecht (K8). De knoppen "Nieuw
-    vraagstuk bij dit event" en "Instellingen" en de grijze strook "Alleen
-    zichtbaar voor jou als organisator" zie je alleen als organisator of
-    moderator ("Nieuw vraagstuk bij dit event" ook als deelnemer wanneer
-    "Deelnemers mogen vraagstukken toevoegen" aanstaat, K4).
-  - De strook: de link met een kopieerknop (alleen een icoon, aria-label en
-    tooltip "Link kopiëren", twee seconden een vinkje), de eventcode, "Nieuwe
-    link maken", de QR-code (door de eigen server gemaakt, hier een
-    plaatshouder) met icoonknoppen kopiëren en downloaden.
-  - Artboard 2: de balk boven de bestaande cockpit; in het label boven de
-    titel is de naam van het event een link. Geen regel "Onderdeel van het
-    event" en geen blok met eventgegevens in de toelichting.
-  - Op mobiel staan de twee links van de balk onder elkaar en de knoppen van
-    de organisator onder de kop. Werkt zonder JavaScript (kopiëren: de tekst
-    in het veld selecteren).
--->
 <html lang="nl">
+<!--
+  Design-referentie (stap 1o3, 5 december 2026). Statisch; geen app-code.
+  VOORBEELDDATA. Gemaakt uit de gebouwde pagina's, met de echte klassen van
+  kit.css. Spec: docs/events.md (K24) en de interface rules in CLAUDE.md.
+  A: de eventpagina voor de organisator (lopend event), met het menu-item "Event"
+  of "Events" en de strook. B: dezelfde pagina voor een deelnemer. C: een
+  vraagstuk binnen het event: de link terug met de naam van het event, geen balk.
+-->
 <head>
-<meta charset="utf-8"><title>Eventpagina met de balk</title>
+<meta charset="utf-8">
+<title>Eventpagina</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap">
-<style>
-body{margin:0;background:#eef1f5}
-a{color:#1b74b8}a:hover{color:#155e96}
-.row{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;border-top:1px solid #eef1f5;text-decoration:none;color:#141b22}
-.phase{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid #e4e9ef;background:#eef1f5;color:#525c69;white-space:nowrap}
-.phase.vote{background:#eaf2fb;border-color:#c5dcf4;color:#1b5e9a}
-.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#525c69}
-.step{flex:1;display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:8px;border:1px solid #e4e9ef;background:#f5f7f9;font-size:13px;color:#525c69}
-.step.on{background:#eaf2fb;border-color:#c5dcf4;color:#1b5e9a;font-weight:500}
-</style>
+<style>body{margin:0}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}.ab-page{margin:0 24px 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}</style>
 </head>
 <body>
-<div style="width:1200px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#141b22;background:#f5f7f9">
-
-<header style="height:64px;background:#fff;border-bottom:1px solid #e4e9ef;display:flex;align-items:center;justify-content:space-between;padding-inline:40px">
-<a href="#home" style="text-decoration:none;color:#141b22;font-size:15px;letter-spacing:.14em"><span style="font-weight:500">GLOBAL</span> <span style="font-weight:300">UNION</span></a>
-<nav aria-label="Navigatie" style="display:flex;gap:28px;font-size:14px">
-<a href="#event" aria-current="page" style="color:#141b22;font-weight:500;text-decoration:none;border-bottom:2px solid #1b74b8;padding-bottom:4px">Denk mee</a>
-<a href="#manifest" style="color:#525c69;text-decoration:none">Manifest</a>
-<a href="#faq" style="color:#525c69;text-decoration:none">FAQ</a>
-<a href="#over" style="color:#525c69;text-decoration:none">Over</a>
-</nav>
-<div style="display:flex;align-items:center;gap:14px">
-<button type="button" aria-label="Taal kiezen" style="background:none;border:0;font:500 13px Inter,system-ui,sans-serif;color:#525c69;display:inline-flex;align-items:center;gap:4px;min-height:36px">NL <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-<button type="button" title="Sanne Bakker" aria-label="Menu van Sanne Bakker" style="width:36px;height:36px;border-radius:50%;border:0;background:#1b74b8;color:#fff;font:600 13px Inter,system-ui,sans-serif">SB</button>
-</div>
+<p class="ab-label">A. Eventpagina, organisator</p>
+<div class="ab-page">
+<header class="gu-header gu-header--paper" id="siteHeader">
+  <a class="gu-header__brand" href="/">
+    <img src="/static/assets/logo-navbar-transparent.svg"
+         alt="Global Union" height="60">
+  </a>
+  <nav class="gu-header__nav" id="siteNav" aria-label="Navigatie">
+    <a href="/gesprekken"
+       >Denk mee</a>
+    <a href="/events" class="is-active">Events</a>
+    <a href="/manifest"
+       >Manifest</a>
+    <a href="/faq"
+       >FAQ</a>
+    <a href="/about"
+       >Over ons</a>
+    <div class="gu-header__nav-lang">
+      <button class="gu-header__nav-lang-trigger" id="navLangBtn" aria-expanded="false">
+        NL<span class="gu-lang-dd__chevron">▾</span>
+      </button>
+      <div class="gu-header__nav-lang-menu" id="navLangMenu" hidden>
+        <a href="/lang/nl"
+           class="gu-header__nav-lang-item is-active" lang="nl" hreflang="nl">NL</a>
+        <a href="/lang/en"
+           class="gu-header__nav-lang-item" lang="en" hreflang="en">EN</a>
+        <a href="/lang/de"
+           class="gu-header__nav-lang-item" lang="de" hreflang="de">DE</a>
+        <a href="/lang/es"
+           class="gu-header__nav-lang-item" lang="es" hreflang="es">ES</a>
+        <a href="/lang/fr"
+           class="gu-header__nav-lang-item" lang="fr" hreflang="fr">FR</a>
+      </div>
+    </div>
+  </nav>
+  <div class="gu-header__end">
+    <div class="gu-lang-dd" id="langDd">
+      <button class="gu-lang-dd__trigger" id="langDdBtn" aria-expanded="false" aria-haspopup="true">
+        NL<span class="gu-lang-dd__chevron">▾</span>
+      </button>
+      <div class="gu-lang-dd__menu" id="langDdMenu" hidden>
+        <a href="/lang/nl"
+           class="gu-lang-dd__item is-active" lang="nl" hreflang="nl">NL</a>
+        <a href="/lang/en"
+           class="gu-lang-dd__item" lang="en" hreflang="en">EN</a>
+        <a href="/lang/de"
+           class="gu-lang-dd__item" lang="de" hreflang="de">DE</a>
+        <a href="/lang/es"
+           class="gu-lang-dd__item" lang="es" hreflang="es">ES</a>
+        <a href="/lang/fr"
+           class="gu-lang-dd__item" lang="fr" hreflang="fr">FR</a>
+      </div>
+    </div>
+    <div class="gu-header__avatar-wrap" id="avatarWrap">
+      <button class="gu-header__avatar" id="avatarBtn" aria-expanded="false" aria-haspopup="true"
+              title="@Sanne de Vries">
+        SA
+      </button>
+      <div class="gu-header__dropdown" id="avatarDropdown" hidden>
+        <p class="gu-header__dropdown-name">@Sanne de Vries</p>
+        <a href="/profile" class="gu-header__dropdown-item">Profiel</a>
+        <a href="/events" class="gu-header__dropdown-item">Events</a>
+        <hr class="gu-header__dropdown-divider">
+        <a href="/logout" class="gu-header__dropdown-item">Uitloggen</a>
+      </div>
+    </div>
+    <button class="gu-header__burger" id="navBurger"
+            aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
-
-
-<main style="max-width:1040px;margin:0 auto;padding:28px 40px 48px;display:flex;flex-direction:column;gap:22px">
-
-
-<section aria-labelledby="eventTitle" style="background:#fff;border:1px solid #e4e9ef;border-radius:14px;box-shadow:0 1px 2px rgba(15,25,35,.04),0 6px 20px rgba(15,25,35,.05);padding:28px 32px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap">
-<div style="display:flex;flex-direction:column;gap:8px;flex:1 1 480px">
-<p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1b74b8">Event</p>
-<h1 id="eventTitle" style="margin:0;font-size:34px;font-weight:500;letter-spacing:-.02em;line-height:1.15">Global Union Avond Groningen</h1>
-<p style="margin:0;font-size:15px;color:#3a434e">Zaterdag 12 december 2026, 19:00 tot 22:00 (tijd in Amsterdam) <span aria-hidden="true">·</span> Forum, Groningen en online</p>
-<p style="margin:0;font-size:13px;color:#6c7683">Organisator: Sanne Bakker</p>
-</div>
-
-<div style="display:flex;gap:10px;flex-wrap:wrap">
-<a href="#nieuw" style="display:inline-flex;align-items:center;gap:6px;background:#1b74b8;color:#fff;text-decoration:none;font-size:13px;font-weight:500;padding:10px 16px;border-radius:8px"><span aria-hidden="true">+</span> Nieuw vraagstuk bij dit event</a>
-<a href="event-formulier.html" style="display:inline-flex;align-items:center;background:#fff;color:#141b22;text-decoration:none;font-size:13px;font-weight:500;padding:10px 16px;border-radius:8px;border:1px solid #d3dae2">Instellingen</a>
-</div>
-
-</div>
-
-<p style="margin:0;font-size:15px;line-height:1.6;max-width:64ch">Een avond over de vraag hoe democratieën beter kunnen samenwerken. We bespreken drie vraagstukken, van de EU tot de VN, en stemmen aan het eind van de avond over de voorstellen. Je kunt meedoen in de zaal of online.</p>
-
-
-<div style="display:flex;flex-direction:column;gap:14px;background:#f5f7f9;border:1px solid #e4e9ef;border-radius:10px;padding:16px 18px">
-<p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6c7683">Alleen zichtbaar voor jou als organisator</p>
-<div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
-<div style="display:flex;flex-direction:column;gap:10px;flex:1 1 420px;min-width:0">
-<label for="eventLink" style="font-size:14px;font-weight:500">Link naar dit event</label>
-<div style="display:flex;gap:8px">
-<input id="eventLink" type="text" readonly value="globalunionforum.org/K7M2QXPA" style="flex:1;min-width:0;box-sizing:border-box;min-height:42px;border:1px solid #d3dae2;border-radius:8px;padding:9px 12px;font:500 15px Inter,system-ui,sans-serif;color:#141b22;background:#fff;letter-spacing:.02em">
-<button type="button" aria-label="Link kopiëren" title="Link kopiëren" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border-radius:8px;border:1px solid #d3dae2;background:#fff;color:#1b74b8;cursor:pointer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
-</div>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#525c69">Deel de link of de QR-code met de deelnemers, bijvoorbeeld op een dia of in je uitnodiging. Dit event is alleen zichtbaar voor de deelnemers aan dit event.</p>
-<p style="margin:0;font-size:14px;color:#3a434e">Eventcode: <strong style="font-weight:600;letter-spacing:.06em;color:#141b22">K7M2QXPA</strong></p>
-<p style="margin:0"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg> Uitnodiging kopiëren</button></p>
-<p style="margin:0;font-size:13px;line-height:1.5;color:#525c69">Plak de tekst in je eigen uitnodiging, mail of app.</p>
-<p style="margin:0;font-size:13px"><a href="#nieuwe-link">Nieuwe link maken</a></p>
-</div>
-<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
-<div role="img" aria-label="QR-code van de link (voorbeeld)" style="width:132px;height:132px;box-sizing:border-box;border:1px solid #e4e9ef;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;color:#6c7683;text-align:center">QR-code<br>(gemaakt door de server)</div>
-<span style="font-size:12px;color:#6c7683">Scan om mee te doen</span>
-<div style="display:flex;gap:8px"><button type="button" aria-label="QR-code kopiëren" title="QR-code kopiëren" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;border-radius:8px;border:1px solid #d3dae2;background:#fff;color:#1b74b8;cursor:pointer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button><a href="#qr-download" aria-label="QR-code downloaden" title="QR-code downloaden" style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;box-sizing:border-box;border-radius:8px;border:1px solid #d3dae2;background:#fff;color:#1b74b8"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"></path><path d="M7 11l5 5 5-5"></path><path d="M5 20h14"></path></svg></a></div>
-</div>
-</div>
-</div>
-
-</section>
-
-<section aria-labelledby="listTitle" style="background:#fff;border:1px solid #e4e9ef;border-radius:14px;box-shadow:0 1px 2px rgba(15,25,35,.04),0 6px 20px rgba(15,25,35,.05);overflow:hidden">
-<div style="display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #e4e9ef">
-<h2 id="listTitle" style="margin:0;font-size:16px;font-weight:600">Vraagstukken van dit event</h2>
-<span style="display:inline-flex;padding:2px 9px;border-radius:999px;background:#eaf2fb;border:1px solid #c5dcf4;color:#1b5e9a;font-size:12px;font-weight:600">3</span>
-</div>
-<ol style="list-style:none;margin:0;padding:0">
-<li><a class="row" href="#vraagstuk" style="border-top:0">
-<span style="font-size:13px;color:#6c7683;width:18px;padding-top:2px">1</span>
-<span style="display:flex;flex-direction:column;gap:6px;flex:1">
-<span><span class="phase vote">Stemmen</span></span>
-<span style="font-size:16px;font-weight:500;color:#141b22">Moet de EU over buitenlands beleid met een meerderheid besluiten in plaats van unaniem?</span>
-<span class="meta"><span>ingediend door Sanne Bakker</span><span>4 voorstellen</span><span>38 deelnemers</span></span>
-</span></a></li>
-<li><a class="row" href="#v2">
-<span style="font-size:13px;color:#6c7683;width:18px;padding-top:2px">2</span>
-<span style="display:flex;flex-direction:column;gap:6px;flex:1">
-<span><span class="phase">Bijstellen</span></span>
-<span style="font-size:16px;font-weight:500;color:#141b22">Welke democratiescore moet een land halen om lid te worden van een Global Union?</span>
-<span class="meta"><span>ingediend door Sanne Bakker</span><span>6 voorstellen</span><span>41 deelnemers</span></span>
-</span></a></li>
-<li><a class="row" href="#v3">
-<span style="font-size:13px;color:#6c7683;width:18px;padding-top:2px">3</span>
-<span style="display:flex;flex-direction:column;gap:6px;flex:1">
-<span><span class="phase">Feiten</span></span>
-<span style="font-size:16px;font-weight:500;color:#141b22">Moet het vetorecht in de Veiligheidsraad van de VN verdwijnen?</span>
-<span class="meta"><span>ingediend door Sanne Bakker</span><span>1 voorstel</span><span>12 deelnemers</span></span>
-</span></a></li>
+<main class="main-content" id="inhoud" tabindex="-1">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner gu-eventpage">
+    <section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="eventTitle">
+      <div class="gu-eventpage__top">
+        <div class="gu-eventpage__intro">
+          <h1 class="gu-eventpage__title" id="eventTitle" lang="nl">Global Union Avond Groningen</h1>
+          <p class="gu-eventpage__when">Zaterdag 5 december 2026, 12:33 tot 15:33 <span class="gu-tz">
+  <button type="button" class="gu-tz__btn" aria-label="Tijdzone: Amsterdam" title="Tijd in Amsterdam"
+          aria-expanded="false" aria-controls="eventTz" data-tz-toggle><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
+  <span class="gu-tz__tip" id="eventTz" role="tooltip" hidden>Tijd in Amsterdam</span>
+</span></p>
+          <p class="gu-eventpage__local" id="eventLocal" hidden data-tz="Europe/Amsterdam" data-lang="nl"
+             data-days="[[&#34;2026-12-05T11:33:59Z&#34;, &#34;2026-12-05T14:33:59Z&#34;]]" data-label="Bij jou:" data-to="tot"
+             data-timein="tijd in %(city)s"></p>
+          <p class="gu-eventpage__where">Forum, Groningen en online</p>
+          <p class="gu-eventpage__by">Organisator: @Sanne de Vries</p>
+        </div>
+        <div class="gu-eventpage__actions">
+          <a href="/events/E85WTGA2/instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a>
+        </div>
+      </div>
+      <div class="gu-eventpage__note" lang="nl">Een avond over de toekomst van Europa.</div>
+      <p class="gu-eventstate">Het event loopt.</p>
+      <div class="gu-eventfase" aria-labelledby="eventPhaseTitle" role="group">
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>
+<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="Fasen van het event" style="--steps: 4">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen maken<span class="gu-sr-only"> (huidige fase)</span></span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen aanpassen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Stemmen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Vervolg</span>
+    </span>
+  </li>
 </ol>
-</section>
-
-<div style="display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:12px;padding:4px 4px 0;font-size:14px;color:#525c69">
-<a href="event-overzicht.html" style="display:inline-flex;align-items:center;gap:6px">Bekijk de vraagstukken buiten dit event <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+        <div class="gu-eventfase__move">
+          <a href="/events/E85WTGA2/volgende-fase" class="gu-btn gu-btn--primary">Alle vraagstukken naar &#34;Voorstellen aanpassen&#34; <span class="gu-arrow"></span></a>
+        </div>
+      </div>
+      <div class="gu-eventpage__strip" id="organiserStrip">
+        <p class="gu-eventpage__striphead">Alleen zichtbaar voor jou als organisator</p>
+        <div class="gu-eventpage__stripbody">
+          <div class="gu-eventpage__linkcol">
+            <label for="eventLink" class="gu-eventpage__label">Link naar dit event</label>
+            <div class="gu-eventpage__linkrow">
+              <input id="eventLink" type="text" readonly value="http://localhost/E85WTGA2" class="gu-input gu-eventpage__link">
+              <button type="button" class="gu-eventpage__iconbtn" id="copyLink" hidden
+                      aria-label="Link kopiëren" title="Link kopiëren"
+                      data-copied="Link gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+            </div>
+            <p class="gu-sr-only" id="copyStatus" aria-live="polite"></p>
+            <p class="gu-composer__hint">Deel de link of de QR-code met de deelnemers.</p>
+            <p class="gu-eventpage__code">Eventcode: <strong>E85WTGA2</strong></p>
+            <p class="gu-eventpage__invite" id="copyInviteRow" hidden><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite"
+                 data-copied="Uitnodiging gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> <span class="gu-eventpage__invitelabel">Uitnodiging kopiëren</span></button></p>
+            <details class="gu-eventpage__invitedetails" id="inviteDetails">
+              <summary>Uitnodiging bekijken</summary>
+              <label for="inviteText" class="gu-eventpage__label">Tekst van de uitnodiging</label>
+              <textarea id="inviteText" class="gu-composer__input gu-eventpage__invitetext" rows="12" readonly>Uitnodiging: Global Union Avond Groningen
+Zaterdag 5 december 2026, 12:33 tot 15:33 (tijd in Amsterdam)
+Forum, Groningen en online
+Een avond over de toekomst van Europa.
+Doe mee via deze link:
+https://localhost/E85WTGA2
+Eventcode: E85WTGA2
+Nog geen account? Die maak je via de link.
+Organisator: @Sanne de Vries</textarea>
+            </details>
+            <div id="inviteCopied" role="status" class="gu-eventpage__invitecopied" data-intro="Gekopieerd. Dit is de tekst die je plakt:"></div>
+            <p class="gu-eventpage__small"><a href="/events/E85WTGA2/nieuwe-link">Nieuwe link maken</a></p>
+          </div>
+          <div class="gu-eventpage__qrcol">
+            <img src="/events/E85WTGA2/qr.svg" width="132" height="132" class="gu-eventpage__qr"
+                 alt="QR-code van de link naar dit event">
+            <span class="gu-eventpage__muted">Scan om mee te doen</span>
+            <div class="gu-eventpage__qrbtns">
+              <button type="button" class="gu-eventpage__iconbtn" id="copyQr" hidden data-src="/events/E85WTGA2/qr.png"
+                      aria-label="QR-code kopiëren" title="QR-code kopiëren"
+                      data-copied="QR-code gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+              <a href="/events/E85WTGA2/qr.png" download="event-E85WTGA2.png" class="gu-eventpage__iconbtn"
+                 aria-label="QR-code downloaden" title="QR-code downloaden"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="listTitle">
+      <div class="gu-eventpage__listhead">
+        <h2 id="listTitle" class="gu-eventpage__h2">Vraagstukken</h2>
+        <span class="gu-eventpage__count">3</span>
+        <a href="/gesprekken/nieuw?event=E85WTGA2" class="gu-btn gu-btn--primary gu-btn--sm gu-eventpage__newissue"><span aria-hidden="true">+</span> Nieuw vraagstuk</a>
+      </div>
+      <ol class="gu-eventpage__issues">
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">1</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/1"><span lang="nl">Hoe maken we de binnenstad autoluw?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">2</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/2"><span lang="nl">Wie betaalt de energietransitie?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">3</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/3"><span lang="nl">Moet de binnenstad om 22:00 dicht?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+      </ol>
+    </section>
+  </div>
 </div>
-
-</main>
+        </main>
 </div>
-
-<div id="vraagstuk" style="height:48px"></div>
-<p style="margin:0 0 12px 24px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6c7683">Artboard 2: een vraagstuk binnen het event</p>
-<div style="width:1200px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#141b22;background:#f5f7f9">
-
-<header style="height:64px;background:#fff;border-bottom:1px solid #e4e9ef;display:flex;align-items:center;justify-content:space-between;padding-inline:40px">
-<a href="#home" style="text-decoration:none;color:#141b22;font-size:15px;letter-spacing:.14em"><span style="font-weight:500">GLOBAL</span> <span style="font-weight:300">UNION</span></a>
-<nav aria-label="Navigatie" style="display:flex;gap:28px;font-size:14px">
-<a href="event-pagina.html" aria-current="page" style="color:#141b22;font-weight:500;text-decoration:none;border-bottom:2px solid #1b74b8;padding-bottom:4px">Denk mee</a>
-<a href="#manifest" style="color:#525c69;text-decoration:none">Manifest</a>
-<a href="#faq" style="color:#525c69;text-decoration:none">FAQ</a>
-<a href="#over" style="color:#525c69;text-decoration:none">Over</a>
-</nav>
-<div style="display:flex;align-items:center;gap:14px">
-<button type="button" aria-label="Taal kiezen" style="background:none;border:0;font:500 13px Inter,system-ui,sans-serif;color:#525c69;display:inline-flex;align-items:center;gap:4px;min-height:36px">NL <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
-<button type="button" title="Sanne Bakker" aria-label="Menu van Sanne Bakker" style="width:36px;height:36px;border-radius:50%;border:0;background:#1b74b8;color:#fff;font:600 13px Inter,system-ui,sans-serif">SB</button>
-</div>
+<p class="ab-label">B. Eventpagina, deelnemer</p>
+<div class="ab-page">
+<header class="gu-header gu-header--paper" id="siteHeader">
+  <a class="gu-header__brand" href="/">
+    <img src="/static/assets/logo-navbar-transparent.svg"
+         alt="Global Union" height="60">
+  </a>
+  <nav class="gu-header__nav" id="siteNav" aria-label="Navigatie">
+    <a href="/gesprekken"
+       >Denk mee</a>
+    <a href="/events" class="is-active">Events</a>
+    <a href="/manifest"
+       >Manifest</a>
+    <a href="/faq"
+       >FAQ</a>
+    <a href="/about"
+       >Over ons</a>
+    <div class="gu-header__nav-lang">
+      <button class="gu-header__nav-lang-trigger" id="navLangBtn" aria-expanded="false">
+        NL<span class="gu-lang-dd__chevron">▾</span>
+      </button>
+      <div class="gu-header__nav-lang-menu" id="navLangMenu" hidden>
+        <a href="/lang/nl"
+           class="gu-header__nav-lang-item is-active" lang="nl" hreflang="nl">NL</a>
+        <a href="/lang/en"
+           class="gu-header__nav-lang-item" lang="en" hreflang="en">EN</a>
+        <a href="/lang/de"
+           class="gu-header__nav-lang-item" lang="de" hreflang="de">DE</a>
+        <a href="/lang/es"
+           class="gu-header__nav-lang-item" lang="es" hreflang="es">ES</a>
+        <a href="/lang/fr"
+           class="gu-header__nav-lang-item" lang="fr" hreflang="fr">FR</a>
+      </div>
+    </div>
+  </nav>
+  <div class="gu-header__end">
+    <div class="gu-lang-dd" id="langDd">
+      <button class="gu-lang-dd__trigger" id="langDdBtn" aria-expanded="false" aria-haspopup="true">
+        NL<span class="gu-lang-dd__chevron">▾</span>
+      </button>
+      <div class="gu-lang-dd__menu" id="langDdMenu" hidden>
+        <a href="/lang/nl"
+           class="gu-lang-dd__item is-active" lang="nl" hreflang="nl">NL</a>
+        <a href="/lang/en"
+           class="gu-lang-dd__item" lang="en" hreflang="en">EN</a>
+        <a href="/lang/de"
+           class="gu-lang-dd__item" lang="de" hreflang="de">DE</a>
+        <a href="/lang/es"
+           class="gu-lang-dd__item" lang="es" hreflang="es">ES</a>
+        <a href="/lang/fr"
+           class="gu-lang-dd__item" lang="fr" hreflang="fr">FR</a>
+      </div>
+    </div>
+    <div class="gu-header__avatar-wrap" id="avatarWrap">
+      <button class="gu-header__avatar" id="avatarBtn" aria-expanded="false" aria-haspopup="true"
+              title="@lotte">
+        P_
+      </button>
+      <div class="gu-header__dropdown" id="avatarDropdown" hidden>
+        <p class="gu-header__dropdown-name">@lotte</p>
+        <a href="/profile" class="gu-header__dropdown-item">Profiel</a>
+        <a href="/events" class="gu-header__dropdown-item">Events</a>
+        <hr class="gu-header__dropdown-divider">
+        <a href="/logout" class="gu-header__dropdown-item">Uitloggen</a>
+      </div>
+    </div>
+    <button class="gu-header__burger" id="navBurger"
+            aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
-
-<div role="region" aria-label="Je bent bij een event" style="background:#eaf2fb;border-bottom:1px solid #c5dcf4;padding:10px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:14px;color:#1b5e9a">
-<p style="margin:0">Je bent bij: <strong style="font-weight:600;color:#141b22">Global Union Avond Groningen</strong> <span aria-hidden="true">·</span> <a href="event-pagina.html">Terug naar het event</a></p>
-<a href="event-overzicht.html" style="display:inline-flex;align-items:center;gap:6px">Bekijk de vraagstukken buiten dit event <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<main class="main-content" id="inhoud" tabindex="-1">
+            <div class="gu-promotion-banner gu-digest-banner" role="status" data-unread-notifications="1">
+              <span>Je hebt 1 nieuwe melding.</span>
+              <a href="/meldingen" class="gu-post__action gu-post__action--ghost">Bekijken</a>
+            </div>
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner gu-eventpage">
+    <section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="eventTitle">
+      <div class="gu-eventpage__top">
+        <div class="gu-eventpage__intro">
+          <h1 class="gu-eventpage__title" id="eventTitle" lang="nl">Global Union Avond Groningen</h1>
+          <p class="gu-eventpage__when">Zaterdag 5 december 2026, 12:33 tot 15:33 <span class="gu-tz">
+  <button type="button" class="gu-tz__btn" aria-label="Tijdzone: Amsterdam" title="Tijd in Amsterdam"
+          aria-expanded="false" aria-controls="eventTz" data-tz-toggle><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
+  <span class="gu-tz__tip" id="eventTz" role="tooltip" hidden>Tijd in Amsterdam</span>
+</span></p>
+          <p class="gu-eventpage__local" id="eventLocal" hidden data-tz="Europe/Amsterdam" data-lang="nl"
+             data-days="[[&#34;2026-12-05T11:33:59Z&#34;, &#34;2026-12-05T14:33:59Z&#34;]]" data-label="Bij jou:" data-to="tot"
+             data-timein="tijd in %(city)s"></p>
+          <p class="gu-eventpage__where">Forum, Groningen en online</p>
+          <p class="gu-eventpage__by">Organisator: @Sanne de Vries</p>
+        </div>
+      </div>
+      <div class="gu-eventpage__note" lang="nl">Een avond over de toekomst van Europa.</div>
+      <p class="gu-eventstate">Het event loopt.</p>
+      <div class="gu-eventfase" aria-labelledby="eventPhaseTitle" role="group">
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>
+<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="Fasen van het event" style="--steps: 4">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen maken<span class="gu-sr-only"> (huidige fase)</span></span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Voorstellen aanpassen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Stemmen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title">Vervolg</span>
+    </span>
+  </li>
+</ol>
+      </div>
+    </section>
+    <section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="listTitle">
+      <div class="gu-eventpage__listhead">
+        <h2 id="listTitle" class="gu-eventpage__h2">Vraagstukken</h2>
+        <span class="gu-eventpage__count">3</span>
+        <a href="/gesprekken/nieuw?event=E85WTGA2" class="gu-btn gu-btn--primary gu-btn--sm gu-eventpage__newissue"><span aria-hidden="true">+</span> Nieuw vraagstuk</a>
+      </div>
+      <ol class="gu-eventpage__issues">
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">1</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/1"><span lang="nl">Hoe maken we de binnenstad autoluw?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">2</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/2"><span lang="nl">Wie betaalt de energietransitie?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">3</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+            <a class="gu-eventpage__issuetitle" href="/vraagstuk/3"><span lang="nl">Moet de binnenstad om 22:00 dicht?</span></a>
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              <span>ingebracht door @Sanne de Vries</span>
+              <span>0 voorstellen</span>
+              <span>1 deelnemer</span>
+            </span>
+          </span>
+        </li>
+      </ol>
+    </section>
+  </div>
 </div>
-
-<main style="max-width:1120px;margin:0 auto;padding:24px 40px 40px;display:flex;flex-direction:column;gap:18px">
-
-<section style="background:#fff;border:1px solid #e4e9ef;border-radius:14px;box-shadow:0 1px 2px rgba(15,25,35,.04),0 6px 20px rgba(15,25,35,.05);padding:24px 28px;display:flex;flex-direction:column;gap:14px">
-<p style="margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6c7683">Event · <a href="event-pagina.html" style="color:#1b74b8;text-decoration:none">Global Union Avond Groningen</a> · 12 dec 2026 19:00, Forum, Groningen en online</p>
-<h1 style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.02em">Moet de EU over buitenlands beleid met een meerderheid besluiten in plaats van unaniem?</h1>
-<p style="margin:0;font-size:13px;color:#525c69">Sanne Bakker</p>
-<p style="margin:0;font-size:15px;line-height:1.6;max-width:70ch">Nu kan één lidstaat een besluit over sancties of buitenlands beleid tegenhouden. Wat win je met besluiten bij meerderheid, en wat verliezen kleine landen?</p>
-<div style="display:flex;gap:8px">
-<div class="step"><span>1</span><span>Feiten</span></div>
-<div class="step"><span>2</span><span>Bijstellen</span></div>
-<div class="step on"><span>3</span><span>Stemmen</span></div>
-<div class="step"><span>4</span><span>Vervolg</span></div>
+        </main>
 </div>
+<p class="ab-label">C. Vraagstuk binnen het event</p>
+<div class="ab-page">
+<header class="gu-header gu-header--paper" id="siteHeader">
+  <a class="gu-header__brand" href="/">
+    <img src="/static/assets/logo-navbar-transparent.svg"
+         alt="Global Union" height="60">
+  </a>
+  <nav class="gu-header__nav" id="siteNav" aria-label="Navigatie">
+    <a href="/gesprekken"
+       >Denk mee</a>
+    <a href="/events" class="is-active">Events</a>
+    <a href="/manifest"
+       >Manifest</a>
+    <a href="/faq"
+       >FAQ</a>
+    <a href="/about"
+       >Over ons</a>
+    <div class="gu-header__nav-lang">
+      <button class="gu-header__nav-lang-trigger" id="navLangBtn" aria-expanded="false">
+        NL<span class="gu-lang-dd__chevron">▾</span>
+      </button>
+      <div class="gu-header__nav-lang-menu" id="navLangMenu" hidden>
+        <a href="/lang/nl"
+           class="gu-header__nav-lang-item is-active" lang="nl" hreflang="nl">NL</a>
+        <a href="/lang/en"
+           class="gu-header__nav-lang-item" lang="en" hreflang="en">EN</a>
+        <a href="/lang/de"
+           class="gu-header__nav-lang-item" lang="de" hreflang="de">DE</a>
+        <a href="/lang/es"
+           class="gu-header__nav-lang-item" lang="es" hreflang="es">ES</a>
+        <a href="/lang/fr"
+           class="gu-header__nav-lang-item" lang="fr" hreflang="fr">FR</a>
+      </div>
+    </div>
+  </nav>
+  <div class="gu-header__end">
+    <div class="gu-lang-dd" id="langDd">
+      <button class="gu-lang-dd__trigger" id="langDdBtn" aria-expanded="false" aria-haspopup="true">
+        NL<span class="gu-lang-dd__chevron">▾</span>
+      </button>
+      <div class="gu-lang-dd__menu" id="langDdMenu" hidden>
+        <a href="/lang/nl"
+           class="gu-lang-dd__item is-active" lang="nl" hreflang="nl">NL</a>
+        <a href="/lang/en"
+           class="gu-lang-dd__item" lang="en" hreflang="en">EN</a>
+        <a href="/lang/de"
+           class="gu-lang-dd__item" lang="de" hreflang="de">DE</a>
+        <a href="/lang/es"
+           class="gu-lang-dd__item" lang="es" hreflang="es">ES</a>
+        <a href="/lang/fr"
+           class="gu-lang-dd__item" lang="fr" hreflang="fr">FR</a>
+      </div>
+    </div>
+    <div class="gu-header__avatar-wrap" id="avatarWrap">
+      <button class="gu-header__avatar" id="avatarBtn" aria-expanded="false" aria-haspopup="true"
+              title="@lotte">
+        P_
+      </button>
+      <div class="gu-header__dropdown" id="avatarDropdown" hidden>
+        <p class="gu-header__dropdown-name">@lotte</p>
+        <a href="/profile" class="gu-header__dropdown-item">Profiel</a>
+        <a href="/events" class="gu-header__dropdown-item">Events</a>
+        <hr class="gu-header__dropdown-divider">
+        <a href="/logout" class="gu-header__dropdown-item">Uitloggen</a>
+      </div>
+    </div>
+    <button class="gu-header__burger" id="navBurger"
+            aria-expanded="false" aria-controls="siteNav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main class="main-content" id="inhoud" tabindex="-1">
+            <div class="gu-promotion-banner gu-digest-banner" role="status" data-unread-notifications="1">
+              <span>Je hebt 1 nieuwe melding.</span>
+              <a href="/meldingen" class="gu-post__action gu-post__action--ghost">Bekijken</a>
+            </div>
+<template id="gu-quality-mark-template">
+<button type="button" class="gu-quality__mark" aria-expanded="false" title="Kwaliteitskeurmerk, klik voor de onderbouwing" aria-label="Kwaliteitskeurmerk, klik voor de onderbouwing">
+<svg class="gu-quality__medal" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M9 12.8 L7.6 20.5 L12 17.8 L16.4 20.5 L15 12.8"/>
+  <circle cx="12" cy="9" r="5.2"/>
+  <path d="M9.6 9 l1.6 1.7 L15 6.8"/>
+</svg></button></template>
+<div class="gu-forum gu-cockpit" lang="nl" id="cockpit">
+  <div class="gu-cockpit__inner">
+    <header class="gu-cockpit__head">
+<p class="gu-back"><a href="/E85WTGA2" class="gu-back__link" title="Global Union Avond Groningen"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label"><span lang="nl">Global Union Avond Groningen</span></span></a></p>
+      <div class="gu-cockpit__titlerow">
+        <h1 class="gu-forum__title" lang="nl">Moet de binnenstad om 22:00 dicht?</h1>
+        <div class="gu-cockpit__actions">
+        <form method="POST" action="/vraagstuk/3/volgen" class="gu-cockpit__followform">
+          <button type="submit" class="gu-btn gu-btn--sm gu-btn--ghost gu-cockpit__follow"
+                  aria-pressed="false" data-follow-url="/vraagstuk/3/volgen"
+                  data-label-on="Volgend" data-label-off="Volgen"
+                  title="Volgers krijgen de meldingen van dit vraagstuk in hun dagelijkse samenvatting."><svg class="gu-cockpit__bell" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="gu-cockpit__followlabel">Volgen</span></button>
+        </form>
+        </div>
+      </div>
+      <p class="gu-cockpit__by">@Sanne de Vries</p>
+      <div class="gu-cockpit__about" id="toelichting" data-issue="3">
+        <button type="button" class="gu-disclosure gu-cockpit__abouttoggle" aria-expanded="true" aria-controls="aboutBody"
+                title="Toelichting in- of uitklappen" aria-label="Toelichting in- of uitklappen" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="gu-cockpit__aboutbody" id="aboutBody">
+        <div class="gu-cockpit__intro" lang="nl">Uitleg.</div>
+        </div>
+      </div>
+      <section class="gu-cockpit__phase" aria-labelledby="issuePhase">
+        <h2 id="issuePhase" class="gu-sr-only">Fase: Voorstellen maken</h2>
+<ol class="gu-proposal-steps gu-phasebar" aria-label="Fasen van het vraagstuk" style="--steps: 4">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title">Voorstellen maken<span class="gu-sr-only"> (huidige fase)</span></span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title">Voorstellen aanpassen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title">Stemmen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title">Vervolg</span>
+    </span>
+  </li>
+</ol>
+<button type="button" class="gu-phasebar__toggle" aria-expanded="false" hidden>
+  <span class="gu-phasebar__toggle-label">Alle fasen</span>
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+        <p class="gu-cockpit__eventphase">De fasen lopen gelijk voor het hele event. <a href="/E85WTGA2">Naar het event</a></p>
+      </section>
+    </header>
+    <div class="gu-cockpit__grid">
+      <div class="gu-cockpit__tabs" role="tablist" aria-label="Vraagstuk" hidden>
+        <button type="button" role="tab" class="gu-cockpit__tab" id="tab-facts" aria-controls="panel-facts" data-tab="facts" aria-selected="true">Feiten en achtergrond</button>
+        <button type="button" role="tab" class="gu-cockpit__tab" id="tab-discussion" aria-controls="panel-discussion" data-tab="discussion" aria-selected="false" tabindex="-1">Discussie</button>
+        <button type="button" role="tab" class="gu-cockpit__tab" id="tab-proposals" aria-controls="panel-proposals" data-tab="proposals" aria-selected="false" tabindex="-1">Voorstellen</button>
+      </div>
+      <section class="gu-cockpit__panel gu-cockpit__facts" id="panel-facts" data-panel="facts" role="tabpanel" aria-labelledby="factsTitle">
+        <div class="gu-cockpit__panelhead">
+          <h2 class="gu-cockpit__title" id="factsTitle">Feiten en achtergrond</h2>
+<a href="/vraagstuk/3?vergroot=feiten&amp;nieuw-feit=1#panel-facts" class="gu-iconbtn gu-addfact__plus" data-fact-add aria-controls="nieuw-feit" title="Feit toevoegen" aria-label="Feit toevoegen"><span aria-hidden="true">+</span></a>
+          <button type="button" class="gu-iconbtn gu-cockpit__expand" data-expand="facts" title="Vergroten" aria-label="Vergroten: Feiten en achtergrond" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+          <button type="button" class="gu-iconbtn gu-cockpit__shrink" data-collapse title="Verkleinen" aria-label="Verkleinen: Feiten en achtergrond"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg></button>
+        </div>
+        <div class="gu-cockpit__box gu-cockpit__compact">
+        <p class="gu-composer__hint">Nog geen feiten.</p>
+        </div>
+        <div class="gu-cockpit__box gu-cockpit__bigbox">
+<div class="gu-cockpit__big">
+  <div class="gu-addfact" id="nieuw-feit" data-fact-add-box hidden>
+    <div class="gu-addfact__head">
+      <p class="gu-addfact__title" id="addFactTitle">Toevoegen aan feiten en achtergrond</p>
+      <a href="/vraagstuk/3?vergroot=feiten#panel-facts" class="gu-addfact__close" data-fact-add-close title="Sluiten" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    </div>
+    <form method="POST" action="/forum/7/feiten" class="gu-fact-form gu-addfact__form" aria-labelledby="addFactTitle" novalidate>
+      <input type="hidden" name="return_to" value="3">
+      <input type="hidden" name="in_page" value="1">
+  <div class="gu-fact-form__field">
+    <label for="add-fact-title">Titel (de kern)</label>
+    <input type="text" class="gu-input" id="add-fact-title" name="title" maxlength="80" required value="">
+    <span class="gu-composer__hint">Een korte kopregel, maximaal 80 tekens</span>
+  </div>
+  <div class="gu-fact-form__field">
+    <label for="add-fact-text">Toelichting of conclusies</label>
+    <textarea class="gu-composer__input" id="add-fact-text" name="text" rows="3" maxlength="1000" required placeholder="Wat is de kern, of wat concludeer je?"></textarea>
+  </div>
+  <fieldset class="gu-fact-form__field gu-fact-form__dirs gu-fact-form__chips">
+    <legend>Richting ten opzichte van de stelling</legend>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="direction" value="voor" required>
+      <span><span class="gu-fact-form__dot gu-fact-form__dot--voor" aria-hidden="true"></span>Voor</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="direction" value="tegen" required>
+      <span><span class="gu-fact-form__dot gu-fact-form__dot--tegen" aria-hidden="true"></span>Tegen</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="direction" value="neutraal" required>
+      <span><span class="gu-fact-form__dot gu-fact-form__dot--neutraal" aria-hidden="true"></span>Neutraal</span>
+    </label>
+  </fieldset>
+  <fieldset class="gu-fact-form__field gu-fact-form__dirs gu-fact-form__kinds gu-fact-form__chips">
+    <legend>Soort</legend>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="type" value="feit" checked>
+      <span>Feit</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="type" value="onderzoek">
+      <span>Onderzoek</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="type" value="nieuwsartikel">
+      <span>Nieuwsartikel</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="type" value="podcast">
+      <span>Podcast</span>
+    </label>
+    <label class="gu-fact-form__dir gu-fact-form__chip">
+      <input type="radio" name="type" value="video">
+      <span>Video</span>
+    </label>
+  </fieldset>
+  <div class="gu-fact-form__field">
+    <label for="add-fact-source">Bron</label>
+    <input type="text" class="gu-input" id="add-fact-source" name="source" maxlength="500" required value="">
+    <span class="gu-composer__hint">Een link, en waar het in de bron staat (pagina, hoofdstuk of tijdstip)</span>
+  </div>
+      <div class="gu-addfact__actions">
+        <button type="submit" class="gu-btn gu-btn--primary">Toevoegen <span class="gu-arrow"></span></button>
+        <a href="/vraagstuk/3?vergroot=feiten#panel-facts" class="gu-btn gu-btn--ghost" data-fact-add-close>Annuleren</a>
+      </div>
+    </form>
+  </div>
+  <p class="gu-composer__hint gu-bigp__empty">Nog geen feiten.</p>
+</div></div>
+      </section>
+      <section class="gu-cockpit__panel gu-cockpit__discussion" id="panel-discussion" data-panel="discussion" role="tabpanel" aria-labelledby="discussionTitle">
+        <div class="gu-cockpit__panelhead">
+          <h2 class="gu-cockpit__title" id="discussionTitle">Discussie</h2>
+          <button type="button" class="gu-iconbtn gu-cockpit__expand" data-expand="discussion" title="Vergroten" aria-label="Vergroten: Discussie" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+          <button type="button" class="gu-iconbtn gu-cockpit__shrink" data-collapse title="Verkleinen" aria-label="Verkleinen: Discussie"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg></button>
+        </div>
+<div class="gu-thread">
+    <div class="gu-node gu-node--l1" id="node-14">
+<article class="gu-post gu-post--op"
+         id="post-14">
+  <header class="gu-post__head">
+    <div class="gu-post__author">
+      <div class="gu-post__avatar">S</div>
+      <div class="gu-post__authormeta">
+        <div class="gu-post__name">
+          @Sanne de Vries
+        </div>
+        <div class="gu-post__sub">
+          <span class="gu-post__time">zojuist</span>
+          <span class="gu-post__edited" id="edited-14"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="gu-post__content">
+  <span class="gu-post__qmark" id="qmark-14"></span>
+  <div class="gu-post__body" id="body-14" lang="nl"><p>Uitleg.</p></div>
+  </div>
+  <div class="gu-conduct-slot" id="conduct-14"></div>
+  <div class="gu-quality-slot" id="quality-14">
+  </div>
+  <footer class="gu-post__actions">
+    <div class="gu-stance" data-post-id="14" role="group" aria-label="Eens of oneens">
+      <button type="button" class="gu-post__action gu-stance__btn gu-stance__btn--eens"
+              data-stance="eens" aria-pressed="false"
+              >
+        <svg class="gu-act-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9z"/><path d="M7 11l4-7a2 2 0 0 1 2 1v4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg>
+        <span class="gu-stance__label">Eens</span>
+        <span class="gu-stance__count">0</span>
+      </button>
+      <button type="button" class="gu-post__action gu-stance__btn gu-stance__btn--oneens"
+              data-stance="oneens" aria-pressed="false"
+              >
+        <svg class="gu-act-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 13V4h3v9z"/><path d="M17 13l-4 7a2 2 0 0 1-2-1v-4H6a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 7.2 4H17"/></svg>
+        <span class="gu-stance__label">Oneens</span>
+        <span class="gu-stance__count">0</span>
+      </button>
+    </div>
+    <button class="gu-post__action gu-post__reply-btn"
+            data-target="reply-form-14">
+      <svg class="gu-act-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>Reageer
+    </button>
+      <details class="gu-post__report">
+        <summary class="gu-post__action gu-post__action--ghost"><svg class="gu-act-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4a1 1 0 0 1 1-1h11l-2 4 2 4H6"/><path d="M5 21v-5"/></svg>Melden</summary>
+        <form method="POST" action="/forum/bijdrage/14/melden" class="gu-report">
+          <input type="hidden" name="next" value="/vraagstuk/3#post-14">
+          <label class="gu-report__lbl" for="report-14">Waarom meld je dit?</label>
+          <textarea id="report-14" name="reason" rows="2" required maxlength="500" class="gu-report__ta" placeholder="Beschrijf kort wat er mis is."></textarea>
+          <button type="submit" class="gu-btn gu-btn--sm gu-report__send">Melding versturen</button>
+        </form>
+      </details>
+  </footer>
+  <div class="gu-post__replyform" id="reply-form-14" hidden>
+    <form method="POST" action="/forum/7" enctype="multipart/form-data">
+      <input type="hidden" name="return_to" value="3">
+      <input type="hidden" name="parent_id" value="14">
+      <textarea
+        class="gu-composer__input"
+        name="body"
+        rows="3"
+        placeholder="Schrijf je reactie…"
+      ></textarea>
+      <div class="gu-post__replyactions">
+        <button type="button" class="gu-btn gu-btn--ghost gu-post__reply-cancel"
+                data-target="reply-form-14">
+          Annuleren 
+        </button>
+        <button type="submit" class="gu-btn gu-btn--primary" disabled>
+          Posten <span class="gu-arrow"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</article>
+    </div>
+</div>
+<form class="gu-composer" id="composer" method="POST" action="/forum/7" enctype="multipart/form-data">
+  <input type="hidden" name="return_to" value="3">
+  <textarea
+    class="gu-composer__input"
+    name="body"
+    id="composerBody"
+    rows="3"
+    aria-label="Reageer"
+    placeholder="Schrijf je reactie. Wees concreet (een gedachte, een vraag, een tegenwerping)."
+  ></textarea>
+  <div class="gu-composer__actions">
+    <span class="gu-composer__hint"></span>
+    <button type="submit" class="gu-btn gu-btn--primary" id="composerSubmit" disabled>
+      Posten <span class="gu-arrow"></span>
+    </button>
+  </div>
+</form>
+      </section>
+      <section class="gu-cockpit__panel gu-rules" id="stemregels" data-panel="proposals">
+  <h2 class="gu-rules__h">
+    <button type="button" class="gu-rules__head" id="rulesTitle" aria-expanded="false" aria-controls="rulesBody" data-disclosure>
+      <span class="gu-cockpit__title">Stemregels</span>
+      <svg class="gu-rules__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+  </h2>
+  <div class="gu-rules__body" id="rulesBody" role="region" aria-labelledby="rulesTitle" hidden>
+    <p class="gu-cockpit__rulestext">Alleen over voorstellen met genoeg steun wordt gestemd. Aangenomen bij meer dan 50% voor van de geldige stemmen.</p>
+  </div>
 </section>
-<p style="margin:0;font-size:13px;color:#6c7683">Hieronder de bestaande cockpit (feiten, discussie, voorstellen), ongewijzigd.</p>
-</main>
+      <section class="gu-cockpit__panel gu-cockpit__proposals" id="panel-proposals" data-panel="proposals" role="tabpanel" aria-labelledby="proposalsTitle">
+        <div class="gu-cockpit__panelhead">
+          <h2 class="gu-cockpit__title" id="proposalsTitle">Voorstellen</h2>
+          <a href="/vraagstuk/3/voorstellen/nieuw" class="gu-iconbtn" title="Nieuw voorstel" aria-label="Nieuw voorstel"><span aria-hidden="true">+</span></a>
+          <button type="button" class="gu-iconbtn gu-cockpit__expand" data-expand="proposals" title="Vergroten" aria-label="Vergroten: Voorstellen" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+          <button type="button" class="gu-iconbtn gu-cockpit__shrink" data-collapse title="Verkleinen" aria-label="Verkleinen: Voorstellen"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg></button>
+        </div>
+        <div class="gu-cockpit__box gu-cockpit__compact">
+        <p class="gu-composer__hint">Nog geen voorstellen.</p>
+        </div>
+        <div class="gu-cockpit__box gu-cockpit__bigbox">
+<div class="gu-cockpit__big">
+  <div class="gu-bigp__list">
+    <p class="gu-composer__hint gu-bigp__empty">Nog geen voorstellen.</p>
+  </div>
+</div></div>
+      </section>
+      <div class="gu-cockpit__side">
+      </div>
+    </div>
+  </div>
+</div>
+        </main>
 </div>
 </body>
 </html>
