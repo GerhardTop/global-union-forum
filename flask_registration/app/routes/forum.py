@@ -1215,11 +1215,16 @@ def forum_stance(post_id):
 @forum_bp.route('/forum/<int:thread_id>/close', methods=['POST'])
 @login_required
 def forum_close(thread_id):
-    if not current_user.can_moderate():
+    from app import issues
+    from app.models import Issue
+    thread = Thread.query.get_or_404(thread_id)
+    issue = Issue.query.filter_by(thread_id=thread.id).first()
+    if not issues.can_moderate_content(current_user, issue):   # step 1q (F): also the organiser
         abort(403)
     _require_csrf()
-    thread = Thread.query.get_or_404(thread_id)
     thread.is_closed = True
+    if issue is not None:
+        issues.log_action(current_user, 'close_issue', 'issue', issue.id, issue.title)
     db.session.commit()
     return redirect(url_for('forum.forum_thread', thread_id=thread_id))
 
@@ -1227,11 +1232,16 @@ def forum_close(thread_id):
 @forum_bp.route('/forum/<int:thread_id>/reopen', methods=['POST'])
 @login_required
 def forum_reopen(thread_id):
-    if not current_user.can_moderate():
+    from app import issues
+    from app.models import Issue
+    thread = Thread.query.get_or_404(thread_id)
+    issue = Issue.query.filter_by(thread_id=thread.id).first()
+    if not issues.can_moderate_content(current_user, issue):   # step 1q (F): also the organiser
         abort(403)
     _require_csrf()
-    thread = Thread.query.get_or_404(thread_id)
     thread.is_closed = False
+    if issue is not None:
+        issues.log_action(current_user, 'reopen_issue', 'issue', issue.id, issue.title)
     db.session.commit()
     return redirect(url_for('forum.forum_thread', thread_id=thread_id))
 
@@ -1688,13 +1698,30 @@ def _conduct_back(post):
     return redirect(safe_next(request.form.get('next'), post_url(post)))
 
 
+def _post_issue(post):
+    from app.models import Issue
+    return Issue.query.filter_by(thread_id=post.thread_id).first() if post.thread_id else None
+
+
 def _moderator_for(post):
-    """Een moderator handelt niet op zijn eigen bijdrage."""
-    if not current_user.can_moderate():
+    """Een moderator handelt niet op zijn eigen bijdrage. Step 1q (F, K26): the
+    organiser of a non-public event moderates the content of its issues too.
+    Returns the issue of the post (or None)."""
+    from app import issues
+    issue = _post_issue(post)
+    if not issues.can_moderate_content(current_user, issue):
         abort(403)
     _require_csrf()
     if post.user_id == current_user.id:
         abort(403)
+    return issue
+
+
+def _log_conduct(action, post, issue):
+    """Step 1q (F): a conduct action on an issue in the log (ModerationAction)."""
+    if issue is not None:
+        from app import issues
+        issues.log_action(current_user, action, 'post', post.id, (post.body or '')[:300], issue_id=issue.id)
 
 
 def _moderator_note():
@@ -1707,11 +1734,12 @@ def conduct_move(post_id):
     """Moderator verplaatst een bijdrage naar de achtergrondpagina, met een
     regel en een uitleg (die staat openbaar op de achtergrondpagina)."""
     post = Post.query.get_or_404(post_id)
-    _moderator_for(post)
+    issue = _moderator_for(post)
     rule, note = request.form.get('rule'), _moderator_note()
     if rule not in ('respect', 'onderwerp') or not note or post.is_deleted_body:
         abort(400)
     conduct.move(post, rule, note, i18n.current(), actor=current_user)
+    _log_conduct('move_post', post, issue)
     db.session.commit()
     return _conduct_back(post)
 
@@ -1721,8 +1749,9 @@ def conduct_move(post_id):
 def conduct_hide(post_id):
     """Moderator verbergt spam of grof misbruik volledig."""
     post = Post.query.get_or_404(post_id)
-    _moderator_for(post)
+    issue = _moderator_for(post)
     conduct.hide(post, _moderator_note() or None, i18n.current(), actor=current_user)
+    _log_conduct('hide_post', post, issue)
     db.session.commit()
     return _conduct_back(post)
 
@@ -1732,11 +1761,12 @@ def conduct_hide(post_id):
 def conduct_restore(post_id):
     """Moderator plaatst een verplaatste of verborgen bijdrage terug."""
     post = Post.query.get_or_404(post_id)
-    _moderator_for(post)
+    issue = _moderator_for(post)
     case = post.conduct_case
     if case is None or not case.removes_from_thread:
         abort(400)
     conduct.restore(case, current_user, _moderator_note() or None)
+    _log_conduct('restore_post', post, issue)
     db.session.commit()
     return _conduct_back(post)
 
@@ -2060,6 +2090,11 @@ def fact_dispute_resolve(dispute_id):
         abort(403)
     if row.status == 'open':
         facts.resolve(row, current_user)
+        issue = _post_issue(row.fact)
+        if issue is not None:   # step 1q (F): in the log, also when the organiser handles it
+            from app import issues
+            issues.log_action(current_user, 'resolve_dispute', 'post', row.fact.id,
+                              row.fact.fact_title or (row.fact.body or '')[:300], issue_id=issue.id)
         db.session.commit()
     return redirect(safe_next(request.form.get('next'), url_for('admin.moderator_dashboard') + '#betwist'))
 

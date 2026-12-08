@@ -490,3 +490,58 @@ def test_no_dutch_on_the_pages_of_events_step_1g(app, db, make_user, monkeypatch
             if WORD.search(text):
                 found.setdefault(path, []).append(text)
     assert found == {}, found
+
+
+@pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
+def test_no_dutch_with_the_new_dots_and_an_ai_report(app, db, make_user, monkeypatch, lang):
+    """Step 1q: the blue dots (NEW_MARKERS on) on the event page, Denk mee and
+    the issue page, the dot after the menu item, the byline with the kind,
+    and a report by the AI on an issue in the moderator tab and on its review
+    page."""
+    from datetime import datetime, timedelta, timezone
+    from app import new_markers
+    from app.models import AppSetting, IssueReport
+    from tests.test_events_manage import _event, _issue_in
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    monkeypatch.setitem(app.config, 'NEW_MARKERS', True)
+    row = db.session.get(AppSetting, new_markers.SINCE_KEY)
+    old = row.value if row is not None else None
+    moment = int((datetime.utcnow() - timedelta(hours=1)).replace(tzinfo=timezone.utc).timestamp())
+    if row is None:
+        db.session.add(AppSetting(key=new_markers.SINCE_KEY, value=moment))
+    else:
+        row.value = moment
+    organiser, viewer, moderator = make_user(organise=True), make_user(), make_user('moderator')
+    event = _event(organiser)
+    client = _client(app, viewer, lang)
+    _req(client, 'GET', f'/{event.code}')
+    issue = _issue_in(event, organiser, f'Q{uuid.uuid4().hex[:6]}')
+    open_issue = _issue(db, organiser, f'Q{uuid.uuid4().hex[:6]}')
+    db.session.add(IssueReport(issue_id=open_issue.id, source='ai', rule='on_topic', reason=f'R{uuid.uuid4().hex[:6]}'))
+    db.session.commit()
+    new_markers.forget_since()
+    try:
+        content = _content(db)
+        found = {}
+        staff = _client(app, moderator, lang)
+        for who, path in ((client, f'/{event.code}'), (client, '/gesprekken'), (client, f'/vraagstuk/{issue.id}'),
+                          (staff, '/moderator'), (staff, f'/moderator/melding/vraagstuk/{open_issue.id}')):
+            resp = _req(who, 'GET', path)
+            assert resp.status_code == 200, (lang, path, resp.status_code)
+            body = resp.get_data(as_text=True)
+            if path in ('/gesprekken', f'/{event.code}'):
+                assert 'class="gu-newdot"' in body and 'gu-header__navdot' in body, path
+            for text in _interface_texts(body, content):
+                if WORD.search(text):
+                    found.setdefault(path, []).append(text)
+        assert found == {}, found
+    finally:
+        db.session.rollback()
+        IssueReport.query.filter_by(issue_id=open_issue.id).delete()
+        row = db.session.get(AppSetting, new_markers.SINCE_KEY)
+        if old is None and row is not None:
+            db.session.delete(row)
+        elif row is not None:
+            row.value = old
+        db.session.commit()
+        new_markers.forget_since()

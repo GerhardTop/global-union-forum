@@ -178,7 +178,8 @@
         <p class="gu-pv__hidden" role="status">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3l18 18M10.6 10.6a2.5 2.5 0 003.4 3.4M9.9 5.1A9.3 9.3 0 0112 5c6 0 10 7 10 7a15.8 15.8 0 01-3.1 3.6M6.1 6.1A15.6 15.6 0 002 12s4 7 10 7a9.2 9.2 0 003.9-.8"/></svg>
           <span>{{ _('This proposal is hidden. Only moderators can still see it.') }}</span>
-          <a href="{{ url_for('admin.issue_manage', issue_id=issue.id) }}#voorstel-{{ proposal.id }}">{{ _('Manage issue') }}</a>
+          {#- Step 1q (F): the organiser sees the hidden proposal, but has no manage screen (yet). #}
+          {% if current_user.can_moderate() %}<a href="{{ url_for('admin.issue_manage', issue_id=issue.id) }}#voorstel-{{ proposal.id }}">{{ _('Manage issue') }}</a>{% endif %}
         </p>
         {% endif %}
         {% if can_revise %}

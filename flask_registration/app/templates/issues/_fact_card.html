@@ -81,6 +81,9 @@
   {% if own_actions %}<span class="gu-fact__mine">{{ _('Your fact') }}</span>{% endif %}
 </div>
 <div class="gu-fact__main">
+  {#- Step 1q (D): a fact of someone else, made after your previous visit to the issue. -#}
+  {% from '_newdot.html' import newdot, newdot_sr with context %}
+  {%- set nd = new_item(fact.created_at, fact.user_id, new_previous | default(none)) %}{{ newdot(nd) }}{{ newdot_sr(nd) }}
   {#- Multilingual phase 2: title and text in the reader's language, with one label (_mt.html). -#}
   {% call mt_fact(fact) %}
     {% if fact.fact_source %}

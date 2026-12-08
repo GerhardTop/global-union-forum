@@ -8,7 +8,7 @@ het vraagstuk waar het bij hoort."""
 from datetime import datetime
 
 from app import db
-from app.models import (Issue, IssueProposal, Post, PostReport, ProposalReport)
+from app.models import (Issue, IssueProposal, IssueReport, Post, PostReport, ProposalReport)
 
 
 class Melding:
@@ -47,6 +47,15 @@ class Melding:
         return self.item.user_id if self.kind == 'post' else self.item.created_by_id
 
     @property
+    def by_ai(self):
+        """Step 1q (E): a report by the AI (a doubt about a conduct rule)."""
+        return bool(self.reports) and self.reports[0].source == 'ai'
+
+    @property
+    def rule(self):
+        return self.reports[0].rule if self.reports else None
+
+    @property
     def author_name(self):
         if self.kind == 'post':
             return self.item.public_author_name()
@@ -60,7 +69,8 @@ class Melding:
 
     @property
     def snippet(self):
-        text = self.item.shown_body if self.kind == 'post' else self.item.statement
+        text = {'post': lambda: self.item.shown_body, 'proposal': lambda: self.item.statement,
+                'issue': lambda: self.item.title}[self.kind]()
         text = (text or '').strip().replace('\n', ' ')
         return text if len(text) <= 120 else text[:117] + '...'
 
@@ -117,7 +127,8 @@ def _group(reports, item_by_id, issue_of, kind):
 
 
 def _item_id(report, kind):
-    return report.post_id if kind == 'post' else report.proposal_id
+    return {'post': lambda: report.post_id, 'proposal': lambda: report.proposal_id,
+            'issue': lambda: report.issue_id}[kind]()
 
 
 def _issue_for_thread(thread_id, cache):
@@ -130,7 +141,7 @@ def open_meldingen():
     """Alle open meldingen, gebundeld per item, nieuwste melding eerst."""
     post_reports = (PostReport.query.filter(PostReport.decision.is_(None))
                     .order_by(PostReport.created_at.desc()).all())
-    prop_reports = (ProposalReport.query.filter(ProposalReport.decision.is_(None))
+    prop_reports = (ProposalReport.query.filter(ProposalReport.decision.is_(None), _not_ai(ProposalReport))
                     .order_by(ProposalReport.created_at.desc()).all())
 
     thread_cache = {}
@@ -150,6 +161,28 @@ def open_meldingen():
 
     groups += _group(prop_reports, props, issue_of_prop, 'proposal')
     groups.sort(key=lambda m: m.newest_at or datetime.min, reverse=True)
+    return groups
+
+
+def _not_ai(model):
+    """Step 1q (E): the reports by participants (a report by the AI is in the tab "By the AI")."""
+    return db.or_(model.source.is_(None), model.source != 'ai')
+
+
+def open_ai_meldingen():
+    """Step 1q (E): the open reports by the AI on issues and proposals (a doubt
+    about a conduct rule), one per item, oldest first. Three queries."""
+    prop_reports = (ProposalReport.query.filter(ProposalReport.decision.is_(None), ProposalReport.source == 'ai')
+                    .order_by(ProposalReport.created_at.desc()).all())
+    issue_reports = (IssueReport.query.filter(IssueReport.decision.is_(None), IssueReport.source == 'ai')
+                     .order_by(IssueReport.created_at.desc()).all())
+    prop_ids = {r.proposal_id for r in prop_reports}
+    props = {p.id: p for p in IssueProposal.query.filter(IssueProposal.id.in_(prop_ids))} if prop_ids else {}
+    issue_ids = {r.issue_id for r in issue_reports} | {p.issue_id for p in props.values()}
+    issues_by_id = {i.id: i for i in Issue.query.filter(Issue.id.in_(issue_ids))} if issue_ids else {}
+    groups = _group(prop_reports, props, lambda p: issues_by_id.get(p.issue_id), 'proposal')
+    groups += _group(issue_reports, issues_by_id, lambda i: i, 'issue')
+    groups.sort(key=lambda m: m.oldest_at or datetime.min)
     return groups
 
 
@@ -184,6 +217,11 @@ def find(kind, item_id):
         if post is None:
             return None
         return Melding('post', post, Issue.query.filter_by(thread_id=post.thread_id).first(), rows)
+    if kind == 'issue':
+        rows = (IssueReport.query.filter(IssueReport.issue_id == item_id, IssueReport.decision.is_(None))
+                .order_by(IssueReport.created_at.desc()).all())
+        issue = db.session.get(Issue, item_id) if rows else None
+        return Melding('issue', issue, issue, rows) if issue is not None else None
     rows = (ProposalReport.query.filter(ProposalReport.proposal_id == item_id, ProposalReport.decision.is_(None))
             .order_by(ProposalReport.created_at.desc()).all())
     if not rows:

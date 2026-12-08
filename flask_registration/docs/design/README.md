@@ -40,6 +40,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Events: eventcode, jouw events met tijdzone-icoon, potlood en prullenbakje, niet meer meedoen (events, stap 1g, 1o3) | /events | docs/design/event-events.html |
 | Na afloop publiek maken (events, stap 1d en 1h) | /<code> (kaart voor de organisator) | docs/design/event-delen.html |
 | De toestand bij de gegevens, ook buiten events, en het tijdzone-icoon achter de tijd (stap 1o6) | /vraagstuk/<id>, /<code>, /forum/<id> | docs/design/toestand.html |
+| Nieuw: het blauwe puntje voor de titel in de lijsten en op de vraagstukpagina, het puntje achter het menu-item Event, en de soort en de datum klein achter de maker (stap 1q) | /<code>, /gesprekken, /vraagstuk/<id>, kop | docs/design/nieuw.html |
 
 Main.html toont nu ook de ingang naar het vraagstukbeheer: in de rechterkolom "Vraagstukken beheren" staat per vraagstuk een Beheer-link naar docs/design/beheer.html. Toegang.html is niet het rollenbeheer, maar de ingang van de verwijder-flow: het Beheer-menu op het vraagstuk (fasen beheren, archiveren, verwijderen). Gebruiker.html (gebruikersmoderatie: waarschuwingen, schorsingen, account verwijderen) is een geplande functie en nog niet gebouwd.
 

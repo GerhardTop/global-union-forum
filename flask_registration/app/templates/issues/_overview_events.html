@@ -9,6 +9,8 @@
   gone). Context: rows, which.
 #}
 {% from '_mt.html' import mt_inline with context %}
+{% from 'issues/_byline.html' import issue_byline with context %}
+{% from '_newdot.html' import newdot, newdot_sr with context %}
 
 {# TRANSLATORS: heading above the list of issues in "Have your say". #}
 <h2 class="gu-yourevents__head">{{ _('All issues') }}</h2>
@@ -28,9 +30,12 @@
   {% for issue, n_proposals, n_people in rows %}
   <li class="gu-threadlist__row">
     <div class="gu-threadlist__link gu-issuelist__card">
-      <span class="gu-threadlist__eyebrow">{% with in_link=true %}{% include 'issues/_kind.html' %}{% endwith %}</span>
-      <a class="gu-threadlist__title gu-issuelist__titlelink" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>
-      {% if issue.created_by %}<span class="gu-issuelist__by">{{ _('submitted by') }} {{ issue.created_by.public_name }}</span>{% endif %}
+      {#- Step 1q (D): the dot before the title, for an issue that is new or has new contributions. #}
+      {%- set nd = (new_states or {}).get(issue.id) %}
+      {% if nd %}<span>{{ newdot(nd) }}<a class="gu-threadlist__title gu-issuelist__titlelink" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ newdot_sr(nd) }}{{ mt_inline(issue, 'title') }}</a></span>
+      {%- else %}<a class="gu-threadlist__title gu-issuelist__titlelink" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>{% endif %}
+      {#- Step 1q (C): the kind and its date small after the maker, not in capitals above the title. #}
+      {{ issue_byline(issue) }}
       <span class="gu-threadlist__meta gu-issuelist__meta">
         <span class="gu-issuelist__phase{% if issue.is_closed %} is-closed{% endif %}">
           {%- if issue.is_closed -%}{{ _('Closed') }}{%- else -%}{{ phase_labels.get(issue.phase, issue.phase) }}{%- endif -%}

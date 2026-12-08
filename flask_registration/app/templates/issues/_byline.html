@@ -1,0 +1,31 @@
+{#
+  Step 1q (C, docs/design/nieuw.html C and D): the small line after the maker.
+  The kind and its date (issues/_kind.html) are no longer a line in capitals
+  above the title; they follow the maker in the same small grey line, and a
+  state (T13) follows them. One macro for every list and page.
+
+  by_line: the line itself; the maker (with "submitted by" in a list), then
+  what the caller gives, after " · ". Without a maker only the caller's part.
+  issue_byline: the line of an issue: the maker, the kind (not inside an event
+  that is not public: the link back names the event, T10) and a state.
+#}
+{% from 'events/_tz.html' import tz_after with context %}
+
+{% macro by_line(maker='', submitted=false, tag='span', cls='gu-issuelist__by') -%}
+{%- set rest = (caller() if caller is defined else '') | trim -%}
+{%- if maker or rest -%}
+<{{ tag }} class="{{ cls }}">
+  {%- if maker %}{% if submitted %}{{ _('submitted by') }} {% endif %}{{ maker }}{% endif -%}
+  {%- if maker and rest %} <span aria-hidden="true">·</span> {% endif -%}
+  {{ rest }}</{{ tag }}>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro issue_byline(issue, submitted=true, tag='span', cls='gu-issuelist__by', state=none, in_link=false) -%}
+{%- set maker = issue.created_by.public_name if issue.created_by else '' -%}
+{%- set show_kind = not event_inside(issue) -%}
+{%- call by_line(maker, submitted, tag, cls) -%}
+  {%- if show_kind -%}{% with issue=issue, in_link=in_link %}{% include 'issues/_kind.html' %}{% endwith %}{%- endif -%}
+  {%- if state -%}{% if show_kind %} <span aria-hidden="true">·</span> {% endif %}<span class="gu-cockpit__state">{{ state.text }}{% if state.zone %} {{ tz_after(state.zone) }}{% endif %}</span>{%- endif -%}
+{%- endcall -%}
+{%- endmacro %}

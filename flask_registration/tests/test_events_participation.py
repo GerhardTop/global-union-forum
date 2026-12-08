@@ -217,7 +217,7 @@ def test_anonymising_removes_the_participations(app, make_user, on):
 def test_the_privacy_statement_names_the_cookie_and_taking_part(app, on):
     page = _get(_client(app), '/privacy')[1]
     assert '<code>guf_events</code>' in page and 'dat je meedoet aan het event' in page
-    assert 'Volg dit event' not in page and '5 december 2026' in page
+    assert 'Volg dit event' not in page and '8 december 2026' in page
 
 
 # ── Read only before the first day (D-5) ─────────────────────────────────

@@ -53,6 +53,9 @@
       <div class="gu-post__avatar">{{ post.public_author_initial() }}</div>
       <div class="gu-post__authormeta">
         <div class="gu-post__name">
+          {#- Step 1q (D): a contribution of someone else, made after your previous visit to the issue. -#}
+          {% from '_newdot.html' import newdot, newdot_sr with context %}
+          {%- set nd = new_item(post.created_at, post.user_id, new_previous | default(none)) %}{{ newdot(nd) }}{{ newdot_sr(nd) }}
           {{ user_link(post.user_id, author_display) }}
           {% if author_linkedin %}
           <a href="{{ author_linkedin }}" target="_blank" rel="noopener noreferrer"

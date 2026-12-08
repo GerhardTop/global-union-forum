@@ -174,7 +174,11 @@
                                 'delete_chart': (i_bin, 'gu-mgmt__logico--del'),
                                 'share_event': (i_eye, 'gu-mgmt__logico--show'), 'unshare_event': (i_eyeoff, 'gu-mgmt__logico--hide'),
                                 'event_new_link': (i_eye, 'gu-mgmt__logico--show'),
-                                'event_next_phase': (i_eye, 'gu-mgmt__logico--show')} %}
+                                'event_next_phase': (i_eye, 'gu-mgmt__logico--show'),
+                                'archive_issue': (i_eyeoff, 'gu-mgmt__logico--hide'), 'unarchive_issue': (i_eye, 'gu-mgmt__logico--show'),
+                                'close_issue': (i_eyeoff, 'gu-mgmt__logico--hide'), 'reopen_issue': (i_eye, 'gu-mgmt__logico--show'),
+                                'move_post': (i_eyeoff, 'gu-mgmt__logico--hide'), 'hide_post': (i_eyeoff, 'gu-mgmt__logico--hide'),
+                                'restore_post': (i_eye, 'gu-mgmt__logico--show'), 'resolve_dispute': (i_eye, 'gu-mgmt__logico--show')} %}
             {% for a in log %}
             {% set actor = people.get(a.actor_id) %}
             {% set who = (_('You')) if a.actor_id == current_user.id else (actor.public_name if actor and not actor.is_deleted else (_('deleted account'))) %}
@@ -193,6 +197,23 @@
                 {% elif a.action == 'event_new_link' %}{% trans snap=quoted(snap) %}made a new link for the event {{ snap }}{% endtrans %}
                 {# TRANSLATORS: log of the issue management (events step 1j): all issues of the event "snap" went to the next phase. #}
                 {% elif a.action == 'event_next_phase' %}{% trans snap=quoted(snap) %}moved all issues of the event {{ snap }} to the next phase{% endtrans %}
+                {#- Step 1q (F, K26): the content actions on an issue, also by the organiser of its event. #}
+                {# TRANSLATORS: log of the issue management: someone archived the issue "snap". #}
+                {% elif a.action == 'archive_issue' %}{% trans snap=quoted(snap) %}archived the issue {{ snap }}{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone took the issue "snap" out of the archive. #}
+                {% elif a.action == 'unarchive_issue' %}{% trans snap=quoted(snap) %}took the issue {{ snap }} out of the archive{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone closed the issue "snap" for new contributions. #}
+                {% elif a.action == 'close_issue' %}{% trans snap=quoted(snap) %}closed the issue {{ snap }}{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone reopened the issue "snap". #}
+                {% elif a.action == 'reopen_issue' %}{% trans snap=quoted(snap) %}reopened the issue {{ snap }}{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone moved the contribution "snap" to the public background page. #}
+                {% elif a.action == 'move_post' %}{% trans snap=quoted(snap) %}moved {{ snap }} to the background{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone hid the contribution "snap" completely. #}
+                {% elif a.action == 'hide_post' %}{% trans snap=quoted(snap) %}hid the contribution {{ snap }}{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone put the contribution "snap" back in the conversation. #}
+                {% elif a.action == 'restore_post' %}{% trans snap=quoted(snap) %}put {{ snap }} back{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone handled the dispute about the fact "snap". #}
+                {% elif a.action == 'resolve_dispute' %}{% trans snap=quoted(snap) %}handled the dispute about {{ snap }}{% endtrans %}
                 {% else %}{% trans snap=quoted(snap) %}deleted the issue {{ snap }}{% endtrans %}{% endif %}
                 <span class="gu-mgmt__logtime">{{ ago(a.created_at) }}</span></div>
             </div>

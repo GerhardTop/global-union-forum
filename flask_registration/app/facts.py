@@ -90,8 +90,15 @@ def dispute(fact, user, reason, note=None, lang=None):
 
 def can_resolve(row, user):
     """Een moderator, niet bij een feit van zichzelf (zoals bij de handhaving)."""
-    return (getattr(user, 'is_authenticated', False) and user.can_moderate()
-            and row.fact is not None and row.fact.user_id != user.id)
+    if row.fact is None or not getattr(user, 'is_authenticated', False) or row.fact.user_id == user.id:
+        return False
+    if user.can_moderate():
+        return True
+    # Step 1q (F, K26): the organiser of a non-public event handles disputes in its issues.
+    from app import issues
+    from app.models import Issue
+    issue = Issue.query.filter_by(thread_id=row.fact.thread_id).first() if row.fact.thread_id else None
+    return issues.can_moderate_content(user, issue)
 
 
 def resolve(row, user, now=None):

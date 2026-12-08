@@ -132,6 +132,8 @@ def set_phase(issue, phase, start):
     old = issue.phase
     issue.phase = phase
     issue.phase_started_at = start
+    from app import new_markers
+    new_markers.touch(issue, start)   # step 1q (D): a next phase is news for the others
     issue.phase_deadline = _deadline(issue, phase, start)
     if phase == 'stemmen' and issue.phase_deadline is not None:
         issue.voting_deadline = issue.phase_deadline.date()
@@ -227,7 +229,12 @@ def advance_due(now=None):
 # ── Handmatig: doorzetten, vervolgtekst, opnieuw openstellen ─────────────
 
 def _is_host(issue, user):
-    return getattr(user, 'is_authenticated', False) and (issue.created_by_id == user.id or user.can_moderate())
+    if not getattr(user, 'is_authenticated', False):
+        return False
+    if issue.created_by_id == user.id or user.can_moderate():
+        return True
+    from app import events   # step 1q (F, K26): the organiser of a non-public event
+    return events.organiser_moderates(user, issue)
 
 
 def is_initiator(issue, user):

@@ -76,9 +76,9 @@
            staat al op /manifest en zou hier dubbelop zijn. #}
         {% set is_exception = c.remark %}
         {% set name = c.name %}
-        {% set di_str = '%.2f'|format(c.di) if c.di is not none else '-' %}
-        {% set cpi_str = c.cpi if c.cpi is not none else '-' %}
-        {% set hri_str = '%.3f'|format(c.hri) if c.hri is not none else '-' %}
+        {% set di_str = c.di|decimal(2) %}
+        {% set cpi_str = c.cpi|decimal %}
+        {% set hri_str = c.hri|decimal(3) %}
         <tr>
           <td class="gu-landen-table__country" data-sort-cell="land" data-sort-value="{{ name }}">
             {% if is_exception %}<span class="gu-landen-exception-name">{{ name }}</span>{% else %}{{ name }}{% endif %}
@@ -103,9 +103,9 @@
     {% for c in countries %}
     {% set is_exception = c.remark %}
     {% set name = c.name %}
-    {% set di_str = '%.2f'|format(c.di) if c.di is not none else '-' %}
-    {% set cpi_str = c.cpi if c.cpi is not none else '-' %}
-    {% set hri_str = '%.3f'|format(c.hri) if c.hri is not none else '-' %}
+    {% set di_str = c.di|decimal(2) %}
+    {% set cpi_str = c.cpi|decimal %}
+    {% set hri_str = c.hri|decimal(3) %}
     <details class="gu-landen-card">
       <summary class="gu-landen-card__summary">
         <span class="gu-landen-card__name">

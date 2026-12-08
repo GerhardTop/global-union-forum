@@ -128,7 +128,10 @@ def test_the_css_of_events_step_1h_is_logical():
                      '.gu-eventpage__where', '.gu-eventpage__newissue', '.gu-eventpage__empty',
                      # Step M1: the bell and the page Notifications.
                      '.gu-header__bell', '.gu-header__badge', '.gu-inbox', '.gu-inbox__head', '.gu-inbox__actions',
-                     '.gu-inbox__item', '.gu-inbox__dot', '.gu-inbox__link', '.gu-inbox__empty'):
+                     '.gu-inbox__item', '.gu-inbox__link', '.gu-inbox__empty',
+                     # Step 1q: the dot before what is new (also on /meldingen), the dot after the menu
+                     # item, the kind after the maker, the level badge in the country table.
+                     '.gu-newdot', '.gu-header__navdot', '.gu-issuelist__by', '.gu-landen-table .gu-level-badge'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

@@ -500,9 +500,7 @@ select[size="0"]:not([multiple]) {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: box-shadow 220ms, transform 220ms;
 }
-.gu-card:hover { box-shadow: var(--gu-shadow-md); transform: translateY(-2px); }
 
 /* Principle grid: four cards */
 .gu-principle-grid {
@@ -1777,7 +1775,7 @@ select[size="0"]:not([multiple]) {
 .gu-proposal-status--gesloten { color: var(--gu-fg-3); }
 .gu-proposal-status--aangenomen { background: #e3f3ea; color: #11633d; }
 .gu-proposal-status--verworpen { background: #fde7e7; color: #b42318; }
-.gu-threadlist__eyebrow .gu-proposal-status { margin-inline-start: 6px; font-size: 0.75rem; padding: 2px 8px; }
+.gu-issuelist__by .gu-proposal-status { margin-inline-start: 6px; font-size: 0.75rem; padding: 2px 8px; }
 .gu-proposal-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .gu-proposal-steps__step { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 8px; border-top: 3px solid var(--gu-border); background: var(--gu-bg-soft); }
 .gu-proposal-steps__step.is-done { border-top-color: var(--gu-globe-deep); }
@@ -2027,6 +2025,9 @@ select[size="0"]:not([multiple]) {
   white-space: nowrap;
   text-align: center;
 }
+/* Step 1q: in the table the badge never grows wider than its cell (a column of
+   17%); a long label (es, fr) wraps to two lines. The legend keeps 130px. */
+.gu-landen-table .gu-level-badge { min-width: 0; max-width: 100%; box-sizing: border-box; white-space: normal; }
 .gu-level-badge--meets        { background: var(--gu-success); color: #fff; }
 .gu-level-badge--above        { background: var(--gu-action);  color: #fff; }
 .gu-level-badge--below        { background: var(--gu-bg-soft); color: var(--gu-fg-2); }
@@ -2874,16 +2875,6 @@ select[size="0"]:not([multiple]) {
   transition: background 0.1s;
 }
 .gu-threadlist__link:hover { background: var(--gu-bg-soft); }
-.gu-threadlist__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gu-fg-3);
-}
 .gu-threadlist__title {
   font-size: 1.0625rem;
   font-weight: 600;
@@ -4070,6 +4061,8 @@ select[size="0"]:not([multiple]) {
 /* ── Overzicht Denk mee: vraagstukken als witte kaarten ───────────────── */
 .gu-forum--soft .gu-issuelist { display: flex; flex-direction: column; gap: 12px; border-top: 0; margin-top: 0; }
 .gu-issuelist__by { font-size: 0.8125rem; color: var(--gu-fg-3); margin-top: 2px; }
+/* Step 1q (C): the event's name in the line after the maker is a link in running text: the colour of the line, underlined. */
+.gu-issuelist__by .gu-issue-kind__event, .gu-cockpit__by .gu-issue-kind__event { color: inherit; text-decoration-line: underline; }
 .gu-forum--soft .gu-issuelist .gu-threadlist__row { border-bottom: 0; }
 .gu-forum--soft .gu-issuelist .gu-threadlist__link {
   background: var(--gu-paper); border: 1px solid var(--gu-border);
@@ -4487,8 +4480,9 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-inbox__list { list-style: none; margin: 20px 0 0; padding: 0; border: 1px solid var(--gu-border); border-radius: 12px; overflow: hidden; background: var(--gu-bg, #fff); }
 .gu-inbox__item { display: flex; align-items: flex-start; gap: 10px; padding-block: 12px; padding-inline: 16px; border-block-start: 1px solid var(--gu-border); }
 .gu-inbox__item:first-child { border-block-start: 0; }
-.gu-inbox__dot { flex: none; inline-size: 8px; block-size: 8px; margin-block-start: 7px; border-radius: 50%; background: transparent; }
-.gu-inbox__item--unread .gu-inbox__dot { background: var(--gu-action); }
+/* The dot of an unread notification is the dot before what is new (.gu-newdot); a read one keeps its place. */
+.gu-inbox__item .gu-newdot { margin-block-start: 7px; margin-inline-end: 0; inset-block-start: 0; }
+.gu-inbox__item:not(.gu-inbox__item--unread) .gu-newdot { background: transparent; }
 .gu-inbox__link { flex: 1; min-inline-size: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; color: var(--gu-fg-1); text-decoration: none; }
 .gu-inbox__link:hover .gu-inbox__text { text-decoration: underline; }
 .gu-inbox__item--unread .gu-inbox__text { font-weight: 600; }
@@ -5096,8 +5090,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-eventcode__input { text-transform: uppercase; letter-spacing: .04em; }
 .gu-eventcode__input::placeholder { text-transform: none; letter-spacing: 0; }
 
-.gu-cockpit__eventlabel a { color: var(--gu-link); text-decoration: none; }
-.gu-cockpit__eventlabel a:hover { text-decoration: underline; }
 
 
 /* Events step 1g: the page Events (/e) with the code, Your events and the
@@ -5194,3 +5186,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .gu-errorpage .gu-lead { margin-block-end: 40px; }
 .gu-lead--narrow { max-inline-size: 64ch; }
 .gu-modal--narrow { max-inline-size: 480px; text-align: start; }
+
+/* Step 1q (D, docs/design/nieuw.html): the blue dot before what is new (no text; the tooltip and a
+   screen reader text say "New" or "New contributions"), and the dot after the menu item Event or
+   Events. The same round as an unread notification on /meldingen. */
+.gu-newdot { display: inline-block; flex: none; inline-size: 8px; block-size: 8px; margin-inline-end: 8px;
+  border-radius: 50%; background: var(--gu-action); vertical-align: middle; position: relative; inset-block-start: -1px; cursor: default; }
+.gu-header__navdot { display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 6px;
+  border-radius: 50%; background: var(--gu-action); vertical-align: middle; position: relative; inset-block-start: -1px; }
+.gu-post__name .gu-newdot { margin-inline-end: 2px; inset-block-start: 0; }
+.gu-fact__main > .gu-newdot { float: inline-start; margin-block-start: 0.5em; }

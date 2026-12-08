@@ -699,7 +699,35 @@ class ProposalReport(db.Model):
     decided_by_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
     decided_at    = db.Column(db.DateTime, nullable=True)
 
+    # Step 1q (E): a report by the AI (source 'ai', no reporter) on a doubt
+    # about the conduct rules, with the rule ('respect' or 'onderwerp').
+    source        = db.Column(db.String(10), nullable=True)
+    rule          = db.Column(db.String(20), nullable=True)
+
     proposal   = db.relationship('IssueProposal', foreign_keys=[proposal_id])
+    reporter   = db.relationship('User', foreign_keys=[reporter_id])
+    decided_by = db.relationship('User', foreign_keys=[decided_by_id])
+
+
+class IssueReport(db.Model):
+    """Step 1q (E): a report of an issue for a moderator, the same as
+    ProposalReport. For now only the AI reports an issue (source 'ai', a doubt
+    about a conduct rule, with the rule and the explanation as the reason)."""
+    __tablename__ = "issue_reports"
+
+    id            = db.Column(db.Integer, primary_key=True)
+    issue_id      = db.Column(db.Integer, db.ForeignKey('issues.id'), nullable=False, index=True)
+    reporter_id   = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    reason        = db.Column(db.String(1000), nullable=False)
+    source        = db.Column(db.String(10), nullable=True)
+    rule          = db.Column(db.String(20), nullable=True)
+    created_at    = db.Column(db.DateTime, default=datetime.utcnow)
+    decision      = db.Column(db.String(12), nullable=True)
+    decision_note = db.Column(db.String(400), nullable=True)
+    decided_by_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    decided_at    = db.Column(db.DateTime, nullable=True)
+
+    issue      = db.relationship('Issue', foreign_keys=[issue_id])
     reporter   = db.relationship('User', foreign_keys=[reporter_id])
     decided_by = db.relationship('User', foreign_keys=[decided_by_id])
 
@@ -965,6 +993,9 @@ class Issue(db.Model):
     # (none for an issue for everyone) and its place in the event's list.
     event_id               = db.Column(db.Integer, db.ForeignKey('events.id'), nullable=True, index=True)
     event_position         = db.Column(db.Integer, nullable=True)
+    # Step 1q (D): the last new proposal, fact or contribution, or the last phase change
+    # (app/new_markers.py), so a list knows "new contributions" in a fixed number of queries.
+    last_activity_at       = db.Column(db.DateTime, nullable=True)
     # Archived (Toegang.dc.html, delete flow step 1): hidden from the public
     # listings, still reachable by its URL; archiving also closes the issue.
     archived_at            = db.Column(db.DateTime, nullable=True)
@@ -1258,7 +1289,10 @@ MODERATION_ACTIONS = ('hide', 'unhide', 'delete_proposal', 'delete_issue', 'dele
                       # Events step 1m (K21): an event deleted with its issues (target_type 'event').
                       'delete_event',
                       # Events step 1g (K14): the right to organise events (target_type 'user').
-                      'grant_organise', 'revoke_organise', 'allow_request', 'reject_request')
+                      'grant_organise', 'revoke_organise', 'allow_request', 'reject_request',
+                      # Step 1q (F, K26): content actions on an issue (also by the organiser of its event).
+                      'archive_issue', 'unarchive_issue', 'reopen_issue', 'close_issue',
+                      'move_post', 'hide_post', 'restore_post', 'resolve_dispute')
 
 
 class ModerationAction(db.Model):
@@ -1292,6 +1326,19 @@ class IssueProposalRead(db.Model):
     last_seen_at      = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
 
     __table_args__ = (db.UniqueConstraint('user_id', 'issue_proposal_id', name='uq_issue_proposal_read'),)
+
+
+class IssueRead(db.Model):
+    """Step 1q (D): when a user last opened an issue (UTC), as issue_proposal_reads
+    for proposals. For the blue dot before what is new (app/new_markers.py)."""
+    __tablename__ = "issue_reads"
+
+    id           = db.Column(db.Integer, primary_key=True)
+    user_id      = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False, index=True)
+    issue_id     = db.Column(db.Integer, db.ForeignKey('issues.id'), nullable=False, index=True)
+    last_seen_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    __table_args__ = (db.UniqueConstraint('user_id', 'issue_id', name='uq_issue_read'),)
 
 
 class IssueProposalSupport(db.Model):

@@ -32,7 +32,7 @@
   <ul class="gu-inbox__list" id="meldingenLijst">
     {% for item in notification_items %}
     <li class="gu-inbox__item{% if item.unread %} gu-inbox__item--unread{% endif %}" data-category="{{ item.category }}"{% if item.unread %} data-unread{% endif %}>
-      <span class="gu-inbox__dot" aria-hidden="true"></span>
+      <span class="gu-newdot" aria-hidden="true"></span>
       <a class="gu-inbox__link" href="{{ item.url }}">
         <span class="gu-inbox__text">{% if item.unread %}<span class="gu-sr-only">{{ _('New:') }} </span>{% endif %}{{ item.text }}</span>
         <span class="gu-inbox__when">{{ item.when }}</span>

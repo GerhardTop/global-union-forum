@@ -201,6 +201,9 @@ def _migrate_columns():
     from app import issue_lifecycle
     issue_lifecycle.migrate_summary_phase()
     issue_lifecycle.migrate_followup_log()
+    # Step 1q (D): issues.last_activity_at from the latest existing moment (idempotent).
+    from app import new_markers
+    new_markers.backfill_activity()
 
 
 def _migrate_roles(existing):
@@ -405,7 +408,9 @@ _POLISH_COLUMNS = {
                # (added by hand); this is a no-op there, but covers other DBs.
                ('archived_at', 'TIMESTAMP NULL'),
                # Events step 1b (the tables events and event_days come from db.create_all()).
-               ('event_id', 'INTEGER NULL REFERENCES events(id)'), ('event_position', 'INTEGER NULL')),
+               ('event_id', 'INTEGER NULL REFERENCES events(id)'), ('event_position', 'INTEGER NULL'),
+               # Step 1q (D): the last activity (filled by new_markers.backfill_activity).
+               ('last_activity_at', 'TIMESTAMP NULL')),
     # Delete rights step 1: a proposal can be soft-hidden (the table
     # moderation_actions comes from db.create_all()).
     'issue_proposals': (('hidden_at', 'TIMESTAMP NULL'),
@@ -422,6 +427,9 @@ _POLISH_COLUMNS = {
     'chart_snapshots': (('labels', 'TEXT NULL'),),
     # Background figures step 1g: a link laid by the AI (not "no person").
     'issue_proposal_facts': (('by_ai', 'BOOLEAN NOT NULL DEFAULT FALSE'),),
+    # Step 1q (E): a report by the AI on a proposal, with the rule (the table
+    # issue_reports comes from db.create_all()).
+    'proposal_reports': (('source', 'VARCHAR(10) NULL'), ('rule', 'VARCHAR(20) NULL')),
 }
 
 
@@ -1020,6 +1028,16 @@ def create_app():
     from app.utils import linkify
     app.jinja_env.filters['linkify'] = linkify
 
+    def decimal_filter(value, digits=0):
+        """Step 1q: a number in the reader's language with a fixed number of
+        decimals (Babel), as on the country overview (2.50 is 2,50 in nl)."""
+        if value is None:
+            return '-'
+        from babel.numbers import format_decimal
+        pattern = '#,##0' + ('.' + '0' * digits if digits else '')
+        return format_decimal(value, format=pattern, locale=str(i18n.current()))
+    app.jinja_env.filters['decimal'] = decimal_filter
+
     def unread_notifications():
         """Step M1: the number on the bell in the header (notifications.unread_total:
         one COUNT per request, an unread summary counts as one)."""
@@ -1035,6 +1053,18 @@ def create_app():
     app.jinja_env.globals['quoted'] = _quoted
     from app.models import deleted_label
     app.jinja_env.globals['deleted_label'] = deleted_label
+    # Step 1q (D): the blue dot before what is new (behind NEW_MARKERS).
+    from app import new_markers as _nm
+    from flask_login import current_user as _cu
+    app.jinja_env.globals['new_item'] = lambda created_at, author_id, previous: (
+        'new' if _nm.is_new_item(created_at, author_id, previous, _cu) else '')
+    app.jinja_env.globals['new_menu_dot'] = lambda: _nm.menu_dot(_cu)
+
+    @app.before_request
+    def _new_markers_since():
+        """Step 1q (D): keep the first moment the switch was on, once."""
+        if _nm.enabled() and not _nm.since_known():
+            _nm.ensure_since()
 
     from app import events as _events
 

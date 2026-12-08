@@ -171,7 +171,9 @@ def test_a_plain_issue_is_unchanged(app, db, make_user, on):
     issue = _issue(db, user, title=f'Gewoon {_uid()}')
     page = _get(_client(app, user), f'/vraagstuk/{issue.id}')[1]
     by = page.split('class="gu-cockpit__by"')[1].split('</p>')[0]
-    assert by == f'>{user.public_name}' and 'gu-cockpit__state' not in page
+    # Step 1q (C): the kind after the maker; no state.
+    assert by.startswith(f'>{user.public_name} <span aria-hidden="true">·</span> <span class="gu-issue-kind gu-issue-kind--online">')
+    assert 'gu-cockpit__state' not in page
 
 
 # ── 5. One kind of quotes ────────────────────────────────────────────────

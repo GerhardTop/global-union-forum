@@ -121,7 +121,7 @@ def test_the_empty_list_the_same_for_everyone(app, make_user, on):
     event = _event(organiser)
     for user in (organiser, member, None):
         page = _get(_client(app, user), f'/{event.code}')
-        assert '<span class="gu-eventpage__count">0</span>' in page
+        assert '<span class="gu-eventpage__count" id="eventIssueCount">0</span>' in page
         assert '<p class="gu-threadlist__empty gu-eventpage__empty">Nog geen vraagstukken.</p>' in page
         assert 'Voeg het eerste vraagstuk toe' not in page and 'De organisator voegt' not in page
         assert 'Volg dit event' not in page and 'class="gu-eventbar"' not in page and 'Je bent bij:' not in page

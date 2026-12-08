@@ -17,6 +17,7 @@
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt, mt_inline with context %}
 {% from 'events/_tz.html' import tz_icon, tz_after with context %}
+{% from '_newdot.html' import newdot, newdot_sr with context %}
 {% if has_discussion %}<template id="gu-quality-mark-template">{% include 'forum/_quality_mark.html' %}</template>{% endif %}
 <div class="gu-forum gu-cockpit{% if big.expanded %} gu-cockpit--expanded{% endif %}" lang="{{ lang }}" id="cockpit"{% if big.expanded %} data-expanded="{{ big.expanded }}"{% endif %}>
   <div class="gu-cockpit__inner">
@@ -26,9 +27,6 @@
     {% from '_back.html' import back, back_issue, back_event with context %}
     <header class="gu-cockpit__head">
       {% if big.expanded %}{{ back_issue(issue) }}{% elif events_on and event_inside(issue) %}{{ back_event(issue.event) }}{% else %}{{ back(_('Have your say'), url_for('issues.index')) }}{% endif %}
-      {% if events_on and issue.event and not event_inside(issue) %}
-      {# Events step 1e: the label with the event's name as a link, for an issue of a public event; step 1o3 (T10): not inside an event that is not public (the link back names it). #}
-      <p class="gu-eyebrow gu-cockpit__eventlabel">{% include 'issues/_kind.html' %}</p>{% endif %}
       <div class="gu-cockpit__titlerow">
         {#- Step 1o6 (T13): "Closed" after the maker, not next to the title. #}
         {{ mt(issue, 'title', 'h1', 'gu-forum__title') }}
@@ -47,8 +45,10 @@
       </div>
       {#- Steps 1o5 and 1o6 (T13, T12): the state small after the maker (archived, closed, the event, or
           "Open from ..." before the start), a clock time with the time zone icon; no box, no bar. #}
-      {% set state = cockpit_state %}
-      {% if issue.created_by or state %}<p class="gu-cockpit__by">{% if issue.created_by %}{{ issue.created_by.public_name }}{% endif %}{% if issue.created_by and state %} <span aria-hidden="true">·</span> {% endif %}{% if state %}<span class="gu-cockpit__state">{{ state.text }}{% if state.zone %} {{ tz_after(state.zone) }}{% endif %}</span>{% endif %}</p>{% endif %}
+      {#- Step 1q (C): the kind and its date after the maker, before the state; not inside an event that
+          is not public (T10). #}
+      {% from 'issues/_byline.html' import issue_byline with context %}
+      {{ issue_byline(issue, submitted=false, tag='p', cls='gu-cockpit__by', state=cockpit_state) }}
       {# P7: alleen een klein pijltje vóór de tekst om in en uit te klappen (zonder JavaScript staat alles open). #}
       <div class="gu-cockpit__about" id="toelichting" data-issue="{{ issue.id }}">
         <button type="button" class="gu-disclosure gu-cockpit__abouttoggle" aria-expanded="true" aria-controls="aboutBody"
@@ -159,7 +159,10 @@
         <ul class="gu-cockpit__proposallist" data-more-list data-step="{{ proposals_shown }}">
           {% for proposal, count in proposal_rows %}
           <li class="gu-cockpit__proposal{% if loop.index > proposals_shown %} gu-cockpit__extra{% endif %}">
-            <a href="{{ url_for('issues.proposal', issue_id=issue.id, proposal_id=proposal.id) }}">{{ mt_inline(proposal, 'statement') }}</a>
+            {#- Step 1q (D): a proposal of someone else, made after your previous visit. #}
+            {%- set nd = new_item(proposal.created_at, proposal.created_by_id, new_previous) %}
+            {% if nd %}<span>{{ newdot(nd) }}<a href="{{ url_for('issues.proposal', issue_id=issue.id, proposal_id=proposal.id) }}">{{ newdot_sr(nd) }}{{ mt_inline(proposal, 'statement') }}</a></span>
+            {%- else %}<a href="{{ url_for('issues.proposal', issue_id=issue.id, proposal_id=proposal.id) }}">{{ mt_inline(proposal, 'statement') }}</a>{% endif %}
             <span class="gu-reportrow">
               {% include 'issues/_ip_status.html' %}
               {% with n=reaction_counts.get(proposal.id, 0), active=new_discussion.get(proposal.id, False) %}{% include 'issues/_reaction_count.html' %}{% endwith %}

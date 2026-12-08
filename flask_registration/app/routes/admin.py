@@ -164,6 +164,8 @@ def moderator_dashboard():
     from app.models import Issue
     meldingen = reports.open_meldingen()
     open_meldingen_all = list(meldingen)
+    # Step 1q (E): the doubts of the AI about an issue or a proposal (tab "By the AI").
+    ai_meldingen = reports.open_ai_meldingen()
     handled_total, handled_mine = reports.handled_counts(current_user)
     from app import issues as issues_mod
     manage_issues, manage_more = issues_mod.manageable_issues(current_user)
@@ -182,7 +184,7 @@ def moderator_dashboard():
         stroom = 'alle'
     stream_counts = {
         'meldingen': len(meldingen) + len(open_reports) + len(fact_disputes),
-        'ai': len(doubt_cases) + len(ai_removed),
+        'ai': len(doubt_cases) + len(ai_removed) + len(ai_meldingen),
         'bezwaren': len(open_conduct_objections),
         'zonder': len(unjudged_posts),
     }
@@ -224,6 +226,9 @@ def moderator_dashboard():
         open_conduct_objections, lambda o: o.case.post, lambda o: o.created_at)
     doubt_cases, section_total['twijfel'] = arrange(
         doubt_cases, lambda c: c.post, lambda c: c.created_at)
+    ai_meldingen, ai_total = arrange(ai_meldingen, lambda m: None, lambda m: m.oldest_at,
+                                     issue_of=lambda m: m.issue)
+    section_total['twijfel'] += ai_total
     ai_removed, section_total['ai-verwijderd'] = arrange(
         ai_removed, lambda c: c.post, lambda c: c.created_at)
     unjudged_posts, section_total['zonder'] = arrange(
@@ -269,7 +274,7 @@ def moderator_dashboard():
         can_manage=can_manage,
         open_reports=open_reports,
         unjudged_posts=unjudged_posts,
-        doubt_cases=doubt_cases,
+        doubt_cases=doubt_cases, ai_meldingen=ai_meldingen,
         ai_removed=ai_removed,
         open_conduct_objections=open_conduct_objections,
         fact_disputes=fact_disputes,
@@ -520,6 +525,8 @@ def melding_beoordelen(kind, item_id):
         kind = 'post'
     elif kind in ('voorstel', 'proposal'):
         kind = 'proposal'
+    elif kind in ('vraagstuk', 'issue'):
+        kind = 'issue'   # step 1q (E): a doubt of the AI about an issue
     else:
         abort(404)
     melding = reports.find(kind, item_id)
@@ -531,7 +538,7 @@ def melding_beoordelen(kind, item_id):
         _require_csrf()
         if kind == 'post' and melding.item.user_id == current_user.id:
             abort(403)
-        if kind == 'proposal' and melding.item.created_by_id == current_user.id:
+        if kind in ('proposal', 'issue') and melding.item.created_by_id == current_user.id:
             abort(403)
         action = request.form.get('action')
         note = (request.form.get('note') or '').strip()
@@ -556,6 +563,8 @@ def melding_beoordelen(kind, item_id):
     if melding.kind == 'post':
         from app.routes.forum import post_url
         context_url = post_url(melding.item)
+    elif melding.kind == 'issue':
+        context_url = url_for('issues.show', issue_id=melding.item.id)
     elif melding.issue is not None:
         context_url = url_for('issues.proposal', issue_id=melding.issue.id, proposal_id=melding.item.id)
     else:

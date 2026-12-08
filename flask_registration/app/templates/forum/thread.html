@@ -27,17 +27,18 @@
     {# Thread header #}
     <header class="gu-forum__threadhead">
       {% set tp, ta, ts = thread.title(lang) %}
-        {#- Step 1o4 (T10): no eyebrow when it only repeats the link back ("Issue" under the issue, "Forum ·
-            conversation" under The conversation); it stays when it says something else (a proposal, a theme). #}
+        {#- Step 1o4 (T10): no kind when it only repeats the link back ("Issue" under the issue, "Forum ·
+            conversation" under The conversation); it stays when it says something else (a proposal, a theme).
+            Step 1q (C): small in the line under the title, not in capitals above it. #}
         {%- set eyebrow = thread.eyebrow_in(lang) %}
-        {%- if eyebrow and eyebrow not in (_('Issue'), _('Forum · conversation')) %}
-        <p class="gu-eyebrow">{{ eyebrow }}</p>
-        {%- endif %}
+        {%- set eyebrow = eyebrow if eyebrow and eyebrow not in (_('Issue'), _('Forum · conversation')) else '' %}
         <h1 class="gu-forum__title">
           {{ tp }}{% if ta %} <em>{{ ta }}</em>{% endif %}{{ ts }}
         </h1>
 
       <div class="gu-forum__threadmeta">
+        {% if eyebrow %}<span>{{ eyebrow }}</span>
+        <span aria-hidden="true">·</span>{% endif %}
         <span>{{ ngettext('%(num)d reply', '%(num)d replies', posts | length) }}</span>
         {% if posts %}
           <span aria-hidden="true">·</span>

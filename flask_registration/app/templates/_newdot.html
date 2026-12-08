@@ -1,0 +1,20 @@
+{#
+  Step 1q (D, docs/design/nieuw.html): the blue dot before what is new, behind
+  NEW_MARKERS. The dot has no text (aria-hidden; "New" or "New contributions"
+  with the mouse on it); a screen reader hears the same word before the title,
+  through newdot_sr inside the link. kind: 'new' or 'contrib' (new_markers.NEW,
+  new_markers.CONTRIBUTIONS); nothing for any other value.
+#}
+{% macro _title(kind) -%}
+{#- TRANSLATORS: state of an issue, fact, contribution or proposal you have not seen yet (tooltip of a blue dot). -#}
+{%- if kind == 'contrib' -%}{# TRANSLATORS: tooltip of a blue dot before an issue: since your last visit something came in. #}{{ _('New contributions') }}{%- else -%}{{ pgettext('state', 'New') }}{%- endif -%}
+{%- endmacro %}
+
+{% macro newdot(kind) -%}
+{%- if kind in ('new', 'contrib') -%}<span class="gu-newdot" title="{{ _title(kind) }}" aria-hidden="true"></span>{%- endif -%}
+{%- endmacro %}
+
+{% macro newdot_sr(kind) -%}
+{%- if kind == 'contrib' -%}<span class="gu-sr-only">{{ _('New contributions') }}: </span>
+{%- elif kind == 'new' -%}<span class="gu-sr-only">{{ _('New:') }} </span>{%- endif -%}
+{%- endmacro %}

@@ -338,3 +338,44 @@ def test_queries_after_voting_do_not_grow(app, db, make_user, who):
     for page in ('issue', 'issue enlarged', 'proposal', 'proposal without votes'):
         assert counts[(2, page)] == counts[(6, page)], (page, counts)
         assert counts[(2, page)] == AFTER_VOTING_EXPECTED[who][page], (page, counts)
+
+
+# Step 1q (D): with NEW_MARKERS on, the pages of a member do a fixed number of
+# queries more, however many proposals: the issue page reads and keeps the
+# visit (issue_reads) and the moment the switch went on; the dots of the
+# proposals and contributions are worked out from rows already loaded.
+NEW_MARKERS_QUERIES = {}   # filled below, for the report
+NEW_MARKERS_EXTRA = {'issue': 3, 'issue enlarged': 3, 'proposal': 0}
+
+
+def test_queries_with_new_markers(app, db, make_user, monkeypatch):
+    from app import new_markers
+    from app.models import User
+    counts, made = {}, []
+    try:
+        for n in (1, 5):
+            issue, proposals, member = _world(db, make_user, n)
+            made.append(issue.id)
+            member_id, pages = member.id, PAGES(issue, proposals)
+            for switch in (False, True):
+                monkeypatch.setitem(app.config, 'NEW_MARKERS', switch)
+                new_markers.forget_since()
+                for page, path in pages:
+                    client = _client(app, db.session.get(User, member_id), 'nl')
+                    _req(client, 'GET', path)
+                    db.session.commit()
+                    db.session.expunge_all()
+                    with _count_queries() as queries:
+                        resp = _req(client, 'GET', path)
+                    assert resp.status_code == 200
+                    counts[(n, page, switch)] = len(queries)
+    finally:
+        monkeypatch.setitem(app.config, 'NEW_MARKERS', False)
+        new_markers.forget_since()
+        for issue_id in made:
+            _cleanup(issue_id)
+    NEW_MARKERS_QUERIES.update(counts)
+    print('\nnew markers query counts (member):', counts)
+    for page in ('issue', 'issue enlarged', 'proposal'):
+        assert counts[(1, page, True)] == counts[(5, page, True)], (page, counts)
+        assert counts[(1, page, True)] - counts[(1, page, False)] == NEW_MARKERS_EXTRA[page], (page, counts)

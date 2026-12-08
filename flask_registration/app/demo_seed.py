@@ -452,6 +452,9 @@ def _remove_demo(db):
     from app import notifications
     notifications.delete_for_issues(issue_ids)
     IssueEventDay.query.filter(IssueEventDay.issue_id.in_(issue_ids)).delete(synchronize_session=False)
+    from app.models import IssueReport, IssueRead
+    for model in (IssueReport, IssueRead):   # step 1q
+        model.query.filter(model.issue_id.in_(issue_ids)).delete(synchronize_session=False)
     for issue in issues:
         issue.thread_id = None
     db.session.flush()

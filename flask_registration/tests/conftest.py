@@ -144,11 +144,12 @@ def _forget_deleted_users():
     its own order). Postgres would refuse such a delete; here those rows go
     with the user."""
     from sqlalchemy import event
-    from app.models import IssueProposalRead, Notification, ParticipantProfile, User
+    from app.models import IssueProposalRead, IssueRead, Notification, ParticipantProfile, User
 
     @event.listens_for(User, 'before_delete')
     def _before_delete(_mapper, connection, target):
-        for table in (Notification.__table__, IssueProposalRead.__table__, ParticipantProfile.__table__):
+        for table in (Notification.__table__, IssueProposalRead.__table__, IssueRead.__table__,
+                      ParticipantProfile.__table__):
             connection.execute(table.delete().where(table.c.user_id == target.id))
 
 

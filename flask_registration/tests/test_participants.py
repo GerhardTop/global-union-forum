@@ -870,13 +870,13 @@ def test_privacy_text_only_with_the_switch(app, db, monkeypatch):
     off = _get_page(app, '/privacy')
     assert 'id="wie-stemde-mee"' not in off and 'Waarom we vragen wie er meestemt' not in off
     assert 'je geboortejaar, je geslacht' not in off
-    assert 'Laatst bijgewerkt: 5 december 2026' in off
+    assert 'Laatst bijgewerkt: 8 december 2026' in off
     monkeypatch.setitem(app.config, 'PARTICIPANT_PROFILE', True)
     on = _get_page(app, '/privacy')
     assert 'id="wie-stemde-mee"' in on and 'Waarom we vragen wie er meestemt' in on
     assert 'Als je dat zelf invult: je geboortejaar, je geslacht' in on
     assert 'daarin ben je niet terug te vinden.' in on
-    assert 'Laatst bijgewerkt: 5 december 2026' in on   # step M1: the general date is later now
+    assert 'Laatst bijgewerkt: 8 december 2026' in on   # step 1q: the general date is later now
     # The new section sits after "What we use it for" and before "Who we share data with".
     assert on.index('id="gebruik"') < on.index('id="wie-stemde-mee"') < on.index('id="delen"')
 

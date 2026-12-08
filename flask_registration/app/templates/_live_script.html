@@ -1,0 +1,73 @@
+{#
+  Step 1q (D, semi-live; docs/design/nieuw.html B). Behind NEW_MARKERS, for a
+  signed in user. Only while the tab is visible: the bell every 60 seconds; on
+  the event page (#eventIssues with data-live-code) every 20 seconds and at once
+  when you come back to the tab, also the list of issues, its number and a
+  sentence for screen readers. /live answers 304 when nothing changed (ETag).
+  Without JavaScript everything stays as it was loaded.
+#}
+<script nonce="{{ csp_nonce() }}">
+(function () {
+  if (!window.fetch) return;
+  var list = document.getElementById('eventIssues');
+  var code = list ? list.getAttribute('data-live-code') : null;
+  var every = code ? 20000 : 60000;
+  var etag = null, timer = null, busy = false;
+  var base = {{ url_for('profile.live') | tojson }};
+
+  function bell(data) {
+    var link = document.querySelector('.gu-header__bell');
+    if (!link) return;
+    link.setAttribute('aria-label', data.bell_label);
+    var badge = link.querySelector('.gu-header__badge');
+    if (data.badge) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'gu-header__badge';
+        badge.setAttribute('aria-hidden', 'true');
+        link.appendChild(badge);
+      }
+      badge.textContent = data.badge;
+    } else if (badge) {
+      badge.parentNode.removeChild(badge);
+    }
+  }
+
+  function check() {
+    if (busy || document.visibilityState !== 'visible') return;
+    busy = true;
+    var count = document.getElementById('eventIssueCount');
+    var url = base + (code ? '?event=' + encodeURIComponent(code) + '&known=' + encodeURIComponent(count ? count.textContent.trim() : '') : '');
+    var headers = etag ? { 'If-None-Match': etag } : {};
+    fetch(url, { cache: 'no-store', credentials: 'same-origin', headers: headers }).then(function (resp) {
+      if (resp.status !== 200) return null;
+      etag = resp.headers.get('ETag') || etag;
+      return resp.json();
+    }).then(function (data) {
+      if (!data) return;
+      bell(data);
+      if (code && typeof data.list === 'string') {
+        list.innerHTML = data.list;
+        if (count) count.textContent = data.count;
+        var say = document.getElementById('eventLive');
+        if (say && data.announce) say.textContent = data.announce;
+      }
+    }).catch(function () {}).then(function () { busy = false; });
+  }
+
+  function start() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(check, every);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      if (code) check();
+      start();
+    } else if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  });
+  start();
+})();
+</script>

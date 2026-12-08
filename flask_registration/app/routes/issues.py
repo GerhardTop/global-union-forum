@@ -142,8 +142,12 @@ def index():
         content_i18n.preload(loaded, 'name')
     else:
         loaded = []
+    # Step 1q (D): the dot before what is new, in one query (behind NEW_MARKERS).
+    from app import new_markers
+    new_states = new_markers.states([row[0] for row in rows], current_user)
     # Events step 1g (K15): Your events and the event code are on the page Events (/events).
-    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded)
+    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded,
+                           new_states=new_states)
 
 
 @issues_bp.route('/gesprekken/nieuw', methods=['GET', 'POST'])
@@ -194,6 +198,7 @@ def new():
         from app import quality
         for post in ([op] if op is not None else []) + made:
             quality.schedule_judgement(post.id)
+        quality.schedule_item_judgement('issue', issue.id)  # step 1q (E): the conduct rules, in the background
         # Step 1o3 (R1): to the new issue, also inside an event, without a message.
         return redirect(url_for('issues.show', issue_id=issue.id))
     errors, data = _pop_form_state('issue_new')
@@ -218,6 +223,11 @@ def show(issue_id):
     # (first, so the commit expires nothing that is loaded below).
     notifications.mark_read_for_issue(current_user, issue_id)
     issue = _issue_or_404(issue_id)
+    # Step 1q (D): the previous visit (for the dots on this page), then this visit is kept.
+    from app import new_markers
+    new_previous = new_markers.mark_seen(issue, current_user)
+    if new_markers.on_for(current_user):
+        db.session.commit()
     # De middenkolom hergebruikt de discussie van de gesprekspagina, met
     # dezelfde context (boom, keurmerken, eens/oneens, handhaving, feiten).
     discussion = _thread_context(issue.thread, issue=issue) if issue.thread is not None else {}
@@ -261,7 +271,7 @@ def show(issue_id):
                            can_add_fact=_can_add_fact(issue), open_now=issues.is_open_now(issue),
                            # Step 1o5 (T13): the state of the event, small after the maker under the title.
                            cockpit_state=events.cockpit_state(issue),
-                           return_to=issue.id, chart_views=chart_views,
+                           return_to=issue.id, chart_views=chart_views, new_previous=new_previous,
                            my_reported_proposal_ids=my_reported_proposal_ids, **discussion)
 
 
@@ -473,9 +483,10 @@ def proposal_new(issue_id):
         if fact is not None:
             ip.link(proposal, fact, current_user)
         db.session.commit()
+        from app import quality
         if fact is not None:
-            from app import quality
             quality.schedule_judgement(fact.id)
+        quality.schedule_item_judgement('proposal', proposal.id)  # step 1q (E)
         return redirect(url_for('issues.proposal', issue_id=issue.id, proposal_id=proposal.id))
     if not ip.can_propose(issue, current_user):
         # Step 1o6 (T13): no page and no message when proposing is not possible now.
@@ -700,6 +711,8 @@ def proposal_revise(issue_id, proposal_id):
         return redirect(detail + '#bijstellen', code=303)
     ip.revise(proposal, statement, explanation)
     db.session.commit()
+    from app import quality
+    quality.schedule_item_judgement('proposal', proposal.id)  # step 1q (E): the new version
     return redirect(detail)
 
 
@@ -826,12 +839,18 @@ def final_new(issue_id):
             _stash_form_state(form_key, errors, {k: request.form.get(k, '')
                                                  for k in ('statement', 'explanation', 'title', 'intro')})
             return redirect(url_for('issues.final_new', issue_id=issue.id), code=303)
+        edited_issue = title != issue.title or (bool(intro) and intro != (issue.intro or ''))
         proposal = ip.create_final(issue, current_user, statement, explanation, lang=i18n.current(),
                                    title=title if title != issue.title else None,
                                    intro=intro if intro != (issue.intro or '') else None)
         db.session.flush()
         lifecycle.summary_made(issue, proposal)  # P6: de fase loopt tot het einde van de stemming
         db.session.commit()
+        # Step 1q (E): the summary proposal, and the issue when its question or introduction changed.
+        from app import quality
+        quality.schedule_item_judgement('proposal', proposal.id)
+        if edited_issue:
+            quality.schedule_item_judgement('issue', issue.id)
         return redirect(url_for('issues.proposal', issue_id=issue.id, proposal_id=proposal.id))
     errors, data = _pop_form_state(form_key)
     rows = ip.listing(issue, order='stemlijst')
@@ -940,6 +959,7 @@ def reopen(issue_id):
         return redirect(back if request.form.get('next') else url_for('issues.show', issue_id=issue.id) + '#beheer',
                         code=303)
     lifecycle.reopen(issue)
+    issues.log_action(current_user, 'reopen_issue', 'issue', issue.id, issue.title)   # step 1q (F)
     db.session.commit()
     return redirect(back)
 
@@ -950,11 +970,13 @@ def reopen(issue_id):
 @login_required
 def archive_issue(issue_id):
     """Archive an issue: hidden from the public listings, closed for new
-    contributions, still reachable by its URL so an admin can restore it."""
-    if not current_user.is_admin:
-        abort(403)
+    contributions, still reachable by its URL so an admin can restore it.
+    Step 1q (F): also the organiser of a non-public event."""
     issue = _issue_or_404(issue_id)
+    if not issues.can_archive_issue(current_user, issue):
+        abort(403)
     _require_csrf()
+    issues.log_action(current_user, 'archive_issue', 'issue', issue.id, issue.title)
     issue.archived_at = datetime.utcnow()
     issue.is_closed = True
     # The discussion checks the thread, not the issue: close it too, so no new
@@ -970,10 +992,11 @@ def archive_issue(issue_id):
 def unarchive_issue(issue_id):
     """Take an issue out of the archive. It stays closed; reopening is a
     separate step (Heropenen)."""
-    if not current_user.is_admin:
-        abort(403)
     issue = _issue_or_404(issue_id)
+    if not issues.can_archive_issue(current_user, issue):
+        abort(403)
     _require_csrf()
+    issues.log_action(current_user, 'unarchive_issue', 'issue', issue.id, issue.title)
     issue.archived_at = None
     db.session.commit()
     return redirect(url_for('issues.show', issue_id=issue.id))
@@ -997,12 +1020,22 @@ def delete_issue(issue_id):
             flash(gettext('Type the exact title to confirm.'), 'error')
             return redirect(url_for('issues.delete_issue', issue_id=issue.id, next=back), code=303)
         target_id, title = issue.id, issue.title
+        event_id, event_code = issue.event_id, issue.event.code if issue.event is not None else None
         issues.purge(issue)
         issues.log_action(current_user, 'delete_issue', 'issue', target_id, title)
         db.session.commit()
+        from app.models import Event
+        event_back = None
+        if event_code is not None and not current_user.can_moderate():
+            # The last issue takes the event along (events.delete_empty): then to the page Events.
+            event_back = (url_for('events.page', code=event_code) if db.session.get(Event, event_id) is not None
+                          else url_for('events.lookup'))
         flash(gettext('The issue has been deleted.'), 'success')
-        # From the manage screen back to the moderator overview (the screen itself is gone).
-        return redirect(url_for('admin.moderator_dashboard') if back else url_for('issues.index'))
+        # From the manage screen back to the moderator overview (the screen itself is gone);
+        # step 1q (F): the organiser, who has no moderator overview, to his event.
+        if back and current_user.can_moderate():
+            return redirect(url_for('admin.moderator_dashboard'))
+        return redirect(event_back or url_for('issues.index'))
     return render_template('issues/verwijderen.html', target='issue', issue=issue,
                            counts=issues.purge_counts(issue), back_url=back)
 

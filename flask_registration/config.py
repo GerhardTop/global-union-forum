@@ -134,6 +134,9 @@ class Config:
     # and "Everyone may vote" (steps 1c to 1f). Off by default; the data model
     # and the migration of existing event issues (step 1b) run either way.
     EVENTS = os.environ.get("EVENTS", "") == "1"
+    # Step 1q (D): "1" switches on the blue dot before what is new (lists, the
+    # issue page, the menu item Event) and the semi-live event page. Off by default.
+    NEW_MARKERS = os.environ.get("NEW_MARKERS", "") == "1"
 
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")

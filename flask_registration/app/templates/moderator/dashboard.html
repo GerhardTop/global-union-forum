@@ -291,8 +291,20 @@
           {% if stroom in ('alle', 'ai') %}
           <section class="gu-mod-group" id="twijfel">
             <p class="gu-eyebrow gu-eyebrow--section">{{ _('Conduct rules: doubtful cases') }} ({{ section_total['twijfel'] }})</p>
-            {% if doubt_cases %}
+            {% if doubt_cases or ai_meldingen %}
             <div class="gu-mod-rows">
+              {#- Step 1q (E): a doubt of the AI about an issue or a proposal (never moved or hidden). #}
+              {% for m in ai_meldingen %}
+              {% set m_kind = 'vraagstuk' if m.kind == 'issue' else 'voorstel' %}
+              <div class="gu-mrow">
+                <div class="gu-mrow__body">
+                  <div class="gu-mrow__line"><strong>{{ user_link(m.author_id, m.author_name or _('anonymous')) }}</strong>{% if m.kind == 'proposal' %} <span class="gu-mrow__dot">·</span> {{ ctx_pill(m.issue) }}{% endif %} {{ excerpt(m.snippet, url_for('issues.show', issue_id=m.item.id) if m.kind == 'issue' else url_for('issues.proposal', issue_id=m.issue.id, proposal_id=m.id)) }}</div>
+                  <p class="gu-mrow__reason">{{ conduct_rule_label(m.rule) if m.rule else _('Conduct rules') }} · {{ _('AI:') }} {{ m.reports[0].reason }}</p>
+                </div>
+                <div class="gu-mrow__side">{{ age_pill(m.oldest_at) }}
+                  {% if current_user.id != m.author_id %}<a class="gu-btn gu-btn--primary gu-btn--sm" href="{{ url_for('admin.melding_beoordelen', kind=m_kind, item_id=m.id) }}">{{ _('Review') }}</a>{% endif %}</div>
+              </div>
+              {% endfor %}
               {% for case in doubt_cases %}
               {% set post = case.post %}
               <div class="gu-mrow">

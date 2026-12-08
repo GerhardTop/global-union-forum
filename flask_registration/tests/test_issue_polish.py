@@ -667,7 +667,9 @@ def test_cockpit_is_calmer(app, db, make_user):
     db.session.commit()
     body = _get(app, f'/vraagstuk/{issue.id}', host)
     head = body.split('gu-cockpit__head')[1].split('gu-cockpit__phase')[0]
-    assert 'gu-issue-crumbs' not in body and 'gu-issue-kind' not in head  # geen kruimelpad, geen detailregel
+    assert 'gu-issue-crumbs' not in body  # geen kruimelpad
+    # Step 1q (C): the kind small after the maker, not as a line above the title.
+    assert 'gu-eyebrow' not in head.split('<h1')[0] and 'gu-issue-kind' in head.split('class="gu-cockpit__by"')[1].split('</p>')[0]
     assert 'Lees de toelichting' not in body and 'gu-cockpit__abouttoggle' in head
     assert 'sluit eerder' not in body  # geen tekst over de vroege sluiting
     assert 'gu-cockpit__bell' in head and 'Volgen' in head

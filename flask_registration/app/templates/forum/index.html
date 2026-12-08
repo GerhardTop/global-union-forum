@@ -34,27 +34,23 @@
     </div>
 
     {% if threads %}
+    {% from 'issues/_byline.html' import by_line with context %}
     <ul class="gu-threadlist">
       {% for item in threads %}
       {% set t = item.thread %}
       <li class="gu-threadlist__row{% if t.is_closed %} gu-threadlist__row--closed{% endif %}">
         <a class="gu-threadlist__link" href="{{ url_for('forum.forum_thread', thread_id=t.id) }}">
-          <span class="gu-threadlist__eyebrow">
-            {{ t.eyebrow_in(lang) }}
-            {% if t.is_demo %}
-              <span class="gu-forum__demo-badge">Demo</span>
-            {% endif %}
-            {% if t.is_closed %}
-              <span class="gu-forum__closed-badge">{{ _('Closed') }}</span>
-            {% endif %}
-            {% if t.proposal %}{% with proposal=t.proposal, in_link=true %}{% include 'forum/_proposal_status.html' %}{% endwith %}{% endif %}
-          </span>
           <span class="gu-threadlist__title">
             {%- set tp, ta, ts = t.title(lang) -%}
             {%- set tv = content_i18n.view(t, 'title_prefix', lang) -%}
               <span lang="{{ lang if tv.kind in ('machine', 'handwritten') else tv.source }}">{{ tp }}{% if ta %} <em>{{ ta }}</em>{% endif %}{{ ts }}</span>
               {%- if tv.kind == 'pending' %} <abbr class="gu-mt__code" title="{{ _('Original in %(language)s', language=language_name_in(tv.source, lang)) }}">{{ tv.source | upper }}</abbr>{% endif %}
           </span>
+          {#- Step 1q (C): the kind small under the title, not in capitals above it (a conversation has no maker). #}
+          {% call by_line() %}{{ t.eyebrow_in(lang) }}
+            {%- if t.is_demo %} <span class="gu-forum__demo-badge">Demo</span>{% endif %}
+            {%- if t.is_closed %} <span class="gu-forum__closed-badge">{{ _('Closed') }}</span>{% endif %}
+            {%- if t.proposal %} {% with proposal=t.proposal, in_link=true %}{% include 'forum/_proposal_status.html' %}{% endwith %}{% endif %}{% endcall %}
           <span class="gu-threadlist__meta">
             <span>{{ ngettext('%(num)d reply', '%(num)d replies', item.reply_count) }}</span>
             {% if item.last_time_ago %}

@@ -225,7 +225,7 @@ def _gone():
 @limiter.limit('10 per minute', key_func=real_client_ip, deduct_when=lambda resp: resp.status_code == 404,
                exempt_when=lambda: not events.enabled())
 def page(code):
-    from app import issue_lifecycle  # noqa: F401  (participants in the counts)
+    from app import issue_lifecycle, new_markers  # noqa: F401  (participants in the counts)
     from app.models import Issue
     from app.routes.issues import _inject_phase_labels
     from sqlalchemy.orm import selectinload
@@ -269,7 +269,9 @@ def page(code):
         logged_in=logged_in, city=events.city(event, lang),
         where=events.where(event), link=link, when=events.when_lines(event, lang, zone=False),
         local_days=events.local_days(event) if event.format in ('online', 'hybrid') else None,
-        invitation=events.invitation_text(event, lang) if manage else None, **labels)
+        invitation=events.invitation_text(event, lang) if manage else None,
+        # Step 1q (D): the dot before what is new (one query), and the semi-live list.
+        new_states=new_markers.states(rows, current_user), live=new_markers.on_for(current_user), **labels)
 
 
 @events_bp.route('/events')

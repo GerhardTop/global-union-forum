@@ -537,6 +537,8 @@ def detach_user(user_id):
     zijn voorstellen los (het voorstel blijft bij het vraagstuk)."""
     IssueProposalSupport.query.filter_by(user_id=user_id).delete(synchronize_session='evaluate')
     delete_reads(user_id=user_id)
+    from app import new_markers
+    new_markers.delete_reads(user_id=user_id)   # step 1q (D): when they opened which issue
     # Delete rights: who hid a proposal, and the actor in the audit log, lose their name.
     IssueProposal.query.filter_by(hidden_by_id=user_id).update({IssueProposal.hidden_by_id: None},
                                                                 synchronize_session=False)
@@ -554,6 +556,10 @@ def detach_user(user_id):
     ProposalReport.query.filter_by(reporter_id=user_id).delete(synchronize_session='evaluate')
     ProposalReport.query.filter_by(decided_by_id=user_id).update({ProposalReport.decided_by_id: None},
                                                                  synchronize_session=False)
+    from app.models import IssueReport   # step 1q (E): the same for the reports of an issue
+    IssueReport.query.filter_by(reporter_id=user_id).delete(synchronize_session='evaluate')
+    IssueReport.query.filter_by(decided_by_id=user_id).update({IssueReport.decided_by_id: None},
+                                                              synchronize_session=False)
 
 
 def delete_links_for_facts(fact_ids):

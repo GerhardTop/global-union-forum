@@ -1,10 +1,11 @@
 from datetime import datetime
 
-from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify, abort, session
+from flask import Blueprint, current_app, render_template, redirect, url_for, flash, request, jsonify, abort, session
 from flask_login import login_required, current_user
 from flask_babel import gettext as _, get_locale
 
-from app import db, bcrypt
+from app import db, bcrypt, limiter
+from app.utils import real_client_ip
 from app.forms import ForumActionForm
 from app.utils import _password_strong, _stash_form_state, _pop_form_state, safe_next
 
@@ -236,6 +237,64 @@ def notificaties():
         prefs=notifications.effective_prefs(current_user),
         frequency=notifications.summary_frequency(current_user),
     )
+
+
+@profile_bp.route("/live")
+@limiter.limit("12 per minute", key_func=lambda: f"live-user-{current_user.get_id() or real_client_ip()}")
+def live():
+    """Step 1q (D, semi-live): whether the bell (and, with ?event=<code>, the
+    list of the event page) changed. The ETag comes from the number of unread
+    notifications and, for an event, the number of its issues and their latest
+    activity; nothing changed: 304 without building the list. Behind NEW_MARKERS,
+    for a signed in user, with the rate limit of the app (its storage)."""
+    import hashlib
+    from flask_babel import ngettext
+    from sqlalchemy import func
+    from app import events, i18n, new_markers, notifications
+    from app.models import Issue
+    if not new_markers.enabled():
+        abort(404)
+    if not current_user.is_authenticated:
+        return ('', 204)
+    unread = notifications.unread_total(current_user)
+    parts = [str(current_user.id), str(i18n.current()), str(unread)]
+    event = None
+    code = (request.args.get('event') or '').strip()
+    if code:
+        event = events.by_code(code)
+        if event is None or not events.enabled():
+            abort(404)
+        count, last = (db.session.query(func.count(Issue.id), func.max(Issue.last_activity_at))
+                       .filter(Issue.event_id == event.id).one())
+        parts += [event.code, str(count), str(last)]
+    etag = hashlib.sha256('|'.join(parts).encode()).hexdigest()[:32]
+    if request.if_none_match.contains(etag):
+        resp = current_app.response_class(status=304)
+        resp.set_etag(etag)
+        resp.headers['Cache-Control'] = 'private, no-cache'
+        return resp
+    payload = {'unread': unread, 'badge': ('9+' if unread > 9 else str(unread)) if unread else '',
+               'bell_label': (ngettext('Notifications, %(num)d new', 'Notifications, %(num)d new', unread)
+                              if unread else _('Notifications'))}
+    if event is not None:
+        from sqlalchemy.orm import selectinload
+        from app import content_i18n
+        from app.routes.issues import _inject_phase_labels
+        rows = (Issue.query.options(selectinload(Issue.created_by)).filter(Issue.event_id == event.id)
+                .order_by(Issue.event_position, Issue.id).all())
+        content_i18n.preload(rows, 'title')
+        payload['count'] = len(rows)
+        payload['list'] = render_template('events/_issue_list.html', rows=events.issue_rows(rows),
+                                          new_states=new_markers.states(rows, current_user),
+                                          **_inject_phase_labels())
+        known = request.args.get('known', type=int)
+        added = len(rows) - known if known is not None else 0
+        # TRANSLATORS: for screen readers on the event page, when new issues appear in the list.
+        payload['announce'] = ngettext('%(num)d new issue', '%(num)d new issues', added) if added > 0 else ''
+    resp = jsonify(payload)
+    resp.set_etag(etag)
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
 
 
 @profile_bp.route("/meldingen")

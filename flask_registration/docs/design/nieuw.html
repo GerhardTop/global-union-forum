@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (stap 1q, 8 december 2026). Statisch; geen app-code. VOORBEELDDATA.
+  Leidend voor: het blauwe puntje links voor de titel (zonder tekst; met de muis erop "Nieuw" of
+  "Nieuwe bijdragen"; voor een schermlezer hetzelfde woord voor de titel), het puntje achter het
+  menu-item Event of Events, de plek van het puntje in de lijsten en op de vraagstukpagina, en de
+  soort en de datum klein achter de maker in plaats van een regel in hoofdletters erboven.
+  Maten en kleuren komen uit kit.css, niet uit dit bestand.
+-->
+<head>
+<meta charset="utf-8">
+<title>Nieuw: een blauw puntje voor de titel (1q)</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<style>
+body{margin:0;background:#fff}
+.ab-label{margin:0 0 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+.ab-page{border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7;margin-bottom:32px}
+.ab-page .gu-header{position:static}
+.ab-brand{letter-spacing:.14em;font-size:15px;color:#1a1a1a;text-decoration:none}
+/* Nieuw bij de bouw: het puntje achter een menu-item (gu-header__navdot) */
+.gu-header__navdot{display:inline-block;width:8px;height:8px;margin-inline-start:6px;border-radius:50%;background:#0077cc;vertical-align:middle;position:relative;top:-1px}
+/* Nieuw bij de bouw: het puntje voor een titel (gu-newdot), met de tekst alleen als tooltip */
+.gu-newdot{display:inline-block;flex:none;width:8px;height:8px;margin-inline-end:8px;border-radius:50%;background:#0077cc;vertical-align:middle;position:relative;top:-1px;cursor:default}
+/* De soort en de datum achter de maker, in kleine letters (gu-issuelist__by) */
+.gu-issuelist__by a{color:inherit}
+.gu-fact__main .gu-fact__title{display:block}
+.gu-post__name .gu-newdot{margin-inline-end:2px;top:0}
+.gu-post__name a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<div style="width:1200px;box-sizing:border-box;padding:24px;font-family:Inter,system-ui,sans-serif;color:#1a1a1a">
+
+<p class="ab-label">A. In een ander vraagstuk van het event: een puntje achter Event in het menu, het belletje telt mee</p>
+<div class="ab-page">
+<header class="gu-header gu-header--paper">
+<a class="gu-header__brand ab-brand" href="#home"><b style="font-weight:500">GLOBAL</b> <span style="font-weight:300">UNION</span></a>
+<nav class="gu-header__nav" aria-label="Navigatie">
+<a href="#denkmee">Denk mee</a>
+<a href="#event" class="is-active">Event<span class="gu-header__navdot" title="Nieuw" aria-hidden="true"></span><span class="gu-sr-only">, nieuw</span></a>
+<a href="#manifest">Manifest</a>
+<a href="#faq">FAQ</a>
+<a href="#over">Over ons</a>
+</nav>
+<div class="gu-header__end">
+<a href="#meldingen" class="gu-header__bell" aria-label="Meldingen, 1 nieuw"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="gu-header__badge" aria-hidden="true">1</span></a>
+<span class="gu-header__avatar" style="display:inline-flex;align-items:center;justify-content:center">GT</span>
+</div>
+</header>
+<div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0">
+<div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<p class="gu-back"><a href="#event" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Global Union Avond Groningen</span></a></p>
+<h1 class="gu-forum__title" style="margin:0">Hoe betrekken we jongeren bij Global Union?</h1>
+</div>
+</div>
+</div>
+
+<p class="ab-label">B. De eventpagina: het puntje voor de titel; een nieuw vraagstuk verschijnt vanzelf onderaan</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0">
+<div class="gu-forum__inner" style="padding-top:28px;padding-bottom:32px">
+<div class="gu-eventpage">
+<section class="gu-eventpage__card">
+<div class="gu-eventpage__intro">
+<h1 class="gu-eventpage__title">Global Union Avond Groningen</h1>
+<p class="gu-eventpage__when">Dinsdag 8 december 2026, 19:00 tot 22:00 · Forum, Groningen en online</p>
+</div>
+</section>
+<section class="gu-eventpage__card gu-eventpage__list" aria-labelledby="listTitle">
+<div class="gu-eventpage__listhead">
+<h2 id="listTitle" class="gu-eventpage__h2">Vraagstukken</h2>
+<span class="gu-eventpage__count">3</span>
+</div>
+<ol class="gu-eventpage__issues">
+<li class="gu-eventpage__issue">
+<span class="gu-eventpage__pos">1</span>
+<span class="gu-eventpage__issuebody">
+<span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+<span><span class="gu-newdot" title="Nieuwe bijdragen" aria-hidden="true"></span><a class="gu-eventpage__issuetitle" href="#vn"><span class="gu-sr-only">Nieuwe bijdragen: </span>Hoe maken we de VN-Veiligheidsraad slagvaardiger?</a></span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span>ingebracht door @gt_01</span><span>4 voorstellen</span><span>6 deelnemers</span></span>
+</span>
+</li>
+<li class="gu-eventpage__issue">
+<span class="gu-eventpage__pos">2</span>
+<span class="gu-eventpage__issuebody">
+<span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+<span><a class="gu-eventpage__issuetitle" href="#jongeren">Hoe betrekken we jongeren bij Global Union?</a></span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span>ingebracht door @gt_01</span><span>2 voorstellen</span><span>4 deelnemers</span></span>
+</span>
+</li>
+<li class="gu-eventpage__issue">
+<span class="gu-eventpage__pos">3</span>
+<span class="gu-eventpage__issuebody">
+<span><span class="gu-issuelist__phase">Voorstellen maken</span></span>
+<span><span class="gu-newdot" title="Nieuw" aria-hidden="true"></span><a class="gu-eventpage__issuetitle" href="#energie"><span class="gu-sr-only">Nieuw: </span>Hoe pakken Europese landen samen de energietransitie aan?</a></span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span>ingebracht door @gt_02</span><span>0 voorstellen</span><span>1 deelnemer</span></span>
+</span>
+</li>
+</ol>
+</section>
+</div>
+</div>
+</div>
+</div>
+
+<p class="ab-label">C. Denk mee: het puntje voor de titel; de soort en de datum achter de maker, in kleine letters (geen regel in hoofdletters erboven)</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0">
+<div class="gu-forum__inner" style="padding-top:28px;padding-bottom:32px">
+<h1 class="gu-forum__title" style="margin:0 0 20px">Denk mee</h1>
+<h2 class="gu-yourevents__head">Alle vraagstukken</h2>
+<nav class="gu-factspage__filter gu-issuelist__filter" aria-label="Vraagstukken filteren">
+<a href="#alle" class="gu-factspage__chip is-active" aria-current="true">Alle</a>
+<a href="#iedereen" class="gu-factspage__chip">Voor iedereen</a>
+<a href="#events" class="gu-factspage__chip">Van events</a>
+<a href="#lopend" class="gu-factspage__chip">Lopend</a>
+<a href="#afgerond" class="gu-factspage__chip">Afgerond</a>
+</nav>
+<ul class="gu-threadlist gu-issuelist">
+<li class="gu-threadlist__row">
+<div class="gu-threadlist__link gu-issuelist__card">
+<span><span class="gu-newdot" title="Nieuw" aria-hidden="true"></span><a class="gu-threadlist__title gu-issuelist__titlelink" href="#klimaat"><span class="gu-sr-only">Nieuw: </span>Hoe verdelen we de kosten van klimaatbeleid eerlijk?</a></span>
+<span class="gu-issuelist__by">ingebracht door @gt_02 · Voor iedereen · stemmen sluit 15 dec 2026</span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span class="gu-issuelist__phase">Voorstellen maken</span><span>0 voorstellen</span><span>1 deelnemer</span></span>
+</div>
+</li>
+<li class="gu-threadlist__row">
+<div class="gu-threadlist__link gu-issuelist__card">
+<span><span class="gu-newdot" title="Nieuwe bijdragen" aria-hidden="true"></span><a class="gu-threadlist__title gu-issuelist__titlelink" href="#energie2"><span class="gu-sr-only">Nieuwe bijdragen: </span>Hoe pakken Europese landen samen de energietransitie aan?</a></span>
+<span class="gu-issuelist__by">ingebracht door @gt_01 · Voor iedereen · stemmen sluit 22 dec 2026</span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span class="gu-issuelist__phase">Stemmen</span><span>5 voorstellen</span><span>9 deelnemers</span></span>
+</div>
+</li>
+<li class="gu-threadlist__row">
+<div class="gu-threadlist__link gu-issuelist__card">
+<span><a class="gu-threadlist__title gu-issuelist__titlelink" href="#vn2">Hoe kan de EU sneller besluiten over buitenlands beleid?</a></span>
+<span class="gu-issuelist__by">ingebracht door @gt_01 · Event · <a href="#ev">Global Union Avond Utrecht</a> · 2 dec 2026, Utrecht</span>
+<span class="gu-threadlist__meta gu-issuelist__meta"><span class="gu-issuelist__phase">Vervolg</span><span>3 voorstellen</span><span>7 deelnemers</span></span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="ab-label">D. De vraagstukpagina: het puntje voor wat nieuw is sinds je laatste bezoek; de soort en de datum achter de maker</p>
+<div class="ab-page">
+<div class="gu-forum gu-cockpit" style="padding-top:0;padding-bottom:0">
+<div class="gu-cockpit__inner" style="padding-top:24px;padding-bottom:32px">
+<header class="gu-cockpit__head">
+<p class="gu-back"><a href="#denkmee" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Denk mee</span></a></p>
+<div class="gu-cockpit__titlerow"><h1 class="gu-forum__title">Hoe pakken Europese landen samen de energietransitie aan?</h1><div class="gu-cockpit__actions"><button type="button" class="gu-btn gu-btn--sm gu-btn--ghost gu-cockpit__follow" aria-pressed="false">Volgen</button></div></div>
+<p class="gu-cockpit__by">@gt_01 <span aria-hidden="true">·</span> Voor iedereen <span aria-hidden="true">·</span> stemmen sluit 22 dec 2026</p>
+</header>
+<div class="gu-cockpit__grid">
+
+<section class="gu-cockpit__panel gu-cockpit__facts" aria-labelledby="factsTitle">
+<div class="gu-cockpit__panelhead"><h2 class="gu-cockpit__title" id="factsTitle">Feiten en achtergrond <span class="gu-facts__count">(3)</span></h2></div>
+<div class="gu-cockpit__box gu-cockpit__compact">
+<ol class="gu-cockpit__factlist">
+<li class="gu-fact gu-fact--voor gu-fact--titled">
+<div class="gu-fact__topline"><span class="gu-fact__dir gu-fact__dir--voor">Pleit voor</span></div>
+<div class="gu-fact__main"><p class="gu-fact__title"><span class="gu-newdot" title="Nieuw" aria-hidden="true"></span><span class="gu-sr-only">Nieuw: </span>Gezamenlijke inkoop verlaagde de gasprijs in 2023</p><p class="gu-fact__source">Bron: Europese Commissie</p></div>
+</li>
+<li class="gu-fact gu-fact--neutraal gu-fact--titled">
+<div class="gu-fact__topline"><span class="gu-fact__dir gu-fact__dir--neutraal">Neutraal</span></div>
+<div class="gu-fact__main"><p class="gu-fact__title">Aandeel duurzame stroom per EU-land</p><p class="gu-fact__source">Bron: Eurostat</p></div>
+</li>
+<li class="gu-fact gu-fact--tegen gu-fact--titled">
+<div class="gu-fact__topline"><span class="gu-fact__dir gu-fact__dir--tegen">Pleit tegen</span></div>
+<div class="gu-fact__main"><p class="gu-fact__title">Netbeheerders melden lange wachtrijen voor aansluiting</p><p class="gu-fact__source">Bron: ENTSO-E</p></div>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="gu-cockpit__panel gu-cockpit__discussion" aria-labelledby="discussionTitle">
+<div class="gu-cockpit__panelhead"><h2 class="gu-cockpit__title" id="discussionTitle">Discussie</h2></div>
+<div class="gu-cockpit__box">
+<div class="gu-thread">
+<article class="gu-post" style="border-top:0;padding-top:0">
+<header class="gu-post__head"><div class="gu-post__author"><div class="gu-post__avatar">G</div><div class="gu-post__authormeta"><div class="gu-post__name"><span class="gu-newdot" title="Nieuw" aria-hidden="true"></span><span class="gu-sr-only">Nieuw: </span><a href="#gt02">@gt_02</a></div><div class="gu-post__sub"><span class="gu-post__time">10 min geleden</span></div></div></div></header>
+<div class="gu-post__body"><p>Gezamenlijk inkopen werkte bij gas. Kan dat ook bij netten en kabels op zee?</p></div>
+</article>
+<article class="gu-post" style="padding-bottom:0">
+<header class="gu-post__head"><div class="gu-post__author"><div class="gu-post__avatar">G</div><div class="gu-post__authormeta"><div class="gu-post__name"><a href="#gt01">@gt_01</a></div><div class="gu-post__sub"><span class="gu-post__time">gisteren</span></div></div></div></header>
+<div class="gu-post__body"><p>Het verschil tussen landen is groot. Begin met de landen die al ver zijn.</p></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="gu-cockpit__panel gu-cockpit__proposals" aria-labelledby="proposalsTitle" style="grid-area:proposals">
+<div class="gu-cockpit__panelhead"><h2 class="gu-cockpit__title" id="proposalsTitle">Voorstellen <span class="gu-facts__count">(5)</span></h2></div>
+<div class="gu-cockpit__box gu-cockpit__compact">
+<ul class="gu-cockpit__proposallist">
+<li class="gu-cockpit__proposal"><span><span class="gu-newdot" title="Nieuw" aria-hidden="true"></span><a href="#p1"><span class="gu-sr-only">Nieuw: </span>Een Europees fonds voor stroomnetten tussen landen</a></span><span class="gu-reportrow"><span class="gu-rcount">0 reacties</span></span></li>
+<li class="gu-cockpit__proposal"><a href="#p2">Eén Europese veiling voor windparken op zee</a><span class="gu-reportrow"><span class="gu-rcount gu-rcount--new"><span class="gu-rcount__dot" aria-hidden="true"></span>3 reacties<span class="gu-sr-only">, nieuw</span></span></span></li>
+<li class="gu-cockpit__proposal"><a href="#p3">Elk land kiest zelf zijn tempo, met een gezamenlijk doel voor 2040</a><span class="gu-reportrow"><span class="gu-rcount">2 reacties</span></span></li>
+</ul>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>

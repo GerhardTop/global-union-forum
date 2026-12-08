@@ -214,6 +214,19 @@ def can_manage(event, user):
     return event.created_by_id == user.id or user.can_moderate()
 
 
+def organiser_moderates(user, issue):
+    """Step 1q (F, K26): the organiser moderates the content of their own event:
+    True when the issue belongs to an event, the user is its organiser, active
+    and not suspended, and the event is not public (shared_at empty) and not
+    archived. After "Make public" only the moderators of the site decide (K21)."""
+    if (not enabled() or issue is None or issue.event_id is None or not _active(user)
+            or getattr(user, 'is_suspended', False)):
+        return False
+    event = issue.event
+    return (event is not None and event.created_by_id is not None and event.created_by_id == user.id
+            and event.shared_at is None and event.archived_at is None)
+
+
 def can_delete(event, user, senior_setting=None):
     """Events step 1m (K21): the organiser until the event is made public;
     after that an admin, and a senior moderator when the setting "senior

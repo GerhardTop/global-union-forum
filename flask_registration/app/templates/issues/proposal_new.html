@@ -10,11 +10,13 @@
     {{ back_issue(issue) }}
 
     <header class="gu-forum__threadhead">
-      {% if not event_inside(issue) %}<p class="gu-eyebrow">{% include 'issues/_kind.html' %}</p>{% endif %}
       <h1 class="gu-forum__title">{{ _('Make a new proposal') }}</h1>
       <div class="gu-newproposal__issue">
         <p class="gu-newproposal__issuelabel">{{ _('Issue') }}</p>
         <p class="gu-factspage__question"><a href="{{ url_for('issues.show', issue_id=issue.id) }}" lang="{{ issue.lang or lang }}">{{ issue.title }}</a></p>
+        {#- Step 1q (C): the kind small after the maker, not above the title. #}
+        {% from 'issues/_byline.html' import issue_byline with context %}
+        {{ issue_byline(issue, submitted=false, tag='p', cls='gu-cockpit__by') }}
       </div>
     </header>
 

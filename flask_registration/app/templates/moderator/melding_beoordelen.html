@@ -12,9 +12,15 @@
 
 {% block content_outer %}{% block content %}
 {# Fase 2c: volgt het artboard Beoordelen.dc.html (docs/design/README.md). #}
-{% set kind_code = 'proposal' if m.kind == 'proposal' else ('fact' if m.is_fact else 'post') %}
+{% set kind_code = m.kind if m.kind in ('proposal', 'issue') else ('fact' if m.is_fact else 'post') %}
 {# A full sentence per kind, so every language can inflect it (no loose noun in a sentence). #}
+{#- Step 1q (E): 'issue' is a doubt of the AI about an issue. #}
 {% set say = {
+  'issue': {'reported': _('Reported issue'), 'title': _('Issue'),
+            'in_conversation': _('The issue'), 'reports_on': _('Reports on this issue'),
+            'own': _('This is your own issue: another moderator decides.'),
+            'choose': _('Choose what happens to the issue.'),
+            'nothing': _('Do nothing, the issue stays')},
   'proposal': {'reported': _('Reported proposal'), 'title': _('Proposal'),
                'in_conversation': _('The proposal in the conversation'), 'reports_on': _('Reports on this proposal'),
                'own': _('This is your own proposal: another moderator decides.'),
@@ -31,8 +37,9 @@
            'choose': _('Choose what happens to the contribution. The author is notified and can object.'),
            'nothing': _('Do nothing, the contribution stays')},
 }[kind_code] %}
-{% set is_own = (m.kind == 'post' and m.item.user_id == current_user.id) or (m.kind == 'proposal' and m.item.created_by_id == current_user.id) %}
-{% set body = m.item.shown_body if m.kind == 'post' else m.item.statement %}
+{% set is_own = (m.kind == 'post' and m.item.user_id == current_user.id) or (m.kind in ('proposal', 'issue') and m.item.created_by_id == current_user.id) %}
+{% set body = m.item.shown_body if m.kind == 'post' else (m.item.intro if m.kind == 'issue' else m.item.statement) %}
+{% set kind_url = {'proposal': 'voorstel', 'issue': 'vraagstuk'}.get(m.kind, 'bijdrage') %}
 {% set parent = m.item.parent if m.kind == 'post' else None %}
 <div class="gu-mod gu-modrev" lang="{{ lang }}">
   <div class="gu-mod__wrap">
@@ -43,7 +50,7 @@
       <p class="gu-eyebrow">{{ _('Review report') }}</p>
       <h1 class="gu-mod__title">
         {{- say.title }}
-        {%- if m.issue %} in <span class="gu-modrev__accent" lang="{{ m.issue.lang or lang }}">{{ m.issue.title }}</span>{% endif -%}
+        {%- if m.issue and m.kind != 'issue' %} in <span class="gu-modrev__accent" lang="{{ m.issue.lang or lang }}">{{ m.issue.title }}</span>{% endif -%}
       </h1>
       <div class="gu-modrev__pills">
         {% if m.issue %}
@@ -103,9 +110,9 @@
             {% for r in m.reports %}
             <div class="gu-mrow">
               <div class="gu-mrow__body">
-                <div class="gu-modrev__who"><strong>{{ user_link(r.reporter_id, r.reporter.public_name if r.reporter else deleted_label()) }}</strong>{% if r.created_at %} {% from 'events/_tz.html' import tz_after with context %}<span class="gu-mod__dim">{{ (r.created_at | local).strftime('%d-%m-%Y %H:%M') }} {{ tz_after() }}</span>{% endif %}</div>
+                <div class="gu-modrev__who"><strong>{% if r.source == 'ai' %}{{ _('Automatically by the AI') }}{% else %}{{ user_link(r.reporter_id, r.reporter.public_name if r.reporter else deleted_label()) }}{% endif %}</strong>{% if r.created_at %} {% from 'events/_tz.html' import tz_after with context %}<span class="gu-mod__dim">{{ (r.created_at | local).strftime('%d-%m-%Y %H:%M') }} {{ tz_after() }}</span>{% endif %}</div>
                 {{ rep_line(activity.get(r.reporter.id) if r.reporter else None) }}
-                <p class="gu-mrow__reason">"{{ r.reason }}"</p>
+                <p class="gu-mrow__reason">{% if r.rule %}{{ conduct_rule_label(r.rule) }} · {% endif %}"{{ r.reason }}"</p>
               </div>
             </div>
             {% endfor %}
@@ -121,7 +128,7 @@
           <p class="gu-mrow__note">{{ say.own }}</p>
           {% else %}
           <p class="gu-modrev__intro">{{ say.choose }}</p>
-          <form method="POST" action="{{ url_for('admin.melding_beoordelen', kind='voorstel' if m.kind == 'proposal' else 'bijdrage', item_id=m.id) }}" class="gu-mod-decide">
+          <form method="POST" action="{{ url_for('admin.melding_beoordelen', kind=kind_url, item_id=m.id) }}" class="gu-mod-decide">
             {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
             <div class="gu-modrev__choices">
               <button type="submit" name="action" value="handhaven" class="gu-modrev__choice gu-modrev__choice--keep">

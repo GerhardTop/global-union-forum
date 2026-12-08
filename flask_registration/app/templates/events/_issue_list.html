@@ -1,0 +1,32 @@
+{#
+  Partial: events/_issue_list.html (step 1q, D). The issues of the event page,
+  in its order, with the blue dot before what is new (behind NEW_MARKERS).
+  The page includes it, and /events/<code>/live sends a new version of it to
+  the semi-live page. Context: rows ((issue, n_proposals, n_people)),
+  phase_labels, new_states.
+#}
+{% from '_mt.html' import mt_inline with context %}
+{% from '_newdot.html' import newdot, newdot_sr with context %}
+      {% if rows %}
+      <ol class="gu-eventpage__issues">
+        {% for issue, n_proposals, n_people in rows %}
+        <li class="gu-eventpage__issue">
+          <span class="gu-eventpage__pos">{{ loop.index }}</span>
+          <span class="gu-eventpage__issuebody">
+            <span><span class="gu-issuelist__phase{% if issue.is_closed %} is-closed{% endif %}">{% if issue.is_closed %}{{ _('Closed') }}{% else %}{{ phase_labels.get(issue.phase, issue.phase) }}{% endif %}</span></span>
+            {%- set nd = (new_states or {}).get(issue.id) %}
+            {% if nd %}<span>{{ newdot(nd) }}<a class="gu-eventpage__issuetitle" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ newdot_sr(nd) }}{{ mt_inline(issue, 'title') }}</a></span>
+            {%- else %}<a class="gu-eventpage__issuetitle" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>{% endif %}
+            <span class="gu-threadlist__meta gu-issuelist__meta">
+              {% if issue.created_by %}<span>{{ _('submitted by') }} {{ issue.created_by.public_name }}</span>{% endif %}
+              <span>{{ ngettext('%(num)d proposal', '%(num)d proposals', n_proposals) }}</span>
+              <span>{{ ngettext('%(num)d participant', '%(num)d participants', n_people) }}</span>
+            </span>
+          </span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      {# Step 1o3 (T8): the empty list, the same for everyone. #}
+      <p class="gu-threadlist__empty gu-eventpage__empty">{{ _('No issues yet.') }}</p>
+      {% endif %}

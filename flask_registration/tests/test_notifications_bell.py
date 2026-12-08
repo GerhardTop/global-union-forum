@@ -244,7 +244,7 @@ def test_the_summary_email_link_reads_the_summary(app, make_user):
 
 def test_the_privacy_statement_says_only_a_click_counts(app):
     page = _get(_client(app), '/privacy')[1]
-    assert 'We houden niet bij of je een e-mail opent.' in page and 'Laatst bijgewerkt: 5 december 2026' in page
+    assert 'We houden niet bij of je een e-mail opent.' in page and 'Laatst bijgewerkt: 8 december 2026' in page
 
 
 @pytest.mark.parametrize('lang', ['nl', 'en'])

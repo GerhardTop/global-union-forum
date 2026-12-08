@@ -408,11 +408,12 @@ def test_the_label_and_the_cockpit_read_the_event(app, make_user, on):
     events.share(event, user)   # step 1d: only a shared event is in the overview
     _db.session.commit()
     overview = _page(_client(app, user), '/gesprekken')
-    row = overview.split(issue.title)[0].rsplit('<li', 1)[1]
+    # Step 1q (C): the kind and its date after the maker, under the title.
+    row = overview.split(issue.title)[1].split('</li>')[0]
     assert event.name in row and 'Buurthuis De Kroon' in row and '15 jan 2027 19:00' in row
     cockpit = _page(_client(app, user), f'/vraagstuk/{issue.id}')
-    # Step 1e: no event block in the cockpit; the label above the title reads the event.
-    label = cockpit.split('gu-cockpit__eventlabel')[1].split('</p>')[0]
+    # Step 1e: no event block in the cockpit; step 1q: the kind after the maker reads the event.
+    label = cockpit.split('class="gu-cockpit__by"')[1].split('</p>')[0]
     assert event.name in label and '15 jan 2027 19:00' in label and 'gu-cockpit__eventname' not in cockpit
     # Step 1g (K15): Have your say shows only issues; "New event" is on the page Events.
     overview_en = _page(_client(app, user, 'en'), '/gesprekken')

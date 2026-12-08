@@ -16,7 +16,11 @@
        {% if request.endpoint and request.endpoint.startswith('issues.') and not in_event %}class="is-active"{% endif %}>{{ _('Have your say') }}</a>
     {%- if menu_ev %}
     {# TRANSLATORS: main menu item: "Event" goes to the one event you take part in, "Events" to the page Events. #}
-    <a href="{{ menu_ev[1] }}"{% if in_event %} class="is-active"{% endif %}>{{ _('Event') if menu_ev[0] == 'event' else _('Events') }}</a>
+    <a href="{{ menu_ev[1] }}"{% if in_event %} class="is-active"{% endif %}>{{ _('Event') if menu_ev[0] == 'event' else _('Events') }}
+      {#- Step 1q (D): a dot while an issue in an event you take part in is new or has new contributions. #}
+      {%- if new_menu_dot() %}<span class="gu-header__navdot" title="{{ pgettext('state', 'New') }}" aria-hidden="true"></span>
+      {#- TRANSLATORS: for screen readers, after the menu item Event or Events: something in it is new. #}
+      <span class="gu-sr-only">{{ _(', new') }}</span>{% endif %}</a>
     {%- endif %}
     <a href="{{ url_for('main.manifest') }}"
        {% if request.endpoint == 'main.manifest' %}class="is-active"{% endif %}>{{ _('Manifesto') }}</a>

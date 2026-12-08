@@ -180,33 +180,15 @@
       <div class="gu-eventpage__listhead">
         {# TRANSLATORS: heading of the list of issues on the event page (the number follows). #}
         <h2 id="listTitle" class="gu-eventpage__h2">{{ _('Issues') }}</h2>
-        <span class="gu-eventpage__count">{{ rows | length }}</span>
+        <span class="gu-eventpage__count" id="eventIssueCount">{{ rows | length }}</span>
         {% if add_issue and not archived %}
         {# Step 1o3 (F-5): the only button for a new issue, for whoever may add one now. #}
         <a href="{{ url_for('issues.new', event=event.code) }}" class="gu-btn gu-btn--primary gu-btn--sm gu-eventpage__newissue"><span aria-hidden="true">+</span> {{ _('New issue') }}</a>
         {% endif %}
       </div>
-      {% if rows %}
-      <ol class="gu-eventpage__issues">
-        {% for issue, n_proposals, n_people in rows %}
-        <li class="gu-eventpage__issue">
-          <span class="gu-eventpage__pos">{{ loop.index }}</span>
-          <span class="gu-eventpage__issuebody">
-            <span><span class="gu-issuelist__phase{% if issue.is_closed %} is-closed{% endif %}">{% if issue.is_closed %}{{ _('Closed') }}{% else %}{{ phase_labels.get(issue.phase, issue.phase) }}{% endif %}</span></span>
-            <a class="gu-eventpage__issuetitle" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>
-            <span class="gu-threadlist__meta gu-issuelist__meta">
-              {% if issue.created_by %}<span>{{ _('submitted by') }} {{ issue.created_by.public_name }}</span>{% endif %}
-              <span>{{ ngettext('%(num)d proposal', '%(num)d proposals', n_proposals) }}</span>
-              <span>{{ ngettext('%(num)d participant', '%(num)d participants', n_people) }}</span>
-            </span>
-          </span>
-        </li>
-        {% endfor %}
-      </ol>
-      {% else %}
-      {# Step 1o3 (T8): the empty list, the same for everyone. #}
-      <p class="gu-threadlist__empty gu-eventpage__empty">{{ _('No issues yet.') }}</p>
-      {% endif %}
+      {#- Step 1q (D): the list is a partial, so the semi-live page can replace it with a new version. #}
+      <div id="eventIssues"{% if live %} data-live-code="{{ event.code }}"{% endif %}>{% include 'events/_issue_list.html' %}</div>
+      {% if live %}<p class="gu-sr-only" id="eventLive" aria-live="polite"></p>{% endif %}
     </section>
 
   </div>

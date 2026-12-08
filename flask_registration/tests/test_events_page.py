@@ -383,14 +383,16 @@ def test_have_your_say_labels_and_filters(app, make_user, on):
     nav = page.split('aria-label="Vraagstukken filteren"')[1].split('</nav>')[0]
     assert [re.sub(r'\s+', ' ', t).strip() for t in re.findall(r'>([^<]+)</a>', nav)] == \
         ['Alle', 'Voor iedereen', 'Van events', 'Lopend', 'Afgerond']
-    row = page.split(online.title)[0].rsplit('<li', 1)[1]
+    # Step 1q (C): the kind after the maker, under the title.
+    row = page.split(online.title)[1].split('</li>')[0]
     assert 'Voor iedereen' in row and '>Online' not in row
-    row = page.split(issue.title)[0].rsplit('<li', 1)[1]
+    row = page.split(issue.title)[1].split('</li>')[0]
     assert f'<a href="/{event.code}" class="gu-issue-kind__event">' in row
     assert event.name in row.split('gu-issue-kind__event')[1].split('</a>')[0]
-    # Step 1o6 (T12): the globe after the time, not the zone in words; a picture inside the row.
-    assert '15 jan 2027 19:00 <span class="gu-tz gu-tz--static" title="Tijd in Amsterdam">' in row
-    assert '<span class="gu-sr-only">(Tijd in Amsterdam)</span></span>, Forum, Groningen' in row
+    # Step 1o6 (T12): the globe after the time, not the zone in words. Step 1q (C): the line after the
+    # maker is not inside a link, so the globe is a button.
+    assert '15 jan 2027 19:00 <span class="gu-tz"' in row and 'title="Tijd in Amsterdam"' in row
+    assert 'gu-tz--static' not in row and ', Forum, Groningen' in row
     assert '(tijd in Amsterdam)' not in row
     # No link inside a link: the row is no anchor, the title is its own link.
     assert '<a class="gu-threadlist__link' not in row

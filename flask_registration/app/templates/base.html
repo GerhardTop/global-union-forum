@@ -88,6 +88,8 @@
     {% include '_mt_script.html' %}
     {# Step 1o6 (T12): the label of the time zone icons after every clock time (events/_tz.html). #}
     {% include 'events/_tz_script.html' %}
+    {# Step 1q (D): the bell, and on the event page the list, bring themselves up to date (NEW_MARKERS). #}
+    {% if config.NEW_MARKERS and current_user.is_authenticated %}{% include '_live_script.html' %}{% endif %}
     {# Accessibility: fields with an error are linked to their error text (static/js/field_errors.js). #}
     <script src="{{ static_v('js/field_errors.js') }}" nonce="{{ csp_nonce() }}" defer></script>
 </body>

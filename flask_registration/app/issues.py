@@ -549,10 +549,30 @@ def _owns_issue(user, issue):
     return issue is not None and issue.created_by_id is not None and issue.created_by_id == user.id
 
 
+def _organiser(user, issue):
+    """Step 1q (F, K26): the organiser of a non-public event moderates its content
+    like a senior moderator (events.organiser_moderates)."""
+    from app import events
+    return events.organiser_moderates(user, issue)
+
+
+def can_moderate_content(user, issue):
+    """Step 1q (F): may act on the content of this issue as a moderator (conduct
+    actions, disputed facts, closing and reopening): a moderator, or the organiser
+    of its non-public event."""
+    return _acting(user) and (user.can_moderate() or _organiser(user, issue))
+
+
+def can_archive_issue(user, issue):
+    """Archive or take out of the archive: an admin, or the organiser of a
+    non-public event (step 1q, F)."""
+    return _acting(user) and (bool(user.is_admin) or _organiser(user, issue))
+
+
 def can_delete_issue(user, issue):
     if not _acting(user):
         return False
-    if user.is_admin:
+    if user.is_admin or _organiser(user, issue):   # step 1q (F): apart from the senior setting
         return True
     if _is_senior(user):
         return _owns_issue(user, issue) or delete_setting('delete.senior_can_delete_issues')
@@ -564,7 +584,7 @@ def can_delete_issue(user, issue):
 def can_hide_proposal(user, proposal):
     if not _acting(user):
         return False
-    if user.is_admin or _is_senior(user):
+    if user.is_admin or _is_senior(user) or _organiser(user, proposal.issue):
         return True
     if _is_moderator(user):
         return _owns_issue(user, proposal.issue)
@@ -574,7 +594,7 @@ def can_hide_proposal(user, proposal):
 def can_delete_proposal(user, proposal):
     if not _acting(user):
         return False
-    if user.is_admin or _is_senior(user):
+    if user.is_admin or _is_senior(user) or _organiser(user, proposal.issue):
         return True
     if (_is_moderator(user) and _owns_issue(user, proposal.issue)
             and delete_setting('delete.moderator_can_delete_own_issue_proposals')):
@@ -751,6 +771,10 @@ def purge(issue, commit=True):
         issue_proposals.delete_reads(prop_ids)
         IssueProposal.query.filter(IssueProposal.id.in_(prop_ids)).delete(synchronize_session=False)
     issue_lifecycle.delete_follows(issue_ids=[issue.id])
+    from app.models import IssueReport
+    IssueReport.query.filter_by(issue_id=issue.id).delete(synchronize_session=False)  # step 1q (E)
+    from app import new_markers
+    new_markers.delete_reads(issue_ids=[issue.id])  # step 1q (D)
     from app import notifications
     notifications.delete_for_issues([issue.id])
     IssueEventDay.query.filter_by(issue_id=issue.id).delete(synchronize_session=False)
