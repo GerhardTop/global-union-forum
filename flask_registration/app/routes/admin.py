@@ -294,14 +294,23 @@ def issue_manage(issue_id):
     """Delete rights step 2: the manage screen of one issue (docs/design/beheer.html).
     Hide, show or delete its proposals, archive or delete the issue, each only
     when this viewer has that right; plus who may do what and the log."""
-    from app import issue_proposals as ip
-    from app import issues, reports
-    from app.models import Issue, IssueProposal, time_ago
+    from app import issues
+    from app.models import Issue
     issue = db.session.get(Issue, issue_id)
     if issue is None:
         abort(404)
     if not issues.can_manage_issue(current_user, issue):
         abort(403)
+    return issue_manage_page(issue)
+
+
+def issue_manage_page(issue, back_url=None, after_delete=None):
+    """The manage screen of one issue, for /moderator and (step 1q2) for the
+    organiser under /events/<code>/beheer/<issue_id>: back_url is then the
+    link back "‹ Manage", after_delete where deleting leads."""
+    from app import issue_proposals as ip
+    from app import issues, reports
+    from app.models import IssueProposal, time_ago
     proposals = (IssueProposal.query.filter_by(issue_id=issue.id)
                  .order_by(IssueProposal.is_final.desc(), IssueProposal.created_at, IssueProposal.id).all())
     ids = [p.id for p in proposals]
@@ -332,7 +341,8 @@ def issue_manage(issue_id):
                            discussion_count=discussion, rights=issues.rights_on(current_user, issue),
                            open_count=reports.open_counts_by_issue().get(issue.id, 0),
                            phase_labels_all=_phase_labels(), log=log, people=people,
-                           here=request.full_path.rstrip('?'), ago=time_ago)
+                           here=request.full_path.rstrip('?'), ago=time_ago, back_url=back_url,
+                           after_delete=after_delete or request.full_path.rstrip('?'))
 
 
 # Delete rights step 4: the two delete-rights switches, admin only.

@@ -21,8 +21,9 @@
   <div class="gu-mgmt__wrap">
 
     <header class="gu-mgmt__head">
-      {% from '_back.html' import back_issue with context %}
-      {{ back_issue(issue) }}
+      {% from '_back.html' import back, back_issue with context %}
+      {#- Step 1q2: under the manage page of an event the link goes back to that page. #}
+      {% if back_url %}{{ back(_('Manage'), back_url) }}{% else %}{{ back_issue(issue) }}{% endif %}
       <h1 class="gu-mgmt__title" lang="{{ issue.lang or lang }}">{{ issue.title }}</h1>
       <div class="gu-mgmt__pills">
         <span class="gu-pill gu-mgmt__pill--phase">{% if issue.is_closed and not issue.is_archived %}{{ _('Closed') }}{% else %}{{ _('Phase') }} {{ phase_labels_all.get(issue.phase, issue.phase) }}{% endif %}</span>
@@ -48,9 +49,9 @@
                 <span class="gu-mgmt__dot" aria-hidden="true"></span><span>{{ ngettext('%(num)d reaction', '%(num)d reactions', discussion_count) }}</span>
               </div>
             </div>
-            {% if rights.admin or rights.delete_issue %}
+            {% if rights.archive or rights.delete_issue %}
             <div class="gu-mgmt__actions">
-              {% if rights.admin %}
+              {% if rights.archive %}
               {% if issue.is_archived %}
               <form method="POST" action="{{ url_for('issues.unarchive_issue', issue_id=issue.id) }}">
                 {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
@@ -64,7 +65,7 @@
               {% endif %}
               {% endif %}
               {% if rights.delete_issue %}
-              <a class="gu-btn gu-btn--ghost gu-btn--danger" href="{{ url_for('issues.delete_issue', issue_id=issue.id, next=here) }}">{{ icon(i_bin) }}{{ _('Delete issue') }}</a>
+              <a class="gu-btn gu-btn--ghost gu-btn--danger" href="{{ url_for('issues.delete_issue', issue_id=issue.id, next=after_delete) }}">{{ icon(i_bin) }}{{ _('Delete issue') }}</a>
               {% endif %}
             </div>
             {% endif %}
@@ -80,7 +81,7 @@
             </div>
             <nav class="gu-mgmt__seg" aria-label="{{ _('Which proposals') }}">
               {% for key, label in (('alle', pgettext('filter', 'All')), ('zichtbaar', pgettext('filter', 'Visible')), ('verborgen', pgettext('filter', 'Hidden'))) %}
-              <a href="{{ url_for('admin.issue_manage', issue_id=issue.id, toon=None if key == 'alle' else key) }}#voorstellen"{% if shown == key %} class="is-on" aria-current="true"{% endif %}>{{ label }} <span class="gu-mgmt__c">{{ tally[key] }}</span></a>
+              <a href="{{ url_for(request.endpoint, toon=None if key == 'alle' else key, **request.view_args) }}#voorstellen"{% if shown == key %} class="is-on" aria-current="true"{% endif %}>{{ label }} <span class="gu-mgmt__c">{{ tally[key] }}</span></a>
               {% endfor %}
             </nav>
           </div>
@@ -138,7 +139,7 @@
         <section class="gu-mgmt__card gu-mgmt__aside" aria-labelledby="mgmtRights">
           <h2 class="gu-eyebrow" id="mgmtRights">{{ _('Who may do what') }}</h2>
           <div class="gu-mgmt__role">
-            <span class="gu-pill gu-mgmt__pill--role">{% if rights.admin %}Admin{% elif rights.senior %}Senior moderator{% else %}Moderator{% endif %}</span>
+            <span class="gu-pill gu-mgmt__pill--role">{% if rights.admin %}Admin{% elif rights.senior %}Senior moderator{% elif rights.organiser %}{{ _('Organiser') }}{% else %}Moderator{% endif %}</span>
             {% if rights.own %}<span class="gu-mgmt__rolenote">{{ _('this is your issue') }}</span>{% endif %}
           </div>
           {% set may = [] %}
@@ -147,7 +148,7 @@
           {% if rights.delete_issue %}{% set _ignored = may.append(_('Delete this issue itself')) %}{% endif %}
           {% if rights.admin %}{% set _ignored = may.append(_('Archive issues and set the rights')) %}{% endif %}
           {# The one thing this viewer may not do here (an admin may do everything). #}
-          {% if rights.admin %}{% set locked = None %}
+          {% if rights.admin or rights.organiser %}{% set locked = None %}
           {% elif not rights.delete_proposals %}{% set locked = _('Deleting proposals is turned off for moderators') %}
           {% elif rights.delete_any_issue %}{% set locked = _('Only an admin can set the rights') %}
           {% else %}{% set locked = _("Only an admin can delete someone else's issue") %}{% endif %}
@@ -162,7 +163,9 @@
           {# "Rechten": a link to the rights page for an admin; plain text for a moderator, who cannot change them. #}
           {% set rights_word = (_('Rights')) %}
           {% if rights.admin %}{% set rights_word %}<a href="{{ url_for('admin.rights_settings') }}" class="gu-mgmt__rightslink">{{ _('Rights') }}</a>{% endset %}{% endif %}
+          {% if not rights.organiser %}
           <p class="gu-mgmt__rightsnote">{% if rights.admin %}{% trans rights_word=rights_word %}A senior moderator may delete all proposals. An admin may do everything. You set these rights under {{ rights_word }}.{% endtrans %}{% else %}{% trans rights_word=rights_word %}A senior moderator may delete all proposals. An admin may do everything. An admin sets these rights under {{ rights_word }}.{% endtrans %}{% endif %}</p>
+          {% endif %}
         </section>
 
         {# ── Log ────────────────────────────────────────────────── #}

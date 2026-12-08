@@ -431,6 +431,8 @@ def report_proposal(issue_id, proposal_id):
     already = ProposalReport.query.filter_by(proposal_id=proposal.id, reporter_id=current_user.id, decision=None).first()
     if already is None:
         db.session.add(ProposalReport(proposal_id=proposal.id, reporter_id=current_user.id, reason=reason[:500]))
+        from app import event_manage   # step 1q2: the organiser of a non-public event
+        event_manage.notify_organiser(issue, actor_id=current_user.id, author_id=proposal.created_by_id)
         db.session.commit()
         flash(gettext('Thanks, your report has been sent to a moderator.'), 'success')
     return redirect(nxt)
@@ -1031,6 +1033,10 @@ def delete_issue(issue_id):
             event_back = (url_for('events.page', code=event_code) if db.session.get(Event, event_id) is not None
                           else url_for('events.lookup'))
         flash(gettext('The issue has been deleted.'), 'success')
+        # Step 1q2: from the manage page of an event back to that page, while the event exists.
+        if (back and event_code is not None and back.startswith(f'/events/{event_code}/beheer')
+                and db.session.get(Event, event_id) is not None):
+            return redirect(url_for('events.manage', code=event_code) + '#vraagstukken')
         # From the manage screen back to the moderator overview (the screen itself is gone);
         # step 1q (F): the organiser, who has no moderator overview, to his event.
         if back and current_user.can_moderate():

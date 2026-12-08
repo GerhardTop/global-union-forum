@@ -626,6 +626,9 @@ def hide(proposal, user, now=None):
     proposal.hidden_at = now or datetime.utcnow()
     proposal.hidden_by_id = getattr(user, 'id', None)
     log_action(user, 'hide', 'proposal', proposal.id, proposal.statement, issue_id=proposal.issue_id)
+    if user is not None:   # step 1q2: its open reports are handled with it
+        from app import reports
+        reports.resolve_open('proposal', proposal.id, 'verborgen', user)
     return True
 
 
@@ -658,10 +661,14 @@ def rights_on(user, issue):
     independent of the proposals that happen to exist."""
     admin, senior = bool(user.is_admin), _is_senior(user)
     own = _owns_issue(user, issue)
+    # Step 1q2 (K26): the organiser of a non-public event, like a senior moderator for its content.
+    organiser = not admin and not senior and _organiser(user, issue)
     return {
-        'admin': admin, 'senior': senior and not admin, 'own': own,
-        'hide_proposals': admin or senior or own,
-        'delete_proposals': admin or senior or (own and delete_setting('delete.moderator_can_delete_own_issue_proposals')),
+        'admin': admin, 'senior': senior and not admin, 'own': own, 'organiser': organiser,
+        'archive': can_archive_issue(user, issue),
+        'hide_proposals': admin or senior or own or organiser,
+        'delete_proposals': admin or senior or organiser
+        or (own and delete_setting('delete.moderator_can_delete_own_issue_proposals')),
         'delete_issue': can_delete_issue(user, issue),
         'delete_any_issue': admin or (senior and delete_setting('delete.senior_can_delete_issues')),
     }

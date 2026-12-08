@@ -131,6 +131,7 @@ def move(post, rule, explanation, lang, actor=None):
     case.acted_at, case.acted_by_id = now, getattr(actor, 'id', None)
     case.confirmed_at = case.confirmed_by_id = None
     case.restored_at = case.restored_by_id = None
+    _handle_reports(post, 'verplaatst', actor)
     return case
 
 
@@ -144,7 +145,17 @@ def hide(post, explanation, lang, actor=None):
     case.acted_at, case.acted_by_id = now, getattr(actor, 'id', None)
     case.confirmed_at = case.confirmed_by_id = None
     case.restored_at = case.restored_by_id = None
+    _handle_reports(post, 'verborgen', actor)
     return case
+
+
+def _handle_reports(post, decision, actor):
+    """Step 1q2: a moderator or the organiser moved or hid the post (also from
+    the conversation or the manage page of an event): its open reports are
+    handled with that decision. Not by the AI."""
+    if actor is not None:
+        from app import reports
+        reports.resolve_open('post', post.id, decision, actor)
 
 
 def flag_doubt(post, rule, explanation, lang):
@@ -154,6 +165,8 @@ def flag_doubt(post, rule, explanation, lang):
     case.rule = rule if rule in CONDUCT_RULES else None
     case.source = 'ai'
     case.explanation, case.explanation_lang = explanation, lang
+    from app import event_manage   # step 1q2: the organiser of a non-public event
+    event_manage.notify_organiser(event_manage.issue_of_post(post), author_id=post.user_id, post_id=post.id)
     return case
 
 
@@ -184,9 +197,16 @@ def confirm(case, actor, note=None):
 
 def can_decide_objection(case, user):
     """Bij voorkeur een senior moderator: senior moderators en de admin, niet
-    de auteur en niet de moderator die het besluit nam."""
-    return (getattr(user, 'is_authenticated', False) and user.is_senior_moderator
-            and case.post.user_id != user.id and case.acted_by_id != user.id)
+    de auteur en niet de moderator die het besluit nam. Step 1q2 (K26): also
+    the organiser of a non-public event, for the contributions in its issues."""
+    if not getattr(user, 'is_authenticated', False) or case.post is None:
+        return False
+    if case.post.user_id == user.id or case.acted_by_id == user.id:
+        return False
+    if user.is_senior_moderator:
+        return True
+    from app import event_manage, events
+    return events.organiser_moderates(user, event_manage.issue_of_post(case.post))
 
 
 def object_to(case, author, text):
@@ -196,6 +216,11 @@ def object_to(case, author, text):
     from app import notifications
     notifications.emit('bezwaar', notifications.senior_moderators(), post_id=case.post_id,
                        thread_id=case.post.thread_id if case.post is not None else None, actor_id=author.id)
+    # Step 1q2: the organiser of a non-public event, not about their own decision.
+    from app import event_manage
+    event_manage.notify_organiser(event_manage.issue_of_post(case.post), actor_id=author.id,
+                                  author_id=case.post.user_id if case.post is not None else None,
+                                  decided_by_id=case.acted_by_id, post_id=case.post_id)
     return obj
 
 

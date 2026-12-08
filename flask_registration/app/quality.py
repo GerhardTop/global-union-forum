@@ -582,12 +582,17 @@ def judge_item(kind, item_id, client=None):
             report_model, key = ((IssueReport, 'issue_id') if kind == 'issue'
                                  else (ProposalReport, 'proposal_id'))
             report = report_model.query.filter_by(**{key: item.id}, source='ai', decision=None).first()
-            if report is None:
+            is_new = report is None
+            if is_new:
                 report = report_model(**{key: item.id}, source='ai')
-                db.session.add(report)
             report.reason = reason[:500]
             report.rule = rule
             report.created_at = datetime.utcnow()
+            if is_new:
+                db.session.add(report)
+                from app import event_manage   # step 1q2: the organiser of a non-public event
+                event_manage.notify_organiser(item if kind == 'issue' else item.issue,
+                                              author_id=item.created_by_id)
             db.session.commit()
         return verdict
     except Exception as exc:  # best effort: no verdict, the item stays as it is

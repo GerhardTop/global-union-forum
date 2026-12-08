@@ -47,9 +47,14 @@
           <p class="gu-eventpage__by">{% if event.created_by %}{# TRANSLATORS: on the event page: who organises the event. #}{{ _('Organiser: %(name)s', name=event.created_by.public_name) }}{% endif %}{% if event.created_by and archived %} <span aria-hidden="true">·</span> {% endif %}{% if archived %}<span class="gu-cockpit__state">{{ _('Archived') }}</span>{% endif %}</p>
           {% endif %}
         </div>
-        {% if manage %}
+        {% if manage or can_open_manage %}
         <div class="gu-eventpage__actions">
-          <a href="{{ url_for('events.settings', code=event.code) }}" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Settings') }}</a>
+          {#- Step 1q2 (K26): the manage page of the event, with the number of open reports (none at zero). #}
+          {% if can_open_manage %}<a href="{{ url_for('events.manage', code=event.code) }}" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Manage') }}
+          {%- if manage_count %}<span class="gu-eventpage__count gu-eventpage__managecount" aria-hidden="true">{{ manage_count }}</span>
+          {#- TRANSLATORS: for screen readers, after the button Manage on the event page. #}
+          <span class="gu-sr-only"> {{ ngettext('%(num)d open report', '%(num)d open reports', manage_count) }}</span>{% endif %}</a>{% endif %}
+          {% if manage %}<a href="{{ url_for('events.settings', code=event.code) }}" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Settings') }}</a>{% endif %}
         </div>
         {% endif %}
       </div>

@@ -1626,6 +1626,9 @@ def forum_report_post(post_id):
         from app import notifications
         notifications.emit('melding', notifications.moderators(), post_id=post.id, thread_id=post.thread_id,
                            actor_id=current_user.id)
+        from app import event_manage   # step 1q2: the organiser of a non-public event
+        event_manage.notify_organiser(event_manage.issue_of_post(post), actor_id=current_user.id,
+                                      author_id=post.user_id, post_id=post.id)
         db.session.commit()
         flash(gettext('Thanks, your report has been sent to a moderator.'), 'success')
     return redirect(nxt)
@@ -1824,6 +1827,7 @@ def conduct_objection_decide(objection_id):
         conduct.confirm(case, current_user, note)
     elif decision == 'terugplaatsen':
         conduct.restore(case, current_user, note)
+        _log_conduct('restore_post', case.post, _post_issue(case.post))   # step 1q2: in the log, as elsewhere
     else:
         abort(400)
     db.session.commit()

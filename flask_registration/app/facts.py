@@ -85,6 +85,9 @@ def dispute(fact, user, reason, note=None, lang=None):
                              thread_id=fact.thread_id, actor_id=user.id)
     notifications.emit('betwist', notifications.senior_moderators(), post_id=fact.id, thread_id=fact.thread_id,
                        actor_id=user.id)
+    from app import event_manage   # step 1q2: the organiser of a non-public event
+    event_manage.notify_organiser(event_manage.issue_of_post(fact), actor_id=user.id, author_id=fact.user_id,
+                                  post_id=fact.id)
     return row
 
 

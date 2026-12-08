@@ -1,0 +1,36 @@
+{#
+  Partial: moderator/_rows.html (step 1q2). The row macros of the moderator
+  overview (fase 2c, compacte rijen volgens Main.dc.html), shared by
+  /moderator and the manage page of an event (/events/<code>/beheer).
+  Import with context: they use can_manage (whether the issue label leads to
+  the manage screen), wait_bucket and lang.
+#}
+{% from '_mt.html' import mt_inline with context %}
+{% macro ctx_pill(issue=None, thread=None) -%}
+{%- if issue -%}
+{#- Delete rights step 2: to the manage screen when this viewer may open it, else the public page. -#}
+<a class="gu-pill gu-pill--ctx" href="{{ url_for('admin.issue_manage', issue_id=issue.id) if can_manage(issue) else url_for('issues.show', issue_id=issue.id) }}" ><span class="gu-arrow" aria-hidden="true"></span>{{ mt_inline(issue, 'title') }}</a>
+{%- elif thread -%}
+<a class="gu-pill gu-pill--ctx" href="{{ url_for('forum.forum_thread', thread_id=thread.id) }}"><span class="gu-arrow" aria-hidden="true"></span>{{ thread.title(lang)|select|join(' ') }}</a>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro post_ctx(post) -%}
+{%- set th = post.thread if post else None -%}
+{{ ctx_pill(th.issues[0] if th and th.issues else None, th) }}
+{%- endmacro %}
+
+{% macro age_pill(dt) -%}
+{%- set w = wait_bucket(dt) -%}
+{%- if w %}<span class="gu-pill gu-age gu-age--{{ w.sev }}">{{ w.label }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro excerpt(text, href=None) -%}
+{%- set t = (text or '')|replace('\n', ' ') -%}
+{%- set t = t[:140] ~ ('…' if t|length > 140 else '') -%}
+{%- if href %}<a class="gu-mrow__title" href="{{ href }}">{{ t }}</a>{% else %}<span class="gu-mrow__title">{{ t }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro review_summary() -%}
+<summary class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Review') }}</summary>
+{%- endmacro %}

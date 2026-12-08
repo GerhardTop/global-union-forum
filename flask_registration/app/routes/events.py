@@ -248,6 +248,10 @@ def page(code):
     counted = events.issue_rows(rows)
     archived = event.archived_at is not None
     manage = events.can_manage(event, current_user) and not archived
+    # Step 1q2: the button Manage with the number of open reports, for who may open the manage page.
+    from app import event_manage
+    can_open_manage = event_manage.can_open(event, current_user)
+    manage_count = len(event_manage.open_rows(event, current_user, rows)) if can_open_manage else 0
     unfinished = [i for i in rows if not issues.is_finished(i)]
     labels = _inject_phase_labels()
     phases = []
@@ -271,7 +275,8 @@ def page(code):
         local_days=events.local_days(event) if event.format in ('online', 'hybrid') else None,
         invitation=events.invitation_text(event, lang) if manage else None,
         # Step 1q (D): the dot before what is new (one query), and the semi-live list.
-        new_states=new_markers.states(rows, current_user), live=new_markers.on_for(current_user), **labels)
+        new_states=new_markers.states(rows, current_user), live=new_markers.on_for(current_user),
+        can_open_manage=can_open_manage, manage_count=manage_count, **labels)
 
 
 @events_bp.route('/events')
@@ -379,6 +384,94 @@ def next_phase(code):
     # Step 1k (artboard 1f): what changes per step; a stronger warning before Voting.
     return render_template('events/next_phase.html', event=event, phase_label=label, upcoming=upcoming,
                            current=events.current_phase(event), to_voting=upcoming == 'stemmen')
+
+
+# ── Step 1q2: the manage page of an event (K26, docs/design/event-beheer.html) ──
+
+def _manage_event(code):
+    """The event whose manage page this viewer may open (event_manage.can_open), else 404."""
+    from app import event_manage
+    event = events.by_code(code)
+    if event is None or not event_manage.can_open(event, current_user):
+        abort(404)
+    return event
+
+
+@events_bp.route('/events/<code>/beheer')
+@login_required
+def manage(code):
+    """The open reports of the event and its issues, each issue with a link to
+    its manage screen. The organiser of a non-public event and the moderators."""
+    from app import event_manage, reports
+    event = _manage_event(code)
+    if event.code != code:
+        return redirect(url_for('events.manage', code=event.code), code=301)
+    issue_list = event_manage.issues_of(event)
+    rows = event_manage.open_rows(event, current_user, issue_list)
+    organiser = event_manage.is_organiser_now(event, current_user)
+    content_i18n.preload([event], 'name')
+    content_i18n.preload(issue_list, 'title')
+    content_i18n.preload([r.obj.fact for r in rows if r.kind == 'dispute'], 'fact_title', 'body')
+    content_i18n.preload([r.obj for r in rows if r.kind == 'dispute'], 'note')
+    from app.routes.forum import _auto_translate
+    return render_template('events/manage.html', event=event, rows=rows, issue_list=issue_list,
+                           proposal_counts=event_manage.proposal_counts([i.id for i in issue_list]),
+                           wait_bucket=reports.wait_bucket, can_manage=lambda issue: False,
+                           auto_translate=_auto_translate(),
+                           may_hide_proposal=lambda p: issues.can_hide_proposal(current_user, p),
+                           may_delete_proposal=lambda p: issues.can_delete_proposal(current_user, p),
+                           may_delete_issue=lambda i: issues.can_delete_issue(current_user, i),
+                           may_manage_issue=lambda i: organiser or issues.can_manage_issue(current_user, i))
+
+
+@events_bp.route('/events/<code>/beheer/melding/<kind>/<int:item_id>', methods=['POST'])
+@login_required
+def manage_report(code, kind, item_id):
+    """A report on the manage page: "Do nothing" (or "No violation") for a
+    contribution, fact, proposal or issue, and "Close issue" for an issue.
+    Moving, hiding and deleting go through their own routes, as in /moderator."""
+    from app import event_manage, reports
+    event = _manage_event(code)
+    _require_csrf()
+    kind = {'bijdrage': 'post', 'feit': 'post', 'voorstel': 'proposal', 'vraagstuk': 'issue'}.get(kind)
+    melding = reports.find(kind, item_id) if kind else None
+    if melding is None or melding.issue is None or melding.issue.event_id != event.id:
+        abort(404)
+    if not issues.can_moderate_content(current_user, melding.issue) or melding.author_id == current_user.id:
+        abort(403)
+    action = request.form.get('action')
+    if action == 'handhaven':
+        reports.resolve(melding, 'handhaven', None, current_user)
+    elif action == 'sluiten' and kind == 'issue':
+        issue = melding.issue
+        issue.is_closed = True
+        if issue.thread is not None:
+            issue.thread.is_closed = True
+        issues.log_action(current_user, 'close_issue', 'issue', issue.id, issue.title)
+        reports.resolve(melding, 'gesloten', None, current_user)
+    else:
+        abort(400)
+    db.session.commit()
+    return redirect(url_for('events.manage', code=event.code) + '#meldingen', code=303)
+
+
+@events_bp.route('/events/<code>/beheer/<int:issue_id>')
+@login_required
+def manage_issue(code, issue_id):
+    """The manage screen of one issue of the event (moderator/beheer.html), with
+    the link back to the manage page of the event and only the buttons this
+    viewer may use."""
+    from app import event_manage
+    from app.models import Issue
+    from app.routes.admin import issue_manage_page
+    event = _manage_event(code)
+    issue = db.session.get(Issue, issue_id)
+    if issue is None or issue.event_id != event.id:
+        abort(404)
+    if not (event_manage.is_organiser_now(event, current_user) or issues.can_manage_issue(current_user, issue)):
+        abort(404)
+    back = url_for('events.manage', code=event.code)
+    return issue_manage_page(issue, back_url=back, after_delete=back)
 
 
 @events_bp.route('/events/<code>/niet-meer-meedoen', methods=['GET', 'POST'])

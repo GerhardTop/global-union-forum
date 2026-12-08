@@ -97,7 +97,8 @@ def user_activity(user):
 
 
 def wait_bucket(dt):
-    """Een wachttijd als label plus ernst (hot vanaf 5 dagen, warm vanaf 1 dag)."""
+    """Een wachttijd als label plus ernst (hot vanaf 5 dagen, warm vanaf 1 dag).
+    Step 1q2: under an hour in minutes."""
     if dt is None:
         return None
     secs = (datetime.utcnow() - dt).total_seconds()
@@ -106,8 +107,12 @@ def wait_bucket(dt):
     from flask_babel import ngettext
     if days >= 1:
         label = ngettext('%(num)d day', '%(num)d days', days)
+    elif hours >= 1:
+        label = ngettext('%(num)d hour', '%(num)d hours', hours)
     else:
-        label = ngettext('%(num)d hour', '%(num)d hours', max(hours, 1))
+        # Step 1q2: under an hour in minutes (at least 1), not "1 hour" for a report of two minutes.
+        # TRANSLATORS: how long a report has been waiting, under an hour, in a small pill ("3 min").
+        label = ngettext('%(num)d min', '%(num)d min', max(int(secs // 60), 1))
     sev = 'hot' if days >= 5 else ('warm' if days >= 1 else 'cool')
     return {'label': label, 'sev': sev}
 
@@ -241,6 +246,19 @@ def resolve(melding, decision, note, actor):
         r.decision_note = (note or None)
         r.decided_by_id = actor.id
         r.decided_at = now
+
+
+def resolve_open(kind, item_id, decision, actor):
+    """Step 1q2: the item was moved, hidden or closed (also from elsewhere than
+    the review page): its open reports, by participants and the AI, are
+    handled with that decision. kind: 'post', 'proposal' or 'issue'. Commit
+    niet zelf."""
+    model, key = {'post': (PostReport, 'post_id'), 'proposal': (ProposalReport, 'proposal_id'),
+                  'issue': (IssueReport, 'issue_id')}[kind]
+    rows = model.query.filter_by(**{key: item_id}, decision=None).all()
+    if rows:
+        resolve(Melding(kind, None, None, rows), decision, None, actor)
+    return len(rows)
 
 
 def open_counts_by_issue(meldingen=None):

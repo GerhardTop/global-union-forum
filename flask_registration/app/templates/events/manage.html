@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Manage') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{#
+  Step 1q2 (K26, docs/design/event-beheer.html): the manage page of an event,
+  for its organiser while the event is not public and not archived, and for
+  the moderators. Two sections with the rows of the moderator overview
+  (moderator/_rows.html): the open reports of the event, oldest first, each
+  with Review and the actions of its kind (the same forms as in /moderator),
+  and the issues of the event, each with a link to its manage screen.
+  Context: event, rows (event_manage.Row), issue_list, proposal_counts,
+  wait_bucket, can_manage, auto_translate.
+#}
+{% block content_outer %}{% block content %}
+{% from '_back.html' import back_event with context %}
+{% from '_mt.html' import mt, mt_fact, mt_inline with context %}
+{% from 'moderator/_userlink.html' import user_link with context %}
+{% from 'moderator/_rows.html' import ctx_pill, post_ctx, age_pill, excerpt, review_summary with context %}
+{% set here = url_for('events.manage', code=event.code) %}
+{% set back_to = here ~ '#meldingen' %}
+
+{#- "Do nothing" or "No violation" for a report, and "Close issue" for an issue: one form per button. -#}
+{% macro report_button(m, action, label, primary=false) -%}
+<form method="POST" action="{{ url_for('events.manage_report', code=event.code, kind={'post': 'bijdrage', 'proposal': 'voorstel', 'issue': 'vraagstuk'}[m.kind], item_id=m.id) }}">
+  {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+  <button type="submit" name="action" value="{{ action }}" class="gu-btn {{ 'gu-btn--primary' if primary else 'gu-btn--ghost' }} gu-btn--sm">{{ label }}</button>
+</form>
+{%- endmacro %}
+
+<div class="gu-forum gu-forum--soft" lang="{{ lang }}">
+  <div class="gu-forum__inner">
+    {{ back_event(event) }}
+    <h1 class="gu-forum__title">{{ _('Manage') }}</h1>
+    <div class="gu-mod gu-eventmanage">
+
+      <section class="gu-mod-group" id="meldingen" aria-labelledby="mgMeld">
+        {# TRANSLATORS: heading on the manage page of an event, with the number of open reports. #}
+        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgMeld">{% if rows %}{{ _('Reports (%(num)d)', num=rows | length) }}{% else %}{{ _('Reports') }}{% endif %}</h2>
+        {% if rows %}
+        <div class="gu-mod-rows">
+          {% for r in rows %}
+          {% if r.kind == 'report' %}
+          {% set m = r.obj %}
+          {% set first = m.reports[0] %}
+          <div class="gu-mrow">
+            <div class="gu-mrow__body">
+              <div class="gu-mrow__line"><strong>{{ user_link(m.author_id, m.author_name or _('anonymous')) }}</strong>{% if m.kind != 'issue' %} <span class="gu-mrow__dot">·</span> {{ ctx_pill(m.issue) }}{% endif %} {{ excerpt(m.snippet, post_url(m.item) if m.kind == 'post' else (url_for('issues.show', issue_id=m.item.id) if m.kind == 'issue' else url_for('issues.proposal', issue_id=m.issue.id, proposal_id=m.id))) }}</div>
+              {% if m.by_ai %}
+              <p class="gu-mrow__reason">{{ conduct_rule_label(m.rule) if m.rule else _('Conduct rules') }} · {{ _('AI:') }} {{ first.reason }}</p>
+              {% else %}
+              {# TRANSLATORS: on the manage page of an event: who reported the item, followed by " · " and the reason. #}
+              <p class="gu-mrow__reason">{{ _('Reported by %(name)s', name=first.reporter.public_name if first.reporter else deleted_label()) }} · {{ first.reason }}</p>
+              {% endif %}
+            </div>
+            <div class="gu-mrow__side">{{ age_pill(m.oldest_at) }}</div>
+            <details class="gu-mrow__more">
+              {{ review_summary() }}
+              <div class="gu-mrow__panel">
+                {% if m.kind == 'post' %}
+                <div class="gu-quality-mod__actions">{{ report_button(m, 'handhaven', _('Do nothing'), primary=true) }}</div>
+                {% with post=m.item, case=m.item.conduct_case, conduct_next=back_to %}
+                {% include 'forum/_conduct_mod.html' %}
+                {% endwith %}
+                {% elif m.kind == 'proposal' %}
+                <div class="gu-quality-mod__actions">
+                  {{ report_button(m, 'handhaven', _('Do nothing'), primary=true) }}
+                  {% if may_hide_proposal(m.item) and not m.item.is_hidden %}
+                  <form method="POST" action="{{ url_for('issues.hide_proposal', issue_id=m.issue.id, proposal_id=m.id) }}">
+                    {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+                    <input type="hidden" name="next" value="{{ back_to }}">
+                    <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Hide') }}</button>
+                  </form>
+                  {% endif %}
+                  {% if may_delete_proposal(m.item) %}
+                  <a href="{{ url_for('issues.delete_proposal', issue_id=m.issue.id, proposal_id=m.id, next=here) }}" class="gu-btn gu-btn--ghost gu-btn--danger gu-btn--sm">{{ _('Delete') }}</a>
+                  {% endif %}
+                </div>
+                {% else %}
+                <div class="gu-quality-mod__actions">
+                  {{ report_button(m, 'handhaven', _('No violation'), primary=true) }}
+                  {# TRANSLATORS: button on the manage page of an event: close the issue for new contributions. #}
+                  {% if not m.item.is_closed %}{{ report_button(m, 'sluiten', _('Close issue')) }}{% endif %}
+                  {% if may_delete_issue(m.item) %}
+                  <a href="{{ url_for('issues.delete_issue', issue_id=m.item.id, next=here) }}" class="gu-btn gu-btn--ghost gu-btn--danger gu-btn--sm">{{ _('Delete issue') }}</a>
+                  {% endif %}
+                </div>
+                {% endif %}
+              </div>
+            </details>
+          </div>
+
+          {% elif r.kind == 'doubt' %}
+          {% set case = r.obj %}
+          {% set post = case.post %}
+          <div class="gu-mrow">
+            <div class="gu-mrow__body">
+              <div class="gu-mrow__line"><strong>{{ user_link(post.user_id, post.public_author_name()) }}</strong> <span class="gu-mrow__dot">·</span> {{ ctx_pill(r.issue) }} {{ excerpt(post.shown_body, post_url(post)) }}</div>
+              <p class="gu-mrow__reason">{{ conduct_rule_label(case.rule) if case.rule else _('Conduct rules') }}{% if case.explanation %} · {{ _('AI:') }} {{ case.explanation }}{% endif %}</p>
+            </div>
+            <div class="gu-mrow__side">{{ age_pill(case.created_at) }}</div>
+            <details class="gu-mrow__more">
+              {{ review_summary() }}
+              <div class="gu-mrow__panel">
+                {% with conduct_next=back_to %}
+                {% include 'forum/_conduct_mod.html' %}
+                {% endwith %}
+              </div>
+            </details>
+          </div>
+
+          {% elif r.kind == 'objection' %}
+          {% set o = r.obj %}
+          {% set case = o.case %}
+          {% set post = case.post %}
+          <div class="gu-mrow">
+            <div class="gu-mrow__body">
+              <div class="gu-mrow__line"><strong>{{ user_link(post.user_id, post.public_author_name()) }}</strong> <span class="gu-mrow__dot">·</span> {{ ctx_pill(r.issue) }} {{ excerpt(case.body_snapshot or post.shown_body, (url_for('forum.achtergrond') ~ '#zaak-' ~ case.id) if case.on_background else None) }}</div>
+              <p class="gu-mrow__reason">{{ conduct_rule_label(case.rule) if case.rule else _('Conduct rules') }} · {% if case.source == 'ai' %}{{ _('Automatically by the AI') }}{% else %}{{ _('By a moderator') }}{% endif %} · {{ _('Objection:') }} {{ o.text }}</p>
+            </div>
+            <div class="gu-mrow__side">{{ age_pill(o.created_at) }}</div>
+            <details class="gu-mrow__more">
+              {{ review_summary() }}
+              <div class="gu-mrow__panel">
+                <form method="POST" action="{{ url_for('forum.conduct_objection_decide', objection_id=o.id) }}" class="gu-quality-mod__form">
+                  {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+                  <input type="hidden" name="next" value="{{ back_to }}">
+                  <div class="gu-quality-mod__actions">
+                    <button type="submit" name="decision" value="terugplaatsen" class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Restore to the conversation') }}</button>
+                    <button type="submit" name="decision" value="handhaven" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Keep the decision') }}</button>
+                  </div>
+                </form>
+              </div>
+            </details>
+          </div>
+
+          {% else %}
+          {% set row = r.obj %}
+          {% set post = row.fact %}
+          {% set case = post.conduct_case %}
+          {% set reason_labels = {'geen_bron': _('No source'), 'klopt_niet': _('Not correct'), 'niet_relevant': _('Not relevant'), 'misleidend': _('Misleading')} %}
+          <div class="gu-mrow">
+            <div class="gu-mrow__body">
+              <div class="gu-mrow__line"><strong>{{ user_link(post.user_id, post.public_author_name()) }}</strong> <span class="gu-mrow__dot">·</span> {{ ctx_pill(r.issue) }}</div>
+              <div class="gu-mrow__fact">{{ mt_fact(post) }}</div>
+              <p class="gu-mrow__reason">{{ reason_labels.get(row.reason, row.reason) }} · {{ _('by') }} {{ row.user.public_name if row.user else deleted_label() }}{% if row.note %} · {{ _('Explanation') }}:{% endif %}</p>
+              {% if row.note %}{{ mt(row, 'note', 'p', 'gu-mrow__notetext', on_request=true,
+                                   request_url=url_for('forum.fact_dispute_translate', dispute_id=row.id),
+                                   auto=auto_translate | default(false)) }}{% endif %}
+            </div>
+            <div class="gu-mrow__side">{{ age_pill(row.created_at) }}</div>
+            <details class="gu-mrow__more">
+              {{ review_summary() }}
+              <div class="gu-mrow__panel">
+                <p class="gu-quality__meta">{{ _('Source') }}: {{ post.fact_source }}</p>
+                {% with conduct_next=back_to %}
+                {% include 'forum/_conduct_mod.html' %}
+                {% endwith %}
+                <form method="POST" action="{{ url_for('forum.fact_dispute_resolve', dispute_id=row.id) }}" class="gu-quality-mod__form">
+                  {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+                  <input type="hidden" name="next" value="{{ back_to }}">
+                  <div class="gu-quality-mod__actions">
+                    <button type="submit" class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Mark as handled') }}</button>
+                  </div>
+                </form>
+              </div>
+            </details>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% else %}
+        {# TRANSLATORS: on the manage page of an event when nothing is open. #}
+        <p class="gu-mod-bin__empty">{{ _('No reports yet.') }}</p>
+        {% endif %}
+      </section>
+
+      {% if issue_list %}
+      <section class="gu-mod-group" id="vraagstukken" aria-labelledby="mgIssues">
+        {# TRANSLATORS: heading on the manage page of an event, with the number of its issues. #}
+        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgIssues">{{ _('Issues (%(num)d)', num=issue_list | length) }}</h2>
+        <div class="gu-mod-rows">
+          {% for issue in issue_list %}
+          <div class="gu-mrow">
+            <div class="gu-mrow__body">
+              <div class="gu-mrow__line"><a class="gu-mrow__title" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a></div>
+              <p class="gu-mrow__reason">{{ _('submitted by') }} {{ issue.created_by.public_name if issue.created_by else deleted_label() }} · {{ ngettext('%(num)d proposal', '%(num)d proposals', proposal_counts.get(issue.id, 0)) }}</p>
+            </div>
+            {% if may_manage_issue(issue) %}
+            {% set plain = content_i18n.text_for(issue, 'title', lang) or issue.title %}
+            <div class="gu-mrow__side"><a href="{{ url_for('events.manage_issue', code=event.code, issue_id=issue.id) }}" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Manage') }}<span class="gu-sr-only">: {{ plain }}</span></a></div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}{% endblock %}

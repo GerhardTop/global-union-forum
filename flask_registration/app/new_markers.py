@@ -192,19 +192,47 @@ def delete_reads(issue_ids=None, user_id=None):
 
 # ── The last activity of an issue ─────────────────────────────────────────
 
+def _actor_id():
+    """The signed in user of this request (who made the change), or None."""
+    if not has_request_context():
+        return None
+    from flask_login import current_user
+    return current_user.id if getattr(current_user, 'is_authenticated', False) else None
+
+
+def _bump_read(session, user_id, issue_id, now):
+    """Your own change is not new to you: your visit moves along."""
+    from app.models import IssueRead
+    with session.no_autoflush:
+        row = session.query(IssueRead).filter_by(user_id=user_id, issue_id=issue_id).first()
+        if row is None:
+            session.add(IssueRead(user_id=user_id, issue_id=issue_id, last_seen_at=now))
+        elif row.last_seen_at is None or row.last_seen_at < now:
+            row.last_seen_at = now
+
+
 def touch(issue, now=None):
-    """A next phase (issue_lifecycle.set_phase): new contributions for the others."""
-    issue.last_activity_at = now or datetime.utcnow()
+    """A next phase (issue_lifecycle.set_phase): new contributions for the
+    others. Step 1q2 (B): never a moment in the future (a planned start), and
+    whoever moved the phase (the organiser on the event page) does not get a
+    dot for their own step."""
+    moment = datetime.utcnow()
+    issue.last_activity_at = min(now, moment) if now is not None else moment
+    actor = _actor_id()
+    if actor is not None and issue.id is not None and enabled():
+        _bump_read(db.session, actor, issue.id, moment)
 
 
 def _before_flush(session, _context, _instances):
     """A new post in the conversation of an issue (a fact, a contribution, a
     reaction) or a new proposal: the issue's last activity is now, and the
     author's own visit moves along (your own contribution is not new to you)."""
-    from app.models import Issue, IssueProposal, IssueRead, Post
+    from app.models import Issue, IssueProposal, Post
     found = []
     for obj in list(session.new):
-        if isinstance(obj, Post) and not obj.is_op and obj.thread_id is not None:
+        # Step 1q2 (B): a post without an author (the background figures of
+        # the AI, right after an issue starts) is nothing someone else did.
+        if isinstance(obj, Post) and not obj.is_op and obj.thread_id is not None and obj.user_id is not None:
             found.append(('thread', obj.thread_id, obj.user_id))
         elif isinstance(obj, IssueProposal) and obj.issue_id is not None:
             found.append(('issue', obj.issue_id, obj.created_by_id))
@@ -220,11 +248,7 @@ def _before_flush(session, _context, _instances):
             issue.last_activity_at = now
             if author_id is None or not enabled():
                 continue
-            row = session.query(IssueRead).filter_by(user_id=author_id, issue_id=issue.id).first()
-            if row is None:
-                session.add(IssueRead(user_id=author_id, issue_id=issue.id, last_seen_at=now))
-            else:
-                row.last_seen_at = now
+            _bump_read(session, author_id, issue.id, now)
 
 
 def backfill_activity():

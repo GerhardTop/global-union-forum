@@ -172,7 +172,7 @@ def success():
 # The date of the last change in substance to the privacy statement. Update it
 # with every such change (CLAUDE.md, Vertalingen); the page shows it in the
 # reader's language.
-PRIVACY_UPDATED = date(2026, 12, 8)   # step 1q: when you last opened an issue or a proposal (step M1: read per notification)
+PRIVACY_UPDATED = date(2026, 12, 8)   # step 1q2: the organiser sees who reported (step 1q: when you last opened an issue)
 # Representativeness 1e: the date of the text about the voluntary questions,
 # which only shows with PARTICIPANT_PROFILE on. Then the page shows the later
 # of the two dates; with the switch off nothing changes.
@@ -180,7 +180,7 @@ PARTICIPANT_PRIVACY_UPDATED = date(2026, 11, 27)
 # Events step 1g (K14): the date of the sentence about the explanation with a
 # request to organise events, which only shows with EVENTS on; likewise the
 # page then shows the latest date.
-EVENTS_PRIVACY_UPDATED = date(2026, 12, 5)   # step 1o3: taking part in an event (was: following, step 1j)
+EVENTS_PRIVACY_UPDATED = date(2026, 12, 8)   # step 1q2: the organiser sees who reported (step 1o3: taking part)
 
 
 @main.route("/privacy")

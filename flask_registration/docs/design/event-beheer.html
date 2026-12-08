@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (stap 1q2, 8 december 2026). Statisch; geen app-code. VOORBEELDDATA.
+  Leidend voor: de knop Beheer naast Instellingen op de eventpagina (met het aantal open meldingen),
+  de beheerpagina van een event (/events/<code>/beheer) met de secties Meldingen en Vraagstukken,
+  de rijen en het uitklappen met Beoordelen zoals in /moderator, en de lege toestand.
+  Maten en kleuren komen uit kit.css, niet uit dit bestand.
+-->
+<head>
+<meta charset="utf-8">
+<title>Beheer van een event door de organisator (1q2)</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<style>
+body{margin:0;background:#fff}
+.ab-label{margin:0 0 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+.ab-page{border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7;margin-bottom:32px}
+/* Nieuw bij de bouw: het aantal open meldingen in de knop Beheer (gu-eventpage__managecount), zelfde opmaak als het aantal achter Vraagstukken */
+.gu-eventpage__managecount{margin-inline-start:6px}
+/* Nieuw bij de bouw: de beheerpagina van een event gebruikt de rijen van het moderatoroverzicht (gu-mod, gu-mod-rows, gu-mrow) in de smalle kolom */
+.gu-eventmanage .gu-mrow__line .gu-mrow__title{white-space:normal}
+</style>
+</head>
+<body>
+<div style="width:900px;box-sizing:border-box;padding:24px;font-family:Inter,system-ui,sans-serif;color:#1a1a1a">
+
+<p class="ab-label">A. De eventpagina: de knop Beheer naast Instellingen, met het aantal open meldingen (alleen voor de organisator, en voor moderatoren)</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0">
+<div class="gu-forum__inner" style="padding-top:28px;padding-bottom:32px">
+<div class="gu-eventpage">
+<section class="gu-eventpage__card gu-eventpage__head" aria-labelledby="evTitle">
+<div class="gu-eventpage__top">
+<div class="gu-eventpage__intro">
+<h1 class="gu-eventpage__title" id="evTitle">Test 1q</h1>
+<p class="gu-eventpage__when">Dinsdag 8 december 2026, 21:45 tot 23:59</p>
+<p class="gu-eventpage__where">Online</p>
+<p class="gu-eventpage__by">Organisator: @gt_01</p>
+</div>
+<div class="gu-eventpage__actions">
+<a href="#beheer" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer<span class="gu-eventpage__count gu-eventpage__managecount">3</span><span class="gu-sr-only"> open meldingen</span></a>
+<a href="#instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+
+<p class="ab-label">B. De beheerpagina van het event (/events/&lt;code&gt;/beheer): open meldingen, met Beoordelen uitgeklapt bij de eerste</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0">
+<div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<p class="gu-back"><a href="#event" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Test 1q</span></a></p>
+<h1 class="gu-forum__title" style="margin:0 0 24px">Beheer</h1>
+<div class="gu-mod gu-eventmanage">
+
+<section class="gu-mod-group" aria-labelledby="mgMeld">
+<h2 class="gu-eyebrow gu-eyebrow--section" id="mgMeld">Meldingen (3)</h2>
+<div class="gu-mod-rows">
+
+<div class="gu-mrow" style="flex-wrap:wrap">
+<div class="gu-mrow__body">
+<div class="gu-mrow__line"><strong>@gt_02</strong> <span class="gu-mrow__dot">·</span> <a class="gu-mrow__title" href="#v38">Bestaat alleen Sinterklaas?</a></div>
+<p class="gu-mrow__reason">Bij het onderwerp · AI: De vraag lijkt geen politieke of maatschappelijke vraag.</p>
+</div>
+<div class="gu-mrow__side"><span class="gu-pill gu-age gu-age--warm">3 min</span></div>
+<details class="gu-mrow__more" open style="flex-basis:100%">
+<summary class="gu-btn gu-btn--primary gu-btn--sm">Beoordelen</summary>
+<div class="gu-mrow__panel">
+<div class="gu-quality-mod__actions" style="flex-wrap:wrap">
+<button type="button" class="gu-btn gu-btn--primary gu-btn--sm">Geen overtreding</button>
+<button type="button" class="gu-btn gu-btn--ghost gu-btn--sm">Vraagstuk sluiten</button>
+<a href="#verwijderen" class="gu-btn gu-btn--ghost gu-btn--danger gu-btn--sm">Vraagstuk verwijderen</a>
+</div>
+</div>
+</details>
+</div>
+
+<div class="gu-mrow" style="flex-wrap:wrap">
+<div class="gu-mrow__body">
+<div class="gu-mrow__line"><strong>@gt_02</strong> <span class="gu-mrow__dot">·</span> <a class="gu-pill gu-pill--ctx" href="#v38"><span class="gu-arrow" aria-hidden="true"></span>Bestaat alleen Sinterklaas?</a> <a class="gu-mrow__title" href="#post">Wat een fucking slechte vraag.</a></div>
+<p class="gu-mrow__reason">Over het idee, niet de persoon · Door de AI verplaatst · Bezwaar: Het was een grap.</p>
+</div>
+<div class="gu-mrow__side"><span class="gu-pill gu-age gu-age--warm">5 min</span><button type="button" class="gu-btn gu-btn--primary gu-btn--sm">Beoordelen</button></div>
+</div>
+
+<div class="gu-mrow" style="flex-wrap:wrap">
+<div class="gu-mrow__body">
+<div class="gu-mrow__line"><strong>@gt_02</strong> <span class="gu-mrow__dot">·</span> <a class="gu-pill gu-pill--ctx" href="#v37"><span class="gu-arrow" aria-hidden="true"></span>Wat kunnen we het beste afspreken over de EU-begroting?</a> <a class="gu-mrow__title" href="#prop">Koop nu onze cursus begroten</a></div>
+<p class="gu-mrow__reason">Gemeld door Sarah Chen (demo) · Reclame</p>
+</div>
+<div class="gu-mrow__side"><span class="gu-pill gu-age gu-age--warm">12 min</span><button type="button" class="gu-btn gu-btn--primary gu-btn--sm">Beoordelen</button></div>
+</div>
+
+</div>
+</section>
+
+<section class="gu-mod-group" aria-labelledby="mgVr">
+<h2 class="gu-eyebrow gu-eyebrow--section" id="mgVr">Vraagstukken (3)</h2>
+<div class="gu-mod-rows">
+<div class="gu-mrow">
+<div class="gu-mrow__body">
+<div class="gu-mrow__line"><a class="gu-mrow__title" href="#v36">Hoe maken we de EU-begroting eerlijker voor zuidelijke landen?</a></div>
+<p class="gu-mrow__reason">ingebracht door @gt_01 · 0 voorstellen</p>
+</div>
+<div class="gu-mrow__side"><a href="#beheer36" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div>
+</div>
+<div class="gu-mrow">
+<div class="gu-mrow__body">
+<div class="gu-mrow__line"><a class="gu-mrow__title" href="#v37">Wat kunnen we het beste afspreken over de EU-begroting op lange termijn?</a></div>
+<p class="gu-mrow__reason">ingebracht door @gt_02 · 1 voorstel</p>
+</div>
+<div class="gu-mrow__side"><a href="#beheer37" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div>
+</div>
+<div class="gu-mrow">
+<div class="gu-mrow__body">
+<div class="gu-mrow__line"><a class="gu-mrow__title" href="#v38">Bestaat alleen Sinterklaas?</a></div>
+<p class="gu-mrow__reason">ingebracht door @gt_02 · 0 voorstellen</p>
+</div>
+<div class="gu-mrow__side"><a href="#beheer38" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+</div>
+
+<p class="ab-label">C. Zonder open meldingen</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0">
+<div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<p class="gu-back"><a href="#event" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Test 1q</span></a></p>
+<h1 class="gu-forum__title" style="margin:0 0 24px">Beheer</h1>
+<div class="gu-mod gu-eventmanage">
+<section class="gu-mod-group" aria-labelledby="mgMeld2">
+<h2 class="gu-eyebrow gu-eyebrow--section" id="mgMeld2">Meldingen</h2>
+<p class="gu-mod-bin__empty">Nog geen meldingen.</p>
+</section>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</body>
+</html>

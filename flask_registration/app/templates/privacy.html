@@ -57,6 +57,9 @@
     <section id="delen">
       <h2>{# TRANSLATORS: privacy, kop 7 #}{% trans %}Who we share data with{% endtrans %}</h2>
       <p>{# TRANSLATORS: privacy, alinea 8 #}{% trans %}We do not sell your data. We do use service providers that process data on our behalf: Neon (database), Render (hosting), Cloudflare (traffic and security), Resend (email) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn only if you choose so.{% endtrans %}</p>
+      {%- if events_on %}
+      <p>{# TRANSLATORS: privacy, alinea 8b (step 1q2): reports in an event that is not public; "organiser" is the person who made the event. #}{% trans %}If you report something in an event that is not public, its organiser sees your report with your name, just like the moderators do.{% endtrans %}</p>
+      {%- endif %}
     </section>
 
     <section id="bewaren">

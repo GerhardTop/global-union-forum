@@ -106,7 +106,9 @@ class _Visible(HTMLParser):
             self.texts.append(data)
 
 
-QUOTED = re.compile(r'["\u201e\u201c]([^"\u201c\u201d]+)["\u201c\u201d]')
+# Also the quotes of T11 (i18n.quoted): ‘ ’ (nl, en), ‚ ‘ (de), « » (es, fr, with a space).
+QUOTED = re.compile(r'["\u201e\u201c\u2018\u201a]([^"\u201c\u201d\u2018\u2019]+)["\u201c\u201d\u2018\u2019]'
+                    r'|\u00ab\u00a0?([^\u00bb]+?)\u00a0?\u00bb')
 
 
 def _norm(text):
@@ -146,7 +148,7 @@ def _interface_texts(page, content):
         # 'Contribution · reason: "Niet respectvol."'): the quote goes, the
         # sentence around it is still checked. Other tests in the session leave
         # such reports open, in Dutch.
-        text = QUOTED.sub(lambda m: ' ' if _norm(m.group(1)) in values else m.group(0), text)
+        text = QUOTED.sub(lambda m: ' ' if _norm(m.group(1) or m.group(2)) in values else m.group(0), text)
         for allowed in ALLOWED:
             text = text.replace(allowed, ' ')
         out.append(text)
@@ -545,3 +547,47 @@ def test_no_dutch_with_the_new_dots_and_an_ai_report(app, db, make_user, monkeyp
             row.value = old
         db.session.commit()
         new_markers.forget_since()
+
+
+@pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
+def test_no_dutch_on_the_manage_pages_of_an_event(app, db, make_user, monkeypatch, lang):
+    """Step 1q2: the manage page of an event with a report of each kind it
+    shows (a contribution, a proposal, a doubt of the AI about an issue), the
+    manage screen of an issue under the event, and the button Manage with its
+    number on the event page."""
+    from app import issue_proposals as ip
+    from app.models import IssueReport, Post
+    from tests.test_events_manage import _event, _issue_in
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    organiser, member, reporter = make_user(organise=True), make_user(), make_user()
+    event = _event(organiser)
+    issue = _issue_in(event, member, f'Q{uuid.uuid4().hex[:6]}')
+    post = Post(thread_id=issue.thread_id, user_id=member.id, author_name='', author_username=member.username,
+                body=f'B{uuid.uuid4().hex[:6]}', source_lang='nl')
+    db.session.add(post)
+    proposal = ip.create(issue, member, f'S{uuid.uuid4().hex[:6]}', f'E{uuid.uuid4().hex[:6]}', lang='nl')
+    db.session.flush()
+    db.session.add(PostReport(post_id=post.id, reporter_id=reporter.id, reason=f'R{uuid.uuid4().hex[:6]}'))
+    db.session.add(ProposalReport(proposal_id=proposal.id, reporter_id=reporter.id, reason=f'R{uuid.uuid4().hex[:6]}'))
+    db.session.add(IssueReport(issue_id=issue.id, source='ai', rule='on_topic', reason=f'R{uuid.uuid4().hex[:6]}'))
+    db.session.commit()
+    try:
+        content = _content(db)
+        found = {}
+        client = _client(app, organiser, lang)
+        for path in (f'/{event.code}', f'/events/{event.code}/beheer', f'/events/{event.code}/beheer/{issue.id}'):
+            resp = _req(client, 'GET', path)
+            assert resp.status_code == 200, (lang, path, resp.status_code)
+            body = resp.get_data(as_text=True)
+            if path.endswith('/beheer'):
+                assert body.count('class="gu-mrow"') >= 4, path
+            for text in _interface_texts(body, content):
+                if WORD.search(text):
+                    found.setdefault(path, []).append(text)
+        assert found == {}, found
+    finally:
+        db.session.rollback()
+        PostReport.query.filter_by(post_id=post.id).delete()
+        ProposalReport.query.filter_by(proposal_id=proposal.id).delete()
+        IssueReport.query.filter_by(issue_id=issue.id).delete()
+        db.session.commit()

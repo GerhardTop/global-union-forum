@@ -5196,3 +5196,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
   border-radius: 50%; background: var(--gu-action); vertical-align: middle; position: relative; inset-block-start: -1px; }
 .gu-post__name .gu-newdot { margin-inline-end: 2px; inset-block-start: 0; }
 .gu-fact__main > .gu-newdot { float: inline-start; margin-block-start: 0.5em; }
+
+/* Step 1q2 (docs/design/event-beheer.html): the number of open reports in the
+   button Manage on the event page (as the number after Issues), and the rows
+   of the moderator overview in the narrow column of the manage page. */
+.gu-eventpage__managecount { margin-inline-start: var(--gu-space-2); }
+.gu-eventmanage .gu-mrow__line .gu-mrow__title { white-space: normal; }

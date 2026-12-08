@@ -269,6 +269,7 @@ SAME_IN_DUTCH = {
     'Basel III': 'naam van een standaard', 'IFRS': 'naam van een standaard', 'UNCAC': 'naam van een verdrag',
     'UNFCCC': 'naam van een verdrag',
     'Man': 'in het Nederlands gelijk (antwoord op de vraag naar geslacht, representativiteit)',
+    '%(num)d min': 'afkorting van minuten, ook in het Nederlands (step 1q2)',
 }
 
 
@@ -303,6 +304,7 @@ SAME_IN_SPANISH = {
     'Visible': 'igual en español',
     'Codex Alimentarius': 'nombre de una norma', 'IASB': 'nombre de una organización',
     'Total': 'igual en español',
+    '%(num)d min': 'abreviatura de minutos, igual en español',
 }
 
 
@@ -331,6 +333,7 @@ SAME_IN_FRENCH = {
     'Codex Alimentarius': "nom d'une norme", 'IFRS': "sigle d'une norme", 'IASB': "sigle d'une organisation",
     'Convention 108+': "nom d'une convention",
     'Public': 'identique en français (la colonne des événements publics)',
+    '%(num)d min': 'abréviation de minutes, identique en français',
 }
 
 
