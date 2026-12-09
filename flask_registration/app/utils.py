@@ -235,10 +235,10 @@ def _send_verify_email(user, lang, secret_key, next_path=None):
     next_path = safe_next(next_path, None)
     verify_url = (url_for('auth.verify_email', token=token, next=next_path, _external=True) if next_path
                   else url_for('auth.verify_email', token=token, _external=True))
-    from flask_babel import force_locale, gettext
+    from flask_babel import gettext
     from app import i18n
     # In the language of the request (lang), Dutch when unknown.
-    with force_locale(i18n.normalize(lang)):
+    with i18n.force(lang):
         subject = gettext('Global Union Forum: confirm your email')
         # gettext outside the f-strings, so pybabel extract finds the msgids.
         lines = (gettext('Hi %(name)s,', name=user.first_name),

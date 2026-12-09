@@ -13,9 +13,8 @@ import re
 from datetime import datetime, timedelta
 
 import pytest
-from flask_babel import force_locale
 
-from app import db as _db, events
+from app import db as _db, events, i18n
 from app.models import Thread, User
 from tests.test_delete_issue import _clean_session  # noqa: F401  (autouse fixture)
 from tests.test_events_1o4 import _unverified
@@ -46,7 +45,7 @@ def _ids_unique(page):
 # ── 1. The state after the maker ─────────────────────────────────────────
 
 @pytest.mark.parametrize('lang, text, city', [('nl', 'Open vanaf vrijdag 15 januari om 19:00', 'Tijd in Amsterdam'),
-                                              ('en', 'Open from Friday, January 15 at 19:00', 'Time in Amsterdam')])
+                                              ('en', 'Open from Friday 15 January at 19:00', 'Time in Amsterdam')])
 def test_before_the_start_the_state_after_the_maker(app, db, make_user, lang, text, city):
     host = make_user()
     issue = _issue(db, host, f'Vooraf {_uid()}')
@@ -184,14 +183,14 @@ def test_the_city_of_the_platform_in_the_language_of_the_reader(app, db, make_us
 
 # ── 3. The date per language via Babel ───────────────────────────────────
 
-@pytest.mark.parametrize('lang, out', [('nl', 'vrijdag 15 januari'), ('en', 'Friday, January 15'),
+@pytest.mark.parametrize('lang, out', [('nl', 'vrijdag 15 januari'), ('en', 'Friday 15 January'),
                                        ('de', 'Freitag, 15. Januar'), ('es', 'viernes, 15 de enero'),
                                        ('fr', 'vendredi 15 janvier')])
 def test_the_day_and_date_per_language(app, make_user, on, lang, out):
     event = _event(make_user(organise=True), name=f'Datum {_uid()}')
     _days(event, D1, D2, D3)
     with app.test_request_context():
-        with force_locale(lang):
+        with i18n.force(lang):
             assert events.day_and_date(datetime(2027, 1, 15, 19)) == out
             assert out in events.issue_state(event, datetime(2027, 1, 10, 12))
 
@@ -200,7 +199,7 @@ def test_german_says_freitag_comma_15_dot_januar(app, make_user, on):
     event = _event(make_user(organise=True), name=f'Deutsch {_uid()}')
     _days(event, D1, D2)
     with app.test_request_context():
-        with force_locale('de'):
+        with i18n.force('de'):
             assert 'Freitag, 15. Januar' in events.issue_state(event, datetime(2027, 1, 10, 12))
             assert events.date_only(datetime(2027, 1, 30, 10)) == '30. Januar'
 

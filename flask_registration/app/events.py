@@ -1112,8 +1112,9 @@ def time_in(event, lang=None):
     """"time in Amsterdam": the city of the event's time zone in the reader's language."""
     from flask_babel import gettext
     from app import i18n
-    # TRANSLATORS: after the times of an event, in brackets: the time zone, named by its city ("19:00 to 22:00 (time in Amsterdam)").
-    return gettext('time in %(city)s', city=timezone_city(event.timezone or DEFAULT_TIMEZONE, lang or i18n.current()))
+    # TRANSLATORS: after the times of an event, in brackets: the time zone, named by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
+    lang = lang or i18n.current()
+    return gettext('time in %(city)s', city=i18n.fr_of(timezone_city(event.timezone or DEFAULT_TIMEZONE, lang), lang))
 
 
 def _day_line(event, day, lang, zone=True):
@@ -1321,11 +1322,13 @@ class State(str):
 @lru_cache(maxsize=32)
 def _date_pattern(kind, lang):
     """Step 1o6: Babel's own date pattern of the language without the year:
-    'full' gives a weekday and a date ("Freitag, 15. Januar", "Friday,
-    January 15", "vrijdag 15 januari"), 'long' a date ("15. Januar")."""
+    'full' gives a weekday and a date ("Freitag, 15. Januar", "Friday
+    15 January", "vrijdag 15 januari"), 'long' a date ("15. Januar")."""
     import re
     from babel.dates import get_date_format
     pattern = get_date_format(kind, locale=lang).pattern
+    if lang == 'en_GB':
+        pattern = pattern.replace('EEEE, ', 'EEEE ')   # step 1o8 (B): "Friday 15 January", no comma
     return re.sub(r"(?:[\s,]|'[^']*')*\by+\b", '', pattern).strip(' ,')
 
 

@@ -136,7 +136,7 @@ def test_get_locale_with_german_on(app):
         assert str(get_locale()) == 'de'
     with app.test_request_context('/', headers={'Accept-Language': 'it'}):
         refresh()
-        assert str(get_locale()) == 'en'   # VISITOR_FALLBACK_LANGUAGE, not nl
+        assert str(get_locale()) == 'en_GB'   # VISITOR_FALLBACK_LANGUAGE (en, formatted as en_GB), not nl
     with app.test_request_context('/'):
         session['lang'] = 'de'
         refresh()

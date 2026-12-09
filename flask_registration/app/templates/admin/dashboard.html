@@ -139,7 +139,8 @@
                           class="gu-post__action gu-post__action--icon gu-post__delete-btn gu-admin-delete-btn"
                           data-user-id="{{ user.id }}"
                           data-user-name="{{ user_display_name }}"
-                          aria-label="{{ _('Delete the account of %(name)s', name=user_display_name) }}"
+{# TRANSLATORS: accessible name of the delete button of an account on /admin; %(name)s is the member. fr: %(name)s brings its own "de" or "d'" (fr_of), so leave "de" out before it. #}
+                          aria-label="{{ _('Delete the account of %(name)s', name=fr_of(user_display_name)) }}"
                           title="{{ _('Delete this account') }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                          fill="none" stroke="currentColor" stroke-width="2"
@@ -169,6 +170,7 @@
   <div class="gu-modal">
     <button type="button" class="gu-modal__close" id="adminDeleteClose" aria-label="{{ _('Cancel') }}">✕</button>
     <h2 class="gu-modal__title" id="adminDeleteTitle">{{ _('Delete account') }}</h2>
+    {# TRANSLATORS: confirmation before an account is deleted; %(name)s is the member. fr: %(name)s brings its own "de" or "d'" (added in the page), so leave "de" out before it. #}
     <p class="gu-modal__body" id="adminDeleteBody"
        data-confirm="{{ _('Are you sure you want to delete the account of %(name)s? This cannot be undone.', name='__NAME__') }}">
       {{ _('Are you sure you want to delete this account? This cannot be undone.') }}
@@ -247,6 +249,8 @@
 
   function openModal(userId, userName) {
     form.action = '/admin/gebruiker/' + userId + '/verwijder';
+    // Step 1o8 (C): French writes "d'" before a vowel and "de" otherwise (as i18n.fr_of).
+    if (document.documentElement.lang === 'fr') userName = (/^[aeiouéèêàâîôû]/i.test(userName) ? "d'" : 'de ') + userName;
     bodyText.textContent = bodyText.dataset.confirm.replace('__NAME__', userName);
     modal.hidden = false;
   }

@@ -82,7 +82,9 @@ def ratelimit_storage_uri(db_uri: str) -> str:
 # else keeps its own list of languages.
 LANGUAGES = [
     {"code": "nl", "name": "Nederlands", "english": "Dutch", "dir": "ltr", "reviewed": True},
-    {"code": "en", "name": "English", "english": "English", "dir": "ltr", "reviewed": True},
+    # Step 1o8 (B): English dates, times and numbers in the British form ("Friday 15 January"):
+    # "format" is the locale Babel formats with; the language of the site stays "en".
+    {"code": "en", "name": "English", "english": "English", "dir": "ltr", "reviewed": True, "format": "en_GB"},
     {"code": "de", "name": "Deutsch", "english": "German", "dir": "ltr", "reviewed": False},
     {"code": "es", "name": "Español", "english": "Spanish", "dir": "ltr", "reviewed": False},
     {"code": "fr", "name": "Français", "english": "French", "dir": "ltr", "reviewed": False},

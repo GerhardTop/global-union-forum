@@ -888,11 +888,13 @@ def create_app():
         # In this order: the session's language, the language cookie (the
         # choice, kept for a year), the browser's best enabled match, else the
         # visitor fallback (English; DEFAULT_LANGUAGE stays for the rest).
+        # Step 1o8 (B): Babel gets the format locale of the language (en: en_GB);
+        # i18n.current() gives the language itself.
         for code in (session.get('lang'), request.cookies.get(i18n.LANG_COOKIE)):
             if i18n.is_enabled(code):
-                return code
-        return request.accept_languages.best_match(i18n.enabled_codes(),
-                                                   default=i18n.visitor_fallback_language())
+                return i18n.format_locale(code)
+        return i18n.format_locale(request.accept_languages.best_match(
+            i18n.enabled_codes(), default=i18n.visitor_fallback_language()))
 
     app.config['LANG_COOKIE_SECURE'] = _production
 
@@ -1049,7 +1051,7 @@ def create_app():
             return '-'
         from babel.numbers import format_decimal
         pattern = '#,##0' + ('.' + '0' * digits if digits else '')
-        return format_decimal(value, format=pattern, locale=str(i18n.current()))
+        return format_decimal(value, format=pattern, locale=i18n.format_locale(i18n.current()))
     app.jinja_env.filters['decimal'] = decimal_filter
 
     def unread_notifications():
@@ -1085,8 +1087,10 @@ def create_app():
     @app.context_processor
     def inject_babel():
         """Inject babel utilities and the language register into templates."""
-        lang = get_locale()
+        # The selector above, fresh for this request; its language ("en"), not the format locale (en_GB).
+        lang = i18n.normalize(get_locale())
         return dict(
+            fr_of=i18n.fr_of,   # step 1o8 (C): "de" or "d'" before a name in French
             _=gettext,
             # The same language gettext picks (session, else Accept-Language).
             lang=lang,

@@ -63,7 +63,47 @@ def test_every_table_is_in_the_plan(app):
     from app import cli
     names = {t.name for t in cli._reset_tables()}
     assert names == {t.name for t in db.metadata.sorted_tables}
-    assert set(cli.RESET_KEEP_TABLES) <= names and set(cli.RESET_USER_TABLES) <= names
+    # Step 1o8 (D1): every table in exactly one group; a new table fails here until it has one.
+    groups = [set(cli.RESET_KEEP_TABLES), set(cli.RESET_USER_TABLES), set(cli.RESET_DELETE_TABLES), {'users'}]
+    assert sum(len(g) for g in groups) == len(set().union(*groups)), 'a table is in two groups'
+    assert set().union(*groups) == names, sorted(names ^ set().union(*groups))
+
+
+def test_a_table_in_no_group_stops_the_command(app, monkeypatch):
+    from app import cli
+    _world()
+    before = {t.name: _count(t) for t in db.metadata.sorted_tables}
+    monkeypatch.setattr(cli, 'RESET_DELETE_TABLES', tuple(n for n in cli.RESET_DELETE_TABLES if n != 'issue_reads'))
+    result = _run(app, '--keep-username', 'gt01', '--execute', '--yes')
+    assert result.exit_code != 0 and 'issue_reads' in result.output and 'nothing is deleted' in result.output
+    assert {t.name: _count(t) for t in db.metadata.sorted_tables} == before
+
+
+def test_the_tables_since_o1_are_cleaned(app):
+    """Step 1o8 (D1): issue_reads, the reports on issues, event_participants and an
+    event with after_end set: the dry-run counts them as gone, --execute deletes them,
+    the kept account keeps its settings."""
+    from app.models import IssueRead, IssueReport
+    gt01 = _world()
+    issue = Issue.query.first()
+    event = Event.query.one()
+    event.after_end = 'share'
+    db.session.add(IssueRead(issue_id=issue.id, user_id=gt01.id, last_seen_at=datetime.utcnow()))
+    db.session.add(IssueReport(issue_id=issue.id, reporter_id=gt01.id, reason='test'))
+    db.session.add(EventParticipant(event_id=event.id, user_id=gt01.id))
+    db.session.commit()
+    result = _run(app, '--keep-username', 'gt01')
+    assert result.exit_code == 0, result.output
+    for name in ('issue_reads', 'issue_reports', 'event_participants', 'events'):
+        line = next(row for row in result.output.splitlines() if row.split()[:1] == [name])
+        now, gone, stays = map(int, line.split()[1:])
+        assert now > 0 and gone == now and stays == 0, line
+    result = _run(app, '--keep-username', 'gt01', '--execute', '--yes')
+    assert result.exit_code == 0, result.output
+    for model in (IssueRead, IssueReport, EventParticipant, Event):
+        assert _count(model) == 0, model.__tablename__
+    kept = db.session.get(User, gt01.id)
+    assert kept.is_admin and kept.can_organise_events
 
 
 def test_the_dry_run_changes_nothing_and_reports_per_table(app):
@@ -172,3 +212,21 @@ def test_the_two_test_issues_after_the_reset(app):
     assert all(p.is_demo for p in Post.query) and all(t.is_demo for t in Thread.query)
     # Idempotent.
     assert 'nothing done' in demo_test.seed_test_issues(client=fake)
+
+
+def test_seed_test_issues_starts_the_search_round_except_in_voting(app, monkeypatch):
+    """Step 1o8 (D2): a search round for the issue in the facts phase, none for
+    the issue that is voting."""
+    from app import background_figures, demo_test
+    from app.models import ChartSelectionRun
+    _world()
+    assert _run(app, '--keep-username', 'gt01', '--execute', '--yes').exit_code == 0
+    monkeypatch.setitem(app.config, 'BACKGROUND_FIGURES', True)
+    started = []
+    monkeypatch.setattr(background_figures, '_start', lambda app, ids: started.extend(ids))
+    summary = demo_test.seed_test_issues(client=_FakeTranslator())
+    a = Issue.query.filter_by(title=demo_test.TITLE_A).one()
+    runs = ChartSelectionRun.query.all()
+    assert [(r.issue_id, r.trigger, r.proposal_id) for r in runs] == [(a.id, 'issue', None)]
+    assert started == [runs[0].id]
+    assert 'Search rounds for background figures started: 1' in summary

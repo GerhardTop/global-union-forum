@@ -293,16 +293,15 @@ def set_label(obj, field, label):
     eyebrow 'Issue' of a conversation): the original in the object's source
     language, a handwritten translation for every other enabled language.
     `label` is a lazy_gettext string. The caller commits."""
-    from flask_babel import force_locale
     from app import i18n
     src = source_lang(obj)
-    with force_locale(src):
+    with i18n.force(src):
         setattr(obj, field, str(label))
     if obj.id is None:
         db.session.flush()
     for lang in i18n.enabled_codes():
         if lang != src:
-            with force_locale(lang):
+            with i18n.force(lang):
                 set_translation(obj, field, lang, str(label))
 
 

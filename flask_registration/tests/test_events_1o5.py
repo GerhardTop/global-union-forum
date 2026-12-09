@@ -14,7 +14,6 @@ from datetime import datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
-from flask_babel import force_locale
 
 from app import db as _db, events, facts, i18n, issue_lifecycle as lifecycle, issue_proposals as ip
 from app.models import EventDay, Post, PostLike, User
@@ -54,19 +53,19 @@ D3 = (datetime(2027, 1, 30, 9), datetime(2027, 1, 30, 15))
 
 
 @pytest.mark.parametrize('now, nl, en', [
-    (datetime(2027, 1, 10, 12), 'Open vanaf vrijdag 15 januari om 19:00', 'Open from Friday, January 15 at 19:00'),
+    (datetime(2027, 1, 10, 12), 'Open vanaf vrijdag 15 januari om 19:00', 'Open from Friday 15 January at 19:00'),
     (datetime(2027, 1, 15, 19), 'Open tot 22:00', 'Open until 22:00'),
     (datetime(2027, 1, 15, 21, 30), 'Weer open op zaterdag om 10:00', 'Open again on Saturday at 10:00'),
-    (datetime(2027, 1, 16, 16), 'Weer open op 30 januari om 10:00', 'Open again on January 30 at 10:00'),
+    (datetime(2027, 1, 16, 16), 'Weer open op 30 januari om 10:00', 'Open again on 30 January at 10:00'),
     (datetime(2027, 1, 31, 12), 'Het event is afgelopen', 'The event has ended'),
 ])
 def test_the_four_states_under_the_title(app, make_user, on, now, nl, en):
     event = _event(make_user(organise=True), name=f'Staat {_uid()}')
     _days(event, D1, D2, D3)
     with app.test_request_context():
-        with force_locale('nl'):
+        with i18n.force('nl'):
             assert events.issue_state(event, now) == nl
-        with force_locale('en'):
+        with i18n.force('en'):
             assert events.issue_state(event, now) == en
 
 
@@ -75,7 +74,7 @@ def test_open_between_the_days_says_until_when(app, make_user, on):
     _days(event, D1, D2)
     event.online_between = True
     _db.session.commit()
-    with app.test_request_context(), force_locale('nl'):
+    with app.test_request_context(), i18n.force('nl'):
         assert events.issue_state(event, datetime(2027, 1, 15, 21, 30)) == 'Open tot zaterdag om 16:00'
         assert events.issue_state(event, datetime(2027, 1, 16, 10)) == 'Open tot 16:00'
 
@@ -162,7 +161,7 @@ def test_after_the_end_the_organiser_may_still_summarise_and_follow_up(app, make
     w.issue.phase = 'vervolg'
     _db.session.commit()
     assert lifecycle.can_add_followup(w.issue, _db.session.get(User, w.organiser.id))
-    with app.test_request_context(), force_locale('nl'):
+    with app.test_request_context(), i18n.force('nl'):
         assert events.issue_state(w.event) == 'Het event is afgelopen'
 
 
@@ -181,13 +180,13 @@ def test_a_plain_issue_is_unchanged(app, db, make_user, on):
 @pytest.mark.parametrize('lang, out', [('nl', '‘Stemmen’'), ('en', '‘Voting’'), ('de', '‚Abstimmung‘'),
                                        ('es', '«Votación»'), ('fr', '« Vote »')])
 def test_the_quotes_per_language(app, lang, out):
-    with app.test_request_context(), force_locale(lang):
+    with app.test_request_context(), i18n.force(lang):
         assert lifecycle.quoted_phase('stemmen') == out
 
 
 def test_quoting_a_link_keeps_it_markup(app):
     from markupsafe import Markup
-    with app.test_request_context(), force_locale('nl'):
+    with app.test_request_context(), i18n.force('nl'):
         assert i18n.quoted(Markup('<a href="/x">Wie stemt?</a>')) == Markup('‘<a href="/x">Wie stemt?</a>’')
         assert str(i18n.quoted('<b>')) == '‘<b>’'
 

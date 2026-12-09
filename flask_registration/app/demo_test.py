@@ -198,6 +198,10 @@ def seed_test_issues(now=None, client=None):
     people = _people()
     db.session.flush()
     made = [_issue_a(db, people, now), _issue_b(db, people, now)]
+    # Step 1o8 (D2): the search round for background figures, as for an issue a
+    # member starts; not for an issue that is voting already. Starts after the commit.
+    from app import background_figures
+    runs = [background_figures.schedule(issue, trigger='issue') for issue in made if issue.phase != 'stemmen']
     db.session.commit()
     # The translations into the other enabled languages, now (not only on the hourly tick).
     content_jobs.backfill(limit=100000, client=client, name='seed-test-issues')
@@ -209,5 +213,8 @@ def seed_test_issues(now=None, client=None):
             + IssueProposalVersion.query.filter(IssueProposalVersion.proposal_id.in_([p.id for p in proposals])).all()
         missing += sum(len(content_jobs.missing(obj)) for obj in objects)
         lines.append(f'  #{issue.id} {issue.title} (phase {issue.phase}, until {issue.phase_deadline:%Y-%m-%d %H:%M} UTC)')
+    started = sum(1 for r in runs if r is not None)
+    lines.append(f'Search rounds for background figures started: {started}'
+                 + ('' if background_figures.enabled() else ' (BACKGROUND_FIGURES is off)'))
     return ('Made:\n' + '\n'.join(lines) + f'\nTranslations still missing: {missing}'
             + ('' if content_jobs.ai_available() or client else ' (no AI key: the hourly tick makes them)'))

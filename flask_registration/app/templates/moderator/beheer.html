@@ -215,8 +215,8 @@
                 {% elif a.action == 'hide_post' %}{% trans snap=quoted(snap) %}hid the contribution {{ snap }}{% endtrans %}
                 {# TRANSLATORS: log of the issue management: someone put the contribution "snap" back in the conversation. #}
                 {% elif a.action == 'restore_post' %}{% trans snap=quoted(snap) %}put {{ snap }} back{% endtrans %}
-                {# TRANSLATORS: log of the issue management: someone handled the dispute about the fact "snap". #}
-                {% elif a.action == 'resolve_dispute' %}{% trans snap=quoted(snap) %}handled the dispute about {{ snap }}{% endtrans %}
+                {# TRANSLATORS: log of the issue management: someone handled the dispute about the fact "snap". fr: %(snap)s brings its own "de" or "d'" (fr_of), so leave "de" out before it. #}
+                {% elif a.action == 'resolve_dispute' %}{% trans snap=fr_of(quoted(snap)) %}handled the dispute about {{ snap }}{% endtrans %}
                 {% else %}{% trans snap=quoted(snap) %}deleted the issue {{ snap }}{% endtrans %}{% endif %}
                 <span class="gu-mgmt__logtime">{{ ago(a.created_at) }}</span></div>
             </div>

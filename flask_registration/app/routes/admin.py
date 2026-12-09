@@ -5,7 +5,7 @@ from flask_babel import gettext, get_locale
 from sqlalchemy import or_
 from flask_login import login_required, current_user
 
-from app import db
+from app import db, i18n
 from app.forms import AdminActionForm
 from app.models import ROLES, User, Thread, Post, PostLike, QualityAward, QualityReport
 from app.utils import mark_saved
@@ -555,7 +555,7 @@ def melding_beoordelen(kind, item_id):
         action = request.form.get('action')
         note = (request.form.get('note') or '').strip()
         rule = request.form.get('rule')
-        lang = str(get_locale() or 'nl')
+        lang = i18n.current()
         if action == 'verplaatsen' and kind == 'post':
             conduct.move(melding.item, rule if rule in ('respect', 'onderwerp') else 'respect',
                          note, lang, actor=current_user)

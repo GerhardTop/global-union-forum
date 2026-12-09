@@ -26,10 +26,9 @@ import json
 from datetime import datetime, time, timedelta, timezone
 
 from flask import render_template, url_for
-from flask_babel import force_locale
 from sqlalchemy import func, or_
 
-from app import db
+from app import db, i18n
 from app.models import (FACT_KIND, REMOVING_ACTIONS, ConductCase, Digest, Post, Proposal, ProposalFollow,
                         Thread, User)
 
@@ -220,7 +219,7 @@ def _email(items, lang, freq='daily', open_url=None):
     open_url is the short signed link (/m/<token>) that marks the summary
     read and opens it in the app."""
     from flask_babel import gettext
-    with force_locale(lang):
+    with i18n.force(lang):
         subject = gettext('Your weekly summary') if freq == 'weekly' else gettext('Your daily summary')
         html = render_template('email/digest.html', items=items, lang=lang, freq=freq, open_url=open_url,
                                base=url_for('main.index', _external=True).rstrip('/'),

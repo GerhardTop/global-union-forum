@@ -40,9 +40,11 @@
   </p>
   {% set chart_title = content_i18n.display(fact, 'fact_title', lang) %}
   {% if chart_card.average %}
-  {% set chart_label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s, with %(average)s.', title=chart_title, start=chart_card.start, end=chart_card.end, countries=chart_card.countries_text, average=chart_card.average) %}
+  {# TRANSLATORS: accessible name of a line chart of background figures; %(title)s is the title of the chart. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave "de" out before it. #}
+  {% set chart_label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s, with %(average)s.', title=fr_of(chart_title), start=chart_card.start, end=chart_card.end, countries=chart_card.countries_text, average=chart_card.average) %}
   {% else %}
-  {% set chart_label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s.', title=chart_title, start=chart_card.start, end=chart_card.end, countries=chart_card.countries_text) %}
+  {# TRANSLATORS: accessible name of a line chart of background figures; %(title)s is the title of the chart. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave "de" out before it. #}
+  {% set chart_label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s.', title=fr_of(chart_title), start=chart_card.start, end=chart_card.end, countries=chart_card.countries_text) %}
   {% endif %}
   {{ chart_small(chart_card.view, chart_label) }}
   <ul class="gu-chart-legend">

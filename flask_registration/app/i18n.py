@@ -101,9 +101,49 @@ def text_direction(code):
 
 
 def normalize(code):
-    """An enabled language code: the given one, or else the default language."""
+    """An enabled language code: the given one, or else the default language.
+    A format locale such as en_GB (format_locale) gives its language, en."""
     code = str(code) if code else None
+    if code and not is_enabled(code):
+        code = code.replace('-', '_').split('_')[0]
     return code if is_enabled(code) else default_language()
+
+
+def format_locale(code):
+    """Step 1o8 (B): the locale Babel formats dates, times and numbers with for
+    a language: its "format" in the register (en: en_GB, the British form
+    "Friday 15 January"), else the code itself. The one place: get_locale in
+    app/__init__.py gives it to Babel, and force() for a mail or a
+    notification in the language of its reader."""
+    code = normalize(code)
+    entry = _register().get(code) or {}
+    return entry.get('format', code)
+
+
+# Step 1o8 (C): the vowels before which French writes "d'" instead of "de" (an h does not count).
+_FR_VOWELS = 'aeiouéèêàâîôû'
+
+
+def fr_of(name, lang=None):
+    """Step 1o8 (C): a name (a city, an event, an issue, a person) after
+    "of": in French with "de" before it, or "d'" before a vowel ("d'Amsterdam",
+    "de Paris"); in every other language the name itself. Use it for every
+    sentence whose French translation has "de" right before the name: the
+    French catalog leaves that "de" out there (the placeholder brings it)."""
+    from markupsafe import Markup
+    if name is None:
+        name = ''
+    if (lang or current()) != 'fr':
+        return name
+    plain = name.striptags() if isinstance(name, Markup) else str(name)
+    prefix = "d'" if plain[:1].lower() in _FR_VOWELS and plain[:1] else 'de '
+    return Markup(prefix) + name if isinstance(name, Markup) else prefix + plain
+
+
+def force(code):
+    """force_locale for a reader's language, with its format locale."""
+    from flask_babel import force_locale
+    return force_locale(format_locale(code))
 
 
 def auto_translate_default(code):

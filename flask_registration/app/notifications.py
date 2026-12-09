@@ -31,7 +31,7 @@ when the page it points to is opened directly (mark_read_for_issue,
 mark_read_for_proposal, mark_read_for_thread: one small UPDATE, only when
 there is something unread), or with "Mark all as read"."""
 import json
-from flask_babel import force_locale, gettext, lazy_gettext, lazy_pgettext, pgettext
+from flask_babel import gettext, lazy_gettext, lazy_pgettext, pgettext
 from datetime import datetime, timedelta
 
 from app import content_i18n, db, i18n
@@ -364,7 +364,7 @@ def notification_line(n, lang):
     """(text, url) for one Notification in the given language (a locale code
     such as 'nl' or 'en'). A 'feit' row that points at a dispute (dispute_id)
     is the resolved case."""
-    with force_locale(i18n.normalize(lang)):
+    with i18n.force(lang):
         return _notification_line(n, lang)
 
 
@@ -579,7 +579,8 @@ def _tick_line(n, lang):
     if kind == 'closing':
         return gettext('Voting on %(title)s closes within 24 hours.', title=t), url
     if kind == 'result' or (kind == 'round' and parts[-1] == 'result'):
-        return gettext('The outcome of %(title)s is in.', title=t), url
+# TRANSLATORS: a notification: the vote on an issue is over; %(title)s is its quoted title. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave "de" out before it.
+        return gettext('The outcome of %(title)s is in.', title=i18n.fr_of(t)), url
     if kind == 'round' or (kind == 'voorstel' and parts[3] == 'round'):
         if kind == 'voorstel':
             if source == 'proposal':
@@ -642,10 +643,9 @@ def email_for(user, n):
     """(subject, html) of the per-event email, in the user's stored language
     (users.lang, Dutch by default), like the summary."""
     from flask import render_template, url_for
-    from flask_babel import force_locale
     from app import digest
     lang = digest.lang_for(user)
-    with force_locale(lang):
+    with i18n.force(lang):
         text, _url = notification_line(n, lang)
         # Step M1: the short signed link that marks the notification read and then opens its page.
         url = open_url(notification=n)

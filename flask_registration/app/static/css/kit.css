@@ -5261,3 +5261,36 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 
 /* Step 1r2 (6a, T1): the visible label above a field for a contribution or a reply. */
 .gu-composer__label { display: block; margin-block-end: var(--gu-space-2); font-size: 0.875rem; font-weight: 600; color: var(--gu-fg-1); }
+
+/* ── Step 1o8 (A, decision Gerhard 5 December 2026): one space above the page
+   title. On every page the h1 starts at the same height as on Have your say,
+   var(--gu-title-top) under the header, so the title does not jump when you
+   change pages. The wrappers of the pages take that space as their top
+   padding; the title has no margin of its own above it. The link back (B1) and
+   an eyebrow right above the title stand inside that space, so the title is at
+   the same height with or without them. Not for the home page (the hero) and
+   the pages in the middle of the screen (gu-auth-page). */
+:root { --gu-title-top: 97px; --gu-above-title-gap: 20px; --gu-topbar-h: 32px; }
+@media (max-width: 600px) { :root { --gu-title-top: 81px; } }
+:where(.gu-forum, .gu-profile, .gu-admin, .gu-mod, .gu-notif, .gu-manifest, .gu-about, .gu-landen) h1 {
+  margin-block-start: 0 !important; }   /* the title has no space of its own above it */
+.gu-forum, .gu-profile, .gu-admin, .gu-mod__wrap, .gu-notif__wrap, .gu-landen__head, .gu-manifest__heroInner,
+.gu-about__hero, .gu-about__section:has(> .gu-about__founder) { padding-block-start: var(--gu-title-top); }
+.gu-forum--soft .gu-forum__inner, .gu-cockpit__inner, .gu-mod__head { padding-block-start: 0; }
+:where(.gu-forum, .gu-profile, .gu-admin, .gu-mod, .gu-notif, .gu-manifest, .gu-about, .gu-landen) .gu-back {
+  line-height: 21px; margin-block: calc(-21px - var(--gu-above-title-gap)) var(--gu-above-title-gap); }
+:where(.gu-forum, .gu-profile, .gu-admin, .gu-mod, .gu-notif, .gu-manifest, .gu-about, .gu-landen) .gu-eyebrow:has(+ h1) { display: flex; line-height: 15px;
+  margin-block: calc(-15px - var(--gu-above-title-gap)) var(--gu-above-title-gap); }
+/* A conversation: the link back shares its row with "New conversation"; that row stands in the space. */
+.gu-forum__topbar:has(> .gu-back) { flex-direction: row; align-items: center; flex-wrap: nowrap; block-size: var(--gu-topbar-h);
+  margin-block: calc(-1 * var(--gu-topbar-h) - var(--gu-above-title-gap)) var(--gu-above-title-gap); }
+.gu-forum__topbar > .gu-back { min-inline-size: 0; }
+/* The event page: the title is inside the head card, so the card starts its padding and border higher. */
+.gu-eventpage > .gu-eventpage__head:first-child { margin-block-start: -29px; }
+@media (max-width: 559px) { .gu-eventpage > .gu-eventpage__head:first-child { margin-block-start: -21px; } }
+/* In a column with a gap (gu-events) the gap is part of the space under the link back. */
+.gu-events > .gu-back { margin-block-end: calc(var(--gu-above-title-gap) - 22px); }
+/* A list page: the title row starts at the top of the row, also next to a taller button. */
+.gu-forum__topbar:has(> .gu-forum__indexhead) { align-items: flex-start; }
+/* A proposal: its head starts with the eyebrow "Proposal" (the statement is the h1, in the middle column). */
+.gu-pv__head > .gu-eyebrow { display: flex; }

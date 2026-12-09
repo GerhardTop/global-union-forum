@@ -3,7 +3,7 @@ import secrets
 from datetime import datetime, timezone
 
 from flask import Blueprint, render_template, redirect, url_for, flash, request, session, jsonify, current_app, abort
-from flask_babel import gettext, force_locale
+from flask_babel import gettext
 from flask_login import login_user, logout_user, login_required, current_user
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 
@@ -45,7 +45,7 @@ def _verify_reset_token(token):
 
 def _send_reset_email(user, reset_url, lang):
     # In the language of the request (lang), Dutch when unknown.
-    with force_locale(i18n.normalize(lang)):
+    with i18n.force(lang):
         subject = gettext('Global Union Forum: reset your password')
         # gettext outside the f-strings, so pybabel extract finds the msgids.
         lines = (gettext('Hi %(name)s,', name=user.first_name),

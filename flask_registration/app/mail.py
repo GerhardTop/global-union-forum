@@ -23,9 +23,8 @@ def home_footer(lang=None) -> str:
     unknown). One template (email/_home_link.html); every caller of
     send_email passes its html through with_home_footer."""
     from flask import render_template, url_for
-    from flask_babel import force_locale
     from app import i18n
-    with force_locale(i18n.normalize(lang) if lang else i18n.current()):
+    with i18n.force(lang if lang else i18n.current()):
         return render_template('email/_home_link.html', home_url=url_for('main.index', _external=True))
 
 

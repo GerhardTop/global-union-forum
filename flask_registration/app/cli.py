@@ -296,6 +296,19 @@ RESET_KEEP_TABLES = ('app_settings', 'eurostat_catalog', 'owid_rejected_slugs')
 # Rows of an account: kept for a kept account, gone with every other account.
 RESET_USER_TABLES = {'participant_profiles': 'user_id', 'event_organiser_requests': 'user_id',
                      'quality_promotions': 'user_id'}
+# Content, events and everything that hangs on them: deleted whole (step 1o8:
+# a new table that is in no group stops the command, so it is never skipped
+# or deleted by accident).
+RESET_DELETE_TABLES = (
+    'chart_blocks', 'chart_selection_runs', 'chart_snapshots', 'conduct_cases', 'conduct_objections',
+    'content_translations', 'digests', 'event_days', 'event_follows', 'event_participants', 'events',
+    'fact_charts', 'fact_disputes', 'fact_useful_votes', 'issue_event_days', 'issue_follows',
+    'issue_followups', 'issue_participation_stats', 'issue_proposal_facts', 'issue_proposal_reads',
+    'issue_proposal_supports', 'issue_proposal_versions', 'issue_proposal_votes', 'issue_proposals',
+    'issue_reads', 'issue_reports', 'issues', 'moderation_actions', 'notifications', 'post_likes',
+    'post_reports', 'posts', 'proposal_follows', 'proposal_reports', 'proposal_rounds', 'proposal_votes',
+    'proposals', 'quality_awards', 'quality_objections', 'quality_reports', 'round_votes', 'threads',
+    'user_suspensions', 'user_warnings')
 # Columns of kept rows that may point at a deleted account: set to NULL.
 RESET_DETACH = (('users', 'deleted_by_id'), ('users', 'organise_granted_by_id'),
                 ('app_settings', 'updated_by_id'), ('event_organiser_requests', 'decided_by_id'))
@@ -305,6 +318,15 @@ def _reset_tables():
     """All tables of the models, children first (the order to delete in)."""
     from app import db
     return list(reversed(db.metadata.sorted_tables))
+
+
+def _reset_groups():
+    """Every table name the command knows, with its group."""
+    groups = {name: 'keep' for name in RESET_KEEP_TABLES}
+    groups.update({name: 'user' for name in RESET_USER_TABLES})
+    groups.update({name: 'delete' for name in RESET_DELETE_TABLES})
+    groups['users'] = 'users'
+    return groups
 
 
 def _reset_plan(keep_usernames):
@@ -319,6 +341,10 @@ def _reset_plan(keep_usernames):
     demo = User.query.filter(func.lower(User.email).in_(demo_emails)).all()
     keep = sorted({u.id: u for u in by_name + demo}.values(), key=lambda u: u.id)
     keep_ids = {u.id for u in keep}
+    unknown = sorted(t.name for t in _reset_tables() if t.name not in _reset_groups())
+    if unknown:
+        raise click.ClickException(f'Tables in no group of reset-for-test: {", ".join(unknown)}; '
+                                   'nothing is deleted.')
     rows = []
     for table in _reset_tables():
         total = db.session.execute(sa_select(func.count()).select_from(table)).scalar()

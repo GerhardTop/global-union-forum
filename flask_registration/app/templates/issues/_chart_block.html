@@ -45,9 +45,11 @@
   {{ chart_table(view, _('Table: %(title)s, per year', title=title), _('Year'), _('no value'), flag_text) }}
   {% else %}
   {% if average_on %}
-  {% set label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s, with %(average)s.', title=title, start=view.years[0], end=view.years[-1], countries=countries_text, average=average) %}
+  {# TRANSLATORS: accessible name of a line chart of background figures; %(title)s is the title of the chart. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave "de" out before it. #}
+  {% set label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s, with %(average)s.', title=fr_of(title), start=view.years[0], end=view.years[-1], countries=countries_text, average=average) %}
   {% else %}
-  {% set label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s.', title=title, start=view.years[0], end=view.years[-1], countries=countries_text) %}
+  {# TRANSLATORS: accessible name of a line chart of background figures; %(title)s is the title of the chart. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave "de" out before it. #}
+  {% set label = _('Line chart of %(title)s, %(start)s to %(end)s, for %(countries)s.', title=fr_of(title), start=view.years[0], end=view.years[-1], countries=countries_text) %}
   {% endif %}
   {{ chart_large(view, label) }}
   {% endif %}

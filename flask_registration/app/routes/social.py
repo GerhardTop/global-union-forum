@@ -1,7 +1,7 @@
 from datetime import date, datetime, timezone
 
 from flask import Blueprint, render_template, redirect, url_for, flash, request, session, current_app, jsonify, abort
-from flask_babel import gettext, force_locale
+from flask_babel import gettext
 from flask_login import current_user, login_required
 
 from sqlalchemy.exc import IntegrityError
@@ -119,7 +119,7 @@ def uitnodiging():
     sender_name = f"{current_user.first_name} {current_user.last_name}"
 
     # In the inviter's language at the moment of sending (form or session).
-    with force_locale(i18n.normalize(lang)):
+    with i18n.force(lang):
         subject = gettext('Invitation: join the Global Union Forum conversation')
         body = (
             gettext('Hi,') + "\n\n"
@@ -127,7 +127,8 @@ def uitnodiging():
                       'success of the European Union can be replicated worldwide.', sender=sender_name) + "\n\n"
         )
         if invite_message:
-            body += gettext('Personal message from %(sender)s:', sender=sender_name) + f'\n"{invite_message}"\n\n'
+# TRANSLATORS: in the invitation mail, above the message of the sender; %(sender)s is their name. fr: %(sender)s brings its own "de" or "d'" (fr_of), so leave "de" out before it.
+            body += gettext('Personal message from %(sender)s:', sender=i18n.fr_of(sender_name)) + f'\n"{invite_message}"\n\n'
         body += gettext('Create a free account here:') + f"\n{register_url}\n\nGlobal Union Forum"
 
     html = body.replace("\n", "<br>")

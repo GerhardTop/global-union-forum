@@ -13,8 +13,8 @@
 #}
 {% set _globe %}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>{% endset %}
 {% macro tz_icon(city, id=none, static=false) %}
-{#- TRANSLATORS: the label of the time zone icon after a clock time; %(city)s is the city of its time zone. -#}
-{%- set label = _('Time in %(city)s', city=city) -%}
+{#- TRANSLATORS: the label of the time zone icon after a clock time; %(city)s is the city of its time zone. fr: %(city)s brings its own "de" or "d'" (fr_of), so write "Heure %(city)s". -#}
+{%- set label = _('Time in %(city)s', city=fr_of(city)) -%}
 {%- if static -%}
 <span class="gu-tz gu-tz--static" title="{{ label }}">{{ _globe }}<span class="gu-sr-only">({{ label }})</span></span>
 {%- else -%}

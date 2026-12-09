@@ -128,6 +128,8 @@
     var dayThere = fmt(el.dataset.tz, Object.assign({}, dayOpts)), timeThere = fmt(el.dataset.tz, Object.assign({}, timeOpts));
     if (!dayHere || !timeHere || !dayThere || !timeThere) return;
     var city = here.split('/').pop().replace(/_/g, ' ');
+    // Step 1o8 (C): French writes "d'" before a vowel and "de" otherwise (as i18n.fr_of).
+    if (document.documentElement.lang === 'fr') city = (/^[aeiouéèêàâîôû]/i.test(city) ? "d'" : 'de ') + city;
     var timein = el.dataset.timein.replace('%(city)s', city);
     var lines = [];
     days.forEach(function (d) {

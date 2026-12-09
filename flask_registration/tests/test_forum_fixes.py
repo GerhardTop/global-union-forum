@@ -549,7 +549,7 @@ PRIVACY = {
            'Technische loggegevens bewaren we zes maanden.',
            'Je moet minstens 16 jaar zijn om een account aan te maken.',
            'Autoriteit Persoonsgegevens', 'De datum bovenaan laat zien wanneer we dat voor het laatst deden.'],
-    'en': ['Privacy statement Global Union Forum', 'Last updated: December 8, 2026',
+    'en': ['Privacy statement Global Union Forum', 'Last updated: 8 December 2026',
            'Stichting Global Union Forum (in formation)', 'What data we collect',
            'Anthropic (automatic translation and the quality assessment)',
            "European Commission's standard contractual clauses",

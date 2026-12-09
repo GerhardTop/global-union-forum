@@ -4,7 +4,7 @@ from flask import Blueprint, current_app, render_template, redirect, url_for, fl
 from flask_login import login_required, current_user
 from flask_babel import gettext as _, get_locale
 
-from app import db, bcrypt, limiter
+from app import db, bcrypt, i18n, limiter
 from app.utils import real_client_ip
 from app.forms import ForumActionForm
 from app.utils import _password_strong, _stash_form_state, _pop_form_state, mark_saved, safe_next
@@ -311,7 +311,7 @@ def meldingen():
     Opening this page marks nothing as read."""
     from app import digest, notifications
     from app.models import time_ago
-    lang = str(get_locale() or 'nl')
+    lang = i18n.current()
     items = []
     for n in notifications.recent_notifications(current_user):
         text, _url = notifications.notification_line(n, lang)
@@ -339,7 +339,7 @@ def open_notification(notification_id):
     n = db.session.get(Notification, notification_id)
     if n is None or n.user_id != current_user.id:
         abort(404)
-    _text, url = notifications.notification_line(n, str(get_locale() or 'nl'))
+    _text, url = notifications.notification_line(n, i18n.current())
     notifications.mark_one_read(n)
     db.session.commit()
     return redirect(url)
@@ -364,14 +364,13 @@ def meldingen_samenvatting():
     """Step M1: the summaries of the proposals you follow (Fase E, stap 5b),
     on their own page under Notifications. Opening it reads the summary. The
     summaries are rendered in the user's stored language, like the email."""
-    from flask_babel import force_locale
     from markupsafe import Markup
     from app import digest
     digests = digest.recent_for(current_user)
     existing = digest.thread_exists({i['thread_id'] for d in digests for i in d.items})
     cards = None
     if digests:
-        with force_locale(digest.lang_for(current_user)):
+        with i18n.force(digest.lang_for(current_user)):
             cards = Markup(render_template("forum/_digest_cards.html", digests=digests, existing_threads=existing))
     if current_user.has_unread_digest:
         current_user.has_unread_digest = False
@@ -394,7 +393,7 @@ def open_from_email(token):
         n = db.session.get(Notification, data['n'])
         if n is not None:
             owner = db.session.get(User, n.user_id)
-            _text, target = notifications.notification_line(n, getattr(owner, 'lang', None) or str(get_locale() or 'nl'))
+            _text, target = notifications.notification_line(n, getattr(owner, 'lang', None) or i18n.current())
             notifications.mark_one_read(n)
             db.session.commit()
     elif data and isinstance(data.get('d'), int):
