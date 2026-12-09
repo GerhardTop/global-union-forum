@@ -84,8 +84,12 @@ def test_the_strip_only_for_whoever_manages(app, make_user, on):
     organiser, moderator, member = make_user(), make_user('moderator'), make_user()
     event = _event(organiser)
     for user in (organiser, moderator):
-        _status, page = _get(_client(app, user), f'/{event.code}')
-        assert 'Alleen zichtbaar voor jou als organisator' in page
+        # Step 1r (A1): the event page is the same for everyone, with only the button Manage.
+        _status, event_page = _get(_client(app, user), f'/{event.code}')
+        assert 'organiserStrip' not in event_page and f'/events/{event.code}/instellingen' not in event_page
+        assert f'href="/events/{event.code}/beheer"' in event_page and 'Nieuw vraagstuk' in event_page
+        _status, page = _get(_client(app, user), f'/events/{event.code}/beheer')
+        assert 'Alleen zichtbaar voor jou als organisator' not in page
         assert f'value="http://localhost/{event.code}"' in page and 'readonly' in page
         assert 'aria-label="Link kopiëren" title="Link kopiëren"' in page and 'data-copied="Link gekopieerd"' in page
         assert 'aria-live="polite"' in page
@@ -98,10 +102,10 @@ def test_the_strip_only_for_whoever_manages(app, make_user, on):
         assert f'src="/events/{event.code}/qr.svg"' in page and 'alt="QR-code van de link naar dit event"' in page
         assert 'Scan om mee te doen' in page and 'aria-label="QR-code kopiëren"' in page
         assert f'href="/events/{event.code}/qr.png" download=' in page and 'aria-label="QR-code downloaden"' in page
-        assert 'Nieuw vraagstuk' in page and f'/events/{event.code}/instellingen' in page
+        assert f'/events/{event.code}/instellingen' in page
         assert 'Plak de tekst in je eigen uitnodiging' not in page
     _status, page = _get(_client(app, member), f'/{event.code}')
-    assert 'Alleen zichtbaar voor jou als organisator' not in page and 'Nieuw vraagstuk' not in page
+    assert 'organiserStrip' not in page and 'Nieuw vraagstuk' not in page and '/beheer' not in page
     # Step 1o3 (D-5): before the first day a participant only reads, also with open_for_issues.
     event.open_for_issues = True
     _db.session.commit()
@@ -141,7 +145,7 @@ def test_an_archived_event_has_no_buttons(app, make_user, on):
     # Step 1o6 (T13): small after the organiser, no box.
     assert '<span aria-hidden="true">·</span> <span class="gu-cockpit__state">Gearchiveerd</span></p>' in page
     assert 'Dit event is gearchiveerd' not in page and 'gu-archived' not in page
-    assert 'Alleen zichtbaar voor jou als organisator' not in page and 'Nieuw vraagstuk' not in page
+    assert 'organiserStrip' not in page and 'Nieuw vraagstuk' not in page and '/beheer' not in page
 
 
 # ── The QR code ──────────────────────────────────────────────────────────
@@ -186,7 +190,8 @@ def test_a_new_link_makes_the_old_one_stop(app, make_user, on):
     resp = _req(client, 'POST', f'/events/{old}/nieuwe-link')
     _db.session.expire_all()
     new = _db.session.get(Event, event.id).code
-    assert new != old and resp.status_code == 303 and resp.location.endswith(f'/{new}')
+    # Step 1r (R1): back to the manage page, where the new link is under Invite.
+    assert new != old and resp.status_code == 303 and resp.location.endswith(f'/events/{new}/beheer')
     status, page = _get(_client(app), f'/{old}')
     assert status == 404 and 'Deze link werkt niet meer' in page
     assert ModerationAction.query.filter_by(action='event_new_link', target_id=event.id, issue_id=issue.id).count() == 1
@@ -279,20 +284,22 @@ def test_the_conversations_of_unshared_events_are_not_in_the_forum_list(app, mak
 def test_the_share_card_only_after_the_last_day_and_only_for_the_organiser(app, make_user, on):
     organiser, moderator = make_user(), make_user('moderator')
     future = _event(organiser)
-    assert 'Vraagstukken publiek maken?' not in _get(_client(app, organiser), f'/{future.code}')[1]
+    assert 'Vraagstukken publiek maken?' not in _get(_client(app, organiser), f'/events/{future.code}/beheer')[1]
     event = _past_event(organiser)
     issue = _issue_in(event, organiser)
-    _status, page = _get(_client(app, organiser), f'/{event.code}')
+    # Step 1r (A2a): the card is at the top of the manage page, no longer on the event page.
+    assert 'Vraagstukken publiek maken?' not in _get(_client(app, organiser), f'/{event.code}')[1]
+    _status, page = _get(_client(app, organiser), f'/events/{event.code}/beheer')
     assert '>Vraagstukken publiek maken?</h2>' in page and 'Iedereen kan ze dan lezen in Denk mee.' in page
     assert ('Eén vraagstuk is nog niet afgerond (Voorstellen maken). Na het publiek maken kan iedereen daar '
             'meedoen.') in page
     assert '>Publiek maken</button>' in page and 'Nu niet' in page
     assert 'Je kunt dit later nog doen via Instellingen.' not in page and 'Met Nu niet' not in page
-    assert 'Vraagstukken publiek maken?' not in _get(_client(app, moderator), f'/{event.code}')[1]
+    assert 'Vraagstukken publiek maken?' not in _get(_client(app, moderator), f'/events/{event.code}/beheer')[1]
     assert _req(_client(app, moderator), 'POST', f'/events/{event.code}/delen', data={'action': 'share'}).status_code == 403
     issue.phase = 'vervolg'
     _db.session.commit()
-    _status, page = _get(_client(app, organiser), f'/{event.code}')
+    _status, page = _get(_client(app, organiser), f'/events/{event.code}/beheer')
     assert 'nog niet afgerond' not in page
 
 
@@ -303,7 +310,7 @@ def test_two_unfinished_issues_in_the_plural(app, make_user, on):
     second = _issue_in(event, organiser)
     second.phase = 'stemmen'
     _db.session.commit()
-    page = _get(_client(app, organiser), f'/{event.code}')[1]
+    page = _get(_client(app, organiser), f'/events/{event.code}/beheer')[1]
     assert '2 vraagstukken zijn nog niet afgerond (Voorstellen maken, Stemmen). Na het publiek maken' in page
 
 
@@ -319,7 +326,7 @@ def test_share_not_now_and_undo(app, make_user, on):
     _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'later'})
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).share_dismissed_at is not None
-    assert 'Vraagstukken publiek maken?' not in _get(client, f'/{event.code}')[1]
+    assert 'Vraagstukken publiek maken?' not in _get(client, f'/events/{event.code}/beheer')[1]
     # Share from the settings.
     settings = _get(client, f'/events/{event.code}/instellingen')[1]
     assert '>Publiek maken</button>' in settings and 'form="shareForm"' in settings
@@ -336,8 +343,9 @@ def test_share_not_now_and_undo(app, make_user, on):
     overview = _get(_client(app), '/gesprekken')[1]
     assert first.title in overview and second.title in overview
     page = _get(client, f'/{event.code}')[1]
-    assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in page
     assert 'Na afloop kies je' not in page and '<meta name="robots"' not in page
+    page = _get(client, f'/events/{event.code}/beheer')[1]   # step 1r: the hint under the link, under Invite
+    assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in page
     settings = _get(client, f'/events/{event.code}/instellingen')[1]
     assert '>Niet meer publiek</button>' in settings
     assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in settings
@@ -424,7 +432,8 @@ def test_your_events(app, make_user, on):
     row = rows.split(own.name, 1)[1].split('</li>')[0]
     assert '15 jan 2027, 19:00 tot 22:00' in rows.split(own.name)[0] and 'Forum, Groningen' in row
     assert 'Organisator' in row and 'Gepland' in row and '1 vraagstuk' in row and 'Naar het event' in row
-    assert f'aria-label="Instellingen van {own.name}" title="Instellingen"' in row
+    # Step 1r (A4): the pencil opens the manage page.
+    assert f'href="/events/{own.code}/beheer"' in row and f'aria-label="Beheer van {own.name}" title="Beheer"' in row
     assert 'Niet meer meedoen' not in row           # the organiser cannot stop
     assert 'Jouw events</h2>' not in page and 'Zelf een event organiseren?' not in page
     # A member: only the event opened by link; following an issue is no participation.

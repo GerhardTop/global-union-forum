@@ -235,7 +235,7 @@ def send_for(user, now=None, issue_participants=None):
     (rollend). Het venster wordt atomair geclaimd, zodat twee gelijktijdige
     tikken nooit twee berichten opleveren. Geeft de Digest of None."""
     from app import notifications
-    from app.mail import send_email
+    from app.mail import send_email, with_home_footer
     now = now or datetime.utcnow()
     freq = notifications.summary_frequency(user)
     if freq == 'off':
@@ -262,7 +262,7 @@ def send_for(user, now=None, issue_participants=None):
         # Subject and body in the user's stored language (Dutch by default).
         from app import notifications
         subject, html = _email(items, lang_for(user), freq, open_url=notifications.open_url(digest=digest))
-        if send_email(user.email, subject, html):
+        if send_email(user.email, subject, with_home_footer(html, lang_for(user))):
             digest.emailed_at = datetime.utcnow()
             db.session.commit()
     return digest

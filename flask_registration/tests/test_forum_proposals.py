@@ -157,7 +157,7 @@ class TestMaximums:
         assert 'Standaard: 60 dagen' in page and 'Standaard: 14 dagen' in page
         resp = _req(_client(app, admin), 'POST', '/admin/voorstellen',
                     data={'feiten': '5', 'bijstellen': '3', 'stemmen': '7'})
-        assert resp.status_code == 302
+        assert resp.status_code == 303   # step 1r: PRG with Saved
         assert proposals.get_max_days() == {'feiten': 5, 'bijstellen': 3, 'stemmen': 7}
         assert _start(app, anna, 'Na nieuw maximum', **dict(PUBLIC, duur_feiten='6')).status_code == 303
         assert _start(app, anna, 'Binnen nieuw maximum', **dict(PUBLIC, duur_feiten='5')).status_code == 302

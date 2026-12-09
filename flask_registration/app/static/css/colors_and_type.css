@@ -70,6 +70,8 @@
   --gu-link-hover:   #004a80;
 
   --gu-success:      var(--gu-oceania);
+  /* Step 1r (C1): the text "Saved" next to a button (gu-saved), green with enough contrast. */
+  --gu-fg-success:   #15803d;
   --gu-warning:      #f5a800;   /* losgekoppeld van --gu-africa: blijft amber, te fel als knalgeel voor waarschuwingen */
   --gu-danger:       var(--gu-americas);
   --gu-quality:      #0F6B46;               /* kwaliteitsbijdrage (gevuld ruitje) */

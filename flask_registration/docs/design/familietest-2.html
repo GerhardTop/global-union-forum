@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (stap 1r, 9 december 2026). Statisch; geen app-code. VOORBEELDDATA.
+  Leidend voor: het profiel met "Opgeslagen" naast de knop, "Optioneel" en het landveld om in te typen (A);
+  de melding na melden (B); de meldknop bij een vraagstuk (C); de eventpagina van de organisator met alleen
+  de knop Beheer (D); de beheerpagina in drie toestanden, met deze volgorde (E1 tot E3; vervangt de opbouw
+  van event-beheer.html, de rijen blijven); de keuze "Na afloop" in Instellingen, de regel op de eventpagina
+  en in de uitnodiging (F1 tot F3).
+  Maten en kleuren komen uit kit.css, niet uit dit bestand. Iconen, de QR-code en de fasebalk zijn hier leeg:
+  gebruik de bestaande iconen en partials (events/_phasebar.html, de iconen van de strook en van _report_flag.html).
+-->
+<head>
+<meta charset="utf-8">
+<title>Familietest: profiel, melden en de beheerpagina (1r)</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<style>
+body{margin:0;background:#fff}
+.ab-label{margin:0 0 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
+.ab-page{border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7;margin-bottom:32px}
+/* Nieuw bij de bouw: de bevestiging naast de knop die je indrukte (gu-saved), role=status */
+.gu-saved{display:inline-flex;align-items:center;gap:6px;margin-inline-start:12px;font-size:14px;font-weight:500;color:#15803d}
+.gu-saved svg{flex:none}
+/* Nieuw bij de bouw: het landveld waarin je typt en kiest (gu-combo), met de keuzelijst eronder */
+.gu-combo{position:relative;max-width:420px}
+.gu-combo__list{list-style:none;margin:4px 0 0;padding:4px 0;background:#fff;border:1px solid #8a95a3;border-radius:8px;box-shadow:0 4px 12px rgba(15,25,35,.08)}
+.gu-combo__opt{padding:8px 14px;font-size:15px;color:#1a1a1a}
+.gu-combo__opt.is-active{background:#eaf2fb}
+.gu-combo__opt mark{background:none;font-weight:600;color:inherit}
+/* Nieuw bij de bouw: de beheerpagina van een event (gu-eventmanage): titel met Instellingen, de blokken onder elkaar, Uitnodigen inklapbaar */
+.gu-eventmanage__titlerow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.gu-eventmanage__stack{display:flex;flex-direction:column;gap:20px}
+.gu-eventmanage__invitehead{cursor:pointer;list-style-position:inside}
+.gu-eventmanage .gu-mod-group{margin-bottom:20px}
+</style>
+</head>
+<body>
+<div style="width:900px;box-sizing:border-box;padding:24px;font-family:Inter,system-ui,sans-serif;color:#1a1a1a">
+
+<p class="ab-label">A. Profiel (punt 6 en 11), alle velden: "Opgeslagen" naast de knop die je indrukte; "Optioneel" bij wat niet hoeft, niets bij wat moet</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0">
+<div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<div class="gu-profile">
+<div class="gu-profile__head"><h1 class="gu-profile__title">Mijn profiel</h1></div>
+<div class="gu-join__panel">
+
+<section class="gu-profile__section">
+<p class="gu-eyebrow">Account</p>
+<div class="gu-profile__info">
+<div class="gu-profile__info-row"><span class="gu-profile__info-label">Gebruikersnaam</span><span class="gu-profile__info-value gu-profile__info-value--literal">gt_01</span></div>
+<div class="gu-profile__info-row"><span class="gu-profile__info-label">E-mailadres</span><span class="gu-profile__info-value gu-profile__info-value--literal">gt01@example.org</span></div>
+<div class="gu-profile__info-row"><span class="gu-profile__info-label">Status</span><span class="gu-profile__info-value gu-profile__status"><span><span class="gu-status-badge gu-status-badge--stemmer">Stemmer</span> <span class="gu-quality__meta">· stemrecht</span></span></span></div>
+</div>
+
+<form class="gu-namechoice" style="margin-top:28px">
+<fieldset class="gu-namechoice__set">
+<legend class="gu-profile__h3">Hoe verschijn je in het forum?</legend>
+<p class="gu-namechoice__intro">De meeste mensen doen mee onder hun gebruikersnaam. Dat is prima. Ben je expert of ervaringsdeskundige? Dan ligt het voor de hand om je echte naam te gebruiken. Terugzetten kan altijd.</p>
+<label class="gu-namechoice__option"><input type="radio" name="n"> <span><strong>Onder mijn gebruikersnaam (@gt_01)</strong></span></label>
+<div class="gu-namechoice__option gu-namechoice__option--real"><label class="gu-namechoice__pick"><input type="radio" name="n" checked> <span><strong>Onder mijn echte naam</strong></span></label>
+<div class="gu-namechoice__fields">
+<div class="gu-namechoice__names">
+<div class="gu-join__field"><label for="fn">Voornaam</label><input id="fn" class="gu-input" type="text" value="Gerhard"></div>
+<div class="gu-join__field"><label for="ln">Achternaam</label><input id="ln" class="gu-input" type="text" value="Top"></div>
+</div>
+<div class="gu-join__field"><label for="li">LinkedIn-profiel <span class="gu-namechoice__optional">(optioneel)</span></label><input id="li" class="gu-input" type="url" placeholder="https://www.linkedin.com/in/jouw-naam"></div>
+<label class="gu-join__check"><input type="checkbox"> <span>Ik begrijp dat mijn echte naam dan zichtbaar is bij al mijn bijdragen in het forum.</span></label>
+</div>
+</div>
+<div style="display:flex;align-items:center"><button type="button" class="gu-btn gu-btn--primary">Opslaan</button><span class="gu-saved" role="status"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Opgeslagen</span></div>
+</fieldset>
+</form>
+</section>
+
+<hr class="gu-auth__divider" style="margin:32px 0">
+<section class="gu-profile__section">
+<p class="gu-eyebrow">Optioneel</p>
+<div class="gu-pp gu-profile__card" role="group" aria-labelledby="ppT">
+<h2 class="gu-join__h2 gu-pp__title" id="ppT" style="font-size:1.25rem"><span>Wie stemt er mee?</span></h2>
+<p class="gu-pp__intro">Bij de uitslag laten we zien hoe de groep stemmers is samengesteld, alleen in groepen van minstens 10 mensen. Nooit wie wat stemde. <a href="#privacy">Waarom we dit vragen</a></p>
+<div class="gu-pp__questions">
+<div class="gu-pp__field"><label class="gu-pp__label" for="by">In welk jaar ben je geboren?</label><select class="gu-pp__select" id="by"><option>1966</option></select><p class="gu-pp__hint">We tonen nooit je leeftijd, alleen groepen zoals "25 tot en met 44".</p></div>
+<fieldset class="gu-pp__fieldset"><legend class="gu-pp__label">Wat is je gender?</legend><div class="gu-pp__opts"><label class="gu-pp__opt"><input type="radio" name="g"><span>Vrouw</span></label><label class="gu-pp__opt"><input type="radio" name="g" checked><span>Man</span></label><label class="gu-pp__opt"><input type="radio" name="g"><span>Anders</span></label><label class="gu-pp__opt"><input type="radio" name="g"><span>Zeg ik liever niet</span></label></div></fieldset>
+<fieldset class="gu-pp__fieldset"><legend class="gu-pp__label">Wat is je hoogste opleiding, afgerond of nu bezig?</legend><div class="gu-pp__opts gu-pp__opts--edu"><label class="gu-pp__opt gu-pp__opt--edu"><input type="radio" name="e"><span>Basis<small>Lagere school of het eerste deel van de middelbare school</small></span></label><label class="gu-pp__opt gu-pp__opt--edu"><input type="radio" name="e"><span>Middelbaar<small>Middelbare school afgerond, of een beroepsopleiding zoals het mbo</small></span></label><label class="gu-pp__opt gu-pp__opt--edu"><input type="radio" name="e" checked><span>Hoger<small>Hogeschool of universiteit</small></span></label><label class="gu-pp__opt gu-pp__opt--edu"><input type="radio" name="e"><span>Zeg ik liever niet<small> </small></span></label></div></fieldset>
+<div class="gu-pp__field">
+<label class="gu-pp__label" for="ppC">In welk land woon je?</label>
+<div class="gu-combo">
+<input id="ppC" class="gu-input" type="text" value="Ned" role="combobox" aria-expanded="true" aria-controls="ppCList" aria-autocomplete="list" autocomplete="off">
+<ul class="gu-combo__list" id="ppCList" role="listbox">
+<li class="gu-combo__opt is-active" role="option" aria-selected="true"><mark>Ned</mark>erland</li>
+<li class="gu-combo__opt" role="option" aria-selected="false">Caribisch <mark>Ned</mark>erland</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="gu-pp__actions" style="display:flex;align-items:center;flex-wrap:wrap"><button type="button" class="gu-btn gu-btn--primary gu-pp__btn">Opslaan</button><button type="button" class="gu-btn gu-btn--ghost gu-pp__btn">Antwoorden wissen</button></div>
+</div>
+</section>
+
+<hr class="gu-auth__divider" style="margin:32px 0">
+<section class="gu-profile__section">
+<p class="gu-eyebrow">Instellingen</p>
+<div class="gu-profile__setting"><h2 class="gu-profile__h3">Taal</h2>
+<div class="gu-lang-switch"><a href="#nl" class="gu-lang-switch__btn is-active">Nederlands</a><a href="#en" class="gu-lang-switch__btn">English</a><a href="#de" class="gu-lang-switch__btn">Deutsch</a><a href="#es" class="gu-lang-switch__btn">Español</a><a href="#fr" class="gu-lang-switch__btn">Français</a></div></div>
+<div class="gu-profile__setting"><h2 class="gu-profile__h3">Automatisch vertalen</h2>
+<div style="display:flex;align-items:center;flex-wrap:wrap"><label class="gu-toggle-label"><span class="gu-toggle"><input type="checkbox" class="gu-toggle__input" checked><span class="gu-toggle__track"></span><span class="gu-toggle__thumb"></span></span><span class="gu-toggle__text">Berichten automatisch naar het Nederlands vertalen</span></label><span class="gu-saved" role="status"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>Opgeslagen</span></div>
+<p class="gu-profile__hint">Berichten in een andere taal worden automatisch vertaald als je een gesprek opent.</p></div>
+</section>
+
+<hr class="gu-auth__divider" style="margin:32px 0">
+<p class="gu-eyebrow">Wachtwoord wijzigen</p>
+<form>
+<div class="gu-join__field"><label for="pw0">Huidig wachtwoord</label><div class="gu-pw-wrap"><input id="pw0" class="gu-input" type="password"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div></div>
+<div class="gu-join__field gu-join__field--row">
+<div class="gu-join__sub-field"><label for="pw1">Nieuw wachtwoord</label><div class="gu-pw-wrap"><input id="pw1" class="gu-input" type="password"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div></div>
+<div class="gu-join__sub-field"><label for="pw2">Herhaal nieuw wachtwoord</label><div class="gu-pw-wrap"><input id="pw2" class="gu-input" type="password"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div></div>
+</div>
+<div style="display:flex;align-items:center"><button type="button" class="gu-btn gu-btn--primary">Opslaan</button></div>
+</form>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<p class="ab-label">B. Na melden (punt 9): de kleine melding bovenaan, die na 6 seconden vanzelf verdwijnt. C. Een vraagstuk melden: het vlaggetje naast Volgen</p>
+<div class="ab-page">
+<div class="gu-forum gu-cockpit" style="padding-top:0;padding-bottom:0">
+<div class="gu-cockpit__inner" style="padding-top:20px;padding-bottom:28px">
+<div class="gu-alert gu-alert--success gu-flash" role="status" style="margin-bottom:20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span>Bedankt. Een moderator kijkt ernaar en haalt het zo nodig weg.</span></div>
+<header class="gu-cockpit__head">
+<p class="gu-back"><a href="#event" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Test 1q</span></a></p>
+<div class="gu-cockpit__titlerow"><h1 class="gu-forum__title">Bestaat alleen Sinterklaas?</h1>
+<div class="gu-cockpit__actions"><button type="button" class="gu-btn gu-btn--sm gu-btn--ghost gu-cockpit__follow" aria-pressed="false"><svg class="gu-cockpit__bell" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><span class="gu-cockpit__followlabel">Volgen</span></button>
+<details class="gu-factreport-wrap"><summary class="gu-factreport" title="Melden" aria-label="Melden"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></summary></details>
+</div></div>
+<p class="gu-cockpit__by">@gt_02 · Open tot 23:59</p>
+</header>
+</div>
+</div>
+</div>
+
+<p class="ab-label">D. De eventpagina voor de organisator: gelijk aan die van een deelnemer, plus de knop Beheer; geen strook en geen knop bij de fase</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0"><div class="gu-forum__inner" style="padding-top:28px;padding-bottom:32px">
+<div class="gu-eventpage"><section class="gu-eventpage__card gu-eventpage__head"><div class="gu-eventpage__top"><div class="gu-eventpage__intro"><h1 class="gu-eventpage__title">Test 1q</h1><p class="gu-eventpage__when">Dinsdag 8 december 2026, 21:45 tot 23:59</p><p class="gu-eventpage__where">Online</p><p class="gu-eventpage__by">Organisator: @gt_01</p></div>
+<div class="gu-eventpage__actions"><a href="#beheer" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer<span class="gu-eventpage__count gu-eventpage__managecount">1</span><span class="gu-sr-only"> open melding</span></a></div></div>
+<p class="gu-eventstate">Het event loopt.</p>
+<div class="gu-eventfase" role="group"><h2 class="gu-eventpage__h2">Fase</h2><!-- de bestaande fasebalk: events/_phasebar.html --></div>
+</section></div>
+</div></div></div>
+<p class="ab-label">E1. De beheerpagina vóór het begin: Uitnodigen open</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0"><div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<p class="gu-back"><a href="#event" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Test 1q</span></a></p>
+<div class="gu-eventmanage__titlerow"><h1 class="gu-forum__title" style="margin:0">Beheer</h1><a href="#instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a></div>
+<div class="gu-eventpage gu-eventmanage__stack"><details class="gu-eventpage__card gu-eventmanage__invite" open>
+<summary class="gu-eventmanage__invitehead"><h2 class="gu-eventpage__h2" style="display:inline">Uitnodigen</h2></summary>
+<div class="gu-eventpage__stripbody" style="margin-top:16px">
+<div class="gu-eventpage__linkcol">
+<label for="lnk1" class="gu-eventpage__label">Link naar dit event</label>
+<div class="gu-eventpage__linkrow"><input id="lnk1" type="text" readonly value="https://globalunionforum.org/RMHJ5S83" class="gu-input gu-eventpage__link"><button type="button" class="gu-eventpage__iconbtn" aria-label="Link kopiëren" title="Link kopiëren"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button></div>
+<p class="gu-composer__hint">Deel de link of de QR-code met de deelnemers.</p>
+<p class="gu-eventpage__code">Eventcode: <strong>RMHJ5S83</strong></p>
+<p class="gu-eventpage__invite"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg> Uitnodiging kopiëren</button></p>
+<p class="gu-eventpage__small"><a href="#nieuwe-link">Nieuwe link maken</a></p>
+</div>
+<div class="gu-eventpage__qrcol"><svg class="gu-eventpage__qr" width="132" height="132" role="img" aria-label="QR-code van de link naar dit event"></svg><span class="gu-eventpage__muted">Scan om mee te doen</span>
+<div class="gu-eventpage__qrbtns"><button type="button" class="gu-eventpage__iconbtn" aria-label="QR-code kopiëren" title="QR-code kopiëren"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button><a href="#dl" class="gu-eventpage__iconbtn" aria-label="QR-code downloaden" title="QR-code downloaden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></a></div></div>
+</div>
+</details><section class="gu-eventpage__card"><div class="gu-eventfase" role="group"><h2 class="gu-eventpage__h2">Fase</h2><!-- de bestaande fasebalk: events/_phasebar.html --><div class="gu-eventfase__move"><a href="#volgende" class="gu-btn gu-btn--primary">Alle vraagstukken naar ‘Voorstellen aanpassen’ <span class="gu-arrow"></span></a></div></div></section><div class="gu-mod gu-eventmanage"><section class="gu-mod-group"><h2 class="gu-eyebrow gu-eyebrow--section">Meldingen</h2><p class="gu-mod-bin__empty">Nog geen meldingen.</p></section><section class="gu-mod-group"><h2 class="gu-eyebrow gu-eyebrow--section">Vraagstukken</h2><p class="gu-mod-bin__empty">Nog geen vraagstukken.</p></section></div></div>
+</div></div></div>
+<p class="ab-label">E2. Tijdens het event: Uitnodigen ingeklapt (open te klappen voor een laatkomer)</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0"><div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<p class="gu-back"><a href="#event" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Test 1q</span></a></p>
+<div class="gu-eventmanage__titlerow"><h1 class="gu-forum__title" style="margin:0">Beheer</h1><a href="#instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a></div>
+<div class="gu-eventpage gu-eventmanage__stack"><details class="gu-eventpage__card gu-eventmanage__invite">
+<summary class="gu-eventmanage__invitehead"><h2 class="gu-eventpage__h2" style="display:inline">Uitnodigen</h2></summary><!-- inhoud zoals E1 --></details><section class="gu-eventpage__card"><div class="gu-eventfase" role="group"><h2 class="gu-eventpage__h2">Fase</h2><!-- de bestaande fasebalk: events/_phasebar.html --><div class="gu-eventfase__move"><a href="#volgende" class="gu-btn gu-btn--primary">Alle vraagstukken naar ‘Voorstellen aanpassen’ <span class="gu-arrow"></span></a></div></div></section><div class="gu-mod gu-eventmanage"><section class="gu-mod-group"><h2 class="gu-eyebrow gu-eyebrow--section">Meldingen (1)</h2><div class="gu-mod-rows"><div class="gu-mrow" style="flex-wrap:wrap"><div class="gu-mrow__body"><div class="gu-mrow__line"><strong>@gt_02</strong> <span class="gu-mrow__dot">·</span> <a class="gu-mrow__title" href="#v38">Bestaat alleen Sinterklaas?</a></div><p class="gu-mrow__reason">Bij het onderwerp · AI: De vraag lijkt geen politieke of maatschappelijke vraag.</p></div><div class="gu-mrow__side"><span class="gu-pill gu-age gu-age--warm">3 min</span><button type="button" class="gu-btn gu-btn--primary gu-btn--sm">Beoordelen</button></div></div></div></section><section class="gu-mod-group"><h2 class="gu-eyebrow gu-eyebrow--section">Vraagstukken (3)</h2><div class="gu-mod-rows"><div class="gu-mrow"><div class="gu-mrow__body"><div class="gu-mrow__line"><a class="gu-mrow__title" href="#v">Hoe maken we de EU-begroting eerlijker voor zuidelijke landen?</a></div><p class="gu-mrow__reason">ingebracht door @gt_01 · 0 voorstellen</p></div><div class="gu-mrow__side"><a href="#b" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div></div><div class="gu-mrow"><div class="gu-mrow__body"><div class="gu-mrow__line"><a class="gu-mrow__title" href="#v">Wat kunnen we het beste afspreken over de EU-begroting op lange termijn?</a></div><p class="gu-mrow__reason">ingebracht door @gt_02 · 1 voorstel</p></div><div class="gu-mrow__side"><a href="#b" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div></div><div class="gu-mrow"><div class="gu-mrow__body"><div class="gu-mrow__line"><a class="gu-mrow__title" href="#v">Bestaat alleen Sinterklaas?</a></div><p class="gu-mrow__reason">ingebracht door @gt_02 · 0 voorstellen</p></div><div class="gu-mrow__side"><a href="#b" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div></div></div></section></div></div>
+</div></div></div>
+<p class="ab-label">E3. Na afloop: Publiek maken bovenaan</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0"><div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<p class="gu-back"><a href="#event" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Test 1q</span></a></p>
+<div class="gu-eventmanage__titlerow"><h1 class="gu-forum__title" style="margin:0">Beheer</h1><a href="#instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a></div>
+<div class="gu-eventpage gu-eventmanage__stack"><section class="gu-eventpage__card gu-eventpage__share" aria-labelledby="shT"><h2 id="shT" class="gu-eventpage__h2">Vraagstukken publiek maken?</h2><p>Iedereen kan ze dan lezen in Denk mee.</p><p class="gu-composer__hint">3 vraagstukken zijn nog niet afgerond (Voorstellen maken). Na het publiek maken kan iedereen daar meedoen.</p><div class="gu-eventpage__sharebtns"><button type="button" class="gu-btn gu-btn--primary">Publiek maken</button><button type="button" class="gu-btn gu-btn--ghost">Nu niet</button></div></section><details class="gu-eventpage__card gu-eventmanage__invite">
+<summary class="gu-eventmanage__invitehead"><h2 class="gu-eventpage__h2" style="display:inline">Uitnodigen</h2></summary><!-- inhoud zoals E1 --></details><section class="gu-eventpage__card"><div class="gu-eventfase" role="group"><h2 class="gu-eventpage__h2">Fase</h2><!-- de bestaande fasebalk: events/_phasebar.html --><div class="gu-eventfase__move"><a href="#volgende" class="gu-btn gu-btn--primary">Alle vraagstukken naar ‘Voorstellen aanpassen’ <span class="gu-arrow"></span></a></div></div></section><div class="gu-mod gu-eventmanage"><section class="gu-mod-group"><h2 class="gu-eyebrow gu-eyebrow--section">Meldingen</h2><p class="gu-mod-bin__empty">Nog geen meldingen.</p></section><section class="gu-mod-group"><h2 class="gu-eyebrow gu-eyebrow--section">Vraagstukken (3)</h2><div class="gu-mod-rows"><div class="gu-mrow"><div class="gu-mrow__body"><div class="gu-mrow__line"><a class="gu-mrow__title" href="#v">Hoe maken we de EU-begroting eerlijker voor zuidelijke landen?</a></div><p class="gu-mrow__reason">ingebracht door @gt_01 · 0 voorstellen</p></div><div class="gu-mrow__side"><a href="#b" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div></div><div class="gu-mrow"><div class="gu-mrow__body"><div class="gu-mrow__line"><a class="gu-mrow__title" href="#v">Wat kunnen we het beste afspreken over de EU-begroting op lange termijn?</a></div><p class="gu-mrow__reason">ingebracht door @gt_02 · 1 voorstel</p></div><div class="gu-mrow__side"><a href="#b" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div></div><div class="gu-mrow"><div class="gu-mrow__body"><div class="gu-mrow__line"><a class="gu-mrow__title" href="#v">Bestaat alleen Sinterklaas?</a></div><p class="gu-mrow__reason">ingebracht door @gt_02 · 0 voorstellen</p></div><div class="gu-mrow__side"><a href="#b" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer</a></div></div></div></section></div></div>
+</div></div></div>
+<p class="ab-label">F1. Instellingen en Nieuw event: de sectie "Na afloop" (hier na het begin, met "Publiek maken" gekozen)</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0"><div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<p class="gu-back"><a href="#beheer" class="gu-back__link"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Beheer</span></a></p>
+<h1 class="gu-forum__title" style="margin:0 0 24px">Instellingen</h1>
+<div class="gu-newissue__section">
+<p class="gu-newissue__sectionhead">Na afloop</p>
+<fieldset class="gu-forum__newfield gu-newtype">
+<legend class="gu-sr-only">Na afloop</legend>
+<div class="gu-newtype__grid gu-newtype__grid--3">
+<label class="gu-newtype__option"><input type="radio" name="after" checked> <span><strong>Publiek maken</strong></span></label>
+<label class="gu-newtype__option"><input type="radio" name="after"> <span><strong>Alleen voor deelnemers</strong></span></label>
+<label class="gu-newtype__option"><input type="radio" name="after" disabled> <span><strong>Ik beslis na afloop</strong></span></label>
+</div>
+<p class="gu-composer__hint">Na het begin kun je dit alleen nog wijzigen naar Alleen voor deelnemers.</p>
+</fieldset>
+</div>
+</div></div></div>
+
+<p class="ab-label">F2. De eventpagina voor deelnemers: de keuze klein achter de organisator</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0"><div class="gu-forum__inner" style="padding-top:28px;padding-bottom:32px">
+<div class="gu-eventpage"><section class="gu-eventpage__card gu-eventpage__head"><div class="gu-eventpage__top"><div class="gu-eventpage__intro"><h1 class="gu-eventpage__title">Test 1q</h1><p class="gu-eventpage__when">Dinsdag 8 december 2026, 21:45 tot 23:59</p><p class="gu-eventpage__where">Online</p><p class="gu-eventpage__by">Organisator: @gt_01 <span aria-hidden="true">·</span> <span class="gu-cockpit__state">Na afloop publiek</span></p></div></div>
+<p class="gu-eventstate">Het event loopt.</p>
+</section></div>
+</div></div></div>
+
+<p class="ab-label">F3. De uitnodiging: één regel na de toelichting</p>
+<div class="ab-page"><div class="gu-forum gu-forum--soft" style="padding-top:0;padding-bottom:0"><div class="gu-forum__inner" style="padding-top:24px;padding-bottom:32px">
+<label for="invT" class="gu-eventpage__label">Tekst van de uitnodiging</label>
+<textarea id="invT" class="gu-composer__input gu-eventpage__invitetext" rows="15" readonly>Uitnodiging: Test 1q
+
+Dinsdag 8 december 2026, 21:45 tot 23:59 (tijd in Amsterdam)
+Online
+
+Test van de puntjes en het live bijwerken.
+
+Na afloop worden de vraagstukken openbaar in het Global Union forum.
+
+Doe mee via deze link:
+https://globalunionforum.org/RMHJ5S83
+
+Of ga naar globalunionforum.org/events en vul de eventcode in: RMHJ5S83
+
+Organisator: @gt_01</textarea>
+</div></div></div>
+</div>
+</body>
+</html>

@@ -3,6 +3,7 @@
 {% block title %}{{ _('My profile') }} · Global Union{% endblock %}
 
 {% block content %}
+{% from '_saved.html' import saved_mark with context %}
 <div class="gu-profile">
 
   <div class="gu-profile__head">
@@ -96,7 +97,8 @@
             {% endif %}
           </div>
         </div>
-        <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }}</button></div>
+        {#- Step 1r (C1): "Saved" next to the button, until something changes in this form. #}
+        <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }}</button>{{ saved_mark('name') }}</div>
       </fieldset>
     </form>
     {% if name_errors %}
@@ -137,8 +139,8 @@
       <p class="gu-eyebrow" id="guOptionalTitle">{# TRANSLATORS: profile, the eyebrow of the section with what you may fill in but do not have to. #}{{ _('Optional') }}</p>
       <div id="over-mij" class="gu-pp gu-profile__card" role="group" aria-labelledby="over-mij-title">
         <h2 class="gu-join__h2 gu-pp__title" id="over-mij-title" style="font-size: 1.25rem;">
+          {#- Step 1r (C2): no pill "Voluntary"; the eyebrow Optional above the block says it. #}
           <span>{# TRANSLATORS: profile, About me: the title of the voluntary questions (who takes part in the votes). #}{{ _('Who votes?') }}</span>
-          <span class="gu-pp__pill">{# TRANSLATORS: a small label: answering is voluntary. #}{{ _('Voluntary') }}</span>
         </h2>
         <p class="gu-pp__intro">{# TRANSLATORS: profile, About me: why we ask. "results": the outcome of the votes of an issue. #}{{ _('When results are shown, we show how the group of voters is made up, only in groups of at least 10 people. Never who voted what.') }}
           <a href="{{ url_for('main.privacy', _anchor='wie-stemde-mee') }}">{# TRANSLATORS: a link to the privacy statement. #}{{ _('Why we ask this') }}</a></p>
@@ -148,6 +150,7 @@
           <div class="gu-pp__actions">
             <button type="submit" name="action" value="save" class="gu-btn gu-btn--primary gu-pp__btn">{{ _('Save') }}</button>
             <button type="submit" name="action" value="clear" class="gu-btn gu-btn--ghost gu-pp__btn">{# TRANSLATORS: profile, About me: a button that removes the answers. #}{{ _('Clear answers') }}</button>
+            {{- saved_mark('about_me') }}
           </div>
         </form>
       </div>
@@ -174,7 +177,8 @@
       <div class="gu-profile__setting">
         <h2 class="gu-profile__h3">{# TRANSLATORS: profile, Settings: the heading above the switch for automatic translation. #}{{ _('Automatic translation') }}</h2>
         {% set effective_auto = current_user.auto_translate if current_user.auto_translate is not none else auto_translate_default(lang) %}
-        <form id="guTranslateForm" method="POST" action="{{ url_for('profile.profiel_vertaalvoorkeur') }}">
+        {#- Step 1r (C1): the switch saves by itself; "Saved" after each save. #}
+        <form id="guTranslateForm" method="POST" action="{{ url_for('profile.profiel_vertaalvoorkeur') }}" data-saves-itself="1">
           {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
           <label class="gu-toggle-label">
             <span class="gu-toggle">
@@ -185,6 +189,7 @@
             </span>
             <span class="gu-toggle__text">{{ _('Automatically translate posts to English') }}</span>
           </label>
+          {{- saved_mark('translate') }}
         </form>
         <p class="gu-profile__hint">{{ _('Posts in another language are automatically translated when you open a conversation.') }}</p>
       </div>
@@ -200,19 +205,17 @@
     <hr class="gu-auth__divider" style="margin: 32px 0;">
 
     <p class="gu-eyebrow">{{ _('Change password') }}</p>
-    <h2 class="gu-join__h2" style="font-size: 1.25rem; margin-bottom: 24px;">
-      {{ _('Update your password.') }}
-    </h2>
 
     <form id="guPasswordForm" method="POST" action="{{ url_for('profile.profile') }}" novalidate>
       {{ form.hidden_tag() }}
 
+      {#- Step 1r (C3): visible labels, no placeholders as the only label. #}
       <div class="gu-join__field">
+        <label for="current_password">{{ _('Current password') }}</label>
         <div class="gu-pw-wrap">
           {{ form.current_password(
               class="gu-input" ~ (" gu-input--error" if current_password_empty else ""),
-              placeholder=(_('Current password')),
-              aria_label=(_('Current password'))
+              autocomplete="current-password"
           ) }}
           <button type="button" class="gu-pw-toggle" aria-label="{{ _('Show password') }}">
             <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -226,11 +229,11 @@
 
       <div class="gu-join__field gu-join__field--row">
         <div class="gu-join__sub-field">
+          <label for="new_password">{{ _('New password') }}</label>
           <div class="gu-pw-wrap">
             {{ form.new_password(
                 class="gu-input" ~ (" gu-input--error" if (password_weak or password_mismatch) else ""),
-                placeholder=(_('New password')),
-                aria_label=(_('New password'))
+                autocomplete="new-password"
             ) }}
             <button type="button" class="gu-pw-toggle" aria-label="{{ _('Show password') }}">
               <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -247,11 +250,12 @@
         </div>
 
         <div class="gu-join__sub-field">
+          {# TRANSLATORS: profile, the label of the field where you type the new password again. #}
+          <label for="confirm_new_password">{{ _('Repeat new password') }}</label>
           <div class="gu-pw-wrap">
             {{ form.confirm_new_password(
                 class="gu-input" ~ (" gu-input--error" if password_mismatch else ""),
-                placeholder=(_('Confirm new password')),
-                aria_label=(_('Confirm new password'))
+                autocomplete="new-password"
             ) }}
             <button type="button" class="gu-pw-toggle" aria-label="{{ _('Show password') }}">
               <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -262,10 +266,7 @@
         </div>
       </div>
 
-      <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg"
-              style="margin-top: 8px;">
-        {{ _('Save changes') }} <span class="gu-arrow"></span>
-      </button>
+      <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }}</button>{{ saved_mark('password') }}</div>
     </form>
 
     {% if password_weak or password_mismatch or current_password_empty %}
@@ -302,11 +303,13 @@
           if (toggle.checked) fd.append('auto_translate', '1');
           var tokenField = form.querySelector('input[name="csrf_token"]');
           if (tokenField) fd.append('csrf_token', tokenField.value);
+          var mark = form.querySelector('.gu-saved');
+          if (mark) mark.textContent = '';
           fetch(form.action, {
             method: 'POST',
             body: fd,
             headers: { 'X-Requested-With': 'XMLHttpRequest' }
-          });
+          }).then(function (r) { if (r.ok && window.guSaved) window.guSaved(form); });   // step 1r (C1)
         });
       })();
 

@@ -1,0 +1,22 @@
+{#- Step 1r (C1): "Saved" goes as soon as you change something in the form it belongs to. A form that saves
+    by itself (the switch Automatic translation) fills it with window.guSaved(form). -#}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    var marks = document.querySelectorAll('.gu-saved');
+    if (!marks.length) return;
+    var check = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>';
+    function clear(mark) { if (mark.childNodes.length) mark.textContent = ''; }
+    marks.forEach(function (mark) {
+      var form = mark.closest('form');
+      if (!form || form.dataset.savesItself) return;
+      form.addEventListener('input', function () { clear(mark); });
+      form.addEventListener('change', function () { clear(mark); });
+    });
+    window.guSaved = function (form) {
+      var mark = form && form.querySelector('.gu-saved');
+      if (!mark) return;
+      mark.innerHTML = check;
+      mark.appendChild(document.createTextNode(mark.dataset.savedText));
+    };
+  })();
+</script>

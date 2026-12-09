@@ -263,7 +263,7 @@ class TestThresholds:
         client = _client(app, admin)
         assert _req(client, 'GET', '/admin/drempels').status_code == 200
         data = {'voter_min': '5', 'moderator_min': '20', 'moderator_min_topics': '4', 'senior_min': '200'}
-        assert _req(client, 'POST', '/admin/drempels', data=data).status_code == 302
+        assert _req(client, 'POST', '/admin/drempels', data=data).status_code == 303   # step 1r: PRG with Saved
         assert status.get_thresholds() == {k: int(v) for k, v in data.items()}
         bad = dict(data, voter_min='0')
         page = _req(client, 'POST', '/admin/drempels', data=bad).get_data(as_text=True)

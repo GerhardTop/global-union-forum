@@ -268,7 +268,8 @@ def test_the_time_zone_field_and_the_invitation_by_the_rules(app, db, make_user,
     client = _client(app, organiser, 'nl')
     form = _req(client, 'GET', '/events/nieuw').get_data(as_text=True)
     assert '<label for="evTz">' in form and 'aria-describedby="evTzHint"' in form and 'id="evTzHint"' in form
-    page = _req(client, 'GET', f'/{event.code}').get_data(as_text=True)
+    page = _req(client, 'GET', f'/events/{event.code}/beheer').get_data(as_text=True)   # step 1r: Invite on Manage
+    page += _req(client, 'GET', f'/{event.code}').get_data(as_text=True)
     button = page.split('id="copyInvite"')[1].split('</button>')[0]
     assert 'Uitnodiging kopi' in button and 'aria-label' not in button
     assert '<div id="inviteCopied" role="status"' in page

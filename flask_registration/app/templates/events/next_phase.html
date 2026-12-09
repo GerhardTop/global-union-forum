@@ -16,7 +16,9 @@
 {% set heading = _('All issues to %(phase)s', phase=quoted(phase_label)) %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner">
-    {{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=content_i18n.text_for(event, 'name', lang) or event.name) }}
+    {#- Step 1r (B3): the button is on the manage page, so the way back leads there. #}
+    {% if manage_back %}{{ back(_('Manage'), url_for('events.manage', code=event.code)) }}
+    {% else %}{{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=content_i18n.text_for(event, 'name', lang) or event.name) }}{% endif %}
     <header class="gu-forum__threadhead">
       <h1 class="gu-forum__title">{{ heading }}</h1>
     </header>
@@ -47,7 +49,7 @@
         {% endif %}
       </div>
       <div class="gu-forum__newactions">
-        <a href="{{ url_for('events.page', code=event.code) }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        <a href="{{ url_for('events.manage', code=event.code) if manage_back else url_for('events.page', code=event.code) }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
         <button type="submit" class="gu-btn gu-btn--primary">{{ heading }}</button>
       </div>
     </form>

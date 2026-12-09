@@ -7,7 +7,7 @@ from flask_babel import gettext as _, get_locale
 from app import db, bcrypt, limiter
 from app.utils import real_client_ip
 from app.forms import ForumActionForm
-from app.utils import _password_strong, _stash_form_state, _pop_form_state, safe_next
+from app.utils import _password_strong, _stash_form_state, _pop_form_state, mark_saved, safe_next
 
 profile_bp = Blueprint("profile", __name__)
 
@@ -34,8 +34,9 @@ def profile():
             ).decode("utf-8")
             current_user.password_changed_at = datetime.utcnow()
             db.session.commit()
-            flash(_('Password changed successfully.'), "success")
-            return redirect(url_for("profile.profile"))
+            # Step 1r (C1): "Saved" next to the button instead of a message.
+            mark_saved("password")
+            return redirect(url_for("profile.profile") + "#guPasswordForm", code=303)
 
         elif form.is_submitted():
             # Expliciet, los van WTForms' .errors berekend — zelfde aanpak als
@@ -100,6 +101,8 @@ def over_mij():
     elif action != "skip":   # skip: nothing to save, asked_at is already set
         abort(400)
     db.session.commit()
+    if not back:
+        mark_saved("about_me")   # step 1r (C1)
     if back:
         # The proposal page shows the thank-you line in the vote block, once.
         if action == "save":
@@ -167,6 +170,7 @@ def profiel_naamweergave():
     db.session.commit()
     if is_xhr:
         return jsonify({'ok': True, 'show_real_name': want_real})
+    mark_saved("name")   # step 1r (C1)
     return redirect(url_for("profile.profile") + "#guNameDisplay", code=303)
 
 
@@ -191,6 +195,7 @@ def profiel_vertaalvoorkeur():
     db.session.commit()
     if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
         return jsonify({'ok': True})
+    mark_saved("translate")   # step 1r (C1): without JavaScript, shown on the profile
     # Alleen interne paden: anders valt de redirect terug op het profiel.
     return redirect(safe_next(request.form.get('next'), url_for("profile.profile")))
 

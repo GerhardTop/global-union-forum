@@ -236,6 +236,7 @@ def show(issue_id):
     top = fact_signals.listing(visible, order='kwaliteit')  # kwaliteit eerst: merk, dan een link als bron
     proposal_rows = ip.listing(issue, order='stemlijst')
     my_reported_proposal_ids = _reported_proposal_ids([p.id for p, _c in proposal_rows])
+    issue_reported = _reported_issue(issue)
     reaction_counts, new_discussion = _reaction_stats([p for p, _c in proposal_rows])
     big = _enlarged_proposals(issue, {p.id: ip.current_version(p) for p, _c in proposal_rows})
     _preload_translations(issue)
@@ -272,7 +273,8 @@ def show(issue_id):
                            # Step 1o5 (T13): the state of the event, small after the maker under the title.
                            cockpit_state=events.cockpit_state(issue),
                            return_to=issue.id, chart_views=chart_views, new_previous=new_previous,
-                           my_reported_proposal_ids=my_reported_proposal_ids, **discussion)
+                           my_reported_proposal_ids=my_reported_proposal_ids, issue_reported=issue_reported,
+                           **discussion)
 
 
 @issues_bp.route('/vraagstuk/<int:issue_id>/feiten')
@@ -411,6 +413,44 @@ def _reported_proposal_ids(proposal_ids):
         ProposalReport.proposal_id.in_(proposal_ids), ProposalReport.decision.is_(None))}
 
 
+def _reported_issue(issue):
+    """Step 1r (E4): has this viewer an open report on this issue (one query, none when logged out)?"""
+    from app.models import IssueReport
+    if not current_user.is_authenticated or issue.created_by_id == current_user.id:
+        return False
+    return IssueReport.query.filter_by(issue_id=issue.id, reporter_id=current_user.id,
+                                       decision=None).first() is not None
+
+
+@issues_bp.route('/vraagstuk/<int:issue_id>/melden', methods=['POST'])
+@login_required
+@limiter.limit("10 per hour", key_func=lambda: f"issue-report-user-{current_user.get_id()}")
+def report_issue(issue_id):
+    """Step 1r (E4): report an issue to a moderator, with a reason, the same as
+    a proposal: not your own issue, one open report per person. The report
+    (IssueReport, no source) is in /moderator, on the manage page of its event
+    and in the bell of the organiser of a non-public event."""
+    from app.models import IssueReport
+    _require_csrf()
+    issue = _issue_or_404(issue_id)
+    if issue.created_by_id == current_user.id:
+        abort(403)
+    nxt = safe_next(request.form.get('next'), url_for('issues.show', issue_id=issue.id))
+    reason = (request.form.get('reason') or '').strip()
+    if not reason:
+        flash(gettext('Give a reason for your report.'), 'error')
+        return redirect(nxt)
+    already = IssueReport.query.filter_by(issue_id=issue.id, reporter_id=current_user.id, decision=None).first()
+    if already is None:
+        db.session.add(IssueReport(issue_id=issue.id, reporter_id=current_user.id, reason=reason[:1000]))
+        from app import event_manage
+        event_manage.notify_organiser(issue, actor_id=current_user.id, author_id=issue.created_by_id)
+        db.session.commit()
+        # TRANSLATORS: small message after reporting a contribution, fact, proposal or issue (step 1r: one text everywhere).
+        flash(gettext('Thanks. A moderator will look at it and remove it if needed.'), 'success')
+    return redirect(nxt)
+
+
 @issues_bp.route('/vraagstuk/<int:issue_id>/voorstel/<int:proposal_id>/melden', methods=['POST'])
 @login_required
 @limiter.limit("10 per hour", key_func=lambda: f"issue-report-user-{current_user.get_id()}")
@@ -434,7 +474,8 @@ def report_proposal(issue_id, proposal_id):
         from app import event_manage   # step 1q2: the organiser of a non-public event
         event_manage.notify_organiser(issue, actor_id=current_user.id, author_id=proposal.created_by_id)
         db.session.commit()
-        flash(gettext('Thanks, your report has been sent to a moderator.'), 'success')
+        # TRANSLATORS: small message after reporting a contribution, fact, proposal or issue (step 1r: one text everywhere).
+        flash(gettext('Thanks. A moderator will look at it and remove it if needed.'), 'success')
     return redirect(nxt)
 
 

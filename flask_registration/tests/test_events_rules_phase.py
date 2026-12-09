@@ -62,14 +62,15 @@ def test_changing_the_rules_reaches_every_issue_and_goes_back_to_the_event(app, 
     client = _client(app, organiser)
     resp = _req(client, 'POST', f'/events/{event.code}/instellingen',
                 data=_form(name=event.name, support_threshold='3', proposal_threshold_pct='75', show_interim='1'))
-    assert resp.status_code == 303 and resp.location.endswith(f'/{event.code}')
+    # Step 1r (A3): Save leads to the manage page.
+    assert resp.status_code == 303 and resp.location.endswith(f'/events/{event.code}/beheer')
     _db.session.expire_all()
     assert _rules(_db.session.get(Event, event.id)) == (3, 75, True, False)
     assert _rules(_db.session.get(Issue, first.id)) == _rules(_db.session.get(Issue, second.id)) == (3, 75, True, False)
     assert 'Instellingen opgeslagen.' not in _get(client, f'/{event.code}')[1]   # step 1o3 (R1): no message
-    # Cancel in the settings goes to the event page too; an error keeps you on the form.
+    # Cancel in the settings goes to the manage page too; an error keeps you on the form.
     page = _get(client, f'/events/{event.code}/instellingen')[1]
-    assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in page
+    assert f'href="/events/{event.code}/beheer" class="gu-btn gu-btn--ghost">Annuleren' in page
     resp = _req(client, 'POST', f'/events/{event.code}/instellingen', data=_form(name=event.name, support_threshold='x'))
     assert resp.location.endswith(f'/events/{event.code}/instellingen')
     assert 'Vul een geheel getal van 0 tot en met 1000 in.' in _get(client, f'/events/{event.code}/instellingen')[1]
@@ -118,8 +119,10 @@ def test_all_issues_to_the_next_phase(app, make_user, on):
     page = _get(client, f'/{event.code}')[1]
     # Step 1o3 (F-4): the phase in the block of the event, under a thin line, with the heading "Phase".
     head = page.split('<section class="gu-eventpage__card gu-eventpage__head"')[1].split('</section>\n')[0]
-    card = page.split('<div class="gu-eventfase"')[1].split('id="listTitle"')[0]
-    assert 'class="gu-eventfase"' in head
+    assert 'class="gu-eventfase"' in head and 'volgende-fase' not in page   # step 1r (A1): no button here
+    # Step 1r (A2c): the phase bar with the button on the manage page.
+    page = _get(client, f'/events/{event.code}/beheer')[1]
+    card = page.split('<div class="gu-eventfase"')[1].split('id="mgMeld"')[0]
     assert '<h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>' in card
     assert 'Alle vraagstukken van dit event zijn in dezelfde fase.' not in card
     assert 'aria-current="step"' in card and 'Voorstellen maken' in card
@@ -131,9 +134,9 @@ def test_all_issues_to_the_next_phase(app, make_user, on):
     assert '<h1 class="gu-forum__title">Alle vraagstukken naar ‘Voorstellen aanpassen’</h1>' in confirm
     assert ('Deelnemers kunnen dan geen nieuwe voorstellen of feiten meer toevoegen. Dit kun je niet '
             'terugdraaien.') in confirm
-    assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in confirm
+    assert f'href="/events/{event.code}/beheer" class="gu-btn gu-btn--ghost">Annuleren' in confirm
     resp = _req(client, 'POST', f'/events/{event.code}/volgende-fase')
-    assert resp.status_code == 303 and resp.location.endswith(f'/{event.code}')
+    assert resp.status_code == 303 and resp.location.endswith(f'/events/{event.code}/beheer')
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).phase == 'bijstellen'
     assert [_db.session.get(Issue, i.id).phase for i in (one, two, closed, archived)] == \
@@ -153,7 +156,8 @@ def test_the_phase_button_only_for_organiser_and_moderators(app, make_user, on):
     assert _req(_client(app, member), 'GET', f'/events/{event.code}/volgende-fase').status_code == 403
     assert _req(_client(app, member), 'POST', f'/events/{event.code}/volgende-fase').status_code == 403
     assert _get(_client(app), f'/{event.code}')[1].count('volgende-fase') == 0
-    assert 'volgende-fase' in _get(_client(app, moderator), f'/{event.code}')[1]
+    assert 'volgende-fase' not in _get(_client(app, moderator), f'/{event.code}')[1]   # step 1r (A1)
+    assert 'volgende-fase' in _get(_client(app, moderator), f'/events/{event.code}/beheer')[1]
     assert _req(_client(app, moderator), 'POST', f'/events/{event.code}/volgende-fase').status_code == 303
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).phase == 'bijstellen'
@@ -285,7 +289,9 @@ def test_visibility_in_the_settings_only_after_the_last_day_or_when_public(app, 
     organiser = make_user(organise=True)
     event = _event(organiser)                 # 15 January 2027: planned
     client = _client(app, organiser)
-    assert 'Zichtbaarheid' not in _get(client, f'/events/{event.code}/instellingen')[1]
+    page = _get(client, f'/events/{event.code}/instellingen')[1]
+    # Step 1r (K27): the section "After the event" replaces Visibility.
+    assert 'Zichtbaarheid' not in page and '>Na afloop</p>' in page and '>Publiek maken</button>' not in page
     event.shared_at = datetime.utcnow()
     _db.session.commit()
     assert 'Niet meer publiek' in _get(client, f'/events/{event.code}/instellingen')[1]

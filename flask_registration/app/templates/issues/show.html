@@ -39,6 +39,8 @@
                   data-label-on="{{ _('Following') }}" data-label-off="{{ _('Follow') }}"
                   title="{{ _('Followers get the updates of this issue in their daily summary.') }}"><svg class="gu-cockpit__bell" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="gu-cockpit__followlabel">{{ _('Following') if following else _('Follow') }}</span></button>
         </form>
+        {#- Step 1r (E4, docs/design/familietest-2.html C): the flag of a proposal, right of Follow; not on your own issue. #}
+        {% if issue.created_by_id != current_user.id %}{% with report_url=url_for('issues.report_issue', issue_id=issue.id), reported=issue_reported, report_id='issue' ~ issue.id %}{% include 'issues/_report_flag.html' %}{% endwith %}{% endif %}
         {% endif %}
         {% include 'issues/_beheer.html' %}
         </div>

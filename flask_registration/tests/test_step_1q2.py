@@ -75,11 +75,14 @@ def test_who_may_open_the_manage_pages(app, make_user, on):
     # An issue of another event is not under this event.
     other = _issue_in(_event(make_user(organise=True)), member)
     assert _get(_client(app, organiser), f'/events/{event.code}/beheer/{other.id}')[0] == 404
-    # After Make public (and after archiving) only the moderators.
+    # After Make public the organiser keeps the manage page (Invite, Phase, step 1r) without the
+    # reports, and no longer moderates the issues; after archiving only the moderators.
     event.shared_at = datetime.utcnow()
     _db.session.commit()
+    status, page = _get(_client(app, organiser), pages[0])
+    assert status == 200 and 'id="meldingen"' not in page and f'/events/{event.code}/beheer/{issue.id}' not in page
+    assert _get(_client(app, organiser), pages[1])[0] == 404
     for path in pages:
-        assert _get(_client(app, organiser), path)[0] == 404, path
         assert _get(_client(app, moderator), path)[0] == 200, path
     event.shared_at, event.archived_at = None, datetime.utcnow()
     _db.session.commit()
@@ -103,11 +106,13 @@ def test_the_page_and_the_button_without_reports(app, make_user, on):
     assert f'href="/events/{event.code}/beheer/{issue.id}"' in page
     # The menu item Event or Events is active.
     assert 'class="is-active">Event' in page
-    # The button on the event page: before Settings, without a number at zero.
+    # The button on the event page, without a number at zero; step 1r (A2): Settings next to the title
+    # of the manage page, no longer on the event page.
     head = _get(_client(app, organiser), f'/{event.code}')[1]
-    at = head.index(f'href="/events/{event.code}/beheer"')
-    assert at < head.index(f'href="/events/{event.code}/instellingen"')
+    assert f'href="/events/{event.code}/beheer"' in head and '/instellingen' not in head
     assert 'gu-eventpage__managecount' not in head
+    row = page.split('<div class="gu-eventmanage__titlerow">')[1].split('</div>')[0]
+    assert f'href="/events/{event.code}/instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a>' in row
     # A participant does not see it.
     assert f'/events/{event.code}/beheer' not in _get(_client(app, member), f'/{event.code}')[1]
 

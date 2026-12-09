@@ -1,0 +1,21 @@
+{#
+  Macro: _saved.html (step 1r, C1, docs/design/familietest-2.html A).
+  "Saved" with a check mark next to the button that saved a form that stays
+  on its page. The live region (role status) is always there; it holds the
+  text when the server says this form was just saved (utils.mark_saved, also
+  without JavaScript), or after a save with JavaScript (the switch Automatic
+  translation). It empties when you change something in that form
+  (_saved_script.html), and never shows after an error.
+  Use: {% from '_saved.html' import saved_mark with context %}
+       <button type="submit" ...>{{ _('Save') }}</button>{{ saved_mark('password') }}
+#}
+{% macro saved_mark(key) -%}
+{#- TRANSLATORS: shown next to the button after saving a form that stays on its page, with a check mark. -#}
+<span class="gu-saved" role="status" data-saved-key="{{ key }}" data-saved-text="{{ _('Saved') }}">
+{%- if saved_form() == key %}{{ saved_inner() }}{% endif -%}
+</span>
+{%- endmacro %}
+
+{% macro saved_inner() -%}
+<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>{{ _('Saved') }}
+{%- endmacro %}

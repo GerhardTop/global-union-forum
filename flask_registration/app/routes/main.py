@@ -180,7 +180,7 @@ PARTICIPANT_PRIVACY_UPDATED = date(2026, 11, 27)
 # Events step 1g (K14): the date of the sentence about the explanation with a
 # request to organise events, which only shows with EVENTS on; likewise the
 # page then shows the latest date.
-EVENTS_PRIVACY_UPDATED = date(2026, 12, 8)   # step 1q2: the organiser sees who reported (step 1o3: taking part)
+EVENTS_PRIVACY_UPDATED = date(2026, 12, 9)   # step 1r: after the event public or not (1q2: the organiser sees who reported)
 
 
 @main.route("/privacy")

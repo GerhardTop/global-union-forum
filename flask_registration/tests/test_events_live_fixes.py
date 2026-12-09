@@ -108,7 +108,9 @@ def test_the_place_once_under_the_days(app, make_user, on):
     assert lines[1].startswith('Zaterdag 16 januari 2027, 10:00 tot 16:00 <span class="gu-tz">')
     assert len(lines) == 2 and 'tijd in Amsterdam' not in lines[1]
     assert '<p class="gu-eventpage__where">Forum, Groningen en online</p>' in page
-    assert page.count('Forum, Groningen en online') == 2   # the line and the invitation text
+    assert page.count('Forum, Groningen en online') == 1   # step 1r: the invitation is on the manage page
+    manage = _get(_client(app, organiser), f'/events/{event.code}/beheer')
+    assert manage.count('Forum, Groningen en online') == 1   # the invitation text
     invitation = _text(app, event, 'nl')
     assert invitation.count('Forum, Groningen en online') == 1 and '(tijd in Amsterdam)' in invitation
     assert _get(_client(app, organiser), '/events').count('Forum, Groningen en online') == 1
@@ -131,10 +133,12 @@ def test_the_link_back_of_every_event_page(app, make_user, on):
     _issue_in(event, organiser)
     client = _client(app, organiser)
     paths = {'/events/nieuw': ('/events', 'Events'),
-             f'/events/{event.code}/instellingen': (f'/{event.code}', event.name),
-             f'/events/{event.code}/nieuwe-link': (f'/{event.code}', event.name),
+             # Step 1r (B3): settings, a new link and the next phase are one level under the manage page.
+             f'/events/{event.code}/instellingen': (f'/events/{event.code}/beheer', 'Beheer'),
+             f'/events/{event.code}/nieuwe-link': (f'/events/{event.code}/beheer', 'Beheer'),
              f'/events/{event.code}/verwijderen': (f'/{event.code}', event.name),
-             f'/events/{event.code}/volgende-fase': (f'/{event.code}', event.name),
+             f'/events/{event.code}/volgende-fase': (f'/events/{event.code}/beheer', 'Beheer'),
+             f'/events/{event.code}/beheer': (f'/{event.code}', event.name),
              f'/gesprekken/nieuw?event={event.code}': (f'/{event.code}', event.name)}
     for path, (url, name) in paths.items():
         page = _get(client, path)
@@ -199,7 +203,7 @@ def test_the_focus_goes_to_the_title_of_the_new_fact(app):
 def test_no_empty_room_in_the_organisers_strip(app, make_user, on):
     organiser = make_user(organise=True)
     event = _event(organiser)
-    page = _get(_client(app, organiser), f'/{event.code}')
+    page = _get(_client(app, organiser), f'/events/{event.code}/beheer')
     assert '<p class="gu-eventpage__invite" id="copyInviteRow" hidden>' in page
     assert 'id="inviteCopied" role="status" class="gu-eventpage__invitecopied"' in page
     css = _css(app)

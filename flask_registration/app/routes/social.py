@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app import db, bcrypt, limiter, i18n
 from app.forms import FeedbackForm, InvitationForm, AanmeldenForm
-from app.mail import send_email
+from app.mail import send_email, with_home_footer
 from app.models import User
 from app.utils import (MAIL_GLOBAL_RATE_LIMIT, MAIL_GLOBAL_SCOPE, _password_strong, remember_return,
                        _send_verify_email, _stash_form_state, _pop_form_state,
@@ -131,7 +131,7 @@ def uitnodiging():
         body += gettext('Create a free account here:') + f"\n{register_url}\n\nGlobal Union Forum"
 
     html = body.replace("\n", "<br>")
-    ok = send_email(invite_email, subject, html)
+    ok = send_email(invite_email, subject, with_home_footer(html, lang))
     if ok:
         flash(
             gettext('Invitation sent!'),
@@ -191,7 +191,7 @@ def feedback():
         f"<p><strong>E-mail:</strong> {email}</p>"
         f"<p><strong>Bericht:</strong><br>{message.replace(chr(10), '<br>')}</p>"
     )
-    ok = send_email("feedback@globalunionforum.org", subject, html)
+    ok = send_email("feedback@globalunionforum.org", subject, with_home_footer(html))
     if ok:
         flash(
             gettext('Thanks for your feedback!'),

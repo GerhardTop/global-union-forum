@@ -133,7 +133,12 @@ def test_the_css_of_events_step_1h_is_logical():
                      # item, the kind after the maker, the level badge in the country table.
                      '.gu-newdot', '.gu-header__navdot', '.gu-issuelist__by', '.gu-landen-table .gu-level-badge',
                      # Step 1q2: the number in the button Manage, the rows on the manage page of an event.
-                     '.gu-eventpage__managecount', '.gu-eventmanage .gu-mrow__line'):
+                     '.gu-eventpage__managecount', '.gu-eventmanage .gu-mrow__line',
+                     # Step 1r: the manage page (title row, stack, Invite), the report form inside a
+                     # cockpit panel, Saved, the country combobox, the leaving flash.
+                     '.gu-eventmanage__titlerow', '.gu-eventmanage__stack', '.gu-eventmanage__invitehead',
+                     '.gu-eventmanage__invite', '.gu-cockpit__panel .gu-factreport-wrap[open]', '.gu-saved',
+                     '.gu-combo', '.gu-combo__list', '.gu-combo__opt', '.gu-flash.is-leaving'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

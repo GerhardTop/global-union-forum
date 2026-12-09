@@ -288,7 +288,7 @@ def test_the_faq_question(app, monkeypatch, on):
 
 def test_the_privacy_statement(app, monkeypatch, on):
     page = _get(_client(app), '/privacy')
-    assert 'de toelichting die je bij je verzoek schrijft' in page and '8 december 2026' in page
+    assert 'de toelichting die je bij je verzoek schrijft' in page and '9 december 2026' in page   # step 1r
     assert 'dat je meedoet aan het event' in page and 'Volg dit event' not in page
     monkeypatch.setitem(app.config, 'EVENTS', False)
     page = _get(_client(app), '/privacy')

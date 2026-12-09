@@ -1,6 +1,7 @@
 {#- Step 1o3 (R1): the small message at the top of the content. An error stays until it is closed; any
     other message stays data-delay ms, pauses on hover and focus. Step 1o4: also for the message on the
-    login page for an address that is not confirmed yet (login.html). -#}
+    login page for an address that is not confirmed yet (login.html). Step 1r (E2): a short fade at the end,
+    none under prefers-reduced-motion; the screen reader reads it as before (role status). -#}
 <script nonce="{{ csp_nonce() }}">
   (function () {
     document.querySelectorAll('.gu-flash').forEach(function (box) {
@@ -12,10 +13,19 @@
         box.remove();
         if (list && !list.children.length) list.remove();
       }
+      // Step 1r (E2): after the time a short fade, none under prefers-reduced-motion.
+      function fade() {
+        timer = null;
+        if (hover || focus) return;
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (still) { close(); return; }
+        box.classList.add('is-leaving');
+        setTimeout(close, 250);
+      }
       function run() {
         if (!left || hover || focus || timer) return;
         started = Date.now();
-        timer = setTimeout(close, Math.max(left, 0));
+        timer = setTimeout(fade, Math.max(left, 0));
       }
       function pause() {
         if (!timer) return;

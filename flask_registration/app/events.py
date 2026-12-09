@@ -30,6 +30,8 @@ _VOTING_BEGUN = ('stemmen', 'samenvatten', 'vervolg')
 _PHASES_ALL = ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg')
 # Step 1j (K19): the voting rules of the event, copied to each of its issues.
 RULE_FIELDS = ('support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote')
+# Step 1r (K27): what happens to the issues after the event, chosen beforehand.
+AFTER_END = ('public', 'private', 'later')
 
 
 def enabled(app=None):
@@ -388,6 +390,10 @@ def parse_form(form):
         errors['proposal_threshold_pct'] = 'invalid'
     values['show_interim'] = form.get('show_interim') == '1'
     values['final_vote'] = form.get('final_vote') == '1'
+    # Step 1r (K27): a form without the choice (an old page) leaves it as it is.
+    after = form.get('after_end')
+    if after in AFTER_END:
+        values['after_end'] = after
     return values, errors
 
 
@@ -403,6 +409,7 @@ def create(values, user, lang=None):
     from app.models import Event
     values = dict(values)
     days = values.pop('days', None) or []
+    values['after_end'] = values.get('after_end') or 'later'
     event = Event(code=new_code(), lang=lang or i18n.current(), created_by_id=user.id,
                   created_at=datetime.utcnow(), **values)
     _set_days(event, days)
@@ -418,6 +425,11 @@ def update(event, values):
     from app import content_i18n, content_jobs
     values = dict(values)
     days = values.pop('days', None)
+    # Step 1r (K27): the choice "After the event" only as after_end_allowed says,
+    # judged on the stored days (before this save changes them).
+    after = values.pop('after_end', None)
+    if after is not None and after != event.after_end and after_end_allowed(event, after):
+        event.after_end = after
     if votes_locked(event):
         values.pop('everyone_votes', None)
         for field in RULE_FIELDS:   # step 1j (K19): the rules are fixed too
@@ -707,10 +719,55 @@ def can_share(event, user):
 
 def share_card(event, user, now=None):
     """The card "The event is over" for the organiser: not shared, not
-    dismissed, the last day over."""
+    dismissed, the last day over. Step 1r (K27): never when the organiser chose
+    "Only for participants" beforehand."""
     now = now or datetime.utcnow()
     return (can_share(event, user) and event.shared_at is None and event.share_dismissed_at is None
-            and event.days and now > last_end(event))
+            and event.after_end != 'private' and bool(event.days) and now > last_end(event))
+
+
+def may_be_shared(event):
+    """Step 1r (K27): "Make public" is refused when the organiser promised
+    "Only for participants" beforehand."""
+    return event is not None and event.after_end != 'private'
+
+
+def after_end_open(event, now=None):
+    """Step 1r (K27): every choice of "After the event" may still change: a new
+    event, or the first day has not begun (in UTC, so in the time zone of the
+    event). Not once the event is public."""
+    if event is None:
+        return True
+    return event.shared_at is None and has_not_begun(event, now)
+
+
+def after_end_allowed(event, value, now=None):
+    """May the choice become `value`? Before the start every choice; after it
+    only "Only for participants" (whoever may open the settings: the organiser
+    or a moderator). Never once the event is public."""
+    if value not in AFTER_END:
+        return False
+    if event is None:
+        return True
+    if event.shared_at is not None:
+        return False
+    return after_end_open(event, now) or value == 'private' or value == event.after_end
+
+
+def after_end_label(event):
+    """Step 1r (K27): the choice small after the organiser on the event page;
+    None once the event is public."""
+    from flask_babel import gettext
+    if event is None or event.shared_at is not None:
+        return None
+    if event.after_end == 'public':
+        # TRANSLATORS: small state on the event page after "Organiser: <name>": the issues become public after the event.
+        return gettext('Public after the event')
+    if event.after_end == 'private':
+        # TRANSLATORS: small state on the event page, and a choice in the event form: the issues stay only for the participants.
+        return gettext('Only for participants')
+    # TRANSLATORS: small state on the event page: the organiser decides after the event whether the issues become public.
+    return gettext('Possibly public after the event')
 
 
 def _log(event, user, action):
@@ -1117,6 +1174,13 @@ def invitation_text(event, lang=None, link=None):
     lines.append('')
     if note:
         lines += ['\n'.join(line.rstrip() for line in note.splitlines()), '']
+    # Step 1r (K27): what happens after the event, one line (none for "Only for participants").
+    if event.after_end == 'public' and event.shared_at is None:
+        # TRANSLATORS: line in the invitation text when the organiser chose "Make public" for after the event.
+        lines += [gettext('After the event the issues become public in the Global Union forum.'), '']
+    elif event.after_end == 'later' and event.shared_at is None:
+        # TRANSLATORS: line in the invitation text when the organiser decides after the event.
+        lines += [gettext('After the event the organiser can make the issues public in the Global Union forum.'), '']
     # TRANSLATORS: in the invitation text, followed on the next line by the full link to the event.
     lines += [gettext('Join via this link:'), link, '']
     # TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3: no reference to a page).

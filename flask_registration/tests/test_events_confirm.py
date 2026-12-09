@@ -60,7 +60,7 @@ def test_to_adjust_the_proposals(app, make_user, on):
             'terugdraaien.</p>') in main
     assert '<p class="gu-eyebrow">' not in main.split('</main>')[0]
     assert 'gu-alert--warn' not in main and 'melding' not in main
-    marks = [f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren',
+    marks = [f'href="/events/{event.code}/beheer" class="gu-btn gu-btn--ghost">Annuleren',   # step 1r
              '<button type="submit" class="gu-btn gu-btn--primary">Alle vraagstukken naar ‘Voorstellen aanpassen’</button>']
     found = [main.index(m) for m in marks]
     assert found == sorted(found)
@@ -71,7 +71,7 @@ def test_to_voting_a_stronger_warning(app, make_user, on, everyone):
     organiser = make_user(organise=True)
     event, issues = _in_phase(organiser, 'bijstellen', everyone_votes=everyone)
     client = _client(app, organiser)
-    page = _get(client, f'/{event.code}')[1]
+    page = _get(client, f'/events/{event.code}/beheer')[1]   # step 1r (A2c)
     assert 'Alle vraagstukken naar ‘Stemmen’' in page
     status, page = _get(client, f'/events/{event.code}/volgende-fase')
     assert status == 200
@@ -86,13 +86,13 @@ def test_to_voting_a_stronger_warning(app, make_user, on, everyone):
     assert f'De voorstellen gaan naar de stemming. {rules} Dit kun je niet terugdraaien.' in text
     if not everyone:
         assert 'Iedereen mag stemmen' not in alert
-    marks = [f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren',
+    marks = [f'href="/events/{event.code}/beheer" class="gu-btn gu-btn--ghost">Annuleren',   # step 1r
              '<button type="submit" class="gu-btn gu-btn--primary">Alle vraagstukken naar ‘Stemmen’</button>']
     found = [main.index(m) for m in marks]
     assert found == sorted(found)
     # POST works as in 1j.
     resp = _req(client, 'POST', f'/events/{event.code}/volgende-fase')
-    assert resp.status_code == 303 and resp.location.endswith(f'/{event.code}')
+    assert resp.status_code == 303 and resp.location.endswith(f'/events/{event.code}/beheer')   # step 1r
     _db.session.expire_all()
     assert _db.session.get(Event, event.id).phase == 'stemmen'
     assert [_db.session.get(Issue, i.id).phase for i in issues] == ['stemmen', 'stemmen']

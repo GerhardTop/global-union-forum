@@ -206,6 +206,7 @@ select[size="0"]:not([multiple]) {
   color: var(--gu-fg-1);
   text-decoration: none;
   transition: color 220ms;
+  white-space: nowrap;   /* step 1r (G): a menu item never wraps, also not with the dot */
 }
 .gu-header--night .gu-header__nav a { color: var(--gu-fg-on-night); }
 .gu-header__nav a:hover { color: var(--gu-link); }
@@ -3164,35 +3165,12 @@ select[size="0"]:not([multiple]) {
   gap: 8px;
 }
 
-/* ============================================================
-   Mobile: max 600px
-   ============================================================ */
-@media (max-width: 600px) {
-
-  /* DEBUG: verwijder na inspectie */
-  /* * { outline: 1px solid red; } */
-
-  /* Voorkom horizontale scroll op alle pagina's. clip (niet alleen hidden):
-     hidden op html en body maakt de body een scrollcontainer, en dan werkt
-     position: sticky nergens meer (de sitekop en het manifestmenu scrollen
-     weg). hidden blijft als terugval voor browsers zonder clip. */
-  html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
-
-  /* Global container */
-  .gu-container { padding: 0 16px; }
-
-  /* ── Header ─────────────────────────────────────────────── */
-  :root { --gu-header-height: 77px; }
-  .gu-header {
-    flex-wrap: wrap;
-    align-items: center;
-    padding: 12px 20px;
-    gap: 0;
-    position: sticky;
-  }
-  .gu-header__brand { flex: 1; min-width: 0; overflow: hidden; }
-  .gu-header__brand img { height: 52px; width: auto; max-width: 100%; }
-
+/* Step 1r (G): the burger and the menu under the header from 960px down
+   (was 600px). Measured with a member in an event (bell and avatar): the
+   menu items fit on one line down to 770px in nl, 790 en, 820 de, 900 es and
+   910 fr; 960 leaves room for the dot after Event. */
+@media (max-width: 960px) {
+  .gu-header { flex-wrap: wrap; }
   .gu-header__end { gap: 8px; }
   .gu-lang-dd { display: none; }
   .gu-header__nav-lang { display: block; }
@@ -3227,6 +3205,37 @@ select[size="0"]:not([multiple]) {
   }
   .gu-header--night .gu-header__nav a { border-bottom-color: rgba(255,255,255,0.07); }
   .gu-header__nav a:last-child { border-bottom: none; }
+}
+
+/* ============================================================
+   Mobile: max 600px
+   ============================================================ */
+@media (max-width: 600px) {
+
+  /* DEBUG: verwijder na inspectie */
+  /* * { outline: 1px solid red; } */
+
+  /* Voorkom horizontale scroll op alle pagina's. clip (niet alleen hidden):
+     hidden op html en body maakt de body een scrollcontainer, en dan werkt
+     position: sticky nergens meer (de sitekop en het manifestmenu scrollen
+     weg). hidden blijft als terugval voor browsers zonder clip. */
+  html, body { overflow-x: hidden; overflow-x: clip; max-width: 100%; }
+
+  /* Global container */
+  .gu-container { padding: 0 16px; }
+
+  /* ── Header ─────────────────────────────────────────────── */
+  :root { --gu-header-height: 77px; }
+  .gu-header {
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 20px;
+    gap: 0;
+    position: sticky;
+  }
+  .gu-header__brand { flex: 1; min-width: 0; overflow: hidden; }
+  .gu-header__brand img { height: 52px; width: auto; max-width: 100%; }
+
 
   /* ── Homepage: Hero ────────────────────────────────────── */
   .gu-hero {
@@ -3419,7 +3428,10 @@ select[size="0"]:not([multiple]) {
    gu-alert--success that stays at least 6 seconds, both with a close button. */
 .gu-flashes { box-sizing: border-box; inline-size: 100%; max-inline-size: 1200px; margin-inline: auto;
   padding-block-start: 16px; padding-inline: 40px; display: flex; flex-direction: column; gap: 8px; }
-.gu-flash { margin: 0; align-items: center; }
+.gu-flash { margin: 0; align-items: center; transition: opacity .25s ease; }
+/* Step 1r (E2): the short fade before a message goes; none under prefers-reduced-motion. */
+.gu-flash.is-leaving { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .gu-flash { transition: none; } }
 .gu-flash__text { flex: 1 1 auto; margin: 0; }
 .gu-flash__line { margin: 0; }
 .gu-flash__form { margin-block-start: 8px; }
@@ -5202,3 +5214,62 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
    of the moderator overview in the narrow column of the manage page. */
 .gu-eventpage__managecount { margin-inline-start: var(--gu-space-2); }
 .gu-eventmanage .gu-mrow__line .gu-mrow__title { white-space: normal; }
+
+/* Step 1r (docs/design/familietest-2.html E1 to E3): the manage page of an
+   event. The title with Settings on the right, the blocks under each other,
+   Invite as a folding card (open until the first day begins), and the phase
+   in its own card without the thin line of the event page. */
+.gu-eventmanage__titlerow { display: flex; align-items: center; justify-content: space-between; gap: var(--gu-space-3);
+  margin-block-end: var(--gu-space-5); }
+.gu-eventmanage__titlerow .gu-forum__title { margin: 0; }
+.gu-eventmanage__stack { display: flex; flex-direction: column; gap: 20px; }
+.gu-eventmanage__invitehead { cursor: pointer; list-style-position: inside; }
+.gu-eventmanage__invitehead .gu-eventpage__h2 { display: inline; margin: 0; }
+/* A block, not the flex of the card: a closed details keeps no gap under its summary. */
+.gu-eventmanage__invite { display: block; }
+.gu-eventmanage__invite .gu-eventpage__stripbody { margin-block-start: var(--gu-space-4); }
+.gu-eventmanage__stack .gu-eventfase { padding-block-start: 0; border-block-start: 0; }
+.gu-eventmanage .gu-mod-group { margin-block-end: 20px; }
+
+/* Step 1r (point 10): the report form of a fact or proposal fell partly away
+   behind the discussion column. Cause: .gu-cockpit__panel has overflow: hidden
+   (its rounded corners), and the form hung as a 300px window from the flag in
+   a column of 280px, so the part outside the column was clipped. Inside a
+   cockpit column the form now opens in the card itself, under the flag over
+   the full width, so it is never clipped (1440, 1024 and 390 px). The flag of
+   an issue sits at the end of the cockpit head: its form opens to the start. */
+.gu-cockpit__panel .gu-factreport-wrap[open] { display: flex; flex-direction: column; align-items: flex-start;
+  flex-basis: 100%; min-inline-size: 0; }
+.gu-cockpit__panel .gu-report--fact { position: static; inline-size: 100%; max-inline-size: none; box-sizing: border-box;
+  margin-block-start: var(--gu-space-2); box-shadow: none; }
+.gu-cockpit__actions .gu-report--fact { inset-inline-start: auto; inset-inline-end: 0; }
+/* On a phone the head may stack, so a popup from the flag can leave the
+   screen: there the form opens in the flow under Follow and the flag, over the
+   width of the head, as in a cockpit column. */
+@media (max-width: 600px) {
+  .gu-cockpit__actions .gu-factreport-wrap[open] { display: flex; flex-direction: column; align-items: flex-start;
+    flex-basis: 100%; min-inline-size: 0; }
+  .gu-cockpit__actions .gu-report--fact { position: static; inline-size: 100%; max-inline-size: none;
+    box-sizing: border-box; margin-block-start: var(--gu-space-2); box-shadow: none; }
+}
+
+/* Step 1r (C1, docs/design/familietest-2.html A): "Saved" with a check mark
+   next to the button that saved a form that stays on its page (role status).
+   Empty, it takes no room. */
+.gu-saved { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: var(--gu-space-3);
+  vertical-align: middle; font-size: .875rem; font-weight: 500; color: var(--gu-fg-success); }
+.gu-saved:empty { display: none; }
+.gu-saved svg { flex: none; }
+
+/* Step 1r (D, docs/design/familietest-2.html A): the country field to type
+   in (static/js/combo.js), with the list of choices under it. */
+.gu-combo { position: relative; max-inline-size: 420px; }
+.gu-combo .gu-input { inline-size: 100%; box-sizing: border-box; }
+.gu-combo__list { position: absolute; z-index: 30; inset-inline: 0; inset-block-start: 100%; list-style: none;
+  margin: var(--gu-space-1) 0 0; padding: var(--gu-space-1) 0; max-block-size: 264px; overflow-y: auto;
+  background: var(--gu-paper); border: 1px solid var(--gu-border-field); border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(15,25,35,.08); }
+.gu-combo__list[hidden] { display: none; }
+.gu-combo__opt { padding: var(--gu-space-2) 14px; font-size: .9375rem; color: var(--gu-fg-1); cursor: pointer; }
+.gu-combo__opt.is-active, .gu-combo__opt:hover { background: var(--gu-bg-invite); }
+.gu-combo__opt mark { background: none; font-weight: 600; color: inherit; }

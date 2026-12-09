@@ -1,14 +1,19 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Manage') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
 {#
-  Step 1q2 (K26, docs/design/event-beheer.html): the manage page of an event,
-  for its organiser while the event is not public and not archived, and for
-  the moderators. Two sections with the rows of the moderator overview
-  (moderator/_rows.html): the open reports of the event, oldest first, each
-  with Review and the actions of its kind (the same forms as in /moderator),
-  and the issues of the event, each with a link to its manage screen.
-  Context: event, rows (event_manage.Row), issue_list, proposal_counts,
-  wait_bucket, can_manage, auto_translate.
+  Step 1q2 (K26, docs/design/event-beheer.html), step 1r (K27,
+  docs/design/familietest-2.html E1 to E3): the manage page of an event, for
+  its organiser while the event is not archived, and for the moderators.
+  Always in this order: the share card (after the event, K10, K27); Invite
+  (the link, the event code, the invitation and the QR code; open until the
+  first day begins, then folded, nothing remembered); Phase with the button
+  to the next phase; the open reports of the event, oldest first, each with
+  Review and the actions of its kind (the same forms as in /moderator; only
+  for whoever moderates); the issues of the event, each with a link to its
+  manage screen. Context: event, rows (event_manage.Row), issue_list,
+  proposal_counts, wait_bucket, can_manage, auto_translate, moderates,
+  share_card, unfinished, invite, invite_open, link, invitation, settings,
+  can_step, next_phase, event_phase, event_phases, phase_labels.
 #}
 {% block content_outer %}{% block content %}
 {% from '_back.html' import back_event with context %}
@@ -26,12 +31,125 @@
 </form>
 {%- endmacro %}
 
+{% set i_copy %}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>{% endset %}
+{% set i_check %}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg>{% endset %}
+{% set i_download %}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>{% endset %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner">
     {{ back_event(event) }}
-    <h1 class="gu-forum__title">{{ _('Manage') }}</h1>
+    <div class="gu-eventmanage__titlerow">
+      <h1 class="gu-forum__title">{{ _('Manage') }}</h1>
+      {% if settings %}<a href="{{ url_for('events.settings', code=event.code) }}" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Settings') }}</a>{% endif %}
+    </div>
+    <div class="gu-eventpage gu-eventmanage__stack">
+
+    {% if share_card %}
+    <section class="gu-eventpage__card gu-eventpage__share" aria-labelledby="shareTitle">
+      {# TRANSLATORS: heading of the card for the organiser after the last day of the event. #}
+      <h2 id="shareTitle" class="gu-eventpage__h2">{{ _('Make the issues public?') }}</h2>
+      {# TRANSLATORS: on the card after the event; "Have your say" is the overview of all issues. #}
+      <p>{{ _('Everyone can then read them in Have your say.') }}</p>
+      {% if unfinished %}
+      {# TRANSLATORS: on the card after the event; %(phases)s are the phases of the issues that are not finished. #}
+      <p class="gu-composer__hint">{{ ngettext('One issue is not finished yet (%(phases)s). After making it public, everyone can take part there.', '%(num)d issues are not finished yet (%(phases)s). After making them public, everyone can take part there.', unfinished | length, phases=unfinished_phases) }}</p>
+      {% endif %}
+      <form method="POST" action="{{ url_for('events.share', code=event.code) }}" class="gu-eventpage__sharebtns">
+        {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+        {# TRANSLATORS: button on the card after the event and in the settings: the issues of the event become publicly accessible. #}
+        <button type="submit" name="action" value="share" class="gu-btn gu-btn--primary">{{ _('Make public') }}</button>
+        {#- Step 1r (K27): with "Make public" chosen beforehand only the button above. #}
+        {% if event.after_end != 'public' %}
+        {# TRANSLATORS: button on the card after the event: do not make it public now. #}
+        <button type="submit" name="action" value="later" class="gu-btn gu-btn--ghost">{{ _('Not now') }}</button>
+        {% endif %}
+      </form>
+    </section>
+    {% endif %}
+
+    {% if invite %}
+    {#- Step 1r (A2b): open until the first day begins, folded after that; always to open. #}
+    <details class="gu-eventpage__card gu-eventmanage__invite" id="organiserStrip"{% if invite_open %} open{% endif %}>
+      {# TRANSLATORS: heading of the folding block on the manage page of an event with the link, the event code, the invitation and the QR code. #}
+      <summary class="gu-eventmanage__invitehead"><h2 class="gu-eventpage__h2">{{ pgettext('event manage', 'Invite') }}</h2></summary>
+      <div class="gu-eventpage__stripbody">
+          <div class="gu-eventpage__linkcol">
+            {# TRANSLATORS: label of the field with the link to the event page. #}
+            <label for="eventLink" class="gu-eventpage__label">{{ _('Link to this event') }}</label>
+            <div class="gu-eventpage__linkrow">
+              <input id="eventLink" type="text" readonly value="{{ link }}" class="gu-input gu-eventpage__link">
+              {# TRANSLATORS: icon button that copies the link to the event. #}
+              <button type="button" class="gu-eventpage__iconbtn" id="copyLink" hidden
+                      aria-label="{{ _('Copy link') }}" title="{{ _('Copy link') }}"
+                      {# TRANSLATORS: read out by screen readers for two seconds after copying the link. #}
+                      data-copied="{{ _('Link copied') }}"><span class="gu-eventpage__ico">{{ i_copy }}</span><span class="gu-eventpage__check" hidden>{{ i_check }}</span></button>
+            </div>
+            <p class="gu-sr-only" id="copyStatus" aria-live="polite"></p>
+            {% if event.shared_at %}
+            {# TRANSLATORS: in the organiser's strip and the event settings after "Make public". #}
+            <p class="gu-composer__hint">{{ _('The issues of this event are publicly accessible in the Global Union forum.') }}</p>
+            {% else %}
+            {# TRANSLATORS: in the organiser's strip on the event page; participants are those who have the link; "your invitation" is the one the organiser sends. #}
+            <p class="gu-composer__hint">{{ _('Share the link or the QR code with the participants.') }}</p>
+            {% endif %}
+            {# TRANSLATORS: in the organiser's strip: the event code, which people can type in on the page Events. #}
+            <p class="gu-eventpage__code">{% trans code=event.code %}Event code: <strong>{{ code }}</strong>{% endtrans %}</p>
+            {# Step 1h (K17): the invitation; with JavaScript the button copies it, without it the text under "View invitation". #}
+            {# TRANSLATORS: button in the organiser's strip that copies a ready invitation text. #}
+            {# Step 1o: the paragraph itself is hidden until the script shows the button, so it takes no space. #}
+            <p class="gu-eventpage__invite" id="copyInviteRow" hidden><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite"
+                 {# TRANSLATORS: on the button "Copy invitation" for two seconds after copying. #}
+                 data-copied="{{ _('Invitation copied') }}"><span class="gu-eventpage__ico">{{ i_copy }}</span> <span class="gu-eventpage__invitelabel">{{ _('Copy invitation') }}</span></button></p>
+            <details class="gu-eventpage__invitedetails" id="inviteDetails">
+              {# TRANSLATORS: without JavaScript: opens the invitation text to copy it yourself. #}
+              <summary>{{ _('View invitation') }}</summary>
+              {# TRANSLATORS: label of the field with the invitation text, without JavaScript. #}
+              <label for="inviteText" class="gu-eventpage__label">{{ _('Invitation text') }}</label>
+              <textarea id="inviteText" class="gu-composer__input gu-eventpage__invitetext" rows="12" readonly>{{ invitation }}</textarea>
+            </details>
+            {# TRANSLATORS: shown and read out after "Copy invitation", above the copied text. #}
+            <div id="inviteCopied" role="status" class="gu-eventpage__invitecopied" data-intro="{{ _('Copied. This is the text you paste:') }}"></div>
+            {# TRANSLATORS: link to make a new code, so the old link and QR code stop working. #}
+            <p class="gu-eventpage__small"><a href="{{ url_for('events.new_link', code=event.code) }}">{{ _('Make a new link') }}</a></p>
+          </div>
+          <div class="gu-eventpage__qrcol">
+            {# TRANSLATORS: alternative text of the QR code image. #}
+            <img src="{{ url_for('events.qr_svg', code=event.code) }}" width="132" height="132" class="gu-eventpage__qr"
+                 alt="{{ _('QR code of the link to this event') }}">
+            {# TRANSLATORS: under the QR code on the event page. #}
+            <span class="gu-eventpage__muted">{{ _('Scan to take part') }}</span>
+            <div class="gu-eventpage__qrbtns">
+              {# TRANSLATORS: icon button that copies the QR code image to the clipboard. #}
+              <button type="button" class="gu-eventpage__iconbtn" id="copyQr" hidden data-src="{{ url_for('events.qr_png', code=event.code) }}"
+                      aria-label="{{ _('Copy QR code') }}" title="{{ _('Copy QR code') }}"
+                      {# TRANSLATORS: read out by screen readers for two seconds after copying the QR code. #}
+                      data-copied="{{ _('QR code copied') }}"><span class="gu-eventpage__ico">{{ i_copy }}</span><span class="gu-eventpage__check" hidden>{{ i_check }}</span></button>
+              {# TRANSLATORS: icon button that downloads the QR code as an image. #}
+              <a href="{{ url_for('events.qr_png', code=event.code) }}" download="event-{{ event.code }}.png" class="gu-eventpage__iconbtn"
+                 aria-label="{{ _('Download QR code') }}" title="{{ _('Download QR code') }}">{{ i_download }}</a>
+            </div>
+          </div>
+        </div>
+    </details>
+    {% endif %}
+
+    <section class="gu-eventpage__card" aria-labelledby="eventPhaseTitle">
+      {# Step 1r (A2c): the phase bar of the event with the button to the next phase (the same confirmation). #}
+      <div class="gu-eventfase" role="group" aria-labelledby="eventPhaseTitle">
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">{{ _('Phase') }}</h2>
+        {% include 'events/_phasebar.html' %}
+        {% if can_step %}
+        {% set next_label = phase_labels.get(next_phase, next_phase) %}
+        <div class="gu-eventfase__move">
+          {# TRANSLATORS: button on the manage page of an event; %(phase)s is the name of the next phase, in quotes (T11): All issues to "Adjust the proposals". #}
+          <a href="{{ url_for('events.next_phase', code=event.code) }}" class="gu-btn gu-btn--primary">{{ _('All issues to %(phase)s', phase=quoted(next_label)) }} <span class="gu-arrow"></span></a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
     <div class="gu-mod gu-eventmanage">
 
+      {% if moderates %}
       <section class="gu-mod-group" id="meldingen" aria-labelledby="mgMeld">
         {# TRANSLATORS: heading on the manage page of an event, with the number of open reports. #}
         <h2 class="gu-eyebrow gu-eyebrow--section" id="mgMeld">{% if rows %}{{ _('Reports (%(num)d)', num=rows | length) }}{% else %}{{ _('Reports') }}{% endif %}</h2>
@@ -172,11 +290,12 @@
         <p class="gu-mod-bin__empty">{{ _('No reports yet.') }}</p>
         {% endif %}
       </section>
+      {% endif %}
 
-      {% if issue_list %}
       <section class="gu-mod-group" id="vraagstukken" aria-labelledby="mgIssues">
         {# TRANSLATORS: heading on the manage page of an event, with the number of its issues. #}
-        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgIssues">{{ _('Issues (%(num)d)', num=issue_list | length) }}</h2>
+        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgIssues">{% if issue_list %}{{ _('Issues (%(num)d)', num=issue_list | length) }}{% else %}{{ _('Issues') }}{% endif %}</h2>
+        {% if issue_list %}
         <div class="gu-mod-rows">
           {% for issue in issue_list %}
           <div class="gu-mrow">
@@ -191,10 +310,75 @@
           </div>
           {% endfor %}
         </div>
+        {% else %}
+        <p class="gu-mod-bin__empty">{{ _('No issues yet.') }}</p>
+        {% endif %}
       </section>
-      {% endif %}
 
+    </div>
     </div>
   </div>
 </div>
-{% endblock %}{% endblock %}
+{% endblock %}
+
+{% if invite %}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    var status = document.getElementById('copyStatus');
+    function done(btn) {
+      var ico = btn.querySelector('.gu-eventpage__ico'), check = btn.querySelector('.gu-eventpage__check');
+      ico.hidden = true; check.hidden = false;
+      status.textContent = btn.dataset.copied;
+      setTimeout(function () { ico.hidden = false; check.hidden = true; status.textContent = ''; }, 2000);
+    }
+    var copyLink = document.getElementById('copyLink');
+    var field = document.getElementById('eventLink');
+    field.addEventListener('focus', function () { field.select(); });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      copyLink.hidden = false;
+      copyLink.addEventListener('click', function () {
+        navigator.clipboard.writeText(field.value).then(function () { done(copyLink); }, function () { field.select(); });
+      });
+    }
+    // Step 1h (K17): the invitation. With the clipboard the button copies it and shows the text it copied;
+    // without it the text stays under "View invitation".
+    var copyInvite = document.getElementById('copyInvite');
+    var inviteText = document.getElementById('inviteText');
+    var inviteDetails = document.getElementById('inviteDetails');
+    var inviteCopied = document.getElementById('inviteCopied');
+    if (copyInvite && navigator.clipboard && navigator.clipboard.writeText) {
+      document.getElementById('copyInviteRow').hidden = false;
+      inviteDetails.hidden = true;
+      var label = copyInvite.querySelector('.gu-eventpage__invitelabel');
+      var original = label.textContent;
+      copyInvite.addEventListener('click', function () {
+        navigator.clipboard.writeText(inviteText.value).then(function () {
+          label.textContent = copyInvite.dataset.copied;
+          setTimeout(function () { label.textContent = original; }, 2000);
+          inviteCopied.textContent = '';
+          var intro = document.createElement('p');
+          intro.textContent = inviteCopied.dataset.intro;
+          var box = document.createElement('pre');
+          box.className = 'gu-eventpage__invitebox';
+          box.textContent = inviteText.value;
+          inviteCopied.appendChild(intro);
+          inviteCopied.appendChild(box);
+        }, function () {
+          document.getElementById('copyInviteRow').hidden = true;
+          inviteDetails.hidden = false;
+          inviteDetails.open = true;
+        });
+      });
+    }
+    var copyQr = document.getElementById('copyQr');
+    if (navigator.clipboard && navigator.clipboard.write && window.ClipboardItem) {
+      copyQr.hidden = false;
+      copyQr.addEventListener('click', function () {
+        var item = new ClipboardItem({'image/png': fetch(copyQr.dataset.src).then(function (r) { return r.blob(); })});
+        navigator.clipboard.write([item]).then(function () { done(copyQr); }, function () {});
+      });
+    }
+  })();
+</script>
+{% endif %}
+{% endblock %}

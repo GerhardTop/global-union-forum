@@ -43,7 +43,9 @@
     <form class="gu-forum__newform" method="POST" action="{{ url_for('issues.final_new', issue_id=issue.id) }}" novalidate style="margin-top:24px;">
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
       <fieldset class="gu-forum__newfield gu-final__issue">
-        <legend>{{ _('Adjust the issue (optional)') }}</legend>
+        {#- Step 1r (C2): an optional block gets "Optional". #}
+        {# TRANSLATORS: the heading of the optional block in the form of a summary proposal: change the issue too. #}
+        <legend>{{ _('Adjust the issue') }} <span class="gu-join__badge">{{ _('Optional') }}</span></legend>
         <div class="gu-forum__newfield">
           <label for="title">{{ _('The question') }}</label>
           <input type="text" name="title" id="title" maxlength="300" class="gu-input{% if errs.get('title') %} gu-input--error{% endif %}" value="{{ fd.get('title', '') }}">

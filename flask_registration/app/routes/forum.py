@@ -995,8 +995,15 @@ def _thread_context(thread, branch_root_id=None, issue=None):
     moved_ids = {pid for pid in removed_ids if conduct_cases[pid].action == 'verplaatst'}
     hidden_ids = removed_ids - moved_ids
 
+    # Step 1r (F): the discussion of an issue (the cockpit, the enlarged
+    # conversation and the conversation page) starts with the replies: the
+    # opening post is the intro, which stays only under the title. Replies to
+    # it stay; they keep their level (level_offset) for the link "Continue".
+    drop_op = op is not None and branch_root is None and issue is not None
     if branch_root is not None:
         top_posts = [branch_root]
+    elif drop_op:
+        top_posts = list(tree_children.get(op.id, []))
     elif op is not None:
         top_posts = [op]
     else:  # geen openingsbericht (oude data): de hoofdberichten zelf bovenaan
@@ -1092,6 +1099,7 @@ def _thread_context(thread, branch_root_id=None, issue=None):
         moved_ids=moved_ids,
         hidden_ids=hidden_ids,
         top_posts=top_posts,
+        level_offset=1 if drop_op else 0,
         tree_children=tree_children,
         branch_root=branch_root,
         posts_by_id=posts_by_id,
@@ -1630,7 +1638,8 @@ def forum_report_post(post_id):
         event_manage.notify_organiser(event_manage.issue_of_post(post), actor_id=current_user.id,
                                       author_id=post.user_id, post_id=post.id)
         db.session.commit()
-        flash(gettext('Thanks, your report has been sent to a moderator.'), 'success')
+        # TRANSLATORS: small message after reporting a contribution, fact, proposal or issue (step 1r: one text everywhere).
+        flash(gettext('Thanks. A moderator will look at it and remove it if needed.'), 'success')
     return redirect(nxt)
 
 

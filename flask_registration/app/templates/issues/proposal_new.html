@@ -30,7 +30,7 @@
       {% set fact_errs = (errors or {}).get('fact', {}) %}
       {% if issue_facts or can_add_fact %}
       <section class="gu-forum__newfield gu-newproposal__facts" aria-labelledby="linkFactsTitle">
-        <p class="gu-fact-form__title" id="linkFactsTitle">{{ _('Link relevant facts and research') }} <span class="gu-composer__hint">({{ _('optional') }})</span></p>
+        <p class="gu-fact-form__title" id="linkFactsTitle">{{ _('Link relevant facts and research') }} <span class="gu-join__badge">{{ _('Optional') }}</span></p>
         {% if issue_facts %}
         {% with choices=issue_facts, chosen=fd.get('fact_ids') or [] %}{% include 'issues/_fact_choices.html' %}{% endwith %}
         {% endif %}

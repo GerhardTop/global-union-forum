@@ -13,8 +13,8 @@
   "open between the days" only with two or more days, the new hints, and
   "Make public" or "No longer public" in the settings (K10). Step 1j (K19):
   the section "Voting rules" for all issues of the event (fixed once voting
-  began, like "Everyone may vote"); no section Visibility in "New event", in
-  the settings only after the last day or when the event is public.
+  began, like "Everyone may vote"). Step 1r (K27): the section "After the
+  event" in both, instead of the old section Visibility.
 #}
 {% block content_outer %}{% block content %}
 {% from '_back.html' import back with context %}
@@ -24,7 +24,10 @@
   <div class="gu-forum__inner">
 
     {# Step 1o3 (B1, T10): one link back, no eyebrow, no explanation. #}
-    {% if event %}
+    {#- Step 1r (B1, B3): the settings are one level under the manage page. #}
+    {% if event and manage_back %}
+    {{ back(_('Manage'), url_for('events.manage', code=event.code)) }}
+    {% elif event %}
     {{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=content_i18n.text_for(event, 'name', lang) or event.name) }}
     {% else %}
     {{ back(_('Events'), url_for('events.lookup')) }}
@@ -56,7 +59,8 @@
           {% if errs.get('name') %}<p class="gu-join__formError">{{ _('Give the event a name of at most 200 characters.') }}</p>{% endif %}
         </div>
         <div class="gu-forum__newfield">
-          <label for="evNote">{{ _('Explanation') }} <span class="gu-join__badge">{{ _('optional') }}</span></label>
+          {#- Step 1r (C2): an optional field gets "(optional)", a required one no mark. #}
+          <label for="evNote">{{ _('Explanation') }} <span class="gu-namechoice__optional">({{ _('optional') }})</span></label>
           <textarea id="evNote" name="note" rows="3" class="gu-composer__input">{{ fd.get('note', '') }}</textarea>
         </div>
 
@@ -165,27 +169,46 @@
         {% endif %}
       </div>
 
-      {% if visibility %}
-      <div class="gu-newissue__section">
-        {# TRANSLATORS: section head in the event form. #}
-        <p class="gu-newissue__sectionhead">{{ _('Visibility') }}</p>
-        {% if event.shared_at %}
+      {#- Step 1r (K27, docs/design/familietest-2.html F1): what happens to the issues after the event, chosen
+          beforehand. Every choice until the first day begins; after it only "Only for participants" (the server
+          checks it too, events.after_end_allowed). Once public: the sentence and "No longer public" (K10). #}
+      <div class="gu-newissue__section" id="naafloop">
+        {# TRANSLATORS: section head in the event form: what happens to the issues of the event after it. #}
+        <p class="gu-newissue__sectionhead">{{ _('After the event') }}</p>
+        {% if event and event.shared_at %}
+        {# TRANSLATORS: in the event settings after "Make public". #}
         <p>{{ _('The issues of this event are publicly accessible in the Global Union forum.') }}</p>
-        {% else %}
-        {# TRANSLATORS: section Visibility in the event settings; participants are those who have the link. #}
-        <p>{{ _('This event is only visible to the participants of this event. You invite them with the link or the QR code.') }}</p>
-        {% endif %}
-        {% if event and can_share %}
-        {# Step 1d (K10): only the organiser makes it public or not; the buttons belong to the form shareForm below. #}
-        {% if event.shared_at %}
+        {% if can_share %}
         {# TRANSLATORS: button in the event settings: the event is visible only to its participants again. #}
         <p><button type="submit" form="shareForm" name="action" value="unshare" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('No longer public') }}</button></p>
+        {% endif %}
         {% else %}
+        {% set after = fd.get('after_end') or 'later' %}
+        {# TRANSLATORS: a choice in the event form: the issues become public after the event. #}
+        {% set c_public = _('Make public') %}
+        {# TRANSLATORS: a choice in the event form: the organiser decides after the event whether the issues become public. #}
+        {% set c_later = _('I decide after the event') %}
+        <fieldset class="gu-forum__newfield gu-newtype"{% if after_allowed | length > 1 %} aria-describedby="afterEndHint"{% endif %}>
+          <legend class="gu-sr-only">{{ _('After the event') }}</legend>
+          <div class="gu-newtype__grid gu-newtype__grid--3">
+            {% for code, label in [('public', c_public), ('private', _('Only for participants')), ('later', c_later)] %}
+            <label class="gu-newtype__option">
+              <input type="radio" name="after_end" value="{{ code }}"{% if after == code %} checked{% endif %}{% if code not in after_allowed %} disabled{% endif %}>
+              <span><strong>{{ label }}</strong></span>
+            </label>
+            {% endfor %}
+          </div>
+          {% if after_allowed | length > 1 %}
+          {# TRANSLATORS: under the choices "After the event" while something can still change; "Only for participants" is the name of the choice. #}
+          <p class="gu-composer__hint" id="afterEndHint">{{ _('After the start you can only change this to Only for participants.') }}</p>
+          {% endif %}
+        </fieldset>
+        {% if share_now %}
+        {#- K10: after "Not now" making public stays possible here, after the event and not with "Only for participants". #}
         <p><button type="submit" form="shareForm" name="action" value="share" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Make public') }}</button></p>
         {% endif %}
         {% endif %}
       </div>
-      {% endif %}
 
       {% if event and rows | length >= 2 %}
       {# Step 1o: the order of the issues is part of the form, above Cancel and Save, and only with two or more
@@ -227,8 +250,8 @@
       {% endif %}
 
       <div class="gu-forum__newactions">
-        {# Step 1j: back to the event page from the settings, to the page Events from "New event". #}
-        <a href="{{ url_for('events.page', code=event.code) if event else url_for('events.lookup') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        {# Step 1r: back to the manage page from the settings, to the page Events from "New event". #}
+        <a href="{{ cancel_url if event and cancel_url else url_for('events.lookup') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
           {# TRANSLATORS: the button under the form "New event" (Save in the settings). #}
           {% if event %}{{ _('Save') }}{% else %}
@@ -242,7 +265,7 @@
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
     </form>
     {% endif %}
-    {% if event and can_share and visibility %}
+    {% if event and can_share and (event.shared_at or share_now) %}
     <form method="POST" action="{{ url_for('events.share', code=event.code) }}" id="shareForm" hidden>
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
       <input type="hidden" name="back" value="settings">

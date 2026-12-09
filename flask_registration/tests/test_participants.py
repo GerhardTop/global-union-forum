@@ -53,7 +53,8 @@ def test_switch_on_section_with_four_questions(app, db, make_user, switch_on):
     user = make_user()
     page = _req(_client(app, user), 'GET', '/profile').get_data(as_text=True)
     section = _section(page)
-    assert 'Wie stemt er mee?' in section and 'Vrijwillig' in section
+    # Step 1r (C2): no pill "Vrijwillig"; the eyebrow Optioneel above the block says it.
+    assert 'Wie stemt er mee?' in section and 'Vrijwillig' not in section
     for name in ('name="birth_year"', 'name="gender"', 'name="education"', 'name="country"'):
         assert name in section
     assert 'Hbo of universiteit' in section and 'Antwoorden wissen' in section

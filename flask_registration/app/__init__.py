@@ -362,7 +362,9 @@ _POLISH_COLUMNS = {
                ('proposal_threshold_pct', 'INTEGER NOT NULL DEFAULT 50'),
                ('show_interim', 'BOOLEAN NOT NULL DEFAULT TRUE'),
                ('final_vote', 'BOOLEAN NOT NULL DEFAULT FALSE'),
-               ('phase', 'VARCHAR(20) NULL')),
+               ('phase', 'VARCHAR(20) NULL'),
+               # Step 1r (K27): the choice "After the event" (filled by _backfill_after_end).
+               ('after_end', 'VARCHAR(10) NULL')),
     # User moderation step 1: suspension end and the anonymising fields (the
     # tables user_warnings and user_suspensions come from db.create_all()).
     'users': (('suspended_until', 'TIMESTAMP NULL'), ('deleted_at', 'TIMESTAMP NULL'),
@@ -483,6 +485,18 @@ def _migrate_polish(existing):
                     conn.execute(text(ddl))
                 conn.commit()
     _widen_fact_type(existing)
+    _backfill_after_end(existing)
+
+
+def _backfill_after_end(existing):
+    """Step 1r (K27): events without a choice "After the event": 'public' when
+    already made public, else 'later'. Only touches empty rows (idempotent)."""
+    if 'events' not in existing:
+        return
+    with db.engine.connect() as conn:
+        conn.execute(text("UPDATE events SET after_end = CASE WHEN shared_at IS NOT NULL "
+                          "THEN 'public' ELSE 'later' END WHERE after_end IS NULL"))
+        conn.commit()
 
 
 def _widen_fact_type(existing):
@@ -1100,6 +1114,12 @@ def create_app():
             event_inside=_events.inside,
             event_return_path=_events.return_path,
         )
+
+    @app.context_processor
+    def inject_saved():
+        """Step 1r (C1): which form was just saved (templates/_saved.html)."""
+        from app.utils import saved_form
+        return {'saved_form': saved_form}
 
     @app.context_processor
     def inject_asset_version():

@@ -203,16 +203,17 @@ def test_the_hints_of_issues_right_to_vote_and_visibility(app, make_user, on):
     event.days[0].ends_at = datetime.utcnow() - timedelta(days=2)
     _db.session.commit()
     settings = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
-    visibility = settings.split('Zichtbaarheid')[1].split('gu-forum__newactions')[0]
-    assert ('<p>Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de '
-            'QR-code.</p>') in visibility
-    assert 'Die verschijnen' not in visibility and '>Publiek maken</button>' in visibility
+    # Step 1r (K27): the section "After the event" instead of Visibility; after the event the choices are
+    # fixed and making public stays possible (K10).
+    section = settings.split('>Na afloop</p>')[1].split('gu-forum__newactions')[0]
+    assert 'Zichtbaarheid' not in settings and 'Die verschijnen' not in section
+    assert '>Publiek maken</button>' in section and 'name="after_end"' in section
     event.shared_at = datetime.utcnow()
     _db.session.commit()
     settings = _page(_client(app, organiser), f'/events/{event.code}/instellingen')
-    visibility = settings.split('Zichtbaarheid')[1].split('gu-forum__newactions')[0]
-    assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in visibility
-    assert '>Niet meer publiek</button>' in visibility
+    section = settings.split('>Na afloop</p>')[1].split('gu-forum__newactions')[0]
+    assert 'De vraagstukken van dit event zijn publiek toegankelijk in het Global Union forum.' in section
+    assert '>Niet meer publiek</button>' in section and 'name="after_end"' not in section
     # A moderator manages, but does not make it public (K10).
     settings = _page(_client(app, make_user('moderator')), f'/events/{event.code}/instellingen')
     assert 'Niet meer publiek' not in settings

@@ -153,7 +153,7 @@
           {% if errs.get('event_name') %}<p class="gu-join__formError">{{ _('Give the event a name.') }}</p>{% endif %}
         </div>
         <div class="gu-forum__newfield">
-          <label for="event_note">{{ _('Explanation') }} <span class="gu-join__badge">{{ _('optional') }}</span></label>
+          <label for="event_note">{{ _('Explanation') }} <span class="gu-namechoice__optional">({{ _('optional') }})</span></label>
           <textarea id="event_note" name="event_note" rows="3" class="gu-composer__input">{{ fd.get('event_note', '') }}</textarea>
         </div>
         <div class="gu-forum__newfield">
@@ -211,7 +211,8 @@
 
       {# Feiten al bij het aanmaken (optioneel), in een eigen sectie. #}
       <div class="gu-newissue__section">
-        <p class="gu-newissue__sectionhead">{{ _('Facts, research and media') }} <span class="gu-join__badge">{{ _('optional') }}</span></p>
+        {#- Step 1r (C2): an optional block gets "Optional". #}
+        <p class="gu-newissue__sectionhead">{{ _('Facts, research and media') }} <span class="gu-join__badge">{{ _('Optional') }}</span></p>
       {% set fact_rows = fd.get('facts') or [{}] %}
       {% set fact_errs = errs.get('facts') or {} %}
       <div class="gu-newissue__facts" id="newFacts" data-max="{{ new_facts_max }}">

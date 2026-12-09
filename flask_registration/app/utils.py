@@ -157,6 +157,22 @@ def _password_strong(pw):
 # render, alleen zonder dat de laatste geschiedenis-entry een POST is (wat
 # de "Confirm Form Resubmission"-melding bij back/refresh veroorzaakte).
 
+def mark_saved(form_key):
+    """Step 1r (C1): this form was saved and the page shows it again: "Saved"
+    next to its button, also without JavaScript (once, after the redirect)."""
+    session['saved_form'] = form_key
+
+
+def saved_form():
+    """The form saved just before this page (popped once per request, the
+    first time a template asks), or None."""
+    from flask import request
+    key = 'guf.saved_form'
+    if key not in request.environ:
+        request.environ[key] = session.pop('saved_form', None)
+    return request.environ[key]
+
+
 def _stash_form_state(form_key, errors, data=None):
     """Bewaar validatiefouten + old input (nooit wachtwoorden!) voor form_key."""
     session['form_state'] = {'form': form_key, 'errors': errors, 'data': data or {}}
@@ -212,7 +228,7 @@ def _make_verify_token(email, secret_key):
 
 
 def _send_verify_email(user, lang, secret_key, next_path=None):
-    from app.mail import send_email
+    from app.mail import send_email, with_home_footer
     token = _make_verify_token(user.email, secret_key)
     # Events step 1g: the link brings you back to the event you signed up from,
     # also in another browser (only an internal path; see verify_email).
@@ -237,7 +253,7 @@ def _send_verify_email(user, lang, secret_key, next_path=None):
             f"<p>{lines[3]}</p>"
             f"<p>Global Union Forum</p>"
         )
-    send_email(user.email, subject, html)
+    send_email(user.email, subject, with_home_footer(html, lang))
 
 
 # Events step 1g (K15): whoever comes from an event page or an issue of an

@@ -173,7 +173,7 @@ def test_silence_threshold_is_configurable(app, db, make_user):
     admin, user = make_user(admin=True), make_user()
     issue = _issue(db, user, started_days_ago=6)
     r = _req(_client(app, admin), 'POST', '/admin/vraagstukken/stilte', data={'silence_days': '10'})
-    assert r.status_code == 302 and lifecycle.get_silence_days() == 10
+    assert r.status_code == 303 and lifecycle.get_silence_days() == 10   # step 1r: PRG with Saved
     assert _req(_client(app, user), 'POST', '/admin/vraagstukken/stilte', data={'silence_days': '2'}).status_code == 403
     _req(_client(app, admin), 'POST', '/admin/vraagstukken/stilte', data={'silence_days': '0'})
     assert lifecycle.get_silence_days() == 10

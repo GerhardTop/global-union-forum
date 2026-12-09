@@ -136,7 +136,7 @@ def test_a_new_code_is_never_an_address_of_the_site(app, monkeypatch):
 def test_the_link_the_qr_code_and_the_invitation_use_the_bare_code(app, make_user, on):
     organiser = make_user(organise=True)
     event = _event(organiser)
-    status, page = _get(_client(app, organiser), f'/{event.code}')
+    status, page = _get(_client(app, organiser), f'/events/{event.code}/beheer')   # step 1r: under Invite
     assert f'value="http://localhost/{event.code}"' in page
     assert f'src="/events/{event.code}/qr.svg"' in page and f'href="/events/{event.code}/qr.png"' in page
     assert f'https://localhost/{event.code}\n' in page

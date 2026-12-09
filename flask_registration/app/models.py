@@ -1079,6 +1079,10 @@ class Event(db.Model):
     shared_by_id             = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
     # Step 1d: the organiser chose "Not now" on the card after the last day.
     share_dismissed_at       = db.Column(db.DateTime, nullable=True)
+    # Step 1r (K27): what happens after the event, chosen beforehand: 'public'
+    # (Make public), 'private' (Only for participants) or 'later' (I decide
+    # after the event). Existing events: 'public' when shared, else 'later'.
+    after_end                = db.Column(db.String(10), nullable=True, default='later')
     created_by_id            = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
     created_at               = db.Column(db.DateTime, default=datetime.utcnow)
     lang                     = db.Column(db.String(5), nullable=True)

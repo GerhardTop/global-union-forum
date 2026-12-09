@@ -7,7 +7,7 @@
   with the field "Event code", and the list of your events: the date (with
   the time zone icon), the name, the place, the pill Organiser, the state
   and the number of issues; on the right "Go to the event", a pencil to the
-  settings for whoever manages it and a bin to stop taking part (the
+  manage page for whoever may open it and a bin to stop taking part (the
   question then appears in the row; without JavaScript its own page). No
   heading above the list, no request to organise events any more.
   Context: can_create, your_events, can_manage.
@@ -58,9 +58,10 @@
         <div class="gu-yourevents__end" data-stop-end>
           <a class="gu-btn gu-btn--ghost gu-btn--sm gu-yourevents__go" href="{{ url_for('events.page', code=ev.code) }}">{{ _('Go to the event') }}</a>
           {% if can_manage(ev) %}
-          {# TRANSLATORS: accessible name of the pencil on /events that opens the settings of an event; %(name)s is its name. #}
-          <a class="gu-yourevents__icon" href="{{ url_for('events.settings', code=ev.code, next=url_for('events.lookup')) }}"
-             aria-label="{{ _('Settings of %(name)s', name=name) }}" title="{{ _('Settings') }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
+          {#- Step 1r (A4): the pencil opens the manage page of the event. #}
+          {# TRANSLATORS: accessible name of the pencil on /events that opens the manage page of an event; %(name)s is its name. #}
+          <a class="gu-yourevents__icon" href="{{ url_for('events.manage', code=ev.code) }}"
+             aria-label="{{ _('Manage %(name)s', name=name) }}" title="{{ _('Manage') }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></a>
           {% endif %}
           {% if stoppable %}
           {# TRANSLATORS: accessible name of the bin on /events; %(name)s is the name of the event. #}

@@ -19,22 +19,26 @@
 {%- endmacro %}
 
 {% macro melding_row(m) %}
-{% set kind_code = 'proposal' if m.kind == 'proposal' else ('fact' if m.is_fact else 'post') %}
+{% set kind_code = m.kind if m.kind in ('proposal', 'issue') else ('fact' if m.is_fact else 'post') %}
+{#- Step 1r (E4): a report of an issue by a participant. #}
+{% set review_kind = {'proposal': 'voorstel', 'issue': 'vraagstuk'}.get(m.kind, 'bijdrage') %}
 {# A full sentence per kind, so every language can inflect it (no loose noun in a sentence). #}
-{% set reason_label = {'proposal': _('Proposal · reason'), 'fact': _('Fact · reason'), 'post': _('Contribution · reason')}[kind_code] %}
+{# TRANSLATORS: in /moderator before the reason of a report of an issue, like "Proposal · reason". #}
+{% set issue_reason = _('Issue · reason') %}
+{% set reason_label = {'proposal': _('Proposal · reason'), 'fact': _('Fact · reason'), 'post': _('Contribution · reason'), 'issue': issue_reason}[kind_code] %}
 <div class="gu-mrow">
   <div class="gu-mrow__body">
     <div class="gu-mrow__line">
       <strong>{{ user_link(m.author_id, m.author_name or (_('anonymous'))) }}</strong>
-      <span class="gu-mrow__dot">·</span> {{ ctx_pill(m.issue) }}
-      {{ excerpt(m.snippet, post_url(m.item) if m.kind == 'post' else (url_for('issues.proposal', issue_id=m.issue.id, proposal_id=m.id) if m.issue else None)) }}
+      {% if m.kind != 'issue' %}<span class="gu-mrow__dot">·</span> {{ ctx_pill(m.issue) }}{% endif %}
+      {{ excerpt(m.snippet, post_url(m.item) if m.kind == 'post' else (url_for('issues.show', issue_id=m.item.id) if m.kind == 'issue' else (url_for('issues.proposal', issue_id=m.issue.id, proposal_id=m.id) if m.issue else None))) }}
     </div>
-    <p class="gu-mrow__reason">{{ reason_label }}: "{{ m.reports[0].reason }}"{% if m.count > 1 %} <a href="{{ url_for('admin.melding_beoordelen', kind='voorstel' if m.kind == 'proposal' else 'bijdrage', item_id=m.id) }}">{% trans count=m.count %}show all {{ count }}{% endtrans %}</a>{% endif %}</p>
+    <p class="gu-mrow__reason">{{ reason_label }}: "{{ m.reports[0].reason }}"{% if m.count > 1 %} <a href="{{ url_for('admin.melding_beoordelen', kind=review_kind, item_id=m.id) }}">{% trans count=m.count %}show all {{ count }}{% endtrans %}</a>{% endif %}</p>
   </div>
   <div class="gu-mrow__side">
     <span class="gu-pill gu-pill--count">{{ ngettext('%(num)d report', '%(num)d reports', m.count) }}</span>
     {% if m.wait %}<span class="gu-pill gu-age gu-age--{{ m.wait.sev }}">{{ m.wait.label }}</span>{% endif %}
-    <a class="gu-btn gu-btn--primary gu-btn--sm" href="{{ url_for('admin.melding_beoordelen', kind='voorstel' if m.kind == 'proposal' else 'bijdrage', item_id=m.id) }}">{{ _('Review') }}</a>
+    <a class="gu-btn gu-btn--primary gu-btn--sm" href="{{ url_for('admin.melding_beoordelen', kind=review_kind, item_id=m.id) }}">{{ _('Review') }}</a>
   </div>
 </div>
 {% endmacro %}

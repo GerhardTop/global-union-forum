@@ -3,6 +3,7 @@
 {% block title %}{{ _('Earned status thresholds') }} · Global Union{% endblock %}
 
 {% block content_outer %}{% block content %}
+{% from '_saved.html' import saved_mark with context %}
 <div class="gu-admin" lang="{{ lang }}">
   <div class="gu-admin__inner">
     <div class="gu-admin__head">
@@ -28,7 +29,7 @@
           {% endif %}
         </div>
         {% endfor %}
-        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }} <span class="gu-arrow"></span></button>
+        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }} <span class="gu-arrow"></span></button>{{ saved_mark('thresholds') }}
       </form>
     </section>
   </div>

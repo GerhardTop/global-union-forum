@@ -20,8 +20,10 @@ from app import db
 
 
 def can_open(event, user):
-    """The organiser while the event is not public and not archived (K26), and
-    the moderators of the site (also after Make public or archiving)."""
+    """The organiser while the event is not archived, and the moderators of the
+    site (also after Make public or archiving). Step 1r: the page also holds
+    Invite, Phase and the share card, so the organiser keeps it after Make
+    public; the reports only for whoever moderates (moderates)."""
     from app import events
     if event is None or not events.enabled() or not getattr(user, 'is_authenticated', False):
         return False
@@ -29,7 +31,14 @@ def can_open(event, user):
         return False
     if user.can_moderate():
         return True
-    return is_organiser_now(event, user)
+    return (not getattr(user, 'is_suspended', False) and event.created_by_id is not None
+            and event.created_by_id == user.id and event.archived_at is None)
+
+
+def moderates(event, user):
+    """Step 1r: sees the section Reports on the manage page: a moderator of the
+    site, or the organiser while the event is not public (K26)."""
+    return can_open(event, user) and (user.can_moderate() or is_organiser_now(event, user))
 
 
 def is_organiser_now(event, user):

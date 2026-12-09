@@ -54,6 +54,8 @@ def test_the_invitation_line_by_line_in_dutch(app, make_user, on):
         'Zondag 13 december 2026, 10:00 tot 16:00 (tijd in Amsterdam)',
         'Forum, Groningen en online', '',
         note.split('\n')[0], 'Neem een vriend mee.', '',
+        # Step 1r (K27): the default choice "I decide after the event".
+        'Na afloop kan de organisator de vraagstukken openbaar maken in het Global Union forum.', '',
         'Doe mee via deze link:', f'https://localhost/{event.code}', '',
         f'Eventcode: {event.code}', '',
         'Nog geen account? Die maak je via de link.', '',
@@ -70,6 +72,7 @@ def test_the_invitation_in_english_without_a_note(app, make_user, on):
         f'Invitation: {event.name}', '',
         'Saturday 12 December 2026, 19:00 to 22:00 (time in New York)',
         'online', '',
+        'After the event the organiser can make the issues public in the Global Union forum.', '',
         'Join via this link:', f'https://localhost/{event.code}', '',
         f'Event code: {event.code}', '',
         'No account yet? You create one via the link.', '',
@@ -90,8 +93,9 @@ def test_the_button_and_the_details_only_for_whoever_sees_the_strip(app, make_us
     organiser, moderator, member = make_user(organise=True), make_user('moderator'), make_user()
     event = _event(organiser, name=f'Avond {_uid()}')
     for user in (organiser, moderator):
-        page = _get(_client(app, user), f'/{event.code}')
-        strip = page.split('id="organiserStrip"')[1].split('</section>')[0]
+        # Step 1r (A2b): the strip is the block Invite on the manage page.
+        page = _get(_client(app, user), f'/events/{event.code}/beheer')
+        strip = page.split('id="organiserStrip"')[1].split('aria-labelledby="eventPhaseTitle"')[0]
         button = strip.split('id="copyInvite"')[1].split('</button>')[0]
         assert 'hidden' in button and 'data-copied="Uitnodiging gekopieerd"' in button
         assert 'Uitnodiging kopiëren' in button and '<svg' in button   # text with the icon, never the icon alone
@@ -107,9 +111,10 @@ def test_the_button_and_the_details_only_for_whoever_sees_the_strip(app, make_us
         order = [strip.index(m) for m in ('Eventcode:', 'id="copyInvite"', 'Nieuwe link maken')]
         assert order == sorted(order)
         assert 'navigator.clipboard.writeText(inviteText.value)' in page
-    for user in (member, None):
+    for user in (organiser, moderator, member, None):
         page = _get(_client(app, user), f'/{event.code}')
         assert 'copyInvite' not in page and 'inviteText' not in page and 'Uitnodiging' not in page
+        assert 'navigator.clipboard' not in page   # step 1r (A6): the scripts moved with the strip
 
 
 # ── The empty event page (artboard 1b) ───────────────────────────────────
@@ -142,7 +147,8 @@ def test_make_public_in_the_card_the_settings_and_the_messages(app, make_user, o
     event.days[0].ends_at = datetime.utcnow() - timedelta(days=3)
     _issue_in(event, organiser)
     client = _client(app, organiser)
-    card = _get(client, f'/{event.code}').split('id="shareTitle"')[1].split('</section>')[0]
+    assert 'id="shareTitle"' not in _get(client, f'/{event.code}')   # step 1r (A1): on the manage page
+    card = _get(client, f'/events/{event.code}/beheer').split('id="shareTitle"')[1].split('</section>')[0]
     assert 'Vraagstukken publiek maken?' in card
     assert '>Publiek maken</button>' in card and '>Nu niet</button>' in card
     assert 'Delen' not in card and 'gedeeld' not in card
@@ -154,7 +160,8 @@ def test_make_public_in_the_card_the_settings_and_the_messages(app, make_user, o
     assert '<th scope="col">Publiek</th>' in beheer and 'Gedeeld' not in beheer
     resp = _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'unshare', 'back': 'settings'})
     page = _get(client, resp.location)
-    assert 'Het event is weer alleen zichtbaar voor de deelnemers.' not in page and '>Publiek maken</button>' in page
+    assert 'Het event is weer alleen zichtbaar voor de deelnemers.' not in page
+    assert '>Publiek maken</button>' in _get(client, f'/events/{event.code}/beheer')   # the card again
     _req(client, 'POST', f'/events/{event.code}/delen', data={'action': 'share'})
     overview = _get(_client(app), '/gesprekken')
     # Step 1n (K22): the sentence under the list only with a row with the pill.

@@ -13,7 +13,7 @@ from app import db, bcrypt, limiter, oauth, i18n
 from app.forms import (LoginForm, WachtwoordVergetenForm, WachtwoordResetForm,
                        KiesGebruikersnaamForm, DeleteAccountForm,
                        VerifyResendForm)
-from app.mail import send_email
+from app.mail import send_email, with_home_footer
 from app.models import User
 from app.utils import (real_client_ip, MAIL_GLOBAL_RATE_LIMIT, MAIL_GLOBAL_SCOPE, _send_verify_email,
                        _password_strong, _stash_form_state, _pop_form_state, mail_global_key,
@@ -60,7 +60,7 @@ def _send_reset_email(user, reset_url, lang):
             f"<p>{lines[3]}</p>"
             f"<p>Global Union Forum</p>"
         )
-    ok = send_email(user.email, subject, html)
+    ok = send_email(user.email, subject, with_home_footer(html, lang))
     if not ok:
         current_app.logger.error(
             f"Wachtwoord-reset e-mail naar {user.email} mislukt."

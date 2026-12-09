@@ -8,6 +8,7 @@ from flask_login import login_required, current_user
 from app import db
 from app.forms import AdminActionForm
 from app.models import ROLES, User, Thread, Post, PostLike, QualityAward, QualityReport
+from app.utils import mark_saved
 
 admin_bp = Blueprint("admin", __name__)
 
@@ -365,7 +366,8 @@ def rights_settings():
         for key in RIGHTS_SWITCHES:
             issues.set_delete_setting(key, request.form.get(key) == '1', user_id=current_user.id)
         db.session.commit()
-        return redirect(url_for('admin.rights_settings'))
+        mark_saved('rights')   # step 1r (C1)
+        return redirect(url_for('admin.rights_settings'), code=303)
     return render_template('moderator/rechten.html', admin_action_form=form,
                            settings={key: issues.delete_setting(key) for key in RIGHTS_SWITCHES})
 
@@ -688,7 +690,8 @@ def admin_thresholds():
                 values[key] = int(raw)
         if not errors:
             status.set_thresholds(values, user_id=current_user.id)
-            return redirect(url_for('admin.admin_thresholds'))
+            mark_saved('thresholds')   # step 1r (C1)
+            return redirect(url_for('admin.admin_thresholds'), code=303)
     return render_template('admin/thresholds.html', thresholds=status.get_thresholds(),
                            labels=status.THRESHOLD_LABELS, defaults=status.DEFAULT_THRESHOLDS,
                            errors=errors, form_values=request.form if errors else None,
@@ -718,7 +721,8 @@ def admin_proposal_limits():
                 values[phase] = int(raw)
         if not errors:
             proposals.set_max_days(values, user_id=current_user.id)
-            return redirect(url_for('admin.admin_proposal_limits'))
+            mark_saved('proposal_limits')   # step 1r (C1)
+            return redirect(url_for('admin.admin_proposal_limits'), code=303)
     from app import issue_lifecycle
     return render_template('admin/proposal_limits.html', max_days=proposals.get_max_days(),
                            defaults=proposals.DEFAULT_MAX_DAYS, errors=errors,
@@ -742,7 +746,8 @@ def admin_issue_silence():
         flash(gettext('Enter a whole number from 1 to 365.'), 'error')
     else:
         issue_lifecycle.set_silence_days(int(raw), user_id=current_user.id)
-    return redirect(url_for('admin.admin_proposal_limits') + '#stilte')
+        mark_saved('silence')   # step 1r (C1)
+    return redirect(url_for('admin.admin_proposal_limits') + '#stilte', code=303)
 
 
 @admin_bp.route('/admin/taalmonitor')

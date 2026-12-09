@@ -76,6 +76,7 @@ def _data_of(event):
         'everyone_votes': '1' if event.everyone_votes else '',
         'support_threshold': str(event.support_threshold), 'proposal_threshold_pct': str(event.proposal_threshold_pct),
         'show_interim': '1' if event.show_interim else '', 'final_vote': '1' if event.final_vote else '',
+        'after_end': event.after_end or 'later',
         'event_day': [b.date().isoformat() for b, _e in days] or [''],
         'event_from': [b.strftime('%H:%M') for b, _e in days] or ['09:00'],
         # An end at 00:00 belongs to the day before: shown as 24:00 would not
@@ -92,18 +93,21 @@ def _render(event, errors, data, back=None):
     if event is not None:
         content_i18n.preload([event], 'name', 'note')
         content_i18n.preload(rows, 'title')
-    # Step 1j: the section Visibility not in "New event"; in the settings only
-    # after the last day, or when the event is public.
-    visibility = event is not None and (event.shared_at is not None or events.state(event) == 'finished')
+    # Step 1r (K27): the choices "After the event" this viewer may pick now.
+    from app import event_manage
+    after_allowed = [c for c in events.AFTER_END if events.after_end_allowed(event, c)]
     return render_template('events/form.html', event=event, errors=errors or {}, form_data=data or {},
                            fresh=not data, rows=rows, locked=events.votes_locked(event),
-                           voter_min=status.get_thresholds()['voter_min'], visibility=visibility,
+                           voter_min=status.get_thresholds()['voter_min'], after_allowed=after_allowed,
+                           manage_back=event is not None and event_manage.can_open(event, current_user),
+                           share_now=(event is not None and event.shared_at is None and events.may_be_shared(event)
+                                      and events.can_share(event, current_user) and events.has_ended(event)),
                            add_issue=events.can_add_issue(event, current_user) if event is not None else False,
                            event_days_max=issues.EVENT_DAYS_MAX, can_share=events.can_share(event, current_user)
                            if event is not None else False, timezones=events.timezone_choices(),
                            default_timezone=events.DEFAULT_TIMEZONE,
                            can_delete=events.can_delete(event, current_user) if event is not None else False,
-                           back=back, **_inject_phase_labels())
+                           cancel_url=back, **_inject_phase_labels())
 
 
 @events_bp.route('/events/nieuw', methods=['GET', 'POST'])
@@ -129,6 +133,14 @@ def new():
     return _render(None, errors, data)
 
 
+def _manage_or_page(event):
+    """Step 1r: the manage page when this viewer may open it, else the event page."""
+    from app import event_manage
+    if event_manage.can_open(event, current_user):
+        return url_for('events.manage', code=event.code)
+    return url_for('events.page', code=event.code)
+
+
 def _managed_event(code):
     event = events.by_code(code)
     if event is None:
@@ -143,16 +155,15 @@ def _managed_event(code):
 def settings(code):
     event = _managed_event(code)
     key = f'event_settings_{event.id}'
-    # Step 1o3 (R1): after saving back to the page you came from (?next: /events
-    # from the pencil there), otherwise the event page; no message.
-    raw = request.values.get('next')
-    back = (safe_next(raw, None) if raw else None) or url_for('events.page', code=event.code)
+    # Step 1r (R1, B3): Cancel and Save lead to the manage page, one level up
+    # (the event page for whoever cannot open it); no message.
+    back = _manage_or_page(event)
     if request.method == 'POST':
         _require_csrf()
         values, errors = events.parse_form(request.form)
         if errors:
             _stash_form_state(key, errors, _form_data(request.form))
-            return redirect(url_for('events.settings', code=event.code, next=raw or None), code=303)
+            return redirect(url_for('events.settings', code=event.code), code=303)
         events.update(event, values)
         db.session.commit()
         return redirect(back, code=303)
@@ -247,33 +258,25 @@ def page(code):
     content_i18n.preload(rows, 'title')
     counted = events.issue_rows(rows)
     archived = event.archived_at is not None
-    manage = events.can_manage(event, current_user) and not archived
-    # Step 1q2: the button Manage with the number of open reports, for who may open the manage page.
+    # Step 1q2, step 1r (K27): the page is the same for everyone; whoever may open
+    # the manage page only gets the button Manage, with the number of open reports.
     from app import event_manage
     can_open_manage = event_manage.can_open(event, current_user)
-    manage_count = len(event_manage.open_rows(event, current_user, rows)) if can_open_manage else 0
-    unfinished = [i for i in rows if not issues.is_finished(i)]
+    manage_count = (len(event_manage.open_rows(event, current_user, rows))
+                    if event_manage.moderates(event, current_user) else 0)
     labels = _inject_phase_labels()
-    phases = []
-    for issue in unfinished:
-        label = labels['phase_labels'].get(issue.phase, issue.phase)
-        if label not in phases:
-            phases.append(label)
-    link = url_for('events.page', code=event.code, _external=True)
     lang = i18n.current()
     logged_in = current_user.is_authenticated
     return render_template(
-        'events/page.html', event=event, rows=counted, archived=archived, manage=manage,
-        add_issue=events.can_add_issue(event, current_user), share_card=events.share_card(event, current_user),
-        unfinished=unfinished, unfinished_phases=', '.join(str(p) for p in phases),
+        'events/page.html', event=event, rows=counted, archived=archived,
+        add_issue=events.can_add_issue(event, current_user),
         # Step 1j (K19, K20): the phase of the event and the line per state.
         event_phase=events.current_phase(event), event_phases=event.phases,
-        next_phase=events.next_phase(event), can_step=events.can_step(event, current_user) and bool(rows),
         state_line=None if archived else events.state_line(event),
+        after_end=None if archived else events.after_end_label(event),
         logged_in=logged_in, city=events.city(event, lang),
-        where=events.where(event), link=link, when=events.when_lines(event, lang, zone=False),
+        where=events.where(event), when=events.when_lines(event, lang, zone=False),
         local_days=events.local_days(event) if event.format in ('online', 'hybrid') else None,
-        invitation=events.invitation_text(event, lang) if manage else None,
         # Step 1q (D): the dot before what is new (one query), and the semi-live list.
         new_states=new_markers.states(rows, current_user), live=new_markers.on_for(current_user),
         can_open_manage=can_open_manage, manage_count=manage_count, **labels)
@@ -296,9 +299,11 @@ def lookup():
         if events.join(event, current_user, by_code=True):
             db.session.commit()
         return redirect(url_for('events.page', code=event.code))
+    from app import event_manage
     rows = events.your_events(current_user)
+    # Step 1r (A4): the pencil goes to the manage page, for whoever may open it.
     return render_template('events/index.html', can_create=events.can_create(current_user), your_events=rows,
-                           can_manage=lambda ev: events.can_manage(ev, current_user))
+                           can_manage=lambda ev: event_manage.can_open(ev, current_user))
 
 
 def _qr(code, kind):
@@ -328,10 +333,12 @@ def new_link(code):
         _require_csrf()
         events.renew_code(event, current_user)
         db.session.commit()
-        # Step 1o3 (R1): the new link is on the event page; no message.
-        return redirect(url_for('events.page', code=event.code), code=303)
+        # Step 1r (R1): the new link is under Invite on the manage page; no message.
+        return redirect(_manage_or_page(event), code=303)
+    from app import event_manage
     content_i18n.preload([event], 'name')
-    return render_template('events/new_link.html', event=event)
+    return render_template('events/new_link.html', event=event,
+                           manage_back=event_manage.can_open(event, current_user))
 
 
 @events_bp.route('/events/<code>/delen', methods=['POST'])
@@ -345,6 +352,8 @@ def share(code):
         abort(403)
     _require_csrf()
     action = request.form.get('action')
+    if action == 'share' and not events.may_be_shared(event):
+        abort(403)   # step 1r (K27): "Only for participants" was promised beforehand
     if action == 'share' and event.shared_at is None:
         events.share(event, current_user)
     elif action == 'later':
@@ -355,7 +364,8 @@ def share(code):
         abort(400)
     db.session.commit()
     back = request.form.get('back')
-    target = url_for('events.settings', code=event.code) if back == 'settings' else url_for('events.page', code=event.code)
+    # Step 1r: the card is on the manage page, "No longer public" in the settings.
+    target = url_for('events.settings', code=event.code) if back == 'settings' else _manage_or_page(event)
     return redirect(target, code=303)
 
 
@@ -378,11 +388,13 @@ def next_phase(code):
         _require_csrf()
         events.step_forward(event, current_user)
         db.session.commit()
-        # Step 1o3 (R1): the phase is on the event page; no message.
-        return redirect(url_for('events.page', code=event.code), code=303)
+        # Step 1r (R1): the button and the phase bar are on the manage page; no message.
+        return redirect(_manage_or_page(event), code=303)
     content_i18n.preload([event], 'name')
     # Step 1k (artboard 1f): what changes per step; a stronger warning before Voting.
+    from app import event_manage
     return render_template('events/next_phase.html', event=event, phase_label=label, upcoming=upcoming,
+                           manage_back=event_manage.can_open(event, current_user),
                            current=events.current_phase(event), to_voting=upcoming == 'stemmen')
 
 
@@ -400,28 +412,57 @@ def _manage_event(code):
 @events_bp.route('/events/<code>/beheer')
 @login_required
 def manage(code):
-    """The open reports of the event and its issues, each issue with a link to
-    its manage screen. The organiser of a non-public event and the moderators."""
+    """Step 1q2, step 1r (K26, K27; docs/design/familietest-2.html E1 to E3):
+    in this order the share card (after the event), Invite (open until the
+    first day begins), Phase with the button to the next phase, the open
+    reports (for whoever moderates) and the issues, each with a link to its
+    manage screen. The organiser of a non-archived event and the moderators."""
     from app import event_manage, reports
+    from app.routes.issues import _inject_phase_labels
     event = _manage_event(code)
     if event.code != code:
         return redirect(url_for('events.manage', code=event.code), code=301)
     issue_list = event_manage.issues_of(event)
-    rows = event_manage.open_rows(event, current_user, issue_list)
+    moderates = event_manage.moderates(event, current_user)
+    rows = event_manage.open_rows(event, current_user, issue_list) if moderates else []
     organiser = event_manage.is_organiser_now(event, current_user)
-    content_i18n.preload([event], 'name')
+    manageable = (set(i.id for i in issue_list) if organiser
+                  else issues.manageable_issue_ids(current_user, issue_list))
+    content_i18n.preload([event], 'name', 'note')
     content_i18n.preload(issue_list, 'title')
     content_i18n.preload([r.obj.fact for r in rows if r.kind == 'dispute'], 'fact_title', 'body')
     content_i18n.preload([r.obj for r in rows if r.kind == 'dispute'], 'note')
     from app.routes.forum import _auto_translate
-    return render_template('events/manage.html', event=event, rows=rows, issue_list=issue_list,
-                           proposal_counts=event_manage.proposal_counts([i.id for i in issue_list]),
-                           wait_bucket=reports.wait_bucket, can_manage=lambda issue: False,
-                           auto_translate=_auto_translate(),
-                           may_hide_proposal=lambda p: issues.can_hide_proposal(current_user, p),
-                           may_delete_proposal=lambda p: issues.can_delete_proposal(current_user, p),
-                           may_delete_issue=lambda i: issues.can_delete_issue(current_user, i),
-                           may_manage_issue=lambda i: organiser or issues.can_manage_issue(current_user, i))
+    labels = _inject_phase_labels()
+    archived = event.archived_at is not None
+    share_card = events.share_card(event, current_user)
+    unfinished = [i for i in issue_list if not issues.is_finished(i)] if share_card else []
+    phases = []
+    for issue in unfinished:
+        label = labels['phase_labels'].get(issue.phase, issue.phase)
+        if label not in phases:
+            phases.append(label)
+    lang = i18n.current()
+    invite = events.can_manage(event, current_user) and not archived
+    return render_template(
+        'events/manage.html', event=event, rows=rows, issue_list=issue_list, moderates=moderates,
+        proposal_counts=event_manage.proposal_counts([i.id for i in issue_list]),
+        wait_bucket=reports.wait_bucket, can_manage=lambda issue: False,
+        auto_translate=_auto_translate(),
+        may_hide_proposal=lambda p: issues.can_hide_proposal(current_user, p),
+        may_delete_proposal=lambda p: issues.can_delete_proposal(current_user, p),
+        may_delete_issue=lambda i: issues.can_delete_issue(current_user, i),
+        may_manage_issue=lambda i: i.id in manageable,
+        archived=archived, share_card=share_card, unfinished=unfinished,
+        unfinished_phases=', '.join(str(p) for p in phases),
+        # Step 1r (A2b): Invite is open until the first day begins; nothing is remembered.
+        invite=invite, invite_open=events.has_not_begun(event),
+        link=url_for('events.page', code=event.code, _external=True),
+        invitation=events.invitation_text(event, lang) if invite else None,
+        event_phase=events.current_phase(event), event_phases=event.phases,
+        next_phase=events.next_phase(event),
+        can_step=events.can_step(event, current_user) and bool(issue_list) and not archived,
+        settings=events.can_manage(event, current_user) and not archived, **labels)
 
 
 @events_bp.route('/events/<code>/beheer/melding/<kind>/<int:item_id>', methods=['POST'])

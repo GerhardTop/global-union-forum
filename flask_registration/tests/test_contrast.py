@@ -59,6 +59,8 @@ def test_the_formula():
     ('--gu-fg-warn', '--gu-bg-warn', 4.5),          # events step 1k: text of gu-alert--warn
     ('--gu-fg-warn-strong', '--gu-bg-warn', 4.5),   # its bold sentence
     ('--gu-border-warn', '--gu-bg-warn', 3),        # its border and triangle icon
+    ('--gu-fg-success', WHITE, 4.5),                # step 1r (C1): "Saved" next to a button
+    ('--gu-fg-success', GREY, 4.5),
 ])
 def test_the_pairs_of_the_decision(foreground, background, minimum):
     tokens = _tokens()

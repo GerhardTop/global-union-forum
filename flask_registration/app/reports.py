@@ -165,6 +165,12 @@ def open_meldingen():
         return issue_cache[prop.issue_id]
 
     groups += _group(prop_reports, props, issue_of_prop, 'proposal')
+    # Step 1r (E4): reports of an issue by participants (a report by the AI is in "By the AI").
+    issue_reports = (IssueReport.query.filter(IssueReport.decision.is_(None), _not_ai(IssueReport))
+                     .order_by(IssueReport.created_at.desc()).all())
+    issue_ids = {r.issue_id for r in issue_reports}
+    issues_by_id = {i.id: i for i in Issue.query.filter(Issue.id.in_(issue_ids))} if issue_ids else {}
+    groups += _group(issue_reports, issues_by_id, lambda i: i, 'issue')
     groups.sort(key=lambda m: m.newest_at or datetime.min, reverse=True)
     return groups
 
@@ -197,7 +203,9 @@ def oldest_open_at():
         PostReport.decision.is_(None)).scalar()
     oldest_p = db.session.query(db.func.min(ProposalReport.created_at)).filter(
         ProposalReport.decision.is_(None)).scalar()
-    candidates = [t for t in (oldest, oldest_p) if t is not None]
+    oldest_i = db.session.query(db.func.min(IssueReport.created_at)).filter(
+        IssueReport.decision.is_(None), _not_ai(IssueReport)).scalar()   # step 1r (E4)
+    candidates = [t for t in (oldest, oldest_p, oldest_i) if t is not None]
     return min(candidates) if candidates else None
 
 

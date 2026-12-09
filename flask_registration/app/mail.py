@@ -17,6 +17,26 @@ def _client_ip() -> str:
     return real_client_ip() or "onbekend"
 
 
+def home_footer(lang=None) -> str:
+    """Step 1r (I): the link to the home page at the bottom of every email,
+    in the recipient's language (lang; the language of the request when
+    unknown). One template (email/_home_link.html); every caller of
+    send_email passes its html through with_home_footer."""
+    from flask import render_template, url_for
+    from flask_babel import force_locale
+    from app import i18n
+    with force_locale(i18n.normalize(lang) if lang else i18n.current()):
+        return render_template('email/_home_link.html', home_url=url_for('main.index', _external=True))
+
+
+def with_home_footer(html: str, lang=None) -> str:
+    try:
+        return html + home_footer(lang)
+    except Exception as e:  # noqa: BLE001  never let the footer stop a mail
+        print(f"[MAIL] footer mislukt: {e}", flush=True)
+        return html
+
+
 def send_email(to: str, subject: str, html: str) -> bool:
     api_key = os.environ.get("RESEND_API_KEY", "")
     if not api_key:

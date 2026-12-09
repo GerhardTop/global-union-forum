@@ -5,6 +5,7 @@
 {% block title %}{{ _('Rights') }} · Global Union{% endblock %}
 
 {% block content_outer %}{% block content %}
+{% from '_saved.html' import saved_mark with context %}
 {% set switches = [
   ('delete.senior_can_delete_issues',
    _('Senior moderators may also delete issues'),
@@ -40,7 +41,7 @@
           <p class="gu-rights__hint" id="sw-{{ loop.index }}-hint">{{ hint }}</p>
         </div>
         {% endfor %}
-        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }} <span class="gu-arrow"></span></button>
+        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }} <span class="gu-arrow"></span></button>{{ saved_mark('rights') }}
       </form>
     </section>
   </div>

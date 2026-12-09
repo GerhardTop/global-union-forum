@@ -90,6 +90,8 @@
     {% include 'events/_tz_script.html' %}
     {# Step 1q (D): the bell, and on the event page the list, bring themselves up to date (NEW_MARKERS). #}
     {% if config.NEW_MARKERS and current_user.is_authenticated %}{% include '_live_script.html' %}{% endif %}
+    {# Step 1r (C1): "Saved" next to a button goes when you change something in its form. #}
+    {% include '_saved_script.html' %}
     {# Accessibility: fields with an error are linked to their error text (static/js/field_errors.js). #}
     <script src="{{ static_v('js/field_errors.js') }}" nonce="{{ csp_nonce() }}" defer></script>
 </body>

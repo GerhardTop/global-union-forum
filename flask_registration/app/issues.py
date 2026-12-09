@@ -656,6 +656,38 @@ def can_manage_issue(user, issue):
                for p in IssueProposal.query.filter_by(issue_id=issue.id))
 
 
+def manageable_issue_ids(user, issue_list):
+    """Step 1r (H): the ids of the issues in issue_list whose manage screen this
+    viewer may open (can_manage_issue), in a fixed number of queries however
+    many issues: the delete settings once, the proposals of the issues that
+    the delete right does not settle in one query, and the reactions on the
+    viewer's own proposals in one more."""
+    from sqlalchemy import func
+    if not issue_list or not _acting(user) or not user.can_moderate():
+        return set()
+    admin, senior = bool(user.is_admin), _is_senior(user)
+    senior_any = senior and delete_setting('delete.senior_can_delete_issues')
+    ids, rest = set(), []
+    for issue in issue_list:
+        if admin or _organiser(user, issue) or _owns_issue(user, issue) or senior_any:
+            ids.add(issue.id)
+        else:
+            rest.append(issue.id)
+    if not rest:
+        return ids
+    rows = (db.session.query(IssueProposal.id, IssueProposal.issue_id, IssueProposal.created_by_id)
+            .filter(IssueProposal.issue_id.in_(rest)).all())
+    if senior:   # a senior moderator may hide every proposal
+        return ids | {issue_id for _pid, issue_id, _by in rows}
+    own = {pid: issue_id for pid, issue_id, by in rows if by is not None and by == user.id}
+    if own:
+        reacted = {pid for (pid,) in db.session.query(Post.issue_proposal_id)
+                   .filter(Post.issue_proposal_id.in_(list(own))).group_by(Post.issue_proposal_id)
+                   .having(func.count(Post.id) > 0)}
+        ids |= {issue_id for pid, issue_id in own.items() if pid not in reacted}
+    return ids
+
+
 def rights_on(user, issue):
     """What this viewer may do on this issue, by role (for "Wie mag wat"),
     independent of the proposals that happen to exist."""

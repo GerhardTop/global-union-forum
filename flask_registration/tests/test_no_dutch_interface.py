@@ -375,19 +375,22 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
     coming = _event(organiser, name=f'E{uuid.uuid4().hex[:6]}')
     content = _content(db)
     client = _client(app, organiser, lang)
-    pages = ['/events/nieuw', f'/{event.code}', f'/events/{event.code}/instellingen', f'/events/{event.code}/nieuwe-link',
+    pages = ['/events/nieuw', f'/{event.code}', f'/events/{event.code}/beheer', f'/events/{event.code}/instellingen',
+             f'/events/{event.code}/nieuwe-link',
              '/gesprekken', f'/gesprekken/nieuw?event={coming.code}', f'/vraagstuk/{issue.id}']
     found = {}
     for path in pages:
         resp = _req(client, 'GET', path)
         assert resp.status_code == 200, (lang, path, resp.status_code)
         page = resp.get_data(as_text=True)
-        if path == f'/{event.code}':
-            assert 'shareTitle' in page and 'organiserStrip' in page   # the card and the strip are checked too
+        if path == f'/events/{event.code}/beheer':
+            assert 'shareTitle' in page and 'organiserStrip' in page   # the card and the strip are checked too (step 1r: on Manage)
         if path == f'/vraagstuk/{issue.id}':
             assert 'class="gu-back__link"' in page   # step 1o3: the link back with the event's name is checked too
+        if path == f'/events/{event.code}/beheer':
+            assert 'id="inviteText"' in page
         if path == f'/{event.code}':
-            assert 'id="inviteText"' in page and 'id="eventLocal"' in page   # step 1h: the invitation and "At yours" too
+            assert 'id="eventLocal"' in page   # step 1h: the invitation and "At yours" too
         for text in _interface_texts(page, content):
             if WORD.search(text):
                 found.setdefault(path, []).append(text)
@@ -589,5 +592,57 @@ def test_no_dutch_on_the_manage_pages_of_an_event(app, db, make_user, monkeypatc
         db.session.rollback()
         PostReport.query.filter_by(post_id=post.id).delete()
         ProposalReport.query.filter_by(proposal_id=proposal.id).delete()
+        IssueReport.query.filter_by(issue_id=issue.id).delete()
+        db.session.commit()
+
+
+@pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
+def test_no_dutch_on_the_new_screens_of_step_1r(app, db, make_user, monkeypatch, lang):
+    """Step 1r: the event page with its state "After the event", the manage page
+    with the share card, Invite, Phase and a report on an issue, the settings
+    with the section "After the event", the issue page with the report flag,
+    and the profile with Saved, Optional and the country field."""
+    from datetime import datetime, timedelta
+    from app.models import EventDay, IssueReport
+    from tests.test_events_manage import _event, _issue_in
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    monkeypatch.setitem(app.config, 'PARTICIPANT_PROFILE', True)
+    organiser, member, reporter = make_user(organise=True), make_user(), make_user()
+    event = _event(organiser)
+    for day in EventDay.query.filter_by(event_id=event.id).all():
+        db.session.delete(day)
+    db.session.flush()
+    start = datetime.utcnow() - timedelta(days=2)
+    db.session.add(EventDay(event_id=event.id, starts_at=start, ends_at=start + timedelta(hours=3)))
+    event.after_end = 'later'
+    issue = _issue_in(event, member, f'Q{uuid.uuid4().hex[:6]}')
+    db.session.add(IssueReport(issue_id=issue.id, reporter_id=reporter.id, reason=f'R{uuid.uuid4().hex[:6]}'))
+    db.session.commit()
+    try:
+        content = _content(db)
+        found = {}
+        client = _client(app, organiser, lang)
+        with client.session_transaction(base_url='https://localhost') as sess:
+            sess['saved_form'] = 'password'
+        for path in (f'/{event.code}', f'/events/{event.code}/beheer', f'/events/{event.code}/instellingen',
+                     '/profile'):
+            resp = _req(client, 'GET', path)
+            assert resp.status_code == 200, (lang, path, resp.status_code)
+            body = resp.get_data(as_text=True)
+            if path.endswith('/beheer'):
+                assert 'id="shareTitle"' in body and 'id="organiserStrip"' in body, path
+            if path == '/profile':
+                assert 'gu-saved' in body and '<svg' in body.split('data-saved-key="password"')[1][:400], path
+            for text in _interface_texts(body, content):
+                if WORD.search(text):
+                    found.setdefault(path, []).append(text)
+        body = _req(client, 'GET', f'/vraagstuk/{issue.id}').get_data(as_text=True)   # the organiser did not report it
+        assert f'/vraagstuk/{issue.id}/melden' in body
+        for text in _interface_texts(body, content):
+            if WORD.search(text):
+                found.setdefault('issue', []).append(text)
+        assert found == {}, found
+    finally:
+        db.session.rollback()
         IssueReport.query.filter_by(issue_id=issue.id).delete()
         db.session.commit()

@@ -661,11 +661,12 @@ def send_notification_email(user, n):
     """Send it now; a failure is logged and never breaks the action that
     caused the event. Sets emailed_at when the mail went out."""
     from flask import current_app
-    from app.mail import send_email
+    from app import digest
+    from app.mail import send_email, with_home_footer
     try:
         db.session.flush()  # the row and what it points at have ids for the link
         subject, html = email_for(user, n)
-        if send_email(user.email, subject, html):
+        if send_email(user.email, subject, with_home_footer(html, digest.lang_for(user))):
             n.emailed_at = datetime.utcnow()
     except Exception as exc:  # noqa: BLE001
         current_app.logger.error('Meldingsmail aan gebruiker %s mislukt: %s', user.id, exc)
