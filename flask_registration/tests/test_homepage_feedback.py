@@ -6,10 +6,10 @@ import pytest
 from tests.test_issue_polish import _client, _req, make_user  # noqa: F401  (fixture)
 
 TEXT = {
-    'nl': 'Deze site is ontworpen en gebouwd met behulp van AI. Heb je feedback over de site zelf? Ik hoor het graag! '
+    'nl': 'Deze site is ontworpen en gebouwd met behulp van AI. Heb je feedback over de site zelf? Ik hoor het graag. '
           'Inhoudelijke reacties op het idee zijn welkom in het forum. Alvast bedankt.',
     'en': "This site was designed and built with the help of AI. Do you have feedback about the site itself? "
-          "I&#39;d love to hear it! Substantive reactions to the idea are welcome in the forum. Thanks in advance.",
+          "I&#39;d love to hear it. Substantive reactions to the idea are welcome in the forum. Thanks in advance.",
 }
 LEFT = {('nl', True): 'Nodig uit', ('en', True): 'Invite',
         ('nl', False): 'Denk mee', ('en', False): 'Have your say'}

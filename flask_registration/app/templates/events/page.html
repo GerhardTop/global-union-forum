@@ -63,7 +63,7 @@
       {#- Step 1o6 (T12): the time zone icon right after the clock time. #}
       <p class="gu-eventstate">{{ state_line.text }}{% if state_line.zone %} {{ tz_icon(city) }}.{% endif %}{% if state_line.after %} {{ state_line.after }}{% endif %}</p>
       {% endif %}
-      {% if not current_user.is_authenticated and not archived %}
+      {% if not current_user.is_authenticated and not archived and join_open %}
       {# Step 1i (K18, docs/design/event-geen-account.html): reading is open, taking part needs an account; both links come back here (next). #}
       {% set here = url_for('events.page', code=event.code) %}
       <section class="gu-eventpage__join" aria-labelledby="joinTitle">

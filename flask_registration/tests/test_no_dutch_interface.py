@@ -395,7 +395,8 @@ def test_no_dutch_on_the_event_pages(app, db, make_user, monkeypatch, lang):
             if WORD.search(text):
                 found.setdefault(path, []).append(text)
     # Step 1i (K18): the event page for a visitor without an account, with "Take part in this event".
-    visitor = _req(_client(app, None, lang), 'GET', f'/{event.code}')
+    # Step 1r2 (5): only while taking part is possible, so on the event still to come.
+    visitor = _req(_client(app, None, lang), 'GET', f'/{coming.code}')
     assert visitor.status_code == 200 and 'joinTitle' in visitor.get_data(as_text=True)
     for text in _interface_texts(visitor.get_data(as_text=True), content):
         if WORD.search(text):
@@ -645,4 +646,37 @@ def test_no_dutch_on_the_new_screens_of_step_1r(app, db, make_user, monkeypatch,
     finally:
         db.session.rollback()
         IssueReport.query.filter_by(issue_id=issue.id).delete()
+        db.session.commit()
+
+
+@pytest.mark.parametrize('lang', ['en', 'de', 'es', 'fr'])
+def test_no_dutch_on_the_screens_of_step_1r2(app, db, make_user, monkeypatch, lang):
+    """Step 1r2: the promotion as a message with the X, the moderator search
+    with its label, the discussion with the labels of the fields, and the
+    profile with the country field."""
+    from app.models import QualityPromotion
+    from tests.test_events_manage import _event, _issue_in
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    monkeypatch.setitem(app.config, 'PARTICIPANT_PROFILE', True)
+    moderator, organiser = make_user('moderator'), make_user(organise=True)
+    db.session.add(QualityPromotion(user_id=moderator.id, level='voter'))
+    db.session.commit()
+    event = _event(organiser)
+    issue = _issue_in(event, organiser, f'Q{uuid.uuid4().hex[:6]}')
+    try:
+        content = _content(db)
+        found = {}
+        client = _client(app, moderator, lang)
+        for path in ('/moderator', '/profile', f'/vraagstuk/{issue.id}'):
+            resp = _req(client, 'GET', path)
+            assert resp.status_code == 200, (lang, path, resp.status_code)
+            body = resp.get_data(as_text=True)
+            assert 'gu-promotion-banner' in body, path
+            for text in _interface_texts(body, content):
+                if WORD.search(text):
+                    found.setdefault(path, []).append(text)
+        assert found == {}, found
+    finally:
+        db.session.rollback()
+        QualityPromotion.query.filter_by(user_id=moderator.id).delete()
         db.session.commit()

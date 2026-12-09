@@ -32,7 +32,10 @@
         clearTimeout(timer); timer = null;
         left -= Date.now() - started;
       }
-      box.querySelector('.gu-flash__close').addEventListener('click', close);
+      // Step 1r2: a box that stays (the promotion: its X posts a form; a state without X) is not handled here.
+      var x = box.querySelector('button.gu-flash__close[type=button]');
+      if (!x) return;
+      x.addEventListener('click', close);
       box.addEventListener('mouseenter', function () { hover = true; pause(); });
       box.addEventListener('mouseleave', function () { hover = false; run(); });
       box.addEventListener('focusin', function () { focus = true; pause(); });

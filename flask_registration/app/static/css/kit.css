@@ -3096,8 +3096,6 @@ select[size="0"]:not([multiple]) {
 .gu-status-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 500; border: 1px solid var(--gu-border); color: var(--gu-fg-2); background: var(--gu-paper); }
 .gu-status-badge--voter { border-color: var(--gu-globe); color: var(--gu-link); }
 .gu-status-badge--moderator, .gu-status-badge--senior { border-color: var(--gu-quality); color: var(--gu-quality); }
-.gu-promotion-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; margin: 0 auto; max-width: 1280px; padding: 12px 64px; background: var(--gu-bg-soft); border-bottom: 1px solid var(--gu-border); font-size: 0.9375rem; }
-@media (max-width: 600px) { .gu-promotion-banner { padding: 12px 20px; } }
 .gu-quality__link { color: var(--gu-link); font-size: 0.8125rem; }
 /* Discussiepagina bij een kwaliteitsoordeel */
 .gu-qthread__post { margin: 16px 0 0; padding: 12px 16px; border-inline-start: 3px solid var(--gu-border); background: var(--gu-bg-soft); border-start-start-radius: 0; border-start-end-radius: 8px; border-end-end-radius: 8px; border-end-start-radius: 0; }
@@ -3384,25 +3382,6 @@ select[size="0"]:not([multiple]) {
 }
 
 /* ── Verificatiebanner ──────────────────────────────────────── */
-.gu-verify-banner {
-  background: #fffbeb;
-  border-bottom: 1px solid #f59e0b;
-  color: #92400e;
-  font-size: 14px;
-  padding: 10px 64px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.gu-verify-banner a {
-  color: #92400e;
-  font-weight: 500;
-  text-decoration: underline;
-}
-@media (max-width: 600px) {
-  .gu-verify-banner { padding: 10px 20px; flex-wrap: wrap; gap: 6px; }
-}
-
 /* ── Inline error alert ────────────────────────────────── */
 .gu-alert--error {
   display: flex;
@@ -3435,6 +3414,8 @@ select[size="0"]:not([multiple]) {
 .gu-flash__text { flex: 1 1 auto; margin: 0; }
 .gu-flash__line { margin: 0; }
 .gu-flash__form { margin-block-start: 8px; }
+/* Step 1r2 (1): the X of a message that stays until you close it posts a form (the promotion). */
+.gu-flash__dismiss { flex: none; display: flex; margin: 0; }
 .gu-flash__close { flex: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 28px;
   block-size: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer; }
 .gu-flash__close:hover { background: rgba(0, 0, 0, .06); }
@@ -3739,9 +3720,11 @@ select[size="0"]:not([multiple]) {
 /* ── Polijstronde P3: cockpit (kop, toelichting, volgen, vergroten, +) ──── */
 .gu-cockpit__titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .gu-cockpit__titlerow .gu-forum__title { margin-bottom: 8px; flex: 1 1 20rem; min-width: 0; overflow-wrap: anywhere; }
-.gu-cockpit__followform { margin: 4px 0 0; }
-/* Toegang.dc.html: één Beheer-dropdown rechtsboven in de cockpitkop. */
-.gu-cockpit__actions { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.gu-cockpit__followform { margin: 0; }
+/* Toegang.dc.html: één Beheer-dropdown rechtsboven in de cockpitkop. Step 1r2 (3): the items centred
+   on the height of the buttons, so the flag of an issue sits in the middle next to Follow; the 4px
+   that the follow form had above it is now above the row. */
+.gu-cockpit__actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block-start: 4px; }
 .gu-beheer { position: relative; margin: 4px 0 0; }
 .gu-beheer__toggle { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .gu-beheer__toggle::-webkit-details-marker { display: none; }
@@ -3844,7 +3827,8 @@ select[size="0"]:not([multiple]) {
 .gu-newproposal__issuelabel { margin: 0 0 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gu-fg-3); }
 .gu-newproposal__threshold { margin-top: 10px; }
 /* Polijstronde P6: vijf fasen moeten ook op een smal scherm passen. */
-.gu-phasebar .gu-proposal-steps__title { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+/* Step 1r2 (4): the name of a phase breaks only between words, never inside one (no hyphen in Safari). */
+.gu-proposal-steps__title { overflow-wrap: normal; word-break: normal; hyphens: manual; -webkit-hyphens: manual; }
 
 /* ── Polijststap P7: rustiger cockpit, één stijl voor in- en uitklappen ─── */
 .gu-cockpit__panelhead { min-height: 30px; }
@@ -4399,7 +4383,6 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-user__dur input:checked + span { background:var(--mod-ink); color:#fff; border-color:var(--mod-ink); }
 .gu-user__act--susp { border-color:#eec3a3; background:#fef3ec; color:#9a4a1a; }
 .gu-user__act--susp:hover { background:#fcebe0; }
-.gu-suspended-banner { max-width:1360px; margin:12px auto 0; padding:10px 16px; box-sizing:border-box; border:1px solid #eec3a3; background:#fef3ec; color:#9a4a1a; border-radius:10px; font-size:13.5px; }
 .gu-forum__suspended { font-size:13px; color:#9a4a1a; }
 
 /* Account verwijderen card (docs/design/gebruiker.html). */
@@ -4417,6 +4400,8 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 /* Bin extras (docs/design/main.html): search, sort and "Toon alle N". */
 .gu-mod-bin__bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
 .gu-mod-bin__tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0; }
+/* Step 1r2 (6a, T1): the visible label of the search field. */
+.gu-mod-bin__searchlabel { font-size: 13px; font-weight: 600; color: var(--gu-fg-1); }
 .gu-mod-bin__search { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--gu-border-field); border-radius:7px; padding:5px 9px; background:#fff; color:var(--mod-n500); }
 .gu-mod-bin__search svg { flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
 .gu-mod-bin__search input { border:0; font-family:inherit; font-size:13px; width:140px; min-width:0; background:none; color:var(--mod-ink); outline:none; padding:0; }
@@ -5273,3 +5258,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .gu-combo__opt { padding: var(--gu-space-2) 14px; font-size: .9375rem; color: var(--gu-fg-1); cursor: pointer; }
 .gu-combo__opt.is-active, .gu-combo__opt:hover { background: var(--gu-bg-invite); }
 .gu-combo__opt mark { background: none; font-weight: 600; color: inherit; }
+
+/* Step 1r2 (6a, T1): the visible label above a field for a contribution or a reply. */
+.gu-composer__label { display: block; margin-block-end: var(--gu-space-2); font-size: 0.875rem; font-weight: 600; color: var(--gu-fg-1); }

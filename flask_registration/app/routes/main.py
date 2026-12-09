@@ -220,7 +220,7 @@ def spelregels_accepteren():
     current_user.accept_rules()
     db.session.commit()
     flash(
-        gettext('Thank you! You can now join the conversation.'),
+        gettext('Thank you. You can now join the conversation.'),
         "success"
     )
     return redirect(safe_next(request.form.get("next"), url_for("forum.forum")))

@@ -19,10 +19,10 @@
 
   {% if can_add_followup %}
   <details class="gu-followup__add"{% if not issue.followups %} open{% endif %}>
-    <summary>{{ _('Add an update') }}</summary>
+    <summary id="followupAddTitle">{{ _('Add an update') }}</summary>
     <form method="POST" action="{{ url_for('issues.followup', issue_id=issue.id) }}" class="gu-forum__newform">
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-      <textarea name="followup_text" rows="4" maxlength="5000" class="gu-composer__input"
+      <textarea name="followup_text" rows="4" maxlength="5000" class="gu-composer__input" aria-labelledby="followupAddTitle"
                 placeholder="{{ _('What has happened since the last update?') }}"></textarea>
       <div class="gu-followup__addrow">
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Post the update') }}</button>

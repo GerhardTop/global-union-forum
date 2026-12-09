@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-09 11:42+0100\n"
+"POT-Creation-Date: 2026-12-09 13:54+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -100,7 +100,7 @@ msgstr "%(place)s en online"
 #: app/events.py:821 app/templates/events/form.html:74
 #: app/templates/issues/_kind.html:27 app/templates/issues/index.html:42
 #: app/templates/issues/new.html:64 app/templates/moderator/beheer.html:30
-#: app/templates/moderator/dashboard.html:454
+#: app/templates/moderator/dashboard.html:456
 msgid "Online"
 msgstr "Online"
 
@@ -222,8 +222,8 @@ msgstr "Gearchiveerd"
 #: app/templates/forum/thread.html:54
 #: app/templates/issues/_overview_events.html:41
 #: app/templates/issues/index.html:59 app/templates/moderator/beheer.html:29
-#: app/templates/moderator/dashboard.html:422
-#: app/templates/moderator/dashboard.html:453
+#: app/templates/moderator/dashboard.html:424
+#: app/templates/moderator/dashboard.html:455
 msgid "Closed"
 msgstr "Gesloten"
 
@@ -1023,7 +1023,10 @@ msgstr "Opleiding"
 #. TRANSLATORS: a heading in the block "Who voted" (the country where the
 #. voters live).
 #. landenlijst, tekst 11
+#. representativeness, the label of the country field (step 1r2, T1: one word,
+#. the country where you live).
 #: app/participants.py:362 app/templates/landenlijst.html:64
+#: app/templates/participants/_questions.html:43
 msgid "Country"
 msgstr "Land"
 
@@ -1286,7 +1289,7 @@ msgstr "Feiten"
 #: app/templates/_header.html:79 app/templates/events/form.html:33
 #: app/templates/events/index.html:3 app/templates/events/index.html:23
 #: app/templates/events/notice.html:20 app/templates/events/stop.html:14
-#: app/templates/moderator/dashboard.html:402
+#: app/templates/moderator/dashboard.html:404
 msgid "Events"
 msgstr "Events"
 
@@ -1347,8 +1350,8 @@ msgid "Your Google email address is not verified. Please verify it with Google f
 msgstr "Je Google-e-mailadres is nog niet bevestigd. Bevestig het eerst via Google."
 
 #: app/routes/auth.py:370
-msgid "Username set!"
-msgstr "Gebruikersnaam ingesteld!"
+msgid "Username set."
+msgstr "Gebruikersnaam ingesteld."
 
 #: app/routes/auth.py:409
 msgid "This verification link has expired. Request a new one."
@@ -1398,7 +1401,7 @@ msgid "This link no longer works. Ask the organiser for the new link."
 msgstr "Deze link werkt niet meer. Vraag de organisator om de nieuwe link."
 
 #. TRANSLATORS: after typing an event code that does not exist.
-#: app/routes/events.py:296
+#: app/routes/events.py:298
 msgid "We do not know this event code. Check the code or ask the organiser."
 msgstr "Deze eventcode kennen we niet. Controleer de code of vraag de organisator."
 
@@ -1540,8 +1543,8 @@ msgid "separate status"
 msgstr "aparte status"
 
 #: app/routes/main.py:223
-msgid "Thank you! You can now join the conversation."
-msgstr "Bedankt! Je kunt nu meedoen aan het gesprek."
+msgid "Thank you. You can now join the conversation."
+msgstr "Bedankt. Je kunt nu meedoen aan het gesprek."
 
 #: app/routes/profile.py:30
 msgid "Current password is incorrect."
@@ -1586,8 +1589,8 @@ msgid "Please enter a valid email address."
 msgstr "Vul een geldig e-mailadres in."
 
 #: app/routes/social.py:108 app/routes/social.py:137
-msgid "Invitation sent!"
-msgstr "Uitnodiging verstuurd!"
+msgid "Invitation sent."
+msgstr "Uitnodiging verstuurd."
 
 #: app/routes/social.py:123
 msgid "Invitation: join the Global Union Forum conversation"
@@ -1616,8 +1619,8 @@ msgid "Something went wrong. Please try again later."
 msgstr "Er is iets misgegaan. Probeer het later opnieuw."
 
 #: app/routes/social.py:170 app/routes/social.py:197
-msgid "Thanks for your feedback!"
-msgstr "Bedankt voor je feedback!"
+msgid "Thanks for your feedback."
+msgstr "Bedankt voor je feedback."
 
 #: app/routes/social.py:183
 msgid "Please fill in all fields."
@@ -1781,7 +1784,7 @@ msgstr "Denk mee"
 #: app/templates/issues/index.html:42 app/templates/issues/new.html:70
 #: app/templates/issues/new.html:72 app/templates/issues/new.html:128
 #: app/templates/issues/new.html:148 app/templates/moderator/beheer.html:30
-#: app/templates/moderator/dashboard.html:454
+#: app/templates/moderator/dashboard.html:456
 #: app/templates/moderator/melding_beoordelen.html:57
 msgid "Event"
 msgstr "Event"
@@ -1886,9 +1889,9 @@ msgstr "Nieuw:"
 
 #: app/templates/_rules_list.html:16 app/templates/events/manage.html:166
 #: app/templates/events/manage.html:215 app/templates/events/manage.html:235
-#: app/templates/moderator/dashboard.html:279
-#: app/templates/moderator/dashboard.html:290
-#: app/templates/moderator/dashboard.html:324
+#: app/templates/moderator/dashboard.html:281
+#: app/templates/moderator/dashboard.html:292
+#: app/templates/moderator/dashboard.html:326
 msgid "Conduct rules"
 msgstr "Gedragsregels"
 
@@ -2053,39 +2056,37 @@ msgstr "Content vrij beschikbaar voor iedereen."
 msgid "Skip to the content"
 msgstr "Naar de inhoud"
 
-#: app/templates/base.html:41 app/templates/index.html:199
-#: app/templates/index.html:255 app/templates/issues/_facts_big.html:31
-#: app/templates/login.html:21
+#: app/templates/base.html:47 app/templates/base.html:88
+#: app/templates/index.html:199 app/templates/index.html:255
+#: app/templates/issues/_facts_big.html:31 app/templates/login.html:21
 msgid "Close"
 msgstr "Sluiten"
 
-#: app/templates/base.html:51
+#: app/templates/base.html:55
 msgid "Confirm your email address (check your inbox)."
 msgstr "Bevestig je e-mailadres (check je inbox)."
 
-#: app/templates/base.html:54
+#: app/templates/base.html:58
 msgid "Resend"
 msgstr "Stuur opnieuw"
 
-#: app/templates/base.html:62
+#: app/templates/base.html:69
 msgid "You are suspended until"
 msgstr "Je bent geschorst tot"
 
-#: app/templates/base.html:63
+#: app/templates/base.html:70
 msgid "You can read, but not contribute or vote."
 msgstr "Je kunt lezen, maar niet bijdragen of stemmen."
 
-#: app/templates/base.html:72
-msgid "Congratulations! Based on your quality contributions you now have the status"
-msgstr "Gefeliciteerd! Op basis van je kwaliteitsbijdragen heb je nu de status"
+#. message at the top after a promotion; followed by the name of the status
+#. (Voter, Moderator...) and a period. No exclamation mark (house style).
+#: app/templates/base.html:82
+msgid "Congratulations. Based on your quality contributions you now have the status"
+msgstr "Gefeliciteerd. Op basis van je kwaliteitsbijdragen heb je nu de status"
 
-#: app/templates/base.html:73
+#: app/templates/base.html:83
 msgid ", with the right to vote"
 msgstr ", met stemrecht"
-
-#: app/templates/base.html:78
-msgid "Dismiss"
-msgstr "Sluiten"
 
 #: app/templates/faq.html:7 app/templates/faq.html:14
 msgid "FAQ"
@@ -2202,8 +2203,8 @@ msgid "Are you enthusiastic or critical? Think along with us."
 msgstr "Ben je enthousiast of juist kritisch? Denk met ons mee."
 
 #: app/templates/index.html:174
-msgid "This site was designed and built with the help of AI. Do you have feedback about the site itself? I'd love to hear it! Substantive reactions to the idea are welcome in the forum. Thanks in advance."
-msgstr "Deze site is ontworpen en gebouwd met behulp van AI. Heb je feedback over de site zelf? Ik hoor het graag! Inhoudelijke reacties op het idee zijn welkom in het forum. Alvast bedankt."
+msgid "This site was designed and built with the help of AI. Do you have feedback about the site itself? I'd love to hear it. Substantive reactions to the idea are welcome in the forum. Thanks in advance."
+msgstr "Deze site is ontworpen en gebouwd met behulp van AI. Heb je feedback over de site zelf? Ik hoor het graag. Inhoudelijke reacties op het idee zijn welkom in het forum. Alvast bedankt."
 
 #: app/templates/index.html:179 app/templates/index.html:257
 #: app/templates/index.html:298
@@ -3271,7 +3272,7 @@ msgstr "Wekelijks"
 #: app/templates/admin/proposal_limits.html:29
 #: app/templates/admin/proposal_limits.html:44
 #: app/templates/admin/thresholds.html:32 app/templates/events/form.html:257
-#: app/templates/forum/_facts.html:62 app/templates/forum/_post.html:237
+#: app/templates/forum/_facts.html:62 app/templates/forum/_post.html:239
 #: app/templates/issues/_fact_card.html:114
 #: app/templates/issues/_ip_vote.html:84
 #: app/templates/issues/_lifecycle.html:56
@@ -3712,7 +3713,7 @@ msgstr "Verwijder mijn account"
 #: app/templates/events/form.html:254 app/templates/events/index.html:77
 #: app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:52 app/templates/events/stop.html:19
-#: app/templates/forum/_post.html:231 app/templates/forum/_post.html:259
+#: app/templates/forum/_post.html:233 app/templates/forum/_post.html:263
 #: app/templates/forum/edit_thread.html:50
 #: app/templates/forum/new_thread.html:124
 #: app/templates/issues/_facts_big.html:41
@@ -3956,7 +3957,7 @@ msgstr "Actieve gesprekken"
 
 #: app/templates/admin/dashboard.html:45 app/templates/forum/closed.html:2
 #: app/templates/forum/closed.html:12 app/templates/forum/index.html:29
-#: app/templates/moderator/dashboard.html:488
+#: app/templates/moderator/dashboard.html:490
 msgid "Closed conversations"
 msgstr "Gesloten gesprekken"
 
@@ -4224,7 +4225,7 @@ msgid "Event code"
 msgstr "Eventcode"
 
 #: app/templates/events/_code_form.html:13 app/templates/events/index.html:59
-#: app/templates/moderator/dashboard.html:459
+#: app/templates/moderator/dashboard.html:461
 msgid "Go to the event"
 msgstr "Naar het event"
 
@@ -4399,7 +4400,7 @@ msgstr "Nieuw event"
 #: app/templates/events/manage.html:308 app/templates/events/new_link.html:13
 #: app/templates/events/next_phase.html:20 app/templates/events/page.html:52
 #: app/templates/moderator/beheer.html:2 app/templates/moderator/beheer.html:26
-#: app/templates/moderator/dashboard.html:426
+#: app/templates/moderator/dashboard.html:428
 msgid "Manage"
 msgstr "Beheer"
 
@@ -4411,7 +4412,7 @@ msgstr "Geef het event een naam van hoogstens 200 tekens."
 #: app/templates/events/form.html:63 app/templates/events/manage.html:262
 #: app/templates/issues/_ip_fields.html:16 app/templates/issues/new.html:156
 #: app/templates/issues/proposal.html:266
-#: app/templates/moderator/dashboard.html:178
+#: app/templates/moderator/dashboard.html:180
 msgid "Explanation"
 msgstr "Toelichting"
 
@@ -4814,15 +4815,15 @@ msgstr "Meldingen"
 
 #: app/templates/events/manage.html:164
 #: app/templates/moderator/dashboard.html:32
-#: app/templates/moderator/dashboard.html:278
+#: app/templates/moderator/dashboard.html:280
 #: app/templates/moderator/melding_beoordelen.html:88
 msgid "anonymous"
 msgstr "anonieme deelnemer"
 
 #: app/templates/events/manage.html:166 app/templates/events/manage.html:215
-#: app/templates/moderator/dashboard.html:279
-#: app/templates/moderator/dashboard.html:290
-#: app/templates/moderator/dashboard.html:324
+#: app/templates/moderator/dashboard.html:281
+#: app/templates/moderator/dashboard.html:292
+#: app/templates/moderator/dashboard.html:326
 msgid "AI:"
 msgstr "AI:"
 
@@ -4860,7 +4861,7 @@ msgstr "Vraagstuk verwijderen"
 #: app/templates/events/manage.html:235
 #: app/templates/forum/_conduct_notice.html:31
 #: app/templates/forum/achtergrond.html:40
-#: app/templates/moderator/dashboard.html:228
+#: app/templates/moderator/dashboard.html:230
 #: app/templates/moderator/melding_beoordelen.html:113
 msgid "Automatically by the AI"
 msgstr "Automatisch door de AI"
@@ -4868,52 +4869,52 @@ msgstr "Automatisch door de AI"
 #: app/templates/events/manage.html:235
 #: app/templates/forum/_conduct_notice.html:31
 #: app/templates/forum/achtergrond.html:40
-#: app/templates/moderator/dashboard.html:228
+#: app/templates/moderator/dashboard.html:230
 msgid "By a moderator"
 msgstr "Door een moderator"
 
 #: app/templates/events/manage.html:235
-#: app/templates/moderator/dashboard.html:229
+#: app/templates/moderator/dashboard.html:231
 msgid "Objection:"
 msgstr "Bezwaar:"
 
 #: app/templates/events/manage.html:245
 #: app/templates/forum/_conduct_mod.html:22
-#: app/templates/moderator/dashboard.html:252
+#: app/templates/moderator/dashboard.html:254
 msgid "Restore to the conversation"
 msgstr "Terugplaatsen in het gesprek"
 
 #: app/templates/events/manage.html:246
-#: app/templates/moderator/dashboard.html:251
+#: app/templates/moderator/dashboard.html:253
 msgid "Keep the decision"
 msgstr "Besluit handhaven"
 
 #: app/templates/events/manage.html:257
 #: app/templates/forum/_fact_signals.html:24
-#: app/templates/moderator/dashboard.html:168
+#: app/templates/moderator/dashboard.html:170
 msgid "No source"
 msgstr "Geen bron"
 
 #: app/templates/events/manage.html:257
 #: app/templates/forum/_fact_signals.html:24
-#: app/templates/moderator/dashboard.html:168
+#: app/templates/moderator/dashboard.html:170
 msgid "Not correct"
 msgstr "Klopt niet"
 
 #: app/templates/events/manage.html:257
 #: app/templates/forum/_fact_signals.html:24
-#: app/templates/moderator/dashboard.html:168
+#: app/templates/moderator/dashboard.html:170
 msgid "Not relevant"
 msgstr "Niet relevant"
 
 #: app/templates/events/manage.html:257
 #: app/templates/forum/_fact_signals.html:24
-#: app/templates/moderator/dashboard.html:168
+#: app/templates/moderator/dashboard.html:170
 msgid "Misleading"
 msgstr "Misleidend"
 
 #: app/templates/events/manage.html:262 app/templates/issues/proposal.html:192
-#: app/templates/moderator/dashboard.html:178
+#: app/templates/moderator/dashboard.html:180
 #: app/templates/moderator/gebruiker.html:93
 msgid "by"
 msgstr "door"
@@ -4926,12 +4927,12 @@ msgstr "door"
 #: app/templates/issues/_fact_card.html:55
 #: app/templates/issues/_fact_card.html:90 app/templates/issues/chart.html:63
 #: app/templates/issues/chart.html:65
-#: app/templates/moderator/dashboard.html:192
+#: app/templates/moderator/dashboard.html:194
 msgid "Source"
 msgstr "Bron"
 
 #: app/templates/events/manage.html:279
-#: app/templates/moderator/dashboard.html:200
+#: app/templates/moderator/dashboard.html:202
 msgid "Mark as handled"
 msgstr "Afgehandeld"
 
@@ -4993,7 +4994,7 @@ msgstr "Bij jou:"
 
 #. for screen readers, after the button Manage on the event page.
 #: app/templates/events/page.html:55 app/templates/moderator/beheer.html:32
-#: app/templates/moderator/dashboard.html:419
+#: app/templates/moderator/dashboard.html:421
 #, python-format
 msgid "%(num)d open report"
 msgid_plural "%(num)d open reports"
@@ -5017,7 +5018,7 @@ msgstr "Nieuw vraagstuk"
 
 #: app/templates/forum/_conduct_mod.html:18
 #: app/templates/forum/_conduct_mod.html:58
-#: app/templates/moderator/dashboard.html:247
+#: app/templates/moderator/dashboard.html:249
 #: app/templates/moderator/melding_beoordelen.html:159
 msgid "Note (optional)"
 msgstr "Toelichting (optioneel)"
@@ -5255,31 +5256,34 @@ msgid_plural "Continue this conversation (%(count)s replies)"
 msgstr[0] "Verder in dit gesprek (%(count)s reactie)"
 msgstr[1] "Verder in dit gesprek (%(count)s reacties)"
 
-#: app/templates/forum/_discussion.html:62 app/templates/forum/_post.html:179
-msgid "Reply"
-msgstr "Reageer"
+#. visible label above the field for a new contribution in the discussion (two
+#. words).
+#. visible label above the field when you edit your own contribution (two
+#: app/templates/forum/_discussion.html:59 app/templates/forum/_post.html:227
+msgid "Your contribution"
+msgstr "Je bijdrage"
 
-#: app/templates/forum/_discussion.html:63
+#: app/templates/forum/_discussion.html:65
 msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
 msgstr "Schrijf je reactie. Wees concreet (een gedachte, een vraag, een tegenwerping)."
 
-#: app/templates/forum/_discussion.html:68 app/templates/forum/_post.html:262
+#: app/templates/forum/_discussion.html:70 app/templates/forum/_post.html:266
 #: app/templates/issues/proposal.html:290
 msgid "Post"
 msgstr "Posten"
 
-#: app/templates/forum/_discussion.html:76 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
 #: app/templates/issues/index.html:30
 msgid "You are suspended and cannot contribute right now"
 msgstr "Je bent geschorst en kunt nu niet bijdragen"
 
-#: app/templates/forum/_discussion.html:76 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:24 app/templates/issues/index.html:33
 msgid "Accept the conduct rules to join in"
 msgstr "Accepteer de gedragsregels om mee te doen"
 
-#: app/templates/forum/_discussion.html:82 app/templates/forum/index.html:74
+#: app/templates/forum/_discussion.html:84 app/templates/forum/index.html:74
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to join the conversation."
 msgstr "<a href=\"%(url)s\">Log in</a> om mee te doen aan het gesprek."
@@ -5456,6 +5460,10 @@ msgstr "Eens of oneens"
 msgid "Delete conversation"
 msgstr "Gesprek verwijderen"
 
+#: app/templates/forum/_post.html:179
+msgid "Reply"
+msgstr "Reageer"
+
 #: app/templates/forum/_post.html:195
 msgid "Don't always translate"
 msgstr "Vertaal niet altijd"
@@ -5489,9 +5497,10 @@ msgstr "Beschrijf kort wat er mis is."
 msgid "Send report"
 msgstr "Melding versturen"
 
-#: app/templates/forum/_post.html:254
-msgid "Write your reply…"
-msgstr "Schrijf je reactie…"
+#. visible label above the field for a reply to a contribution (two words).
+#: app/templates/forum/_post.html:253
+msgid "Your reply"
+msgstr "Je reactie"
 
 #: app/templates/forum/_post_hidden.html:7
 #: app/templates/moderator/gebruiker.html:28
@@ -5828,12 +5837,12 @@ msgid "Restored by a moderator"
 msgstr "Teruggeplaatst door een moderator"
 
 #: app/templates/forum/achtergrond.html:46
-#: app/templates/moderator/dashboard.html:228
+#: app/templates/moderator/dashboard.html:230
 msgid "Why it was moved"
 msgstr "Waarom verplaatst"
 
 #: app/templates/forum/achtergrond.html:51
-#: app/templates/moderator/dashboard.html:175
+#: app/templates/moderator/dashboard.html:177
 msgid "View in context"
 msgstr "In context bekijken"
 
@@ -5861,13 +5870,13 @@ msgid "last"
 msgstr "laatst"
 
 #: app/templates/forum/closed.html:46 app/templates/issues/_beheer.html:44
-#: app/templates/moderator/dashboard.html:473
-#: app/templates/moderator/dashboard.html:504
+#: app/templates/moderator/dashboard.html:475
+#: app/templates/moderator/dashboard.html:506
 msgid "Reopen"
 msgstr "Heropenen"
 
 #: app/templates/forum/closed.html:54
-#: app/templates/moderator/dashboard.html:510
+#: app/templates/moderator/dashboard.html:512
 msgid "No closed conversations."
 msgstr "Geen gesloten gesprekken."
 
@@ -6165,7 +6174,7 @@ msgid "Next phase: %(phase)s."
 msgstr "Volgende fase: %(phase)s."
 
 #: app/templates/issues/_beheer.html:30
-#: app/templates/moderator/dashboard.html:465
+#: app/templates/moderator/dashboard.html:467
 msgid "To the next phase"
 msgstr "Naar de volgende fase"
 
@@ -6174,7 +6183,7 @@ msgid "Reopening takes the issue back to the facts phase with a new schedule. Pr
 msgstr "Opnieuw openstellen zet het vraagstuk terug naar de feitenfase, met een nieuwe planning. Voorstellen, steun en stemmen blijven bewaard, en de uitslagen liggen niet meer vast."
 
 #: app/templates/issues/_beheer.html:40
-#: app/templates/moderator/dashboard.html:472
+#: app/templates/moderator/dashboard.html:474
 msgid "Yes, reopen this issue for discussion"
 msgstr "Ja, stel dit vraagstuk opnieuw open voor discussie"
 
@@ -6403,7 +6412,7 @@ msgstr "Filter op richting"
 
 #: app/templates/issues/_facts_big.html:58
 #: app/templates/issues/_proposals_big.html:29
-#: app/templates/moderator/dashboard.html:93
+#: app/templates/moderator/dashboard.html:95
 msgid "Sort"
 msgstr "Sorteren"
 
@@ -6663,7 +6672,7 @@ msgstr "Deze update verwijderen?"
 
 #. heading above the list of issues in "Have your say".
 #: app/templates/issues/_overview_events.html:16
-#: app/templates/moderator/dashboard.html:432
+#: app/templates/moderator/dashboard.html:434
 msgid "All issues"
 msgstr "Alle vraagstukken"
 
@@ -7433,7 +7442,7 @@ msgstr "De knop wordt pas actief als de titel exact klopt."
 
 #: app/templates/moderator/_rows.html:35
 #: app/templates/moderator/dashboard.html:41
-#: app/templates/moderator/dashboard.html:282
+#: app/templates/moderator/dashboard.html:284
 msgid "Review"
 msgstr "Beoordelen"
 
@@ -7763,193 +7772,197 @@ msgstr "Moderatiestromen"
 msgid "reports, by participants"
 msgstr "meldingen, door deelnemers"
 
+#. visible label of the search field in /moderator (one word).
 #: app/templates/moderator/dashboard.html:90
-#: app/templates/moderator/dashboard.html:91
+msgid "Search"
+msgstr "Zoeken"
+
+#: app/templates/moderator/dashboard.html:93
 msgid "Search by issue"
 msgstr "Zoek op vraagstuk"
 
-#: app/templates/moderator/dashboard.html:95
+#: app/templates/moderator/dashboard.html:97
 msgid "Longest waiting"
 msgstr "Langst wachtend"
 
-#: app/templates/moderator/dashboard.html:95
+#: app/templates/moderator/dashboard.html:97
 msgid "Newest first"
 msgstr "Nieuwste eerst"
 
-#: app/templates/moderator/dashboard.html:95
+#: app/templates/moderator/dashboard.html:97
 msgid "Most reports"
 msgstr "Meeste meldingen"
 
-#: app/templates/moderator/dashboard.html:95
+#: app/templates/moderator/dashboard.html:97
 msgid "By issue"
 msgstr "Per vraagstuk"
 
-#: app/templates/moderator/dashboard.html:100
+#: app/templates/moderator/dashboard.html:102
 msgid "Apply"
 msgstr "Toepassen"
 
-#: app/templates/moderator/dashboard.html:101
+#: app/templates/moderator/dashboard.html:103
 msgid "Clear search"
 msgstr "Wis zoekopdracht"
 
-#: app/templates/moderator/dashboard.html:107
+#: app/templates/moderator/dashboard.html:109
 #, python-format
 msgid "No issue containing \"%(zoek)s\" in this stream."
 msgstr "Geen vraagstuk gevonden dat \"%(zoek)s\" bevat in deze stroom."
 
-#: app/templates/moderator/dashboard.html:111
+#: app/templates/moderator/dashboard.html:113
 msgid "Reports, by participants"
 msgstr "Meldingen, door deelnemers"
 
-#: app/templates/moderator/dashboard.html:118
-#: app/templates/moderator/dashboard.html:160
+#: app/templates/moderator/dashboard.html:120
+#: app/templates/moderator/dashboard.html:162
 msgid "No open reports."
 msgstr "Geen open meldingen."
 
-#: app/templates/moderator/dashboard.html:123
+#: app/templates/moderator/dashboard.html:125
 msgid "Reports: not quality"
 msgstr "Meldingen: geen kwaliteit"
 
-#: app/templates/moderator/dashboard.html:131
+#: app/templates/moderator/dashboard.html:133
 msgid "Reported by"
 msgstr "Gemeld door"
 
-#: app/templates/moderator/dashboard.html:133
-#: app/templates/moderator/dashboard.html:184
-#: app/templates/moderator/dashboard.html:232
-#: app/templates/moderator/dashboard.html:292
-#: app/templates/moderator/dashboard.html:326
+#: app/templates/moderator/dashboard.html:135
+#: app/templates/moderator/dashboard.html:186
+#: app/templates/moderator/dashboard.html:234
+#: app/templates/moderator/dashboard.html:294
+#: app/templates/moderator/dashboard.html:328
 msgid "Your own contribution: another moderator decides."
 msgstr "Je eigen bijdrage: een andere moderator beslist."
 
-#: app/templates/moderator/dashboard.html:144
+#: app/templates/moderator/dashboard.html:146
 msgid "Note (optional, for moderators only)"
 msgstr "Toelichting (optioneel, alleen voor moderators)"
 
-#: app/templates/moderator/dashboard.html:148
+#: app/templates/moderator/dashboard.html:150
 msgid "Keep"
 msgstr "Handhaven"
 
-#: app/templates/moderator/dashboard.html:149
+#: app/templates/moderator/dashboard.html:151
 msgid "Withdraw"
 msgstr "Intrekken"
 
-#: app/templates/moderator/dashboard.html:165
+#: app/templates/moderator/dashboard.html:167
 msgid "Disputed facts"
 msgstr "Betwiste feiten"
 
-#: app/templates/moderator/dashboard.html:166
+#: app/templates/moderator/dashboard.html:168
 msgid "The fact stays visible. Check it, act with the conduct rules if needed, and mark the objection as handled."
 msgstr "Het feit blijft zichtbaar. Controleer het, grijp zo nodig in via de gedragsregels, en markeer het bezwaar als afgehandeld."
 
-#: app/templates/moderator/dashboard.html:211
+#: app/templates/moderator/dashboard.html:213
 msgid "No disputed facts."
 msgstr "Geen betwiste feiten."
 
-#: app/templates/moderator/dashboard.html:218
+#: app/templates/moderator/dashboard.html:220
 msgid "Conduct rules: open objections"
 msgstr "Gedragsregels: openstaande bezwaren"
 
-#: app/templates/moderator/dashboard.html:219
+#: app/templates/moderator/dashboard.html:221
 msgid "A senior moderator or the admin decides, not the moderator who took the decision."
 msgstr "Een senior moderator of de admin beslist, niet de moderator die het besluit nam."
 
-#: app/templates/moderator/dashboard.html:233
+#: app/templates/moderator/dashboard.html:235
 msgid "You took this decision: another senior moderator decides."
 msgstr "Jij nam dit besluit: een andere senior moderator beslist."
 
-#: app/templates/moderator/dashboard.html:234
+#: app/templates/moderator/dashboard.html:236
 msgid "A senior moderator or the admin decides."
 msgstr "Een senior moderator of de admin beslist."
 
-#: app/templates/moderator/dashboard.html:263
+#: app/templates/moderator/dashboard.html:265
 msgid "No open objections."
 msgstr "Geen openstaande bezwaren."
 
-#: app/templates/moderator/dashboard.html:270
+#: app/templates/moderator/dashboard.html:272
 msgid "Conduct rules: doubtful cases"
 msgstr "Gedragsregels: twijfelgevallen"
 
-#: app/templates/moderator/dashboard.html:311
+#: app/templates/moderator/dashboard.html:313
 msgid "No doubtful cases."
 msgstr "Geen twijfelgevallen."
 
-#: app/templates/moderator/dashboard.html:316
+#: app/templates/moderator/dashboard.html:318
 msgid "Conduct rules: removed by the AI"
 msgstr "Gedragsregels: door de AI verwijderd"
 
-#: app/templates/moderator/dashboard.html:345
+#: app/templates/moderator/dashboard.html:347
 msgid "No posts removed by the AI."
 msgstr "Niets door de AI verwijderd."
 
-#: app/templates/moderator/dashboard.html:352
+#: app/templates/moderator/dashboard.html:354
 msgid "Without judgement"
 msgstr "Zonder oordeel"
 
-#: app/templates/moderator/dashboard.html:353
+#: app/templates/moderator/dashboard.html:355
 msgid "Recent contributions without a judgement (yet), for example because the AI was unavailable. You can assess them manually."
 msgstr "Recente bijdragen zonder (of nog zonder) oordeel, bijvoorbeeld omdat de AI niet beschikbaar was. Je kunt ze handmatig beoordelen."
 
-#: app/templates/moderator/dashboard.html:360
+#: app/templates/moderator/dashboard.html:362
 msgid "No quality judgement"
 msgstr "Geen kwaliteitsoordeel"
 
-#: app/templates/moderator/dashboard.html:362
+#: app/templates/moderator/dashboard.html:364
 msgid "Your own contribution: another moderator assesses it."
 msgstr "Je eigen bijdrage: een andere moderator beoordeelt deze."
 
-#: app/templates/moderator/dashboard.html:382
+#: app/templates/moderator/dashboard.html:384
 msgid "No contributions without a judgement."
 msgstr "Geen bijdragen zonder oordeel."
 
-#: app/templates/moderator/dashboard.html:393
+#: app/templates/moderator/dashboard.html:395
 msgid "Longest wait"
 msgstr "Oudste wachttijd"
 
-#: app/templates/moderator/dashboard.html:397
+#: app/templates/moderator/dashboard.html:399
 msgid "Open issues"
 msgstr "Lopende vraagstukken"
 
 #. link in the moderator overview to the list of all events.
 #. title of the moderator page with all events.
-#: app/templates/moderator/dashboard.html:404
+#: app/templates/moderator/dashboard.html:406
 #: app/templates/moderator/events.html:3 app/templates/moderator/events.html:17
 msgid "All events"
 msgstr "Alle events"
 
-#: app/templates/moderator/dashboard.html:411
+#: app/templates/moderator/dashboard.html:413
 msgid "Manage issues"
 msgstr "Vraagstukken beheren"
 
-#: app/templates/moderator/dashboard.html:420
+#: app/templates/moderator/dashboard.html:422
 msgid "your issue"
 msgstr "jouw vraagstuk"
 
-#: app/templates/moderator/dashboard.html:421
+#: app/templates/moderator/dashboard.html:423
 msgid "archived"
 msgstr "in archief"
 
-#: app/templates/moderator/dashboard.html:429
+#: app/templates/moderator/dashboard.html:431
 msgid "No open issues to manage."
 msgstr "Geen lopende vraagstukken om te beheren."
 
-#: app/templates/moderator/dashboard.html:433
+#: app/templates/moderator/dashboard.html:435
 msgid "Set the rights"
 msgstr "Rechten instellen"
 
-#: app/templates/moderator/dashboard.html:436
+#: app/templates/moderator/dashboard.html:438
 msgid "Click <strong>Manage</strong> next to an issue to hide or delete proposals and to manage the issue. The issue label on a report leads to the same page."
 msgstr "Klik bij een vraagstuk op <strong>Beheer</strong> om voorstellen te verbergen of te verwijderen en het vraagstuk te beheren. De vraagstuk-label bij een melding leidt naar dezelfde pagina."
 
-#: app/templates/moderator/dashboard.html:445
+#: app/templates/moderator/dashboard.html:447
 msgid "Phase management"
 msgstr "Fasebeheer"
 
-#: app/templates/moderator/dashboard.html:445
+#: app/templates/moderator/dashboard.html:447
 msgid "ready"
 msgstr "klaar"
 
-#: app/templates/moderator/dashboard.html:479
+#: app/templates/moderator/dashboard.html:481
 msgid "No issues."
 msgstr "Geen vraagstukken."
 
@@ -8540,44 +8553,8 @@ msgstr "Wat is je geslacht?"
 msgid "What is the highest level of education you have completed or are following now?"
 msgstr "Wat is de hoogste opleiding die je hebt afgerond of nu volgt?"
 
-#. representativeness, a voluntary question ("Mijn land": the country where you
-#. live).
-#: app/templates/participants/_questions.html:43
-msgid "Which country do you live in?"
-msgstr "In welk land woon je?"
-
 #. representativeness, the empty choice of the country list.
 #: app/templates/participants/_questions.html:46
 msgid "Choose a country"
 msgstr "Kies een land"
-
-#~ msgid "Thanks, your report has been sent to a moderator."
-#~ msgstr "Bedankt, je melding is doorgegeven aan een moderator."
-
-#~ msgid "Password changed successfully."
-#~ msgstr "Wachtwoord succesvol gewijzigd."
-
-#~ msgid "Voluntary"
-#~ msgstr "Vrijwillig"
-
-#~ msgid "Update your password."
-#~ msgstr "Werk je wachtwoord bij."
-
-#~ msgid "Visibility"
-#~ msgstr "Zichtbaarheid"
-
-#~ msgid "This event is only visible to the participants of this event. You invite them with the link or the QR code."
-#~ msgstr "Dit event is alleen zichtbaar voor de deelnemers aan dit event. Je nodigt ze uit met de link of de QR-code."
-
-#~ msgid "Settings of %(name)s"
-#~ msgstr "Instellingen van %(name)s"
-
-#~ msgid "Only visible to you as organiser"
-#~ msgstr "Alleen zichtbaar voor jou als organisator"
-
-#~ msgid "Your report has been received. A moderator will look at it."
-#~ msgstr "Je melding is ontvangen. Een moderator kijkt ernaar."
-
-#~ msgid "Adjust the issue (optional)"
-#~ msgstr "Het vraagstuk aanpassen (optioneel)"
 

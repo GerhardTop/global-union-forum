@@ -274,6 +274,8 @@ def page(code):
         event_phase=events.current_phase(event), event_phases=event.phases,
         state_line=None if archived else events.state_line(event),
         after_end=None if archived else events.after_end_label(event),
+        # Step 1r2 (5, R5): "Take part" only while taking part is still possible (before the end of the last day).
+        join_open=not events.has_ended(event),
         logged_in=logged_in, city=events.city(event, lang),
         where=events.where(event), when=events.when_lines(event, lang, zone=False),
         local_days=events.local_days(event) if event.format in ('online', 'hybrid') else None,

@@ -54,12 +54,14 @@
 <form class="gu-composer" id="composer" method="POST" action="{{ url_for('forum.forum_thread', thread_id=thread.id) }}" enctype="multipart/form-data">
   {% if reply_form.meta.csrf %}{{ reply_form.csrf_token(id=False) }}{% endif %}
   {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
+  {#- Step 1r2 (6a, T1): a visible label above the field. #}
+  {# TRANSLATORS: visible label above the field for a new contribution in the discussion (two words). #}
+  <label class="gu-composer__label" for="composerBody">{{ _('Your contribution') }}</label>
   <textarea
     class="gu-composer__input"
     name="body"
     id="composerBody"
     rows="3"
-    aria-label="{{ _('Reply') }}"
     placeholder="{{ _('Write your reply. Be concrete (a thought, a question, a pushback).') }}"
   ></textarea>
   <div class="gu-composer__actions">

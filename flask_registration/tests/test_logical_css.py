@@ -138,7 +138,9 @@ def test_the_css_of_events_step_1h_is_logical():
                      # cockpit panel, Saved, the country combobox, the leaving flash.
                      '.gu-eventmanage__titlerow', '.gu-eventmanage__stack', '.gu-eventmanage__invitehead',
                      '.gu-eventmanage__invite', '.gu-cockpit__panel .gu-factreport-wrap[open]', '.gu-saved',
-                     '.gu-combo', '.gu-combo__list', '.gu-combo__opt', '.gu-flash.is-leaving'):
+                     '.gu-combo', '.gu-combo__list', '.gu-combo__opt', '.gu-flash.is-leaving',
+                     # Step 1r2: the X of the promotion, the centred actions, the visible labels.
+                     '.gu-flash__dismiss', '.gu-cockpit__actions', '.gu-mod-bin__searchlabel', '.gu-composer__label'):
         rules = re.findall(re.escape(selector) + r'[^{]*\{([^}]*)\}', text)
         assert rules, selector
         for rule in rules:

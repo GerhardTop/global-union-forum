@@ -223,7 +223,9 @@
   {# Inline edit form #}
   {% if can_edit %}
   <div class="gu-post__editform" id="edit-form-{{ post.id }}" hidden>
-    <textarea class="gu-composer__input" rows="4">{{ post.body or '' }}</textarea>
+    {# TRANSLATORS: visible label above the field when you edit your own contribution (two words). #}
+    <label class="gu-composer__label" for="edit-body-{{ post.id }}">{{ _('Your contribution') }}</label>
+    <textarea class="gu-composer__input" id="edit-body-{{ post.id }}" rows="4">{{ post.body or '' }}</textarea>
     <p class="gu-post__editerror" id="edit-error-{{ post.id }}" role="alert" hidden></p>
     <div class="gu-post__replyactions">
       <button type="button" class="gu-btn gu-btn--ghost gu-post__edit-cancel"
@@ -247,11 +249,13 @@
       {% if reply_form.meta.csrf %}{{ reply_form.csrf_token(id=False) }}{% endif %}
       {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
       <input type="hidden" name="parent_id" value="{{ post.id }}">
+      {# TRANSLATORS: visible label above the field for a reply to a contribution (two words). #}
+      <label class="gu-composer__label" for="reply-body-{{ post.id }}">{{ _('Your reply') }}</label>
       <textarea
         class="gu-composer__input"
         name="body"
+        id="reply-body-{{ post.id }}"
         rows="3"
-        placeholder="{{ _('Write your reply…') }}"
       ></textarea>
       <div class="gu-post__replyactions">
         <button type="button" class="gu-btn gu-btn--ghost gu-post__reply-cancel"

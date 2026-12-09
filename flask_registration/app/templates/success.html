@@ -5,7 +5,7 @@
 {% block content %}
 <div class="card card-success">
     <div class="success-icon">&#10003;</div>
-    <h1>{{ _('Welcome,') }} {{ name }}!</h1>
+    <h1>{{ _('Welcome,') }} {{ name }}.</h1>
     <p>{{ _('Your account has been created successfully. You can now log in.') }}</p>
     <div class="form-actions" style="display:flex;gap:.75rem;justify-content:center;">
         <a href="{{ url_for('auth.login') }}" class="btn btn-primary">{{ _('Log in') }}</a>

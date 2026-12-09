@@ -23,7 +23,13 @@
 
         <main class="main-content" id="inhoud" tabindex="-1">
             {% with messages = get_flashed_messages(with_categories=true) %}
-                {% if messages %}
+            {#- Step 1r2 (1): one form for every message at the top: a gu-alert in the column of gu-flashes,
+                closed with the same X. The promotion stays until you close it (a form, also without
+                JavaScript); confirming your email and a suspension stay while they are true, without X. #}
+            {% set promo = pending_promotion() if current_user.is_authenticated else None %}
+            {% set unverified = current_user.is_authenticated and not current_user.verified %}
+            {% set suspended = current_user.is_authenticated and current_user.is_suspended %}
+            {% if messages or promo or unverified or suspended %}
                 {# Step 1o3 (R1, docs/toegankelijkheid.md): a message is small at the top of the content, never a
                    window over the page. An error (role alert) stays until it is closed; any other message (role
                    status, polite) stays at least 6 seconds, pauses on hover and focus, and has a close button. #}
@@ -41,44 +47,52 @@
                       <button type="button" class="gu-flash__close" aria-label="{{ _('Close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                     </div>
                     {% endfor %}
+
+                    {% if unverified %}
+                    <div class="gu-alert gu-alert--warn gu-flash gu-verify-banner">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                      <div class="gu-flash__text">
+                        <p class="gu-flash__line">{{ _('Confirm your email address (check your inbox).') }}</p>
+                        <form class="gu-flash__form" method="POST" action="{{ url_for('auth.verify_resend') }}">
+                          {{ verify_resend_form.hidden_tag() }}
+                          <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Resend') }}</button>
+                        </form>
+                      </div>
+                    </div>
+                    {% endif %}
+
+                    {# User moderation: while suspended, a standing notice on every page. #}
+                    {% if suspended %}
+                    <div class="gu-alert gu-alert--warn gu-flash gu-suspended-banner" role="status">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+                      <p class="gu-flash__text">
+                        {{ _('You are suspended until') }} {% from 'events/_tz.html' import tz_after with context %}<strong>{{ (current_user.suspended_until|local).strftime('%d-%m-%Y %H:%M') }}</strong> {{ tz_after() }}.
+                        {{ _('You can read, but not contribute or vote.') }}
+                      </p>
+                    </div>
+                    {% endif %}
+
+                    {# Fase C2: a message once after a promotion to voter or higher; it stays until you close it
+                       (the X posts the form, so it also works without JavaScript). #}
+                    {% if promo %}
+                    <div class="gu-alert gu-alert--success gu-flash gu-promotion-banner" role="status">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+                      <p class="gu-flash__text">
+                        {# TRANSLATORS: message at the top after a promotion; followed by the name of the status (Voter, Moderator...) and a period. No exclamation mark (house style). #}
+                        {{ _('Congratulations. Based on your quality contributions you now have the status') }}
+                        <span class="gu-status-badge gu-status-badge--{{ promo.level }}">{{ status_labels[promo.level] }}</span>{% if promo.level == 'voter' %}{{ _(', with the right to vote') }}{% endif %}.
+                      </p>
+                      <form class="gu-flash__dismiss" method="POST" action="{{ url_for('profile.promotie_gezien') }}">
+                        {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+                        <input type="hidden" name="next" value="{{ request.full_path }}">
+                        <button type="submit" class="gu-flash__close" aria-label="{{ _('Close') }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                      </form>
+                    </div>
+                    {% endif %}
                 </div>
-                {% include '_flash_script.html' %}
-                {% endif %}
+                {% if messages %}{% include '_flash_script.html' %}{% endif %}
+            {% endif %}
             {% endwith %}
-
-            {% if current_user.is_authenticated and not current_user.verified %}
-            <div class="gu-verify-banner">
-              {{ _('Confirm your email address (check your inbox).') }}
-              <form method="POST" action="{{ url_for('auth.verify_resend') }}" style="display:inline;margin:0;">
-                {{ verify_resend_form.hidden_tag() }}
-                <button type="submit" style="background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;color:inherit;font:inherit;">{{ _('Resend') }}</button>
-              </form>
-            </div>
-            {% endif %}
-
-            {# User moderation: while suspended, a standing notice on every page. #}
-            {% if current_user.is_authenticated and current_user.is_suspended %}
-            <div class="gu-suspended-banner" role="status">
-              {{ _('You are suspended until') }} {% from 'events/_tz.html' import tz_after with context %}<strong>{{ (current_user.suspended_until|local).strftime('%d-%m-%Y %H:%M') }}</strong> {{ tz_after() }}.
-              {{ _('You can read, but not contribute or vote.') }}
-            </div>
-            {% endif %}
-
-            {# Fase C2: eenmalige melding bij een promotie naar stemmer of hoger. #}
-            {% set promo = pending_promotion() if current_user.is_authenticated else None %}
-            {% if promo %}
-            <div class="gu-promotion-banner" role="status">
-              <span>
-                {{ _('Congratulations! Based on your quality contributions you now have the status') }}
-                <span class="gu-status-badge gu-status-badge--{{ promo.level }}">{{ status_labels[promo.level] }}</span>{% if promo.level == 'voter' %}{{ _(', with the right to vote') }}{% endif %}.
-              </span>
-              <form method="POST" action="{{ url_for('profile.promotie_gezien') }}" style="margin:0;">
-                {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-                <input type="hidden" name="next" value="{{ request.full_path }}">
-                <button type="submit" class="gu-post__action gu-post__action--ghost">{{ _('Dismiss') }}</button>
-              </form>
-            </div>
-            {% endif %}
 
             {% block content_outer %}<div class="gu-container">{% block content %}{% endblock %}</div>{% endblock %}
         </main>

@@ -85,11 +85,13 @@
             <form method="GET" action="{{ url_for('admin.moderator_dashboard') }}#bak" class="gu-mod-bin__tools" role="search" data-bin-tools>
               <input type="hidden" name="stroom" value="{{ stroom }}">
               {% if show_all %}<input type="hidden" name="alle" value="1">{% endif %}
-              <label class="gu-mod-bin__search">
+              {#- Step 1r2 (6a, T1): a visible label next to the search field. #}
+              {# TRANSLATORS: visible label of the search field in /moderator (one word). #}
+              <label class="gu-mod-bin__searchlabel" for="modSearch">{{ _('Search') }}</label>
+              <span class="gu-mod-bin__search">
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-                <span class="gu-sr-only">{{ _('Search by issue') }}</span>
-                <input type="search" name="zoek" value="{{ zoek }}" maxlength="100" placeholder="{{ _('Search by issue') }}">
-              </label>
+                <input type="search" id="modSearch" name="zoek" value="{{ zoek }}" maxlength="100" placeholder="{{ _('Search by issue') }}">
+              </span>
               <label><span class="gu-sr-only">{{ _('Sort') }}</span>
                 <select name="sorteer" class="gu-mod-bin__sel" data-autosubmit>
                   {% for key, label in (('wachtend', _('Longest waiting')), ('nieuwste', _('Newest first')), ('meldingen', _('Most reports')), ('vraagstuk', _('By issue'))) %}

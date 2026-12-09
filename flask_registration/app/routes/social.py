@@ -105,7 +105,7 @@ def uitnodiging():
     # Zelfde patroon als /feedback en /aanmelden.
     if request.form.get('website', '').strip():
         flash(
-            gettext('Invitation sent!'),
+            gettext('Invitation sent.'),
             "success"
         )
         return redirect(url_for("main.index"))
@@ -134,7 +134,7 @@ def uitnodiging():
     ok = send_email(invite_email, subject, with_home_footer(html, lang))
     if ok:
         flash(
-            gettext('Invitation sent!'),
+            gettext('Invitation sent.'),
             "success"
         )
     else:
@@ -167,7 +167,7 @@ def feedback():
     # geen foutmelding — zodat bots niet leren dat ze gefilterd worden.
     if request.form.get('website', '').strip():
         flash(
-            gettext('Thanks for your feedback!'),
+            gettext('Thanks for your feedback.'),
             "success"
         )
         return redirect(url_for("main.index"))
@@ -194,7 +194,7 @@ def feedback():
     ok = send_email("feedback@globalunionforum.org", subject, with_home_footer(html))
     if ok:
         flash(
-            gettext('Thanks for your feedback!'),
+            gettext('Thanks for your feedback.'),
             "success"
         )
     else:

@@ -367,7 +367,7 @@ def kies_gebruikersnaam():
             _stash_form_state("kies_gebruikersnaam", {"username_taken": True}, {"username": username})
             return redirect(url_for('auth.kies_gebruikersnaam'), code=303)
         flash(
-            gettext('Username set!'),
+            gettext('Username set.'),
             'success'
         )
         return redirect(pop_return() or url_for('main.index'))
