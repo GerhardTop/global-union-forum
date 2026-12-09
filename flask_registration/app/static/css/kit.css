@@ -5402,3 +5402,16 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .gu-forum__topbar:has(> .gu-forum__indexhead) { align-items: flex-start; }
 /* A proposal: its head starts with the eyebrow "Proposal" (the statement is the h1, in the middle column). */
 .gu-pv__head > .gu-eyebrow { display: flex; }
+
+/* ── Step 1t (B, docs/design/andere-grafiek.html): Andere grafiek and Grafiek vragen ── */
+.gu-chartask__wrap > summary { list-style: none; cursor: pointer; }
+.gu-chartask__wrap > summary::-webkit-details-marker { display: none; }
+.gu-chartask__wrap[open] { flex-basis: 100%; }
+.gu-chartask__wrap[open] > summary { display: none; }
+.gu-chartask { display: flex; flex-direction: column; gap: 8px; margin-block-start: 14px; padding: 14px; border: 1px solid var(--gu-border); border-radius: 10px; background: var(--gu-bg); }
+.gu-chartask label { font-weight: 500; font-size: 0.9375rem; }
+.gu-chartask__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gu-chartask__left { margin-inline-start: auto; font-size: 0.8125rem; color: var(--gu-fg-3); }
+.gu-chartask__status { margin: 8px 0 0; font-size: 0.8125rem; color: var(--gu-fg-3); }
+.gu-chartask__ask { margin: 12px 0 0; }
+.gu-chartpage__request { font-style: italic; }

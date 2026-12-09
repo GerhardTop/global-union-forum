@@ -86,8 +86,9 @@ def test_all_unsupported_gives_one_retry_that_publishes(app, db, make_user, made
                           f'{MIXES[0]}, {MIXES[1]}. Choose again, or choose none.')
     assert [c.slug for c in _charts(issue)] == [SIPRI]
     row = db.session.get(ChartSelectionRun, run_row.id)
-    assert row.prompt_text.count('[system]') == 3 and row.prompt_text.count('========') == 2
-    assert row.response_text.count('========') == 2
+    # Step 1t (C1): plus the relevance check of the published chart.
+    assert row.prompt_text.count('[system]') == 4 and row.prompt_text.count('========') == 3
+    assert row.response_text.count('========') == 3
     assert {r.slug for r in OwidRejectedSlug.query} == set(MIXES)
 
 

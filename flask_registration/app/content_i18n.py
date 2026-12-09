@@ -57,6 +57,8 @@ _SOURCE_ATTR = {
     'fact_charts': lambda chart: 'en',
     # ... and so do the definition and the unit of a snapshot.
     'chart_snapshots': lambda snapshot: 'en',
+    # Step 1t (B8): the question of a request for a chart, in the requester's language.
+    'chart_selection_runs': 'question_lang',
     # Events step 1b: the name and the note, in the language of the organiser.
     'events': 'lang',
     # Events step 1g: the explanation of a request to organise events.
@@ -534,11 +536,11 @@ def register_cleanup(*models):
 
 
 def _register_models():
-    from app.models import (ChartSnapshot, Event, FactChart, FactDispute, Issue, IssueFollowup, IssueProposal,
-                            IssueProposalVersion, Post, QualityAward, QualityObjection, Thread)
+    from app.models import (ChartSelectionRun, ChartSnapshot, Event, FactChart, FactDispute, Issue, IssueFollowup,
+                            IssueProposal, IssueProposalVersion, Post, QualityAward, QualityObjection, Thread)
     register_cleanup(Post, Thread, QualityAward, QualityObjection,
                      Issue, IssueProposal, IssueProposalVersion, IssueFollowup, FactDispute,
-                     FactChart, ChartSnapshot, Event)
+                     FactChart, ChartSnapshot, Event, ChartSelectionRun)
     event.listen(db.session, 'after_commit', clear_cache)
     event.listen(db.session, 'after_rollback', clear_cache)
 

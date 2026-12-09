@@ -172,7 +172,7 @@ def success():
 # The date of the last change in substance to the privacy statement. Update it
 # with every such change (CLAUDE.md, Vertalingen); the page shows it in the
 # reader's language.
-PRIVACY_UPDATED = date(2026, 12, 8)   # step 1q2: the organiser sees who reported (step 1q: when you last opened an issue)
+PRIVACY_UPDATED = date(2026, 12, 9)   # step 1t: the question with Other chart is visible with your username
 # Representativeness 1e: the date of the text about the voluntary questions,
 # which only shows with PARTICIPANT_PROFILE on. Then the page shows the later
 # of the two dates; with the switch off nothing changes.

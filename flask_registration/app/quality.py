@@ -630,6 +630,9 @@ def detach_user(user_id):
     facts.detach_user(user_id)
     from app import issue_proposals
     issue_proposals.detach_user(user_id)
+    from app.models import ChartSelectionRun   # step 1t: the requester of a chart, loose
+    ChartSelectionRun.query.filter_by(requested_by_id=user_id).update({ChartSelectionRun.requested_by_id: None},
+                                                                      synchronize_session=False)
     from app import issue_lifecycle
     issue_lifecycle.delete_follows(user_id=user_id)  # polijstronde P3: gevolgde vraagstukken
     from app import events

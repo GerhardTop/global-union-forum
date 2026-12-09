@@ -52,7 +52,7 @@ def test_module_level_labels_follow_the_language(app, fn, nl, en):
 def test_stored_values_stay_codes(app):
     assert set(status.STATUS_LABELS) == {'reader', 'contributor', 'voter', 'moderator', 'senior'}
     assert set(quality.CRITERIA_LABELS) == {'K1', 'K2', 'K3'}
-    assert notifications.CATEGORY_KEYS == ('reactie', 'voorstel', 'gevolgd', 'uitslag', 'feit', 'event', 'eventmelding', 'melding',
+    assert notifications.CATEGORY_KEYS == ('reactie', 'voorstel', 'gevolgd', 'uitslag', 'feit', 'event', 'eventmelding', 'grafiek', 'melding',
                                            'bezwaar', 'betwist')
     assert {section for _k, section, *_r in notifications.CATEGORIES} == {'deelname', 'moderatie'}
     with app.test_request_context('/'):

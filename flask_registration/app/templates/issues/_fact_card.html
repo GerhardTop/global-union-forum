@@ -31,6 +31,7 @@
 </div>
 <div class="gu-fact__main gu-chartcard">
   {{ mt(fact, 'fact_title', el='p', cls='gu-fact__title') }}
+  {% if (chart_pending or {}).get(fact.id) %}<p class="gu-chartask__status" role="status">{{ _('Another chart is being looked for') }}</p>{% endif %}
   <p class="gu-chartcard__sub">
     {%- if chart_card.average -%}
     {{ ngettext('%(start)s to %(end)s · %(num)d country and %(average)s', '%(start)s to %(end)s · %(num)d countries and %(average)s', chart_card.countries | length, start=chart_card.start, end=chart_card.end, average=chart_card.average) }}

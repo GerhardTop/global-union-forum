@@ -1,0 +1,29 @@
+{#
+  Partial: issues/_chart_ask.html (step 1t, B, docs/design/andere-grafiek.html).
+  Andere grafiek (on the chart page, with replaces = the chart fact) or
+  Grafiek vragen (under the facts column, replaces none): a button that opens
+  the form in the same place (details: without JavaScript it is there,
+  collapsed). Annuleren closes it (a link back without JavaScript).
+  Context: issue, replaces, summary (the button text), cancel_url,
+  chart_left, chart_errors, chart_data.
+#}
+{%- set mine = (chart_data.get('vervangt') or '') == ((replaces.id | string) if replaces else '') %}
+{%- set err = chart_errors.get('vraag') if mine else none %}
+{%- set field_id = 'chartAsk-' ~ (replaces.id if replaces else 'new') %}
+<details class="gu-chartask__wrap" id="grafiek-vragen{% if replaces %}-{{ replaces.id }}{% endif %}"{% if err %} open{% endif %} data-chartask>
+  <summary class="gu-btn gu-btn--sm gu-btn--ghost">{{ summary }}</summary>
+  <form method="POST" action="{{ url_for('issues.request_chart', issue_id=issue.id) }}" class="gu-chartask" novalidate>
+    {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+    {% if replaces %}<input type="hidden" name="vervangt" value="{{ replaces.id }}">{% endif %}
+    {# TRANSLATORS: label of the field to ask the AI for (another) chart, in your own words. #}
+    <label for="{{ field_id }}">{{ _('Which chart do you want?') }}</label>
+    <textarea id="{{ field_id }}" name="vraag" class="gu-composer__input" rows="3" maxlength="300"{% if err %} aria-invalid="true" aria-describedby="{{ field_id }}-err"{% endif %}>{{ chart_data.get('vraag', '') if mine else '' }}</textarea>
+    {% if err %}<p class="gu-join__formError" id="{{ field_id }}-err">{{ err }}</p>{% endif %}
+    <div class="gu-chartask__row">
+      <button type="submit" class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Search') }}</button>
+      <a href="{{ cancel_url }}" class="gu-btn gu-btn--ghost gu-btn--sm" data-chartask-cancel>{{ _('Cancel') }}</a>
+      {# TRANSLATORS: how many requests for a chart are left today for this issue (all requesters together). #}
+      <span class="gu-chartask__left">{{ ngettext('%(num)d more time today', '%(num)d more times today', chart_left) }}</span>
+    </div>
+  </form>
+</details>

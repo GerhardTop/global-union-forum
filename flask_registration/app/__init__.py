@@ -427,7 +427,14 @@ _POLISH_COLUMNS = {
     # Background figures step 1e: the name of the average as the source writes
     # it (English), translated with the fact (the table came in step 1b).
     # Step 3a: the chosen value per dimension of a Eurostat table (JSON).
-    'fact_charts': (('average_name', 'VARCHAR(200) NULL'), ('filters', 'TEXT NULL')),
+    'fact_charts': (('average_name', 'VARCHAR(200) NULL'), ('filters', 'TEXT NULL'),
+                    # Step 1t (B8): the round that chose the chart on request (Gekozen op verzoek van).
+                    ('request_run_id', 'INTEGER NULL')),
+    # Step 1t (B4, C1): a round on request (Andere grafiek, Grafiek vragen) with
+    # the question, who asked, the chart it replaces; the relevance check (JSON).
+    'chart_selection_runs': (('question', 'VARCHAR(300) NULL'), ('question_lang', 'VARCHAR(5) NULL'),
+                             ('requested_by_id', 'INTEGER NULL'), ('replaces_post_id', 'INTEGER NULL'),
+                             ('result_post_id', 'INTEGER NULL'), ('relevance', 'TEXT NULL')),
     # Background figures step 3c: the short labels of a Eurostat snapshot (JSON).
     'chart_snapshots': (('labels', 'TEXT NULL'),),
     # Background figures step 1g: a link laid by the AI (not "no person").

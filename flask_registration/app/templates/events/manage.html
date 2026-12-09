@@ -264,7 +264,8 @@
                                    request_url=url_for('forum.fact_dispute_translate', dispute_id=row.id),
                                    auto=auto_translate | default(false)) }}{% endif %}
             </div>
-            <div class="gu-mrow__side">{{ age_pill(row.created_at) }}</div>
+            {# TRANSLATORS: moderator, a chart that this many different participants disputed as not relevant (step 1t). #}
+            <div class="gu-mrow__side">{% if post.id in not_relevant %}<span class="gu-pill gu-pill--count">{{ ngettext('%(num)d participant: not relevant', '%(num)d participants: not relevant', not_relevant[post.id]) }}</span>{% endif %}{{ age_pill(row.created_at) }}</div>
             <details class="gu-mrow__more">
               {{ review_summary() }}
               <div class="gu-mrow__panel">

@@ -263,3 +263,26 @@
     show('bars');
   });
 })();
+
+/* Step 1t (B): Andere grafiek and Grafiek vragen (issues/_chart_ask.html).
+   Opening the details puts the focus in the field; Annuleren closes it
+   (without JavaScript it is a link back to the page). */
+(function () {
+  'use strict';
+  document.addEventListener('toggle', function (e) {
+    var wrap = e.target;
+    if (!wrap.matches || !wrap.matches('[data-chartask]') || !wrap.open) return;
+    var field = wrap.querySelector('textarea');
+    if (field) field.focus();
+  }, true);
+  document.addEventListener('click', function (e) {
+    var cancel = e.target.closest && e.target.closest('[data-chartask-cancel]');
+    if (!cancel) return;
+    var wrap = cancel.closest('[data-chartask]');
+    if (!wrap) return;
+    e.preventDefault();
+    wrap.open = false;
+    var summary = wrap.querySelector('summary');
+    if (summary) summary.focus();
+  });
+})();

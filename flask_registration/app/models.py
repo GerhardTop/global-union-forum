@@ -1725,6 +1725,10 @@ class FactChart(db.Model):
     average_name = db.Column(db.String(200), nullable=True)
     # Step 3a (Eurostat): JSON {dimension: chosen value}, the filters of the table; None for OWID.
     filters     = db.Column(db.Text, nullable=True)
+    # Step 1t (B8): the round (ChartSelectionRun) that chose this chart on
+    # request; None for a chart the AI chose by itself. No foreign key: the
+    # rounds of an issue go before its charts when it is purged.
+    request_run_id = db.Column(db.Integer, nullable=True)
     year_from   = db.Column(db.Integer, nullable=False)
     year_to     = db.Column(db.Integer, nullable=False)
     created_at  = db.Column(db.DateTime, default=datetime.utcnow)
@@ -1811,7 +1815,7 @@ class ChartSelectionRun(db.Model):
     id            = db.Column(db.Integer, primary_key=True)
     issue_id      = db.Column(db.Integer, db.ForeignKey('issues.id'), nullable=False, index=True)
     proposal_id   = db.Column(db.Integer, db.ForeignKey('issue_proposals.id'), nullable=True)
-    trigger       = db.Column(db.String(10), nullable=False, default='issue')     # 'issue' or 'proposal'
+    trigger       = db.Column(db.String(10), nullable=False, default='issue')     # 'issue', 'proposal' or 'request'
     status        = db.Column(db.String(10), nullable=False, default='pending')   # CHART_RUN_STATUSES
     attempts      = db.Column(db.Integer, nullable=False, default=0)
     model         = db.Column(db.String(60), nullable=True)
@@ -1820,6 +1824,19 @@ class ChartSelectionRun(db.Model):
     error         = db.Column(db.Text, nullable=True)
     created_at    = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     finished_at   = db.Column(db.DateTime, nullable=True)
+    # Step 1t (B4): a round on request (trigger 'request'): the question in the
+    # requester's own words (translated like a fact, content_i18n), its
+    # language, who asked, and with Andere grafiek the chart fact it replaces.
+    # result_post_id: the chart fact the round made (for the notification).
+    question         = db.Column(db.String(300), nullable=True)
+    question_lang    = db.Column(db.String(5), nullable=True)
+    requested_by_id  = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    replaces_post_id = db.Column(db.Integer, nullable=True)
+    result_post_id   = db.Column(db.Integer, nullable=True)
+    # Step 1t (C1): the relevance check per chosen chart, JSON [{key, score, why}].
+    relevance        = db.Column(db.Text, nullable=True)
+
+    requested_by = db.relationship('User', foreign_keys=[requested_by_id])
 
 
 CHART_RUN_STATUSES = ('pending', 'running', 'done', 'nothing', 'failed')

@@ -125,6 +125,14 @@
         <button type="button" class="gu-disclosure gu-showmore" data-more title="{{ _('Show more') }}" aria-label="{{ _('Show more') }}: {{ _('Facts and background') }}" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
         <noscript><a class="gu-cockpit__more" href="{{ url_for('issues.show', issue_id=issue.id, vergroot='feiten', _anchor='panel-facts') }}">{{ _('Show more') }}</a></noscript>
         {% endif %}
+        {#- Step 1t (B3, B5): Grafiek vragen under the list while there are fewer than MAX_CHARTS charts; the line while a round runs. -#}
+        {% if None in chart_pending %}
+        {# TRANSLATORS: status under the facts column while the AI looks for a chart someone asked for. #}
+        <p class="gu-chartask__status" role="status">{{ _('A chart is being looked for') }}</p>
+        {% elif chart_room %}
+        {# TRANSLATORS: button under the facts column: ask the AI for a chart in your own words. #}
+        <div class="gu-chartask__ask">{% with replaces=none, summary=_('Ask for a chart'), cancel_url=url_for('issues.show', issue_id=issue.id, _anchor='panel-facts') %}{% include 'issues/_chart_ask.html' %}{% endwith %}</div>
+        {% endif %}
         </div>
         {# Enlarged in the page: every fact, with filter and sort above FILTER_MIN. #}
         <div class="gu-cockpit__box gu-cockpit__bigbox">{% include 'issues/_facts_big.html' %}</div>

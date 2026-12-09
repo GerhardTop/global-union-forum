@@ -201,8 +201,9 @@ def test_a_eurostat_chart_with_a_dimension_choice_publishes(app, db, make_user, 
     assert snapshot.citation.startswith('Eurostat (tps00203), last update') and snapshot.license == 'CC BY 4.0'
     assert 'flags' in snapshot.values and snapshot.unit == 'Percentage of population in the labour force'
     row = db.session.get(ChartSelectionRun, run_row.id)
-    assert row.prompt_text.count('[system]') == 3 and row.prompt_text.count('========') == 2
-    assert row.response_text.count('========') == 2 and '"PC_ACT"' in row.response_text
+    # Step 1t (C1): plus the relevance check of the published chart.
+    assert row.prompt_text.count('[system]') == 4 and row.prompt_text.count('========') == 3
+    assert row.response_text.count('========') == 3 and '"PC_ACT"' in row.response_text
 
 
 @pytest.mark.parametrize('choice, problem', [

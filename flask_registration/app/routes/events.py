@@ -427,6 +427,10 @@ def manage(code):
     issue_list = event_manage.issues_of(event)
     moderates = event_manage.moderates(event, current_user)
     rows = event_manage.open_rows(event, current_user, issue_list) if moderates else []
+    # Step 1t (C3): a chart disputed as not relevant by NOT_RELEVANT_MIN participants on top, with the number.
+    from app import facts as facts_mod
+    not_relevant = facts_mod.not_relevant_counts(r.obj.fact_post_id for r in rows if r.kind == 'dispute')
+    rows.sort(key=lambda r: not (r.kind == 'dispute' and r.obj.fact_post_id in not_relevant))
     organiser = event_manage.is_organiser_now(event, current_user)
     manageable = (set(i.id for i in issue_list) if organiser
                   else issues.manageable_issue_ids(current_user, issue_list))
@@ -447,7 +451,7 @@ def manage(code):
     lang = i18n.current()
     invite = events.can_manage(event, current_user) and not archived
     return render_template(
-        'events/manage.html', event=event, rows=rows, issue_list=issue_list, moderates=moderates,
+        'events/manage.html', event=event, rows=rows, issue_list=issue_list, moderates=moderates, not_relevant=not_relevant,
         proposal_counts=event_manage.proposal_counts([i.id for i in issue_list]),
         wait_bucket=reports.wait_bucket, can_manage=lambda issue: False,
         auto_translate=_auto_translate(),

@@ -89,7 +89,16 @@
           </ul>
         </div>
         {% endif %}
-        {% if chosen %}<p class="gu-chartpage__meta">{{ _('Chosen by AI on %(date)s', date=chosen) }}</p>{% endif %}
+        {% if request_run is not none %}
+        {#- Step 1t (B8): a chart chosen on request, for everyone: who asked, when, and the question (translated like a fact). -#}
+        {% set asker = request_run.requested_by %}
+        {# TRANSLATORS: under "Why this chart": %(name)s is @username of who asked for the chart, %(date)s the date. #}
+        <p class="gu-chartpage__meta">{{ _('Chosen at the request of %(name)s on %(date)s', name='@' ~ (asker.username if asker is not none else '?'), date=requested_on) }}</p>
+        {% if request_run.question %}
+        {# TRANSLATORS: under "Why this chart", before the question the participant asked (shown in quotation marks). #}
+        <div class="gu-chartpage__meta gu-chartpage__request">{{ _('Asked:') }} {{ mt(request_run, 'question', el='q') }}</div>
+        {% endif %}
+        {% elif chosen %}<p class="gu-chartpage__meta">{{ _('Chosen by AI on %(date)s', date=chosen) }}</p>{% endif %}
       </section>
 
       <div class="gu-chartpage__actions">
@@ -114,7 +123,16 @@
             <button type="submit" class="gu-fact__action gu-fact__action--danger"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg>{{ _('Delete') }}</button>
           </form>
           {% endif %}
+          {#- Step 1t (B2): Andere grafiek; while a round runs for this chart, the line instead. -#}
+          {% if chart_pending.get(fact.id) %}
+          {% elif chart_ask %}
+          {% with replaces=fact, summary=_('Other chart'), cancel_url=request.path %}{% include 'issues/_chart_ask.html' %}{% endwith %}
+          {% endif %}
         </div>
+        {% if chart_pending.get(fact.id) %}
+        {# TRANSLATORS: status while the AI looks for a chart to replace this one; the long form right after asking. #}
+        <p class="gu-chartask__status" role="status">{% if asked_now %}{{ _('Another chart is being looked for. You will get a notification when it is ready.') }}{% else %}{{ _('Another chart is being looked for') }}{% endif %}</p>
+        {% endif %}
       </div>
     </aside>
   </div>

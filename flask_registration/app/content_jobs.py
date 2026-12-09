@@ -110,6 +110,12 @@ def _parts(obj):
         chart = obj.chart
         if chart is not None and chart.average_name:
             parts.append((chart, 'average_name'))
+        # Step 1t (B8): the question of a request goes with the chart it made.
+        if chart is not None and chart.request_run_id is not None:
+            from app.models import ChartSelectionRun
+            run_row = db.session.get(ChartSelectionRun, chart.request_run_id)
+            if run_row is not None and run_row.question:
+                parts.append((run_row, 'question'))
         snapshot = chart.current_snapshot if chart is not None else None
         if snapshot is not None:   # the definition and unit as the source gives them (English)
             parts += [(snapshot, 'definition'), (snapshot, 'unit')]

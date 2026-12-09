@@ -223,6 +223,9 @@ def moderator_dashboard():
         open_reports, lambda r: r.award.post, lambda r: r.created_at)
     fact_disputes, section_total['betwist'] = arrange(
         fact_disputes, lambda fd: fd[0].fact, lambda fd: fd[0].created_at)
+    # Step 1t (C3): a chart disputed as not relevant by NOT_RELEVANT_MIN participants on top, with the number.
+    not_relevant = facts.not_relevant_counts(fd[0].fact_post_id for fd in fact_disputes)
+    fact_disputes = sorted(fact_disputes, key=lambda fd: fd[0].fact_post_id not in not_relevant)
     open_conduct_objections, section_total['bezwaren'] = arrange(
         open_conduct_objections, lambda o: o.case.post, lambda o: o.created_at)
     doubt_cases, section_total['twijfel'] = arrange(
@@ -258,6 +261,7 @@ def moderator_dashboard():
     return render_template(
         'moderator/dashboard.html',
         auto_translate=_auto_translate(),  # the dispute notes: "always translate"
+        not_relevant=not_relevant,  # step 1t (C3)
         meldingen=meldingen,
         stroom=stroom,
         stream_counts=stream_counts,

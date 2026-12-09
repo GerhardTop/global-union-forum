@@ -53,6 +53,9 @@ CATEGORIES = (
     # Step 1q2 (K26): for the organiser of a non-public event, something to handle on its manage page.
     # TRANSLATORS: notification setting for the organiser of an event: a report, an AI doubt, an objection or a disputed fact in their event.
     ('eventmelding', 'deelname', lazy_gettext('Reports about your event'), None, False),
+    # Step 1t (B9): the chart you asked for (Andere grafiek, Grafiek vragen) is there, or none was found.
+    # TRANSLATORS: notification setting: the chart you asked for with "Other chart" or "Ask for a chart".
+    ('grafiek', 'deelname', lazy_gettext('The chart you asked for'), None, False),
     ('melding', 'moderatie', lazy_pgettext('notification setting', 'A new report to handle'), None, False),
     ('bezwaar', 'moderatie', lazy_pgettext('notification setting', 'A new objection to a decision'),
      lazy_gettext('Senior moderators'), True),
@@ -64,7 +67,7 @@ EVENT_REPORT = 'eventmelding'
 # Defaults per category: (app, email).
 DEFAULTS = {
     'reactie': (True, False), 'voorstel': (True, True), 'gevolgd': (True, False), 'uitslag': (True, True),
-    'feit': (True, False), 'event': (True, False), 'eventmelding': (True, False), 'melding': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
+    'feit': (True, False), 'event': (True, False), 'eventmelding': (True, False), 'grafiek': (True, False), 'melding': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
 }
 
 
@@ -357,6 +360,10 @@ _LINES = {
     'betwist': lazy_gettext('A fact is being challenged.'),
     # TRANSLATORS: notification for the organiser of an event: something new on the manage page of their event.
     'eventmelding': lazy_gettext('A new report about your event.'),
+    # TRANSLATORS: notification: the chart you asked for has been found and added to the issue.
+    'grafiek': lazy_gettext('The chart you asked for is ready.'),
+    # TRANSLATORS: notification: no chart was found for your request ("Other chart" or "Ask for a chart").
+    'grafiek_none': lazy_gettext('No suitable chart found.'),
 }
 
 
@@ -376,6 +383,8 @@ def _notification_line(n, lang):
     if n.event_key:
         return _tick_line(n, lang)
     key = 'feit_resolved' if n.category == 'feit' and n.dispute_id is not None else n.category
+    if n.category == 'grafiek' and n.post_id is None:
+        key = 'grafiek_none'
     text = str(_LINES[key]) if key in _LINES else gettext('New notification.')
     post = db.session.get(Post, n.post_id) if n.post_id is not None else None
     dashboard = url_for('admin.moderator_dashboard')
@@ -392,6 +401,16 @@ def _notification_line(n, lang):
                           item_id=post.id)
         else:
             url = dashboard + '#meldingen'  # already handled: the queue
+    elif n.category == 'grafiek':
+        # Step 1t (B6, B7): the new chart, or the issue when none was found (or the chart is gone).
+        from app.models import Issue
+        issue = db.session.get(Issue, n.issue_id) if n.issue_id is not None else None
+        if post is not None and issue is not None:
+            url = url_for('issues.chart_page', issue_id=issue.id, post_id=post.id)
+        elif issue is not None:
+            url = url_for('issues.show', issue_id=issue.id)
+        else:
+            url = url_for('profile.meldingen')
     elif n.category == 'bezwaar':
         url = dashboard + '#bezwaren'
     elif n.category == 'betwist':
@@ -636,6 +655,7 @@ _SUBJECTS = {
     'melding': lazy_pgettext('email subject', 'A new report to handle'),
     'bezwaar': lazy_pgettext('email subject', 'A new objection to a decision'),
     'betwist': lazy_gettext('A fact is being challenged'),
+    'grafiek': lazy_gettext('The chart you asked for'),
 }
 
 

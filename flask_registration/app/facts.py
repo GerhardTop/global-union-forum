@@ -20,7 +20,7 @@ Een feit kan media zijn (fact_type 'media': nieuws, podcast, video).
 from datetime import datetime
 
 from app import db
-from app.models import FACT_DIRECTIONS, FACT_DISPUTE_REASONS, FactDispute, FactUsefulVote, Issue, QualityAward
+from app.models import FACT_DIRECTIONS, FACT_DISPUTE_REASONS, FactDispute, FactUsefulVote, Issue, Post, QualityAward
 
 ORDERS = ('kwaliteit', 'nieuwste')
 DEFAULT_ORDER = 'kwaliteit'
@@ -129,6 +129,27 @@ def my_disputed(fact_ids, user):
 
 def open_disputes():
     return FactDispute.query.filter_by(status='open').order_by(FactDispute.created_at, FactDispute.id).all()
+
+
+NOT_RELEVANT_MIN = 3   # step 1t (C3)
+
+
+def not_relevant_counts(fact_ids):
+    """Step 1t (C3): {fact_post_id: n} for the charts (fact_type 'cijfer')
+    among fact_ids that at least NOT_RELEVANT_MIN different participants
+    disputed as not relevant (open disputes). One query. They go to the top
+    for the moderator (and on the manage page of a non-public event), with
+    the number; the chart stays until a moderator decides."""
+    from sqlalchemy import func
+    fact_ids = list(set(fact_ids))
+    if not fact_ids:
+        return {}
+    rows = (db.session.query(FactDispute.fact_post_id, func.count(func.distinct(FactDispute.user_id)))
+            .join(Post, FactDispute.fact_post_id == Post.id)
+            .filter(FactDispute.fact_post_id.in_(fact_ids), FactDispute.status == 'open',
+                    FactDispute.reason == 'niet_relevant', Post.fact_type == 'cijfer')
+            .group_by(FactDispute.fact_post_id).all())
+    return {pid: n for pid, n in rows if n >= NOT_RELEVANT_MIN}
 
 
 def fact_url(fact):

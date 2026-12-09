@@ -186,7 +186,8 @@
                   <p class="gu-mrow__note">{{ _('Your own contribution: another moderator decides.') }}</p>
                   {% endif %}
                 </div>
-                <div class="gu-mrow__side">{{ age_pill(row.created_at) }}</div>
+                {# TRANSLATORS: moderator, a chart that this many different participants disputed as not relevant (step 1t). #}
+                <div class="gu-mrow__side">{% if post.id in not_relevant %}<span class="gu-pill gu-pill--count">{{ ngettext('%(num)d participant: not relevant', '%(num)d participants: not relevant', not_relevant[post.id]) }}</span>{% endif %}{{ age_pill(row.created_at) }}</div>
                 {% if fact_can_resolve(row) %}
                 <details class="gu-mrow__more">
                   {{ review_summary() }}

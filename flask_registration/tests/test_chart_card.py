@@ -169,6 +169,7 @@ def test_recent_enough_data_stays(app, db, make_user, made, started, watched):
 
 
 def test_the_prompt_has_the_sharper_rules():
-    assert 'Prefer one chart. Add a second only if it covers a different aspect' in bf._SELECTION_SYSTEM
+    # Step 1t (C2): one strong chart; a second only when it clearly belongs too.
+    assert 'Add a second chart only if it clearly belongs to the issue as well' in bf._SELECTION_SYSTEM
     assert 'Do not repeat or paraphrase the positions or wording of any proposal' in bf._SELECTION_SYSTEM
     assert bf.MAX_DATA_AGE_YEARS == 5

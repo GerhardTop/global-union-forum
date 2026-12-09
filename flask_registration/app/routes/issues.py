@@ -281,7 +281,7 @@ def show(issue_id):
                            cockpit_state=events.cockpit_state(issue),
                            return_to=issue.id, chart_views=chart_views, new_previous=new_previous,
                            my_reported_proposal_ids=my_reported_proposal_ids, issue_reported=issue_reported,
-                           **discussion)
+                           **_chart_request_context(issue), **discussion)
 
 
 @issues_bp.route('/vraagstuk/<int:issue_id>/feiten')
@@ -315,7 +315,7 @@ def chart_page(issue_id, post_id):
     A fixed number of queries however many proposals are linked."""
     from flask_babel import format_date
     from app import background_figures as bf
-    from app.models import IssueProposalFact
+    from app.models import ChartSelectionRun, IssueProposalFact
     from app.sources import eurostat
     issue = _issue_or_404(issue_id)
     fact = db.session.get(Post, post_id)
@@ -367,7 +367,13 @@ def chart_page(issue_id, post_id):
                     if p.id not in linked_ids and ip.can_link(p, current_user)]
     content_i18n.preload(linked + linkable, 'statement')
     from app import facts as fact_signals_mod
-    return render_template('issues/chart.html', linked=linked, linkable=linkable,
+    # Step 1t (B8): a chart chosen on request: who asked, when, and the question.
+    request_run = db.session.get(ChartSelectionRun, chart.request_run_id) if chart.request_run_id else None
+    if request_run is not None and request_run.question:
+        content_i18n.preload([request_run], 'question')
+    return render_template('issues/chart.html', linked=linked, linkable=linkable, request_run=request_run,
+                           requested_on=format_date(chart.created_at, 'long') if chart.created_at else '',
+                           asked_now=request.args.get('gezocht') == '1', **_chart_request_context(issue),
                            fact_my_disputed=fact_signals_mod.my_disputed([fact.id], current_user),
                            my_reported_ids=_reported_fact_ids([fact.id]), **ctx)
 
@@ -1037,6 +1043,68 @@ def set_area(issue_id):
         setattr(issue, key, value)
     db.session.commit()
     return redirect(back, code=303)
+
+
+@issues_bp.route('/vraagstuk/<int:issue_id>/grafiek-vragen', methods=['POST'])
+@login_required
+def request_chart(issue_id):
+    """Step 1t (B, docs/design/andere-grafiek.html): Andere grafiek (with
+    vervangt=<post id of the chart>) or Grafiek vragen. The maker, the
+    organiser of the event or a moderator, in the facts phase, at most
+    REQUESTS_PER_DAY per issue in 24 hours; otherwise 403 (the buttons are
+    not shown then). The round runs in the background; the requester gets a
+    notification. Back to the chart page (with the line that a chart is being
+    looked for) or to the facts column."""
+    from app import background_figures as bf
+    issue = _issue_or_404(issue_id)
+    if not bf.can_request(current_user, issue) or bf.requests_left(issue.id) <= 0:
+        abort(403)
+    _require_csrf()
+    replaces = None
+    raw = request.form.get('vervangt') or ''
+    if raw:
+        replaces = db.session.get(Post, int(raw)) if raw.isdigit() else None
+        if (replaces is None or replaces.thread_id != issue.thread_id or not replaces.is_fact
+                or replaces.fact_type != 'cijfer' or replaces.chart is None):
+            abort(404)
+    elif bf.chart_count(issue.id) >= bf.MAX_CHARTS:
+        abort(403)
+    if replaces is not None:
+        back = url_for('issues.chart_page', issue_id=issue.id, post_id=replaces.id)
+        anchor = 'grafiek-vragen'
+    else:
+        back = url_for('issues.show', issue_id=issue.id)
+        anchor = 'panel-facts'
+    question = (request.form.get('vraag') or '').strip()
+    if not question or len(question) > bf.QUESTION_MAX:
+        # TRANSLATORS: error under the field "Which chart do you want?" (Other chart, Ask for a chart).
+        _stash_form_state('chart_request', {'vraag': gettext('Write which chart you want, in at most %(num)d characters.', num=bf.QUESTION_MAX)},
+                          {'vraag': question[:1000], 'vervangt': raw})
+        return redirect(back + '#' + anchor, code=303)
+    run_row = bf.schedule(issue, trigger='request', question=question, user=current_user, replaces=replaces,
+                          lang=i18n.current())
+    if run_row is None:
+        abort(403)
+    db.session.commit()
+    if replaces is not None:
+        return redirect(url_for('issues.chart_page', issue_id=issue.id, post_id=replaces.id, gezocht=1), code=303)
+    return redirect(back + '#' + anchor, code=303)
+
+
+def _chart_request_context(issue):
+    """Step 1t (B): what the chart page and the facts column need for Andere
+    grafiek and Grafiek vragen, in a fixed number of queries: may ask, how
+    many requests are left today, the rounds still searching (by the chart
+    they replace, None for Grafiek vragen), and the form state after an
+    error."""
+    from app import background_figures as bf
+    may = bf.can_request(current_user, issue)
+    left = bf.requests_left(issue.id) if may else 0
+    pending = bf.pending_requests(issue.id) if bf.enabled() else {}
+    errors, data = _pop_form_state_if('chart_request')
+    return {'chart_ask': may and left > 0, 'chart_left': left, 'chart_pending': pending,
+            'chart_room': may and left > 0 and bf.chart_count(issue.id) < bf.MAX_CHARTS,
+            'chart_errors': errors or {}, 'chart_data': data or {}}
 
 
 @issues_bp.route('/vraagstuk/<int:issue_id>/archiveren', methods=['POST'])
