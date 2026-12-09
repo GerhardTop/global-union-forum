@@ -159,24 +159,27 @@ def _fact(db, issue, user, body='Een feit.', direction='voor', source='https://e
 
 def test_overview_filters_and_counts(app, db, make_user):
     host, other = make_user(), make_user()
-    online = _issue(db, host, 'Online vraag')
-    event = issues.create({'title': 'Event vraag', 'intro': 'Uitleg.', 'kind': 'event',
+    tag = uuid.uuid4().hex[:8]
+    online = _issue(db, host, f'Online vraag {tag}')
+    event = issues.create({'title': f'Event vraag {tag}', 'intro': 'Uitleg.', 'kind': 'event',
                            'event_date': datetime(2026, 12, 1, 19, 0), 'event_location': 'Buurthuis'}, host)
-    done = _issue(db, host, 'Afgeronde vraag')
+    done = _issue(db, host, f'Afgeronde vraag {tag}')
     done.phase = 'vervolg'
     db.session.commit()
     ip.create(online, other, 'Een voorstel.')
     ip.create(online, host, 'Nog een voorstel.')
     db.session.commit()
 
-    page = _get(app, '/gesprekken')
+    page = _get(app, f'/gesprekken?q={tag}')
     row = page.split('Online vraag')[1].split('</li>')[0]
     assert '2 voorstellen' in row and '2 deelnemers' in row and 'Voorstellen maken' in row
     assert 'Buurthuis' in page and 'Nieuw vraagstuk' not in page  # niet ingelogd: geen knop
-    assert 'Event vraag' not in _get(app, '/gesprekken?filter=online')
-    assert 'Online vraag' not in _get(app, '/gesprekken?filter=event')
-    assert 'Afgeronde vraag' not in _get(app, '/gesprekken?filter=lopend')
-    finished = _get(app, '/gesprekken?filter=afgerond')
+    # Step 1t (A2.6, A2.9): the filter on online or event is gone; old addresses show All.
+    for old in ('online', 'event'):
+        listed = _get(app, f'/gesprekken?q={tag}&filter={old}')
+        assert 'Event vraag' in listed and 'Online vraag' in listed and 'Afgeronde vraag' in listed
+    assert 'Afgeronde vraag' not in _get(app, f'/gesprekken?q={tag}&stand=lopend')
+    finished = _get(app, f'/gesprekken?q={tag}&stand=afgerond')
     assert 'Afgeronde vraag' in finished and 'Online vraag' not in finished
     assert 'Nieuw vraagstuk' in _get(app, '/gesprekken', host)
     assert event.id and 'Have your say' in _get(app, '/gesprekken?filter=onzin', lang='en')
@@ -412,7 +415,7 @@ def test_default_schedule_times():
 def test_support_threshold_zero_puts_a_proposal_on_the_list(app, db, make_user):
     host, anna = make_user(), make_user()
     r = _req(_client(app, host), 'POST', '/gesprekken/nieuw', data={
-        'title': 'Nul steun', 'intro': 'Uitleg.', 'kind': 'online', 'support_threshold': '0', **_schedule()})
+        'title': 'Nul steun', 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'online', 'support_threshold': '0', **_schedule()})
     assert r.status_code == 302
     issue = Issue.query.filter_by(created_by_id=host.id).one()
     assert issue.support_threshold == 0
@@ -424,7 +427,7 @@ def test_support_threshold_zero_puts_a_proposal_on_the_list(app, db, make_user):
 def test_facts_can_be_added_when_starting(app, db, make_user):
     host = make_user()
     r = _req(_client(app, host), 'POST', '/gesprekken/nieuw', data={
-        'title': 'Met feiten', 'intro': 'Uitleg.', 'kind': 'online', **_schedule(),
+        'title': 'Met feiten', 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'online', **_schedule(),
         'fact_0_title': 'Eerste kern', 'fact_0_text': 'Eerste feit.', 'fact_0_direction': 'voor', 'fact_0_source': 'https://a.example',
         'fact_1_title': 'Tweede kern', 'fact_1_text': 'Tweede feit.', 'fact_1_direction': 'tegen', 'fact_1_source': 'https://b.example',
         'fact_1_type': 'media'})
@@ -435,7 +438,7 @@ def test_facts_can_be_added_when_starting(app, db, make_user):
         ('Eerste feit.', 'voor', 'feit'), ('Tweede feit.', 'tegen', 'media')]
     # Een half ingevuld feit houdt het vraagstuk tegen, met de invoer bewaard.
     r = _req(_client(app, host), 'POST', '/gesprekken/nieuw', data={
-        'title': 'Half feit', 'intro': 'Uitleg.', 'kind': 'online', **_schedule(), 'fact_0_text': 'Zonder bron.'})
+        'title': 'Half feit', 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'online', **_schedule(), 'fact_0_text': 'Zonder bron.'})
     assert r.status_code == 303 and Issue.query.filter_by(title='Half feit').count() == 0
 
 
@@ -472,7 +475,7 @@ def test_event_platform_is_open_only_on_the_days(app, db, make_user):
 def test_online_times_are_shown_in_dutch_time(app, db, make_user):
     host = make_user()
     r = _req(_client(app, host), 'POST', '/gesprekken/nieuw', data={
-        'title': 'Tijden', 'intro': 'Uitleg.', 'kind': 'online', **_schedule(
+        'title': 'Tijden', 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'online', **_schedule(
             starts_at_date='2027-01-04', adjust_starts_at_date='2027-01-13', vote_starts_at_date='2027-01-16',
             vote_ends_at_date='2027-01-20')})
     issue = Issue.query.filter_by(created_by_id=host.id).one()

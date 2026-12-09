@@ -50,7 +50,7 @@ def test_a_new_issue_takes_the_rules_of_the_event(app, make_user, on):
     # Also when the form sends other rules (forged): the event's.
     title = f'Vraag {_uid()}'
     _req(_client(app, organiser), 'POST', f'/gesprekken/nieuw?event={event.code}',
-         data={'title': title, 'intro': 'Uitleg.', 'support_threshold': '1', 'proposal_threshold_pct': '51',
+         data={'title': title, 'intro': 'Uitleg.', 'area_scope': 'world', 'support_threshold': '1', 'proposal_threshold_pct': '51',
                'show_interim': '1'})
     assert _rules(Issue.query.filter_by(title=title).one()) == (9, 66, False, True)
 
@@ -238,7 +238,7 @@ def test_the_issue_form_inside_an_event(app, make_user, on):
     other = _event(organiser)
     title = f'Vraag {_uid()}'
     resp = _req(client, 'POST', f'/gesprekken/nieuw?event={event.code}',
-                data={'title': title, 'intro': 'Uitleg.', 'kind': 'online', 'event_id': str(other.id),
+                data={'title': title, 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'online', 'event_id': str(other.id),
                       'starts_at_date': '2027-01-01'})
     issue = Issue.query.filter_by(title=title).one()
     # Step 1o3 (R1, B-3): to the new issue, without a message.

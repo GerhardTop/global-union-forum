@@ -73,7 +73,8 @@ def _end_day(local):
 
 
 _FORM_FIELDS = ('title', 'intro', 'kind', 'event_id', 'event_name', 'event_note', 'event_location', 'event_online_between',
-                'support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote') + tuple(
+                'support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote',
+                'area_scope', 'area_region', 'area_country', 'area_place') + tuple(
                 f'{name}_{part}' for name, _t in issues.SCHEDULE_FIELDS for part in ('date', 'time'))
 _FORM_LISTS = ('event_day', 'event_from', 'event_to')
 _NEW_FACT_KEYS = ('text', 'direction', 'source', 'type')
@@ -124,11 +125,12 @@ def _preload_facts(issue):
 
 @issues_bp.route('/gesprekken')
 def index():
-    """Het overzicht achter "Denk mee": alle vraagstukken met hun fase en
-    aantallen, te filteren op soort (online, event) en op lopend of afgerond."""
-    which = request.args.get('filter')
-    which = which if which in issues.OVERVIEW_FILTERS else 'alle'
-    rows = issues.overview(which)
+    """Het overzicht achter "Denk mee". Step 1t (A2, docs/design/zoeken-filteren.html):
+    search, area, country, status and order in one form (GET), 25 at a time,
+    every choice in the address. A fixed number of queries."""
+    choices = issues.overview_args(request.args)
+    lang = i18n.current()
+    rows, total = issues.overview(choices, lang)
     content_i18n.preload([row[0] for row in rows], 'title')  # the translated titles in one query
     from app import events
     if events.enabled():
@@ -145,9 +147,13 @@ def index():
     # Step 1q (D): the dot before what is new, in one query (behind NEW_MARKERS).
     from app import new_markers
     new_states = new_markers.states([row[0] for row in rows], current_user)
-    # Events step 1g (K15): Your events and the event code are on the page Events (/events).
-    return render_template('issues/index.html', rows=rows, which=which, loaded_events=loaded,
-                           new_states=new_states)
+    filtered = bool(choices['q'] or choices['gebied'] or choices['land'] or choices['stand'] != 'alle')
+    # The address of the list without the count, for the links (status, Show more).
+    keep = {k: v for k, v in choices.items() if v and k != 'aantal' and
+            not (k == 'stand' and v == 'alle') and not (k == 'sorteer' and v == 'actief')}
+    return render_template('issues/index.html', rows=rows, total=total, choices=choices, keep=keep,
+                           filtered=filtered, loaded_events=loaded, new_states=new_states,
+                           countries=participants.country_choices(lang))
 
 
 @issues_bp.route('/gesprekken/nieuw', methods=['GET', 'POST'])
@@ -214,7 +220,8 @@ def new():
                            can_create_event=events.enabled() and events.can_create(current_user),
                            event_choices=event_choices, preselected=preselected,
                            schedule=issues.default_schedule(), schedule_fields=issues.SCHEDULE_FIELDS,
-                           new_facts_max=issues.NEW_FACTS_MAX, event_days_max=issues.EVENT_DAYS_MAX)
+                           new_facts_max=issues.NEW_FACTS_MAX, event_days_max=issues.EVENT_DAYS_MAX,
+                           area_countries=participants.country_choices(i18n.current()))
 
 
 @issues_bp.route('/vraagstuk/<int:issue_id>')
@@ -1008,6 +1015,29 @@ def reopen(issue_id):
 
 
 # ── Archiving (delete flow step 1, Toegang.dc.html): admin only ───────
+
+@issues_bp.route('/vraagstuk/<int:issue_id>/gebied', methods=['POST'])
+@login_required
+def set_area(issue_id):
+    """Step 1t (A1.4): a moderator, or the organiser within their event,
+    changes the area on the manage page. R1: back to that page; an error
+    shows there, in the form."""
+    from app import areas
+    issue = _issue_or_404(issue_id)
+    if not issues.can_edit_area(current_user, issue):
+        abort(403)
+    _require_csrf()
+    back = safe_next(request.form.get('next'), url_for('admin.issue_manage', issue_id=issue.id))
+    values, errors = areas.parse(request.form)
+    if errors:
+        _stash_form_state('issue_area', errors, {k: request.form.get(k, '') for k in
+                                                 ('area_scope', 'area_region', 'area_country', 'area_place')})
+        return redirect(back + '#gebied', code=303)
+    for key, value in values.items():
+        setattr(issue, key, value)
+    db.session.commit()
+    return redirect(back, code=303)
+
 
 @issues_bp.route('/vraagstuk/<int:issue_id>/archiveren', methods=['POST'])
 @login_required

@@ -41,6 +41,7 @@ def register_cli(app):
     app.cli.add_command(seed_demo_voorbeeld)
     app.cli.add_command(remove_issue)
     app.cli.add_command(background_figures_trial)
+    app.cli.add_command(determine_areas)
     app.cli.add_command(background_figures_example)
     app.cli.add_command(eurostat_catalog_refresh)
     app.cli.add_command(check_translations)
@@ -458,6 +459,27 @@ def seed_test_issues():
     phase to make proposals, one in voting), dated from now."""
     from app.demo_test import seed_test_issues as run
     click.echo(run())
+
+
+@click.command('gebied-vaststellen')
+@click.option('--dry-run', is_flag=True, help='Only show what the AI chooses; save nothing.')
+def determine_areas(dry_run):
+    """Step 1t (A1.5): the AI (JUDGE_MODEL) determines the area of every
+    issue without one, from its title and introduction. When the answer is
+    not valid, the area stays empty."""
+    from app import areas, quality
+    client = quality._client()
+    if client is None:
+        raise click.ClickException('No ANTHROPIC_API_KEY; nothing done.')
+    _report_areas(areas.determine_all(client, dry_run=dry_run), dry_run)
+
+
+def _report_areas(found, dry_run):
+    for issue, values in found:
+        what = ', '.join(f'{k}={v}' for k, v in (values or {}).items() if v) if values else 'not determined, stays empty'
+        click.echo(f'#{issue.id} {issue.title[:60]}: {what}')
+    done = sum(1 for _i, v in found if v)
+    click.echo(f'{done} of {len(found)} determined' + (' (dry-run: nothing saved)' if dry_run else ', saved'))
 
 
 @click.command('achtergrondcijfers-proef')

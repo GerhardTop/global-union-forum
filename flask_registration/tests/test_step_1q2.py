@@ -334,7 +334,7 @@ def test_no_dot_for_your_own_issue_after_your_own_phase_step(app, make_user, mar
     client = _client(app, organiser)
     title = f'Vraag {_uid()}'
     # Made through the real route: to the issue, then the event page.
-    resp = _req(client, 'POST', f'/gesprekken/nieuw?event={event.code}', data={'title': title, 'intro': 'Uitleg.'})
+    resp = _req(client, 'POST', f'/gesprekken/nieuw?event={event.code}', data={'title': title, 'intro': 'Uitleg.', 'area_scope': 'world'})
     assert resp.status_code in (302, 303)
     _page(client, resp.location)
     assert _dot_before(_page(client, f'/{event.code}'), title) is None

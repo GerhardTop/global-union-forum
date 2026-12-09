@@ -153,7 +153,7 @@ def test_new_issue_online(app, db, make_user):
     # Polijstronde P4: per fase een startdatum en een tijd (Nederlandse tijd).
     user = make_user()
     r = _req(_client(app, user), 'POST', '/gesprekken/nieuw', data={
-        'title': 'Hoe verdelen we de ruimte?', 'intro': 'Context.', 'kind': 'online',
+        'title': 'Hoe verdelen we de ruimte?', 'intro': 'Context.', 'area_scope': 'world', 'kind': 'online',
         'starts_at_date': '2027-01-04', 'starts_at_time': '',
         'adjust_starts_at_date': '2027-01-13', 'adjust_starts_at_time': '',
         'vote_starts_at_date': '2027-01-16', 'vote_starts_at_time': '24:00',
@@ -181,7 +181,7 @@ def test_new_issue_event(app, db, make_user):
     # Polijstronde P4: naam, toelichting, dagen met een van-tot-tijd, locatie.
     user = make_user()
     r = _req(_client(app, user), 'POST', '/gesprekken/nieuw', data={
-        'title': 'Bijeenkomst over de haven', 'intro': 'Kom langs.', 'kind': 'event',
+        'title': 'Bijeenkomst over de haven', 'intro': 'Kom langs.', 'area_scope': 'world', 'kind': 'event',
         'event_name': 'Havenavond', 'event_note': 'Met koffie.', 'event_location': 'Buurthuis',
         'event_day': ['2026-12-02', '2026-12-01'], 'event_from': ['10:00', '19:30'], 'event_to': ['12:00', '22:00'],
         'event_online_between': '1'})
@@ -209,7 +209,7 @@ def test_new_issue_event(app, db, make_user):
 ])
 def test_new_issue_rejects_invalid_input(app, db, make_user, extra):
     user = make_user()
-    data = {'title': 'Een vraag', 'intro': 'Context.', **extra}
+    data = {'title': 'Een vraag', 'intro': 'Context.', 'area_scope': 'world', **extra}
     r = _req(_client(app, user), 'POST', '/gesprekken/nieuw', data=data)
     assert r.status_code == 303
     assert Issue.query.filter_by(created_by_id=user.id).count() == 0
@@ -305,7 +305,7 @@ def test_backfill_gives_a_threadless_issue_its_own_thread(db, make_user):
 def test_new_issue_gets_its_own_thread(app, db, make_user):
     user = make_user()
     _req(_client(app, user), 'POST', '/gesprekken/nieuw', data={
-        'title': 'Een eigen gesprek', 'intro': 'Het eerste bericht.', 'kind': 'online', **_schedule_form()})
+        'title': 'Een eigen gesprek', 'intro': 'Het eerste bericht.', 'area_scope': 'world', 'kind': 'online', **_schedule_form()})
     issue = Issue.query.filter_by(created_by_id=user.id).one()
     op = issues.opening_post(issue)
     assert op is not None and op.body == 'Het eerste bericht.' and op.is_op

@@ -2,10 +2,13 @@
 {% block title %}{{ _('Have your say') }} · Global Union{% endblock %}
 
 {#
-  Het overzicht achter "Denk mee" (polijstronde P1): alle vraagstukken met
-  per vraagstuk het online- of event-label met datum, de huidige fase en de
-  aantallen voorstellen en deelnemers. Filters: alle, online, event, lopend,
-  afgerond. Klikken opent de cockpit.
+  Het overzicht achter "Denk mee". Step 1t (A2, docs/design/zoeken-filteren.html):
+  one form (GET) with Search, Area, Country and Sort; under it the status as
+  buttons with the number on the right; 25 at a time with Show more. Every
+  choice is in the address. With JavaScript a choice works at once
+  (static/js/issue_filter.js) and Show more adds the next 25 without a new
+  page; without it the button Search and a link. Per issue: the title, the
+  maker with the kind, and the phase, the area and the numbers.
 #}
 {% block content_outer %}{% block content %}
 {% from '_mt.html' import mt_inline with context %}
@@ -36,41 +39,102 @@
         {% endif %}
       </div>
     </div>
-{% if events_on %}{% include 'issues/_overview_events.html' %}{% else %}
-    {% if which != 'alle' or rows|length >= 7 %}
-    <nav class="gu-factspage__filter gu-issuelist__filter" aria-label="{{ _('Filter issues') }}">
-      {% for key, label in [('alle', _('All')), ('online', _('Online')), ('event', _('Event')), ('lopend', _('Ongoing')), ('afgerond', _('Finished'))] %}
-      <a href="{{ url_for('issues.index', filter=None if key == 'alle' else key) }}"
-         class="gu-factspage__chip{% if which == key %} is-active{% endif %}"{% if which == key %} aria-current="true"{% endif %}>{{ label }}</a>
-      {% endfor %}
-    </nav>
-    {% endif %}
+
+    <form class="gu-issuefilter" role="search" action="{{ url_for('issues.index') }}" method="get" data-issue-filter>
+      {% if choices.stand != 'alle' %}<input type="hidden" name="stand" value="{{ choices.stand }}">{% endif %}
+      <div class="gu-issuefilter__field gu-issuefilter__field--search">
+        <label for="issueSearch">{{ _('Search') }}</label>
+        <div class="gu-issuefilter__search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" name="q" id="issueSearch" class="gu-input" value="{{ choices.q }}">
+        </div>
+      </div>
+      <div class="gu-issuefilter__field">
+        <label for="issueArea">{{ _('Area') }}</label>
+        <select name="gebied" id="issueArea" class="gu-input">
+          {# TRANSLATORS: the first choice of the area filter in Have your say: every issue, whatever its area. #}
+          <option value="">{{ _('All areas') }}</option>
+          <option value="world"{% if choices.gebied == 'world' %} selected{% endif %}>{{ areas.world_label() }}</option>
+          {% for code, name in areas.region_choices() %}
+          <option value="{{ code }}"{% if choices.gebied == code %} selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="gu-issuefilter__field">
+        <label for="issueCountry">{{ _('Country') }}</label>
+        <select name="land" id="issueCountry" class="gu-input" data-combo>
+          {# TRANSLATORS: the empty choice of the country filter in Have your say: every country. #}
+          <option value="">{{ _('All countries') }}</option>
+          {% for code, name in countries %}
+          <option value="{{ code }}"{% if choices.land == code %} selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="gu-issuefilter__field gu-issuefilter__field--sort">
+        <label for="issueSort">{{ _('Sort') }}</label>
+        <select name="sorteer" id="issueSort" class="gu-input">
+          {# TRANSLATORS: an order of the list of issues: the issues with the latest activity first. #}
+          <option value="actief"{% if choices.sorteer == 'actief' %} selected{% endif %}>{{ _('Most active') }}</option>
+          <option value="nieuwste"{% if choices.sorteer == 'nieuwste' %} selected{% endif %}>{{ _('Newest') }}</option>
+          {# TRANSLATORS: an order of the list of issues: the issue whose current phase ends first comes first. #}
+          <option value="sluit"{% if choices.sorteer == 'sluit' %} selected{% endif %}>{{ _('Closing soon') }}</option>
+        </select>
+      </div>
+      <noscript><button type="submit" class="gu-btn gu-btn--primary gu-issuefilter__submit">{{ _('Search') }}</button></noscript>
+    </form>
+
+    <div class="gu-issuefilter__bar">
+      {# TRANSLATORS: accessible name of the status buttons above the list of issues (All, Ongoing, Voting open, Finished). #}
+      <nav class="gu-factspage__filter gu-issuelist__filter" aria-label="{{ _('Status') }}">
+        {# TRANSLATORS: a status filter in Have your say: the issues in the voting phase. #}
+        {% for key, label in [('alle', _('All')), ('lopend', _('Ongoing')), ('stemmen', _('Voting open')), ('afgerond', _('Finished'))] %}
+        {% set args = dict(keep, stand=None if key == 'alle' else key) %}
+        <a href="{{ url_for('issues.index', **args) }}"
+           class="gu-factspage__chip{% if choices.stand == key %} is-active{% endif %}"{% if choices.stand == key %} aria-current="true"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <span class="gu-issuefilter__count">{{ ngettext('%(num)d issue', '%(num)d issues', total) }}</span>
+    </div>
 
     {% if rows %}
-    <ul class="gu-threadlist gu-issuelist">
+    <ul class="gu-threadlist gu-issuelist" data-issue-list>
       {% for issue, n_proposals, n_people in rows %}
       <li class="gu-threadlist__row">
-        <a class="gu-threadlist__link" href="{{ url_for('issues.show', issue_id=issue.id) }}">
+        <div class="gu-threadlist__link gu-issuelist__card">
+          {#- Step 1q (D): the dot before the title, for an issue that is new or has new contributions. #}
           {%- set nd = (new_states or {}).get(issue.id) %}
-          <span class="gu-threadlist__title">{{ newdot(nd) }}{{ newdot_sr(nd) }}{{ mt_inline(issue, 'title') }}</span>
-          {{ issue_byline(issue, in_link=true) }}
+          {% if nd %}<span>{{ newdot(nd) }}<a class="gu-threadlist__title gu-issuelist__titlelink" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ newdot_sr(nd) }}{{ mt_inline(issue, 'title') }}</a></span>
+          {%- else %}<a class="gu-threadlist__title gu-issuelist__titlelink" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>{% endif %}
+          {#- Step 1q (C): the kind and its date small after the maker, not in capitals above the title. #}
+          {{ issue_byline(issue) }}
           <span class="gu-threadlist__meta gu-issuelist__meta">
             <span class="gu-issuelist__phase{% if issue.is_closed %} is-closed{% endif %}">
               {%- if issue.is_closed -%}{{ _('Closed') }}{%- else -%}{{ phase_labels.get(issue.phase, issue.phase) }}{%- endif -%}
             </span>
+            {%- set area = areas.label(issue, lang) %}
+            {% if area %}<span>{{ area }}</span>{% endif %}
             <span>{{ ngettext('%(num)d proposal', '%(num)d proposals', n_proposals) }}</span>
             <span>{{ ngettext('%(num)d participant', '%(num)d participants', n_people) }}</span>
           </span>
-        </a>
+        </div>
       </li>
       {% endfor %}
     </ul>
-    {% elif which != 'alle' %}
+    {% if total > rows|length %}
+    <div class="gu-issuelist__more" data-issue-more>
+      <a class="gu-btn gu-btn--ghost" href="{{ url_for('issues.index', aantal=choices.aantal + 25, **keep) }}" data-issue-more-link>{{ _('Show more') }}</a>
+      {# TRANSLATORS: under the list of issues: how many are shown of how many match ("25 of 64"). #}
+      <span>{{ _('%(shown)d of %(total)d', shown=rows|length, total=total) }}</span>
+    </div>
+    {% endif %}
+    {% elif filtered %}
     <p class="gu-threadlist__empty">{{ _('No issues match this filter.') }}</p>
     {% else %}
     <p class="gu-threadlist__empty">{{ _('No issues yet. Start the first one.') }}</p>
-    {% endif %}{% endif %}
+    {% endif %}
 
   </div>
 </div>
+<script src="{{ static_v('js/combo.js') }}" nonce="{{ csp_nonce() }}" defer></script>
+<script src="{{ static_v('js/issue_filter.js') }}" nonce="{{ csp_nonce() }}" defer></script>
 {% endblock %}{% endblock %}

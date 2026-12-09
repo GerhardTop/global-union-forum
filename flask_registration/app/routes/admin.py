@@ -300,7 +300,8 @@ def issue_manage(issue_id):
     issue = db.session.get(Issue, issue_id)
     if issue is None:
         abort(404)
-    if not issues.can_manage_issue(current_user, issue):
+    # Step 1t (A1.4): a moderator may open it to change the area, also without another right.
+    if not (issues.can_manage_issue(current_user, issue) or issues.can_edit_area(current_user, issue)):
         abort(403)
     return issue_manage_page(issue)
 
@@ -338,7 +339,15 @@ def issue_manage_page(issue, back_url=None, after_delete=None):
     # Names for the log and for "hidden by": one query.
     people_ids = {a.actor_id for a in log if a.actor_id} | {p.hidden_by_id for p in proposals if p.hidden_by_id}
     people = {u.id: u for u in User.query.filter(User.id.in_(people_ids))} if people_ids else {}
+    # Step 1t (A1.4): the area, with the values and errors of a failed save.
+    from app import participants
+    from app.utils import _pop_form_state
+    area_errors, area_data = _pop_form_state('issue_area')
+    area_values = area_data or {k: getattr(issue, k) or '' for k in
+                                ('area_scope', 'area_region', 'area_country', 'area_place')}
+    area_countries = participants.country_choices(i18n.current()) if issues.can_edit_area(current_user, issue) else []
     return render_template('moderator/beheer.html', issue=issue, rows=rows, shown=shown, tally=tally,
+                           area_values=area_values, area_errors=area_errors or {}, area_countries=area_countries,
                            discussion_count=discussion, rights=issues.rights_on(current_user, issue),
                            open_count=reports.open_counts_by_issue().get(issue.id, 0),
                            phase_labels_all=_phase_labels(), log=log, people=people,

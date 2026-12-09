@@ -334,6 +334,11 @@ def parse_form(form, user=None):
         errors['proposal_threshold_pct'] = 'invalid'
     values['show_interim'] = form.get('show_interim') == '1'
     values['final_vote'] = form.get('final_vote') == '1'
+    # Step 1t (A1.3): the area, required.
+    from app import areas
+    area, area_errors = areas.parse(form)
+    values.update(area)
+    errors.update(area_errors)
     return values, errors
 
 
@@ -453,7 +458,11 @@ def voting_right(user, issue=None):
 
 # ── Het overzicht achter "Denk mee" (polijstronde P1) ────────────────────
 
-OVERVIEW_FILTERS = ('alle', 'online', 'event', 'lopend', 'afgerond')
+# Step 1t (A2): the overview of Have your say: search, area, country, status and order,
+# all in the address; 25 at a time.
+OVERVIEW_STATES = ('alle', 'lopend', 'stemmen', 'afgerond')
+OVERVIEW_ORDERS = ('actief', 'nieuwste', 'sluit')
+OVERVIEW_PAGE = 25
 
 
 def is_finished(issue):
@@ -461,24 +470,86 @@ def is_finished(issue):
     return bool(issue.is_closed) or issue.phase == 'vervolg'
 
 
-def overview(which='alle'):
-    """[(vraagstuk, aantal voorstellen, aantal deelnemers)], nieuwste eerst.
-    Events step 1d: with EVENTS on no issues of an event that is not shared
-    (events.listed_filter), for everyone (step 1o3: K22 is gone). A fixed
-    number of queries."""
+def overview_args(args):
+    """The choices of the overview from the address, cleaned: q, gebied, land,
+    stand, sorteer, aantal. Old addresses (filter=online, filter=event) land
+    on All; filter=lopend and filter=afgerond keep their meaning."""
+    from app import areas
+    from app.sources import countries
+    q = ' '.join((args.get('q') or '').split())[:200]
+    area = args.get('gebied') or ''
+    area = area if area == 'world' or area in areas.REGIONS else ''
+    country = (args.get('land') or '').strip().upper()
+    country = country if country in countries.all_codes() else ''
+    state = args.get('stand') or ''
+    if not state and args.get('filter') in ('lopend', 'afgerond'):
+        state = args.get('filter')
+    state = state if state in OVERVIEW_STATES else 'alle'
+    order = args.get('sorteer') or ''
+    order = order if order in OVERVIEW_ORDERS else 'actief'
+    try:
+        shown = int(args.get('aantal') or OVERVIEW_PAGE)
+    except ValueError:
+        shown = OVERVIEW_PAGE
+    shown = max(OVERVIEW_PAGE, min(shown, 10000))
+    shown -= shown % OVERVIEW_PAGE
+    return {'q': q, 'gebied': area, 'land': country, 'stand': state, 'sorteer': order, 'aantal': shown}
+
+
+def _like(word):
+    return '%' + word.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
+
+
+def overview(choices, lang):
+    """(rows, total): [(issue, proposals, participants)] of the first
+    choices['aantal'] issues that match, and how many match. Search: every
+    word somewhere in the title, the introduction or the place, in the
+    original or in the translation into `lang` (case does not matter).
+    Area: what lies within the chosen area, never above it (decision Gerhard);
+    a country decides over the area; issues without an area only under All
+    areas. Events step 1d: no issues of an event that is not shared. A fixed
+    number of queries, however many issues."""
     from sqlalchemy.orm import selectinload
     from app import events
-    query = Issue.query.options(selectinload(Issue.created_by)) \
-        .filter(Issue.archived_at.is_(None))  # archived: not listed publicly
+    from app.models import ContentTranslation
+    query = Issue.query.filter(Issue.archived_at.is_(None))  # archived: not listed publicly
     query = events.listed_filter(query)
-    if which in ISSUE_KINDS:
-        query = query.filter(Issue.kind == which)
-    found = query.order_by(Issue.created_at.desc(), Issue.id.desc()).all()
-    if which == 'lopend':
-        found = [i for i in found if not is_finished(i)]
-    elif which == 'afgerond':
-        found = [i for i in found if is_finished(i)]
-    return with_counts(found)
+    for word in choices['q'].split():
+        pattern = _like(word)
+        translated = db.session.query(ContentTranslation.object_id).filter(
+            ContentTranslation.object_type == 'issues', ContentTranslation.lang == lang,
+            ContentTranslation.field.in_(('title', 'intro')),
+            ContentTranslation.text.ilike(pattern, escape='\\'))
+        query = query.filter(db.or_(Issue.title.ilike(pattern, escape='\\'),
+                                    Issue.intro.ilike(pattern, escape='\\'),
+                                    Issue.area_place.ilike(pattern, escape='\\'),
+                                    Issue.id.in_(translated)))
+    if choices['land']:
+        query = query.filter(Issue.area_scope.in_(('country', 'local')), Issue.area_country == choices['land'])
+    elif choices['gebied'] == 'world':
+        query = query.filter(Issue.area_scope == 'world')
+    elif choices['gebied']:
+        query = query.filter(Issue.area_scope.in_(('region', 'country', 'local')),
+                             Issue.area_region == choices['gebied'])
+    finished = db.or_(Issue.is_closed.is_(True), Issue.phase == 'vervolg')
+    if choices['stand'] == 'lopend':
+        query = query.filter(db.not_(finished))
+    elif choices['stand'] == 'stemmen':
+        query = query.filter(Issue.phase == 'stemmen', Issue.is_closed.isnot(True))
+    elif choices['stand'] == 'afgerond':
+        query = query.filter(finished)
+    total = query.order_by(None).count()
+    if choices['sorteer'] == 'nieuwste':
+        order = (Issue.created_at.desc(), Issue.id.desc())
+    elif choices['sorteer'] == 'sluit':
+        # The first deadline of the current phase first; without one, and finished, at the bottom.
+        order = (db.case((finished, 1), else_=0), Issue.phase_deadline.is_(None), Issue.phase_deadline.asc(),
+                 Issue.id.desc())
+    else:
+        order = (Issue.last_activity_at.is_(None), Issue.last_activity_at.desc(), Issue.created_at.desc(),
+                 Issue.id.desc())
+    found = query.options(selectinload(Issue.created_by)).order_by(*order).limit(choices['aantal']).all()
+    return with_counts(found), total
 
 
 def with_counts(found):
@@ -703,7 +774,21 @@ def rights_on(user, issue):
         or (own and delete_setting('delete.moderator_can_delete_own_issue_proposals')),
         'delete_issue': can_delete_issue(user, issue),
         'delete_any_issue': admin or (senior and delete_setting('delete.senior_can_delete_issues')),
+        'edit_area': can_edit_area(user, issue),
     }
+
+
+def can_edit_area(user, issue):
+    """Step 1t (A1.4): may change the area of this issue: a moderator, or the
+    organiser of its event (K26)."""
+    if not _acting(user) or issue is None:
+        return False
+    if user.can_moderate():
+        return True
+    if issue.event_id is None:
+        return False
+    from app import event_manage
+    return event_manage.is_organiser_now(issue.event, user)
 
 
 MANAGE_LIST_MAX = 6

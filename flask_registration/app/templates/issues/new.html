@@ -91,6 +91,10 @@
                     placeholder="{{ _('Explain the question. Give context and why it matters.') }}">{{ fd.get('intro', '') }}</textarea>
           {% if errs.get('intro') %}<p class="gu-join__formError">{{ _('Write an introduction.') }}</p>{% endif %}
         </div>
+
+        {#- Step 1t (A1.3): the area, required, under the introduction. #}
+        {% from 'issues/_area_fields.html' import area_fields with context %}
+        {{ area_fields(fd, errs, area_countries) }}
       </div>
 
       {# Online: per fase een startdatum en een tijd, standaard ingevuld (00:00,

@@ -329,7 +329,7 @@ def test_order_up_and_down(app, make_user, on):
 
 def _new_issue(client, event_id, path='/gesprekken/nieuw'):
     title = f'Vraag {_uid()}'
-    resp = _req(client, 'POST', path, data={'title': title, 'intro': 'Uitleg.', 'kind': 'event',
+    resp = _req(client, 'POST', path, data={'title': title, 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'event',
                                             'event_id': str(event_id)})
     return resp, Issue.query.filter_by(title=title).first()
 
@@ -392,7 +392,7 @@ def test_with_events_off_the_issue_form_keeps_its_event_fields(app, make_user):
     client = _client(app, user)
     title = f'Vraag {_uid()}'
     resp = _req(client, 'POST', '/gesprekken/nieuw', data={
-        'title': title, 'intro': 'Uitleg.', 'kind': 'event', 'event_name': 'Oude avond', 'event_location': 'Zaal',
+        'title': title, 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'event', 'event_name': 'Oude avond', 'event_location': 'Zaal',
         'event_day': '2027-02-01', 'event_from': '19:00', 'event_to': '21:00'})
     assert resp.status_code == 302
     issue = Issue.query.filter_by(title=title).one()

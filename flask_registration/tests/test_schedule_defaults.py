@@ -15,7 +15,7 @@ TODAY = date(2027, 3, 1)
 
 
 def _form(**over):
-    data = {'title': 'Een planning', 'intro': 'Uitleg.', 'kind': 'online'}
+    data = {'title': 'Een planning', 'intro': 'Uitleg.', 'area_scope': 'world', 'kind': 'online'}
     for name, (day, time) in issues.default_schedule(TODAY).items():
         data[f'{name}_date'], data[f'{name}_time'] = day, time
     data.update(over)

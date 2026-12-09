@@ -412,7 +412,10 @@ _POLISH_COLUMNS = {
                # Events step 1b (the tables events and event_days come from db.create_all()).
                ('event_id', 'INTEGER NULL REFERENCES events(id)'), ('event_position', 'INTEGER NULL'),
                # Step 1q (D): the last activity (filled by new_markers.backfill_activity).
-               ('last_activity_at', 'TIMESTAMP NULL')),
+               ('last_activity_at', 'TIMESTAMP NULL'),
+               # Step 1t (A1): the area of an issue (app/areas.py).
+               ('area_scope', 'VARCHAR(10) NULL'), ('area_region', 'VARCHAR(10) NULL'),
+               ('area_country', 'VARCHAR(2) NULL'), ('area_place', 'VARCHAR(120) NULL')),
     # Delete rights step 1: a proposal can be soft-hidden (the table
     # moderation_actions comes from db.create_all()).
     'issue_proposals': (('hidden_at', 'TIMESTAMP NULL'),
@@ -534,6 +537,11 @@ _INDEXES = (
     ('issues', 'event_id'),  # events step 1b
     ('posts', 'issue_proposal_id'),  # polijstronde P5
     ('notifications', ('user_id', 'event_key')),  # notifications step 3a-2: the tick's de-dup lookup
+    # Step 1t (A2.11): the filters and the order of Have your say.
+    ('issues', 'area_region'),
+    ('issues', 'area_country'),
+    ('issues', 'phase'),
+    ('issues', 'last_activity_at'),
 )
 
 
@@ -1084,6 +1092,8 @@ def create_app():
 
     from app import events as _events
 
+    from app import areas as _areas
+
     @app.context_processor
     def inject_babel():
         """Inject babel utilities and the language register into templates."""
@@ -1091,6 +1101,7 @@ def create_app():
         lang = i18n.normalize(get_locale())
         return dict(
             fr_of=i18n.fr_of,   # step 1o8 (C): "de" or "d'" before a name in French
+            areas=_areas,       # step 1t (A): the area of an issue (labels, regions)
             _=gettext,
             # The same language gettext picks (session, else Accept-Language).
             lang=lang,

@@ -961,7 +961,7 @@ class Issue(db.Model):
     final_vote             = db.Column(db.Boolean, nullable=False, default=True)
     # Fase: de waarden van ISSUE_PHASES (polijstronde P6: met 'samenvatten'
     # tussen stemmen en vervolg als final_vote aanstaat; zie phases).
-    phase                  = db.Column(db.String(12), nullable=False, default='feiten')
+    phase                  = db.Column(db.String(12), nullable=False, default='feiten', index=True)
     phase_started_at       = db.Column(db.DateTime, nullable=True)
     phase_deadline         = db.Column(db.DateTime, nullable=True)
     created_by_id          = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
@@ -995,10 +995,16 @@ class Issue(db.Model):
     event_position         = db.Column(db.Integer, nullable=True)
     # Step 1q (D): the last new proposal, fact or contribution, or the last phase change
     # (app/new_markers.py), so a list knows "new contributions" in a fixed number of queries.
-    last_activity_at       = db.Column(db.DateTime, nullable=True)
+    last_activity_at       = db.Column(db.DateTime, nullable=True, index=True)
     # Archived (Toegang.dc.html, delete flow step 1): hidden from the public
     # listings, still reachable by its URL; archiving also closes the issue.
     archived_at            = db.Column(db.DateTime, nullable=True)
+    # Step 1t (A1, app/areas.py): the area: world, region, country or local (empty for old rows
+    # until `flask gebied-vaststellen`); the region of the logo, the country (ISO2) and the place.
+    area_scope             = db.Column(db.String(10), nullable=True)
+    area_region            = db.Column(db.String(10), nullable=True, index=True)
+    area_country           = db.Column(db.String(2), nullable=True, index=True)
+    area_place             = db.Column(db.String(120), nullable=True)
 
     @property
     def is_archived(self):

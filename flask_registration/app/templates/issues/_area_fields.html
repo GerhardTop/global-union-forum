@@ -1,0 +1,59 @@
+{#
+  Partial: issues/_area_fields.html (step 1t, A1.3 and A1.4,
+  docs/design/zoeken-filteren.html C). The area of an issue: World, Region,
+  Country or Local next to each other (gu-newtype), then the region, the
+  country (typing, static/js/combo.js; without JavaScript the plain select)
+  or the country and the place. Which detail fields show follows the chosen
+  radio in CSS (:has), so it works without JavaScript too. Used by the form
+  New issue (also inside an event) and the manage page of an issue.
+  area_fields(fd, errs, countries): fd the values, errs the errors, countries
+  [(iso2, name)] in the reader's language.
+#}
+{% macro area_fields(fd, errs, countries) %}
+{% set scope = fd.get('area_scope') or '' %}
+<fieldset class="gu-forum__newfield gu-newtype gu-newissue__area">
+  {# TRANSLATORS: legend of the choice of the area of an issue: World, Region, Country or Local (T1: one word). #}
+  <legend>{{ _('Area') }}</legend>
+  <div class="gu-newtype__grid gu-newtype__grid--four">
+    {# TRANSLATORS: a choice of the area of an issue: about one region of the world (Europe, Asia...). #}
+    {% for value, label in [('world', areas.world_label()), ('region', _('Region')), ('country', _('Country')), ('local', pgettext('area', 'Local'))] %}
+    <label class="gu-newtype__option">
+      <input type="radio" name="area_scope" value="{{ value }}"{% if scope == value %} checked{% endif %}>
+      <span><strong>{{ label }}</strong></span>
+    </label>
+    {% endfor %}
+  </div>
+  {% if errs.get('area_scope') %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: no area chosen. #}{{ _('Choose an area.') }}</p>{% endif %}
+  <div class="gu-newissue__areadetail">
+    <div class="gu-forum__newfield gu-newissue__arearegion">
+      <label for="area_region">{{ _('Region') }}</label>
+      <select name="area_region" id="area_region" class="gu-input{% if errs.get('area_region') %} gu-input--error{% endif %}">
+        {# TRANSLATORS: the empty choice of the list of regions in the issue form. #}
+        <option value="">{{ _('Choose a region') }}</option>
+        {% for code, name in areas.region_choices() %}
+        <option value="{{ code }}"{% if fd.get('area_region') == code %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+      {% if errs.get('area_region') %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: the area is a region, but no region chosen. #}{{ _('Choose a region.') }}</p>{% endif %}
+    </div>
+    <div class="gu-forum__newfield gu-newissue__areacountry">
+      <label for="area_country">{{ _('Country') }}</label>
+      <select name="area_country" id="area_country" data-combo class="gu-input{% if errs.get('area_country') %} gu-input--error{% endif %}">
+        <option value="">{{ _('Choose a country') }}</option>
+        {% for code, name in countries %}
+        <option value="{{ code }}"{% if fd.get('area_country') == code %} selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+      {% if errs.get('area_country') %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: the area is a country or local, but no country chosen. #}{{ _('Choose a country.') }}</p>{% endif %}
+    </div>
+    <div class="gu-forum__newfield gu-newissue__areaplace">
+      {# TRANSLATORS: label of the place (a town or city) of a local issue (T1: one word). #}
+      <label for="area_place">{{ _('Place') }}</label>
+      <input type="text" name="area_place" id="area_place" maxlength="120" autocomplete="off"
+             class="gu-input{% if errs.get('area_place') %} gu-input--error{% endif %}" value="{{ fd.get('area_place') or '' }}">
+      {% if errs.get('area_place') %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: a local issue without a place. #}{{ _('Enter a place.') }}</p>{% endif %}
+    </div>
+  </div>
+</fieldset>
+<script src="{{ static_v('js/combo.js') }}" nonce="{{ csp_nonce() }}" defer></script>
+{% endmacro %}

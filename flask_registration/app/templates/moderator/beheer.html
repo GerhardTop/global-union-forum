@@ -72,6 +72,20 @@
           </div>
         </section>
 
+        {# ── Step 1t (A1.4): the area, for a moderator and the organiser within their event. ── #}
+        {% if rights.edit_area %}
+        {% from 'issues/_area_fields.html' import area_fields with context %}
+        <section class="gu-mgmt__card" id="gebied" aria-labelledby="mgmtArea">
+          <h2 class="gu-eyebrow gu-mgmt__accent" id="mgmtArea">{{ _('Area') }}</h2>
+          <form method="POST" action="{{ url_for('issues.set_area', issue_id=issue.id) }}" class="gu-newissue" novalidate>
+            {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+            <input type="hidden" name="next" value="{{ here }}">
+            {{ area_fields(area_values, area_errors, area_countries) }}
+            <button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }}</button>
+          </form>
+        </section>
+        {% endif %}
+
         {# ── Proposals ──────────────────────────────────────────── #}
         <section class="gu-mgmt__card gu-mgmt__props" id="voorstellen" aria-labelledby="mgmtProps">
           <div class="gu-mgmt__propshead">

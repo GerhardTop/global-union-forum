@@ -3731,6 +3731,25 @@ select[size="0"]:not([multiple]) {
 
 /* ── Polijstronde P1: kruimelpad en het overzicht "Denk mee" ─────────────── */
 .gu-issuelist__filter { margin: 4px 0 20px; }
+/* Step 1t (A2, docs/design/zoeken-filteren.html A): the search and filter
+   form above the list, the status with the number, and Show more. On a phone
+   Search and Sort take the full width, Area and Country next to each other. */
+.gu-issuefilter { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: end; margin: 0 0 14px; }
+.gu-issuefilter__field label { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--gu-fg-2); margin: 0 0 6px; }
+.gu-issuefilter__field .gu-input { inline-size: 100%; box-sizing: border-box; }
+.gu-issuefilter__search { position: relative; }
+.gu-issuefilter__search svg { position: absolute; inset-inline-start: 12px; inset-block-start: 50%; transform: translateY(-50%); color: var(--gu-fg-3); pointer-events: none; }
+.gu-issuefilter__search .gu-input { padding-inline-start: 38px; }
+.gu-issuefilter__submit { justify-self: start; }
+.gu-issuefilter__bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 0 0 12px; }
+.gu-issuefilter__bar .gu-factspage__filter { margin: 0; }
+.gu-issuefilter__count { font-size: 0.875rem; color: var(--gu-fg-3); }
+.gu-issuelist__more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 20px 0 0; }
+.gu-issuelist__more span { font-size: 0.8125rem; color: var(--gu-fg-3); }
+@media (max-width: 600px) {
+  .gu-issuefilter { grid-template-columns: 1fr 1fr; }
+  .gu-issuefilter__field--search, .gu-issuefilter__field--sort { grid-column: 1 / -1; }
+}
 .gu-issuelist__meta { flex-wrap: wrap; column-gap: 14px; row-gap: 4px; align-items: center; }
 .gu-issuelist__phase {
   display: inline-block;
@@ -4069,6 +4088,22 @@ select[size="0"]:not([multiple]) {
 .gu-newissue__section .gu-newtype legend { margin-bottom: 8px; }
 .gu-newtype__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .gu-newtype__grid .gu-newtype__option { margin: 0; height: 100%; }
+/* Step 1t (A1.3, docs/design/zoeken-filteren.html C): the area of an issue.
+   Four choices next to each other; the detail fields follow the chosen
+   radio (no JavaScript needed): Region the region, Country the country,
+   Local the country and the place. */
+.gu-newtype__grid--four { grid-template-columns: repeat(4, 1fr); }
+.gu-newissue__areadetail { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block-start: 4px; }
+.gu-newissue__areadetail > .gu-forum__newfield { display: none; margin: 0; }
+.gu-newissue__area:has(input[value="region"]:checked) .gu-newissue__arearegion,
+.gu-newissue__area:has(input[value="country"]:checked) .gu-newissue__areacountry,
+.gu-newissue__area:has(input[value="local"]:checked) .gu-newissue__areacountry,
+.gu-newissue__area:has(input[value="local"]:checked) .gu-newissue__areaplace { display: block; }
+.gu-newissue__areadetail .gu-input { inline-size: 100%; box-sizing: border-box; }
+@media (max-width: 600px) {
+  .gu-newtype__grid--four { grid-template-columns: 1fr 1fr; }
+  .gu-newissue__areadetail { grid-template-columns: 1fr; }
+}
 /* Events step 1c: three formats of an event side by side. */
 .gu-newtype__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 559px) { .gu-newtype__grid { grid-template-columns: 1fr; } }
