@@ -44,6 +44,9 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Beheer van een event door de organisator: de knop Beheer op de eventpagina, de pagina met Meldingen en Vraagstukken, en de lege toestand (stap 1q2, K26) | /<code>, /events/<code>/beheer | docs/design/event-beheer.html |
 | Familietest 2: het profiel met Opgeslagen, Optioneel en het landveld; de melding na melden; de meldknop bij een vraagstuk; de eventpagina van de organisator; de beheerpagina in drie toestanden; de keuze Na afloop (stap 1r, K27) | /profile, /vraagstuk/<id>, /<code>, /events/<code>/beheer, /events/<code>/instellingen | docs/design/familietest-2.html |
 | Startpagina: de hero met zeven blokjes naast de alinea's (computer) en als openklapbare blokjes (telefoon) (stap 1s, familietest punt b) | / | docs/design/home-hero.html |
+| Denk mee: zoeken, gebied, land, sorteren en stand; het gebied in Nieuw vraagstuk (stap 1t, familietest punt f) | /gesprekken, /gesprekken/nieuw | docs/design/zoeken-filteren.html |
+| Een andere grafiek vragen, en Grafiek vragen in de kolom Feiten (stap 1t) | /vraagstuk/<id>/cijfer/<post_id>, /vraagstuk/<id> | docs/design/andere-grafiek.html |
+| Discussie: sorteren op Beste of Tijd, met het i-knopje (stap 1t, familietest punt a) | /vraagstuk/<id> (discussie), Het gesprek | docs/design/discussie-sorteren.html |
 
 Main.html toont nu ook de ingang naar het vraagstukbeheer: in de rechterkolom "Vraagstukken beheren" staat per vraagstuk een Beheer-link naar docs/design/beheer.html. Toegang.html is niet het rollenbeheer, maar de ingang van de verwijder-flow: het Beheer-menu op het vraagstuk (fasen beheren, archiveren, verwijderen). Gebruiker.html (gebruikersmoderatie: waarschuwingen, schorsingen, account verwijderen) is een geplande functie en nog niet gebouwd.
 
