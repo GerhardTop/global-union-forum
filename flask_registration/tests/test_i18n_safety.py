@@ -270,6 +270,7 @@ SAME_IN_DUTCH = {
     'UNFCCC': 'naam van een verdrag',
     'Man': 'in het Nederlands gelijk (antwoord op de vraag naar geslacht, representativiteit)',
     '%(num)d min': 'afkorting van minuten, ook in het Nederlands (step 1q2)',
+    '%(place)s, %(country)s': 'plaats en land met een komma, in elke taal gelijk (step 1t)',
 }
 
 
@@ -291,6 +292,8 @@ SAME_IN_GERMAN = {
     'ISO, IEC, ITU': 'Name einer Organisation', 'UN': 'Name einer Organisation', 'UN, ILO': 'Name einer Organisation',
     'Codex Alimentarius': 'Name eines Standards', 'Basel III': 'Name eines Standards', 'IFRS': 'Name eines Standards',
     'UNCAC': 'Name eines Abkommens', 'UNFCCC': 'Name eines Abkommens',
+    'Region': 'im Deutschen gleich (step 1t)',
+    '%(place)s, %(country)s': 'Ort und Land mit Komma, in jeder Sprache gleich (step 1t)',
 }
 
 
@@ -305,6 +308,8 @@ SAME_IN_SPANISH = {
     'Codex Alimentarius': 'nombre de una norma', 'IASB': 'nombre de una organización',
     'Total': 'igual en español',
     '%(num)d min': 'abreviatura de minutos, igual en español',
+    'Asia': 'igual en español (step 1t)', 'Local': 'igual en español (step 1t)',
+    '%(place)s, %(country)s': 'lugar y país con coma, igual en todos los idiomas (step 1t)',
 }
 
 
@@ -334,6 +339,8 @@ SAME_IN_FRENCH = {
     'Convention 108+': "nom d'une convention",
     'Public': 'identique en français (la colonne des événements publics)',
     '%(num)d min': 'abréviation de minutes, identique en français',
+    'Europe': 'identique en français (step 1t)', 'Local': 'identique en français (step 1t)',
+    '%(place)s, %(country)s': 'lieu et pays avec une virgule, identique partout (step 1t)',
 }
 
 

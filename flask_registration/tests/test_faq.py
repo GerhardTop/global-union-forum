@@ -36,9 +36,9 @@ def test_one_list_with_the_same_shape():
     # Theme 4 has one question more that only shows with PARTICIPANT_PROFILE
     # on (representativeness 1e); the page without the switch has 7. Theme 3
     # likewise one that only shows with EVENTS on (events step 1g).
-    assert [len(q) for _t, q in faq.FAQ] == [5, 5, 8, 8]
+    assert [len(q) for _t, q in faq.FAQ] == [5, 5, 9, 8]
     for lang in ('nl', 'en'):
-        assert [len(q) for _t, q in SNAPSHOT[lang]] == [5, 5, 7, 7]
+        assert [len(q) for _t, q in SNAPSHOT[lang]] == [5, 5, 8, 7]
 
 
 def test_no_long_or_short_dashes():
@@ -69,7 +69,7 @@ def test_page_in_dutch(app):
     for theme in ('Global Union Forum', 'Manifest', 'Hoe het werkt', 'Account en privacy'):
         assert f'>{theme}</h2>' in page
     assert 'Wat is Global Union?' in page and 'Zestien jaar.' in page
-    assert page.count('<details class="gu-faq__item"') == 24
+    assert page.count('<details class="gu-faq__item"') == 25
     assert not re.search(r'<details[^>]*\bopen\b', page)  # standaard alles dicht
     assert '<a href="/privacy">privacy-pagina</a>' in page
     assert 'risico&#39;s' in page  # platte tekst wordt ge-escaped
@@ -82,7 +82,7 @@ def test_page_in_english(app):
         assert f'>{theme}</h2>' in page
     assert 'What is Global Union?' in page and 'Sixteen.' in page
     assert '<a href="/privacy">privacy page</a>' in page
-    assert page.count('<details class="gu-faq__item"') == 24
+    assert page.count('<details class="gu-faq__item"') == 25
 
 
 def test_nav_item(app):

@@ -1,0 +1,26 @@
+{#
+  Partial: forum/_discsort.html (step 1t, D, docs/design/discussie-sorteren.html).
+  Sort a discussion on Best or Time, in the form of the sorting of the facts
+  (gu-bigp__sort): a GET form that keeps the other choices in the address;
+  with JavaScript a choice works at once (static/js/discsort.js), without it
+  the button. The i button explains Best (the tooltip form of AI selection).
+  Context: discussion_order, anchor (where the page lands).
+#}
+<form method="GET" action="{{ request.path }}{% if anchor %}#{{ anchor }}{% endif %}" class="gu-bigp__sort gu-discsort" data-discsort>
+  {% for key, value in request.args.items(multi=True) if key != 'sorteer' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+  <label for="discSort-{{ thread.id }}">{{ _('Sort') }}</label>
+  <select name="sorteer" id="discSort-{{ thread.id }}">
+    {# TRANSLATORS: an order of a discussion: contributions with a mark of quality first, then the most agree minus disagree. #}
+    <option value="beste"{% if discussion_order == 'beste' %} selected{% endif %}>{{ pgettext('discussion order', 'Best') }}</option>
+    {# TRANSLATORS: an order of a discussion: in the order of posting, the oldest first. #}
+    <option value="tijd"{% if discussion_order == 'tijd' %} selected{% endif %}>{{ pgettext('discussion order', 'Time') }}</option>
+  </select>
+  <noscript><button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Sort') }}</button></noscript>
+  <span class="gu-aisel gu-discsort__info" data-ai-tip>
+    {# TRANSLATORS: accessible name of the small i button next to the order of a discussion. #}
+    <button type="button" class="gu-aisel__btn gu-discsort__infobtn" aria-expanded="false" aria-describedby="discSortTip-{{ thread.id }}" aria-label="{{ _('How does Best work?') }}">i</button>
+    {# TRANSLATORS: the tooltip of the i button next to the order of a discussion. #}
+    <span class="gu-aisel__tip" role="tooltip" id="discSortTip-{{ thread.id }}">{{ _('First contributions with a mark of quality, then the rest. In both groups: most agree minus disagree on top.') }}</span>
+  </span>
+</form>
+<script src="{{ static_v('js/discsort.js') }}" nonce="{{ csp_nonce() }}" defer></script>

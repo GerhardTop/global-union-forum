@@ -133,6 +133,8 @@
       <section class="gu-cockpit__panel gu-cockpit__discussion{% if big.expanded == 'discussion' %} is-expanded{% endif %}" id="panel-discussion" data-panel="discussion" role="tabpanel" aria-labelledby="discussionTitle">
         <div class="gu-cockpit__panelhead">
           <h2 class="gu-cockpit__title" id="discussionTitle">{{ _('Discussion') }}</h2>
+          {#- Step 1t (D1): Best or Time, on the right in the head. #}
+          {% if has_discussion and discussion_sortable %}{% with anchor='panel-discussion' %}{% include 'forum/_discsort.html' %}{% endwith %}{% endif %}
           <button type="button" class="gu-iconbtn gu-cockpit__expand" data-expand="discussion" title="{{ _('Enlarge') }}" aria-label="{{ _('Enlarge') }}: {{ _('Discussion') }}" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
           <button type="button" class="gu-iconbtn gu-cockpit__shrink" data-collapse title="{{ _('Reduce') }}" aria-label="{{ _('Reduce') }}: {{ _('Discussion') }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg></button>
         </div>

@@ -108,8 +108,9 @@ class TestCsrf:
     def test_every_reply_form_carries_a_token(self, app, thread):
         client = _client_for(app, _make_user('anna'))
         html = _req(client, 'GET', f'/forum/{thread.id}').get_data(as_text=True)
-        forms = re.findall(r'<form[^>]*action="/forum/%d"[^>]*>(.*?)</form>' % thread.id, html, re.S)
-        # Composer + inline reactieformulier onder het openingsbericht.
+        forms = re.findall(r'<form(?![^>]*method="GET")[^>]*action="/forum/%d"[^>]*>(.*?)</form>' % thread.id, html, re.S)
+        # Composer + inline reactieformulier onder het openingsbericht (the
+        # GET form to sort the discussion, step 1t, needs no token).
         assert len(forms) == 2
         assert all('name="csrf_token"' in f for f in forms)
         # Geen dubbele id="csrf_token" over de vele formulieren heen.

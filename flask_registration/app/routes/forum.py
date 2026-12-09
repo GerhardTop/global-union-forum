@@ -948,6 +948,35 @@ def _contrib_open(issue):
     return issue is None or issues.is_open_now(issue)
 
 
+DISCUSSION_ORDERS = ('beste', 'tijd')
+BEST_FROM = 10   # Step 1t (D4): from this many contributions on, Best is the default
+
+
+def discussion_sort(asked, count):
+    """The order of a discussion: the reader's choice in the address, else
+    Time below BEST_FROM contributions and Best from there."""
+    if asked in DISCUSSION_ORDERS:
+        return asked
+    return 'beste' if count >= BEST_FROM else 'tijd'
+
+
+def best_order(posts, quality_awards, conduct_cases, stance_counts, viewer):
+    """Step 1t (D2, decision Gerhard): first the contributions with a mark of
+    quality, then those without; in both groups the most agree minus disagree
+    on top; at an equal score the newest first."""
+    def marked(p):
+        qa = quality_awards.get(p.id)
+        case = (conduct_cases or {}).get(p.id)
+        return bool(qa and qa.status == 'toegekend' and not p.is_deleted_body
+                     and not (case is not None and case.removes_from_thread))
+
+    def key(p):
+        c = stance_counts.get(p.id) or {}
+        return (0 if marked(p) else 1, -(c.get('eens', 0) - c.get('oneens', 0)),
+                -(p.created_at.timestamp() if p.created_at else 0), -p.id)
+    return sorted(posts, key=key)
+
+
 def _thread_context(thread, branch_root_id=None, issue=None):
     """De templatecontext van de discussie (de gesprekspagina, een tak of de
     cockpit van een vraagstuk). De berichten en de handhavingsgegevens worden
@@ -1009,6 +1038,20 @@ def _thread_context(thread, branch_root_id=None, issue=None):
     else:  # geen openingsbericht (oude data): de hoofdberichten zelf bovenaan
         top_posts = [p for p in all_posts if p.parent_id is None]
 
+    # Step 1t (D, docs/design/discussie-sorteren.html): the order of the first
+    # replies, Best or Time; replies to them stay in the order of posting.
+    stance_counts = _stance_counts(all_ids)
+    discussion_count = sum(1 for p in all_posts if p.id not in removed_ids and not p.is_op)
+    discussion_order = discussion_sort(request.args.get('sorteer'), discussion_count)
+    if branch_root is None and discussion_order == 'beste':
+        firsts = top_posts if (drop_op or op is None) else tree_children.get(op.id, [])
+        ranked = best_order(firsts, quality_awards, conduct_cases, stance_counts, current_user)
+        if drop_op or op is None:
+            top_posts = ranked
+        else:
+            tree_children = dict(tree_children)
+            tree_children[op.id] = ranked
+
     # Aantal zichtbare onderliggende reacties per bericht (alle niveaus), voor
     # "n reacties verborgen" en de doorlink. Breedte-eerst, zonder recursie.
     order, queue = [], deque(top_posts)
@@ -1030,7 +1073,6 @@ def _thread_context(thread, branch_root_id=None, issue=None):
             (0 if (c.id in hidden_ids and not descendant_counts.get(c.id)) else 1) + shown_counts.get(c.id, 0)
             for c in tree_children.get(p.id, []))
 
-    stance_counts = _stance_counts(all_ids)
     # Stemmen (fase E, stap 4): alleen in de stemfase de tussenstand en je eigen stem.
     # Stap 5c: loopt er een extra publieke ronde, dan gaat het stemmen daarover.
     vote_tally, vote_mine, vote_round = None, None, None
@@ -1099,6 +1141,8 @@ def _thread_context(thread, branch_root_id=None, issue=None):
         moved_ids=moved_ids,
         hidden_ids=hidden_ids,
         top_posts=top_posts,
+        discussion_order=discussion_order,
+        discussion_sortable=branch_root is None,
         level_offset=1 if drop_op else 0,
         tree_children=tree_children,
         branch_root=branch_root,

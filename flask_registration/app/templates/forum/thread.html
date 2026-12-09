@@ -184,6 +184,8 @@
     {# Fase E: het feitenblok van een voorstel, boven de discussie (niet in een tak). #}
     {% if thread.proposal and branch_root is none %}{% include 'forum/_facts.html' %}{% endif %}
 
+    {#- Step 1t (D1): Best or Time, on the right above the discussion. #}
+    {% if discussion_sortable %}<div class="gu-discsort__head">{% with anchor=None %}{% include 'forum/_discsort.html' %}{% endwith %}</div>{% endif %}
     {% include 'forum/_discussion.html' %}
 
   </div>

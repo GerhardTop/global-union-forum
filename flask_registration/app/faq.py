@@ -139,6 +139,13 @@ FAQ = [
          lazy_gettext('A medal that is given automatically to a contribution that moves the discussion forward. That '
                        'can be a new argument or support with a source. No quality mark is not a punishment. Style and '
                        'language skills do not count.')),
+        # TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best in a discussion.
+        (lazy_gettext('How does the order Best work in a discussion?'),
+         lazy_gettext('With Best you first see the contributions with a quality mark, then the rest. In both groups '
+                       'the contribution with the most agree minus disagree is on top. At an equal score the newest '
+                       'first. Replies stay under their reaction. With Time you see the order of posting. The AI '
+                       'judges every contribution for the quality mark. A moderator can change that, and you can '
+                       'report it.')),
         # TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
         (lazy_gettext('How do I earn the right to vote?'),
          _VOTING_RIGHT),

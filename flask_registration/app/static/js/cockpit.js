@@ -207,6 +207,7 @@
    or click toggles it (aria-expanded), Escape and a tap elsewhere close it. */
 (function () {
   'use strict';
+  window.__guAiTip = true;   // step 1t (D): static/js/discsort.js leaves the i button of the discussion to this
   function close(wrap) {
     wrap.classList.remove('is-open');
     var btn = wrap.querySelector('button');

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 21:33+0100\n"
+"POT-Creation-Date: 2026-12-09 21:39+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -492,86 +492,96 @@ msgstr "¿Qué es el sello de calidad?"
 msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
 msgstr "Una medalla que se da automáticamente a una contribución que hace avanzar el debate. Puede ser un argumento nuevo o un respaldo con una fuente. No tener sello de calidad no es un castigo. El estilo y el dominio del idioma no cuentan."
 
-#. TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
+#. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
+#. in a discussion.
 #: app/faq.py:143
+msgid "How does the order Best work in a discussion?"
+msgstr "¿Cómo funciona el orden Mejores en un debate?"
+
+#: app/faq.py:144
+msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
+msgstr "Con Mejores ves primero las aportaciones con sello de calidad y después el resto. En ambos grupos arriba está la aportación con más «de acuerdo» menos «en desacuerdo». En caso de empate, la más reciente primero. Las respuestas quedan bajo su comentario. Con Tiempo ves el orden de publicación. La IA evalúa cada aportación para el sello de calidad. Un moderador puede cambiarlo y tú puedes denunciarlo."
+
+#. TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
+#: app/faq.py:150
 msgid "How do I earn the right to vote?"
 msgstr "¿Cómo consigo el derecho a voto?"
 
 #. TRANSLATORS: faq, vraag 3.6 en antwoord 3.6
-#: app/faq.py:146
+#: app/faq.py:153
 msgid "Which ground rules apply, and what happens when they are broken?"
 msgstr "¿Qué reglas del juego se aplican y qué pasa si alguien las incumple?"
 
-#: app/faq.py:147
+#: app/faq.py:154
 msgid "There are conduct rules: stay respectful, stay on topic and one account per person. These are enforced. There are also quality guidelines, such as well-founded and concrete. These are rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public background page with an explanation. You can object to that there. Nothing is removed for good. Only pure spam and gross abuse are hidden completely."
 msgstr "Hay normas de conducta: mantener el respeto, no salirse del tema y una cuenta por persona. Estas se hacen cumplir. También hay pautas de calidad, como estar fundamentado y ser concreto. Estas se premian, pero no se imponen. Cuando una norma se incumple claramente, la contribución pasa a una página de contexto pública con una explicación. Allí puedes presentar una objeción. Nada se elimina para siempre. Solo el spam puro y el abuso grave se ocultan por completo."
 
 #. TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
-#: app/faq.py:153
+#: app/faq.py:160
 msgid "How do you prevent double voting or fake accounts?"
 msgstr "¿Cómo evitan los votos dobles o las cuentas falsas?"
 
 #. TRANSLATORS: faq, thema 4
-#: app/faq.py:158
+#: app/faq.py:165
 msgid "Account and privacy"
 msgstr "Cuenta y privacidad"
 
 #. TRANSLATORS: faq, vraag 4.1 en antwoord 4.1
-#: app/faq.py:160
+#: app/faq.py:167
 msgid "How do I create an account?"
 msgstr "¿Cómo creo una cuenta?"
 
-#: app/faq.py:161
+#: app/faq.py:168
 msgid "Choose a name and enter an email address. That email address is only for recovery and is never shown. Accept the ground rules and you can start. You do not have to pay and you do not need to show any ID."
 msgstr "Elige un nombre y escribe un correo electrónico. Ese correo solo sirve para recuperar la cuenta y nunca se muestra. Acepta las reglas del juego y ya puedes empezar. No tienes que pagar ni mostrar ningún documento de identidad."
 
 #. TRANSLATORS: faq, vraag 4.2 en antwoord 4.2
-#: app/faq.py:165
+#: app/faq.py:172
 msgid "Why can I take part under a username?"
 msgstr "¿Por qué puedo participar con un nombre de usuario?"
 
-#: app/faq.py:166
+#: app/faq.py:173
 msgid "We want you to be able to join the discussion freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
 msgstr "Queremos que puedas participar en el debate con libertad, sin tener que rendir cuentas aquí ante nadie. Un nombre de usuario lo hace posible. En muchos países, participar en política puede traer riesgos. Exigir la identidad dejaría fuera justo a las personas que queremos alcanzar."
 
 #. TRANSLATORS: faq, vraag 4.3 en antwoord 4.3
-#: app/faq.py:170
+#: app/faq.py:177
 msgid "Which data do you keep, and what for?"
 msgstr "¿Qué datos guardan y para qué?"
 
 #. TRANSLATORS: faq, vraag 4.4 en antwoord 4.4
-#: app/faq.py:174
+#: app/faq.py:181
 msgid "Who can see what I write?"
 msgstr "¿Quién puede ver lo que escribo?"
 
-#: app/faq.py:175
+#: app/faq.py:182
 msgid "Your contributions are public and visible under your username. Anyone can read them. Your email address and any private details stay private."
 msgstr "Tus contribuciones son públicas y se ven con tu nombre de usuario. Cualquiera puede leerlas. Tu correo electrónico y tus datos privados siguen siendo privados."
 
 #. TRANSLATORS: faq, vraag 4.5 en antwoord 4.5
-#: app/faq.py:178
+#: app/faq.py:185
 msgid "What is the minimum age?"
 msgstr "¿Cuál es la edad mínima?"
 
-#: app/faq.py:179
+#: app/faq.py:186
 msgid "Sixteen."
 msgstr "Dieciséis años."
 
 #. TRANSLATORS: faq, vraag 4.6 en antwoord 4.6
-#: app/faq.py:181
+#: app/faq.py:188
 msgid "How do I delete my account or my data?"
 msgstr "¿Cómo elimino mi cuenta o mis datos?"
 
-#: app/faq.py:182
+#: app/faq.py:189
 msgid "You can do that in your account settings or on request. Your personal data, such as your email address and profile, is then erased."
 msgstr "Puedes hacerlo en la configuración de tu cuenta o pedirlo. Entonces se borran tus datos personales, como tu correo electrónico y tu perfil."
 
 #. TRANSLATORS: faq, vraag 4.7 en antwoord 4.7
-#: app/faq.py:185
+#: app/faq.py:192
 msgid "What happens to my contributions after I delete my account?"
 msgstr "¿Qué pasa con mis contribuciones cuando elimino mi cuenta?"
 
-#: app/faq.py:186
+#: app/faq.py:193
 msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
 msgstr "Tus contribuciones se quedan, pero ya no están vinculadas a tu nombre. Así, los debates y las votaciones en los que participaron otras personas siguen teniendo sentido. Solo desaparece el vínculo contigo."
 
@@ -1194,135 +1204,135 @@ msgstr "Este enlace caduca en 24 horas."
 msgid "If you did not create an account, you can ignore this email."
 msgstr "Si no has creado una cuenta, puedes ignorar este correo."
 
-#: app/routes/admin.py:386
+#: app/routes/admin.py:387
 msgctxt "month"
 msgid "Jan"
 msgstr "ene"
 
-#: app/routes/admin.py:386
+#: app/routes/admin.py:387
 msgctxt "month"
 msgid "Feb"
 msgstr "feb"
 
-#: app/routes/admin.py:386
+#: app/routes/admin.py:387
 msgctxt "month"
 msgid "Mar"
 msgstr "mar"
 
-#: app/routes/admin.py:386
+#: app/routes/admin.py:387
 msgctxt "month"
 msgid "Apr"
 msgstr "abr"
 
-#: app/routes/admin.py:387
+#: app/routes/admin.py:388
 msgctxt "month"
 msgid "May"
 msgstr "may"
 
-#: app/routes/admin.py:387
+#: app/routes/admin.py:388
 msgctxt "month"
 msgid "Jun"
 msgstr "jun"
 
-#: app/routes/admin.py:387
+#: app/routes/admin.py:388
 msgctxt "month"
 msgid "Jul"
 msgstr "jul"
 
-#: app/routes/admin.py:387
+#: app/routes/admin.py:388
 msgctxt "month"
 msgid "Aug"
 msgstr "ago"
 
-#: app/routes/admin.py:388
+#: app/routes/admin.py:389
 msgctxt "month"
 msgid "Sep"
 msgstr "sept"
 
-#: app/routes/admin.py:388
+#: app/routes/admin.py:389
 msgctxt "month"
 msgid "Oct"
 msgstr "oct"
 
-#: app/routes/admin.py:388
+#: app/routes/admin.py:389
 msgctxt "month"
 msgid "Nov"
 msgstr "nov"
 
-#: app/routes/admin.py:388
+#: app/routes/admin.py:389
 msgctxt "month"
 msgid "Dec"
 msgstr "dic"
 
-#: app/routes/admin.py:440
+#: app/routes/admin.py:441
 msgid "Write a message to the user first."
 msgstr "Primero escribe un mensaje a esta persona."
 
-#: app/routes/admin.py:449
+#: app/routes/admin.py:450
 msgid "The warning has been sent."
 msgstr "La advertencia se ha enviado."
 
-#: app/routes/admin.py:476
+#: app/routes/admin.py:477
 msgid "Choose 7 or 30 days."
 msgstr "Elige 7 o 30 días."
 
-#: app/routes/admin.py:478
+#: app/routes/admin.py:479
 msgid "Write the reason for the suspension first."
 msgstr "Primero escribe el motivo de la suspensión."
 
-#: app/routes/admin.py:489
+#: app/routes/admin.py:490
 #, python-format
 msgid "@%(username)s has been suspended for %(days)s days."
 msgstr "La cuenta @%(username)s queda suspendida durante %(days)s días."
 
-#: app/routes/admin.py:519
+#: app/routes/admin.py:520
 msgid "The username does not match. Nothing was deleted."
 msgstr "El nombre de usuario no coincide. No se ha eliminado nada."
 
 #. TRANSLATORS: after deleting an account; %(label)s is the label shown instead
 #. of the name ("Former account").
-#: app/routes/admin.py:527
+#: app/routes/admin.py:528
 #, python-format
 msgid "The account @%(username)s has been deleted. Its contributions now show as %(label)s."
 msgstr "La cuenta @%(username)s se ha eliminado. Sus contribuciones aparecen ahora como %(label)s."
 
-#: app/routes/admin.py:577
+#: app/routes/admin.py:578
 msgid "Choose what to do with this report."
 msgstr "Elige qué hacer con este reporte."
 
-#: app/routes/admin.py:580
+#: app/routes/admin.py:581
 msgid "The report has been handled."
 msgstr "El reporte se ha gestionado."
 
-#: app/routes/admin.py:754 app/templates/admin/proposal_limits.html:26
+#: app/routes/admin.py:755 app/templates/admin/proposal_limits.html:26
 msgid "Enter a whole number from 1 to 365."
 msgstr "Introduce un número entero del 1 al 365."
 
 #. heading of the list of issues on the event page (the number follows).
-#: app/routes/admin.py:783 app/templates/events/form.html:106
+#: app/routes/admin.py:784 app/templates/events/form.html:106
 #: app/templates/events/manage.html:297 app/templates/events/page.html:94
 #: app/templates/issues/index.html:22 app/templates/moderator/events.html:32
 msgid "Issues"
 msgstr "Cuestiones"
 
-#: app/routes/admin.py:784 app/templates/issues/proposal.html:58
+#: app/routes/admin.py:785 app/templates/issues/proposal.html:58
 #: app/templates/issues/proposal.html:317
 #: app/templates/issues/proposal.html:319 app/templates/issues/show.html:100
-#: app/templates/issues/show.html:151 app/templates/issues/show.html:153
-#: app/templates/issues/show.html:154 app/templates/issues/show.html:196
+#: app/templates/issues/show.html:153 app/templates/issues/show.html:155
+#: app/templates/issues/show.html:156 app/templates/issues/show.html:198
 #: app/templates/moderator/beheer.html:93
 msgid "Proposals"
 msgstr "Propuestas"
 
-#: app/routes/admin.py:785
+#: app/routes/admin.py:786
 msgid "Versions of a proposal"
 msgstr "Versiones de una propuesta"
 
-#: app/routes/admin.py:786
+#: app/routes/admin.py:787
 msgid "Follow-up updates"
 msgstr "Actualizaciones de seguimiento"
 
-#: app/routes/admin.py:787 app/templates/forum/_facts.html:19
+#: app/routes/admin.py:788 app/templates/forum/_facts.html:19
 #: app/templates/moderator/gebruiker.html:68
 msgid "Facts"
 msgstr "Hechos"
@@ -1331,7 +1341,7 @@ msgstr "Hechos"
 #. explanations of events.
 #. the title of the page Events (/events): the event code and your events.
 #. heading in the moderator overview: the link to all events.
-#: app/routes/admin.py:789 app/templates/_header.html:19
+#: app/routes/admin.py:790 app/templates/_header.html:19
 #: app/templates/_header.html:79 app/templates/events/form.html:33
 #: app/templates/events/index.html:3 app/templates/events/index.html:23
 #: app/templates/events/notice.html:20 app/templates/events/stop.html:14
@@ -1339,15 +1349,15 @@ msgstr "Hechos"
 msgid "Events"
 msgstr "Eventos"
 
-#: app/routes/admin.py:826 app/templates/admin/translations.html:61
+#: app/routes/admin.py:827 app/templates/admin/translations.html:61
 msgid "There is no AI key here, so nothing can be translated."
 msgstr "Aquí no hay clave de IA, así que no se puede traducir nada."
 
-#: app/routes/admin.py:828
+#: app/routes/admin.py:829
 msgid "Started: the backlog is being translated in the background."
 msgstr "Iniciado: el retraso se está traduciendo en segundo plano."
 
-#: app/routes/admin.py:830
+#: app/routes/admin.py:831
 msgid "A run is already busy."
 msgstr "Ya hay una ejecución en curso."
 
@@ -1472,43 +1482,43 @@ msgstr "No puedes responder a tu propio mensaje."
 msgid "Invalid reply: the post you are replying to does not exist in this conversation."
 msgstr "Respuesta no válida: el mensaje al que respondes no existe en esta conversación."
 
-#: app/routes/forum.py:1357
+#: app/routes/forum.py:1401
 msgid "The statement of a proposal can only be changed in the revision phase."
 msgstr "La afirmación de una propuesta solo se puede cambiar en la fase de revisión."
 
-#: app/routes/forum.py:1359
+#: app/routes/forum.py:1403
 msgid "This post already has replies, so it can no longer be edited."
 msgstr "Este mensaje ya tiene respuestas, así que ya no se puede editar."
 
-#: app/routes/forum.py:1360
+#: app/routes/forum.py:1404
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Un mensaje movido u oculto no se puede editar. Lo que sí puedes es presentar una objeción."
 
-#: app/routes/forum.py:1437 app/templates/forum/_post.html:74
+#: app/routes/forum.py:1481 app/templates/forum/_post.html:74
 #, python-format
 msgid "edited %(when)s"
 msgstr "editado %(when)s"
 
-#: app/routes/forum.py:1629 app/routes/issues.py:448 app/routes/issues.py:476
+#: app/routes/forum.py:1673 app/routes/issues.py:448 app/routes/issues.py:476
 msgid "Give a reason for your report."
 msgstr "Indica un motivo para tu reporte."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1642 app/routes/issues.py:457 app/routes/issues.py:485
+#: app/routes/forum.py:1686 app/routes/issues.py:457 app/routes/issues.py:485
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Gracias. Una persona moderadora lo revisará y lo quitará si hace falta."
 
-#: app/routes/forum.py:2068
+#: app/routes/forum.py:2112
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Elige un motivo (y escribe una explicación de menos de 500 caracteres)."
 
-#: app/routes/forum.py:2070
+#: app/routes/forum.py:2114
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Ya has puesto en duda este hecho; un moderador lo revisará."
 
-#: app/routes/forum.py:2074
+#: app/routes/forum.py:2118
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Gracias. Un moderador revisará tu objeción; mientras tanto, el hecho sigue visible."
 
@@ -3651,7 +3661,7 @@ msgstr "¿Cómo funciona?"
 msgid "On the way to the right to vote: %(quality_count)s of %(needed)s quality contributions."
 msgstr "En camino al derecho a voto: %(quality_count)s de %(needed)s contribuciones de calidad."
 
-#: app/templates/issues/show.html:218 app/templates/profile.html:41
+#: app/templates/issues/show.html:220 app/templates/profile.html:41
 msgid "Progress to the right to vote"
 msgstr "Progreso hacia el derecho a voto"
 
@@ -5348,6 +5358,36 @@ msgstr "Respuestas nuevas: %(n)s"
 msgid "New facts: %(n)s"
 msgstr "Hechos nuevos: %(n)s"
 
+#: app/templates/forum/_discsort.html:11 app/templates/forum/_discsort.html:18
+#: app/templates/issues/_facts_big.html:58
+#: app/templates/issues/_proposals_big.html:29
+#: app/templates/issues/index.html:74 app/templates/moderator/dashboard.html:95
+msgid "Sort"
+msgstr "Ordenar"
+
+#. an order of a discussion: contributions with a mark of quality first, then
+#. the most agree minus disagree.
+#: app/templates/forum/_discsort.html:14
+msgctxt "discussion order"
+msgid "Best"
+msgstr "Mejores"
+
+#. an order of a discussion: in the order of posting, the oldest first.
+#: app/templates/forum/_discsort.html:16
+msgctxt "discussion order"
+msgid "Time"
+msgstr "Tiempo"
+
+#. accessible name of the small i button next to the order of a discussion.
+#: app/templates/forum/_discsort.html:21
+msgid "How does Best work?"
+msgstr "¿Cómo funciona Mejores?"
+
+#. the tooltip of the i button next to the order of a discussion.
+#: app/templates/forum/_discsort.html:23
+msgid "First contributions with a mark of quality, then the rest. In both groups: most agree minus disagree on top."
+msgstr "Primero las aportaciones con sello de calidad, después el resto. En ambos grupos: más «de acuerdo» menos «en desacuerdo» arriba."
+
 #: app/templates/forum/_discussion.html:23 app/templates/forum/closed.html:35
 #: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
 #, python-format
@@ -6597,12 +6637,6 @@ msgstr "Todos"
 msgid "Filter on direction"
 msgstr "Filtrar por dirección"
 
-#: app/templates/issues/_facts_big.html:58
-#: app/templates/issues/_proposals_big.html:29
-#: app/templates/issues/index.html:74 app/templates/moderator/dashboard.html:95
-msgid "Sort"
-msgstr "Ordenar"
-
 #: app/templates/issues/_facts_big.html:60
 msgid "Quality first"
 msgstr "Calidad primero"
@@ -6945,7 +6979,7 @@ msgid "No proposals with this status."
 msgstr "No hay propuestas con este estado."
 
 #: app/templates/issues/_proposals_big.html:57
-#: app/templates/issues/show.html:191 app/templates/moderator/beheer.html:146
+#: app/templates/issues/show.html:193 app/templates/moderator/beheer.html:146
 msgid "No proposals yet."
 msgstr "Todavía no hay propuestas."
 
@@ -7169,8 +7203,8 @@ msgstr "Cierran pronto"
 #: app/templates/issues/index.html:125 app/templates/issues/proposal.html:99
 #: app/templates/issues/proposal.html:133
 #: app/templates/issues/proposal.html:332 app/templates/issues/show.html:125
-#: app/templates/issues/show.html:126 app/templates/issues/show.html:196
-#: app/templates/issues/show.html:197
+#: app/templates/issues/show.html:126 app/templates/issues/show.html:198
+#: app/templates/issues/show.html:199
 msgid "Show more"
 msgstr "Ver más"
 
@@ -7313,12 +7347,12 @@ msgid "Start issue"
 msgstr "Iniciar cuestión"
 
 #: app/templates/issues/proposal.html:35 app/templates/issues/show.html:107
-#: app/templates/issues/show.html:136 app/templates/issues/show.html:153
+#: app/templates/issues/show.html:138 app/templates/issues/show.html:155
 msgid "Enlarge"
 msgstr "Ampliar"
 
 #: app/templates/issues/proposal.html:36 app/templates/issues/show.html:108
-#: app/templates/issues/show.html:137 app/templates/issues/show.html:154
+#: app/templates/issues/show.html:139 app/templates/issues/show.html:156
 msgid "Reduce"
 msgstr "Reducir"
 
@@ -7468,7 +7502,7 @@ msgstr "Retirar la propuesta"
 msgid "You can withdraw your own proposal as long as nobody has reacted yet."
 msgstr "Puedes retirar tu propia propuesta mientras nadie haya reaccionado."
 
-#: app/templates/issues/proposal.html:318 app/templates/issues/show.html:152
+#: app/templates/issues/proposal.html:318 app/templates/issues/show.html:154
 msgid "New proposal"
 msgstr "Nueva propuesta"
 
@@ -7531,32 +7565,32 @@ msgid "Online contributions are open between the first and the last day."
 msgstr "Las contribuciones en línea están abiertas entre el primer y el último día."
 
 #: app/templates/issues/show.html:99 app/templates/issues/show.html:135
-#: app/templates/issues/show.html:136 app/templates/issues/show.html:137
+#: app/templates/issues/show.html:138 app/templates/issues/show.html:139
 msgid "Discussion"
 msgstr "Debate"
 
-#: app/templates/issues/show.html:142
+#: app/templates/issues/show.html:144
 msgid "This issue has no discussion yet."
 msgstr "Esta cuestión todavía no tiene debate."
 
-#: app/templates/issues/show.html:209
+#: app/templates/issues/show.html:211
 msgid "Your right to vote"
 msgstr "Tu derecho a voto"
 
-#: app/templates/issues/show.html:214
+#: app/templates/issues/show.html:216
 msgid "You have the right to vote."
 msgstr "Tienes derecho a voto."
 
-#: app/templates/issues/show.html:216
+#: app/templates/issues/show.html:218
 #, python-format
 msgid "%(count)s of %(needed)s quality marks for the right to vote"
 msgstr "%(count)s de %(needed)s sellos de calidad para el derecho a voto"
 
-#: app/templates/issues/show.html:219
+#: app/templates/issues/show.html:221
 msgid "You earn a quality mark with a well argued contribution to a discussion."
 msgstr "Ganas un sello de calidad con una contribución bien argumentada a un debate."
 
-#: app/templates/issues/show.html:222
+#: app/templates/issues/show.html:224
 msgid "to see your right to vote."
 msgstr "para ver tu derecho a voto."
 
