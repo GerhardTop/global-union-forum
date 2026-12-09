@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 19:46+0100\n"
+"POT-Creation-Date: 2026-12-09 20:41+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -2148,13 +2148,14 @@ msgstr "Wie die EU und Kanada, die 2026 ein Bündnis geschlossen haben. Ob groß
 msgid "Global Union Forum wants to seize this momentum and argues for a permanent structure of cooperation, open to all countries that meet criteria for democracy, the rule of law, anti-corruption and human rights. Not as a replacement for the UN, but as a complement. A cooperation alongside the EU, not only with obvious partners such as Canada, the United Kingdom, Japan, South Korea and Australia, but also with countries beyond them that already have a strong democracy, such as Chile, Uruguay, Costa Rica, Cape Verde, Botswana and Ghana."
 msgstr "Global Union Forum will diesen Schwung nutzen und setzt sich für eine dauerhafte Struktur der Zusammenarbeit ein, offen für alle Länder, die Kriterien für Demokratie, Rechtsstaatlichkeit, Korruptionsbekämpfung und Menschenrechte erfüllen. Nicht als Ersatz für die UN, sondern als Ergänzung. Eine Zusammenarbeit neben der EU, nicht nur mit naheliegenden Partnern wie Kanada, dem Vereinigten Königreich, Japan, Südkorea und Australien, sondern auch mit Ländern darüber hinaus, die schon eine starke Demokratie haben, wie Chile, Uruguay, Costa Rica, Kap Verde, Botsuana und Ghana."
 
-#. home page, short title of the fourth block next to the paragraph "Global
-#. Union Forum wants to seize this momentum..." (an extract of it).
+#. home page, title of the fourth block next to the paragraph "Global Union
+#. Forum wants to seize this momentum...". The order is deliberate: the west
+#. comes last.
 #: app/templates/index.html:39
-msgid "Worldwide, not Western"
-msgstr "Weltweit, nicht westlich"
+msgid "South, east, north and west"
+msgstr "Süden, Osten, Norden und Westen"
 
-#. home page, short line under "Worldwide, not Western": an extract of the
+#. home page, short line under "South, east, north and west": an extract of the
 #. paragraph next to it. Country names in your language.
 #: app/templates/index.html:41
 msgid "Open to every country with a strong democracy. From Canada and Japan to Chile, Uruguay, Cape Verde, Botswana and Ghana."

@@ -66,7 +66,7 @@ def test_every_paragraph_in_a_row_with_its_block_and_in_a_details(app):
                        r'.*?<h2 class="gu-hero__stephead">(.*?)</h2><p>(.*?)</p>', rows, re.S)
     assert [v for _, v, _, _ in parts] == VARIANTS
     assert parts[0][2] == 'A bloc that protects us' and parts[0][0].startswith('The world needs a geopolitical')
-    assert parts[3][2] == 'Worldwide, not Western' and 'Cape Verde, Botswana and Ghana.' in parts[3][0]
+    assert parts[3][2] == 'South, east, north and west' and 'Cape Verde, Botswana and Ghana.' in parts[3][0]
     assert parts[6][2] == 'Have your say'   # the msgid "Join the thinking", as on the button
     # Phone: the same paragraph in a details, closed, with the title in the summary.
     details = re.findall(r'<details class="gu-hero__stepmore">\s*<summary>.*?<span class="gu-hero__stephead">(.*?)</span>'
