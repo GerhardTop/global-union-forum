@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 14:46+0100\n"
+"POT-Creation-Date: 2026-12-09 19:46+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1717,7 +1717,7 @@ msgid "Each day needs a date, and the end time after the start time."
 msgstr "Cada día necesita una fecha, y la hora de fin debe ser posterior a la de inicio."
 
 #. Slogan, niet vertalen.
-#: app/templates/_footer.html:13 app/templates/index.html:10
+#: app/templates/_footer.html:13 app/templates/index.html:69
 msgid "Freedom for all"
 msgstr "Freedom for all"
 
@@ -1730,8 +1730,9 @@ msgid "Participate"
 msgstr "Participar"
 
 #: app/templates/_footer.html:24 app/templates/about.html:105
-#: app/templates/index.html:38 app/templates/index.html:161
-#: app/templates/manifest.html:344 app/templates/spelregels.html:26
+#: app/templates/index.html:64 app/templates/index.html:95
+#: app/templates/index.html:213 app/templates/manifest.html:344
+#: app/templates/spelregels.html:26
 msgid "Join the thinking"
 msgstr "Piensa con nosotros"
 
@@ -2060,7 +2061,7 @@ msgid "Skip to the content"
 msgstr "Ir al contenido"
 
 #: app/templates/base.html:47 app/templates/base.html:88
-#: app/templates/index.html:199 app/templates/index.html:255
+#: app/templates/index.html:251 app/templates/index.html:307
 #: app/templates/issues/_facts_big.html:31 app/templates/login.html:21
 msgid "Close"
 msgstr "Cerrar"
@@ -2095,163 +2096,238 @@ msgstr ", con derecho a voto"
 msgid "FAQ"
 msgstr "Preguntas frecuentes"
 
-#: app/templates/index.html:12
-msgid "A union of"
-msgstr "Una unión de"
-
-#: app/templates/index.html:12
-msgid "functioning democracies"
-msgstr "democracias que funcionan"
-
-#: app/templates/index.html:15
+#: app/templates/index.html:22
 msgid "The world needs a geopolitical power bloc that stands for our security, for our freedom, for the international rule of law, for democracy, human rights and sustainability."
 msgstr "El mundo necesita un bloque de poder geopolítico que defienda nuestra seguridad, nuestra libertad, el orden jurídico internacional, la democracia, los derechos humanos y la sostenibilidad."
 
-#: app/templates/index.html:18
+#. home page, short title of the first block next to the paragraph "The world
+#. needs a geopolitical power bloc..." (an extract of it).
+#: app/templates/index.html:24
+msgid "A bloc that protects us"
+msgstr "Un bloque que nos protege"
+
+#. home page, short line under "A bloc that protects us": an extract of the
+#. paragraph next to it.
+#: app/templates/index.html:26
+msgid "For security, freedom, the rule of law, democracy, human rights and sustainability."
+msgstr "Por la seguridad, la libertad, el Estado de derecho, la democracia, los derechos humanos y la sostenibilidad."
+
+#: app/templates/index.html:27
 msgid "Russia threatens European security, and the US risks becoming a less reliable partner. China backs Russia. The UN Security Council is increasingly paralysed."
 msgstr "Rusia amenaza la seguridad europea, y Estados Unidos corre el riesgo de ser un socio menos fiable. China apoya a Rusia. El Consejo de Seguridad de la ONU está cada vez más paralizado."
 
-#: app/templates/index.html:21
+#. home page, short title of the second block next to the paragraph "Russia
+#. threatens European security..." (an extract of it).
+#: app/templates/index.html:29
+msgid "The world is shifting"
+msgstr "El mundo se está moviendo"
+
+#. home page, short line under "The world is shifting": an extract of the
+#. paragraph next to it.
+#: app/templates/index.html:31
+msgid "Russia threatens Europe. The US is becoming less reliable. The UN Security Council is stuck."
+msgstr "Rusia amenaza a Europa. EE. UU. es cada vez menos fiable. El Consejo de Seguridad de la ONU está bloqueado."
+
+#: app/templates/index.html:32
 msgid "Mark Carney, Prime Minister of Canada, called in Davos for cooperation between \"middle powers\": countries that together are large enough to matter and that respect the international rule of law. A first step was taken in October 2026: the EU and Canada formed an alliance for the future, open to like-minded countries."
 msgstr "Mark Carney, primer ministro de Canadá, pidió en Davos la cooperación entre \"potencias medias\": países que juntos son lo bastante grandes para contar y que respetan el orden jurídico internacional. En octubre de 2026 se dio un primer paso: la UE y Canadá formaron una alianza para el futuro, abierta a países afines."
 
-#: app/templates/index.html:24
+#. home page, short title of the third block next to the paragraph about Mark
+#. Carney and the alliance of the EU and Canada (an extract of it).
+#: app/templates/index.html:34
+msgid "Countries with the same values are finding each other"
+msgstr "Los países con los mismos valores se buscan"
+
+#. home page, short line under "Countries with the same values are finding each
+#. other": an extract of the paragraph next to it.
+#: app/templates/index.html:36
+msgid "Like the EU and Canada, which formed an alliance in 2026. Large or small, every country with the same values can join."
+msgstr "Como la UE y Canadá, que formaron una alianza en 2026. Grande o pequeño, todo país con los mismos valores puede unirse."
+
+#: app/templates/index.html:37
 msgid "Global Union Forum wants to seize this momentum and argues for a permanent structure of cooperation, open to all countries that meet criteria for democracy, the rule of law, anti-corruption and human rights. Not as a replacement for the UN, but as a complement. A cooperation alongside the EU, not only with obvious partners such as Canada, the United Kingdom, Japan, South Korea and Australia, but also with countries beyond them that already have a strong democracy, such as Chile, Uruguay, Costa Rica, Cape Verde, Botswana and Ghana."
 msgstr "Global Union Forum quiere aprovechar este impulso y defiende una estructura de cooperación permanente, abierta a todos los países que cumplan criterios de democracia, Estado de derecho, lucha contra la corrupción y derechos humanos. No para sustituir a la ONU, sino para complementarla. Una cooperación junto a la UE, no solo con socios evidentes como Canadá, el Reino Unido, Japón, Corea del Sur y Australia, sino también con otros países que ya tienen una democracia sólida, como Chile, Uruguay, Costa Rica, Cabo Verde, Botsuana y Ghana."
 
-#: app/templates/index.html:27
+#. home page, short title of the fourth block next to the paragraph "Global
+#. Union Forum wants to seize this momentum..." (an extract of it).
+#: app/templates/index.html:39
+msgid "Worldwide, not Western"
+msgstr "Mundial, no occidental"
+
+#. home page, short line under "Worldwide, not Western": an extract of the
+#. paragraph next to it. Country names in your language.
+#: app/templates/index.html:41
+msgid "Open to every country with a strong democracy. From Canada and Japan to Chile, Uruguay, Cape Verde, Botswana and Ghana."
+msgstr "Abierta a todo país con una democracia sólida. De Canadá y Japón a Chile, Uruguay, Cabo Verde, Botsuana y Ghana."
+
+#: app/templates/index.html:42
 msgid "With its enlargement into Eastern Europe, the EU showed how strong the pull of a bloc of prosperous democracies is: countries with formerly autocratic regimes carried out reforms in order to join. That pull can be scaled up to the global level, with, in the long term, the prospect of a Global Union of functioning democracies."
 msgstr "Con su ampliación hacia Europa del Este, la UE mostró la fuerza de atracción de un bloque de democracias prósperas: países con regímenes antes autocráticos hicieron reformas para poder entrar. Esa fuerza se puede llevar al nivel mundial, con la perspectiva, a largo plazo, de una Global Union de democracias que funcionan."
 
-#: app/templates/index.html:30
+#. home page, short title of the fifth block next to the paragraph "With its
+#. enlargement into Eastern Europe..." (an extract of it).
+#: app/templates/index.html:44
+msgid "Attract, not force"
+msgstr "Atraer, no obligar"
+
+#. home page, short line under "Attract, not force": an extract of the
+#. paragraph next to it.
+#: app/templates/index.html:46
+msgid "Like the EU drew in Eastern Europe, but worldwide. A complement to the UN."
+msgstr "Como la UE atrajo a Europa del Este, pero a escala mundial. Un complemento de la ONU."
+
+#: app/templates/index.html:47
 msgid "Global Union Forum is an open think tank. We are exploring how this model can work worldwide. A first manifesto has been written. We want to improve it with the knowledge and ideas of everyone who takes part. We will gather all input into a new manifesto. Ultimately with the intention of arriving at a sovereign, resilient and remarkably attractive union of ever more functioning democracies."
 msgstr "Global Union Forum es un laboratorio de ideas abierto. Estudiamos cómo puede funcionar este modelo en todo el mundo. Ya hay un primer manifiesto. Queremos mejorarlo con el conocimiento y las ideas de todas las personas que participan. Reuniremos todas las aportaciones en un nuevo manifiesto. Con la intención final de llegar a una unión soberana, resiliente y muy atractiva de cada vez más democracias que funcionan."
 
-#: app/templates/index.html:34
+#. home page, short title of the sixth block next to the paragraph "Global
+#. Union Forum is an open think tank..." (an extract of it).
+#: app/templates/index.html:49
+msgid "Together towards a new manifesto"
+msgstr "Juntos hacia un nuevo manifiesto"
+
+#. home page, short line under "Together towards a new manifesto": an extract
+#. of the paragraph next to it.
+#: app/templates/index.html:51
+msgid "An open think tank. Your ideas make the manifesto better."
+msgstr "Un laboratorio de ideas abierto. Tus ideas mejoran el manifiesto."
+
+#: app/templates/index.html:61
 msgid "We are looking for people who want to think along: experts and laypeople, 17 or 70, convinced or sceptical. Everyone who takes the conversation seriously."
 msgstr "Buscamos personas que quieran pensar con nosotros: expertos y no expertos, de 17 o de 70 años, convencidos o escépticos. Todas las personas que se toman en serio la conversación."
 
-#: app/templates/index.html:40
+#. home page, short line under the last block "Join the thinking": an extract
+#. of the paragraph next to it ("We are looking for people who want to think
+#. along...").
+#: app/templates/index.html:63
+msgid "Expert or layperson, 17 or 70, convinced or sceptical."
+msgstr "Experto o profano, 17 o 70 años, convencido o escéptico."
+
+#: app/templates/index.html:71
+msgid "A union of"
+msgstr "Una unión de"
+
+#: app/templates/index.html:71
+msgid "functioning democracies"
+msgstr "democracias que funcionan"
+
+#: app/templates/index.html:97
 msgid "Read the manifest"
 msgstr "Lee el manifiesto"
 
-#: app/templates/index.html:53
+#: app/templates/index.html:108
 msgid "Mark Carney, Prime Minister of Canada, World Economic Forum, Davos, January 2026"
 msgstr "Mark Carney, primer ministro de Canadá, World Economic Forum, Davos, enero de 2026"
 
-#: app/templates/index.html:64
+#: app/templates/index.html:119
 msgid "A global movement"
 msgstr "Un movimiento mundial"
 
-#: app/templates/index.html:74
+#: app/templates/index.html:129
 msgid "The idea, in four pieces"
 msgstr "La idea, en cuatro partes"
 
-#: app/templates/index.html:75
+#: app/templates/index.html:130
 msgid "Not by coercion,"
 msgstr "No por la fuerza,"
 
-#: app/templates/index.html:75
+#: app/templates/index.html:130
 msgid "but by attraction."
 msgstr "sino por atracción."
 
-#: app/templates/index.html:77
-msgid "Those who participate gain perspective and prosperity. Those who stay out feel pressure from below. The same mechanism that pulled Eastern Europe out of dictatorships, but applied worldwide."
-msgstr "Quien participa gana perspectivas y prosperidad. Quien se queda fuera siente la presión desde abajo. El mismo mecanismo que sacó a Europa del Este de las dictaduras, pero aplicado al mundo entero."
-
-#: app/templates/index.html:87
+#: app/templates/index.html:139
 msgid "Act on behaviour"
 msgstr "Actuar según la conducta"
 
-#: app/templates/index.html:89
+#: app/templates/index.html:141
 #, python-format
 msgid "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
 msgstr "Un único sistema de aranceles por país, basado en valores que compartimos: libertad, lucha contra la corrupción, orden jurídico internacional, derechos humanos y sostenibilidad. ¿Cumplimiento total? %(rate)s de aranceles. ¿Agresión? Exclusión."
 
-#: app/templates/index.html:98
+#: app/templates/index.html:150
 msgid "Peaceful, but not naive"
 msgstr "Pacífica, pero no ingenua"
 
-#: app/templates/index.html:100
+#: app/templates/index.html:152
 msgid "No war, but strategic independence. The GU invests heavily in raw materials, energy, defence and its own AI capabilities. If regimes misbehave, we support the opposition."
 msgstr "Sin guerra, pero con independencia estratégica. La GU invierte mucho en materias primas, energía, defensa y capacidad propia de IA. Si un régimen se porta mal, apoyamos a la oposición."
 
-#: app/templates/index.html:109
+#: app/templates/index.html:161
 msgid "Free information"
 msgstr "Información libre"
 
-#: app/templates/index.html:111
+#: app/templates/index.html:163
 msgid "Independent journalism in local languages, following the BBC model. Protected technology that frees people from state-controlled internet. Freedom begins with knowledge."
 msgstr "Periodismo independiente en lenguas locales, según el modelo de la BBC. Tecnología protegida que libera a las personas de un internet controlado por el Estado. La libertad empieza por el conocimiento."
 
 #. manifest, tekst 22
-#: app/templates/index.html:120 app/templates/manifest.html:140
+#: app/templates/index.html:172 app/templates/manifest.html:140
 msgid "A single trade zone, limited free movement of people"
 msgstr "Una sola zona comercial, libre circulación de personas limitada"
 
-#: app/templates/index.html:122
+#: app/templates/index.html:174
 msgid "Common tariffs, yes. Full free movement of people, no. For scarce talent, temporary visas for high-value work apply. The GU invests in remote training programmes and internships to develop talent, and facilitates remote working. Experience and knowledge flow back to the home country."
 msgstr "Aranceles comunes, sí. Libre circulación total de personas, no. Para el talento escaso hay visados temporales de trabajo cualificado. La GU invierte en programas de formación y prácticas a distancia para desarrollar talento, y facilita el teletrabajo. La experiencia y el conocimiento vuelven al país de origen."
 
-#: app/templates/index.html:144
+#: app/templates/index.html:196
 msgid "I know someone who would most probably like to join the conversation."
 msgstr "Conozco a alguien a quien seguro le gustaría unirse a la conversación."
 
-#: app/templates/index.html:148
+#: app/templates/index.html:200
 msgid "Invite"
 msgstr "Invitar"
 
-#: app/templates/index.html:157
+#: app/templates/index.html:209
 msgid "Are you enthusiastic or critical? Think along with us."
 msgstr "¿Te entusiasma o lo ves con ojo crítico? Piensa con nosotros."
 
-#: app/templates/index.html:174
+#: app/templates/index.html:226
 msgid "This site was designed and built with the help of AI. Do you have feedback about the site itself? I'd love to hear it. Substantive reactions to the idea are welcome in the forum. Thanks in advance."
 msgstr "Este sitio se diseñó y construyó con ayuda de IA. ¿Tienes comentarios sobre el sitio en sí? Me encantará leerlos. Las reacciones de fondo sobre la idea son bienvenidas en el foro. Gracias de antemano."
 
-#: app/templates/index.html:179 app/templates/index.html:257
-#: app/templates/index.html:298
+#: app/templates/index.html:231 app/templates/index.html:309
+#: app/templates/index.html:350
 msgid "Send feedback"
 msgstr "Enviar comentarios"
 
-#: app/templates/index.html:184
+#: app/templates/index.html:236
 msgid "Log in to send feedback"
 msgstr "Inicia sesión para enviar comentarios"
 
-#: app/templates/index.html:201
+#: app/templates/index.html:253
 msgid "Invite someone"
 msgstr "Invitar a alguien"
 
-#: app/templates/aanmelden/aanmelden.html:46 app/templates/index.html:216
-#: app/templates/index.html:282 app/templates/login.html:69
+#: app/templates/aanmelden/aanmelden.html:46 app/templates/index.html:268
+#: app/templates/index.html:334 app/templates/login.html:69
 #: app/templates/profile.html:25 app/templates/wachtwoord_vergeten.html:35
 msgid "Email address"
 msgstr "Correo electrónico"
 
-#: app/templates/aanmelden/aanmelden.html:49 app/templates/index.html:219
-#: app/templates/index.html:285
+#: app/templates/aanmelden/aanmelden.html:49 app/templates/index.html:271
+#: app/templates/index.html:337
 msgid "name@example.com"
 msgstr "nombre@ejemplo.com"
 
-#: app/templates/index.html:223
+#: app/templates/index.html:275
 msgid "Personal message (optional)"
 msgstr "Mensaje personal (opcional)"
 
-#: app/templates/index.html:228
+#: app/templates/index.html:280
 msgid "Write a short message…"
 msgstr "Escribe un mensaje breve…"
 
-#: app/templates/index.html:231
+#: app/templates/index.html:283
 msgid "Send invitation"
 msgstr "Enviar invitación"
 
 #. label of the name in the event form (T1: one or two words).
 #: app/templates/admin/dashboard.html:65 app/templates/events/form.html:55
-#: app/templates/index.html:275 app/templates/moderator/events.html:25
+#: app/templates/index.html:327 app/templates/moderator/events.html:25
 msgid "Name"
 msgstr "Nombre"
 
-#: app/templates/index.html:290
+#: app/templates/index.html:342
 msgid "Message"
 msgstr "Mensaje"
 

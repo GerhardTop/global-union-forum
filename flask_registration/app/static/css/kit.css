@@ -416,11 +416,11 @@ select[size="0"]:not([multiple]) {
   margin: 0 auto;
   padding: 96px 64px 80px;
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 48px;
-  align-items: center;
+  align-items: start;
 }
-.gu-hero__inner { max-width: 720px; }
+.gu-hero__inner { max-width: none; }
 .gu-hero__cta { display: flex; gap: 12px; margin-top: 8px; }
 .gu-hero__flags {
   margin-top: 64px;
@@ -439,10 +439,65 @@ select[size="0"]:not([multiple]) {
   color: var(--gu-fg-2);
   font-weight: 500;
 }
-.gu-hero__symbol {
-  width: 100%;
-  max-width: 420px;
-  justify-self: end;
+/* Step 1s (docs/design/home-hero.html): next to every paragraph a block
+   with an icon, a short title and a short line. Computer: paragraph and
+   block in one row, a thin line joins the icons. 960px and narrower: only the
+   blocks, each a details element with the paragraph in it. */
+.gu-hero__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  column-gap: 64px;
+  align-items: start;
+}
+.gu-hero__step { display: flex; gap: 16px; align-items: flex-start; position: relative; }
+.gu-hero__rows > .gu-hero__step { align-self: stretch; padding-block-end: 20px; }
+.gu-hero__rows > .gu-hero__step::after {
+  content: ""; position: absolute; inset-inline-start: 21px; inset-block: 48px 4px;
+  border-inline-start: 2px solid var(--gu-border);
+}
+.gu-hero__rows > .gu-hero__step:last-of-type::after { display: none; }
+.gu-hero__stepicon {
+  flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; box-shadow: 0 0 0 4px var(--gu-bg);
+}
+.gu-hero__step--globe .gu-hero__stepicon { background: var(--gu-globe); }
+.gu-hero__step--europe .gu-hero__stepicon { background: var(--gu-europe); }
+.gu-hero__step--asia .gu-hero__stepicon { background: var(--gu-asia); color: var(--gu-fg-1); }
+.gu-hero__step--americas .gu-hero__stepicon { background: var(--gu-americas); }
+.gu-hero__step--africa .gu-hero__stepicon { background: var(--gu-africa); color: var(--gu-fg-1); }
+.gu-hero__step--oceania .gu-hero__stepicon { background: var(--gu-oceania); }
+.gu-hero__step--deep .gu-hero__stepicon { background: var(--gu-globe-deep); }
+.gu-hero__steptext { padding-block-start: 2px; }
+.gu-hero__stephead {
+  display: block; margin: 0 0 4px; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; color: var(--gu-fg-1);
+}
+.gu-hero__steptext p, .gu-hero__stepshort {
+  display: block; margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--gu-fg-2);
+}
+.gu-hero__steps {
+  display: none; list-style: none; margin: 0 0 24px; padding: 0;
+  flex-direction: column; gap: 18px; position: relative;
+}
+.gu-hero__steps::before {
+  content: ""; position: absolute; inset-block: 22px; inset-inline-start: 21px;
+  border-inline-start: 2px solid var(--gu-border);
+}
+.gu-hero__stepmore { flex: 1; min-inline-size: 0; }
+.gu-hero__stepmore summary { display: flex; gap: 16px; align-items: flex-start; cursor: pointer; list-style: none; }
+.gu-hero__stepmore summary::-webkit-details-marker { display: none; }
+.gu-hero__stepmore .gu-hero__steptext { flex: 1; min-inline-size: 0; }
+.gu-hero__chev {
+  flex: none; inline-size: 10px; block-size: 10px; margin-block-start: 10px;
+  border-inline-end: 2px solid var(--gu-fg-3); border-block-end: 2px solid var(--gu-fg-3); transform: rotate(45deg);
+}
+.gu-hero__stepmore[open] .gu-hero__chev { transform: rotate(225deg); margin-block-start: 14px; }
+.gu-hero__stepfull {
+  margin: 10px 0 0; padding-inline-start: 60px; font-size: 0.9375rem; line-height: 1.6; color: var(--gu-fg-1);
+}
+@media (max-width: 960px) {
+  .gu-hero__rows { display: none; }
+  .gu-hero__steps { display: flex; }
 }
 /* Quote onder de hero: over beide kolommen, zelfde stijl als
    .gu-about__founderQuote (accentrand, zachte achtergrond, cursief). */
@@ -3241,7 +3296,6 @@ select[size="0"]:not([multiple]) {
     padding: 48px 20px 6rem;
     gap: 32px;
   }
-  .gu-hero__symbol { display: none; }
   /* A long word in the big heading (nl: "functionerende" at 48px) is wider
      than a 320px screen; hyphenate instead of widening the page. */
   .gu-hero .gu-display { hyphens: auto; }

@@ -4,35 +4,92 @@
 
 {% block content_outer %}{% block content %}
 
-{# ── Hero ─────────────────────────────────────── #}
+{# ── Hero (step 1s, docs/design/home-hero.html): next to every paragraph a
+   block with an icon, a short title and a short line, an extract of that
+   paragraph. Computer: paragraph and block in one row. Phone and tablet: only
+   the blocks, each a details element that opens the paragraph. One list of
+   texts for both forms; the form that is not shown is display:none, so a
+   screen reader reads every paragraph once. ── #}
+{% set icons = {
+  'globe': '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  'europe': '<path d="M12 3a9 9 0 1 0 9 9"/><path d="M3.6 9h16.8M3.6 15h9"/><path d="M12 3c2.5 2.6 3.6 5.6 3.8 9"/><path d="M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/><path d="M18 14l3 3-3 3"/><path d="M21 17h-6"/>',
+  'asia': '<path d="M7 11l3-3 3 2 3-3 4 4-6 6-2-2"/><path d="M3 12l4-4"/><path d="M10 16l-2-2"/><path d="M12 18l-2-2"/><path d="M3 12l5 5"/>',
+  'americas': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.5 4.2 5.5 4.2 9s-1.4 6.5-4.2 9c-2.8-2.5-4.2-5.5-4.2-9S9.2 5.5 12 3z"/>',
+  'africa': '<path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M6 4h4v8a2 2 0 0 0 4 0V4h4"/><path d="M6 8h4M14 8h4"/>',
+  'oceania': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6M9 12h6"/>',
+  'deep': '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-3"/>',
+} %}
+{% set full1 = _('The world needs a geopolitical power bloc that stands for our security, for our freedom, for the international rule of law, for democracy, human rights and sustainability.') %}
+{# TRANSLATORS: home page, short title of the first block next to the paragraph "The world needs a geopolitical power bloc..." (an extract of it). #}
+{% set head1 = _('A bloc that protects us') %}
+{# TRANSLATORS: home page, short line under "A bloc that protects us": an extract of the paragraph next to it. #}
+{% set short1 = _('For security, freedom, the rule of law, democracy, human rights and sustainability.') %}
+{% set full2 = _('Russia threatens European security, and the US risks becoming a less reliable partner. China backs Russia. The UN Security Council is increasingly paralysed.') %}
+{# TRANSLATORS: home page, short title of the second block next to the paragraph "Russia threatens European security..." (an extract of it). #}
+{% set head2 = _('The world is shifting') %}
+{# TRANSLATORS: home page, short line under "The world is shifting": an extract of the paragraph next to it. #}
+{% set short2 = _('Russia threatens Europe. The US is becoming less reliable. The UN Security Council is stuck.') %}
+{% set full3 %}{% trans %}Mark Carney, Prime Minister of Canada, called in Davos for cooperation between "middle powers": countries that together are large enough to matter and that respect the international rule of law. A first step was taken in October 2026: the EU and Canada formed an alliance for the future, open to like-minded countries.{% endtrans %}{% endset %}
+{# TRANSLATORS: home page, short title of the third block next to the paragraph about Mark Carney and the alliance of the EU and Canada (an extract of it). #}
+{% set head3 = _('Countries with the same values are finding each other') %}
+{# TRANSLATORS: home page, short line under "Countries with the same values are finding each other": an extract of the paragraph next to it. #}
+{% set short3 = _('Like the EU and Canada, which formed an alliance in 2026. Large or small, every country with the same values can join.') %}
+{% set full4 = _('Global Union Forum wants to seize this momentum and argues for a permanent structure of cooperation, open to all countries that meet criteria for democracy, the rule of law, anti-corruption and human rights. Not as a replacement for the UN, but as a complement. A cooperation alongside the EU, not only with obvious partners such as Canada, the United Kingdom, Japan, South Korea and Australia, but also with countries beyond them that already have a strong democracy, such as Chile, Uruguay, Costa Rica, Cape Verde, Botswana and Ghana.') %}
+{# TRANSLATORS: home page, short title of the fourth block next to the paragraph "Global Union Forum wants to seize this momentum..." (an extract of it). #}
+{% set head4 = _('Worldwide, not Western') %}
+{# TRANSLATORS: home page, short line under "Worldwide, not Western": an extract of the paragraph next to it. Country names in your language. #}
+{% set short4 = _('Open to every country with a strong democracy. From Canada and Japan to Chile, Uruguay, Cape Verde, Botswana and Ghana.') %}
+{% set full5 = _('With its enlargement into Eastern Europe, the EU showed how strong the pull of a bloc of prosperous democracies is: countries with formerly autocratic regimes carried out reforms in order to join. That pull can be scaled up to the global level, with, in the long term, the prospect of a Global Union of functioning democracies.') %}
+{# TRANSLATORS: home page, short title of the fifth block next to the paragraph "With its enlargement into Eastern Europe..." (an extract of it). #}
+{% set head5 = _('Attract, not force') %}
+{# TRANSLATORS: home page, short line under "Attract, not force": an extract of the paragraph next to it. #}
+{% set short5 = _('Like the EU drew in Eastern Europe, but worldwide. A complement to the UN.') %}
+{% set full6 = _('Global Union Forum is an open think tank. We are exploring how this model can work worldwide. A first manifesto has been written. We want to improve it with the knowledge and ideas of everyone who takes part. We will gather all input into a new manifesto. Ultimately with the intention of arriving at a sovereign, resilient and remarkably attractive union of ever more functioning democracies.') %}
+{# TRANSLATORS: home page, short title of the sixth block next to the paragraph "Global Union Forum is an open think tank..." (an extract of it). #}
+{% set head6 = _('Together towards a new manifesto') %}
+{# TRANSLATORS: home page, short line under "Together towards a new manifesto": an extract of the paragraph next to it. #}
+{% set short6 = _('An open think tank. Your ideas make the manifesto better.') %}
+{% set steps = [
+  dict(variant='globe', head=head1, short=short1, full=full1),
+  dict(variant='europe', head=head2, short=short2, full=full2),
+  dict(variant='asia', head=head3, short=short3, full=full3),
+  dict(variant='americas', head=head4, short=short4, full=full4),
+  dict(variant='africa', head=head5, short=short5, full=full5),
+  dict(variant='oceania', head=head6, short=short6, full=full6),
+] %}
+{% if not current_user.is_authenticated %}
+{% set full7 = _('We are looking for people who want to think along: experts and laypeople, 17 or 70, convinced or sceptical. Everyone who takes the conversation seriously.') %}
+{# TRANSLATORS: home page, short line under the last block "Join the thinking": an extract of the paragraph next to it ("We are looking for people who want to think along..."). #}
+{% set short7 = _('Expert or layperson, 17 or 70, convinced or sceptical.') %}
+{% set steps = steps + [dict(variant='deep', head=_('Join the thinking'), short=short7, full=full7)] %}
+{% endif %}
+{% macro step_icon(variant) %}<span class="gu-hero__stepicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[variant]|safe }}</svg></span>{% endmacro %}
 <section class="gu-hero">
   <div class="gu-hero__inner">
     <p class="gu-eyebrow">{# TRANSLATORS: Slogan, niet vertalen. #}{{ _('Freedom for all') }}</p>
     <h1 class="gu-display">
       {{ _('A union of') }}<br><span class="gu-title-em">{{ _('functioning democracies') }}</span>
     </h1>
-    <p class="gu-lead">
-      {{ _('The world needs a geopolitical power bloc that stands for our security, for our freedom, for the international rule of law, for democracy, human rights and sustainability.') }}
-    </p>
-    <p class="gu-lead">
-      {{ _('Russia threatens European security, and the US risks becoming a less reliable partner. China backs Russia. The UN Security Council is increasingly paralysed.') }}
-    </p>
-    <p class="gu-lead">
-      {% trans %}Mark Carney, Prime Minister of Canada, called in Davos for cooperation between "middle powers": countries that together are large enough to matter and that respect the international rule of law. A first step was taken in October 2026: the EU and Canada formed an alliance for the future, open to like-minded countries.{% endtrans %}
-    </p>
-    <p class="gu-lead">
-      {{ _('Global Union Forum wants to seize this momentum and argues for a permanent structure of cooperation, open to all countries that meet criteria for democracy, the rule of law, anti-corruption and human rights. Not as a replacement for the UN, but as a complement. A cooperation alongside the EU, not only with obvious partners such as Canada, the United Kingdom, Japan, South Korea and Australia, but also with countries beyond them that already have a strong democracy, such as Chile, Uruguay, Costa Rica, Cape Verde, Botswana and Ghana.') }}
-    </p>
-    <p class="gu-lead">
-      {{ _('With its enlargement into Eastern Europe, the EU showed how strong the pull of a bloc of prosperous democracies is: countries with formerly autocratic regimes carried out reforms in order to join. That pull can be scaled up to the global level, with, in the long term, the prospect of a Global Union of functioning democracies.') }}
-    </p>
-    <p class="gu-lead">
-      {{ _('Global Union Forum is an open think tank. We are exploring how this model can work worldwide. A first manifesto has been written. We want to improve it with the knowledge and ideas of everyone who takes part. We will gather all input into a new manifesto. Ultimately with the intention of arriving at a sovereign, resilient and remarkably attractive union of ever more functioning democracies.') }}
-    </p>
+    <div class="gu-hero__rows">
+      {% for step in steps %}
+      <p class="gu-lead">{{ step.full }}</p>
+      <div class="gu-hero__step gu-hero__step--{{ step.variant }}">
+        {{ step_icon(step.variant) }}
+        <div class="gu-hero__steptext"><h2 class="gu-hero__stephead">{{ step.head }}</h2><p>{{ step.short }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+    <ol class="gu-hero__steps">
+      {% for step in steps %}
+      <li class="gu-hero__step gu-hero__step--{{ step.variant }}">
+        <details class="gu-hero__stepmore">
+          <summary>{{ step_icon(step.variant) }}<span class="gu-hero__steptext"><span class="gu-hero__stephead">{{ step.head }}</span><span class="gu-hero__stepshort">{{ step.short }}</span></span><span class="gu-hero__chev" aria-hidden="true"></span></summary>
+          <p class="gu-hero__stepfull">{{ step.full }}</p>
+        </details>
+      </li>
+      {% endfor %}
+    </ol>
     {% if not current_user.is_authenticated %}
-    <p class="gu-lead" style="margin-top: -8px;">
-      {{ _('We are looking for people who want to think along: experts and laypeople, 17 or 70, convinced or sceptical. Everyone who takes the conversation seriously.') }}
-    </p>
     <div class="gu-hero__cta">
       <a class="gu-btn gu-btn--primary" href="{{ url_for('social.aanmelden') }}">
         {{ _('Join the thinking') }} <span class="gu-arrow"></span>
@@ -41,8 +98,6 @@
     </div>
     {% endif %}
   </div>
-  <img class="gu-hero__symbol"
-       src="{{ url_for('static', filename='assets/logo-symbol.svg') }}" alt="">
 
   {# Carney-quote: over beide hero-kolommen. Letterlijke uitspraak, dus in
      beide talen Engels; alleen de attributie is tweetalig. #}
@@ -73,9 +128,6 @@
   <div class="gu-section__head">
     <p class="gu-eyebrow">{{ _('The idea, in four pieces') }}</p>
     <h2 class="gu-h2">{{ _('Not by coercion,') }}<br><em>{{ _('but by attraction.') }}</em></h2>
-    <p class="gu-lead gu-lead--narrow">
-      {{ _('Those who participate gain perspective and prosperity. Those who stay out feel pressure from below. The same mechanism that pulled Eastern Europe out of dictatorships, but applied worldwide.') }}
-    </p>
   </div>
   <div class="gu-principle-grid">
 
