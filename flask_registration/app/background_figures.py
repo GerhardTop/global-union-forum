@@ -76,6 +76,15 @@ WORLD_AVERAGE = 'European Union (27)'
 # ordinary line next to the United States, China and India; never an average.
 EU_BLOCK = 'European Union (27)'          # as OWID writes it (key OWID_EU27)
 BLOCK_SET = ('US', 'CN', 'IN')
+# Step 1t2 (A1): with an area (app/areas.py) the allowed countries follow it.
+# The world: two countries of each of the five regions (all countries would
+# not fit in the prompt). A region: its countries; a country or a place: that
+# country and the other countries of its region. The average: the EU-27 for
+# Europe, otherwise the world (as OWID writes them).
+WORLD_AREA_SET = ('DE', 'FR', 'US', 'BR', 'CN', 'IN', 'NG', 'ZA', 'AU', 'NZ')
+AREA_WORLD_AVERAGE = 'World'
+REGION_NAMES = {'europe': 'Europe', 'asia': 'Asia', 'americas': 'the Americas', 'africa': 'Africa',
+                'oceania': 'Oceania'}
 COMPARES = ('countries', 'blocks')
 # European countries (for the choice of region): the EU, the EEA, the UK,
 # Switzerland, the Balkans and the east of Europe.
@@ -371,12 +380,19 @@ class Context:
     fixed: list = field(default_factory=list)           # ISO2 of the region's fixed set
     region: str = 'Europe'                              # 'Europe' or 'World'
     question: str = ''                                  # step 1t: the question of a request
+    area_countries: list = None                         # step 1t2: ISO2 of the area, or None without an area
+    area_name: str = ''                                 # step 1t2: the area in English, for the prompt
+    average_hint: str = ''                              # step 1t2: the average that fits the area
+    eurostat_ok: bool = True                            # step 1t2: Eurostat only for Europe
     replaces: object = None                             # step 1t: the chart fact a request replaces
 
     @property
     def allowed(self):
         """Rule 4: the countries named; if none, the fixed set of the region;
-        with fewer than four named, the fixed set may fill up to four."""
+        with fewer than four named, the fixed set may fill up to four.
+        Step 1t2: with an area, the countries named and those of the area."""
+        if self.area_countries is not None:
+            return list(self.named) + [c for c in self.area_countries if c not in self.named]
         if not self.named:
             return list(self.fixed)
         fill = [c for c in self.fixed if c not in self.named] if len(self.named) < MAX_COUNTRIES else []
@@ -478,7 +494,36 @@ def gather(issue, proposal=None, trigger='issue', question=None, replaces=None):
     ctx.mentioned = sorted(filter(None, (owid_name(code) for code in ctx.named)))
     ctx.region = region_for(texts, ctx.named)
     ctx.fixed = list(EUROPE_SET if ctx.region == 'Europe' else WORLD_SET)
+    apply_area(ctx, issue)
     return ctx
+
+
+def apply_area(ctx, issue):
+    """Step 1t2 (A1, A2): with an area the allowed countries, the average
+    and the sources follow it; without one region_for stays."""
+    from app import areas
+    scope = getattr(issue, 'area_scope', None)
+    if scope not in areas.SCOPES:
+        return
+    if scope == 'world':
+        region = None
+        ctx.area_countries = list(WORLD_AREA_SET)
+        ctx.area_name = 'the world'
+    else:
+        region = issue.area_region if scope == 'region' else areas.region_of(issue.area_country)
+        if region not in areas.REGIONS:
+            return
+        found = areas.countries_in(region)
+        if scope in ('country', 'local') and issue.area_country:
+            found = [issue.area_country] + [c for c in found if c != issue.area_country]
+            ctx.area_name = f'{owid_name(issue.area_country)} and the rest of {REGION_NAMES[region]}'
+        else:
+            ctx.area_name = REGION_NAMES[region]
+        ctx.area_countries = list(found)
+    ctx.average_hint = EU_BLOCK if region == 'europe' else AREA_WORLD_AVERAGE
+    ctx.eurostat_ok = region == 'europe'
+    ctx.region = 'Europe' if region == 'europe' else 'World'
+    ctx.fixed = [c for c in ctx.area_countries]
 
 
 def _links_of(chart):
@@ -528,7 +573,8 @@ def _block_names():
 def _relevant_entities(hit, ctx):
     """The entities of a candidate the AI may use: the allowed countries
     (rule 4, by their OWID names) and what can serve as an average."""
-    wanted = {owid_name(code) for code in ctx.allowed} | {WORLD_AVERAGE, EU_BLOCK} | {owid_name(c) for c in BLOCK_SET}
+    wanted = ({owid_name(code) for code in ctx.allowed} | {WORLD_AVERAGE, EU_BLOCK, AREA_WORLD_AVERAGE}
+              | {owid_name(c) for c in BLOCK_SET})
     out = []
     for name in hit.entities:
         if name in wanted or name in _AVERAGE_NAMES or name.startswith(_AVERAGE_PREFIXES):
@@ -573,7 +619,13 @@ def selection_prompt(ctx, candidates, both=False):
     # Rule 4, decided by the app: only these countries may be chosen.
     named = [owid_name(c) for c in ctx.named]
     fill = [owid_name(c) for c in ctx.allowed if c not in ctx.named]
-    if named:
+    if ctx.area_countries is not None:
+        # Step 1t2: the area of the issue decides the countries and the average.
+        if named:
+            lines.append('Countries you may choose (named in the issue or the proposals): ' + ', '.join(named))
+        lines.append(f'Countries of the area of the issue ({ctx.area_name}) you may choose: ' + ', '.join(fill))
+        lines.append(f'The average may be {ctx.average_hint} if the source has it.')
+    elif named:
         lines.append('Countries you may choose (named in the issue or the proposals): ' + ', '.join(named))
         if fill:
             lines.append(f'Only to fill up to {MAX_COUNTRIES} countries, from the fixed set of the region '
@@ -581,7 +633,7 @@ def selection_prompt(ctx, candidates, both=False):
     else:
         lines.append(f'No country is named. Countries you may choose (the fixed set of the region, {ctx.region}): '
                      + ', '.join(fill))
-    if ctx.region == 'World':
+    if ctx.region == 'World' and ctx.area_countries is None:
         lines.append(f'For the world, the average may be {WORLD_AVERAGE} if the source has it.')
     lines.append('Any other country is dropped by the app.')
     lines.append('Or, with compare "blocks", only the world blocks: ' + ', '.join(_block_names())
@@ -716,7 +768,7 @@ def prepare_eurostat(items, ctx, candidates, client, http, out, now=None):
         cid = _item_id(item)
         if cid is None or not cid.startswith('eurostat:') or cid not in candidates or cid in result or cid in needing:
             continue
-        if ctx.region == 'World' or (item.get('compare') or 'countries') == 'blocks':
+        if ctx.region == 'World' or not ctx.eurostat_ok or (item.get('compare') or 'countries') == 'blocks':
             result[cid] = ('source_scope', 'Eurostat covers EU, EFTA and candidate countries only, no world '
                                            'and no blocks')
             continue
@@ -1275,7 +1327,7 @@ def select(ctx, client, http=None):
     from app import quality
     from app.sources import SourceError, eurostat, owid
     out = Outcome()
-    both = eurostat_enabled()
+    both = eurostat_enabled() and ctx.eurostat_ok   # step 1t2 (A2): Eurostat only for Europe
     terms_system = _TERMS_SYSTEM_BOTH if both else _TERMS_SYSTEM
     selection_system = _SELECTION_SYSTEM_BOTH if both else _SELECTION_SYSTEM
     user_msg = terms_prompt(ctx)
