@@ -289,7 +289,8 @@ AFTER_VOTING_COUNTS = {}   # filled by the test below, for the report
 AFTER_VOTING_EXPECTED = {
     'visitor': {'issue': 35, 'issue enlarged': 35, 'proposal': 40, 'proposal without votes': 38},
     # Step 1r: +1 for a member on the issue page (has he reported the issue: the report flag).
-    'member': {'issue': 50, 'issue enlarged': 50, 'proposal': 55, 'proposal without votes': 53},
+    # Step 1t2 (B): +1 for a member on the issue page (the ETag of the discussion for the live refresh).
+    'member': {'issue': 51, 'issue enlarged': 51, 'proposal': 55, 'proposal without votes': 53},
 }
 
 

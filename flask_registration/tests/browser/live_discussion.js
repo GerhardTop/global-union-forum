@@ -12,7 +12,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const browser = await chromium.launch();
   const page = await (await browser.newContext({ viewport: { width: 1000, height: 500 } })).newPage();
   await page.goto(`${base}/_as_admin?lang=nl`);
-  await page.clock.install();
+  // A paused clock: the page's timers run only when the script moves the time on.
+  const t0 = Date.now();
+  await page.clock.install({ time: t0 });
+  await page.clock.pauseAt(t0 + 1000);
   let asked = 0, reply = null;
   await page.route(url => url.pathname.startsWith('/forum/') && url.pathname.endsWith('/live'), route => {
     asked += 1;
