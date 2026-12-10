@@ -104,7 +104,7 @@ def test_an_english_page_says_lang_en_and_writes_the_british_date(app):
     status, page = _get(app.test_client(), '/lang/en')
     status, page = _get(_client_visitor(app, 'en'), '/privacy')
     assert status == 200 and '<html lang="en"' in page
-    assert 'Last updated: 8 December 2026' in page and 'December 8' not in page
+    assert 'Last updated: 9 December 2026' in page and 'December 8' not in page
 
 
 def _client_visitor(app, lang):

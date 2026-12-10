@@ -175,7 +175,9 @@ def test_faq_question(app):
     _req(client, 'GET', '/lang/nl')
     page = _req(client, 'GET', '/faq').get_data(as_text=True)
     assert 'Hoe werkt de volgorde Beste in een discussie?' in page
-    assert page.index('Wat is het kwaliteitskeurmerk?') < page.index('Hoe werkt de volgorde Beste')
+    # At the end of theme 3 (How it works), so the numbered anchors (faq-3-5) stay.
+    assert page.index('Hoe voorkomen jullie dubbel stemmen') < page.index('Hoe werkt de volgorde Beste')
+    assert page.index('Hoe werkt de volgorde Beste') < page.index('Account en privacy')
 
 
 def test_issue_discussion_small_and_enlarged(app, db, people):

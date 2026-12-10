@@ -104,11 +104,14 @@ def test_every_country_has_one_region_and_europe_follows_the_list():
 
 def test_a_moderator_and_the_organiser_change_the_area_not_another(app, make_user):
     from tests.test_events_manage import _event, _issue_in
-    maker, mod, stranger = make_user(), make_user(role='moderator'), make_user()
-    issue = _issue(maker, f'Wijzig {_tag()}', 'world')
+    # The moderator who may open the manage page (here their own issue); not another
+    # moderator (no manage page), not a member.
+    mod, other_mod, stranger = make_user(role='moderator'), make_user(role='moderator'), make_user()
+    issue = _issue(mod, f'Wijzig {_tag()}', 'world')
     data = {'area_scope': 'country', 'area_country': 'DE'}
     assert _req(_client(app, stranger), 'POST', f'/vraagstuk/{issue.id}/gebied', data=data).status_code == 403
-    assert _req(_client(app, maker), 'POST', f'/vraagstuk/{issue.id}/gebied', data=data).status_code == 403
+    assert _req(_client(app, other_mod), 'POST', f'/vraagstuk/{issue.id}/gebied', data=data).status_code == 403
+    assert _req(_client(app, other_mod), 'GET', f'/moderator/vraagstuk/{issue.id}/beheer').status_code == 403
     page = _get(_client(app, mod), f'/moderator/vraagstuk/{issue.id}/beheer')
     assert 'id="gebied"' in page and 'value="world" checked' in page
     resp = _req(_client(app, mod), 'POST', f'/vraagstuk/{issue.id}/gebied', data=data)

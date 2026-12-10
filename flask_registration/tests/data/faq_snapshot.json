@@ -70,10 +70,6 @@
      "Een medaille die automatisch wordt toegekend aan een bijdrage die de discussie verder brengt. Dat kan met een nieuw argument of met een onderbouwing met een bron. Geen keurmerk is geen straf. Stijl en taalvaardigheid tellen niet mee."
     ],
     [
-     "Hoe werkt de volgorde Beste in een discussie?",
-     "Bij Beste zie je eerst de bijdragen met een keurmerk, daarna de rest. In beide groepen staat de bijdrage met de meeste eens min oneens bovenaan. Bij gelijke stand de nieuwste eerst. Antwoorden blijven onder hun reactie. Met Tijd zie je de volgorde van plaatsen. De AI beoordeelt elke bijdrage voor het keurmerk. Een moderator kan dat aanpassen, en je kunt het melden."
-    ],
-    [
      "Hoe verdien ik stemrecht?",
      "Door kwaliteit bij te dragen. Iedereen begint als lezer. Na je eerste kwaliteitsbijdrage ben je bijdrager. Met 3 kwaliteitsbijdragen word je stemmer, en dan mag je stemmen. Met meer dan 10 kwaliteitsbijdragen in minstens 3 onderwerpen word je moderator. Met meer dan 100 word je senior. Zo telt wat je inbrengt en niet alleen dat je een account hebt."
     ],
@@ -84,6 +80,10 @@
     [
      "Hoe voorkomen jullie dubbel stemmen of nepaccounts?",
      "Helemaal te voorkomen is het niet. Een nieuw account begint op nul en moet stemrecht eerst verdienen met kwaliteitsbijdragen. Eén account per persoon is een regel en moderatie grijpt in bij misbruik. Daardoor is massaal nepstemmen veel werk en levert het weinig op."
+    ],
+    [
+     "Hoe werkt de volgorde Beste in een discussie?",
+     "Bij Beste zie je eerst de bijdragen met een keurmerk, daarna de rest. In beide groepen staat de bijdrage met de meeste eens min oneens bovenaan. Bij gelijke stand de nieuwste eerst. Antwoorden blijven onder hun reactie. Met Tijd zie je de volgorde van plaatsen. De AI beoordeelt elke bijdrage voor het keurmerk. Een moderator kan dat aanpassen, en je kunt het melden."
     ]
    ]
   ],
@@ -192,10 +192,6 @@
      "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
     ],
     [
-     "How does the order Best work in a discussion?",
-     "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
-    ],
-    [
      "How do I earn the right to vote?",
      "By contributing quality. Everyone starts as a reader. After your first quality contribution you are a contributor. With 3 quality contributions you become a voter, and then you may vote. With more than 10 quality contributions in at least 3 topics you become a moderator. With more than 100 you become a senior. That way, what you bring in counts, not just having an account."
     ],
@@ -206,6 +202,10 @@
     [
      "How do you prevent double voting or fake accounts?",
      "It cannot be prevented completely. A new account starts at zero and has to earn the right to vote first, with quality contributions. One account per person is a rule, and moderation steps in when there is abuse. This makes mass fake voting a lot of work for little gain."
+    ],
+    [
+     "How does the order Best work in a discussion?",
+     "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
     ]
    ]
   ],

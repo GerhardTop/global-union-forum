@@ -382,15 +382,15 @@ def test_listed_filter(app, make_user, on):
 
 def test_have_your_say_labels_and_filters(app, make_user, on):
     organiser = make_user()
+    tag = _uid()
     event = _event(organiser)
-    issue = _issue_in(event, organiser)
-    online = issues.create({'title': f'Online {_uid()}', 'intro': 'Uitleg.', 'kind': 'online'}, organiser, lang='nl')
+    issue = _issue_in(event, organiser, title=f'Vraag {tag}')
+    online = issues.create({'title': f'Online {tag}', 'intro': 'Uitleg.', 'kind': 'online'}, organiser, lang='nl')
     events.share(event, organiser)
     _db.session.commit()
-    page = _get(_client(app), '/gesprekken')[1]
-    nav = page.split('aria-label="Vraagstukken filteren"')[1].split('</nav>')[0]
-    assert [re.sub(r'\s+', ' ', t).strip() for t in re.findall(r'>([^<]+)</a>', nav)] == \
-        ['Alle', 'Voor iedereen', 'Van events', 'Lopend', 'Afgerond']
+    page = _get(_client(app), f'/gesprekken?q={tag}')[1]
+    # Step 1t (A2.6): the filter on kind is gone; the status chips instead.
+    assert 'aria-label="Vraagstukken filteren"' not in page
     # Step 1q (C): the kind after the maker, under the title.
     row = page.split(online.title)[1].split('</li>')[0]
     assert 'Voor iedereen' in row and '>Online' not in row
@@ -405,9 +405,10 @@ def test_have_your_say_labels_and_filters(app, make_user, on):
     # No link inside a link: the row is no anchor, the title is its own link.
     assert '<a class="gu-threadlist__link' not in row
     assert f'href="/vraagstuk/{issue.id}"' in page.split(issue.title)[0].rsplit('<li', 1)[1]
-    assert issue.title in _get(_client(app), '/gesprekken?filter=event')[1]
-    assert issue.title not in _get(_client(app), '/gesprekken?filter=online')[1]
-    assert online.title in _get(_client(app), '/gesprekken?filter=online')[1]
+    # Step 1t (A2.9): the old addresses land on Alle.
+    for old in ('event', 'online'):
+        page = _get(_client(app), f'/gesprekken?filter={old}&q={tag}')[1]
+        assert issue.title in page and online.title in page
 
 
 def test_have_your_say_with_events_off_is_unchanged(app, make_user):

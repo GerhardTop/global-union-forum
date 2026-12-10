@@ -779,11 +779,13 @@ def rights_on(user, issue):
 
 
 def can_edit_area(user, issue):
-    """Step 1t (A1.4): may change the area of this issue: a moderator, or the
-    organiser of its event (K26)."""
+    """Step 1t (A1.4): may change the area of this issue on its manage page:
+    a moderator who may open that page (can_manage_issue), or the organiser of
+    its event (K26). Other moderators do not reach the page, so they get no
+    second way in."""
     if not _acting(user) or issue is None:
         return False
-    if user.can_moderate():
+    if user.can_moderate() and can_manage_issue(user, issue):
         return True
     if issue.event_id is None:
         return False
