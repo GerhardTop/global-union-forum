@@ -112,4 +112,19 @@ def _chart():
     return redirect(url_for('issues.chart_page', issue_id=chart.issue_id, post_id=chart.post_id, **request.args))
 
 
+
+@app.route('/_discussion')
+def _discussion():
+    """The conversation of the demo issue with the most first replies (for the live discussion)."""
+    from flask import redirect, request, url_for
+    from app.models import Issue, Post
+
+    def firsts(issue):
+        posts = Post.query.filter_by(thread_id=issue.thread_id).all()
+        ops = {p.id for p in posts if p.is_op}
+        return sum(1 for p in posts if p.parent_id in ops and not p.is_fact and p.issue_proposal_id is None)
+    best = max((i for i in Issue.query.all() if i.thread_id), key=firsts)
+    return redirect(url_for('forum.forum_thread', thread_id=best.thread_id, **request.args))
+
+
 app.run(port=port, use_reloader=False, threaded=True)

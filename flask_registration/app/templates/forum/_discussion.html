@@ -6,45 +6,9 @@
   terug naar de cockpit. Step 1r (F): for an issue the opening post (the
   intro, under the title) is not in the tree; its replies are the top.
 #}
-<div class="gu-thread">
-  {% for post in top_posts recursive %}
-    {#- Step 1r (F): without the opening post the replies start at level 2. #}
-    {% set level = loop.depth + (level_offset | default(0)) %}
-    {% set nvis = descendant_counts.get(post.id, 0) %}
-    {# nshown: onderliggende berichten die iets tonen, ook een verwijzing naar
-       de achtergrondpagina (die telt niet mee in nvis). #}
-    {% set nshown = shown_counts.get(post.id, 0) %}
-    {% if not (post.id in hidden_ids and nvis == 0) %}
-    <div class="gu-node gu-node--l{{ level }}" id="node-{{ post.id }}">
-      {% if post.id in moved_ids %}{% include 'forum/_post_moved.html' %}
-      {% elif post.id in hidden_ids %}{% include 'forum/_post_hidden.html' %}
-      {% else %}{% include 'forum/_post.html' %}{% endif %}
-      {% if nshown and level < max_level %}
-      {% set n_label = ngettext('%(num)d reply', '%(num)d replies', nvis) %}
-      <div class="gu-node__branch">
-        {% if nvis %}
-        <button type="button" class="gu-node__toggle" aria-expanded="true" aria-controls="replies-{{ post.id }}"
-                data-node="{{ post.id }}"
-                data-label-collapse="{% trans n_label=n_label %}Collapse branch ({{ n_label }}){% endtrans %}"
-                data-label-expand="{% trans n_label=n_label %}Expand branch ({{ n_label }}){% endtrans %}"
-                aria-label="{% trans n_label=n_label %}Collapse branch ({{ n_label }}){% endtrans %}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
-        <p class="gu-node__collapsed" id="collapsed-{{ post.id }}" data-count="{{ nvis }}" hidden>{% trans n_label=n_label %}{{ n_label }} hidden{% endtrans %}</p>
-        <button type="button" class="gu-node__line" data-node="{{ post.id }}" tabindex="-1" aria-hidden="true"></button>
-        {% endif %}
-        <div class="gu-node__children" id="replies-{{ post.id }}">
-          {{ loop(tree_children.get(post.id, [])) }}
-        </div>
-      </div>
-      {% elif nvis %}
-      <a class="gu-node__more" href="{{ url_for('forum.forum_branch', thread_id=thread.id, post_id=post.id) }}" data-count="{{ nvis }}">
-        {% trans count=nvis %}Continue this conversation ({{ count }} reply){% pluralize %}Continue this conversation ({{ count }} replies){% endtrans %}
-        <span class="gu-arrow" aria-hidden="true"></span>
-      </a>
-      {% endif %}
-    </div>
-    {% endif %}
-  {% endfor %}
-</div>
+{#- Step 1t2 (B3): one sentence for screen readers when contributions of others arrive. #}
+{% if live_url is defined and live_url %}<p class="gu-sr-only" id="discussionLive" role="status" aria-live="polite"></p>{% endif %}
+{% include 'forum/_tree.html' %}
 
 {# Composer (not in the branch view: reply there with the reply button of a post).
    Step 1o6 (T13): a closed conversation has no composer and no sentence; the line under the title says it. #}
@@ -85,3 +49,4 @@
   </p>
 </div>
 {% endif %}
+{% if live_url is defined and live_url %}{% include 'forum/_live_discussion.html' %}{% endif %}

@@ -74,5 +74,7 @@
   });
 
   document.querySelectorAll('[data-mt][data-mt-auto][data-mt-url]').forEach(fetchTranslation);
+  // Step 1t2 (B): the live discussion asks the same for the contributions it puts in place.
+  window.guMtAuto = function (root) { root.querySelectorAll('[data-mt][data-mt-auto][data-mt-url]').forEach(fetchTranslation); };
 })();
 </script>

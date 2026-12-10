@@ -3,7 +3,7 @@ from collections import deque
 from datetime import datetime, timedelta
 
 from flask import Blueprint, render_template, redirect, url_for, request, session, jsonify, abort, current_app, flash, g
-from flask_babel import gettext
+from flask_babel import gettext, ngettext
 from flask_login import login_required, current_user
 from sqlalchemy import func, or_
 
@@ -1159,7 +1159,94 @@ def _thread_context(thread, branch_root_id=None, issue=None):
         # Step 1o5 (T13, R5): while the platform of the issue is closed (an event
         # between its days, an online issue before its start) no buttons to contribute.
         contrib_open=_contrib_open(issue),
+        **_live_context(thread, branch_root, discussion_order),
     )
+
+
+# ── Step 1t2 (B): the discussion refreshes by itself ──────────────────────────
+
+def _live_context(thread, branch_root, order):
+    """For a signed in reader of a whole discussion (not a branch): the address
+    the page asks, the moment of loading (for the blue dot) and the ETag of what
+    is on the page now, so the first question is already answered with 304."""
+    if not current_user.is_authenticated or branch_root is not None:
+        return {'live_url': None}
+    since = datetime.utcnow().replace(microsecond=0).isoformat()
+    return {'live_url': url_for('forum.discussion_live', thread_id=thread.id, sorteer=order, sinds=since),
+            'live_since': since, 'live_etag': discussion_etag(thread.id, order, since)}
+
+
+def discussion_etag(thread_id, order, since):
+    """Step 1t2 (B2): the state of a discussion in one indexed query: the
+    contributions (number, highest id, last edit, deleted ones), agree and
+    disagree (number, agree, highest id) and the conduct cases (number, removed,
+    last action, last restore). Together with the reader, the language, the
+    order and the moment of loading it is the ETag."""
+    import hashlib
+    from sqlalchemy import case, select
+    from app.models import ConductCase, REMOVING_ACTIONS
+    in_thread = select(Post.id).where(Post.thread_id == thread_id).scalar_subquery()
+    def one(col, model, where):
+        return select(col).select_from(model).where(where).scalar_subquery()
+    likes = PostLike.post_id.in_(in_thread)
+    cases = ConductCase.post_id.in_(in_thread)
+    row = db.session.query(
+        one(func.count(Post.id), Post, Post.thread_id == thread_id),
+        one(func.max(Post.id), Post, Post.thread_id == thread_id),
+        one(func.max(Post.edited_at), Post, Post.thread_id == thread_id),
+        one(func.sum(case((Post.body == Post.DELETED_BODY, 1), else_=0)), Post, Post.thread_id == thread_id),
+        one(func.count(PostLike.id), PostLike, likes),
+        one(func.sum(case((PostLike.stance == 'eens', 1), else_=0)), PostLike, likes),
+        one(func.max(PostLike.id), PostLike, likes),
+        one(func.count(ConductCase.id), ConductCase, cases),
+        one(func.sum(case((ConductCase.action.in_(REMOVING_ACTIONS), 1), else_=0)), ConductCase, cases),
+        one(func.max(ConductCase.acted_at), ConductCase, cases),
+        one(func.max(ConductCase.restored_at), ConductCase, cases),
+    ).one()
+    parts = [str(current_user.get_id()), str(i18n.current()), str(order), str(since)] + [str(v) for v in row]
+    return 'd' + hashlib.sha256('|'.join(parts).encode()).hexdigest()[:32]
+
+
+@forum_bp.route('/forum/<int:thread_id>/live')
+# Per signed in reader: every 5 seconds is 12 a minute, plus a check on coming back to the tab.
+@limiter.limit("30 per minute", key_func=lambda: f"discussion-live-user-{current_user.get_id()}",
+               exempt_when=lambda: not current_user.is_authenticated)
+def discussion_live(thread_id):
+    """Step 1t2 (B): whether the discussion changed since the page asked last.
+    Nothing changed: 304 with an empty body, after one query. Otherwise the
+    tree as the page would show it now (forum/_tree.html); the page puts new
+    contributions in place, updates agree and disagree and removes what is gone,
+    without moving anything (the script in forum/_live_discussion.html)."""
+    if not current_user.is_authenticated:
+        return ('', 204)
+    order = request.args.get('sorteer') if request.args.get('sorteer') in DISCUSSION_ORDERS else 'tijd'
+    since_raw = (request.args.get('sinds') or '')[:19]
+    try:
+        since = datetime.fromisoformat(since_raw)
+    except ValueError:
+        abort(400)
+    etag = discussion_etag(thread_id, order, since_raw)
+    if request.if_none_match.contains(etag):
+        resp = current_app.response_class(status=304)
+        resp.set_etag(etag)
+        resp.headers['Cache-Control'] = 'private, no-cache'
+        return resp
+    thread = Thread.query.get_or_404(thread_id)
+    issue = thread_issue(thread)
+    own = issue if issue is not None and issue.thread_id == thread.id else None
+    ctx = _thread_context(thread, issue=own)
+    ctx['live_url'] = None
+    from app import new_markers
+    previous = since if new_markers.on_for(current_user) else None
+    html = render_template('forum/_tree.html', return_to=own.id if own else None, new_previous=previous, **ctx)
+    known = request.args.get('na', type=int)
+    added = sum(1 for p in ctx['posts'] if known is not None and p.id > known and not p.is_op and p.user_id != current_user.id)
+    # TRANSLATORS: for screen readers, once, when contributions of others appear in the discussion by themselves.
+    announce = ngettext('%(num)d new reaction', '%(num)d new reactions', added) if added else ''
+    resp = jsonify({'html': html, 'announce': announce})
+    resp.set_etag(etag)
+    resp.headers['Cache-Control'] = 'private, no-cache'
+    return resp
 
 
 @forum_bp.route('/forum/translate/<int:post_id>', methods=['POST'])

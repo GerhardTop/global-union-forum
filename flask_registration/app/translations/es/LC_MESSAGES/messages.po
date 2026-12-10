@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 21:57+0100\n"
+"POT-Creation-Date: 2026-12-10 09:23+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -492,34 +492,34 @@ msgstr "¿Qué es el sello de calidad?"
 msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
 msgstr "Una medalla que se da automáticamente a una contribución que hace avanzar el debate. Puede ser un argumento nuevo o un respaldo con una fuente. No tener sello de calidad no es un castigo. El estilo y el dominio del idioma no cuentan."
 
-#. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
-#. in a discussion.
-#: app/faq.py:143
-msgid "How does the order Best work in a discussion?"
-msgstr "¿Cómo funciona el orden Mejores en un debate?"
-
-#: app/faq.py:144
-msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
-msgstr "Con Mejores ves primero las aportaciones con sello de calidad y después el resto. En ambos grupos arriba está la aportación con más «de acuerdo» menos «en desacuerdo». En caso de empate, la más reciente primero. Las respuestas quedan bajo su comentario. Con Tiempo ves el orden de publicación. La IA evalúa cada aportación para el sello de calidad. Un moderador puede cambiarlo y tú puedes denunciarlo."
-
 #. TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
-#: app/faq.py:150
+#: app/faq.py:143
 msgid "How do I earn the right to vote?"
 msgstr "¿Cómo consigo el derecho a voto?"
 
 #. TRANSLATORS: faq, vraag 3.6 en antwoord 3.6
-#: app/faq.py:153
+#: app/faq.py:146
 msgid "Which ground rules apply, and what happens when they are broken?"
 msgstr "¿Qué reglas del juego se aplican y qué pasa si alguien las incumple?"
 
-#: app/faq.py:154
+#: app/faq.py:147
 msgid "There are conduct rules: stay respectful, stay on topic and one account per person. These are enforced. There are also quality guidelines, such as well-founded and concrete. These are rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public background page with an explanation. You can object to that there. Nothing is removed for good. Only pure spam and gross abuse are hidden completely."
 msgstr "Hay normas de conducta: mantener el respeto, no salirse del tema y una cuenta por persona. Estas se hacen cumplir. También hay pautas de calidad, como estar fundamentado y ser concreto. Estas se premian, pero no se imponen. Cuando una norma se incumple claramente, la contribución pasa a una página de contexto pública con una explicación. Allí puedes presentar una objeción. Nada se elimina para siempre. Solo el spam puro y el abuso grave se ocultan por completo."
 
 #. TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
-#: app/faq.py:160
+#: app/faq.py:153
 msgid "How do you prevent double voting or fake accounts?"
 msgstr "¿Cómo evitan los votos dobles o las cuentas falsas?"
+
+#. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
+#. in a discussion.
+#: app/faq.py:156
+msgid "How does the order Best work in a discussion?"
+msgstr "¿Cómo funciona el orden Mejores en un debate?"
+
+#: app/faq.py:157
+msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
+msgstr "Con Mejores ves primero las aportaciones con sello de calidad y después el resto. En ambos grupos arriba está la aportación con más «de acuerdo» menos «en desacuerdo». En caso de empate, la más reciente primero. Las respuestas quedan bajo su comentario. Con Tiempo ves el orden de publicación. La IA evalúa cada aportación para el sello de calidad. Un moderador puede cambiarlo y tú puedes denunciarlo."
 
 #. TRANSLATORS: faq, thema 4
 #: app/faq.py:165
@@ -1500,43 +1500,52 @@ msgstr "No puedes responder a tu propio mensaje."
 msgid "Invalid reply: the post you are replying to does not exist in this conversation."
 msgstr "Respuesta no válida: el mensaje al que respondes no existe en esta conversación."
 
-#: app/routes/forum.py:1401
+#. TRANSLATORS: for screen readers, once, when contributions of others appear
+#. in the discussion by themselves.
+#: app/routes/forum.py:1245
+#, python-format
+msgid "%(num)d new reaction"
+msgid_plural "%(num)d new reactions"
+msgstr[0] "%(num)d respuesta nueva"
+msgstr[1] "%(num)d respuestas nuevas"
+
+#: app/routes/forum.py:1488
 msgid "The statement of a proposal can only be changed in the revision phase."
 msgstr "La afirmación de una propuesta solo se puede cambiar en la fase de revisión."
 
-#: app/routes/forum.py:1403
+#: app/routes/forum.py:1490
 msgid "This post already has replies, so it can no longer be edited."
 msgstr "Este mensaje ya tiene respuestas, así que ya no se puede editar."
 
-#: app/routes/forum.py:1404
+#: app/routes/forum.py:1491
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Un mensaje movido u oculto no se puede editar. Lo que sí puedes es presentar una objeción."
 
-#: app/routes/forum.py:1481 app/templates/forum/_post.html:74
+#: app/routes/forum.py:1568 app/templates/forum/_post.html:74
 #, python-format
 msgid "edited %(when)s"
 msgstr "editado %(when)s"
 
-#: app/routes/forum.py:1673 app/routes/issues.py:454 app/routes/issues.py:482
+#: app/routes/forum.py:1760 app/routes/issues.py:454 app/routes/issues.py:482
 msgid "Give a reason for your report."
 msgstr "Indica un motivo para tu reporte."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1686 app/routes/issues.py:463 app/routes/issues.py:491
+#: app/routes/forum.py:1773 app/routes/issues.py:463 app/routes/issues.py:491
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Gracias. Una persona moderadora lo revisará y lo quitará si hace falta."
 
-#: app/routes/forum.py:2112
+#: app/routes/forum.py:2199
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Elige un motivo (y escribe una explicación de menos de 500 caracteres)."
 
-#: app/routes/forum.py:2114
+#: app/routes/forum.py:2201
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Ya has puesto en duda este hecho; un moderador lo revisará."
 
-#: app/routes/forum.py:2118
+#: app/routes/forum.py:2205
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Gracias. Un moderador revisará tu objeción; mientras tanto, el hecho sigue visible."
 
@@ -5430,65 +5439,34 @@ msgstr "¿Cómo funciona Mejores?"
 msgid "First contributions with a mark of quality, then the rest. In both groups: most agree minus disagree on top."
 msgstr "Primero las aportaciones con sello de calidad, después el resto. En ambos grupos: más «de acuerdo» menos «en desacuerdo» arriba."
 
-#: app/templates/forum/_discussion.html:23 app/templates/forum/closed.html:35
-#: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
-#, python-format
-msgid "%(num)d reply"
-msgid_plural "%(num)d replies"
-msgstr[0] "%(num)d respuesta"
-msgstr[1] "%(num)d respuestas"
-
-#: app/templates/forum/_discussion.html:28
-#: app/templates/forum/_discussion.html:30
-#, python-format
-msgid "Collapse branch (%(n_label)s)"
-msgstr "Contraer rama (%(n_label)s)"
-
-#: app/templates/forum/_discussion.html:29
-#, python-format
-msgid "Expand branch (%(n_label)s)"
-msgstr "Expandir rama (%(n_label)s)"
-
-#: app/templates/forum/_discussion.html:31
-#, python-format
-msgid "%(n_label)s hidden"
-msgstr "%(n_label)s ocultas"
-
-#: app/templates/forum/_discussion.html:40
-#, python-format
-msgid "Continue this conversation (%(count)s reply)"
-msgid_plural "Continue this conversation (%(count)s replies)"
-msgstr[0] "Seguir en esta conversación (%(count)s respuesta)"
-msgstr[1] "Seguir en esta conversación (%(count)s respuestas)"
-
 #. visible label above the field for a new contribution in the discussion (two
 #. words).
 #. visible label above the field when you edit your own contribution (two
-#: app/templates/forum/_discussion.html:59 app/templates/forum/_post.html:228
+#: app/templates/forum/_discussion.html:23 app/templates/forum/_post.html:228
 msgid "Your contribution"
 msgstr "Tu contribución"
 
-#: app/templates/forum/_discussion.html:65
+#: app/templates/forum/_discussion.html:29
 msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
 msgstr "Escribe tu respuesta. Sé concreto (una idea, una pregunta, una objeción)."
 
-#: app/templates/forum/_discussion.html:70 app/templates/forum/_post.html:267
+#: app/templates/forum/_discussion.html:34 app/templates/forum/_post.html:267
 #: app/templates/issues/proposal.html:290
 msgid "Post"
 msgstr "Publicar"
 
-#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
 #: app/templates/issues/index.html:33
 msgid "You are suspended and cannot contribute right now"
 msgstr "Estás suspendido y ahora no puedes contribuir"
 
-#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:24 app/templates/issues/index.html:36
 msgid "Accept the conduct rules to join in"
 msgstr "Acepta las normas de conducta para participar"
 
-#: app/templates/forum/_discussion.html:84 app/templates/forum/index.html:74
+#: app/templates/forum/_discussion.html:48 app/templates/forum/index.html:74
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to join the conversation."
 msgstr "<a href=\"%(url)s\">Inicia sesión</a> para unirte a la conversación."
@@ -6023,9 +6001,39 @@ msgstr "Otorgar"
 msgid "Remove quality mark"
 msgstr "Quitar el sello de calidad"
 
-#: app/templates/forum/_thread_script.html:61
+#: app/templates/forum/_thread_script.html:62
 msgid "Delete this post?"
 msgstr "¿Eliminar esta publicación?"
+
+#: app/templates/forum/_tree.html:23 app/templates/forum/closed.html:35
+#: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
+#, python-format
+msgid "%(num)d reply"
+msgid_plural "%(num)d replies"
+msgstr[0] "%(num)d respuesta"
+msgstr[1] "%(num)d respuestas"
+
+#: app/templates/forum/_tree.html:28 app/templates/forum/_tree.html:30
+#, python-format
+msgid "Collapse branch (%(n_label)s)"
+msgstr "Contraer rama (%(n_label)s)"
+
+#: app/templates/forum/_tree.html:29
+#, python-format
+msgid "Expand branch (%(n_label)s)"
+msgstr "Expandir rama (%(n_label)s)"
+
+#: app/templates/forum/_tree.html:31
+#, python-format
+msgid "%(n_label)s hidden"
+msgstr "%(n_label)s ocultas"
+
+#: app/templates/forum/_tree.html:40
+#, python-format
+msgid "Continue this conversation (%(count)s reply)"
+msgid_plural "Continue this conversation (%(count)s replies)"
+msgstr[0] "Seguir en esta conversación (%(count)s respuesta)"
+msgstr[1] "Seguir en esta conversación (%(count)s respuestas)"
 
 #: app/templates/forum/achtergrond.html:19
 #, python-format

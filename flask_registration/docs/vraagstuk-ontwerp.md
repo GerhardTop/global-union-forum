@@ -40,6 +40,17 @@ In- en uitklappen ziet er overal hetzelfde uit: een licht grijs pijltje in een k
 
 Volgen (polijstronde P3, tabel issue_follows met issue_id en user_id): volgers krijgen de meldingen van het vraagstuk in de dagelijkse samenvatting, naast de initiatiefnemer en wie heeft bijgedragen. Ontvolgen kan met dezelfde knop; wie heeft bijgedragen blijft ontvanger.
 
+### De discussie: sorteren en vanzelf verversen (stap 1t en 1t2)
+
+Sorteren (stap 1t, docs/design/discussie-sorteren.html): Beste of Tijd, alleen de eerste reacties schuiven; Tijd onder 10 bijdragen, Beste vanaf 10; ?sorteer= in het adres. Bij Beste eerst bijdragen met een keurmerk, dan eens min oneens, bij gelijke stand de nieuwste eerst.
+
+Vanzelf verversen (stap 1t2 B, besluit Gerhard 10 december 2026, vervangt punt D8 van stap 1t): nieuwe bijdragen van anderen verschijnen zonder knop of herladen, in de discussie van een vraagstuk (klein en vergroot) en in de gesprekken van Het gesprek, voor een ingelogde lezer (niet in de weergave van een tak). Zelfde opbouw als de live eventpagina:
+
+- Frequentie: elke 5 seconden zolang het tabblad zichtbaar is en de lezer in de laatste 2 minuten scrolde, typte of klikte, anders elke 30 seconden; niets bij een verborgen tabblad; meteen een vraag bij terugkeer. De waarden staan in config.py (LIVE_DISCUSSION_ACTIVE_SECONDS, LIVE_DISCUSSION_IDLE_SECONDS, LIVE_DISCUSSION_ACTIVE_WINDOW).
+- Lichte vraag: GET /forum/<id>/live met een ETag (forum.discussion_etag: één query over bijdragen, eens/oneens en gedragszaken van het gesprek). Niets nieuw: 304 met een lege body. De pagina krijgt de ETag al mee, dus de eerste vraag is meestal al 304.
+- Wel iets nieuw: de boom zoals de pagina hem nu zou tonen (forum/_tree.html), in een vast aantal query's. Het script (forum/_live_discussion.html) zet nieuwe bijdragen op hun plek (Tijd onderaan, een antwoord onder zijn reactie; Beste waar de regel ze zet), werkt eens en oneens bij, haalt weg wat een moderator verbergt of de auteur verwijdert, en verplaatst niets wat er al staat: de volgorde van Beste geldt bij het laden. De scrollpositie blijft staan als er iets boven het zichtbare deel bijkomt. Eén aria-live-melding ("1 nieuwe reactie", "<n> nieuwe reacties"); de blauwe stip (NEW_MARKERS) zoals bij andere nieuwe bijdragen.
+- Je eigen bijdrage staat er meteen, zoals altijd (na het plaatsen laadt de pagina).
+
 ### Moderator-weergave (polijststap P7)
 Een moderator heeft in het menu één schakelaar "Bekijk als deelnemer" (per sessie). Aan: alle moderator-aantekeningen zijn weg (AI-markeringen, betwist-labels, de moderatorpanelen, verplaatste of verborgen bijdragen van anderen), zoals een deelnemer de pagina ziet. Uit: de AI-notitie per bijdrage staat standaard ingeklapt achter een klein icoon. Een markering toont in de kop een korte regelnaam ("Respect", "Bij het onderwerp", "Spam", de volledige naam als tooltip) en de uitleg eronder. De auteur ziet de eigen markering open, met de bezwaarmogelijkheid.
 

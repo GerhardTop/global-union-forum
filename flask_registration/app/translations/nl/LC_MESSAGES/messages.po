@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-09 21:57+0100\n"
+"POT-Creation-Date: 2026-12-10 09:23+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -492,34 +492,34 @@ msgstr "Wat is het kwaliteitskeurmerk?"
 msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
 msgstr "Een medaille die automatisch wordt toegekend aan een bijdrage die de discussie verder brengt. Dat kan met een nieuw argument of met een onderbouwing met een bron. Geen keurmerk is geen straf. Stijl en taalvaardigheid tellen niet mee."
 
-#. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
-#. in a discussion.
-#: app/faq.py:143
-msgid "How does the order Best work in a discussion?"
-msgstr "Hoe werkt de volgorde Beste in een discussie?"
-
-#: app/faq.py:144
-msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
-msgstr "Bij Beste zie je eerst de bijdragen met een keurmerk, daarna de rest. In beide groepen staat de bijdrage met de meeste eens min oneens bovenaan. Bij gelijke stand de nieuwste eerst. Antwoorden blijven onder hun reactie. Met Tijd zie je de volgorde van plaatsen. De AI beoordeelt elke bijdrage voor het keurmerk. Een moderator kan dat aanpassen, en je kunt het melden."
-
 #. TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
-#: app/faq.py:150
+#: app/faq.py:143
 msgid "How do I earn the right to vote?"
 msgstr "Hoe verdien ik stemrecht?"
 
 #. TRANSLATORS: faq, vraag 3.6 en antwoord 3.6
-#: app/faq.py:153
+#: app/faq.py:146
 msgid "Which ground rules apply, and what happens when they are broken?"
 msgstr "Welke spelregels gelden er en wat gebeurt er bij een overtreding?"
 
-#: app/faq.py:154
+#: app/faq.py:147
 msgid "There are conduct rules: stay respectful, stay on topic and one account per person. These are enforced. There are also quality guidelines, such as well-founded and concrete. These are rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public background page with an explanation. You can object to that there. Nothing is removed for good. Only pure spam and gross abuse are hidden completely."
 msgstr "Er zijn gedragsregels: respectvol blijven, bij het onderwerp blijven en één account per persoon. Die worden gehandhaafd. Daarnaast zijn er kwaliteitsrichtlijnen zoals onderbouwd en concreet. Die worden beloond en niet afgedwongen. Bij een duidelijke overtreding gaat een bijdrage naar een openbare achtergrondpagina met uitleg. Je kunt daar bezwaar tegen maken. Niets wordt definitief verwijderd. Alleen pure spam en grof misbruik worden volledig verborgen."
 
 #. TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
-#: app/faq.py:160
+#: app/faq.py:153
 msgid "How do you prevent double voting or fake accounts?"
 msgstr "Hoe voorkomen jullie dubbel stemmen of nepaccounts?"
+
+#. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
+#. in a discussion.
+#: app/faq.py:156
+msgid "How does the order Best work in a discussion?"
+msgstr "Hoe werkt de volgorde Beste in een discussie?"
+
+#: app/faq.py:157
+msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
+msgstr "Bij Beste zie je eerst de bijdragen met een keurmerk, daarna de rest. In beide groepen staat de bijdrage met de meeste eens min oneens bovenaan. Bij gelijke stand de nieuwste eerst. Antwoorden blijven onder hun reactie. Met Tijd zie je de volgorde van plaatsen. De AI beoordeelt elke bijdrage voor het keurmerk. Een moderator kan dat aanpassen, en je kunt het melden."
 
 #. TRANSLATORS: faq, thema 4
 #: app/faq.py:165
@@ -1502,44 +1502,53 @@ msgstr "Je kunt niet reageren op je eigen bericht."
 msgid "Invalid reply: the post you are replying to does not exist in this conversation."
 msgstr "Ongeldige reactie: het bericht waarop je reageert bestaat niet in dit gesprek."
 
-#: app/routes/forum.py:1401
+#. TRANSLATORS: for screen readers, once, when contributions of others appear
+#. in the discussion by themselves.
+#: app/routes/forum.py:1245
+#, python-format
+msgid "%(num)d new reaction"
+msgid_plural "%(num)d new reactions"
+msgstr[0] "%(num)d nieuwe reactie"
+msgstr[1] "%(num)d nieuwe reacties"
+
+#: app/routes/forum.py:1488
 msgid "The statement of a proposal can only be changed in the revision phase."
 msgstr "De stelling van een voorstel kan alleen in de bijstelfase worden aangepast."
 
-#: app/routes/forum.py:1403
+#: app/routes/forum.py:1490
 msgid "This post already has replies, so it can no longer be edited."
 msgstr "Dit bericht heeft al reacties en kan daarom niet meer worden bewerkt."
 
-#: app/routes/forum.py:1404
+#: app/routes/forum.py:1491
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Een verplaatst of verborgen bericht kun je niet bewerken. Je kunt wel bezwaar maken."
 
-#: app/routes/forum.py:1481 app/templates/forum/_post.html:74
+#: app/routes/forum.py:1568 app/templates/forum/_post.html:74
 #, python-format
 msgid "edited %(when)s"
 msgstr "bewerkt %(when)s"
 
 # Polijststap P7: volledige pagina vanuit de grote weergave
-#: app/routes/forum.py:1673 app/routes/issues.py:454 app/routes/issues.py:482
+#: app/routes/forum.py:1760 app/routes/issues.py:454 app/routes/issues.py:482
 msgid "Give a reason for your report."
 msgstr "Geef een reden voor je melding."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1686 app/routes/issues.py:463 app/routes/issues.py:491
+#: app/routes/forum.py:1773 app/routes/issues.py:463 app/routes/issues.py:491
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Bedankt. Een moderator kijkt ernaar en haalt het weg als dat nodig is."
 
-#: app/routes/forum.py:2112
+#: app/routes/forum.py:2199
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Kies een reden (en houd de toelichting onder 500 tekens)."
 
-#: app/routes/forum.py:2114
+#: app/routes/forum.py:2201
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Je hebt dit feit al betwist; een moderator kijkt ernaar."
 
-#: app/routes/forum.py:2118
+#: app/routes/forum.py:2205
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Dank je. Een moderator kijkt naar je bezwaar; het feit blijft zolang zichtbaar."
 
@@ -5434,65 +5443,34 @@ msgstr "Hoe werkt Beste?"
 msgid "First contributions with a mark of quality, then the rest. In both groups: most agree minus disagree on top."
 msgstr "Eerst bijdragen met een keurmerk, daarna de rest. In beide groepen: meeste eens min oneens bovenaan."
 
-#: app/templates/forum/_discussion.html:23 app/templates/forum/closed.html:35
-#: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
-#, python-format
-msgid "%(num)d reply"
-msgid_plural "%(num)d replies"
-msgstr[0] "%(num)d reactie"
-msgstr[1] "%(num)d reacties"
-
-#: app/templates/forum/_discussion.html:28
-#: app/templates/forum/_discussion.html:30
-#, python-format
-msgid "Collapse branch (%(n_label)s)"
-msgstr "Tak inklappen (%(n_label)s)"
-
-#: app/templates/forum/_discussion.html:29
-#, python-format
-msgid "Expand branch (%(n_label)s)"
-msgstr "Tak uitklappen (%(n_label)s)"
-
-#: app/templates/forum/_discussion.html:31
-#, python-format
-msgid "%(n_label)s hidden"
-msgstr "%(n_label)s verborgen"
-
-#: app/templates/forum/_discussion.html:40
-#, python-format
-msgid "Continue this conversation (%(count)s reply)"
-msgid_plural "Continue this conversation (%(count)s replies)"
-msgstr[0] "Verder in dit gesprek (%(count)s reactie)"
-msgstr[1] "Verder in dit gesprek (%(count)s reacties)"
-
 #. visible label above the field for a new contribution in the discussion (two
 #. words).
 #. visible label above the field when you edit your own contribution (two
-#: app/templates/forum/_discussion.html:59 app/templates/forum/_post.html:228
+#: app/templates/forum/_discussion.html:23 app/templates/forum/_post.html:228
 msgid "Your contribution"
 msgstr "Je bijdrage"
 
-#: app/templates/forum/_discussion.html:65
+#: app/templates/forum/_discussion.html:29
 msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
 msgstr "Schrijf je reactie. Wees concreet (een gedachte, een vraag, een tegenwerping)."
 
-#: app/templates/forum/_discussion.html:70 app/templates/forum/_post.html:267
+#: app/templates/forum/_discussion.html:34 app/templates/forum/_post.html:267
 #: app/templates/issues/proposal.html:290
 msgid "Post"
 msgstr "Posten"
 
-#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
 #: app/templates/issues/index.html:33
 msgid "You are suspended and cannot contribute right now"
 msgstr "Je bent geschorst en kunt nu niet bijdragen"
 
-#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:24 app/templates/issues/index.html:36
 msgid "Accept the conduct rules to join in"
 msgstr "Accepteer de gedragsregels om mee te doen"
 
-#: app/templates/forum/_discussion.html:84 app/templates/forum/index.html:74
+#: app/templates/forum/_discussion.html:48 app/templates/forum/index.html:74
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to join the conversation."
 msgstr "<a href=\"%(url)s\">Log in</a> om mee te doen aan het gesprek."
@@ -6027,9 +6005,39 @@ msgstr "Toekennen"
 msgid "Remove quality mark"
 msgstr "Keurmerk weghalen"
 
-#: app/templates/forum/_thread_script.html:61
+#: app/templates/forum/_thread_script.html:62
 msgid "Delete this post?"
 msgstr "Bericht verwijderen?"
+
+#: app/templates/forum/_tree.html:23 app/templates/forum/closed.html:35
+#: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
+#, python-format
+msgid "%(num)d reply"
+msgid_plural "%(num)d replies"
+msgstr[0] "%(num)d reactie"
+msgstr[1] "%(num)d reacties"
+
+#: app/templates/forum/_tree.html:28 app/templates/forum/_tree.html:30
+#, python-format
+msgid "Collapse branch (%(n_label)s)"
+msgstr "Tak inklappen (%(n_label)s)"
+
+#: app/templates/forum/_tree.html:29
+#, python-format
+msgid "Expand branch (%(n_label)s)"
+msgstr "Tak uitklappen (%(n_label)s)"
+
+#: app/templates/forum/_tree.html:31
+#, python-format
+msgid "%(n_label)s hidden"
+msgstr "%(n_label)s verborgen"
+
+#: app/templates/forum/_tree.html:40
+#, python-format
+msgid "Continue this conversation (%(count)s reply)"
+msgid_plural "Continue this conversation (%(count)s replies)"
+msgstr[0] "Verder in dit gesprek (%(count)s reactie)"
+msgstr[1] "Verder in dit gesprek (%(count)s reacties)"
 
 #: app/templates/forum/achtergrond.html:19
 #, python-format

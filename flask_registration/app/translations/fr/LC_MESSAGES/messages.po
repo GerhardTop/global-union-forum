@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 21:57+0100\n"
+"POT-Creation-Date: 2026-12-10 09:23+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -492,34 +492,34 @@ msgstr "Qu'est-ce que le label de qualité ?"
 msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
 msgstr "Une médaille attribuée automatiquement à une contribution qui fait avancer le débat. Il peut s'agir d'un nouvel argument ou d'un élément étayé par une source. L'absence de label de qualité n'est pas une sanction. Le style et la maîtrise de la langue ne comptent pas."
 
-#. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
-#. in a discussion.
-#: app/faq.py:143
-msgid "How does the order Best work in a discussion?"
-msgstr "Comment fonctionne l'ordre Meilleures dans une discussion ?"
-
-#: app/faq.py:144
-msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
-msgstr "Avec Meilleures, vous voyez d'abord les contributions avec un label de qualité, puis les autres. Dans les deux groupes, la contribution avec le plus de « d'accord » moins « pas d'accord » est en haut. À égalité, la plus récente d'abord. Les réponses restent sous leur réaction. Avec Chronologique, vous voyez l'ordre de publication. L'IA évalue chaque contribution pour le label de qualité. Un modérateur peut le modifier, et vous pouvez le signaler."
-
 #. TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
-#: app/faq.py:150
+#: app/faq.py:143
 msgid "How do I earn the right to vote?"
 msgstr "Comment obtenir le droit de vote ?"
 
 #. TRANSLATORS: faq, vraag 3.6 en antwoord 3.6
-#: app/faq.py:153
+#: app/faq.py:146
 msgid "Which ground rules apply, and what happens when they are broken?"
 msgstr "Quelles règles du jeu s'appliquent, et que se passe-t-il en cas d'infraction ?"
 
-#: app/faq.py:154
+#: app/faq.py:147
 msgid "There are conduct rules: stay respectful, stay on topic and one account per person. These are enforced. There are also quality guidelines, such as well-founded and concrete. These are rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public background page with an explanation. You can object to that there. Nothing is removed for good. Only pure spam and gross abuse are hidden completely."
 msgstr "Il y a des règles de conduite : faire preuve de respect, rester dans le sujet et un seul compte par personne. Elles sont appliquées. Il y a aussi des lignes directrices de qualité, comme être étayé et concret. Elles sont récompensées, pas imposées. En cas d'infraction manifeste à une règle, une contribution est déplacée vers une page de contexte publique, avec une explication. Vous pouvez y déposer un recours. Rien n'est supprimé définitivement. Seuls le spam pur et les abus graves sont entièrement masqués."
 
 #. TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
-#: app/faq.py:160
+#: app/faq.py:153
 msgid "How do you prevent double voting or fake accounts?"
 msgstr "Comment empêchez-vous les votes multiples ou les faux comptes ?"
+
+#. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
+#. in a discussion.
+#: app/faq.py:156
+msgid "How does the order Best work in a discussion?"
+msgstr "Comment fonctionne l'ordre Meilleures dans une discussion ?"
+
+#: app/faq.py:157
+msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
+msgstr "Avec Meilleures, vous voyez d'abord les contributions avec un label de qualité, puis les autres. Dans les deux groupes, la contribution avec le plus de « d'accord » moins « pas d'accord » est en haut. À égalité, la plus récente d'abord. Les réponses restent sous leur réaction. Avec Chronologique, vous voyez l'ordre de publication. L'IA évalue chaque contribution pour le label de qualité. Un modérateur peut le modifier, et vous pouvez le signaler."
 
 #. TRANSLATORS: faq, thema 4
 #: app/faq.py:165
@@ -1500,43 +1500,52 @@ msgstr "Vous ne pouvez pas répondre à votre propre message."
 msgid "Invalid reply: the post you are replying to does not exist in this conversation."
 msgstr "Réponse non valide : le message auquel vous répondez n'existe pas dans cette conversation."
 
-#: app/routes/forum.py:1401
+#. TRANSLATORS: for screen readers, once, when contributions of others appear
+#. in the discussion by themselves.
+#: app/routes/forum.py:1245
+#, python-format
+msgid "%(num)d new reaction"
+msgid_plural "%(num)d new reactions"
+msgstr[0] "%(num)d nouvelle réponse"
+msgstr[1] "%(num)d nouvelles réponses"
+
+#: app/routes/forum.py:1488
 msgid "The statement of a proposal can only be changed in the revision phase."
 msgstr "L'affirmation d'une proposition ne peut être modifiée que pendant la phase de révision."
 
-#: app/routes/forum.py:1403
+#: app/routes/forum.py:1490
 msgid "This post already has replies, so it can no longer be edited."
 msgstr "Ce message a déjà des réponses, il ne peut donc plus être modifié."
 
-#: app/routes/forum.py:1404
+#: app/routes/forum.py:1491
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Un message déplacé ou masqué ne peut pas être modifié. Vous pouvez en revanche faire un recours."
 
-#: app/routes/forum.py:1481 app/templates/forum/_post.html:74
+#: app/routes/forum.py:1568 app/templates/forum/_post.html:74
 #, python-format
 msgid "edited %(when)s"
 msgstr "modifié %(when)s"
 
-#: app/routes/forum.py:1673 app/routes/issues.py:454 app/routes/issues.py:482
+#: app/routes/forum.py:1760 app/routes/issues.py:454 app/routes/issues.py:482
 msgid "Give a reason for your report."
 msgstr "Indiquez un motif pour votre signalement."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1686 app/routes/issues.py:463 app/routes/issues.py:491
+#: app/routes/forum.py:1773 app/routes/issues.py:463 app/routes/issues.py:491
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Merci. Une personne de la modération va l’examiner et le retirer si nécessaire."
 
-#: app/routes/forum.py:2112
+#: app/routes/forum.py:2199
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Choisissez un motif (et gardez l'explication sous 500 caractères)."
 
-#: app/routes/forum.py:2114
+#: app/routes/forum.py:2201
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Vous avez déjà contesté ce fait ; un modérateur va l'examiner."
 
-#: app/routes/forum.py:2118
+#: app/routes/forum.py:2205
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Merci. Un modérateur va examiner votre recours ; le fait reste visible en attendant."
 
@@ -5430,65 +5439,34 @@ msgstr "Comment fonctionne Meilleures ?"
 msgid "First contributions with a mark of quality, then the rest. In both groups: most agree minus disagree on top."
 msgstr "D'abord les contributions avec un label de qualité, puis les autres. Dans les deux groupes : le plus de « d'accord » moins « pas d'accord » en haut."
 
-#: app/templates/forum/_discussion.html:23 app/templates/forum/closed.html:35
-#: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
-#, python-format
-msgid "%(num)d reply"
-msgid_plural "%(num)d replies"
-msgstr[0] "%(num)d réponse"
-msgstr[1] "%(num)d réponses"
-
-#: app/templates/forum/_discussion.html:28
-#: app/templates/forum/_discussion.html:30
-#, python-format
-msgid "Collapse branch (%(n_label)s)"
-msgstr "Replier la branche (%(n_label)s)"
-
-#: app/templates/forum/_discussion.html:29
-#, python-format
-msgid "Expand branch (%(n_label)s)"
-msgstr "Déplier la branche (%(n_label)s)"
-
-#: app/templates/forum/_discussion.html:31
-#, python-format
-msgid "%(n_label)s hidden"
-msgstr "%(n_label)s masquées"
-
-#: app/templates/forum/_discussion.html:40
-#, python-format
-msgid "Continue this conversation (%(count)s reply)"
-msgid_plural "Continue this conversation (%(count)s replies)"
-msgstr[0] "Continuer cette conversation (%(count)s réponse)"
-msgstr[1] "Continuer cette conversation (%(count)s réponses)"
-
 #. visible label above the field for a new contribution in the discussion (two
 #. words).
 #. visible label above the field when you edit your own contribution (two
-#: app/templates/forum/_discussion.html:59 app/templates/forum/_post.html:228
+#: app/templates/forum/_discussion.html:23 app/templates/forum/_post.html:228
 msgid "Your contribution"
 msgstr "Votre contribution"
 
-#: app/templates/forum/_discussion.html:65
+#: app/templates/forum/_discussion.html:29
 msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
 msgstr "Écrivez votre réponse, de façon concrète (une idée, une question, une objection)."
 
-#: app/templates/forum/_discussion.html:70 app/templates/forum/_post.html:267
+#: app/templates/forum/_discussion.html:34 app/templates/forum/_post.html:267
 #: app/templates/issues/proposal.html:290
 msgid "Post"
 msgstr "Publier"
 
-#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
 #: app/templates/issues/index.html:33
 msgid "You are suspended and cannot contribute right now"
 msgstr "Votre compte est suspendu, vous ne pouvez pas contribuer pour le moment"
 
-#: app/templates/forum/_discussion.html:78 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:24 app/templates/issues/index.html:36
 msgid "Accept the conduct rules to join in"
 msgstr "Acceptez les règles de conduite pour participer"
 
-#: app/templates/forum/_discussion.html:84 app/templates/forum/index.html:74
+#: app/templates/forum/_discussion.html:48 app/templates/forum/index.html:74
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to join the conversation."
 msgstr "<a href=\"%(url)s\">Connectez-vous</a> pour rejoindre la conversation."
@@ -6023,9 +6001,39 @@ msgstr "Attribuer"
 msgid "Remove quality mark"
 msgstr "Retirer le label de qualité"
 
-#: app/templates/forum/_thread_script.html:61
+#: app/templates/forum/_thread_script.html:62
 msgid "Delete this post?"
 msgstr "Supprimer ce message ?"
+
+#: app/templates/forum/_tree.html:23 app/templates/forum/closed.html:35
+#: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
+#, python-format
+msgid "%(num)d reply"
+msgid_plural "%(num)d replies"
+msgstr[0] "%(num)d réponse"
+msgstr[1] "%(num)d réponses"
+
+#: app/templates/forum/_tree.html:28 app/templates/forum/_tree.html:30
+#, python-format
+msgid "Collapse branch (%(n_label)s)"
+msgstr "Replier la branche (%(n_label)s)"
+
+#: app/templates/forum/_tree.html:29
+#, python-format
+msgid "Expand branch (%(n_label)s)"
+msgstr "Déplier la branche (%(n_label)s)"
+
+#: app/templates/forum/_tree.html:31
+#, python-format
+msgid "%(n_label)s hidden"
+msgstr "%(n_label)s masquées"
+
+#: app/templates/forum/_tree.html:40
+#, python-format
+msgid "Continue this conversation (%(count)s reply)"
+msgid_plural "Continue this conversation (%(count)s replies)"
+msgstr[0] "Continuer cette conversation (%(count)s réponse)"
+msgstr[1] "Continuer cette conversation (%(count)s réponses)"
 
 #: app/templates/forum/achtergrond.html:19
 #, python-format

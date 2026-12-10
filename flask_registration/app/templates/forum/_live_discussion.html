@@ -1,0 +1,161 @@
+{#
+  Step 1t2 (B): the discussion refreshes by itself, built like the live event
+  page (_live_script.html): a light question with an ETag, 304 with an empty
+  body when nothing changed, nothing while the tab is hidden and a check at
+  once when the reader comes back. Every LIVE_DISCUSSION_ACTIVE_SECONDS while
+  the reader scrolled, typed or clicked in the last LIVE_DISCUSSION_ACTIVE_WINDOW
+  seconds, otherwise every LIVE_DISCUSSION_IDLE_SECONDS (config.py).
+  What changed comes as the tree (forum/_tree.html); this script puts new
+  contributions in place (under Time at the bottom, a reply under its
+  reaction; under Best where the rule puts them), updates agree and disagree,
+  removes what a moderator hid, and moves nothing that is already there.
+  Without JavaScript the page stays as it was loaded.
+#}
+<script nonce="{{ csp_nonce() }}">
+(function () {
+  var tree = document.querySelector('.gu-thread[data-live-url]');
+  if (!tree || !window.fetch || !window.DOMParser) return;
+  var url = tree.getAttribute('data-live-url');
+  var etag = tree.getAttribute('data-live-etag');
+  var active = (+tree.getAttribute('data-live-active') || 5) * 1000;
+  var idle = (+tree.getAttribute('data-live-idle') || 30) * 1000;
+  var windowMs = (+tree.getAttribute('data-live-window') || 120) * 1000;
+  var say = document.getElementById('discussionLive');
+  var lastActive = Date.now(), timer = null, busy = false, slow = false;
+
+  ['scroll', 'keydown', 'click', 'pointerdown', 'touchstart'].forEach(function (type) {
+    window.addEventListener(type, function () {
+      lastActive = Date.now();
+      if (slow && !busy) schedule();   // back from idle: the next question within the short interval
+    }, { passive: true, capture: true });
+  });
+
+  function nodeIds(root) {
+    var ids = {};
+    root.querySelectorAll('.gu-node').forEach(function (n) { ids[n.id] = true; });
+    return ids;
+  }
+  function highest() {
+    var max = 0;
+    tree.querySelectorAll('.gu-node').forEach(function (n) {
+      var id = parseInt(n.id.replace('node-', ''), 10);
+      if (id > max) max = id;
+    });
+    return max;
+  }
+  function own(node, selector) {
+    for (var i = 0; i < node.children.length; i++) {
+      if (node.children[i].matches(selector)) return node.children[i];
+    }
+    return null;
+  }
+  // The first contribution at or below the top of the window: it keeps its place on the screen.
+  function anchor() {
+    var nodes = tree.querySelectorAll('.gu-node');
+    for (var i = 0; i < nodes.length; i++) {
+      var article = own(nodes[i], 'article');
+      if (article && article.getBoundingClientRect().bottom > 0) return article;
+    }
+    return null;
+  }
+
+  function apply(html) {
+    var fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('.gu-thread');
+    if (!fresh) return [];
+    var mark = anchor();
+    var before = mark ? mark.getBoundingClientRect().top : 0;
+    var freshIds = nodeIds(fresh);
+    var added = [];
+
+    // B5: what a moderator hid or the author deleted is gone; a placeholder replaces its post.
+    tree.querySelectorAll('.gu-node').forEach(function (node) {
+      if (!freshIds[node.id]) { if (node.parentNode) node.parentNode.removeChild(node); return; }
+      var now = own(fresh.querySelector('#' + node.id), 'article');
+      var was = own(node, 'article');
+      if (now && was && now.className !== was.className && /gu-post--(hidden|moved)/.test(now.className)) {
+        node.replaceChild(document.importNode(now, true), was);
+      }
+    });
+
+    // B3: new contributions in the place the tree gives them, next to what is already there.
+    fresh.querySelectorAll('.gu-node').forEach(function (f) {
+      if (document.getElementById(f.id)) return;
+      var box = f.parentNode;
+      var target = box === fresh ? tree : document.getElementById(box.id);
+      if (!target) {
+        // The first reply to a contribution: its branch (or the link to continue) comes along.
+        var parentFresh = box.closest('.gu-node');
+        var parent = parentFresh && document.getElementById(parentFresh.id);
+        var branch = parentFresh && (own(parentFresh, '.gu-node__branch') || own(parentFresh, '.gu-node__more'));
+        if (!parent || !branch) return;
+        var copy = document.importNode(branch, true);
+        parent.appendChild(copy);
+        copy.querySelectorAll('.gu-node').forEach(function (n) { added.push(n); });
+        return;
+      }
+      var prev = f.previousElementSibling;
+      while (prev && !document.getElementById(prev.id)) prev = prev.previousElementSibling;
+      var node = document.importNode(f, true);
+      if (prev) {
+        var here = document.getElementById(prev.id);
+        here.parentNode.insertBefore(node, here.nextSibling);
+      } else {
+        target.insertBefore(node, target.firstElementChild);
+      }
+      added.push(node);
+      node.querySelectorAll('.gu-node').forEach(function (n) { added.push(n); });
+    });
+
+    // B4: agree and disagree, and the number of replies behind a link, without moving anything.
+    fresh.querySelectorAll('.gu-node > article').forEach(function (a) {
+      var here = document.getElementById(a.id);
+      if (!here) return;
+      var counts = a.querySelectorAll('.gu-stance__count');
+      here.querySelectorAll('.gu-stance__count').forEach(function (c, i) {
+        if (counts[i] && c.textContent !== counts[i].textContent) c.textContent = counts[i].textContent;
+      });
+    });
+    fresh.querySelectorAll('.gu-node > .gu-node__more').forEach(function (more) {
+      var here = own(document.getElementById(more.parentNode.id) || tree, '.gu-node__more');
+      if (here && here.innerHTML !== more.innerHTML) here.innerHTML = more.innerHTML;
+    });
+
+    // Scroll anchoring: what was added above the window does not push the text away.
+    if (mark && document.body.contains(mark)) {
+      var shift = mark.getBoundingClientRect().top - before;
+      if (shift) window.scrollBy(0, shift);
+    }
+    if (added.length && window.guMtAuto) added.forEach(function (n) { window.guMtAuto(n); });
+    return added;
+  }
+
+  function check() {
+    if (busy || document.visibilityState !== 'visible') return;
+    busy = true;
+    var headers = etag ? { 'If-None-Match': etag } : {};
+    fetch(url + '&na=' + highest(), { cache: 'no-store', credentials: 'same-origin', headers: headers }).then(function (resp) {
+      if (resp.status !== 200) return null;
+      etag = resp.headers.get('ETag') || etag;
+      return resp.json();
+    }).then(function (data) {
+      if (!data || typeof data.html !== 'string') return;
+      apply(data.html);
+      if (say && data.announce) say.textContent = data.announce;
+    }).catch(function () {}).then(function () { busy = false; schedule(); });
+  }
+
+  function schedule() {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    if (document.visibilityState !== 'visible') return;
+    slow = Date.now() - lastActive >= windowMs;
+    timer = setTimeout(check, slow ? idle : active);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') check();
+    else if (timer) { clearTimeout(timer); timer = null; }
+  });
+  window.__guLiveDiscussion = { check: check, apply: apply };
+  schedule();
+})();
+</script>

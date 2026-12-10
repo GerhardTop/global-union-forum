@@ -139,6 +139,13 @@ class Config:
     # Step 1q (D): "1" switches on the blue dot before what is new (lists, the
     # issue page, the menu item Event) and the semi-live event page. Off by default.
     NEW_MARKERS = os.environ.get("NEW_MARKERS", "") == "1"
+    # Step 1t2 (B1): the discussion refreshes by itself, for a signed in reader,
+    # only while the tab is visible: every LIVE_DISCUSSION_ACTIVE_SECONDS when the
+    # reader scrolled, typed or clicked in the last LIVE_DISCUSSION_ACTIVE_WINDOW
+    # seconds, otherwise every LIVE_DISCUSSION_IDLE_SECONDS.
+    LIVE_DISCUSSION_ACTIVE_SECONDS = int(os.environ.get("LIVE_DISCUSSION_ACTIVE_SECONDS", "5"))
+    LIVE_DISCUSSION_IDLE_SECONDS = int(os.environ.get("LIVE_DISCUSSION_IDLE_SECONDS", "30"))
+    LIVE_DISCUSSION_ACTIVE_WINDOW = int(os.environ.get("LIVE_DISCUSSION_ACTIVE_WINDOW", "120"))
 
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
