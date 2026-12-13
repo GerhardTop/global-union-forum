@@ -1,0 +1,5 @@
+# Media are binary: no diff, no line-ending changes, no merge. Not Git LFS.
+*.mp4 binary
+*.jpg binary
+*.jpeg binary
+*.png binary

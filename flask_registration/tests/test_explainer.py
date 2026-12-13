@@ -1,0 +1,145 @@
+"""
+Step 1u: the explainer video (docs/uitlegvideo.md, docs/design/uitlegvideo.html).
+
+The switch EXPLAINER_VIDEO off: nothing on the home page or an issue. On, in
+Dutch: the card under the title of the home page (start 0), the link at the
+phase bar of an issue and a proposal (start at join_at), and exactly one
+window, without autoplay, preload none, Dutch subtitles by default and the
+transcript. In a language without a video (en): nothing. The mp4 answers a
+range request (206), which iPhones need.
+"""
+import json
+import os
+import re
+
+import pytest
+
+from app import explainer
+from tests.test_background_figures import _issue, _proposal, made  # noqa: F401  (fixture)
+from tests.test_forum_conduct import make_thread, make_user  # noqa: F401  (fixtures)
+from tests.test_forum_facts import proposal_thread  # noqa: F401  (fixture)
+from tests.test_forum_nested import _login, _req
+from tests.test_step_1t_d import people  # noqa: F401  (fixture)
+
+FOLDER = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'app', 'static', 'video', 'uitleg')
+
+
+def _nl():
+    with open(os.path.join(FOLDER, 'nl.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
+@pytest.fixture
+def switch(app, monkeypatch):
+    def _set(on):
+        monkeypatch.setitem(app.config, 'EXPLAINER_VIDEO', on)
+    return _set
+
+
+def _page(client, path, lang='nl'):
+    _req(client, 'GET', f'/lang/{lang}')
+    resp = _req(client, 'GET', path)
+    assert resp.status_code == 200, (path, resp.status_code)
+    return resp.get_data(as_text=True)
+
+
+def _nothing(page):
+    assert 'gu-hero__video' not in page
+    assert 'gu-phasebar__video' not in page
+    assert 'guExplainer' not in page
+    assert 'explainer.js' not in page
+
+
+def test_switch_off_changes_nothing(app, db, switch, people, made):
+    switch(False)
+    issue = _issue(db, people[0], made)
+    client = app.test_client()
+    _nothing(_page(client, '/'))
+    _nothing(_page(client, f'/vraagstuk/{issue.id}'))
+
+
+def test_the_card_on_the_home_page(app, switch):
+    switch(True)
+    page = _page(app.test_client(), '/')
+    card = re.search(r'<a class="gu-hero__video" href="([^"]+)" data-explainer data-start="0"', page)
+    assert card and '/static/video/uitleg/nl.mp4' in card.group(1)
+    # Right under the title, before the rows and the steps.
+    assert page.index('</h1>') < page.index('gu-hero__video') < page.index('gu-hero__rows')
+    assert 'Hoe werkt het?' in page and f'{_nl()["minutes"]} min' in page
+    assert page.count('id="guExplainer"') == 1
+    video = re.search(r'<video[^>]*>', page).group(0)
+    assert 'autoplay' not in video and 'preload="none"' in video and 'src=' not in video.replace('data-src=', '')
+    track = re.search(r'<track[^>]*>', page).group(0)
+    assert 'srclang="nl"' in track and 'default' in track and 'kind="subtitles"' in track
+    assert 'Uitgeschreven tekst' in page and _nl()['transcript'][0] in page
+    assert 'aria-label="Uitlegvideo"' in page and 'explainer.js' in page
+    # The small picture loads lazily; nothing else of the video loads before the click.
+    assert re.search(r'<img src="[^"]*poster_thumb\.jpg[^"]*" alt="" loading="lazy"', page)
+
+
+def test_a_member_sees_the_card_too(app, switch, people):
+    switch(True)
+    page = _page(_login(app, people[0]), '/')
+    assert 'gu-hero__video' in page and page.count('id="guExplainer"') == 1
+
+
+@pytest.mark.parametrize('where', ['issue', 'proposal'])
+def test_the_link_at_an_issue_and_a_proposal(app, db, switch, people, made, where):
+    switch(True)
+    issue = _issue(db, people[0], made)
+    path = f'/vraagstuk/{issue.id}'
+    if where == 'proposal':
+        proposal = _proposal(db, issue, people[0])
+        path += f'/voorstel/{proposal.id}'
+    page = _page(_login(app, people[1]), path)
+    join = _nl()['join_at']
+    link = re.search(r'<a class="gu-phasebar__video" href="([^"]+)" data-explainer data-start="([^"]+)" '
+                     r'data-poster="([^"]+)">(.*?)</a>', page, re.S)
+    assert link, where
+    assert link.group(1).endswith(f'#t={join}') and float(link.group(2)) == join
+    assert 'poster_vraagstuk_nl.jpg' in link.group(3)
+    assert re.sub(r'<[^>]+>', '', link.group(4)).strip() == 'Hoe werkt het? (1 min)'
+    assert page.count('id="guExplainer"') == 1
+    assert 'gu-hero__video' not in page
+
+
+def test_no_video_in_english(app, db, switch, people, made):
+    switch(True)
+    assert not os.path.exists(os.path.join(FOLDER, 'en.mp4'))
+    issue = _issue(db, people[0], made)
+    client = app.test_client()
+    _nothing(_page(client, '/', 'en'))
+    _nothing(_page(client, f'/vraagstuk/{issue.id}', 'en'))
+
+
+def test_for_language(app, switch):
+    switch(True)
+    with app.test_request_context('/'):
+        ex = explainer.for_language('nl')
+        assert ex['lang'] == 'nl' and ex['join_at'] == _nl()['join_at'] and ex['join_minutes'] == 1
+        assert ex['video'].startswith('/static/video/uitleg/nl.mp4?v=')
+        assert 'poster_vraagstuk_nl.jpg' in ex['poster_issue'] and 'poster_start.jpg' in ex['poster_start']
+        assert explainer.for_language('en') is None
+        assert explainer.for_language('../nl') is None
+    switch(False)
+    with app.test_request_context('/'):
+        assert explainer.for_language('nl') is None
+
+
+def test_the_video_answers_a_range_request(app):
+    resp = app.test_client().get('/static/video/uitleg/nl.mp4', headers={'Range': 'bytes=0-99'})
+    assert resp.status_code == 206
+    assert len(resp.get_data()) == 100
+    assert resp.headers['Content-Type'] == 'video/mp4'
+    resp.close()
+
+
+def test_the_link_on_a_proposal_conversation(app, db, switch, proposal_thread):
+    """forum/_proposal_steps.html is still a live page (a proposal started
+    under /forum/nieuw): the same link and window."""
+    switch(True)
+    thread = proposal_thread()
+    page = _page(app.test_client(), f'/forum/{thread.id}')
+    assert 'class="gu-phasebar__video"' in page and page.count('id="guExplainer"') == 1
+    switch(False)
+    _nothing(_page(app.test_client(), f'/forum/{thread.id}'))

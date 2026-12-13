@@ -1100,6 +1100,7 @@ def create_app():
     from app import events as _events
 
     from app import areas as _areas
+    from app import explainer as _explainer
 
     @app.context_processor
     def inject_babel():
@@ -1119,6 +1120,11 @@ def create_app():
             languages=i18n.enabled_languages(),
             auto_translate_default=i18n.auto_translate_default,
             language_name_in=i18n.language_name_in,
+            language_name=i18n.language_name,
+            # Step 1u: the explainer video of the reader's language, or None (app/explainer.py).
+            explainer_video=_explainer.for_language,
+            explainer_use=_explainer.use,
+            explainer_used=_explainer.used,
             # Content in several languages (multilingual step 6).
             content_i18n=content_i18n,
             # Events (docs/events.md): the switch EVENTS, for the templates.

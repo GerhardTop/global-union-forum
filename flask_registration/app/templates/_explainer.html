@@ -1,0 +1,37 @@
+{#
+  Step 1u (docs/uitlegvideo.md, docs/design/uitlegvideo.html): the explainer
+  video. One source for both places: the card under the title of the home
+  page (video_card), the small link at the phase bar of an issue (issue_link)
+  and the window (dialog), which base.html renders once at the end of a page
+  that shows a card or link. ex: explainer.for_language(), never None here.
+  Without JavaScript the card and the link open the mp4 file itself.
+#}
+{% macro video_card(ex) -%}
+{{ explainer_use(ex) }}<a class="gu-hero__video" href="{{ ex.video }}" data-explainer data-start="0" data-poster="{{ ex.poster_start }}">
+  <span class="gu-hero__videothumb"><img src="{{ ex.poster_thumb }}" alt="" loading="lazy" width="176" height="99"><span class="gu-hero__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></span>
+  {#- TRANSLATORS: heading of the video card on the home page. #}
+  <span class="gu-hero__videotext"><span class="gu-hero__videohead">{{ _('How does it work?') }}</span>
+  {#- TRANSLATORS: length of the video in minutes, under the heading of the video card. #}
+  <span class="gu-hero__videomin">{{ _('%(min)s min', min=ex.minutes) }}</span></span>
+</a>
+{%- endmacro %}
+
+{% macro issue_link(ex) -%}
+{{ explainer_use(ex) }}<a class="gu-phasebar__video" href="{{ ex.video }}#t={{ ex.join_at }}" data-explainer data-start="{{ ex.join_at }}" data-poster="{{ ex.poster_issue }}"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+{#- TRANSLATORS: link to the explainer video at the phase bar of an issue; %(min)s is the length in minutes. #}
+{{ _('How does it work? (%(min)s min)', min=ex.join_minutes) }}</a>
+{%- endmacro %}
+
+{% macro dialog(ex) -%}
+{#- TRANSLATORS: name of the window with the explainer video, for screen readers. #}
+<div class="gu-modal-overlay" id="guExplainer" hidden role="dialog" aria-modal="true" aria-label="{{ _('Explainer video') }}">
+  <div class="gu-modal gu-modal--video">
+    <button type="button" class="gu-modal__close" aria-label="{{ _('Close') }}">✕</button>
+    <div class="gu-videoplayer"><video controls preload="none" playsinline data-src="{{ ex.video }}">
+      <track kind="subtitles" src="{{ ex.vtt }}" srclang="{{ ex.lang }}" label="{{ language_name(ex.lang) }}" default>
+    </video></div>
+    {#- TRANSLATORS: collapsed block with the written-out text of the video. #}
+    <details class="gu-video__transcript"><summary>{{ _('Transcript') }}</summary>{% for p in ex.transcript %}<p>{{ p }}</p>{% endfor %}</details>
+  </div>
+</div>
+{%- endmacro %}

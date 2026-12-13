@@ -250,6 +250,7 @@ def test_every_extracted_msgid_is_in_the_catalog(lang):
 # NL translations identical to their msgid, on purpose. Anything else that
 # stays identical is a Dutch msgid or an untranslated English text.
 SAME_IN_DUTCH = {
+    '%(min)s min': 'afkorting van minuten is gelijk (stap 1u, uitlegvideo)',
     '‘%(text)s’': 'de aanhalingstekens rond een naam of titel zijn in het Nederlands dezelfde als in het Engels (T11)',
     'https://… p. 12': 'voorbeeld in het bronveld: een link en p. voor pagina, zoals in het Nederlands',
     '%(citation)s, via Our World in Data': 'bronvermelding, via is ook Nederlands',
@@ -300,6 +301,7 @@ SAME_IN_GERMAN = {
 # Spanish translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_es.md).
 SAME_IN_SPANISH = {
+    '%(min)s min': 'la abreviatura de minutos es igual (paso 1u, vídeo explicativo)',
     'https://… p. 12': 'ejemplo en el campo de la fuente: p. es la abreviatura de página',
     'Freedom for all': 'eslogan, no se traduce',
     'Spam': 'préstamo', 'Cookies': 'préstamo',
@@ -316,6 +318,7 @@ SAME_IN_SPANISH = {
 # French translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_fr.md).
 SAME_IN_FRENCH = {
+    '%(min)s min': 'l’abréviation de minutes est identique (étape 1u, vidéo explicative)',
     'https://… p. 12': 'exemple dans le champ de la source : p. abrège page',
     'Licence': 'identique en français',
     '%(citation)s, via Our World in Data': 'mention de la source, via est aussi français',

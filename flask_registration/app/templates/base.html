@@ -99,6 +99,10 @@
 
         {% include '_footer.html' %}
     </div>
+    {#- Step 1u: the window of the explainer video, once, when this page shows its card or link. #}
+    {%- set used_explainer = explainer_used() %}{% if used_explainer %}{% from '_explainer.html' import dialog with context %}
+    {{ dialog(used_explainer) }}
+    <script src="{{ static_v('js/explainer.js') }}" nonce="{{ csp_nonce() }}" defer></script>{% endif %}
     {% include '_mt_script.html' %}
     {# Step 1o6 (T12): the label of the time zone icons after every clock time (events/_tz.html). #}
     {% include 'events/_tz_script.html' %}

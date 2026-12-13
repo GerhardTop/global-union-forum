@@ -70,6 +70,9 @@
     <h1 class="gu-display">
       {{ _('A union of') }}<br><span class="gu-title-em">{{ _('functioning democracies') }}</span>
     </h1>
+    {#- Step 1u: the explainer video, right under the title (computer and phone, members too). #}
+    {%- set ex = explainer_video() %}{% if ex %}
+    {% from '_explainer.html' import video_card with context %}{{ video_card(ex) }}{% endif %}
     <div class="gu-hero__rows">
       {% for step in steps %}
       <p class="gu-lead">{{ step.full }}</p>

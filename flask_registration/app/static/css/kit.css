@@ -499,6 +499,50 @@ select[size="0"]:not([multiple]) {
   .gu-hero__rows { display: none; }
   .gu-hero__steps { display: flex; }
 }
+
+/* Step 1u (docs/design/uitlegvideo.html): the explainer video. The card right
+   under the title of the home page, the window after a click, and the small
+   link at the phase bar of an issue. */
+.gu-hero__video {
+  display: inline-flex; align-items: center; gap: 18px; margin-block: 4px 28px; margin-inline: 0;
+  padding-block: 8px; padding-inline: 8px 22px; border: 1px solid var(--gu-border); border-radius: 14px;
+  background: var(--gu-paper); color: var(--gu-fg-1); text-decoration: none;
+  box-shadow: 0 2px 10px rgba(20, 40, 60, .06);
+}
+.gu-hero__video:hover { border-color: var(--gu-n-400); color: var(--gu-fg-1); text-decoration: none; }
+.gu-hero__videothumb {
+  position: relative; flex: none; inline-size: 176px; aspect-ratio: 16 / 9;
+  border-radius: 9px; overflow: hidden; background: var(--gu-bg-soft);
+}
+.gu-hero__videothumb img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+.gu-hero__play {
+  position: absolute; inset: 0; margin: auto; inline-size: 46px; block-size: 46px; border-radius: 50%;
+  background: var(--gu-action); color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.gu-hero__videotext { display: flex; flex-direction: column; gap: 2px; }
+.gu-hero__videohead { font-size: 1.125rem; font-weight: 600; }
+.gu-hero__videomin { font-size: .875rem; color: var(--gu-fg-3); }
+.gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 150px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 52px 20px; padding-inline: 24px; text-align: start; }
+.gu-videoplayer { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.gu-videoplayer video { inline-size: 100%; block-size: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+.gu-video__transcript { margin-block-start: 14px; font-size: .9375rem; color: var(--gu-fg-2); max-block-size: 40vh; overflow-y: auto; }
+.gu-video__transcript summary { cursor: pointer; font-weight: 600; }
+/* The phase bar and the link on one row where there is room, else the link under it on the right. */
+.gu-phasebar__wrap { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 16px; }
+.gu-phasebar__wrap > ol { flex: 1 1 480px; min-inline-size: 0; }
+.gu-phasebar__video {
+  margin-inline-start: auto; align-self: center; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 5px; font-size: 13px;
+}
+@media (max-width: 767px) {
+  .gu-hero__video { display: flex; margin-block: 0 8px; }
+  .gu-hero__videothumb { inline-size: 140px; }
+  .gu-modal.gu-modal--video { padding-block: 44px 14px; padding-inline: 12px; inline-size: calc(100% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gu-hero__video { transition: none; }
+}
 /* Quote onder de hero: over beide kolommen, zelfde stijl als
    .gu-about__founderQuote (accentrand, zachte achtergrond, cursief). */
 .gu-hero__quote {

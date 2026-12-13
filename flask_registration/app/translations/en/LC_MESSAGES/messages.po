@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-10 09:23+0100\n"
+"POT-Creation-Date: 2026-12-13 17:31+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -1136,7 +1136,7 @@ msgstr "Substantiation with a new fact and source"
 msgid "Fairness"
 msgstr "Fairness"
 
-#: app/reports.py:109 app/templates/issues/_steps.html:53
+#: app/reports.py:109 app/templates/issues/_steps.html:55
 #, python-format
 msgid "%(num)d day"
 msgid_plural "%(num)d days"
@@ -1807,6 +1807,41 @@ msgstr "Enter at least one day."
 msgid "Each day needs a date, and the end time after the start time."
 msgstr "Each day needs a date, and the end time after the start time."
 
+#. heading of the video card on the home page.
+#: app/templates/_explainer.html:13
+msgid "How does it work?"
+msgstr "How does it work?"
+
+#. length of the video in minutes, under the heading of the video card.
+#: app/templates/_explainer.html:15
+#, python-format
+msgid "%(min)s min"
+msgstr "%(min)s min"
+
+#. link to the explainer video at the phase bar of an issue; %(min)s is the
+#. length in minutes.
+#: app/templates/_explainer.html:22
+#, python-format
+msgid "How does it work? (%(min)s min)"
+msgstr "How does it work? (%(min)s min)"
+
+#. name of the window with the explainer video, for screen readers.
+#: app/templates/_explainer.html:27
+msgid "Explainer video"
+msgstr "Explainer video"
+
+#: app/templates/_explainer.html:29 app/templates/base.html:47
+#: app/templates/base.html:88 app/templates/index.html:254
+#: app/templates/index.html:310 app/templates/issues/_facts_big.html:31
+#: app/templates/login.html:21
+msgid "Close"
+msgstr "Close"
+
+#. collapsed block with the written-out text of the video.
+#: app/templates/_explainer.html:34
+msgid "Transcript"
+msgstr "Transcript"
+
 #. Slogan, niet vertalen.
 #: app/templates/_footer.html:13 app/templates/index.html:69
 msgid "Freedom for all"
@@ -1821,8 +1856,8 @@ msgid "Participate"
 msgstr "Participate"
 
 #: app/templates/_footer.html:24 app/templates/about.html:105
-#: app/templates/index.html:64 app/templates/index.html:95
-#: app/templates/index.html:213 app/templates/manifest.html:344
+#: app/templates/index.html:64 app/templates/index.html:98
+#: app/templates/index.html:216 app/templates/manifest.html:344
 #: app/templates/spelregels.html:26
 msgid "Join the thinking"
 msgstr "Have your say"
@@ -2152,12 +2187,6 @@ msgstr "Content freely available to everyone."
 msgid "Skip to the content"
 msgstr "Skip to the content"
 
-#: app/templates/base.html:47 app/templates/base.html:88
-#: app/templates/index.html:251 app/templates/index.html:307
-#: app/templates/issues/_facts_big.html:31 app/templates/login.html:21
-msgid "Close"
-msgstr "Close"
-
 #: app/templates/base.html:55
 msgid "Confirm your email address (check your inbox)."
 msgstr "Confirm your email address (check your inbox)."
@@ -2304,123 +2333,123 @@ msgstr "A union of"
 msgid "functioning democracies"
 msgstr "functioning democracies"
 
-#: app/templates/index.html:97
+#: app/templates/index.html:100
 msgid "Read the manifest"
 msgstr "Read the manifest"
 
-#: app/templates/index.html:108
+#: app/templates/index.html:111
 msgid "Mark Carney, Prime Minister of Canada, World Economic Forum, Davos, January 2026"
 msgstr "Mark Carney, Prime Minister of Canada, World Economic Forum, Davos, January 2026"
 
-#: app/templates/index.html:119
+#: app/templates/index.html:122
 msgid "A global movement"
 msgstr "A global movement"
 
-#: app/templates/index.html:129
+#: app/templates/index.html:132
 msgid "The idea, in four pieces"
 msgstr "The idea, in four pieces"
 
-#: app/templates/index.html:130
+#: app/templates/index.html:133
 msgid "Not by coercion,"
 msgstr "Not by coercion,"
 
-#: app/templates/index.html:130
+#: app/templates/index.html:133
 msgid "but by attraction."
 msgstr "but by attraction."
 
-#: app/templates/index.html:139
+#: app/templates/index.html:142
 msgid "Act on behaviour"
 msgstr "Act on behaviour"
 
-#: app/templates/index.html:141
+#: app/templates/index.html:144
 #, python-format
 msgid "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
 msgstr "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
 
-#: app/templates/index.html:150
+#: app/templates/index.html:153
 msgid "Peaceful, but not naive"
 msgstr "A peaceful geopolitical power"
 
-#: app/templates/index.html:152
+#: app/templates/index.html:155
 msgid "No war, but strategic independence. The GU invests heavily in raw materials, energy, defence and its own AI capabilities. If regimes misbehave, we support the opposition."
 msgstr "No war, but strategic independence. The GU invests heavily in raw materials, energy, defence and its own AI capabilities. If regimes misbehave, we support the opposition."
 
-#: app/templates/index.html:161
+#: app/templates/index.html:164
 msgid "Free information"
 msgstr "Free information"
 
-#: app/templates/index.html:163
+#: app/templates/index.html:166
 msgid "Independent journalism in local languages, following the BBC model. Protected technology that frees people from state-controlled internet. Freedom begins with knowledge."
 msgstr "Independent journalism in local languages, following the BBC model. Protected technology that frees people from state-controlled internet. Freedom begins with knowledge."
 
 #. manifest, tekst 22
-#: app/templates/index.html:172 app/templates/manifest.html:140
+#: app/templates/index.html:175 app/templates/manifest.html:140
 msgid "A single trade zone, limited free movement of people"
 msgstr "A single trade zone, limited free movement of people"
 
-#: app/templates/index.html:174
+#: app/templates/index.html:177
 msgid "Common tariffs, yes. Full free movement of people, no. For scarce talent, temporary visas for high-value work apply. The GU invests in remote training programmes and internships to develop talent, and facilitates remote working. Experience and knowledge flow back to the home country."
 msgstr "For high-value work, we issue temporary work visas to scarce talent from GU countries as well as non-GU countries. The GU invests in training programmes to develop talent, so that knowledge and experience flow back to the home country."
 
-#: app/templates/index.html:196
+#: app/templates/index.html:199
 msgid "I know someone who would most probably like to join the conversation."
 msgstr "I know someone who would most probably like to join the conversation."
 
-#: app/templates/index.html:200
+#: app/templates/index.html:203
 msgid "Invite"
 msgstr "Invite"
 
-#: app/templates/index.html:209
+#: app/templates/index.html:212
 msgid "Are you enthusiastic or critical? Think along with us."
 msgstr "Are you enthusiastic or critical? Think along with us."
 
-#: app/templates/index.html:226
+#: app/templates/index.html:229
 msgid "This site was designed and built with the help of AI. Do you have feedback about the site itself? I'd love to hear it. Substantive reactions to the idea are welcome in the forum. Thanks in advance."
 msgstr "This site was designed and built with the help of AI. Do you have feedback about the site itself? I'd love to hear it. Substantive reactions to the idea are welcome in the forum. Thanks in advance."
 
-#: app/templates/index.html:231 app/templates/index.html:309
-#: app/templates/index.html:350
+#: app/templates/index.html:234 app/templates/index.html:312
+#: app/templates/index.html:353
 msgid "Send feedback"
 msgstr "Send feedback"
 
-#: app/templates/index.html:236
+#: app/templates/index.html:239
 msgid "Log in to send feedback"
 msgstr "Log in to send feedback"
 
-#: app/templates/index.html:253
+#: app/templates/index.html:256
 msgid "Invite someone"
 msgstr "Invite someone"
 
-#: app/templates/aanmelden/aanmelden.html:46 app/templates/index.html:268
-#: app/templates/index.html:334 app/templates/login.html:69
+#: app/templates/aanmelden/aanmelden.html:46 app/templates/index.html:271
+#: app/templates/index.html:337 app/templates/login.html:69
 #: app/templates/profile.html:25 app/templates/wachtwoord_vergeten.html:35
 msgid "Email address"
 msgstr "Email address"
 
-#: app/templates/aanmelden/aanmelden.html:49 app/templates/index.html:271
-#: app/templates/index.html:337
+#: app/templates/aanmelden/aanmelden.html:49 app/templates/index.html:274
+#: app/templates/index.html:340
 msgid "name@example.com"
 msgstr "name@example.com"
 
-#: app/templates/index.html:275
+#: app/templates/index.html:278
 msgid "Personal message (optional)"
 msgstr "Personal message (optional)"
 
-#: app/templates/index.html:280
+#: app/templates/index.html:283
 msgid "Write a short message…"
 msgstr "Write a short message…"
 
-#: app/templates/index.html:283
+#: app/templates/index.html:286
 msgid "Send invitation"
 msgstr "Send invitation"
 
 #. label of the name in the event form (T1: one or two words).
 #: app/templates/admin/dashboard.html:65 app/templates/events/form.html:55
-#: app/templates/index.html:327 app/templates/moderator/events.html:25
+#: app/templates/index.html:330 app/templates/moderator/events.html:25
 msgid "Name"
 msgstr "Name"
 
-#: app/templates/index.html:342
+#: app/templates/index.html:345
 msgid "Message"
 msgstr "Message"
 
@@ -4444,12 +4473,12 @@ msgid "Phases of the event"
 msgstr "Phases of the event"
 
 #: app/templates/events/_phasebar.html:24
-#: app/templates/forum/_proposal_steps.html:20
-#: app/templates/issues/_steps.html:37
+#: app/templates/forum/_proposal_steps.html:22
+#: app/templates/issues/_steps.html:39
 msgid "current phase"
 msgstr "current phase"
 
-#: app/templates/events/_phasebar.html:24 app/templates/issues/_steps.html:37
+#: app/templates/events/_phasebar.html:24 app/templates/issues/_steps.html:39
 msgid "done"
 msgstr "done"
 
@@ -5750,17 +5779,17 @@ msgstr "Everyone with voting rights votes for or against."
 msgid "The outcome and what happens next."
 msgstr "The outcome and what happens next."
 
-#: app/templates/forum/_proposal_steps.html:15
+#: app/templates/forum/_proposal_steps.html:17
 msgid "Phases of the proposal"
 msgstr "Phases of the proposal"
 
-#: app/templates/forum/_proposal_steps.html:26
-#: app/templates/issues/_steps.html:51
+#: app/templates/forum/_proposal_steps.html:28
+#: app/templates/issues/_steps.html:53
 #, python-format
 msgid "%(start)s to %(end)s"
 msgstr "%(start)s to %(end)s"
 
-#: app/templates/forum/_proposal_steps.html:28
+#: app/templates/forum/_proposal_steps.html:30
 #, python-format
 msgid "from %(start)s"
 msgstr "from %(start)s"
@@ -7099,31 +7128,31 @@ msgid_plural "Adjust the proposals"
 msgstr[0] "Adjust the proposal"
 msgstr[1] "Adjust the proposals"
 
-#: app/templates/issues/_steps.html:29 app/templates/issues/proposal.html:47
+#: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:47
 msgid "Phases of the issue"
 msgstr "Phases of the issue"
 
-#: app/templates/issues/_steps.html:41
+#: app/templates/issues/_steps.html:43
 msgid "Deadline passed"
 msgstr "Deadline passed"
 
-#: app/templates/issues/_steps.html:43
+#: app/templates/issues/_steps.html:45
 #, python-format
 msgid "%(num)d day left"
 msgid_plural "%(num)d days left"
 msgstr[0] "%(num)d day left"
 msgstr[1] "%(num)d days left"
 
-#: app/templates/issues/_steps.html:48
+#: app/templates/issues/_steps.html:50
 #, python-format
 msgid "until %(date)s"
 msgstr "until %(date)s"
 
-#: app/templates/issues/_steps.html:60
+#: app/templates/issues/_steps.html:62
 msgid "All phases"
 msgstr "All phases"
 
-#: app/templates/issues/_steps.html:70
+#: app/templates/issues/_steps.html:72
 msgid "'Less'"
 msgstr "'Less'"
 

@@ -99,7 +99,10 @@ def _paths(app):
 
 def _normalize(html):
     html = re.sub(r'nonce="[^"]+"|nonce-[A-Za-z0-9+/=_-]+', 'NONCE', html)
-    return re.sub(r'\?v=[0-9a-f]+', '?v=X', html)
+    html = re.sub(r'\?v=[0-9a-f]+', '?v=X', html)
+    # Step 1t2 (B): the live discussion carries the moment the page loaded and its ETag.
+    html = re.sub(r'sinds=[0-9T:-]+|data-live-since="[^"]*"', 'SINCE', html)
+    return re.sub(r'data-live-etag="[^"]*"', 'ETAG', html)
 
 
 def _render(db_file):

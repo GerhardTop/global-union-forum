@@ -123,6 +123,10 @@ class Config:
     # Background figures (docs/achtergrondcijfers.md): "1" switches on the AI
     # selection of charts (step 1d). Off by default; switch on after step 1h.
     BACKGROUND_FIGURES = os.environ.get("BACKGROUND_FIGURES", "") == "1"
+    # Step 1u (docs/uitlegvideo.md): "1" shows the explainer video (the card under
+    # the title of the home page, the link at the phase bar of an issue) in every
+    # language that has its files in app/static/video/uitleg/. Off by default.
+    EXPLAINER_VIDEO = os.environ.get("EXPLAINER_VIDEO", "") == "1"
     # Background figures step 3b: Eurostat as a second source in the selection
     # (docs/achtergrondcijfers.md). Off by default until the display (step 3c)
     # is right for Eurostat; "1" switches it on. Only with BACKGROUND_FIGURES.

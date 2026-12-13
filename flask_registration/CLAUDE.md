@@ -20,6 +20,10 @@
 
 `docs/meldingen.md` beschrijft de meldingen (het belletje in de kop met het aantal ongelezen meldingen, de pagina Meldingen, gelezen per melding, en de korte ondertekende link in de e-mail) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/meldingen.html`.
 
+## Uitlegvideo
+
+`docs/uitlegvideo.md` beschrijft de uitlegvideo (de videokaart onder de titel van de startpagina, de link bij de fasebalk van een vraagstuk, het venster; schakelaar EXPLAINER_VIDEO; een taal toevoegen door alleen bestanden in `app/static/video/uitleg/` te zetten) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/uitlegvideo.html`.
+
 ## Toegankelijkheid
 
 `docs/toegankelijkheid.md` is leidend voor kleuren, focus en toegankelijkheid op de hele site (WCAG 2.2 AA: de tokens voor knoppen, links, secundaire tekst en veldranden, de focuslijn, onderstreepte links, paginatitels, de sprong naar de inhoud, meldingen) en geldt voor elk nieuw artboard en elke bouwstap met schermen. Artboards in `docs/design/` zijn leidend voor de indeling en de teksten; maten en kleuren komen altijd uit de klassen en tokens in `app/static/css/kit.css` en `app/static/css/colors_and_type.css`. tests/test_contrast.py en tests/test_accessibility.py bewaken de regels die automatisch te controleren zijn.
