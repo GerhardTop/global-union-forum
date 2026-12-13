@@ -342,8 +342,11 @@ def test_the_manage_page_queries_are_fixed(app, make_user, on, viewer):
         assert f'Meldingen ({n_reports})' in resp.get_data(as_text=True)
         counts[(n_issues, n_reports)] = len(queries)
         shapes[(n_issues, n_reports)] = Counter(_shape(s) for s in queries)
+        # 'fetch': the reports the page loaded leave the session too; SQLite
+        # hands their ids out again in the next round, and a stale object under
+        # the same id broke the flush (in some test orders).
         PostReport.query.filter(PostReport.reporter_id.in_(reporter_ids)).delete(
-            synchronize_session=False)
+            synchronize_session='fetch')
         _db.session.commit()
     print(f'\nmanage page query counts ({viewer}):', counts)
     grew = [(s, c) for s, c in shapes[(6, 5)].most_common() if c > shapes[(2, 1)][s]]
