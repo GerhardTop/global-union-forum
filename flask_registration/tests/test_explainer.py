@@ -5,7 +5,7 @@ The switch EXPLAINER_VIDEO off: nothing on the home page or an issue. On, in
 Dutch: the card under the title of the home page (start 0), the link at the
 phase bar of an issue and a proposal (start at join_at), and exactly one
 window, without autoplay, preload none, Dutch subtitles by default and the
-transcript. In a language without a video (en): nothing. The mp4 answers a
+transcript. In a language without a video: nothing. The mp4 answers a
 range request (206), which iPhones need.
 """
 import json
@@ -103,16 +103,22 @@ def test_the_link_at_an_issue_and_a_proposal(app, db, switch, people, made, wher
     assert 'gu-hero__video' not in page
 
 
-def test_no_video_in_english(app, db, switch, people, made):
+@pytest.fixture
+def without_english(monkeypatch):
+    """A language without its files: the English video is out of sight."""
+    real = explainer._static
+    monkeypatch.setattr(explainer, '_static', lambda name: real('missing-' + name) if name.startswith('en.') else real(name))
+
+
+def test_a_language_without_a_video_shows_nothing(app, db, switch, people, made, without_english):
     switch(True)
-    assert not os.path.exists(os.path.join(FOLDER, 'en.mp4'))
     issue = _issue(db, people[0], made)
     client = app.test_client()
     _nothing(_page(client, '/', 'en'))
     _nothing(_page(client, f'/vraagstuk/{issue.id}', 'en'))
 
 
-def test_for_language(app, switch):
+def test_for_language(app, switch, without_english):
     switch(True)
     with app.test_request_context('/'):
         ex = explainer.for_language('nl')
@@ -143,3 +149,18 @@ def test_the_link_on_a_proposal_conversation(app, db, switch, proposal_thread):
     assert 'class="gu-phasebar__video"' in page and page.count('id="guExplainer"') == 1
     switch(False)
     _nothing(_page(app.test_client(), f'/forum/{thread.id}'))
+
+
+@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+def test_every_language_has_its_own_video(app, switch, lang):
+    """The home page in each language: its own video, subtitles and transcript."""
+    switch(True)
+    with open(os.path.join(FOLDER, f'{lang}.json'), encoding='utf-8') as f:
+        data = json.load(f)
+    page = _page(app.test_client(), '/', lang)
+    assert re.search(rf'class="gu-hero__video" href="/static/video/uitleg/{lang}\.mp4\?v=\d+"', page)
+    assert re.search(rf'data-src="/static/video/uitleg/{lang}\.mp4\?v=\d+"', page)
+    assert re.search(rf'<track kind="subtitles" src="/static/video/uitleg/{lang}\.vtt\?v=\d+" srclang="{lang}"', page)
+    import html
+    text = html.unescape(page)
+    assert all(p in text for p in data['transcript'])
