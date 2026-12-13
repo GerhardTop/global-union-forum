@@ -526,6 +526,7 @@ select[size="0"]:not([multiple]) {
 .gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 150px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 52px 20px; padding-inline: 24px; text-align: start; }
 .gu-videoplayer { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
 .gu-videoplayer video { inline-size: 100%; block-size: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+.gu-videoplayer video::cue { color: #3f4753; background: transparent; text-shadow: none; }
 .gu-video__transcript { margin-block-start: 14px; font-size: .9375rem; color: var(--gu-fg-2); max-block-size: 40vh; overflow-y: auto; }
 .gu-video__transcript summary { cursor: pointer; font-weight: 600; }
 /* The phase bar and the link on one row where there is room, else the link under it on the right. */
