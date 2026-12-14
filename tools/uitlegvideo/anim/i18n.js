@@ -1,0 +1,22 @@
+(function(){const S=window.STR,q=s=>document.querySelector(s),$=id=>document.getElementById(id);
+document.documentElement.lang=window.LANG;
+const tx=(e,t)=>{if(e)e.textContent=t;};
+// set the first text node of an element (keeps child markup such as <b>, <svg>, <ins>)
+const tn=(e,t)=>{for(const n of e.childNodes){if(n.nodeType==3&&n.textContent.trim()){n.textContent=t;return;}}};
+tx($('h2a'),S.h2a);tx($('h2b'),S.h2b);tx(q('#t2 .cap'),S.cap);tx(q('#t2 th'),S.land);tx($('src2'),S.src2);
+tx($('t5a'),S.t5a);tx($('t5b'),S.t5b);tx($('t5c'),S.t5c);
+tx($('t6b'),S.t6b);tx($('kn6'),S.kn6);q('#mimg img').src=window.MANIF;
+document.querySelectorAll('#cam .nav .links span').forEach((e,i)=>tx(e,S.nav[i]));
+tx(q('#cam .h1'),S.issue);tx(q('#cam .by'),S.by);
+tx(q('#fact7 .boxh'),S.fact);tx($('lnl'),S.world+' 74%');tx($('lgl'),S.ghana+' 43%');
+const ft=q('#fact7 svg').querySelectorAll('text');tx(ft[ft.length-1],S.src7);
+tx(q('#disc7 .boxh'),S.disc);
+tn(q('#pa7 .p'),' '+S.amara);tn(q('#pl7 .p'),' '+S.lucas);tn(q('#luc8 .p'),' '+S.lucas);
+q('#pa7 .chips').children[1].textContent=S.disagree+' 1';q('#pl7 .chips').children[1].textContent=S.disagree+' 0';
+tx(q('#prop .boxh'),S.prop);tn($('ptxt'),S.body);tx($('aanp'),S.adjust);q('#prop .chips').children[1].textContent=S.support+' 14';
+tx(q('#vote9 .boxh'),S.vote);tx(q('#vote9 .p'),S.prop);const vb=q('#vote9 .chips').children;tx(vb[0],S.vfor);tx(vb[1],S.vagainst);tx(vb[2],S.vabst);tx($('ok9'),S.saved);
+tx(q('#res10 .boxh'),S.res);tx(q('#res10 .p'),S.prop);const pp=q('#res10 .p:last-child');pp.lastChild.textContent=' '+S.pctfor;
+tx(q('#man10 .gu-eyebrow'),S.mm1);tx(q('#man10 p:nth-of-type(2)'),S.mm2);tx($('mi10'),S.mi10);
+tx(q('#fol10 .boxh'),S.follow);$('f1').lastChild.textContent=' '+S.f1;$('f2').lastChild.textContent=' '+S.f2;
+tx($('btn11'),S.btn);
+})();

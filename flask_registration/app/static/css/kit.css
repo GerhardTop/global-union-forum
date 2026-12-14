@@ -527,6 +527,9 @@ select[size="0"]:not([multiple]) {
 .gu-videoplayer { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
 .gu-videoplayer video { inline-size: 100%; block-size: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
 .gu-videoplayer video::cue { color: #3f4753; background: transparent; text-shadow: none; }
+@supports (font: -apple-system-body) {
+  .gu-videoplayer video::cue { color: #d0d4da; }
+}
 .gu-video__transcript { margin-block-start: 14px; font-size: .9375rem; color: var(--gu-fg-2); max-block-size: 40vh; overflow-y: auto; }
 .gu-video__transcript summary { cursor: pointer; font-weight: 600; }
 /* The phase bar and the link on one row where there is room, else the link under it on the right. */

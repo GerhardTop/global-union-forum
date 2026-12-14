@@ -13,6 +13,8 @@ Stap 1u (besluit Gerhard, 13 december 2026). Ontwerp: `docs/design/uitlegvideo.h
 
 Code: `app/explainer.py` (`for_language`), `app/templates/_explainer.html` (de macro's `video_card`, `issue_link`, `dialog`), `app/static/js/explainer.js`, de klassen `gu-hero__video*`, `gu-modal--video`, `gu-videoplayer`, `gu-video__transcript` en `gu-phasebar__video` in `kit.css`. Het venster en het script staan eenmaal onderaan de pagina (base.html), alleen als de pagina een kaart of link toont. Tests: `tests/test_explainer.py`.
 
+De bron om de video opnieuw te maken (animatie, stemmen, scripts) staat buiten de app in `tools/uitlegvideo/` in de root van de repository; zie `tools/uitlegvideo/README.md`.
+
 ## De bestanden per taal
 
 In `app/static/video/uitleg/`:
