@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-13 17:31+0100\n"
+"POT-Creation-Date: 2026-12-15 15:08+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -2230,8 +2230,8 @@ msgid "For security, freedom, the rule of law, democracy, human rights and susta
 msgstr "Por la seguridad, la libertad, el Estado de derecho, la democracia, los derechos humanos y la sostenibilidad."
 
 #: app/templates/index.html:27
-msgid "Russia threatens European security, and the US risks becoming a less reliable partner. China backs Russia. The UN Security Council is increasingly paralysed."
-msgstr "Rusia amenaza la seguridad europea, y Estados Unidos corre el riesgo de ser un socio menos fiable. China apoya a Rusia. El Consejo de Seguridad de la ONU está cada vez más paralizado."
+msgid "Russia threatens European security. The US can no longer be taken for granted as a reliable ally. China backs Russia. The UN Security Council is increasingly paralysed."
+msgstr "Rusia amenaza la seguridad europea. Estados Unidos ya no es, sin más, un aliado fiable. China apoya a Rusia. El Consejo de Seguridad de la ONU está cada vez más paralizado."
 
 #. home page, short title of the second block next to the paragraph "Russia
 #. threatens European security..." (an extract of it).
@@ -2242,8 +2242,8 @@ msgstr "El mundo se está moviendo"
 #. home page, short line under "The world is shifting": an extract of the
 #. paragraph next to it.
 #: app/templates/index.html:31
-msgid "Russia threatens Europe. The US is becoming less reliable. The UN Security Council is stuck."
-msgstr "Rusia amenaza a Europa. EE. UU. es cada vez menos fiable. El Consejo de Seguridad de la ONU está bloqueado."
+msgid "Russia threatens Europe. The US can no longer be taken for granted as an ally. The UN Security Council is stuck."
+msgstr "Rusia amenaza a Europa. Estados Unidos ya no es, sin más, un aliado. El Consejo de Seguridad de la ONU está bloqueado."
 
 #: app/templates/index.html:32
 msgid "Mark Carney, Prime Minister of Canada, called in Davos for cooperation between \"middle powers\": countries that together are large enough to matter and that respect the international rule of law. A first step was taken in October 2026: the EU and Canada formed an alliance for the future, open to like-minded countries."

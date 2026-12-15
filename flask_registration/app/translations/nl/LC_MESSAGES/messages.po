@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-13 17:31+0100\n"
+"POT-Creation-Date: 2026-12-15 15:08+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -2234,8 +2234,8 @@ msgid "For security, freedom, the rule of law, democracy, human rights and susta
 msgstr "Voor veiligheid, vrijheid, rechtsorde, democratie, mensenrechten en duurzaamheid."
 
 #: app/templates/index.html:27
-msgid "Russia threatens European security, and the US risks becoming a less reliable partner. China backs Russia. The UN Security Council is increasingly paralysed."
-msgstr "Rusland bedreigt de Europese veiligheid, en de VS dreigt een minder betrouwbare partner te worden. China steunt Rusland. De VN-Veiligheidsraad raakt steeds vaker verlamd."
+msgid "Russia threatens European security. The US can no longer be taken for granted as a reliable ally. China backs Russia. The UN Security Council is increasingly paralysed."
+msgstr "Rusland bedreigt de Europese veiligheid. De VS is niet meer vanzelfsprekend een betrouwbare bondgenoot. China steunt Rusland. De VN-Veiligheidsraad raakt steeds vaker verlamd."
 
 #. home page, short title of the second block next to the paragraph "Russia
 #. threatens European security..." (an extract of it).
@@ -2246,8 +2246,8 @@ msgstr "De wereld schuift"
 #. home page, short line under "The world is shifting": an extract of the
 #. paragraph next to it.
 #: app/templates/index.html:31
-msgid "Russia threatens Europe. The US is becoming less reliable. The UN Security Council is stuck."
-msgstr "Rusland bedreigt Europa. De VS wordt minder betrouwbaar. De VN-Veiligheidsraad zit vast."
+msgid "Russia threatens Europe. The US can no longer be taken for granted as an ally. The UN Security Council is stuck."
+msgstr "Rusland bedreigt Europa. De VS is niet meer vanzelfsprekend een bondgenoot. De VN-Veiligheidsraad zit vast."
 
 #: app/templates/index.html:32
 msgid "Mark Carney, Prime Minister of Canada, called in Davos for cooperation between \"middle powers\": countries that together are large enough to matter and that respect the international rule of law. A first step was taken in October 2026: the EU and Canada formed an alliance for the future, open to like-minded countries."
