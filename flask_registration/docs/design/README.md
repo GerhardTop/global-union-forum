@@ -43,7 +43,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Nieuw: het blauwe puntje voor de titel in de lijsten en op de vraagstukpagina, het puntje achter het menu-item Event, en de soort en de datum klein achter de maker (stap 1q) | /<code>, /gesprekken, /vraagstuk/<id>, kop | docs/design/nieuw.html |
 | Beheer van een event door de organisator: de knop Beheer op de eventpagina, de pagina met Meldingen en Vraagstukken, en de lege toestand (stap 1q2, K26) | /<code>, /events/<code>/beheer | docs/design/event-beheer.html |
 | Familietest 2: het profiel met Opgeslagen, Optioneel en het landveld; de melding na melden; de meldknop bij een vraagstuk; de eventpagina van de organisator; de beheerpagina in drie toestanden; de keuze Na afloop (stap 1r, K27) | /profile, /vraagstuk/<id>, /<code>, /events/<code>/beheer, /events/<code>/instellingen | docs/design/familietest-2.html |
-| Startpagina: de hero met zeven blokjes naast de alinea's (computer) en als openklapbare blokjes (telefoon) (stap 1s, familietest punt b) | / | docs/design/home-hero.html |
+| Startpagina: de hero met acht blokjes naast de alinea's (computer) en als openklapbare blokjes (telefoon) (stap 1s, familietest punt b) | / | docs/design/home-hero.html |
 | Denk mee: zoeken, gebied, land, sorteren en stand; het gebied in Nieuw vraagstuk (stap 1t, familietest punt f) | /gesprekken, /gesprekken/nieuw | docs/design/zoeken-filteren.html |
 | Een andere grafiek vragen, en Grafiek vragen in de kolom Feiten (stap 1t) | /vraagstuk/<id>/cijfer/<post_id>, /vraagstuk/<id> | docs/design/andere-grafiek.html |
 | Discussie: sorteren op Beste of Tijd, met het i-knopje (stap 1t, familietest punt a) | /vraagstuk/<id> (discussie), Het gesprek | docs/design/discussie-sorteren.html |

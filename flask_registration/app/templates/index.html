@@ -16,6 +16,7 @@
   'asia': '<path d="M7 11l3-3 3 2 3-3 4 4-6 6-2-2"/><path d="M3 12l4-4"/><path d="M10 16l-2-2"/><path d="M12 18l-2-2"/><path d="M3 12l5 5"/>',
   'americas': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.5 4.2 5.5 4.2 9s-1.4 6.5-4.2 9c-2.8-2.5-4.2-5.5-4.2-9S9.2 5.5 12 3z"/>',
   'africa': '<path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M6 4h4v8a2 2 0 0 0 4 0V4h4"/><path d="M6 8h4M14 8h4"/>',
+  'econ': '<path d="M4 20h16"/><path d="M7 16v-3"/><path d="M12 16V9"/><path d="M17 16V6"/><path d="M14.5 6H17v2.5"/>',
   'oceania': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6M9 12h6"/>',
   'deep': '<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3h-3"/>',
 } %}
@@ -39,29 +40,35 @@
 {% set head4 = _('South, east, north and west') %}
 {# TRANSLATORS: home page, short line under "South, east, north and west": an extract of the paragraph next to it. Country names in your language. #}
 {% set short4 = _('Open to every country with a strong democracy. From Canada and Japan to Chile, Uruguay, Cape Verde, Botswana and Ghana.') %}
-{% set full5 = _('With its enlargement into Eastern Europe, the EU showed how strong the pull of a bloc of prosperous democracies is: countries with formerly autocratic regimes carried out reforms in order to join. That pull can be scaled up to the global level, with, in the long term, the prospect of a Global Union of functioning democracies.') %}
-{# TRANSLATORS: home page, short title of the fifth block next to the paragraph "With its enlargement into Eastern Europe..." (an extract of it). #}
-{% set head5 = _('Attract, not force') %}
+{% set full5 = _('Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that produce cleanly and treat people fairly pay lower tariffs.') %}
+{# TRANSLATORS: home page, short title of the fifth block next to the paragraph "Together, these countries make up more than a third of the world economy..." (an extract of it). #}
+{% set head5 = _('Strong and independent together') %}
+{# TRANSLATORS: home page, short line under "Strong and independent together": an extract of the paragraph next to it. #}
+{% set short5 = _('Together more than a third of the world economy. Less dependent, fairer trade.') %}
+{% set full6 = _('With its enlargement into Eastern Europe, the EU showed how strong the pull of a bloc of prosperous democracies is: countries with formerly autocratic regimes carried out reforms in order to join. That pull can be scaled up to the global level, with, in the long term, the prospect of a Global Union of functioning democracies.') %}
+{# TRANSLATORS: home page, short title of the sixth block next to the paragraph "With its enlargement into Eastern Europe..." (an extract of it). #}
+{% set head6 = _('Attract, not force') %}
 {# TRANSLATORS: home page, short line under "Attract, not force": an extract of the paragraph next to it. #}
-{% set short5 = _('Like the EU drew in Eastern Europe, but worldwide. A complement to the UN.') %}
-{% set full6 = _('Global Union Forum is an open think tank. We are exploring how this model can work worldwide. A first manifesto has been written. We want to improve it with the knowledge and ideas of everyone who takes part. We will gather all input into a new manifesto. Ultimately with the intention of arriving at a sovereign, resilient and remarkably attractive union of ever more functioning democracies.') %}
-{# TRANSLATORS: home page, short title of the sixth block next to the paragraph "Global Union Forum is an open think tank..." (an extract of it). #}
-{% set head6 = _('Together towards a new manifesto') %}
+{% set short6 = _('Like the EU drew in Eastern Europe, but worldwide. A complement to the UN.') %}
+{% set full7 = _('Global Union Forum is an open think tank. We are exploring how this model can work worldwide. A first manifesto has been written. We want to improve it with the knowledge and ideas of everyone who takes part. We will gather all input into a new manifesto. Ultimately with the intention of arriving at a sovereign, resilient and remarkably attractive union of ever more functioning democracies.') %}
+{# TRANSLATORS: home page, short title of the seventh block next to the paragraph "Global Union Forum is an open think tank..." (an extract of it). #}
+{% set head7 = _('Together towards a new manifesto') %}
 {# TRANSLATORS: home page, short line under "Together towards a new manifesto": an extract of the paragraph next to it. #}
-{% set short6 = _('An open think tank. Your ideas make the manifesto better.') %}
+{% set short7 = _('An open think tank. Your ideas make the manifesto better.') %}
 {% set steps = [
   dict(variant='globe', head=head1, short=short1, full=full1),
   dict(variant='europe', head=head2, short=short2, full=full2),
   dict(variant='asia', head=head3, short=short3, full=full3),
   dict(variant='americas', head=head4, short=short4, full=full4),
-  dict(variant='africa', head=head5, short=short5, full=full5),
-  dict(variant='oceania', head=head6, short=short6, full=full6),
+  dict(variant='econ', head=head5, short=short5, full=full5),
+  dict(variant='africa', head=head6, short=short6, full=full6),
+  dict(variant='oceania', head=head7, short=short7, full=full7),
 ] %}
 {% if not current_user.is_authenticated %}
-{% set full7 = _('We are looking for people who want to think along: experts and laypeople, 17 or 70, convinced or sceptical. Everyone who takes the conversation seriously.') %}
+{% set full8 = _('We are looking for people who want to think along: experts and laypeople, 17 or 70, convinced or sceptical. Everyone who takes the conversation seriously.') %}
 {# TRANSLATORS: home page, short line under the last block "Join the thinking": an extract of the paragraph next to it ("We are looking for people who want to think along..."). #}
-{% set short7 = _('Expert or layperson, 17 or 70, convinced or sceptical.') %}
-{% set steps = steps + [dict(variant='deep', head=_('Join the thinking'), short=short7, full=full7)] %}
+{% set short8 = _('Expert or layperson, 17 or 70, convinced or sceptical.') %}
+{% set steps = steps + [dict(variant='deep', head=_('Join the thinking'), short=short8, full=full8)] %}
 {% endif %}
 {% macro step_icon(variant) %}<span class="gu-hero__stepicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ icons[variant]|safe }}</svg></span>{% endmacro %}
 <section class="gu-hero">

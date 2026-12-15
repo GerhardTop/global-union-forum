@@ -465,6 +465,7 @@ select[size="0"]:not([multiple]) {
 .gu-hero__step--europe .gu-hero__stepicon { background: var(--gu-europe); }
 .gu-hero__step--asia .gu-hero__stepicon { background: var(--gu-asia); color: var(--gu-fg-1); }
 .gu-hero__step--americas .gu-hero__stepicon { background: var(--gu-americas); }
+.gu-hero__step--econ .gu-hero__stepicon { background: var(--gu-globe); }
 .gu-hero__step--africa .gu-hero__stepicon { background: var(--gu-africa); color: var(--gu-fg-1); }
 .gu-hero__step--oceania .gu-hero__stepicon { background: var(--gu-oceania); }
 .gu-hero__step--deep .gu-hero__stepicon { background: var(--gu-globe-deep); }
