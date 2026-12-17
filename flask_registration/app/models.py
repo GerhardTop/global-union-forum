@@ -57,6 +57,12 @@ def is_deleted_author_code(username):
 
 class User(UserMixin, db.Model):
     __tablename__ = "users"
+    # SQLite (the tests and the demo server) hands out the id of a deleted
+    # user again, unlike Postgres; rows that still name that id (an event
+    # participation, an event it created) then belonged to the next user.
+    # AUTOINCREMENT gives SQLite the same rule as Postgres; other databases
+    # ignore it.
+    __table_args__ = {'sqlite_autoincrement': True}
 
     id = db.Column(db.Integer, primary_key=True)
     # Hoofdletter-ongevoelige uniciteit wordt afgedwongen via een functionele
