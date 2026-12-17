@@ -1,0 +1,33 @@
+# Weekly check of the app's dependencies for known vulnerabilities (pip-audit).
+# Runs every Monday, on every push that changes requirements.txt, and by hand.
+# A red run means a package has a known vulnerability: update it locally and
+# push via scripts/check_and_push.sh (never merge an automatic update on GitHub,
+# because Render deploys main without running the tests).
+name: Dependency audit (pip-audit)
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'   # Mondays 06:23 UTC
+  push:
+    branches: [main]
+    paths:
+      - 'flask_registration/requirements.txt'
+      - '.github/workflows/pip-audit.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pip-audit
+        run: python -m pip install --upgrade pip pip-audit
+      - name: Audit flask_registration/requirements.txt
+        run: pip-audit -r flask_registration/requirements.txt --desc
