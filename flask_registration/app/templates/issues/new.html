@@ -230,7 +230,7 @@
       </div>
 
       <div class="gu-forum__newactions">
-        <a href="{{ url_for('events.page', code=form_event.code) if form_event else url_for('issues.index') }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        <a href="{{ url_for('events.page', code=form_event.code) if form_event else url_for('issues.index') }}" class="gu-btn gu-btn--ghost" data-draft-cancel>{{ _('Cancel') }}</a>
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
           {{ _('Start issue') }} <span class="gu-arrow"></span>
         </button>
@@ -293,18 +293,20 @@
     });
 
     // Het ingevulde formulier bewaren in de browser, zodat je terugkomt waar
-    // je was; weg na het versturen. Na een serverfout geldt de serverstand.
-    var key = form.dataset.draftKey, dirty = false, submitting = false;
+    // je was; na een serverfout geldt de serverstand. Opslaan en wissen via het
+    // gedeelde static/js/drafts.js (per lid; weg na plaatsen, Annuleren of uitloggen).
+    var drafts = window.GuDrafts, key = drafts ? drafts.key(form.dataset.draftKey) : null;
+    var dirty = false, submitting = false;
     function save() {
       var data = {fields: [], days: dayCtl ? dayCtl.rows().length : 1, facts: factRows().length};
       new FormData(form).forEach(function (value, name) {
         if (name !== 'csrf_token') data.fields.push([name, value]);
       });
-      try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+      if (drafts && drafts.user) drafts.set(key, JSON.stringify(data));
     }
     function restore() {
       var data;
-      try { data = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { data = null; }
+      try { data = JSON.parse((drafts && drafts.get(key)) || 'null'); } catch (e) { data = null; }
       if (!data || !data.fields || !data.fields.length) return false;
       if (dayCtl) while (dayCtl.rows().length < Math.min(data.days || 1, dayCtl.max)) dayCtl.add();
       while (factRows().length < Math.min(data.facts || 1, Number(facts.dataset.max))) addFactRow();
@@ -327,7 +329,7 @@
       document.getElementById('draftRestored').hidden = false;
     }
     document.getElementById('draftClear').addEventListener('click', function () {
-      try { localStorage.removeItem(key); } catch (e) {}
+      if (drafts) drafts.remove(key);
       dirty = false;
       location.reload();
     });
@@ -335,7 +337,7 @@
     form.addEventListener('change', function () { dirty = true; save(); });
     form.addEventListener('submit', function () {
       submitting = true;
-      try { localStorage.removeItem(key); } catch (e) {}
+      if (drafts) drafts.sent(key);   // removed on the next page, unless that is the login page
     });
     window.addEventListener('beforeunload', function (e) {
       if (dirty && !submitting) { e.preventDefault(); e.returnValue = ''; }

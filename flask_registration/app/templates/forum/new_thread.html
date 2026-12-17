@@ -41,6 +41,7 @@
           type="text"
           name="title"
           id="title"
+          data-draft="thread-title"
           class="gu-input"
           required
           maxlength="300"
@@ -108,6 +109,7 @@
         <textarea
           name="body"
           id="body"
+          data-draft="thread-body"
           class="gu-composer__input"
           required
           rows="6"
@@ -120,7 +122,7 @@
 
 
       <div class="gu-forum__newactions">
-        <a href="{{ url_for('forum.forum') }}" class="gu-btn gu-btn--ghost">
+        <a href="{{ url_for('forum.forum') }}" class="gu-btn gu-btn--ghost" data-draft-cancel>
           {{ _('Cancel') }}
         </a>
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg" id="newSubmit" disabled

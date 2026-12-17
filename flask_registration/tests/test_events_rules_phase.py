@@ -233,7 +233,7 @@ def test_the_issue_form_inside_an_event(app, make_user, on):
                    'De fasen en de stemregels zijn die van het event', 'Bij het event:', '<p class="gu-eyebrow">Vraagstuk</p>',
                    'Je kunt al feiten toevoegen'):
         assert absent not in main, absent
-    assert f'href="/{event.code}" class="gu-btn gu-btn--ghost">Annuleren' in main
+    assert f'href="/{event.code}" class="gu-btn gu-btn--ghost" data-draft-cancel>Annuleren' in main
     # The kind and the event are fixed, whatever is sent.
     other = _event(organiser)
     title = f'Vraag {_uid()}'

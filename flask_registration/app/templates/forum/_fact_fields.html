@@ -6,16 +6,17 @@
 #}
 {% set dir_labels = {'voor': _('For'), 'tegen': _('Against'), 'neutraal': _('Neutral')} %}
 {# name_prefix (stap 5): voor een feitblok binnen een ander formulier, bijvoorbeeld 'fact_'. #}
-{% macro fact_fields(prefix, data, errs, name_prefix='') %}
+{# draft (sessions): the name under which static/js/drafts.js keeps the title and the text (none: not kept). #}
+{% macro fact_fields(prefix, data, errs, name_prefix='', draft=none) %}
   <div class="gu-fact-form__field">
     {# TRANSLATORS: label of the short title of a fact (step 1o4: one word; the field itself stops at 80 characters). #}
     <label for="{{ prefix }}-title">{{ pgettext('fact field', 'Headline') }}</label>
-    <input type="text" class="gu-input{% if errs.get('title') %} gu-input--error{% endif %}" id="{{ prefix }}-title" name="{{ name_prefix }}title" maxlength="80" required value="{{ data.get('title', '') }}">
+    <input type="text" class="gu-input{% if errs.get('title') %} gu-input--error{% endif %}" id="{{ prefix }}-title" name="{{ name_prefix }}title"{% if draft %} data-draft="{{ draft }}-title"{% endif %} maxlength="80" required value="{{ data.get('title', '') }}">
     {% if errs.get('title') %}<p class="gu-join__formError">{{ _('Give a short title (at most 80 characters).') }}</p>{% endif %}
   </div>
   <div class="gu-fact-form__field">
     <label for="{{ prefix }}-text">{{ _('Explanation or conclusions') }}</label>
-    <textarea class="gu-composer__input{% if errs.get('text') %} gu-input--error{% endif %}" id="{{ prefix }}-text" name="{{ name_prefix }}text" rows="3" maxlength="1000" required placeholder="{{ _('What is the core, or what do you conclude?') }}">{{ data.get('text', '') }}</textarea>
+    <textarea class="gu-composer__input{% if errs.get('text') %} gu-input--error{% endif %}" id="{{ prefix }}-text" name="{{ name_prefix }}text"{% if draft %} data-draft="{{ draft }}-text"{% endif %} rows="3" maxlength="1000" required placeholder="{{ _('What is the core, or what do you conclude?') }}">{{ data.get('text', '') }}</textarea>
     {% if errs.get('text') %}<p class="gu-join__formError">{{ _('Describe the fact (at most 1000 characters).') }}</p>{% endif %}
   </div>
   {# Direction as chips with the direction dot, in the same style as the kinds below (real radios underneath). #}

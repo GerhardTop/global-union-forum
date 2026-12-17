@@ -154,7 +154,14 @@ class Config:
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
 
-    PERMANENT_SESSION_LIFETIME = timedelta(hours=8)  # outer limit; activity check enforces 30 min
+    # Sessions (decision Gerhard, 17 December 2026; app/sessions.py): signed out
+    # after this many hours without activity (a member; whoever can moderate or
+    # more) and in any case this many days after signing in. The session cookie
+    # lasts as long as the absolute limit.
+    SESSION_IDLE_HOURS_MEMBER = float(os.environ.get("SESSION_IDLE_HOURS_MEMBER", "24"))
+    SESSION_IDLE_HOURS_MODERATOR = float(os.environ.get("SESSION_IDLE_HOURS_MODERATOR", "2"))
+    SESSION_MAX_DAYS = float(os.environ.get("SESSION_MAX_DAYS", "7"))
+    PERMANENT_SESSION_LIFETIME = timedelta(days=SESSION_MAX_DAYS)
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
 

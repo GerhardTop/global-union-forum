@@ -154,7 +154,7 @@
               {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
               <p class="gu-fact-form__title">{{ _('Or add a new fact') }}</p>
               {% from 'forum/_fact_fields.html' import fact_fields with context %}
-              {{ fact_fields('basis-fact', (form_data or {}).get('fact') or {}, fact_errs) }}
+              {{ fact_fields('basis-fact', (form_data or {}).get('fact') or {}, fact_errs, draft='basis-fact') }}
               <button type="submit" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('Add and link') }}</button>
             </form>
             {% endif %}
@@ -203,12 +203,12 @@
           <h2 class="gu-pv__h" id="reviseTitle">{{ _('Adjust proposal') }}</h2>
           <form method="POST" action="{{ url_for('issues.proposal_revise', issue_id=issue.id, proposal_id=proposal.id) }}" class="gu-forum__newform" novalidate>
             {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-            {{ ip_fields('revise', (form_data or {}).get('revise') or {'statement': proposal.statement, 'explanation': proposal.explanation or ''}, errs) }}
+            {{ ip_fields('revise', (form_data or {}).get('revise') or {'statement': proposal.statement, 'explanation': proposal.explanation or ''}, errs, draft='revise') }}
             {% if errs.get('unchanged') %}<p class="gu-join__formError">{{ _('Change the statement or the explanation.') }}</p>{% endif %}
             <p class="gu-composer__hint">{{ _('Each revision becomes a new version. Earlier versions stay visible.') }}</p>
             <div class="gu-pv__reviseactions">
               <button type="submit" class="gu-btn gu-btn--primary">{{ _('Save the revision') }}</button>
-              <a class="gu-btn gu-btn--ghost" href="#voorstel">{{ _('Cancel') }}</a>
+              <a class="gu-btn gu-btn--ghost" href="#voorstel" data-draft-cancel>{{ _('Cancel') }}</a>
             </div>
           </form>
         </section>
@@ -285,7 +285,7 @@
             <input type="hidden" name="issue_proposal_id" value="{{ proposal.id }}">
             <input type="hidden" name="return_proposal" value="1">
             <label for="reactionBody" class="gu-sr-only">{{ _('Your reaction to version %(n)s', n=current_version) }}</label>
-            <textarea name="body" id="reactionBody" rows="2" required class="gu-composer__input" placeholder="{{ _('Write a reaction…') }}"></textarea>
+            <textarea name="body" id="reactionBody" data-draft="reaction" rows="2" required class="gu-composer__input" placeholder="{{ _('Write a reaction…') }}"></textarea>
             <div class="gu-pv__composerfoot">
               <button type="submit" class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Post') }}</button>
             </div>

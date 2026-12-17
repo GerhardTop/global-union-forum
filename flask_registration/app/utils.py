@@ -263,10 +263,12 @@ def _send_verify_email(user, lang, secret_key, next_path=None):
 RETURN_KEY = 'return_to'
 
 
-def remember_return(target):
-    """Keep `target` (a ?next=) in the session when it is an internal path."""
+def remember_return(target, always=False):
+    """Keep `target` (a ?next=) in the session when it is an internal path.
+    Only with EVENTS on, unless `always` (the page to come back to after the
+    session ran out, app/sessions.py, also for signing in with Google)."""
     from flask import current_app, session
-    if not current_app.config.get('EVENTS'):
+    if not always and not current_app.config.get('EVENTS'):
         return
     path = safe_next(target, None)
     if path:
@@ -275,7 +277,5 @@ def remember_return(target):
 
 def pop_return():
     """The kept path (once), or None."""
-    from flask import current_app, session
-    if not current_app.config.get('EVENTS'):
-        return None
+    from flask import session
     return safe_next(session.pop(RETURN_KEY, None), None)

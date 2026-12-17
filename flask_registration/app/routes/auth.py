@@ -4,12 +4,12 @@ from datetime import datetime, timezone
 
 from flask import Blueprint, render_template, redirect, url_for, flash, request, session, jsonify, current_app, abort
 from flask_babel import gettext
-from flask_login import login_user, logout_user, login_required, current_user
+from flask_login import logout_user, login_required, current_user
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 
 from sqlalchemy.exc import IntegrityError
 
-from app import db, bcrypt, limiter, oauth, i18n
+from app import db, bcrypt, limiter, oauth, i18n, sessions
 from app.forms import (LoginForm, WachtwoordVergetenForm, WachtwoordResetForm,
                        KiesGebruikersnaamForm, DeleteAccountForm,
                        VerifyResendForm)
@@ -97,8 +97,7 @@ def login():
                 back = pop_return()
                 session.clear()
                 session['lang'] = lang
-                session.permanent = True
-                login_user(user)
+                sessions.login(user)
                 return redirect(safe_next(request.args.get("next"), back or url_for("main.index")))
         else:
             login_error = True
@@ -186,8 +185,7 @@ def wachtwoord_reset(token):
         db.session.commit()
         session.clear()
         session['lang'] = lang
-        session.permanent = True
-        login_user(user)
+        sessions.login(user)
         flash(
             gettext('Password changed. You are now logged in.'),
             'success'
@@ -290,8 +288,7 @@ def auth_google_callback():
             changed = True
         if changed:
             db.session.commit()
-        session.permanent = True
-        login_user(user)
+        sessions.login(user)
         return redirect(pop_return() or url_for('main.index'))
 
     pw_hash = bcrypt.generate_password_hash(secrets.token_hex(32)).decode('utf-8')
@@ -317,8 +314,7 @@ def auth_google_callback():
     )
     db.session.add(user)
     db.session.commit()
-    session.permanent = True
-    login_user(user)
+    sessions.login(user)
     return redirect(url_for('auth.kies_gebruikersnaam'))
 
 
@@ -428,7 +424,7 @@ def verify_email(token):
         if not current_user.is_authenticated:
             session.clear()
             session['lang'] = lang
-            login_user(user)
+            sessions.login(user)
         # Step 1o4: a small message at the top of the content, no window (also back at the event, step 1g).
         # TRANSLATORS: message at the top of the page after clicking the confirmation link in the email.
         flash(gettext('Email address confirmed. You are now logged in.'), 'success')

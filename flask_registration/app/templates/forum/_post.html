@@ -245,7 +245,7 @@
 
   {# Inline reply form #}
   {% if (contrib_open is not defined or contrib_open) and current_user.can_contribute() and not thread.is_closed and not is_own and not c_removed %}
-  <div class="gu-post__replyform" id="reply-form-{{ post.id }}" hidden>
+  <div class="gu-post__replyform" id="reply-form-{{ post.id }}" hidden data-draft-reveal>
     <form method="POST" action="{{ url_for('forum.forum_thread', thread_id=thread.id) }}" enctype="multipart/form-data">
       {% if reply_form.meta.csrf %}{{ reply_form.csrf_token(id=False) }}{% endif %}
       {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
@@ -256,11 +256,12 @@
         class="gu-composer__input"
         name="body"
         id="reply-body-{{ post.id }}"
+        data-draft="reply-{{ post.id }}"
         rows="3"
       ></textarea>
       <div class="gu-post__replyactions">
         <button type="button" class="gu-btn gu-btn--ghost gu-post__reply-cancel"
-                data-target="reply-form-{{ post.id }}">
+                data-target="reply-form-{{ post.id }}" data-draft-cancel>
           {{ _('Cancel') }} 
         </button>
         <button type="submit" class="gu-btn gu-btn--primary" disabled>

@@ -81,6 +81,16 @@ Pakketten en Python liggen overal vast (de Mac, GitHub en Render): Python in `.p
 
 Pushen gaat altijd via `scripts/check_and_push.sh`, nooit met een losse `git push`. Het script draait de volledige suite op de gecommitte code (het stopt bij niet-gecommitte wijzigingen in `flask_registration/`), schrijft de uitvoer naar `.check_and_push.log`, toont de laatste regels en pusht alleen als pytest met 0 eindigt en de code tijdens de run niet veranderde. Draai pytest nooit via een pipe zonder `set -o pipefail` (zoals `pytest | tail`): dan is de afsluitcode die van het laatste commando en lijkt een rode run groen. Lees bij een losse run de afsluitcode van pytest zelf, of schrijf naar een bestand en lees dat.
 
+## Sessies
+
+Besluit Gerhard, 17 december 2026; de code staat in `app/sessions.py`, de grenzen in `config.py` (met een omgevingsvariabele per grens).
+
+- Een lid is na `SESSION_IDLE_HOURS_MEMBER` (24) uur zonder activiteit uitgelogd, wie kan modereren (`User.can_moderate()`: admin, moderator, senior moderator) na `SESSION_IDLE_HOURS_MODERATOR` (2) uur, en iedereen `SESSION_MAX_DAYS` (7) dagen na het inloggen, ook bij steeds activiteit. De sessie is permanent; het cookie leeft zo lang als die laatste grens (`PERMANENT_SESSION_LIFETIME`). De sessie houdt twee tijden bij: inloggen en laatste activiteit.
+- Elke plek die inlogt gebruikt `sessions.login(user)`, nooit `login_user` zelf (tests/test_session_timeout.py bewaakt dat).
+- Achtergrondverzoeken tellen niet als activiteit: de endpoints in `sessions.BACKGROUND_ENDPOINTS` (de bel en de eventpagina, het live gesprek) en elk verzoek met de kop `X-GU-Background: 1` (de automatische vertalingen). Een nieuw verzoek dat de pagina zelf doet, krijgt die kop of komt in de lijst.
+- Na verlopen: een openbare pagina toont als bezoeker met een gu-alert; een beschermde pagina en een POST gaan naar inloggen met `next` en `remember_return` (ook voor Google), en na inloggen terug op die pagina. Een POST wordt niet later alsnog uitgevoerd.
+- Concepten blijven in de browser (localStorage, nooit op de server) via één script, `app/static/js/drafts.js`: een veld krijgt `data-draft="<naam>"`, een knop Annuleren `data-draft-cancel`. Ze horen bij één lid, verdwijnen na plaatsen, na Annuleren en na uitloggen (ook automatisch), en blijven alleen staan op de inlogpagina en de pagina waar de sessie verliep. Geen uitleg op het scherm; de privacyverklaring noemt het.
+
 ## Ontwerp
 
 Afgeronde design-artboards zijn leidend voor de vormgeving. De artboards staan als statische referentie-HTML in `docs/design/` (bijvoorbeeld `docs/design/gebruiker.html`), met `docs/design/README.md` als overzicht (artboard per scherm, tokens, componenten). Bouw elk UI-scherm visueel conform het betreffende artboardbestand in `docs/design/`; hergebruik niet standaard de bestaande code-markup. De schermopdracht noemt het artboardbestand waar naartoe gebouwd wordt.

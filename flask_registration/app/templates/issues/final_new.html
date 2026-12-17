@@ -56,9 +56,9 @@
           <textarea name="intro" id="intro" rows="4" class="gu-composer__input">{{ fd.get('intro', '') }}</textarea>
         </div>
       </fieldset>
-      {{ ip_fields('final', fd, errs) }}
+      {{ ip_fields('final', fd, errs, draft='final') }}
       <div class="gu-forum__newactions">
-        <a href="{{ url_for('issues.show', issue_id=issue.id) }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        <a href="{{ url_for('issues.show', issue_id=issue.id) }}" class="gu-btn gu-btn--ghost" data-draft-cancel>{{ _('Cancel') }}</a>
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">{{ _('Submit the summary proposal') }} <span class="gu-arrow"></span></button>
       </div>
     </form>

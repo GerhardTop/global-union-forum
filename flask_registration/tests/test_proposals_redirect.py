@@ -68,8 +68,8 @@ def test_links_go_to_the_cockpit(app, db, world):
     assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link"' in detail and enlarged not in detail.split('<main')[1][:2000]
     new = _get(app, f'/vraagstuk/{issue.id}/voorstellen/nieuw', host)
     assert f'<a href="/vraagstuk/{issue.id}" class="gu-back__link"' in new and 'gu-forum__crumbs' not in new
-    assert re.search(rf'<a href="/vraagstuk/{issue.id}" class="gu-btn gu-btn--ghost">Annuleren</a>', new)
-    assert re.search(rf'<a href="/vraagstuk/{issue.id}" class="gu-btn gu-btn--ghost">Cancel</a>',
+    assert re.search(rf'<a href="/vraagstuk/{issue.id}" class="gu-btn gu-btn--ghost" data-draft-cancel>Annuleren</a>', new)
+    assert re.search(rf'<a href="/vraagstuk/{issue.id}" class="gu-btn gu-btn--ghost" data-draft-cancel>Cancel</a>',
                      _get(app, f'/vraagstuk/{issue.id}/voorstellen/nieuw', host, 'en'))
     for page in (detail, new, _get(app, f'/vraagstuk/{issue.id}', host)):
         assert f'/vraagstuk/{issue.id}/voorstellen"' not in page and f'/vraagstuk/{issue.id}/voorstellen?' not in page

@@ -103,6 +103,16 @@ def _as_admin():
     return redirect('/')
 
 
+@app.route('/_expire')
+def _expire():
+    """The session runs out: signed in and last active three days ago
+    (for the drafts check, tests/test_drafts_browser.py)."""
+    from flask import redirect, session
+    from app import sessions
+    session[sessions.LOGIN_AT] = session[sessions.LAST_ACTIVE] = sessions._now() - 3 * 24 * 3600
+    return redirect('/')
+
+
 @app.route('/_chart')
 def _chart():
     """The chart page of the demo chart (its id depends on the seed)."""

@@ -35,10 +35,10 @@
       <input type="hidden" name="return_to" value="{{ issue.id }}">
       <input type="hidden" name="in_page" value="1">
       {% if fact_return_proposal %}<input type="hidden" name="return_proposal" value="{{ fact_return_proposal }}">{% endif %}
-      {{ fact_fields('add-fact', fact_add_data or {}, fact_add_errors or {}) }}
+      {{ fact_fields('add-fact', fact_add_data or {}, fact_add_errors or {}, draft='fact') }}
       <div class="gu-addfact__actions">
         <button type="submit" class="gu-btn gu-btn--primary">{{ _('Add') }} <span class="gu-arrow"></span></button>
-        <a href="{{ close_url }}" class="gu-btn gu-btn--ghost" data-fact-add-close>{{ _('Cancel') }}</a>
+        <a href="{{ close_url }}" class="gu-btn gu-btn--ghost" data-fact-add-close data-draft-cancel>{{ _('Cancel') }}</a>
       </div>
     </form>
   </div>

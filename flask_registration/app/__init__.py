@@ -994,27 +994,17 @@ def create_app():
             return redirect(url_for('events.lookup'))
         return redirect(url_for(_path_map.get(request.path, 'auth.login')))
 
-    from datetime import datetime
-    from flask_login import logout_user as _logout_user
+    @login_manager.unauthorized_handler
+    def _unauthorized():
+        from app import sessions
+        return sessions.unauthorized()
 
     @app.before_request
     def enforce_session_timeout():
-        from flask_login import current_user as _cu
-        if not _cu.is_authenticated:
-            return
-        last = session.get('_last_active')
-        now = datetime.utcnow().timestamp()
-        if last and (now - last) > 1800:
-            lang = i18n.current()
-            _logout_user()
-            session.clear()
-            session['lang'] = lang
-            flash(
-                gettext('Your session has expired. Please log in again.'),
-                'error'
-            )
-            return redirect(url_for('auth.login'))
-        session['_last_active'] = now
+        """Sessions (app/sessions.py): signed out after the idle time of the
+        role or 7 days after signing in; background requests are no activity."""
+        from app import sessions
+        return sessions.enforce()
 
     _USERNAME_CHOICE_EXEMPT = {'auth.kies_gebruikersnaam', 'auth.logout', 'static'}
 

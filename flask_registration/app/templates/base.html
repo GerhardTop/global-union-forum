@@ -15,9 +15,14 @@
     <link rel="stylesheet" href="{{ static_v('css/kit.css') }}">
     <link rel="stylesheet" href="{{ static_v('css/style.css') }}">{% block extra_css %}{% endblock %}
 </head>
-<body>
+{#- Sessions (app/sessions.py, static/js/drafts.js): whose drafts this page may show, and whether a visitor
+    page keeps them (the login page and the page in which the session just ran out). #}
+<body data-draft-user="{{ current_user.id if current_user.is_authenticated else '' }}"{% if request.endpoint == 'auth.login' or request.environ.get('guf.session_expired') %} data-draft-keep{% endif %}>
     {# TRANSLATORS: the first link on every page, visible on keyboard focus: jumps past the menu to the main content. #}
     <a href="#inhoud" class="gu-skiplink">{{ _('Skip to the content') }}</a>
+    {# Sessions: what you type in a field with data-draft is kept in the browser until it is posted (drafts.js;
+       here, not deferred, so the scripts of a page can use window.GuDrafts). #}
+    <script src="{{ static_v('js/drafts.js') }}" nonce="{{ csp_nonce() }}"></script>
     <div class="page-wrapper">
         {% include '_header.html' %}
 

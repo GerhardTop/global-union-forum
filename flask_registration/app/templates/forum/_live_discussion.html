@@ -132,7 +132,8 @@
   function check() {
     if (busy || document.visibilityState !== 'visible') return;
     busy = true;
-    var headers = etag ? { 'If-None-Match': etag } : {};
+    var headers = { 'X-GU-Background': '1' };   // not activity for the session (app/sessions.py)
+    if (etag) headers['If-None-Match'] = etag;
     fetch(url + '&na=' + highest(), { cache: 'no-store', credentials: 'same-origin', headers: headers }).then(function (resp) {
       if (resp.status !== 200) return null;
       etag = resp.headers.get('ETag') || etag;

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 15:17+0100\n"
+"POT-Creation-Date: 2026-12-17 16:30+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -26,10 +26,6 @@ msgstr "Melde dich an, um diese Seite zu sehen."
 #: app/__init__.py:980
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Zu viele Versuche. Bitte versuche es in einer Minute noch einmal."
-
-#: app/__init__.py:1013
-msgid "Your session has expired. Please log in again."
-msgstr "Deine Sitzung ist abgelaufen. Bitte melde dich neu an."
 
 #. TRANSLATORS: a region of the world (one of five, as in the logo): an issue
 #. about Europe.
@@ -615,7 +611,7 @@ msgstr "Vorschläge anpassen"
 #: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62
 #: app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:12
-#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:122
+#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
 #: app/templates/issues/_steps.html:15 app/templates/issues/new.html:110
 msgid "Voting"
 msgstr "Abstimmung"
@@ -637,13 +633,13 @@ msgstr "Weiteres Vorgehen"
 
 #: app/issue_lifecycle.py:60 app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:10
-#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:122
+#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
 msgid "Facts and discussion"
 msgstr "Fakten und Diskussion"
 
 #: app/issue_lifecycle.py:61 app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:11
-#: app/templates/forum/new_thread.html:69 app/templates/forum/thread.html:122
+#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
 msgid "Revise the proposal"
 msgstr "Vorschlag überarbeiten"
 
@@ -654,15 +650,15 @@ msgstr "Vorschlag überarbeiten"
 msgid "Former account"
 msgstr "Ehemaliges Konto"
 
-#: app/models.py:278 app/templates/forum/thread.html:34
+#: app/models.py:284 app/templates/forum/thread.html:34
 msgid "Forum · conversation"
 msgstr "Forum · Gespräch"
 
-#: app/models.py:279
+#: app/models.py:285
 msgid "Forum · proposal"
 msgstr "Forum · Vorschlag"
 
-#: app/models.py:280 app/templates/forum/thread.html:34
+#: app/models.py:286 app/templates/forum/thread.html:34
 #: app/templates/issues/proposal_new.html:15 app/templates/issues/show.html:97
 #: app/templates/moderator/melding_beoordelen.html:19
 #: app/templates/moderator/melding_beoordelen.html:72
@@ -671,30 +667,30 @@ msgstr "Fragestellung"
 
 #. TRANSLATORS: shown, between square brackets, instead of the text of a post
 #. its author deleted.
-#: app/models.py:413
+#: app/models.py:419
 msgid "Message deleted"
 msgstr "Beitrag gelöscht"
 
-#: app/models.py:457
+#: app/models.py:463
 #, python-format
 msgid "%(num)d day ago"
 msgid_plural "%(num)d days ago"
 msgstr[0] "vor %(num)d Tag"
 msgstr[1] "vor %(num)d Tagen"
 
-#: app/models.py:460
+#: app/models.py:466
 #, python-format
 msgid "%(num)d hour ago"
 msgid_plural "%(num)d hours ago"
 msgstr[0] "vor %(num)d Stunde"
 msgstr[1] "vor %(num)d Stunden"
 
-#: app/models.py:463
+#: app/models.py:469
 #, python-format
 msgid "%(num)d min ago"
 msgstr "vor %(num)d Min."
 
-#: app/models.py:464
+#: app/models.py:470
 msgid "just now"
 msgstr "gerade eben"
 
@@ -1157,6 +1153,10 @@ msgid_plural "%(num)d min"
 msgstr[0] "%(num)d Min."
 msgstr[1] "%(num)d Min."
 
+#: app/sessions.py:114
+msgid "Your session has expired. Please log in again."
+msgstr "Deine Sitzung ist abgelaufen. Bitte melde dich neu an."
+
 #: app/status.py:41
 msgid "Voter: minimum number of quality contributions"
 msgstr "Stimmberechtigter: Mindestzahl an Qualitätsbeiträgen"
@@ -1395,71 +1395,71 @@ msgstr "Dieser Link ist 1 Stunde gültig."
 msgid "If you did not request this, you can safely ignore this email."
 msgstr "Wenn du das nicht angefordert hast, kannst du diese E-Mail einfach ignorieren."
 
-#: app/routes/auth.py:133
+#: app/routes/auth.py:132
 msgid "Failed to send email. Please try again later."
 msgstr "Die E-Mail konnte nicht verschickt werden. Bitte versuche es später noch einmal."
 
-#: app/routes/auth.py:192
+#: app/routes/auth.py:190
 msgid "Password changed. You are now logged in."
 msgstr "Passwort geändert. Du bist jetzt angemeldet."
 
-#: app/routes/auth.py:231
+#: app/routes/auth.py:229
 msgid "Google sign-in cancelled."
 msgstr "Anmeldung mit Google abgebrochen."
 
-#: app/routes/auth.py:242
+#: app/routes/auth.py:240
 msgid "Google sign-in failed. Please try again."
 msgstr "Anmeldung mit Google fehlgeschlagen. Bitte versuche es noch einmal."
 
-#: app/routes/auth.py:250
+#: app/routes/auth.py:248
 msgid "No user information received from Google."
 msgstr "Keine Benutzerdaten von Google erhalten."
 
-#: app/routes/auth.py:262
+#: app/routes/auth.py:260
 msgid "No email address received from Google."
 msgstr "Keine E-Mail-Adresse von Google erhalten."
 
-#: app/routes/auth.py:272
+#: app/routes/auth.py:270
 msgid "Your Google email address is not verified. Please verify it with Google first."
 msgstr "Deine Google-E-Mail-Adresse ist noch nicht bestätigt. Bitte bestätige sie zuerst bei Google."
 
-#: app/routes/auth.py:370
+#: app/routes/auth.py:366
 msgid "Username set."
 msgstr "Benutzername festgelegt."
 
-#: app/routes/auth.py:409
+#: app/routes/auth.py:405
 msgid "This verification link has expired. Request a new one."
 msgstr "Dieser Bestätigungslink ist abgelaufen. Fordere einen neuen an."
 
-#: app/routes/auth.py:415
+#: app/routes/auth.py:411
 msgid "Invalid verification link."
 msgstr "Ungültiger Bestätigungslink."
 
 #. TRANSLATORS: message at the top of the page after clicking the confirmation
 #. link in the email.
-#: app/routes/auth.py:434
+#: app/routes/auth.py:430
 msgid "Email address confirmed. You are now logged in."
 msgstr "E-Mail-Adresse bestätigt. Du bist jetzt angemeldet."
 
-#: app/routes/auth.py:453
+#: app/routes/auth.py:449
 msgid "Verification email resent: check your inbox."
 msgstr "Bestätigungs-E-Mail erneut verschickt: Schau in dein Postfach."
 
 #. TRANSLATORS: message at the top of the login page after the confirmation
 #. email was sent again.
-#: app/routes/auth.py:492 app/templates/login.html:30
+#: app/routes/auth.py:488 app/templates/login.html:30
 msgid "Confirmation email resent."
 msgstr "Bestätigungs-E-Mail erneut verschickt."
 
-#: app/routes/auth.py:505
+#: app/routes/auth.py:501
 msgid "Admin accounts cannot be deleted."
 msgstr "Admin-Konten können nicht gelöscht werden."
 
-#: app/routes/auth.py:521
+#: app/routes/auth.py:517
 msgid "An error occurred. Please try again."
 msgstr "Es ist ein Fehler aufgetreten. Bitte versuche es noch einmal."
 
-#: app/routes/auth.py:531
+#: app/routes/auth.py:527
 msgid "Your account has been deleted."
 msgstr "Dein Konto wurde gelöscht."
 
@@ -1827,8 +1827,8 @@ msgstr "Wie funktioniert es? (%(min)s Min.)"
 msgid "Explainer video"
 msgstr "Erklärvideo"
 
-#: app/templates/_explainer.html:29 app/templates/base.html:47
-#: app/templates/base.html:88 app/templates/index.html:261
+#: app/templates/_explainer.html:29 app/templates/base.html:52
+#: app/templates/base.html:93 app/templates/index.html:261
 #: app/templates/index.html:317 app/templates/issues/_facts_big.html:31
 #: app/templates/login.html:21
 msgid "Close"
@@ -1906,7 +1906,7 @@ msgstr "Denk mit"
 #. the page Events.
 #. hint under the choice Event in the issue form (events step 1j).
 #: app/templates/_header.html:19 app/templates/events/notice.html:2
-#: app/templates/forum/new_thread.html:62 app/templates/forum/thread.html:64
+#: app/templates/forum/new_thread.html:63 app/templates/forum/thread.html:64
 #: app/templates/issues/_kind.html:21 app/templates/issues/_kind.html:25
 #: app/templates/issues/new.html:70 app/templates/issues/new.html:72
 #: app/templates/issues/new.html:132 app/templates/issues/new.html:152
@@ -2179,33 +2179,33 @@ msgstr "Inhalte frei verfügbar für alle."
 
 #. the first link on every page, visible on keyboard focus: jumps past the menu
 #. to the main content.
-#: app/templates/base.html:20
+#: app/templates/base.html:25
 msgid "Skip to the content"
 msgstr "Zum Inhalt springen"
 
-#: app/templates/base.html:55
+#: app/templates/base.html:60
 msgid "Confirm your email address (check your inbox)."
 msgstr "Bestätige deine E-Mail-Adresse (schau in dein Postfach)."
 
-#: app/templates/base.html:58
+#: app/templates/base.html:63
 msgid "Resend"
 msgstr "Erneut senden"
 
-#: app/templates/base.html:69
+#: app/templates/base.html:74
 msgid "You are suspended until"
 msgstr "Du bist gesperrt bis"
 
-#: app/templates/base.html:70
+#: app/templates/base.html:75
 msgid "You can read, but not contribute or vote."
 msgstr "Du kannst lesen, aber nichts beitragen und nicht abstimmen."
 
 #. message at the top after a promotion; followed by the name of the status
 #. (Voter, Moderator...) and a period. No exclamation mark (house style).
-#: app/templates/base.html:82
+#: app/templates/base.html:87
 msgid "Congratulations. Based on your quality contributions you now have the status"
 msgstr "Glückwunsch. Aufgrund deiner Qualitätsbeiträge hast du jetzt den Status"
 
-#: app/templates/base.html:83
+#: app/templates/base.html:88
 msgid ", with the right to vote"
 msgstr ", mit Stimmrecht"
 
@@ -3672,34 +3672,41 @@ msgstr "speichert deine Sprachwahl ein Jahr lang, auch wenn du nicht angemeldet 
 msgid "remembers for 90 days which events you opened via their link or event code in this browser, so they stay under Your events and you can open their issues. Nothing of this is stored on our server. Functional, no consent needed."
 msgstr "merkt sich 90 Tage lang, welche Veranstaltungen du in diesem Browser über ihren Link oder Veranstaltungscode geöffnet hast, damit sie unter Deine Veranstaltungen bleiben und du ihre Fragestellungen öffnen kannst. Davon wird nichts auf unserem Server gespeichert. Funktional, keine Einwilligung nötig."
 
+#. privacy, cookie list (sessions, 17 December 2026): not a cookie but text
+#. kept in the reader's own browser (localStorage) while typing; "sign out" as
+#. on the menu item Log out
+#: app/templates/privacy.html:86
+msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
+msgstr "Entwürfe: Was du in einem Beitrag, einer Reaktion, einer Fragestellung, einem Vorschlag oder einem Fakt schreibst, wird eine Zeit lang in deinem eigenen Browser gespeichert, nicht auf unserem Server, damit es nicht verloren geht, wenn die Seite neu lädt oder du dich erneut anmeldest. Es wird gelöscht, wenn du es veröffentlichst, abbrichst oder dich abmeldest."
+
 #. privacy, kop 15
-#: app/templates/privacy.html:90
+#: app/templates/privacy.html:91
 msgid "Security"
 msgstr "Sicherheit"
 
 #. privacy, alinea 16
-#: app/templates/privacy.html:91
+#: app/templates/privacy.html:92
 msgid "We store passwords encrypted, use a secure connection (https) and limit the number of attempts to prevent abuse."
 msgstr "Wir speichern Passwörter verschlüsselt, nutzen eine sichere Verbindung (https) und begrenzen die Zahl der Versuche, um Missbrauch zu verhindern."
 
 #. privacy, kop 17
-#: app/templates/privacy.html:95
+#: app/templates/privacy.html:96
 msgid "Your rights"
 msgstr "Deine Rechte"
 
 #. privacy, alinea 18
-#: app/templates/privacy.html:96
+#: app/templates/privacy.html:97
 #, python-format
 msgid "You may access, correct or delete your data, object to its use, and withdraw your consent. Email %(mail)s for this. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
 msgstr "Du darfst deine Daten einsehen, berichtigen oder löschen lassen, der Nutzung widersprechen und deine Einwilligung widerrufen. Schreib dafür an %(mail)s. Bist du nicht einverstanden damit, wie wir mit deinen Daten umgehen, kannst du dich bei der niederländischen Datenschutzbehörde (Autoriteit Persoonsgegevens) beschweren."
 
 #. privacy, kop 19
-#: app/templates/privacy.html:100
+#: app/templates/privacy.html:101
 msgid "Changes"
 msgstr "Änderungen"
 
 #. privacy, alinea 20
-#: app/templates/privacy.html:101
+#: app/templates/privacy.html:102
 msgid "We may update this statement. The date at the top shows when we last did so."
 msgstr "Wir können diese Erklärung ändern. Das Datum oben zeigt, wann wir das zuletzt getan haben."
 
@@ -3936,9 +3943,9 @@ msgstr "Mein Konto löschen"
 #: app/templates/events/form.html:254 app/templates/events/index.html:77
 #: app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:52 app/templates/events/stop.html:19
-#: app/templates/forum/_post.html:234 app/templates/forum/_post.html:264
+#: app/templates/forum/_post.html:234 app/templates/forum/_post.html:265
 #: app/templates/forum/edit_thread.html:50
-#: app/templates/forum/new_thread.html:124
+#: app/templates/forum/new_thread.html:126
 #: app/templates/issues/_chart_ask.html:24
 #: app/templates/issues/_facts_big.html:41
 #: app/templates/issues/final_new.html:61 app/templates/issues/new.html:233
@@ -4633,7 +4640,7 @@ msgid "Give the event a name of at most 200 characters."
 msgstr "Gib der Veranstaltung einen Namen mit höchstens 200 Zeichen."
 
 #: app/templates/events/form.html:63 app/templates/events/manage.html:262
-#: app/templates/issues/_ip_fields.html:16 app/templates/issues/new.html:160
+#: app/templates/issues/_ip_fields.html:17 app/templates/issues/new.html:160
 #: app/templates/issues/proposal.html:266
 #: app/templates/moderator/dashboard.html:180
 msgid "Explanation"
@@ -4733,22 +4740,22 @@ msgstr "Bei 0 kommt ein Vorschlag sofort zur Abstimmung."
 msgid "Enter a whole number from 0 to 1000."
 msgstr "Gib eine ganze Zahl von 0 bis 1000 ein."
 
-#: app/templates/events/form.html:149 app/templates/forum/new_thread.html:93
+#: app/templates/events/form.html:149 app/templates/forum/new_thread.html:94
 #: app/templates/issues/new.html:194
 msgid "Threshold for adoption"
 msgstr "Schwelle für die Annahme"
 
-#: app/templates/events/form.html:151 app/templates/forum/new_thread.html:95
+#: app/templates/events/form.html:151 app/templates/forum/new_thread.html:96
 #: app/templates/issues/new.html:196
 msgid "more than"
 msgstr "mehr als"
 
-#: app/templates/events/form.html:155 app/templates/forum/new_thread.html:99
+#: app/templates/events/form.html:155 app/templates/forum/new_thread.html:100
 #: app/templates/issues/new.html:200
 msgid "percent in favour"
 msgstr "Prozent dafür"
 
-#: app/templates/events/form.html:157 app/templates/forum/new_thread.html:102
+#: app/templates/events/form.html:157 app/templates/forum/new_thread.html:103
 #: app/templates/issues/new.html:202
 msgid "Choose a threshold from 50 to 99 percent."
 msgstr "Wähle eine Schwelle von 50 bis 99 Prozent."
@@ -5152,7 +5159,7 @@ msgstr[1] "%(num)d Teilnehmende: nicht relevant"
 #. %(code)s is the code of a Eurostat table (such as tps00203), %(date)s the
 #. date of its last update.
 #: app/templates/events/manage.html:272
-#: app/templates/forum/_fact_fields.html:47 app/templates/forum/_facts.html:42
+#: app/templates/forum/_fact_fields.html:48 app/templates/forum/_facts.html:42
 #: app/templates/issues/_chart_block.html:56
 #: app/templates/issues/_fact_card.html:58
 #: app/templates/issues/_fact_card.html:93 app/templates/issues/chart.html:63
@@ -5492,27 +5499,27 @@ msgstr "Zuerst Beiträge mit Gütesiegel, dann der Rest. In beiden Gruppen: die 
 msgid "Your contribution"
 msgstr "Dein Beitrag"
 
-#: app/templates/forum/_discussion.html:29
+#: app/templates/forum/_discussion.html:30
 msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
 msgstr "Schreib deine Antwort. Sei konkret (ein Gedanke, eine Frage, ein Einwand)."
 
-#: app/templates/forum/_discussion.html:34 app/templates/forum/_post.html:267
+#: app/templates/forum/_discussion.html:35 app/templates/forum/_post.html:268
 #: app/templates/issues/proposal.html:290
 msgid "Post"
 msgstr "Senden"
 
-#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
 #: app/templates/issues/index.html:33
 msgid "You are suspended and cannot contribute right now"
 msgstr "Du bist gesperrt und kannst gerade nichts beitragen"
 
-#: app/templates/forum/_discussion.html:42 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:24 app/templates/issues/index.html:36
 msgid "Accept the conduct rules to join in"
 msgstr "Akzeptiere die Verhaltensregeln, um mitzumachen"
 
-#: app/templates/forum/_discussion.html:48 app/templates/forum/index.html:74
+#: app/templates/forum/_discussion.html:49 app/templates/forum/index.html:74
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to join the conversation."
 msgstr "<a href=\"%(url)s\">Melde dich an</a>, um beim Gespräch mitzumachen."
@@ -5540,72 +5547,72 @@ msgstr "Neutral"
 
 #. label of the short title of a fact (step 1o4: one word; the field itself
 #. stops at 80 characters).
-#: app/templates/forum/_fact_fields.html:12
+#: app/templates/forum/_fact_fields.html:13
 msgctxt "fact field"
 msgid "Headline"
 msgstr "Überschrift"
 
-#: app/templates/forum/_fact_fields.html:14
+#: app/templates/forum/_fact_fields.html:15
 msgid "Give a short title (at most 80 characters)."
 msgstr "Gib einen kurzen Titel an (höchstens 80 Zeichen)."
 
-#: app/templates/forum/_fact_fields.html:17
+#: app/templates/forum/_fact_fields.html:18
 msgid "Explanation or conclusions"
 msgstr "Erläuterung oder Schlussfolgerungen"
 
-#: app/templates/forum/_fact_fields.html:18
+#: app/templates/forum/_fact_fields.html:19
 msgid "What is the core, or what do you conclude?"
 msgstr "Was ist der Kern, oder was schließt du daraus?"
 
-#: app/templates/forum/_fact_fields.html:19
+#: app/templates/forum/_fact_fields.html:20
 msgid "Describe the fact (at most 1000 characters)."
 msgstr "Beschreib den Fakt (höchstens 1000 Zeichen)."
 
-#: app/templates/forum/_fact_fields.html:23
+#: app/templates/forum/_fact_fields.html:24
 msgid "Direction relative to the statement"
 msgstr "Richtung in Bezug auf die These"
 
-#: app/templates/forum/_fact_fields.html:30
+#: app/templates/forum/_fact_fields.html:31
 msgid "Choose a direction."
 msgstr "Wähle eine Richtung."
 
-#: app/templates/forum/_fact_fields.html:37
+#: app/templates/forum/_fact_fields.html:38
 msgid "Kind"
 msgstr "Art"
 
-#: app/templates/forum/_fact_fields.html:38
+#: app/templates/forum/_fact_fields.html:39
 #: app/templates/forum/achtergrond.html:30
 #: app/templates/moderator/melding_beoordelen.html:29
 msgid "Fact"
 msgstr "Fakt"
 
-#: app/templates/forum/_fact_fields.html:38
+#: app/templates/forum/_fact_fields.html:39
 #: app/templates/issues/_fact_badges.html:21
 msgid "Research"
 msgstr "Studie"
 
-#: app/templates/forum/_fact_fields.html:38
+#: app/templates/forum/_fact_fields.html:39
 #: app/templates/issues/_fact_badges.html:21
 msgid "News article"
 msgstr "Nachrichtenartikel"
 
-#: app/templates/forum/_fact_fields.html:39
+#: app/templates/forum/_fact_fields.html:40
 #: app/templates/issues/_fact_badges.html:22
 msgid "Podcast"
 msgstr "Podcast"
 
-#: app/templates/forum/_fact_fields.html:39
+#: app/templates/forum/_fact_fields.html:40
 #: app/templates/issues/_fact_badges.html:22
 msgid "Video"
 msgstr "Video"
 
 #. example in the empty source field of a fact: a link and where in the source
 #. (here a page); use the usual abbreviation for "page" in your language.
-#: app/templates/forum/_fact_fields.html:50
+#: app/templates/forum/_fact_fields.html:51
 msgid "https://… p. 12"
 msgstr "https://… S. 12"
 
-#: app/templates/forum/_fact_fields.html:51
+#: app/templates/forum/_fact_fields.html:52
 msgid "Give a source."
 msgstr "Gib eine Quelle an."
 
@@ -5934,29 +5941,29 @@ msgid "Voting period"
 msgstr "Abstimmungszeitraum"
 
 #: app/templates/forum/_proposal_vote.html:126
-#: app/templates/forum/new_thread.html:77
+#: app/templates/forum/new_thread.html:78
 #: app/templates/moderator/gebruiker.html:205
 msgid "days"
 msgstr "Tage"
 
 #: app/templates/forum/_proposal_vote.html:127
-#: app/templates/forum/new_thread.html:78
+#: app/templates/forum/new_thread.html:79
 msgid "hours"
 msgstr "Stunden"
 
 #: app/templates/forum/_proposal_vote.html:129
-#: app/templates/forum/new_thread.html:80
+#: app/templates/forum/new_thread.html:81
 #, python-format
 msgid "At most %(days)s days"
 msgstr "Höchstens %(days)s Tage"
 
 #: app/templates/forum/_proposal_vote.html:130
-#: app/templates/forum/new_thread.html:81
+#: app/templates/forum/new_thread.html:82
 msgid "Enter a whole number greater than zero."
 msgstr "Gib eine ganze Zahl größer als null ein."
 
 #: app/templates/forum/_proposal_vote.html:131
-#: app/templates/forum/new_thread.html:82
+#: app/templates/forum/new_thread.html:83
 #, python-format
 msgid "At most %(days)s days for this phase."
 msgstr "Höchstens %(days)s Tage für diese Phase."
@@ -6155,12 +6162,12 @@ msgid "Title"
 msgstr "Titel"
 
 #: app/templates/forum/edit_thread.html:35
-#: app/templates/forum/new_thread.html:107
+#: app/templates/forum/new_thread.html:108
 msgid "First post"
 msgstr "Erster Beitrag"
 
 #: app/templates/forum/edit_thread.html:44
-#: app/templates/forum/new_thread.html:117
+#: app/templates/forum/new_thread.html:119
 msgid "Your post will be translated on request for other readers"
 msgstr "Dein Beitrag wird für andere Lesende auf Wunsch übersetzt"
 
@@ -6202,57 +6209,57 @@ msgid "A statement that goes to a vote in four phases."
 msgstr "Eine These, die in vier Phasen zur Abstimmung kommt."
 
 #: app/templates/forum/new_thread.html:39 app/templates/forum/thread.html:107
-#: app/templates/issues/_ip_fields.html:9
+#: app/templates/issues/_ip_fields.html:10
 msgid "Statement"
 msgstr "These"
 
-#: app/templates/forum/new_thread.html:48
+#: app/templates/forum/new_thread.html:49
 msgid "Phrase your question or statement…"
 msgstr "Formuliere deine Frage oder These…"
 
-#: app/templates/forum/new_thread.html:55
+#: app/templates/forum/new_thread.html:56
 msgid "Kind of proposal"
 msgstr "Art des Vorschlags"
 
-#: app/templates/forum/new_thread.html:58 app/templates/forum/thread.html:64
+#: app/templates/forum/new_thread.html:59 app/templates/forum/thread.html:64
 msgid "Public proposal"
 msgstr "Öffentlicher Vorschlag"
 
-#: app/templates/forum/new_thread.html:58
+#: app/templates/forum/new_thread.html:59
 msgid "Fixed schedule: you set a duration for each phase."
 msgstr "Fester Zeitplan: Du legst für jede Phase eine Laufzeit fest."
 
-#: app/templates/forum/new_thread.html:62
+#: app/templates/forum/new_thread.html:63
 msgid "The host moves through the phases later, without fixed dates."
 msgstr "Wer die Veranstaltung leitet, führt später selbst durch die Phasen, ohne feste Termine."
 
-#: app/templates/forum/new_thread.html:64
+#: app/templates/forum/new_thread.html:65
 msgid "Choose a kind of proposal."
 msgstr "Wähle eine Art von Vorschlag."
 
-#: app/templates/forum/new_thread.html:68
+#: app/templates/forum/new_thread.html:69
 msgid "Duration per phase"
 msgstr "Laufzeit pro Phase"
 
-#: app/templates/forum/new_thread.html:89
+#: app/templates/forum/new_thread.html:90
 msgid "Show the running tally during voting"
 msgstr "Den Zwischenstand während der Abstimmung zeigen"
 
-#: app/templates/forum/new_thread.html:101
+#: app/templates/forum/new_thread.html:102
 msgid "The percentage in favour of the valid votes (for plus against) that is needed. At least 50."
 msgstr "Der Anteil der Stimmen dafür an den gültigen Stimmen (dafür plus dagegen), der nötig ist. Mindestens 50."
 
-#: app/templates/forum/new_thread.html:114
+#: app/templates/forum/new_thread.html:116
 msgid "Explain your question. Be concrete (give context, a position, or a pushback)."
 msgstr "Erläutere deine Frage. Sei konkret (gib Kontext, einen Standpunkt oder einen Einwand)."
 
-#: app/templates/forum/new_thread.html:127
 #: app/templates/forum/new_thread.html:129
+#: app/templates/forum/new_thread.html:131
 msgid "Start conversation"
 msgstr "Gespräch starten"
 
-#: app/templates/forum/new_thread.html:128
-#: app/templates/forum/new_thread.html:129
+#: app/templates/forum/new_thread.html:130
+#: app/templates/forum/new_thread.html:131
 msgid "Start proposal"
 msgstr "Vorschlag starten"
 
@@ -6776,19 +6783,19 @@ msgstr "Keine Fakten mit dieser Richtung."
 msgid "No facts yet."
 msgstr "Noch keine Fakten."
 
-#: app/templates/issues/_ip_fields.html:12
+#: app/templates/issues/_ip_fields.html:13
 msgid "One sentence: what do you propose?"
 msgstr "Ein Satz: Was schlägst du vor?"
 
-#: app/templates/issues/_ip_fields.html:13
+#: app/templates/issues/_ip_fields.html:14
 msgid "Write the statement in one sentence of at most 300 characters."
 msgstr "Schreib die These in einem Satz mit höchstens 300 Zeichen."
 
-#: app/templates/issues/_ip_fields.html:19
+#: app/templates/issues/_ip_fields.html:20
 msgid "Why this proposal? Refer to the discussion and the facts."
 msgstr "Warum dieser Vorschlag? Beziehe dich auf die Diskussion und die Fakten."
 
-#: app/templates/issues/_ip_fields.html:20
+#: app/templates/issues/_ip_fields.html:21
 msgid "The explanation can be at most 5000 characters."
 msgstr "Die Erläuterung darf höchstens 5000 Zeichen lang sein."
 

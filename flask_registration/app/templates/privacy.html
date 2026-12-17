@@ -83,6 +83,7 @@
         {%- if events_on %}
         <li><code>guf_events</code>: {# TRANSLATORS: privacy, cookie list (events step 1j); "guf_events" is the cookie's name and stays untranslated; "Your events" is the block on the page Events #}{% trans %}remembers for 90 days which events you opened via their link or event code in this browser, so they stay under Your events and you can open their issues. Nothing of this is stored on our server. Functional, no consent needed.{% endtrans %}</li>
         {%- endif %}
+        <li>{# TRANSLATORS: privacy, cookie list (sessions, 17 December 2026): not a cookie but text kept in the reader's own browser (localStorage) while typing; "sign out" as on the menu item Log out #}{% trans %}Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out.{% endtrans %}</li>
       </ul>
     </section>
 
