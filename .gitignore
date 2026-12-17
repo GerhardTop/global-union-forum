@@ -1,2 +1,5 @@
 OPUS_CONTEXT.md
 flask_registration/messages.pot
+
+# Playwright for the browser checks (npm ci in flask_registration/tests/browser)
+flask_registration/tests/browser/node_modules/

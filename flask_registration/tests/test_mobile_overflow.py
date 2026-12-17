@@ -8,8 +8,9 @@ documentElement.scrollWidth <= 320 with the overflow-x: clip on html and body
 lifted (with the clip the overflow is cut off, not gone; it was how home and
 profile were 346 and 386 px wide unnoticed).
 
-Skipped when node or the playwright package is not available; set
-PLAYWRIGHT_NODE_PATH to the node_modules folder that holds playwright. With
+Skipped when node or the playwright package is not available: run npm ci in
+tests/browser (the version is pinned in its package.json), or set
+PLAYWRIGHT_NODE_PATH to a node_modules folder that holds playwright. With
 GUF_REQUIRE_BROWSER=1 (the tests workflow on GitHub) that is a failure instead.
 """
 import glob
@@ -32,7 +33,9 @@ PAGES = ['/', '/forum', '/forum/1', '/vraagstuk/1', '/vraagstuk/1/voorstel/1', '
 
 
 def _playwright_node_path():
-    candidates = [os.environ.get('PLAYWRIGHT_NODE_PATH', '')]
+    # First the pinned version in tests/browser (npm ci there), then an
+    # explicit folder, then an npx cache.
+    candidates = [os.path.join(HERE, 'browser', 'node_modules'), os.environ.get('PLAYWRIGHT_NODE_PATH', '')]
     candidates += sorted(glob.glob(os.path.expanduser('~/.npm/_npx/*/node_modules')))
     return next((c for c in candidates if c and os.path.isdir(os.path.join(c, 'playwright'))), None)
 

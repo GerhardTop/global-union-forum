@@ -1,0 +1,8 @@
+{
+  "name": "guf-browser-checks",
+  "private": true,
+  "description": "Playwright for the browser checks in tests/ (npm ci here; tests.yml does the same on GitHub).",
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

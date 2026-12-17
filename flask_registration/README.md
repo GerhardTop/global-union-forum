@@ -39,12 +39,26 @@ cd global-union-forum/flask_registration
 
 ### 2. Virtuele omgeving
 
+Gebruik de Python-versie uit `.python-version` (3.11.18, dezelfde als op Render en GitHub).
+
 ```bash
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate        # macOS / Linux
 .venv\Scripts\activate           # Windows
-pip install -r requirements.txt
+pip install pip-tools
+pip-sync requirements-dev.txt    # de app plus de testtools, precies de vaste versies
 ```
+
+Voor de browsertests: `npm ci` in `tests/browser/` (Playwright staat vast in `package.json`) en `node_modules/.bin/playwright install chromium`.
+
+### Pakketten toevoegen of bijwerken
+
+Elk pakket, ook de indirecte, staat met versie en hash in `requirements.txt` (Render installeert dit bestand) en `requirements-dev.txt`. Pas nooit die bestanden met de hand aan, maar:
+
+1. pas `requirements.in` (of voor testtools `requirements-dev.in`) aan;
+2. `pip-compile --generate-hashes --allow-unsafe --strip-extras requirements.in` en hetzelfde voor `requirements-dev.in`;
+3. `pip-sync requirements-dev.txt`;
+4. commit de .in- en .txt-bestanden samen en push via `scripts/check_and_push.sh`.
 
 ### 3. MySQL database aanmaken
 

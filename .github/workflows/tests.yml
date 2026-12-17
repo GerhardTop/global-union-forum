@@ -36,12 +36,11 @@ jobs:
       GOOGLE_CLIENT_ID: fake-client-id
       GOOGLE_CLIENT_SECRET: fake-client-secret
       GUF_REQUIRE_BROWSER: '1'
-      PLAYWRIGHT_NODE_PATH: ${{ github.workspace }}/.playwright/node_modules
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.11.18'   # the same as render.yaml and .python-version
           cache: pip
           cache-dependency-path: |
             flask_registration/requirements.txt
@@ -52,10 +51,12 @@ jobs:
         with:
           node-version: '22'
       - name: Install Playwright with Chromium (browser checks)
-        working-directory: ${{ github.workspace }}
+        # The version is pinned in tests/browser/package.json (and its lock file),
+        # the same on the Mac.
+        working-directory: flask_registration/tests/browser
         run: |
-          npm install --no-save --prefix .playwright playwright@1.63.0
-          .playwright/node_modules/.bin/playwright install --with-deps chromium
+          npm ci --no-audit --no-fund
+          node_modules/.bin/playwright install --with-deps chromium
       - name: Run the full suite
         run: |
           SEED=$(python -c 'import random; print(random.randrange(1, 2**31))')
