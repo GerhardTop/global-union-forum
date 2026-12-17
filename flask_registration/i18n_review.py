@@ -113,6 +113,10 @@ def apply(lang, root=HERE, csv_file=None):
         errors.extend(f'{message.id!r}: {p}' for p in problems)
     if errors:
         raise ValueError('\n'.join(errors))
+    if not changed:
+        # Nothing to write: rewriting would still change the catalog's header
+        # (Generated-By names the Babel version that wrote it).
+        return 0
     with open(po, 'wb') as f:
         write_po(f, catalog, width=None)
     buffer = io.BytesIO()
