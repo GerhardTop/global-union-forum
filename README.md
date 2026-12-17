@@ -1,5 +1,7 @@
 # Global Union Forum
 
+Architectuur en beveiliging in gewone taal: [flask_registration/docs/architectuur-en-beveiliging.md](flask_registration/docs/architectuur-en-beveiliging.md)
+
 
 
 ## Getting started

@@ -1,0 +1,78 @@
+# Architectuur en beveiliging van Global Union Forum
+
+Dit document legt in gewone taal uit hoe het platform Global Union Forum (globalunionforum.org) is gebouwd, waar het draait, hoe we het testen en hoe we het beveiligen. Het beschrijft wat er nu op de hoofdlijn (main) van de code staat. Cijfers die vaak veranderen staan erbij als "ongeveer", met de datum.
+
+## 1. Het platform en de opbouw
+
+- **Taal en framework.** Het platform is een webapplicatie in Python 3.11 met het framework Flask. De pagina's worden op de server gemaakt met Jinja-sjablonen, met eigen CSS en een klein beetje eigen JavaScript.
+- **Opbouw in onderdelen.** De code is verdeeld in Flask-blueprints, elk voor één deel van de site: de algemene pagina's, inloggen en registreren, het forum, de vraagstukken en voorstellen, events, het profiel en de meldingen, moderatie en beheer, en een beschermd intern deel voor de periodieke taak.
+- **Database.** De gegevens staan in een PostgreSQL-database. De code praat met de database via SQLAlchemy; in de tests is dat een SQLite-database.
+- **Webserver.** In productie draait de app onder gunicorn met gthread-workers: een paar processen met elk meerdere threads, zodat bezoekers niet op elkaar wachten terwijl een verzoek op de database wacht.
+- **Schakelaars.** Nieuwe onderdelen staan achter een schakelaar in de configuratie (een omgevingsvariabele), bijvoorbeeld voor events, de achtergrondcijfers en de uitlegvideo. Zo kan een onderdeel eerst gebouwd en getest worden en pas later aan.
+- **Periodieke taak.** Elk uur roept een geplande taak een beschermd adres van de app aan. Die zet voorstellen door naar de volgende fase en verstuurt de dagelijkse samenvatting. De taak is zo gemaakt dat een extra of gemiste run geen kwaad kan.
+
+## 2. Hosting en diensten
+
+Per dienst: waarvoor we hem gebruiken en welke gegevens hij krijgt.
+
+- **Render** (Frankfurt, EU): draait de webapplicatie. Alle verzoeken naar de site komen hier binnen; Render bewaart technische logs.
+- **Neon**: de PostgreSQL-database. Hier staan alle gegevens van het platform: accounts, bijdragen, stemmen en instellingen.
+- **Cloudflare**: staat voor de site en verwerkt al het verkeer (onder meer IP-adressen) voor snelheid en bescherming. De app vertrouwt het IP-adres dat Cloudflare doorgeeft alleen als het verzoek een geheim kenmerk van Cloudflare draagt (een controle op de herkomst); anders gebruikt hij het adres van de verbinding zelf.
+- **Resend**: verstuurt de e-mails van het platform (bevestiging van het e-mailadres, wachtwoord herstellen, meldingen en de samenvatting). Resend krijgt het e-mailadres van de ontvanger en de inhoud van de mail.
+- **Google**: alleen als je kiest voor inloggen met Google. Wij krijgen van Google je e-mailadres, je naam en een vaste Google-code van je account; Google weet dat je bij ons inlogt. Verder laadt de site lettertypen van Google Fonts.
+- **Anthropic** (de AI Claude): vertaalt teksten, geeft een kwaliteitsoordeel over bijdragen en kiest grafieken voor de achtergrondcijfers. Anthropic krijgt alleen de tekst van bijdragen, vraagstukken, voorstellen en feiten, zonder gebruikersnaam of e-mailadres.
+- **GitHub Actions**: draait de tests, de wekelijkse controle op kwetsbare pakketten en de periodieke taak van elk uur. GitHub krijgt de broncode, geen gegevens van gebruikers.
+
+De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, geslacht, opleiding, land) gaan nooit naar Anthropic of Resend.
+
+## 3. Ontwikkelen en uitrollen
+
+- **Eén weg naar de hoofdlijn.** Wijzigingen gaan alleen naar GitHub via één script. Dat script draait eerst de volledige testsuite op precies de code die wordt gepusht, en pusht alleen als alle tests slagen en de code tijdens het testen niet veranderde.
+- **Tests op GitHub.** Dezelfde volledige suite draait ook op GitHub: bij elke push naar main, bij elk pull request, elke maandag en met de hand.
+- **Uitrollen.** Render zet een nieuwe versie van main pas live als de checks op GitHub voor die versie groen zijn.
+- **Vaste versies.** Elk Python-pakket, ook de pakketten die andere pakketten nodig hebben, ligt vast met versie en hash (gemaakt met pip-tools). Een pakket dat niet precies overeenkomt, wordt niet geïnstalleerd. De Python-versie ligt vast in het bestand `.python-version`; de Mac van de ontwikkelaar, GitHub en Render gebruiken dezelfde versie. Ook de browser-testtool Playwright ligt vast.
+- **Instellingen van Render.** De service op Render is met de hand ingesteld. Het bestand `render.yaml` in de repository leest Render niet; het staat er alleen als naslag voor de build- en startopdracht.
+
+## 4. Tests
+
+- **Omvang.** Ongeveer 2.300 tests (17 december 2026).
+- **Willekeurige volgorde.** De tests draaien elke keer in een andere volgorde, zodat geen test stilletjes afhangt van wat een andere test achterliet. Bij een fout staat in de uitvoer hoe je precies die volgorde herhaalt.
+- **Parallel.** De tests draaien tegelijk op alle processorkernen, elk proces met een eigen database en een eigen testserver.
+- **Browsertests.** Een deel van de tests draait in een echte browser (Chromium, via Playwright): onder meer pagina's op een smal scherm van 320 pixels, het live gesprek, het wisselen tussen vertaling en origineel en het bewaren van concepttekst. Op GitHub mogen die tests niet worden overgeslagen.
+- **Geen netwerk.** Geen test mag het internet gebruiken. Een test die dat toch probeert, faalt. E-mail, de AI en andere diensten worden in de test zelf nagebootst.
+- **Vaste aantallen databasevragen.** Voor drukke pagina's ligt vast hoeveel databasevragen ze mogen doen, zodat een pagina niet ongemerkt trager wordt naarmate er meer inhoud is.
+- **Toegankelijkheid en contrast.** Tests controleren de regels die automatisch te controleren zijn: kleurcontrast, labels, paginatitels, de sprong naar de inhoud.
+- **Vertalingen.** Tests controleren dat elke tekst in elke taal vertaald is, dat er geen tekst buiten het vertaalsysteem om in de pagina's staat en dat de bestanden voor nalezers actueel zijn.
+- **Inloggen met Google.** Tests controleren dat de app alleen een bewijs van Google (id_token) accepteert dat met een sleutel van Google is ondertekend, met de juiste nonce. Een vervalst of ongetekend bewijs wordt geweigerd.
+
+## 5. Beveiliging
+
+- **Beveiligingskoppen.** Elke pagina gaat met beveiligingskoppen naar de browser (via Flask-Talisman): alleen https (met HSTS), de site mag niet in een frame op een andere site worden getoond, en een Content Security Policy die alleen bronnen van de eigen site toestaat, plus de lettertypen van Google Fonts.
+- **CSRF.** Elk formulier dat iets verandert, draagt een CSRF-token. Een verzoek zonder geldig token wordt geweigerd, zodat een andere site niet namens jou iets kan doen.
+- **Beperking van pogingen.** Inloggen, registreren, wachtwoord herstellen, e-mails versturen en bijdragen plaatsen hebben een maximum per tijdseenheid. De tellers staan in de database, zodat ze een herstart overleven.
+- **Wachtwoorden.** Wachtwoorden worden alleen als bcrypt-hash bewaard, nooit leesbaar.
+- **Inloggen met Google.** De app controleert de handtekening van Google op het bewijs van inloggen en de nonce, zodat een bewijs niet vervalst of hergebruikt kan worden.
+- **Sessies.** Het sessiecookie gaat alleen over https, is niet leesbaar voor JavaScript en gaat niet mee met formulieren of verzoeken van andere sites. Een lid wordt na 24 uur zonder activiteit uitgelogd, wie kan modereren (moderatoren en beheerders) na 2 uur, en iedereen 7 dagen na het inloggen. Verzoeken die een open pagina vanzelf doet, tellen niet als activiteit. Na het verlopen gaat een formulier niet alsnog door; je logt opnieuw in en komt terug op de pagina waar je was.
+- **Veilig terugsturen.** Na het inloggen stuurt de app alleen terug naar een pagina op de eigen site, nooit naar een ander adres.
+- **Kwetsbare pakketten.** Elke maandag, en bij elke wijziging van de pakketlijst, controleert pip-audit alle pakketten op bekende kwetsbaarheden. Daarnaast staan de Dependabot-meldingen van GitHub aan.
+- **Geheimen.** Wachtwoorden en sleutels staan nooit in de code, alleen in de instellingen van Render en GitHub. GitHub Secret Protection staat aan, met push protection: een push met een herkend geheim erin wordt tegengehouden.
+
+## 6. Privacy
+
+- **Weinig gegevens.** We vragen alleen wat nodig is: een gebruikersnaam, een e-mailadres en een wachtwoord (of inloggen met Google). Een naam en LinkedIn zijn vrijwillig.
+- **Gebruikersnamen.** Bijdragen staan op het forum onder je gebruikersnaam. Je echte naam is alleen zichtbaar als je daar zelf voor kiest; je e-mailadres ziet niemand.
+- **Een account verwijderen.** Als je je account verwijdert, halen we je persoonsgegevens weg. Je openbare bijdragen blijven staan maar worden geanonimiseerd, zodat een gesprek leesbaar blijft.
+- **Representativiteit.** De vragen over wie er stemt (geboortejaar, geslacht, opleiding, land) zijn vrijwillig. Niemand ziet jouw antwoorden, ook een moderator niet. Bij een uitslag tonen we alleen totalen van groepen van minstens 10 mensen, nooit wie wat stemde.
+- **Concepten alleen in je browser.** Wat je typt maar nog niet plaatst, bewaart je eigen browser even, zodat het niet verloren gaat. Het komt niet op onze server en verdwijnt als je het plaatst, annuleert of uitlogt.
+- **Cookies.** Alleen functionele cookies: om je ingelogd te houden en je taal te onthouden. Geen cookies om je te volgen of voor reclame.
+- **Privacyverklaring en documentatie.** De privacyverklaring op de site (pagina Privacy) beschrijft welke gegevens we verwerken, waarom en hoe lang. Er is een gegevensbeschermingseffectbeoordeling (DPIA) en een procedure voor datalekken.
+
+## 7. Talen en toegankelijkheid
+
+- **Vijf talen.** De site is er in het Nederlands, Engels, Duits, Spaans en Frans. Teksten van de site zelf lopen via één vertaalsysteem (gettext).
+- **Machinevertaling met origineel.** Bijdragen van gebruikers worden met de AI vertaald. Een machinevertaling heeft altijd een label "Machinaal vertaald" met een link naar het origineel. Bij stemmen geldt de originele tekst.
+- **Toegankelijkheid.** We bouwen volgens WCAG 2.2 niveau AA: voldoende contrast, een zichtbare focuslijn, onderstreepte links, duidelijke paginatitels en een sprong naar de inhoud. De regels staan in [toegankelijkheid.md](toegankelijkheid.md); de opzet van de vertalingen in [docs/i18n/](i18n/).
+
+## 8. Bijhouden
+
+Dit document wordt bijgewerkt in dezelfde stap als een wijziging in de hosting, het uitrollen, de tests, de beveiliging, de sessies of de privacy.

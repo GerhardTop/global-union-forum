@@ -5,6 +5,8 @@ Flask webapplicatie voor Global Union Forum — een politieke denktank die onder
 **Live:** https://global-union-forum-1.onrender.com
 **Domein (in progress):** https://globalunionforum.org
 
+Architectuur en beveiliging in gewone taal: [docs/architectuur-en-beveiliging.md](docs/architectuur-en-beveiliging.md)
+
 ## Tech stack
 
 | Laag | Technologie |
@@ -26,7 +28,7 @@ Flask webapplicatie voor Global Union Forum — een politieke denktank die onder
 - Admin dashboard (gebruikersbeheer, rolbeheer)
 - Moderatordashboard
 - Meertalig: Nederlands en Engels
-- Sessie-timeout na 30 minuten inactiviteit
+- Sessies: uitloggen na 24 uur zonder activiteit (moderatoren en beheerders na 2 uur), en altijd na 7 dagen
 
 ## Lokaal opstarten
 
