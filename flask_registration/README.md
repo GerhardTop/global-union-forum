@@ -39,7 +39,7 @@ cd global-union-forum/flask_registration
 
 ### 2. Virtuele omgeving
 
-Gebruik de Python-versie uit `.python-version` (3.11.18, dezelfde als op Render en GitHub).
+Gebruik de Python-versie uit `.python-version` (3.11.18, dezelfde als op Render en GitHub). De Python-versie wijzigen gaat via `.python-version` (in de root en in `flask_registration/`) plus de twee workflows, nooit via een variabele in Render.
 
 ```bash
 python3.11 -m venv .venv
@@ -106,6 +106,8 @@ De app is bereikbaar op http://localhost:5000. Tabellen en demo-content worden a
 ## Deployment (Render.com)
 
 De app draait op Render.com en wordt automatisch gedeployed bij een push naar de `main` branch op GitHub (`GerhardTop/global-union-forum`).
+
+De service is met de hand aangemaakt, niet als Blueprint: Render leest `render.yaml` niet (het bestand is alleen naslag voor de bouw- en startopdracht). Bouwopdracht, startopdracht en omgevingsvariabelen staan in het Render-dashboard; de Python-versie komt uit `.python-version` in de root.
 
 Bij elke push naar `main` (en bij een pull request, elke maandag en met de hand) draait de workflow `.github/workflows/tests.yml` de volledige testsuite op GitHub, met de browsertests (Playwright met Chromium). Render deployt een versie pas als de checks van die commit groen zijn (in Render: Auto-Deploy "After CI Checks Pass"). Verandert `requirements.txt`, dan draait ook `.github/workflows/pip-audit.yml`. Pushen gaat altijd via `scripts/check_and_push.sh`, dat dezelfde suite eerst op de Mac draait.
 

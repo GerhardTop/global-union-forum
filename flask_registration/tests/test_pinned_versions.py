@@ -3,9 +3,11 @@ One Python version and pinned packages everywhere: the Mac, GitHub and Render
 use the same versions (the Babel 2.18 on the Mac and 2.19 on GitHub of
 2777ba9 could not happen again).
 
-- The Python version in flask_registration/.python-version is the one in the
-  root .python-version, in render.yaml (PYTHON_VERSION), in the workflows
-  (tests.yml, pip-audit.yml) and the one running these tests.
+- The Python version in the root .python-version (what Render reads; the
+  service is not a Blueprint, so render.yaml is not read) is the one in
+  flask_registration/.python-version, in the workflows (tests.yml,
+  pip-audit.yml) and the one running these tests. PYTHON_VERSION may not come
+  back in render.yaml.
 - requirements.txt and requirements-dev.txt are compiled by pip-compile from
   the .in files: every package pinned with == and hashed, and every package of
   requirements.in in requirements.txt with the same pin.
@@ -29,14 +31,18 @@ def _read(*parts):
 
 
 def _python_version():
-    return _read(PROJECT, '.python-version').strip()
+    return _read(REPO, '.python-version').strip()
 
 
 def test_one_python_version_everywhere():
     version = _python_version()
     assert re.fullmatch(r'3\.11\.\d+', version)
-    assert _read(REPO, '.python-version').strip() == version
-    assert re.search(r'- key: PYTHON_VERSION\s+value: ' + re.escape(version) + r'\s', _read(REPO, 'render.yaml'))
+    assert _read(PROJECT, '.python-version').strip() == version
+    assert 'PYTHON_VERSION' not in _read(REPO, 'render.yaml'), (
+        'PYTHON_VERSION in render.yaml: Render does not read this file (the service is not a '
+        'Blueprint); the variable only works in the Render dashboard, and it does not belong there '
+        'either, because it would win over .python-version. Change the version in .python-version '
+        '(root and flask_registration/) and the two workflows.')
     for workflow in ('tests.yml', 'pip-audit.yml'):
         found = re.findall(r"python-version: '([^']+)'", _read(REPO, '.github', 'workflows', workflow))
         assert found == [version], workflow
