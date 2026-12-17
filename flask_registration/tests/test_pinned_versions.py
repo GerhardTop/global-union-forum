@@ -17,6 +17,8 @@ import os
 import re
 import sys
 
+import pytest
+
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(PROJECT)
 
@@ -59,6 +61,30 @@ def test_every_package_is_pinned_and_hashed():
     for name, version in _pins(_read(PROJECT, 'requirements.in')).items():
         assert app_pins.get(name) == version, name
     assert 'pip-audit' not in dev_pins and 'pip-tools' not in dev_pins
+
+
+@pytest.mark.parametrize('machine', ['x86_64', 'aarch64'])
+def test_everything_linux_needs_is_pinned(machine):
+    """pip-compile on a Mac leaves out what a package needs only on other
+    platforms (SQLAlchemy needs greenlet on x86_64 and aarch64, not on the
+    arm64 of a Mac); the hashed install on Render and GitHub then fails. From
+    the installed metadata, without the network: every dependency of a pinned
+    package that applies on Linux is pinned too."""
+    from importlib import metadata
+    from packaging.requirements import Requirement
+    from packaging.utils import canonicalize_name
+    env = {'sys_platform': 'linux', 'platform_system': 'Linux', 'os_name': 'posix',
+           'platform_machine': machine, 'python_version': '3.11', 'python_full_version': _python_version(),
+           'implementation_name': 'cpython', 'platform_python_implementation': 'CPython', 'extra': ''}
+    for name in ('requirements.txt', 'requirements-dev.txt'):
+        pins = {canonicalize_name(n) for n in _pins(_read(PROJECT, name))}
+        missing = set()
+        for package in pins:
+            for line in metadata.requires(package) or []:
+                req = Requirement(line)
+                if (req.marker is None or req.marker.evaluate(env)) and canonicalize_name(req.name) not in pins:
+                    missing.add(f'{req.name} (for {package})')
+        assert not missing, (name, machine, sorted(missing))
 
 
 def test_playwright_is_pinned_once():

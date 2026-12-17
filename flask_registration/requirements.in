@@ -24,4 +24,9 @@ requests==2.33.0
 gunicorn==23.0.0
 anthropic==0.104.1
 SQLAlchemy<2.1
+# SQLAlchemy needs greenlet only on some processors (x86_64 and aarch64, as on
+# Render and GitHub, not the arm64 of a Mac), so pip-compile on a Mac would
+# leave it out and the hashed install on Linux would fail. Pinned here, so it is
+# the same everywhere.
+greenlet==3.5.6
 segno==1.6.6
