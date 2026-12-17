@@ -14,7 +14,7 @@ Flask webapplicatie voor Global Union Forum — een politieke denktank die onder
 | Auth | Formulier-login + Google OAuth via Authlib |
 | Frontend | Jinja2 templates, GU Design System (eigen CSS) |
 | AI | Claude API (Anthropic) voor forumvertalingen |
-| Deployment | Render.com, GitHub Actions trigger via push |
+| Deployment | Render.com, deploy van `main` na groene checks op GitHub (GitHub Actions) |
 
 ## Features
 
@@ -92,6 +92,8 @@ De app is bereikbaar op http://localhost:5000. Tabellen en demo-content worden a
 ## Deployment (Render.com)
 
 De app draait op Render.com en wordt automatisch gedeployed bij een push naar de `main` branch op GitHub (`GerhardTop/global-union-forum`).
+
+Bij elke push naar `main` (en bij een pull request, elke maandag en met de hand) draait de workflow `.github/workflows/tests.yml` de volledige testsuite op GitHub, met de browsertests (Playwright met Chromium). Render deployt een versie pas als de checks van die commit groen zijn (in Render: Auto-Deploy "After CI Checks Pass"). Verandert `requirements.txt`, dan draait ook `.github/workflows/pip-audit.yml`. Pushen gaat altijd via `scripts/check_and_push.sh`, dat dezelfde suite eerst op de Mac draait.
 
 Vereiste environment variabelen in Render dashboard:
 

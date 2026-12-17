@@ -42,6 +42,52 @@ os.environ.setdefault("GOOGLE_CLIENT_ID", "fake-client-id")
 os.environ.setdefault("GOOGLE_CLIENT_SECRET", "fake-client-secret")
 
 
+# No test reaches the network: the suite runs the same on a Mac and on a
+# GitHub runner, and never calls a real service (Anthropic, Resend, Google,
+# OWID, Eurostat). A connection to anything but this machine is refused, and
+# the test that made it fails (_no_network below), also when the code under
+# test catches the error. The demo servers of the browser tests run on
+# 127.0.0.1 in processes of their own.
+import socket as _socket
+
+_REAL_CONNECT = _socket.socket.connect
+_NETWORK_ATTEMPTS = []
+
+
+def _local(address):
+    host = address[0] if isinstance(address, tuple) else address
+    return not isinstance(host, str) or host in ("localhost", "::1") or host.startswith("127.")
+
+
+def _guarded_connect(sock, address):
+    if sock.family == getattr(_socket, "AF_UNIX", None) or _local(address):
+        return _REAL_CONNECT(sock, address)
+    _NETWORK_ATTEMPTS.append(address)
+    raise OSError(f"tests may not use the network (connection to {address!r})")
+
+
+_socket.socket.connect = _guarded_connect
+
+
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch):
+    """Resend is never called: with RESEND_API_KEY=fake a mail used to go to
+    api.resend.com and come back refused. The stand-in fails the same way, so
+    send_email still returns False. A test that wants a mail to succeed mocks
+    app.mail.send_email, as before."""
+    import resend
+
+    def _refused(params):
+        raise RuntimeError("Resend is not called in tests")
+    monkeypatch.setattr(resend.Emails, "send", staticmethod(_refused))
+    del _NETWORK_ATTEMPTS[:]
+    yield
+    if _NETWORK_ATTEMPTS:
+        attempts = list(_NETWORK_ATTEMPTS)
+        del _NETWORK_ATTEMPTS[:]
+        pytest.fail(f"the test tried to reach the network: {attempts}")
+
+
 @pytest.fixture(autouse=True)
 def _no_background_translations(monkeypatch):
     """Multilingual phase 2a: the suite runs with ANTHROPIC_API_KEY=fake, so

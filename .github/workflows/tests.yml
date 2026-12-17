@@ -1,0 +1,75 @@
+# The full test suite of flask_registration on GitHub, as scripts/check_and_push.sh
+# runs it on the Mac: in parallel (-n auto), in a random order with the seed in
+# the output, browser checks included (Playwright with Chromium; they may not
+# be skipped here: GUF_REQUIRE_BROWSER=1).
+# Runs on every push to main, on pull requests to main, every Monday and by hand.
+# Render deploys main only after the checks of that commit pass
+# (Auto-Deploy: After CI Checks Pass). Pushing still goes via
+# scripts/check_and_push.sh, which runs the same suite before the push.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '41 5 * * 1'   # Mondays 05:41 UTC (pip-audit runs at 06:23)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: flask_registration
+    env:
+      # Test values only: tests/conftest.py refuses every connection to the
+      # network, so no real service is ever called.
+      SECRET_KEY: test-secret-do-not-use-in-prod
+      RESEND_API_KEY: fake
+      ANTHROPIC_API_KEY: fake
+      GOOGLE_CLIENT_ID: fake-client-id
+      GOOGLE_CLIENT_SECRET: fake-client-secret
+      GUF_REQUIRE_BROWSER: '1'
+      PLAYWRIGHT_NODE_PATH: ${{ github.workspace }}/.playwright/node_modules
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            flask_registration/requirements.txt
+            flask_registration/requirements-dev.txt
+      - name: Install Python packages
+        run: python -m pip install -r requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright with Chromium (browser checks)
+        working-directory: ${{ github.workspace }}
+        run: |
+          npm install --no-save --prefix .playwright playwright@1.63.0
+          .playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run the full suite
+        run: |
+          SEED=$(python -c 'import random; print(random.randrange(1, 2**31))')
+          echo "Test order seed: $SEED (repeat: python -m pytest -p no:cacheprovider --randomly-seed=$SEED -n auto)"
+          status=0
+          python -m pytest -q -p no:cacheprovider -p randomly --randomly-seed="$SEED" -n auto \
+            -rfEs > pytest.log 2>&1 || status=$?
+          cat pytest.log
+          echo "Test order seed: $SEED; pytest exited with $status"
+          exit "$status"
+      - name: Keep the log of a red run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-log
+          path: flask_registration/pytest.log
+          retention-days: 14

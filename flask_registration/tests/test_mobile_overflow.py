@@ -9,7 +9,8 @@ lifted (with the clip the overflow is cut off, not gone; it was how home and
 profile were 346 and 386 px wide unnoticed).
 
 Skipped when node or the playwright package is not available; set
-PLAYWRIGHT_NODE_PATH to the node_modules folder that holds playwright.
+PLAYWRIGHT_NODE_PATH to the node_modules folder that holds playwright. With
+GUF_REQUIRE_BROWSER=1 (the tests workflow on GitHub) that is a failure instead.
 """
 import glob
 import json
@@ -62,6 +63,10 @@ def _wait_for(base, token, proc):
 def demo_server(tmp_path_factory):
     node_path = _playwright_node_path()
     if shutil.which('node') is None or node_path is None:
+        # On GitHub (tests.yml sets GUF_REQUIRE_BROWSER=1) the browser checks
+        # must run: a missing node or playwright is an error there, not a skip.
+        if os.environ.get('GUF_REQUIRE_BROWSER') == '1':
+            pytest.fail('node with the playwright package is not available (GUF_REQUIRE_BROWSER=1)')
         pytest.skip('node with the playwright package is not available')
     # Every pytest-xdist worker starts its own server on its own free port. The
     # port is free when chosen but taken only after the demo seed, so another
