@@ -17,7 +17,7 @@ Dit document legt in gewone taal uit hoe het platform Global Union Forum (global
 Per dienst: waarvoor we hem gebruiken en welke gegevens hij krijgt.
 
 - **Render** (Frankfurt, EU): draait de webapplicatie. Alle verzoeken naar de site komen hier binnen; Render bewaart technische logs.
-- **Neon**: de PostgreSQL-database. Hier staan alle gegevens van het platform: accounts, bijdragen, stemmen en instellingen.
+- **Neon** (Frankfurt, EU): de PostgreSQL-database. Hier staan alle gegevens van het platform: accounts, bijdragen, stemmen en instellingen.
 - **Cloudflare**: staat voor de site en verwerkt al het verkeer (onder meer IP-adressen) voor snelheid en bescherming. De app vertrouwt het IP-adres dat Cloudflare doorgeeft alleen als het verzoek een geheim kenmerk van Cloudflare draagt (een controle op de herkomst); anders gebruikt hij het adres van de verbinding zelf.
 - **Resend**: verstuurt de e-mails van het platform (bevestiging van het e-mailadres, wachtwoord herstellen, meldingen en de samenvatting). Resend krijgt het e-mailadres van de ontvanger en de inhoud van de mail.
 - **Google**: alleen als je kiest voor inloggen met Google. Wij krijgen van Google je e-mailadres, je naam en een vaste Google-code van je account; Google weet dat je bij ons inlogt.
@@ -74,7 +74,8 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 - **Representativiteit.** De vragen over wie er stemt (geboortejaar, geslacht, opleiding, land) zijn vrijwillig. Niemand ziet jouw antwoorden, ook een moderator niet. Bij een uitslag tonen we alleen totalen van groepen van minstens 10 mensen, nooit wie wat stemde.
 - **Concepten alleen in je browser.** Wat je typt maar nog niet plaatst, bewaart je eigen browser even, zodat het niet verloren gaat. Het komt niet op onze server en verdwijnt als je het plaatst, annuleert of uitlogt.
 - **Cookies.** Alleen functionele cookies: om je ingelogd te houden en je taal te onthouden. Geen cookies om je te volgen of voor reclame.
-- **Privacyverklaring en documentatie.** De privacyverklaring op de site (pagina Privacy) beschrijft welke gegevens we verwerken, waarom en hoe lang. Er is een gegevensbeschermingseffectbeoordeling (DPIA) en een procedure voor datalekken.
+- **Gegevens in de EU.** De database (Neon) en de hosting (Render) staan in Frankfurt, binnen de Europese Unie. Verwerkt een andere dienst gegevens buiten de EU, dan gelden passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie.
+- **Privacyverklaring en documentatie.** De privacyverklaring op de site (pagina Privacy) beschrijft welke gegevens we verwerken, waarom en hoe lang. Ze noemt ook wat Google ons geeft als je met Google inlogt, en alle dienstverleners. Er is een gegevensbeschermingseffectbeoordeling (DPIA) en een procedure voor datalekken.
 
 ## 8. Talen en toegankelijkheid
 

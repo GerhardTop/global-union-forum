@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-17 16:30+0100\n"
+"POT-Creation-Date: 2026-12-20 13:28+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 #. TRANSLATORS: on the login page after opening a page that needs an account.
-#: app/__init__.py:29
+#: app/__init__.py:30
 msgid "Please log in to access this page."
 msgstr "Melde dich an, um diese Seite zu sehen."
 
-#: app/__init__.py:980
+#: app/__init__.py:963
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Zu viele Versuche. Bitte versuche es in einer Minute noch einmal."
 
@@ -1153,7 +1153,7 @@ msgid_plural "%(num)d min"
 msgstr[0] "%(num)d Min."
 msgstr[1] "%(num)d Min."
 
-#: app/sessions.py:114
+#: app/sessions.py:97
 msgid "Your session has expired. Please log in again."
 msgstr "Deine Sitzung ist abgelaufen. Bitte melde dich neu an."
 
@@ -1322,18 +1322,18 @@ msgstr "Wähle, was du mit dieser Meldung machst."
 msgid "The report has been handled."
 msgstr "Die Meldung wurde bearbeitet."
 
-#: app/routes/admin.py:759 app/templates/admin/proposal_limits.html:26
+#: app/routes/admin.py:758 app/templates/admin/proposal_limits.html:26
 msgid "Enter a whole number from 1 to 365."
 msgstr "Gib eine ganze Zahl von 1 bis 365 ein."
 
 #. heading of the list of issues on the event page (the number follows).
-#: app/routes/admin.py:788 app/templates/events/form.html:106
+#: app/routes/admin.py:787 app/templates/events/form.html:106
 #: app/templates/events/manage.html:298 app/templates/events/page.html:94
 #: app/templates/issues/index.html:22 app/templates/moderator/events.html:32
 msgid "Issues"
 msgstr "Fragestellungen"
 
-#: app/routes/admin.py:789 app/templates/issues/proposal.html:58
+#: app/routes/admin.py:788 app/templates/issues/proposal.html:58
 #: app/templates/issues/proposal.html:317
 #: app/templates/issues/proposal.html:319 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
@@ -1342,15 +1342,15 @@ msgstr "Fragestellungen"
 msgid "Proposals"
 msgstr "Vorschläge"
 
-#: app/routes/admin.py:790
+#: app/routes/admin.py:789
 msgid "Versions of a proposal"
 msgstr "Fassungen eines Vorschlags"
 
-#: app/routes/admin.py:791
+#: app/routes/admin.py:790
 msgid "Follow-up updates"
 msgstr "Updates zum weiteren Vorgehen"
 
-#: app/routes/admin.py:792 app/templates/forum/_facts.html:19
+#: app/routes/admin.py:791 app/templates/forum/_facts.html:19
 #: app/templates/moderator/gebruiker.html:68
 msgid "Facts"
 msgstr "Fakten"
@@ -1359,7 +1359,7 @@ msgstr "Fakten"
 #. explanations of events.
 #. the title of the page Events (/events): the event code and your events.
 #. heading in the moderator overview: the link to all events.
-#: app/routes/admin.py:794 app/templates/_header.html:19
+#: app/routes/admin.py:793 app/templates/_header.html:19
 #: app/templates/_header.html:79 app/templates/events/form.html:33
 #: app/templates/events/index.html:3 app/templates/events/index.html:23
 #: app/templates/events/notice.html:20 app/templates/events/stop.html:14
@@ -1367,15 +1367,15 @@ msgstr "Fakten"
 msgid "Events"
 msgstr "Veranstaltungen"
 
-#: app/routes/admin.py:831 app/templates/admin/translations.html:61
+#: app/routes/admin.py:830 app/templates/admin/translations.html:61
 msgid "There is no AI key here, so nothing can be translated."
 msgstr "Hier gibt es keinen KI-Schlüssel, daher kann nichts übersetzt werden."
 
-#: app/routes/admin.py:833
+#: app/routes/admin.py:832
 msgid "Started: the backlog is being translated in the background."
 msgstr "Gestartet: Der Rückstand wird im Hintergrund übersetzt."
 
-#: app/routes/admin.py:835
+#: app/routes/admin.py:834
 msgid "A run is already busy."
 msgstr "Es läuft bereits ein Durchlauf."
 
@@ -1521,31 +1521,31 @@ msgstr "Dieser Beitrag hat schon Antworten und kann deshalb nicht mehr bearbeite
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Einen verschobenen oder verborgenen Beitrag kannst du nicht bearbeiten. Du kannst aber Einspruch einlegen."
 
-#: app/routes/forum.py:1568 app/templates/forum/_post.html:74
+#: app/routes/forum.py:1570 app/templates/forum/_post.html:74
 #, python-format
 msgid "edited %(when)s"
 msgstr "bearbeitet %(when)s"
 
-#: app/routes/forum.py:1760 app/routes/issues.py:454 app/routes/issues.py:482
+#: app/routes/forum.py:1762 app/routes/issues.py:454 app/routes/issues.py:482
 msgid "Give a reason for your report."
 msgstr "Gib einen Grund für deine Meldung an."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1773 app/routes/issues.py:463 app/routes/issues.py:491
+#: app/routes/forum.py:1775 app/routes/issues.py:463 app/routes/issues.py:491
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Danke. Eine Moderatorin oder ein Moderator sieht es sich an und entfernt es, wenn nötig."
 
-#: app/routes/forum.py:2199
+#: app/routes/forum.py:2201
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Wähle einen Grund (und halte die Erläuterung unter 500 Zeichen)."
 
-#: app/routes/forum.py:2201
+#: app/routes/forum.py:2203
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Du hast diesen Fakt schon angezweifelt; ein Moderator schaut ihn sich an."
 
-#: app/routes/forum.py:2205
+#: app/routes/forum.py:2207
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Danke. Ein Moderator schaut sich deinen Einspruch an; der Fakt bleibt so lange sichtbar."
 
@@ -2179,7 +2179,7 @@ msgstr "Inhalte frei verfügbar für alle."
 
 #. the first link on every page, visible on keyboard focus: jumps past the menu
 #. to the main content.
-#: app/templates/base.html:25
+#: app/templates/base.html:22
 msgid "Skip to the content"
 msgstr "Zum Inhalt springen"
 
@@ -3535,178 +3535,186 @@ msgstr "Welche Daten wir erheben"
 msgid "Your username, which is public. Your email address, which is private and not visible to other users. Your password, which we store encrypted. If you fill them in yourself: your first and last name and your LinkedIn address, which stay private unless you choose in your profile to show your real name. What you write on the forum, your replies, and your agree and disagree votes; your contributions are public under your username. And your IP address and technical log data, which we use to prevent abuse."
 msgstr "Dein Benutzername, der öffentlich ist. Deine E-Mail-Adresse, die privat ist und die andere nicht sehen. Dein Passwort, das wir verschlüsselt speichern. Wenn du sie selbst ausfüllst: dein Vor- und Nachname und deine LinkedIn-Adresse, die privat bleiben, außer du entscheidest dich in deinem Profil dafür, deinen echten Namen zu zeigen. Was du im Forum schreibst, deine Antworten und deine Stimmen für Zustimmen und Nicht zustimmen; deine Beiträge sind unter deinem Benutzernamen öffentlich. Und deine IP-Adresse und technische Protokolldaten, die wir nutzen, um Missbrauch zu verhindern."
 
+#. privacy, alinea 4g (20 December 2026): signing in with Google; "a fixed
+#. code" is the permanent account identifier Google sends, say it in plain
+#. words
+#: app/templates/privacy.html:31
+msgid "If you choose to sign in with Google, Google gives us your email address, your name and a fixed code of your Google account, and Google knows that you sign in with us. It is a choice; you can also sign in with email and password."
+msgstr "Wenn du dich mit Google anmeldest, bekommen wir von Google deine E-Mail-Adresse, deinen Namen und einen festen Code deines Google-Kontos, und Google weiß, dass du dich bei uns anmeldest. Das ist freiwillig; du kannst dich auch mit E-Mail und Passwort anmelden."
+
 #. privacy, alinea 4e (notifications step M1: read per notification, no
 #. tracking of opened emails)
-#: app/templates/privacy.html:31
+#: app/templates/privacy.html:32
 msgid "Whether you have read a notification: when you open it on the site or click the link in its email. We do not track whether you open an email."
 msgstr "Ob du eine Benachrichtigung gelesen hast: wenn du sie auf der Website öffnest oder auf den Link in ihrer E-Mail klickst. Wir erfassen nicht, ob du eine E-Mail öffnest."
 
 #. privacy, alinea 4e, added in step 1q (issue_reads and issue_proposal_reads):
 #. what we keep to show what is new.
-#: app/templates/privacy.html:33
+#: app/templates/privacy.html:34
 msgid "When you last opened an issue or a proposal, so that we can show you what is new since then."
 msgstr "Wann du eine Fragestellung oder einen Vorschlag zuletzt geöffnet hast, damit wir dir zeigen können, was seitdem neu ist."
 
 #. privacy, alinea 4f (step 1t: "Other chart" and "Ask for a chart" are the
 #. names of buttons)
-#: app/templates/privacy.html:34
+#: app/templates/privacy.html:35
 msgid "If you ask for a chart with Other chart or Ask for a chart: your question, which is visible to everyone at the chart with your username."
 msgstr "Wenn du mit Anderes Diagramm oder Diagramm anfragen ein Diagramm anfragst: deine Frage, die mit deinem Benutzernamen beim Diagramm für alle sichtbar ist."
 
 #. privacy, alinea 4c (events: the explanation with a request to organise
 #. events; "Events" is the name of a page)
-#: app/templates/privacy.html:36
+#: app/templates/privacy.html:37
 msgid "If you ask for the right to organise events: the explanation you write with your request. A moderator reads it to judge the request; we use it for nothing else. We keep it as long as your account exists. If you delete your account, it is deleted too."
 msgstr "Wenn du darum bittest, Veranstaltungen organisieren zu dürfen: die Erläuterung, die du zu deiner Anfrage schreibst. Eine Moderatorin oder ein Moderator liest sie, um die Anfrage zu prüfen; wir verwenden sie für nichts anderes. Wir bewahren sie auf, solange dein Konto besteht. Löschst du dein Konto, wird sie ebenfalls gelöscht."
 
 #. privacy, alinea 4d (events step 1o3: taking part in an event; "Events" is
 #. the name of a page)
-#: app/templates/privacy.html:37
+#: app/templates/privacy.html:38
 msgid "If you open the page of an event with your account: that you take part in the event. We use it only to send you notifications about the event and to show it on the page Events. We keep it until you stop taking part or delete your account."
 msgstr "Wenn du mit deinem Konto die Seite einer Veranstaltung öffnest: dass du bei der Veranstaltung mitmachst. Wir nutzen das nur, um dir Benachrichtigungen zur Veranstaltung zu senden und sie auf der Seite Veranstaltungen zu zeigen. Wir speichern es, bis du nicht mehr mitmachst oder dein Konto löschst."
 
 #. privacy, alinea 4b (representativeness: the voluntary questions after the
 #. first vote; "Who votes?" is the heading of the card in the profile,
 #. translate it as that heading)
-#: app/templates/privacy.html:40
+#: app/templates/privacy.html:41
 msgid "If you fill it in yourself: your year of birth, your gender, your level of education and the country you live in. This is voluntary. We ask once, after your first vote. You can change or clear it at any time in your profile, under \"Who votes?\". Nobody else sees your answers, not even a moderator."
 msgstr "Wenn du es selbst ausfüllst: dein Geburtsjahr, dein Geschlecht, deine Bildung und das Land, in dem du wohnst. Das ist freiwillig. Wir fragen einmal, nach deiner ersten Stimme. Du kannst es jederzeit in deinem Profil bei \"Wer stimmt mit ab?\" ändern oder löschen. Niemand sonst sieht deine Antworten, auch kein Moderator."
 
 #. privacy, kop 5
-#: app/templates/privacy.html:45
+#: app/templates/privacy.html:46
 msgid "What we use it for"
 msgstr "Wofür wir sie nutzen"
 
 #. privacy, alinea 6
-#: app/templates/privacy.html:46
+#: app/templates/privacy.html:47
 msgid "To make your account work and sign you in, to run the forum, to prevent abuse and overload, to translate your contributions and give them a quality assessment, and to send you emails that relate to your account."
 msgstr "Damit dein Konto funktioniert und du dich anmelden kannst, damit das Forum läuft, um Missbrauch und Überlastung zu verhindern, um deine Beiträge zu übersetzen und mit einem Qualitätsurteil zu versehen, und um dir E-Mails zu schicken, die zu deinem Konto gehören."
 
 #. privacy, kop 6b (representativeness: why we ask voters about their age,
 #. gender, education and country)
-#: app/templates/privacy.html:51
+#: app/templates/privacy.html:52
 msgid "Why we ask who votes"
 msgstr "Warum wir fragen, wer abstimmt"
 
 #. privacy, alinea 6c
-#: app/templates/privacy.html:52
+#: app/templates/privacy.html:53
 msgid "We want to show how diverse the group is that votes on an issue, so that everyone can see whether a group is missing. Your vote counts either way, whether you answer the questions or not."
 msgstr "Wir möchten zeigen, wie vielfältig die Gruppe ist, die über eine Fragestellung abstimmt, damit alle sehen können, ob eine Gruppe fehlt. Deine Stimme zählt so oder so, ob du die Fragen beantwortest oder nicht."
 
 #. privacy, alinea 6d
-#: app/templates/privacy.html:53
+#: app/templates/privacy.html:54
 msgid "At the end of the voting phase we add up the answers of all voters. We only show totals: in groups of at least 10 people, and only if at least 30 people voted. We combine smaller groups. We never show who voted what, and we do not split the votes by group. We never show your year of birth or your age."
 msgstr "Am Ende der Abstimmung zählen wir die Antworten aller Abstimmenden zusammen. Wir zeigen nur Summen: in Gruppen von mindestens 10 Personen und nur, wenn mindestens 30 Personen abgestimmt haben. Kleinere Gruppen fassen wir zusammen. Wir zeigen nie, wer wie abgestimmt hat, und wir schlüsseln die Stimmen nicht nach Gruppen auf. Dein Geburtsjahr und dein Alter zeigen wir nirgends."
 
 #. privacy, alinea 6e (the legal basis: consent)
-#: app/templates/privacy.html:54
+#: app/templates/privacy.html:55
 msgid "We use these answers only for this, based on your consent. You give it by answering the questions and withdraw it by clearing your answers. We keep them as long as your account exists. If you delete your account, they are deleted too. Totals already shown with a result stay; you cannot be found in them."
 msgstr "Wir verwenden diese Antworten nur dafür, auf Grundlage deiner Einwilligung. Du gibst sie, indem du die Fragen beantwortest, und widerrufst sie, indem du deine Antworten löschst. Wir bewahren sie auf, solange dein Konto besteht. Löschst du dein Konto, werden sie ebenfalls gelöscht. Summen, die bereits bei einem Ergebnis stehen, bleiben bestehen; darin bist du nicht wiederzufinden."
 
 #. privacy, kop 7
-#: app/templates/privacy.html:59
+#: app/templates/privacy.html:60
 msgid "Who we share data with"
 msgstr "Mit wem wir Daten teilen"
 
-#. privacy, alinea 8
-#: app/templates/privacy.html:60
-msgid "We do not sell your data. We do use service providers that process data on our behalf: Neon (database), Render (hosting), Cloudflare (traffic and security), Resend (email) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn only if you choose so."
-msgstr "Wir verkaufen deine Daten nicht. Wir nutzen aber Dienstleister, die in unserem Auftrag Daten verarbeiten: Neon (Datenbank), Render (Hosting), Cloudflare (Datenverkehr und Sicherheit), Resend (E-Mail) und Anthropic (automatische Übersetzung und das Qualitätsurteil). Für Letzteres wird der Text deines Beitrags an Anthropic geschickt, um ihn zu übersetzen und zu beurteilen. Einige dieser Dienste können Daten außerhalb der Europäischen Union verarbeiten; in diesem Fall sorgen wir für geeignete Garantien, etwa die Standardvertragsklauseln der Europäischen Kommission. Deine öffentlichen Beiträge sind für alle sichtbar; dein echter Name und LinkedIn nur, wenn du dich selbst dafür entscheidest."
+#. privacy, alinea 8 (20 December 2026: Neon and Render in Frankfurt, Google
+#. among the providers)
+#: app/templates/privacy.html:61
+msgid "We do not sell your data. We do use service providers that process data on our behalf: Neon (database) and Render (hosting), both in Frankfurt, inside the European Union; Cloudflare (traffic and security), Resend (email), Google (signing in with Google) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn only if you choose so."
+msgstr "Wir verkaufen deine Daten nicht. Wir nutzen aber Dienstleister, die in unserem Auftrag Daten verarbeiten: Neon (Datenbank) und Render (Hosting), beide in Frankfurt, innerhalb der Europäischen Union; Cloudflare (Datenverkehr und Sicherheit), Resend (E-Mail), Google (Anmelden mit Google) und Anthropic (automatische Übersetzung und das Qualitätsurteil). Für Letzteres wird der Text deines Beitrags an Anthropic geschickt, um ihn zu übersetzen und zu beurteilen. Einige dieser Dienste können Daten außerhalb der Europäischen Union verarbeiten; in diesem Fall sorgen wir für geeignete Garantien, etwa die Standardvertragsklauseln der Europäischen Kommission. Deine öffentlichen Beiträge sind für alle sichtbar; dein echter Name und LinkedIn nur, wenn du dich selbst dafür entscheidest."
 
 #. privacy, alinea 8b (step 1q2): reports in an event that is not public;
 #. "organiser" is the person who made the event.
-#: app/templates/privacy.html:62
+#: app/templates/privacy.html:63
 msgid "If you report something in an event that is not public, its organiser sees your report with your name, just like the moderators do."
 msgstr "Wenn du in einer nicht öffentlichen Veranstaltung etwas meldest, sieht die veranstaltende Person deine Meldung mit deinem Namen, genau wie die Moderatoren."
 
 #. privacy, alinea 8c (step 1r): what happens with an event after it ends;
 #. "organiser" is the person who made the event, "Global Union forum" is the
 #. public forum of the site.
-#: app/templates/privacy.html:63
+#: app/templates/privacy.html:64
 msgid "What you write in an event becomes public in the Global Union forum after the event only if its organiser chooses so; the invitation says beforehand what the organiser chose."
 msgstr "Was du in einer Veranstaltung schreibst, wird nach dem Ende nur dann im Global Union Forum öffentlich, wenn die Veranstaltenden das wählen; die Einladung sagt vorher, was sie gewählt haben."
 
 #. privacy, kop 9
-#: app/templates/privacy.html:68
+#: app/templates/privacy.html:69
 msgid "How long we keep it"
 msgstr "Wie lange wir sie speichern"
 
 #. privacy, alinea 10
-#: app/templates/privacy.html:69
+#: app/templates/privacy.html:70
 msgid "We keep your account data as long as your account exists. If you ask for deletion, we delete your personal data; your public contributions we anonymise, so the conversation stays readable. We keep technical log data for six months."
 msgstr "Wir speichern deine Kontodaten, solange dein Konto besteht. Wenn du die Löschung verlangst, löschen wir deine personenbezogenen Daten; deine öffentlichen Beiträge anonymisieren wir, damit das Gespräch lesbar bleibt. Technische Protokolldaten speichern wir sechs Monate lang."
 
 #. privacy, kop 11
-#: app/templates/privacy.html:73
+#: app/templates/privacy.html:74
 msgid "Minimum age"
 msgstr "Mindestalter"
 
 #. privacy, alinea 12
-#: app/templates/privacy.html:74
+#: app/templates/privacy.html:75
 msgid "You must be at least 16 years old to create an account."
 msgstr "Du musst mindestens 16 Jahre alt sein, um ein Konto anzulegen."
 
 #. privacy, kop 13
-#: app/templates/privacy.html:78
+#: app/templates/privacy.html:79
 msgid "Cookies"
 msgstr "Cookies"
 
 #. privacy, alinea 14
-#: app/templates/privacy.html:79
+#: app/templates/privacy.html:80
 msgid "We use only functional cookies, for example to keep you signed in and to remember your language choice. We do not use cookies to track you or for advertising."
 msgstr "Wir nutzen nur funktionale Cookies, zum Beispiel damit du angemeldet bleibst und deine Sprachwahl gespeichert wird. Wir nutzen keine Cookies, um dich zu verfolgen oder für Werbung."
 
 #. privacy, cookie list; "session" is the cookie's name and stays untranslated
-#: app/templates/privacy.html:81
+#: app/templates/privacy.html:82
 msgid "keeps you signed in and remembers your choices during your visit. Functional, no consent needed."
 msgstr "hält dich angemeldet und speichert deine Auswahl während deines Besuchs. Funktional, keine Einwilligung nötig."
 
 #. privacy, cookie list; "lang" is the cookie's name and stays untranslated
-#: app/templates/privacy.html:82
+#: app/templates/privacy.html:83
 msgid "remembers your language choice for one year, also when you are not signed in. Functional, no consent needed."
 msgstr "speichert deine Sprachwahl ein Jahr lang, auch wenn du nicht angemeldet bist. Funktional, keine Einwilligung nötig."
 
 #. privacy, cookie list (events step 1j); "guf_events" is the cookie's name and
 #. stays untranslated; "Your events" is the block on the page Events
-#: app/templates/privacy.html:84
+#: app/templates/privacy.html:85
 msgid "remembers for 90 days which events you opened via their link or event code in this browser, so they stay under Your events and you can open their issues. Nothing of this is stored on our server. Functional, no consent needed."
 msgstr "merkt sich 90 Tage lang, welche Veranstaltungen du in diesem Browser über ihren Link oder Veranstaltungscode geöffnet hast, damit sie unter Deine Veranstaltungen bleiben und du ihre Fragestellungen öffnen kannst. Davon wird nichts auf unserem Server gespeichert. Funktional, keine Einwilligung nötig."
 
 #. privacy, cookie list (sessions, 17 December 2026): not a cookie but text
 #. kept in the reader's own browser (localStorage) while typing; "sign out" as
 #. on the menu item Log out
-#: app/templates/privacy.html:86
+#: app/templates/privacy.html:87
 msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
 msgstr "Entwürfe: Was du in einem Beitrag, einer Reaktion, einer Fragestellung, einem Vorschlag oder einem Fakt schreibst, wird eine Zeit lang in deinem eigenen Browser gespeichert, nicht auf unserem Server, damit es nicht verloren geht, wenn die Seite neu lädt oder du dich erneut anmeldest. Es wird gelöscht, wenn du es veröffentlichst, abbrichst oder dich abmeldest."
 
 #. privacy, kop 15
-#: app/templates/privacy.html:91
+#: app/templates/privacy.html:92
 msgid "Security"
 msgstr "Sicherheit"
 
 #. privacy, alinea 16
-#: app/templates/privacy.html:92
+#: app/templates/privacy.html:93
 msgid "We store passwords encrypted, use a secure connection (https) and limit the number of attempts to prevent abuse."
 msgstr "Wir speichern Passwörter verschlüsselt, nutzen eine sichere Verbindung (https) und begrenzen die Zahl der Versuche, um Missbrauch zu verhindern."
 
 #. privacy, kop 17
-#: app/templates/privacy.html:96
+#: app/templates/privacy.html:97
 msgid "Your rights"
 msgstr "Deine Rechte"
 
 #. privacy, alinea 18
-#: app/templates/privacy.html:97
+#: app/templates/privacy.html:98
 #, python-format
 msgid "You may access, correct or delete your data, object to its use, and withdraw your consent. Email %(mail)s for this. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
 msgstr "Du darfst deine Daten einsehen, berichtigen oder löschen lassen, der Nutzung widersprechen und deine Einwilligung widerrufen. Schreib dafür an %(mail)s. Bist du nicht einverstanden damit, wie wir mit deinen Daten umgehen, kannst du dich bei der niederländischen Datenschutzbehörde (Autoriteit Persoonsgegevens) beschweren."
 
 #. privacy, kop 19
-#: app/templates/privacy.html:101
+#: app/templates/privacy.html:102
 msgid "Changes"
 msgstr "Änderungen"
 
 #. privacy, alinea 20
-#: app/templates/privacy.html:102
+#: app/templates/privacy.html:103
 msgid "We may update this statement. The date at the top shows when we last did so."
 msgstr "Wir können diese Erklärung ändern. Das Datum oben zeigt, wann wir das zuletzt getan haben."
 

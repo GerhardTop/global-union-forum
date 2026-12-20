@@ -537,16 +537,21 @@ class TestAcceptanceTextsConsistent:
 # ── Privacyverklaring ────────────────────────────────────────────────────
 
 PRIVACY = {
-    'nl': ['Privacyverklaring Global Union Forum', 'Laatst bijgewerkt: 17 december 2026',
+    'nl': ['Privacyverklaring Global Union Forum', 'Laatst bijgewerkt: 20 december 2026',
            'Stichting Global Union Forum (in oprichting)', 'Welke gegevens we verzamelen',
            'Anthropic (automatische vertaling en het kwaliteitsoordeel)',
+           'Neon (database) en Render (hosting), allebei in Frankfurt, binnen de Europese Unie',
+           'Google (inloggen met Google)',
+           'Als je kiest voor inloggen met Google, krijgen wij van Google je e-mailadres, je naam en een vaste code van je Google-account, en weet Google dat je bij ons inlogt. Het is een keuze; inloggen met e-mail en wachtwoord kan ook.',
            'standaardcontractbepalingen van de Europese Commissie',
            'Technische loggegevens bewaren we zes maanden.',
            'Je moet minstens 16 jaar zijn om een account aan te maken.',
            'Autoriteit Persoonsgegevens', 'De datum bovenaan laat zien wanneer we dat voor het laatst deden.'],
-    'en': ['Privacy statement Global Union Forum', 'Last updated: 17 December 2026',
+    'en': ['Privacy statement Global Union Forum', 'Last updated: 20 December 2026',
            'Stichting Global Union Forum (in formation)', 'What data we collect',
            'Anthropic (automatic translation and the quality assessment)',
+           'both in Frankfurt, inside the European Union', 'Google (signing in with Google)',
+           'If you choose to sign in with Google, Google gives us your email address',
            "European Commission's standard contractual clauses",
            'We keep technical log data for six months.',
            'You must be at least 16 years old to create an account.',
@@ -557,14 +562,14 @@ PRIVACY = {
 
 class TestPrivacyPage:
     @pytest.mark.parametrize('lang,expected,later', [
-        ('nl', 'Laatst bijgewerkt: 17 december 2026', 'Laatst bijgewerkt: 5 maart 2027'),
-        ('de', 'Zuletzt aktualisiert: 17. Dezember 2026', 'Zuletzt aktualisiert: 5. März 2027'),
+        ('nl', 'Laatst bijgewerkt: 20 december 2026', 'Laatst bijgewerkt: 5 maart 2027'),
+        ('de', 'Zuletzt aktualisiert: 20. Dezember 2026', 'Zuletzt aktualisiert: 5. März 2027'),
     ])
     def test_the_date_comes_from_the_code_in_the_readers_language(self, app, monkeypatch, lang, expected, later):
         from datetime import date
         import sys
         main_routes = sys.modules["app.routes.main"]   # (app.routes.main is also the blueprint's name)
-        assert main_routes.PRIVACY_UPDATED == date(2026, 12, 17)   # sessions: drafts (step 1t before)
+        assert main_routes.PRIVACY_UPDATED == date(2026, 12, 20)   # Google sign-in, Frankfurt (sessions before)
         html = _req(_client(app, lang=lang), 'GET', '/privacy').get_data(as_text=True)
         assert f'class="gu-legal__updated">{expected}</p>' in html
         # A change in substance: only PRIVACY_UPDATED changes, the sentence follows.

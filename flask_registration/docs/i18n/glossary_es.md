@@ -147,3 +147,12 @@ Niet meer gebruiken: "Almost there!", "Email address confirmed!" (geen uitroepte
 
 - Eén soort aanhalingstekens rond namen van fasen en geciteerde titels (T11): « » (comillas angulares, sin espacios), por ejemplo «Hacer propuestas». Ze staan één keer in de catalogus, in het item met context "quotes" (`‘%(text)s’`); de code zet ze overal om de naam heen. Zet in andere vertalingen dus geen eigen aanhalingstekens rond %(phase)s, %(title)s, %(name)s, %(statement)s, %(what)s, %(snap)s, %(section)s of %(label)s.
 - De toestand van het event klein onder de titel van een vraagstuk (T13): "Open until 16:00", "Open again on Saturday at 10:00", "Open from Saturday 12 December at 19:00", "The event has ended". Kort, zonder punt.
+
+## Privacyverklaring (20 december 2026): inloggen met Google, Frankfurt
+
+| EN | NL | ES | Waarom |
+|---|---|---|---|
+| signing in with Google | inloggen met Google | inicio de sesión con Google / Si eliges iniciar sesión con Google | Volgt de bestaande knop op de inlogpagina; in de privacyverklaring zowel als dienst in de lijst van dienstverleners als in de alinea over wat Google ons geeft. |
+| service providers | dienstverleners | proveedores de servicios | Bestaande vertaling uit de alinea over wie gegevens verwerkt. |
+| a fixed code of your Google account | een vaste code van je Google-account | código fijo de tu cuenta de Google | De vaste id van het account bij Google, in gewone woorden; geen technische term als "ID" of "identifier". |
+| in Frankfurt, inside the European Union | in Frankfurt, binnen de Europese Unie | en Fráncfort, dentro de la Unión Europea | Waar de database (Neon) en de hosting (Render) staan. Stad: Fráncfort (de gangbare Spaanse naam, met accent). |
