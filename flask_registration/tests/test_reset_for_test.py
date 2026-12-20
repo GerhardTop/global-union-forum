@@ -143,6 +143,20 @@ def test_execute_keeps_the_accounts_the_demo_characters_and_the_settings(app):
     assert _count(ContentTranslation) == 0
 
 
+def test_the_log_of_rights_stays(app):
+    from app import rights
+    from app.models import RoleChange
+    gt01 = _world()
+    anna = User.query.filter_by(username='anna').one()
+    rights.change(anna, 'moderator', via=rights.VIA_ADMIN_PAGE, actor=gt01)
+    rights.change(gt01, 'admin', via=rights.VIA_COMMAND)   # no change: no row
+    result = _run(app, '--keep-username', 'gt01', '--execute', '--yes')
+    assert result.exit_code == 0, result.output
+    row = RoleChange.query.one()
+    assert (row.username, row.user_id, row.actor_id, row.actor_label, row.new_rights) == \
+        ('anna', None, gt01.id, 'gt01', 'moderator')
+
+
 def test_safety_nets_delete_nothing(app):
     _world()
     before = {t.name: _count(t) for t in db.metadata.sorted_tables}

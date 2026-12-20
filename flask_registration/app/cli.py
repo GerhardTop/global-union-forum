@@ -291,8 +291,9 @@ def reset_content(execute, yes, list_users):
 # below; tests/test_reset_for_test.py fails when a new table is in none.
 
 # The settings of the platform: kept whole (thresholds and other settings, the
-# Eurostat catalogue and the remembered rejected charts as sources).
-RESET_KEEP_TABLES = ('app_settings', 'eurostat_catalog', 'owid_rejected_slugs')
+# Eurostat catalogue and the remembered rejected charts as sources), and the
+# log of rights (role_changes), which outlives every account it names.
+RESET_KEEP_TABLES = ('app_settings', 'eurostat_catalog', 'owid_rejected_slugs', 'role_changes')
 # Rows of an account: kept for a kept account, gone with every other account.
 RESET_USER_TABLES = {'participant_profiles': 'user_id', 'event_organiser_requests': 'user_id',
                      'quality_promotions': 'user_id'}
@@ -311,7 +312,8 @@ RESET_DELETE_TABLES = (
     'user_suspensions', 'user_warnings')
 # Columns of kept rows that may point at a deleted account: set to NULL.
 RESET_DETACH = (('users', 'deleted_by_id'), ('users', 'organise_granted_by_id'),
-                ('app_settings', 'updated_by_id'), ('event_organiser_requests', 'decided_by_id'))
+                ('app_settings', 'updated_by_id'), ('event_organiser_requests', 'decided_by_id'),
+                ('role_changes', 'user_id'), ('role_changes', 'actor_id'))
 
 
 def _reset_tables():
