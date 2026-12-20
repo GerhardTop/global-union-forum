@@ -169,3 +169,6 @@ class Config:
     BABEL_DEFAULT_LOCALE = DEFAULT_LANGUAGE
     BABEL_DEFAULT_TIMEZONE = 'UTC'
     RESEND_API_KEY = _require_env('RESEND_API_KEY')
+    # Where the error mail goes (app/mail.py, report_error): a crash in a request
+    # and a failure in a background task. Empty: no mail, only a log line.
+    ERROR_MAIL_TO = os.environ.get("ERROR_MAIL_TO", "").strip()

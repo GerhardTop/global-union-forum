@@ -2,7 +2,6 @@
   <title>Global Union — navbar transparant</title>
   <defs>
     <clipPath id="c"><circle cx="33" cy="33" r="28"/></clipPath>
-    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500&amp;display=swap');</style>
   </defs>
   <circle cx="33" cy="33" r="28" fill="#3ab0f0"/>
   <g clip-path="url(#c)">

@@ -2,7 +2,6 @@
   <title>Global Union — verticaal</title>
   <defs>
     <clipPath id="g"><circle cx="190" cy="100" r="80"/></clipPath>
-    <style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500&amp;display=swap');</style>
   </defs>
   <circle cx="190" cy="100" r="80" fill="#3ab0f0"/>
   <g clip-path="url(#g)">

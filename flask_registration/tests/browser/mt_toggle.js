@@ -5,7 +5,7 @@
 // translate route is stubbed) and can swap it back. 3) A fact in the compact
 // facts column (title and text, one label) swaps both parts together, and a
 // hidden part stays hidden under the clamp of the compact list.
-const { chromium } = require('playwright');
+const { launch } = require('./launch');
 const [base] = process.argv.slice(2);
 
 async function state(box) {
@@ -22,7 +22,7 @@ async function state(box) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await launch();
   const out = {};
 
   const visitor = await (await browser.newContext()).newPage();

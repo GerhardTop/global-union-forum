@@ -8,11 +8,19 @@ het vangnet voor de vertalingen van vraagstukken, voorstellen en feiten
 Alleen met het juiste geheim: de omgevingsvariabele TICK_SECRET, meegestuurd
 als "Authorization: Bearer <geheim>". Is TICK_SECRET niet gezet, dan staat
 het endpoint uit (403), zodat het nooit onbeschermd open staat.
+
+GET /health is open: 200 when the app runs and the database answers, else
+503, for the uptime check (.github/workflows/uptime.yml). No user data,
+versions or secrets in the answer; no rate limit, no activity for the session
+(app/sessions.py) and no session cookie (NO_SESSION_ENDPOINTS in app/__init__.py).
 """
 import hmac
 import os
 
-from flask import Blueprint, abort, jsonify, request
+from flask import Blueprint, abort, current_app, jsonify, request
+from sqlalchemy import text
+
+from app import db, limiter
 
 intern = Blueprint('intern', __name__)
 
@@ -24,6 +32,24 @@ def _authorized():
     header = request.headers.get('Authorization', '')
     expected = f'Bearer {secret}'
     return hmac.compare_digest(header.encode('utf-8'), expected.encode('utf-8'))
+
+
+@intern.route('/health')
+@limiter.exempt
+def health():
+    try:
+        db.session.execute(text('SELECT 1'))
+    except Exception as exc:  # noqa: BLE001  any failure means: not healthy
+        db.session.rollback()
+        current_app.logger.error('Health check: database did not answer: %s', type(exc).__name__)
+        return _no_store(jsonify(status='unavailable'), 503)
+    return _no_store(jsonify(status='ok'), 200)
+
+
+def _no_store(response, status):
+    response.status_code = status
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 
 @intern.route('/intern/tik', methods=['POST'])

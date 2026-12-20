@@ -292,6 +292,8 @@ def run_daily(now=None):
         except Exception as exc:  # een fout bij één gebruiker: door met de rest
             db.session.rollback()
             current_app.logger.error('Samenvatting mislukt voor gebruiker %s: %s', uid, exc)
+            from app.mail import report_error
+            report_error(exc, task='daily digest')
     return sent
 
 

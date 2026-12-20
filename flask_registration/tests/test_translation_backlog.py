@@ -218,7 +218,9 @@ def test_a_failure_is_counted_and_logged_in_full(app, db, make_user, jobs, backl
         run = content_jobs.stats()['run']
         assert run['failed'] > 0 and run['done'] > 0         # German fails, the rest goes on
         assert content_jobs.stats()['failed'] >= run['failed']
-        lines = [r for r in caplog.records if 'content translations (backlog run)' in r.getMessage()]
+        # The line of content_jobs itself (a failure also goes to report_error, app/mail.py).
+        lines = [r for r in caplog.records
+                 if r.name == 'app.content_jobs' and 'content translations (backlog run)' in r.getMessage()]
         assert len(lines) == 1                              # one line per run
         line = lines[0]
         assert line.levelno == logging.INFO
@@ -260,7 +262,8 @@ def test_the_background_job_and_the_tick_log_one_line(app, db, make_user, jobs, 
         caplog.set_level(logging.INFO, logger='app.content_jobs')
         for keys in jobs:
             content_jobs.run(app, keys, client=FailingClient('French'))
-        lines = [r.getMessage() for r in caplog.records if 'content translations (after saving)' in r.getMessage()]
+        lines = [r.getMessage() for r in caplog.records
+                 if r.name == 'app.content_jobs' and 'content translations (after saving)' in r.getMessage()]
         assert len(lines) == 1 and 'failed; first error' in lines[0] and 'model not found' in lines[0]
 
         # The tick: the counts in its output and in the log; skipped during a backlog run.

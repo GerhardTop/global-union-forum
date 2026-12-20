@@ -4,12 +4,12 @@
 // at the bottom, a reply under the first reaction, a changed agree count and
 // one contribution less. Measures how often the page asks: active (5 s),
 // hidden (never), back on the tab (at once), idle (30 s), active again.
-const { chromium } = require('playwright');
+const { launch } = require('./launch');
 const [base] = process.argv.slice(2);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await launch();
   const page = await (await browser.newContext({ viewport: { width: 1000, height: 500 } })).newPage();
   await page.goto(`${base}/_as_admin?lang=nl`);
   // A paused clock: the page's timers run only when the script moves the time on.

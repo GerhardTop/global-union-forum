@@ -163,6 +163,9 @@ class Tally:
         log.info('content translations (%s): %d done, %d failed; first error, %s: %s: %s',
                  name, self.done, self.failed, what, type(exc).__name__, exc,
                  exc_info=(type(exc), exc, exc.__traceback__))
+        # The first error of the run by mail (one mail per kind of error).
+        from app.mail import report_error
+        report_error(exc, task=f'content translations ({name})')
 
 
 _LOCK = threading.Lock()
@@ -249,6 +252,9 @@ def run(app, keys, client=None):
                 obj = db.session.get(models[kind][0], oid)
                 if obj is not None:
                     translate_missing(obj, client=client, tally=tally)
+        except Exception as exc:  # noqa: BLE001  a thread: nobody else would see it
+            db.session.rollback()
+            tally.fail('after saving', exc)
         finally:
             tally.log('after saving')
             db.session.remove()

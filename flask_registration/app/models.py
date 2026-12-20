@@ -1923,3 +1923,16 @@ class IssueParticipationStats(db.Model):
     answered  = db.Column(db.Integer, nullable=False, default=0)
     age_level = db.Column(db.String(8), nullable=True)        # fine, middle, coarse, none
     counts    = db.Column(db.Text, nullable=True)             # JSON, codes only
+
+
+def never_reuse_ids():
+    """SQLite (the tests, the demo database) hands out the id of a deleted
+    row again; Postgres never does. A reused id then meets an object the
+    session still knows under that id (a crash in the flush), or inherits
+    what pointed at the old row. AUTOINCREMENT gives every table with one
+    integer primary key the rule of Postgres; other databases ignore it.
+    Called in create_app before db.create_all, when every model is known."""
+    for table in db.Model.metadata.tables.values():
+        pk = list(table.primary_key.columns)
+        if len(pk) == 1 and isinstance(pk[0].type, db.Integer) and pk[0].autoincrement in (True, 'auto'):
+            table.dialect_kwargs['sqlite_autoincrement'] = True

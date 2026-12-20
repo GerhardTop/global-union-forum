@@ -1,10 +1,10 @@
 // node overflow.js BASE_URL LANG PATH... : per path, the page width at a
 // 320px viewport as JSON. The overflow-x: clip on html and body is lifted
 // for the measurement, so documentElement.scrollWidth shows any overflow.
-const { chromium } = require('playwright');
+const { launch } = require('./launch');
 const [base, lang, ...paths] = process.argv.slice(2);
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await launch();
   const page = await (await browser.newContext({ viewport: { width: 320, height: 800 } })).newPage();
   await page.goto(`${base}/_as_admin?lang=${lang}`);
   const out = {};

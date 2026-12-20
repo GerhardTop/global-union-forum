@@ -1,4 +1,6 @@
 import os
+import re
+
 import resend as _resend
 from flask import has_request_context
 
@@ -56,24 +58,96 @@ def send_email(to: str, subject: str, html: str) -> bool:
         return False
 
 
-def send_error_email(error: str, traceback_str: str) -> None:
+# ── Error mail ───────────────────────────────────────────────────────────────
+# One mail per kind of error (the exception's type name) per cooldown window
+# (_should_send_error_mail in app/__init__.py), for a crash in a request (the
+# 500 handler) and for a failure in a background task (translations after
+# saving, the hourly tick, the daily digest). The address comes from
+# ERROR_MAIL_TO; without it no mail, only a log line. No personal data in the
+# mail: the path, the method, the type of error, a user id and the traceback,
+# never form contents, cookies, query strings or email addresses.
+
+ERROR_SUBJECT = "Global Union Forum: 500 error"
+TASK_ERROR_SUBJECT = "Global Union Forum: error in a background task"
+
+_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+# SQLAlchemy puts the bound values of a failed statement in its message.
+_SQL_PARAMS_RE = re.compile(r"\[parameters: .*?\](?=\n|$)", re.S)
+
+
+def scrub(text: str) -> str:
+    """Leave out what may be personal data: the values of a failed SQL
+    statement and anything that looks like an email address."""
+    text = _SQL_PARAMS_RE.sub("[parameters: left out]", text or "")
+    return _EMAIL_RE.sub("[email]", text)
+
+
+def _error_details(exc, task=None):
+    """The rows of the mail: (label, value), without personal data."""
+    rows = []
+    if task:
+        rows.append(("Task", task))
+    if has_request_context():
+        from flask import request
+        rows.append(("Request", f"{request.method} {request.path}"))
+        try:
+            from flask_login import current_user
+            if current_user.is_authenticated:
+                rows.append(("User id", str(current_user.get_id())))
+        except Exception:  # noqa: BLE001  no user loader or no session: leave it out
+            pass
+    rows.append(("Error", type(exc).__name__))
+    return rows
+
+
+def send_error_email(exc, task=None) -> bool:
+    """Send the error mail for `exc` to ERROR_MAIL_TO; True when it went out.
+    Call report_error, which also applies the one-mail-per-kind limit."""
+    from flask import current_app
+    import html as _html
+    import traceback as _tb
+    to = (current_app.config.get("ERROR_MAIL_TO") or "").strip()
+    kind = type(exc).__name__
+    if not to:
+        current_app.logger.error("Error %s%s: no mail, ERROR_MAIL_TO is not set",
+                                 kind, f" in {task}" if task else "")
+        return False
     api_key = os.environ.get("RESEND_API_KEY", "")
     if not api_key:
-        print("[MAIL] send_error_email: RESEND_API_KEY niet ingesteld", flush=True)
-        return
+        current_app.logger.error("Error %s: no mail, RESEND_API_KEY is not set", kind)
+        return False
     _resend.api_key = api_key
-    html = (
-        f"<h2>500 error op Global Union Forum</h2>"
-        f"<p><strong>Fout:</strong> {error}</p>"
-        f"<pre style='background:#f5f5f5;padding:16px;font-size:12px;'>{traceback_str}</pre>"
+    trace = scrub("".join(_tb.format_exception(type(exc), exc, exc.__traceback__)))
+    rows = "".join(f"<tr><th align='left'>{_html.escape(k)}</th><td>{_html.escape(v)}</td></tr>"
+                   for k, v in _error_details(exc, task))
+    body = (
+        f"<h2>{_html.escape(TASK_ERROR_SUBJECT if task else ERROR_SUBJECT)}</h2>"
+        f"<table>{rows}</table>"
+        f"<p><strong>Message:</strong> {_html.escape(scrub(str(exc)))}</p>"
+        f"<pre style='background:#f5f5f5;padding:16px;font-size:12px;'>{_html.escape(trace)}</pre>"
     )
     try:
         _resend.Emails.send({
             "from": FROM_ADDRESS,
-            "to": ["top.gerhard@gmail.com"],
-            "subject": "⚠️ Global Union Forum — 500 error",
-            "html": html,
+            "to": [to],
+            "subject": TASK_ERROR_SUBJECT if task else ERROR_SUBJECT,
+            "html": body,
         })
-        print(f"[MAIL] send_error_email OK (IP: {_client_ip()})", flush=True)
-    except Exception as e:
-        print(f"[MAIL] send_error_email FOUT (IP: {_client_ip()}): {e}", flush=True)
+        current_app.logger.info("Error mail sent: %s", kind)
+        return True
+    except Exception as e:  # noqa: BLE001  the mail must never cause a second error
+        current_app.logger.error("Error mail failed (%s): %s", kind, e)
+        return False
+
+
+def report_error(exc, task=None) -> bool:
+    """Mail `exc` (at most one mail per kind of error per cooldown window).
+    `task` names the background task; leave it out in a request. Never raises."""
+    try:
+        from app import _should_send_error_mail
+        if not _should_send_error_mail(type(exc).__name__):
+            return False
+        return send_error_email(exc, task=task)
+    except Exception as e:  # noqa: BLE001
+        print(f"[MAIL] report_error failed: {e}", flush=True)
+        return False

@@ -129,6 +129,7 @@ Vereiste environment variabelen in Render dashboard:
 | `ANTHROPIC_API_KEY` | Claude API key voor forumvertaling |
 | `ORIGIN_VERIFY_SECRET` | Geheime waarde die Cloudflare meestuurt in de header `X-GU-Origin-Verify` (zie hieronder) |
 | `TICK_SECRET` | Geheim voor de periodieke taak `POST /intern/tik` (zie hieronder) |
+| `ERROR_MAIL_TO` | Adres voor de foutmail (een fout op de site of in een achtergrondtaak, hoogstens één mail per soort fout per kwartier). Leeg: geen mail, alleen een logregel |
 
 ### Periodieke taak: voorstellen en dagelijkse samenvatting
 
@@ -142,6 +143,10 @@ Instellen:
 4. Staat het endpoint niet op `https://globalunionforum.org/intern/tik`, zet dan in GitHub de repository-variabele `TICK_URL`.
 
 Met de hand kan het ook: `flask --app run voorstellen-tick` (alleen de faseovergangen), of de workflow starten via "Run workflow".
+
+### Merken dat de site plat ligt
+
+`GET /health` geeft 200 (`{"status": "ok"}`) als de app draait en de database antwoordt, anders 503. De workflow `.github/workflows/uptime.yml` roept dat adres elke 15 minuten aan (en met de hand), met een paar nieuwe pogingen; faalt hij, dan wordt de run rood en mailt GitHub de eigenaar. Een ander adres: de repository-variabele `HEALTH_URL`. De workflow draait niet bij een push, zodat Render er nooit op wacht.
 
 ### Echt client-IP achter Cloudflare
 

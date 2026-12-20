@@ -91,7 +91,7 @@ class TestServerErrorHandlerIntegration:
         calls = []
         monkeypatch.setattr(
             mail_module, "send_error_email",
-            lambda error, traceback_str: calls.append(error),
+            lambda exc, task=None: calls.append(exc),
         )
 
         r1 = client.get("/__test_boom__")
@@ -113,7 +113,7 @@ class TestServerErrorHandlerIntegration:
         calls = []
         monkeypatch.setattr(
             mail_module, "send_error_email",
-            lambda error, traceback_str: calls.append(error),
+            lambda exc, task=None: calls.append(exc),
         )
 
         assert client.get("/__test_boom__").status_code == 500
@@ -134,7 +134,7 @@ class TestServerErrorHandlerIntegration:
         calls = []
         monkeypatch.setattr(
             mail_module, "send_error_email",
-            lambda error, traceback_str: calls.append(error),
+            lambda exc, task=None: calls.append(exc),
         )
 
         assert client.get("/__test_boom__", query_string={"exc": "ValueError"}).status_code == 500

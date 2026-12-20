@@ -2,11 +2,11 @@
 // as JSON. In the composer of a discussion: typed text survives a reload, is
 // gone after posting, survives the session running out and comes back after
 // signing in again, and is gone after signing out.
-const { chromium } = require('playwright');
+const { launch } = require('./launch');
 const [base] = process.argv.slice(2);
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await launch();
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   const out = {};
   const field = () => page.locator('#composerBody');

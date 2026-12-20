@@ -3,6 +3,7 @@ import os
 import time
 from datetime import datetime
 from flask import Flask, g, session, request, redirect, url_for, flash, jsonify, render_template
+from flask.sessions import SecureCookieSessionInterface
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
@@ -40,11 +41,24 @@ ADMIN_EMAIL        = os.environ.get("ADMIN_EMAIL", "")
 MODERATOR_EMAIL    = os.environ.get("MODERATOR_EMAIL", "")
 ADMIN_LINKEDIN_URL = os.environ.get("ADMIN_LINKEDIN_URL", "")
 
+# ── Requests without a session cookie ────────────────────────────────────────
+# The health check (GET /health, for the uptime check) never sets or refreshes
+# the session cookie, also not for a signed-in browser.
+NO_SESSION_ENDPOINTS = frozenset({'intern.health'})
+
+
+class _SessionInterface(SecureCookieSessionInterface):
+    def save_session(self, app, session, response):
+        if request.endpoint in NO_SESSION_ENDPOINTS:
+            return
+        return super().save_session(app, session, response)
+
+
 # ── Dedup voor 500-error-mails ───────────────────────────────────────────────
 # Eén crashend endpoint mag niet honderden Resend-mails genereren: per
 # exception-type sturen we hooguit 1 mail per _ERROR_MAIL_COOLDOWN_SECONDS.
-# Simpele in-memory dict (geen extra dependency) — geldt per worker-process;
-# voldoende zolang de app op 1 gunicorn-worker draait (zie Procfile).
+# Simpele in-memory dict (geen extra dependency), per worker-process. Ook de
+# achtergrondtaken mailen via app.mail.report_error, met dezelfde teller.
 _ERROR_MAIL_COOLDOWN_SECONDS = 15 * 60
 _error_mail_last_sent = {}
 
@@ -860,6 +874,7 @@ def create_app():
     _production = bool(_db_url) and not _db_url.startswith("sqlite")
     logging.basicConfig(level=logging.WARNING if _production else logging.DEBUG)
     app = Flask(__name__)
+    app.session_interface = _SessionInterface()
     app.config.from_object(Config)
     # The Neon pool options only for Postgres, from the URI the app really
     # uses (a test may have replaced it after config.py was imported).
@@ -933,8 +948,8 @@ def create_app():
     _csp = {
         'default-src': "'self'",
         'script-src': ["'self'", "'unsafe-inline'"],
-        'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        'font-src': ["'self'", 'https://fonts.gstatic.com'],
+        'style-src': ["'self'", "'unsafe-inline'"],
+        'font-src': "'self'",   # Inter is hosted here (static/fonts), not at Google Fonts
         'img-src': ["'self'", 'data:'],
         'connect-src': ["'self'", 'https://api.anthropic.com'],
         'frame-ancestors': "'none'",
@@ -957,18 +972,11 @@ def create_app():
 
     @app.errorhandler(500)
     def server_error(e):
-        import traceback as tb
-        from app.mail import send_error_email
-        # Flask wrapt een onafgevangen exception in een InternalServerError
-        # (met de echte exception als .original_exception) vóór 'ie hier
-        # aankomt — zonder die uit te pakken zou elke crash hetzelfde
-        # signature "InternalServerError" krijgen en elkaars mail onderdrukken.
-        real_exc = getattr(e, "original_exception", e)
-        if _should_send_error_mail(type(real_exc).__name__):
-            try:
-                send_error_email(str(e), tb.format_exc())
-            except Exception:
-                pass
+        from app import mail as _mail
+        # Flask wraps an uncaught exception in an InternalServerError (the real
+        # one is .original_exception): without unwrapping it every crash would
+        # be the same kind of error and suppress the others' mail.
+        _mail.report_error(getattr(e, "original_exception", e))
         return render_template('500.html'), 500
 
     @app.errorhandler(429)
@@ -1152,6 +1160,8 @@ def create_app():
         return {'static_v': static_v}
 
     with app.app_context():
+        from app.models import never_reuse_ids
+        never_reuse_ids()
         db.create_all()
         _migrate_columns()
         _ensure_admin_user()

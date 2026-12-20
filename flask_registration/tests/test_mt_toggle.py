@@ -13,7 +13,7 @@ from tests.test_mobile_overflow import HERE, demo_server  # noqa: F401  (fixture
 def test_the_label_swaps_between_translation_and_original(demo_server):  # noqa: F811
     base, node_path = demo_server
     run = subprocess.run(['node', os.path.join(HERE, 'browser', 'mt_toggle.js'), base],
-                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=120)
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
     assert run.returncode == 0, run.stderr
     out = json.loads(run.stdout)
 

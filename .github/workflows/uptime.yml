@@ -1,0 +1,42 @@
+# Uptime check of Global Union Forum: every 15 minutes, and by hand.
+# Calls GET /health (200 when the app runs and the database answers, else
+# 503). A few attempts with a pause in between, so a database that is waking
+# up (Neon scales to zero) gives no false alarm. When every attempt fails the
+# run goes red and GitHub mails the owner (the notification settings for
+# failed workflow runs, on by default).
+#
+# Not on push or pull_request: Render deploys main only after the checks of a
+# commit are green, and must never wait for this workflow.
+#
+# The address can be changed with the repository variable HEALTH_URL
+# (Settings > Secrets and variables > Actions > Variables).
+name: Uptime
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call /health
+        env:
+          HEALTH_URL: ${{ vars.HEALTH_URL || 'https://globalunionforum.org/health' }}
+        run: |
+          for attempt in 1 2 3 4; do
+            if curl --fail --silent --show-error --max-time 30 \
+                 --user-agent 'Global Union Forum uptime check' "$HEALTH_URL"; then
+              echo
+              echo "Healthy (attempt $attempt)"
+              exit 0
+            fi
+            echo "Attempt $attempt failed"
+            [ "$attempt" -lt 4 ] && sleep 30
+          done
+          echo "::error::$HEALTH_URL did not answer 200 after 4 attempts"
+          exit 1

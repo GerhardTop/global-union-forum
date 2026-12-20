@@ -33,7 +33,8 @@ EXPIRED_NOW = 'guf.session_expired'
 EXPIRED_PENDING = '_expired_pending'
 
 # The requests the page makes by itself: the bell and the event page
-# (profile.live), the live discussion (forum.discussion_live). The automatic
+# (profile.live), the live discussion (forum.discussion_live). The health
+# check (NO_SESSION_ENDPOINTS in app/__init__.py) is skipped entirely. The automatic
 # machine translations send X-GU-Background (_mt_script.html).
 BACKGROUND_ENDPOINTS = frozenset({'profile.live', 'forum.discussion_live'})
 BACKGROUND_HEADER = 'X-GU-Background'
@@ -100,7 +101,10 @@ def enforce():
     """before_request: sign out after the limits; otherwise note the activity."""
     from flask_login import current_user, logout_user
     from app import i18n
+    from app import NO_SESSION_ENDPOINTS
     from app.utils import remember_return
+    if request.endpoint in NO_SESSION_ENDPOINTS:
+        return None   # the health check: no activity, nothing changes
     if not current_user.is_authenticated:
         if session.get(EXPIRED_PENDING) and not is_background():
             session.pop(EXPIRED_PENDING)

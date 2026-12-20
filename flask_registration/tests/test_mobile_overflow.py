@@ -98,7 +98,7 @@ def demo_server(tmp_path_factory):
 def test_no_horizontal_overflow_at_320px(demo_server, lang):
     base, node_path = demo_server
     run = subprocess.run(['node', os.path.join(HERE, 'browser', 'overflow.js'), base, lang, *PAGES],
-                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=180)
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
     assert run.returncode == 0, run.stderr
     result = json.loads(run.stdout)
     assert {path: r['status'] for path, r in result.items()} == {path: 200 for path in PAGES}

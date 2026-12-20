@@ -10,7 +10,8 @@ dist/
 build/
 .DS_Store
 .DS_Store
-instance/*.db
+instance/
+*.db
 RAPPORT.md
 agent_voorstellen/
 multi_agent_guf.py
