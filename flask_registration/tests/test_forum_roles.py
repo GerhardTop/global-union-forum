@@ -57,13 +57,8 @@ def make_user(db):
         return u
 
     yield _make
-    for uid in created:
-        for p in Post.query.filter_by(user_id=uid):
-            p.user_id = None
-        u = db.session.get(User, uid)
-        if u:
-            db.session.delete(u)
-    db.session.commit()
+    from tests.conftest import remove_users
+    remove_users(created)   # the app's own cleanup (also the log of rights)
 
 
 @pytest.fixture
