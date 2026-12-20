@@ -184,14 +184,17 @@ class TestExecute:
         assert 'Geen adminaccount' in result.output
         assert _counts() == before
 
-    def test_admin_email_env_keeps_that_account(self, app, world, monkeypatch):
-        import app as app_module
+    def test_only_the_admin_right_keeps_an_account(self, app, world, monkeypatch):
+        # ADMIN_EMAIL is gone (rights only on purpose, 20 December 2026): an
+        # account with that address is no longer kept for it.
+        monkeypatch.setenv('ADMIN_EMAIL', 'keeper@example.com')
         keeper = _user('gerhard', email='Keeper@Example.com')
         db.session.commit()
-        monkeypatch.setattr(app_module, 'ADMIN_EMAIL', 'keeper@example.com')
+        keeper_id = keeper.id
         result = _run(app, '--execute', '--yes')
         assert result.exit_code == 0, result.output
-        assert db.session.get(User, keeper.id) is not None
+        assert 'ADMIN_EMAIL' not in result.output
+        assert db.session.get(User, keeper_id) is None
 
     def test_rerun_after_execute_is_a_no_op(self, app, world):
         _run(app, '--execute', '--yes')

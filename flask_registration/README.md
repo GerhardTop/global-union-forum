@@ -144,6 +144,19 @@ Instellen:
 
 Met de hand kan het ook: `flask --app run voorstellen-tick` (alleen de faseovergangen), of de workflow starten via "Run workflow".
 
+### Beheerrechten
+
+Niemand krijgt vanzelf rechten, ook niet bij een herstart. Een beheerder geeft ze op de beheerpagina, of op de server (Render: Shell) met:
+
+```
+flask --app run rechten beheerder iemand@example.org
+flask --app run rechten moderator iemand@example.org
+flask --app run rechten intrekken iemand@example.org
+flask --app run rechten logboek
+```
+
+Elk commando toont de rechten nu en straks, vraagt om bevestiging (`--yes` slaat dat over) en toont de rechten erna. De laatste beheerder kan de rechten niet verliezen. Elke wijziging, ook via de beheerpagina, staat in de tabel `role_changes` (wie, welk account, oude en nieuwe rol, wanneer, via welke weg); `rechten logboek` toont de laatste 30.
+
 ### Merken dat de site plat ligt
 
 `GET /health` geeft 200 (`{"status": "ok"}`) als de app draait en de database antwoordt, anders 503. De workflow `.github/workflows/uptime.yml` roept dat adres elke 15 minuten aan (en met de hand), met een paar nieuwe pogingen; faalt hij, dan wordt de run rood en mailt GitHub de eigenaar. Een ander adres: de repository-variabele `HEALTH_URL`. De workflow draait niet bij een push, zodat Render er nooit op wacht.

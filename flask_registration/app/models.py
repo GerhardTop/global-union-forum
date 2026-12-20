@@ -1311,6 +1311,26 @@ MODERATION_ACTIONS = ('hide', 'unhide', 'delete_proposal', 'delete_issue', 'dele
                       'move_post', 'hide_post', 'restore_post', 'resolve_dispute')
 
 
+class RoleChange(db.Model):
+    """Every change of rights (admin, moderator, senior moderator, back to
+    member), via the command line (flask rechten, app/cli.py) or the admin
+    page: who, which account, the old and the new rights, when and how
+    (app/rights.py). Its own small table: moderation_actions has no room for
+    an old and a new value. The row stays when an account goes; the
+    usernames at the time stay with it."""
+    __tablename__ = "role_changes"
+
+    id          = db.Column(db.Integer, primary_key=True)
+    user_id     = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
+    username    = db.Column(db.String(80), nullable=True)          # the account at the time
+    old_rights  = db.Column(db.String(20), nullable=False)         # admin | senior_moderator | moderator | voter | contributor
+    new_rights  = db.Column(db.String(20), nullable=False)
+    via         = db.Column(db.String(20), nullable=False)         # command | admin_page
+    actor_id    = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    actor_label = db.Column(db.String(80), nullable=True)          # the admin's username, or the system user of the command
+    created_at  = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
+
+
 class ModerationAction(db.Model):
     """Delete rights step 1: audit log of hiding, unhiding and deleting issues
     and proposals. target_id is no foreign key: the target may be gone, so a

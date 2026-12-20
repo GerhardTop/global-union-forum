@@ -429,8 +429,11 @@ def remove_users(made):
     ModerationAction.query.filter(ModerationAction.target_type == 'user', ModerationAction.target_id.in_(made)) \
         .delete(synchronize_session=False)
     for uid in made:
+        user = db.session.get(User, uid)
+        if user is None:
+            continue   # the test removed it itself
         quality.detach_user(uid)
         _ip.delete_reads(user_id=uid)     # what they read of other proposals
-        db.session.delete(db.session.get(User, uid))
+        db.session.delete(user)
     db.session.commit()
     db.session.expunge_all()  # SQLite hergebruikt id's; geen achtergebleven objecten

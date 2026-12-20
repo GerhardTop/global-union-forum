@@ -10,10 +10,13 @@ Beheer-commando's voor de flask CLI.
     flask --app run seed-test-issues           # the two demo issues for a test with real users
     flask --app run remove-issue TEST          # dry-run: toont vraagstukken waarvan de titel met TEST begint
     flask --app run remove-issue TEST --execute  # verwijdert ze echt (vraagt om bevestiging)
+    flask --app run rechten beheerder <e-mail> # rights: admin (asks for confirmation; app/rights.py)
+    flask --app run rechten moderator <e-mail> # rights: moderator
+    flask --app run rechten intrekken <e-mail> # rights: back to member (never the last admin)
+    flask --app run rechten logboek            # the last changes of rights
 
 reset-content verwijdert alle gebruikers en alle content, behalve:
-  * adminaccounts: is_admin in de database, plus het account met ADMIN_EMAIL
-    (omgevingsvariabele, staat niet in de code) als die gezet is;
+  * adminaccounts: is_admin in de database;
   * de demo-accounts uit _seed_forum() (DEMO_USER_EMAILS in app/routes/forum.py)
     en de demo-draden en -berichten (is_demo).
 
@@ -46,6 +49,7 @@ def register_cli(app):
     app.cli.add_command(eurostat_catalog_refresh)
     app.cli.add_command(check_translations)
     app.cli.add_command(redo_short_translations)
+    app.cli.add_command(rights_group)
 
 
 @click.command('seed-demo-issues')
@@ -109,13 +113,11 @@ def proposals_tick():
 
 
 def _plan():
-    from app import ADMIN_EMAIL
     from app.models import Post, PostLike, Thread, User
     from app.routes.forum import DEMO_USER_EMAILS
 
     demo_emails = {e.lower() for e in DEMO_USER_EMAILS.values()}
-    admin_email = ADMIN_EMAIL.strip().lower()
-    keep_emails = demo_emails | ({admin_email} if admin_email else set())
+    keep_emails = demo_emails
 
     keep_users = (User.query
                   .filter(or_(User.is_admin.is_(True), func.lower(User.email).in_(keep_emails)))
@@ -140,7 +142,6 @@ def _plan():
     ))
 
     return {
-        'admin_email': admin_email,
         'demo_emails': demo_emails,
         'keep_users': keep_users,
         'delete_users': delete_users,
@@ -167,13 +168,9 @@ def _report(plan):
         why = []
         if u.is_admin:
             why.append('admin (is_admin)')
-        if plan['admin_email'] and u.email.lower() == plan['admin_email']:
-            why.append('ADMIN_EMAIL')
         if u.email.lower() in plan['demo_emails']:
             why.append('demo (_seed_forum)')
         click.echo(f'  #{u.id:<5} {u.email:<45} @{u.username:<20} {", ".join(why)}')
-    if not plan['admin_email']:
-        click.echo('  (ADMIN_EMAIL niet gezet: admin herkend via is_admin)')
     missing_demo = plan['demo_emails'] - {u.email.lower() for u in keep}
     if missing_demo:
         click.echo(f'  Let op: demo-accounts niet gevonden: {", ".join(sorted(missing_demo))}')
@@ -647,3 +644,92 @@ def redo_short_translations(uitvoeren):
     click.echo(f"Replaced: {result['replaced']}, the same: {result['same']}, failed (old text kept): {result['failed']}")
     for lang, old, new in result['examples']:
         click.echo(f'  {lang}: {old!r} -> {new!r}')
+
+
+# ── Rights (decision Gerhard, 20 December 2026) ──────────────────────────────
+# Admin and moderator rights only on purpose: with these commands or on the
+# admin page, never at start-up. Every change goes into the log role_changes
+# (app/rights.py).
+
+_RIGHTS_NAMES = {'admin': 'beheerder', 'senior_moderator': 'senior moderator', 'moderator': 'moderator',
+                 'voter': 'stemmer', 'contributor': 'lid'}
+
+
+def _rights_name(value):
+    return _RIGHTS_NAMES.get(value, value)
+
+
+def _system_user():
+    import getpass
+    try:
+        return f'command ({getpass.getuser()})'
+    except Exception:  # noqa: BLE001  no user name on this system
+        return 'command'
+
+
+def _change_rights(email, new, yes):
+    from app import rights
+    from app.models import User
+    user = User.query.filter(func.lower(User.email) == email.strip().lower()).first()
+    if user is None:
+        raise click.ClickException(f'Geen account met het e-mailadres {email}.')
+    old = rights.current(user)
+    click.echo(f'Account:  @{user.username} ({user.email})')
+    click.echo(f'Nu:       {_rights_name(old)}')
+    if old == new:
+        click.echo('Er verandert niets.')
+        return
+    if user.is_admin and new != rights.ADMIN and rights.admin_count() <= 1:
+        raise click.ClickException('Dit is de laatste beheerder; die rechten kun je niet intrekken.')
+    click.echo(f'Wordt:    {_rights_name(new)}')
+    if not yes and not click.confirm('Doorgaan?', default=False):
+        click.echo('Afgebroken; er is niets veranderd.')
+        return
+    try:
+        rights.change(user, new, via=rights.VIA_COMMAND, actor_label=_system_user())
+    except rights.LastAdminError:
+        raise click.ClickException('Dit is de laatste beheerder; die rechten kun je niet intrekken.')
+    click.echo(f'Na:       {_rights_name(rights.current(user))} (vastgelegd in het logboek)')
+
+
+@click.group('rechten')
+def rights_group():
+    """Beheer- en moderatorrechten geven of intrekken (met logboek)."""
+
+
+@rights_group.command('beheerder')
+@click.argument('email')
+@click.option('--yes', is_flag=True, help='Niet om bevestiging vragen.')
+def rights_admin(email, yes):
+    """Maak het account met dit e-mailadres beheerder."""
+    _change_rights(email, 'admin', yes)
+
+
+@rights_group.command('moderator')
+@click.argument('email')
+@click.option('--yes', is_flag=True, help='Niet om bevestiging vragen.')
+def rights_moderator(email, yes):
+    """Maak het account met dit e-mailadres moderator."""
+    _change_rights(email, 'moderator', yes)
+
+
+@rights_group.command('intrekken')
+@click.argument('email')
+@click.option('--yes', is_flag=True, help='Niet om bevestiging vragen.')
+def rights_revoke(email, yes):
+    """Trek de beheer- en moderatorrechten van dit account in (weer lid)."""
+    _change_rights(email, 'contributor', yes)
+
+
+@rights_group.command('logboek')
+@click.option('--limit', default=30, show_default=True, help='Hoeveel regels.')
+def rights_log(limit):
+    """De laatste wijzigingen van rechten."""
+    from app.models import RoleChange
+    rows = RoleChange.query.order_by(RoleChange.created_at.desc(), RoleChange.id.desc()).limit(limit).all()
+    if not rows:
+        click.echo('Nog geen wijzigingen.')
+    for r in rows:
+        how = 'commando' if r.via == 'command' else 'beheerpagina'
+        click.echo(f'{r.created_at:%Y-%m-%d %H:%M} UTC  @{r.username or "?"}: {_rights_name(r.old_rights)} '
+                   f'naar {_rights_name(r.new_rights)}, via {how}, door {r.actor_label or "?"}')

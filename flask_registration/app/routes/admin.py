@@ -632,15 +632,14 @@ def admin_set_rol(user_id):
     # promotie tot fase C). 'gebruiker' is de oude waarde voor contributor.
     if role == 'gebruiker':
         role = 'contributor'
-    if role == 'admin':
-        user.is_admin = True
-        user.is_moderator = True
-    elif role in ROLES:
-        user.is_admin = False
-        user.set_role(role)
-    else:
+    if role != 'admin' and role not in ROLES:
         return jsonify({'error': 'invalid role'}), 400
-    db.session.commit()
+    # Through app/rights.py: logged (role_changes), never the last admin.
+    from app import rights
+    try:
+        rights.change(user, role, via=rights.VIA_ADMIN_PAGE, actor=current_user)
+    except rights.LastAdminError:
+        return jsonify({'error': 'last admin'}), 400
     return jsonify({'ok': True, 'role': role})
 
 

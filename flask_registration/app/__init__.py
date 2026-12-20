@@ -37,9 +37,6 @@ babel = Babel()
 # create_app().
 talisman = Talisman()
 
-ADMIN_EMAIL        = os.environ.get("ADMIN_EMAIL", "")
-MODERATOR_EMAIL    = os.environ.get("MODERATOR_EMAIL", "")
-ADMIN_LINKEDIN_URL = os.environ.get("ADMIN_LINKEDIN_URL", "")
 
 # ── Requests without a session cookie ────────────────────────────────────────
 # The health check (GET /health, for the uptime check) never sets or refreshes
@@ -839,31 +836,6 @@ def _backfill_usernames():
     db.session.commit()
 
 
-def _ensure_admin_user():
-    from app.models import User
-
-    # Gerhard — admin + linkedin
-    user = User.query.filter_by(email=ADMIN_EMAIL).first()
-    if user:
-        changed = False
-        if not (user.is_admin and user.is_moderator):
-            user.is_admin = True
-            user.is_moderator = True
-            changed = True
-        if not user.linkedin_url and ADMIN_LINKEDIN_URL:
-            user.linkedin_url = ADMIN_LINKEDIN_URL
-            changed = True
-        if changed:
-            db.session.commit()
-
-    # Moderator (configureerbaar via MODERATOR_EMAIL)
-    if MODERATOR_EMAIL:
-        moderator = User.query.filter_by(email=MODERATOR_EMAIL).first()
-        if moderator and not moderator.can_moderate():
-            moderator.set_role('moderator')
-            db.session.commit()
-
-
 def create_app():
     # sqlite is uitsluitend een test-artefact in dit project (productie=Neon/
     # Postgres, lokale fallback=MySQL) — een sqlite-DATABASE_URL mag dus nooit
@@ -1167,7 +1139,6 @@ def create_app():
         never_reuse_ids()
         db.create_all()
         _migrate_columns()
-        _ensure_admin_user()
         from app.routes.forum import _seed_forum
         _seed_forum()
         from app.quality import seed_demo_awards
