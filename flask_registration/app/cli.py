@@ -227,6 +227,8 @@ def _execute(plan):
             proposals.delete_for_threads(thread_ids)  # fase E: voorstellen bij die gesprekken
             from app import content_i18n
             content_i18n.delete_for('threads', thread_ids)   # a bulk delete passes the ORM cleanup
+            from app import notifications
+            notifications.delete_for_threads(thread_ids)
             Thread.query.filter(Thread.id.in_(thread_ids)).delete(synchronize_session=False)
         if user_ids:
             from app import participants

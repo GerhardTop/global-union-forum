@@ -53,7 +53,7 @@ class TestLinkedinBannerVerwijderd:
 
     def test_geen_banner_op_andere_pagina(self, client, db):
         """De banner stond in base.html — dus op elke pagina, niet alleen /."""
-        _maak_ingelogde_client_zonder_linkedin(client, db, "geenlinkedin_manifest@example.com")
+        _maak_ingelogde_client_zonder_linkedin(client, db, "geenlinkedin_mf@example.com")
 
         html = client.get("/manifest").get_data(as_text=True)
 
@@ -61,7 +61,7 @@ class TestLinkedinBannerVerwijderd:
 
     def test_linkedin_aanvullen_route_is_verwijderd(self, client, db):
         """De verweesde aanvul-pagina bestaat niet meer."""
-        _maak_ingelogde_client_zonder_linkedin(client, db, "geenlinkedin_route@example.com")
+        _maak_ingelogde_client_zonder_linkedin(client, db, "geenlinkedin_rt@example.com")
 
         response = client.get("/profiel/linkedin-aanvullen")
 

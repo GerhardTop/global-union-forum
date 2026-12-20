@@ -43,41 +43,12 @@ def make_user(db):
         return u
 
     yield _make
-    from app import quality
-    from app.routes.forum import _delete_thread
-    issue_ids = [i for (i,) in db.session.query(Issue.id).filter(Issue.created_by_id.in_(made))]
-    proposal_ids = [p for (p,) in db.session.query(IssueProposal.id).filter(IssueProposal.issue_id.in_(issue_ids))] \
-        if issue_ids else []
-    if proposal_ids:
-        for model in (IssueProposalVote, IssueProposalFact, IssueProposalSupport):
-            model.query.filter(model.proposal_id.in_(proposal_ids)).delete(synchronize_session=False)
-        from app.models import IssueProposalVersion  # polijstronde P5
-        IssueProposalVersion.query.filter(IssueProposalVersion.proposal_id.in_(proposal_ids)).delete(
-            synchronize_session=False)
-        Post.query.filter(Post.issue_proposal_id.in_(proposal_ids)).update(
-            {Post.issue_proposal_id: None}, synchronize_session=False)
-        from app import issue_proposals as _ip  # the read stamps too (SQLite reuses ids)
-        _ip.delete_reads(proposal_ids)
-        IssueProposal.query.filter(IssueProposal.id.in_(proposal_ids)).delete(synchronize_session=False)
-    db.session.commit()
-    for tid in [t.id for t in Thread.query.join(Post).filter(Post.user_id.in_(made)).distinct()]:
-        _delete_thread(db.session.get(Thread, tid))
-    if issue_ids:
-        lifecycle.delete_followups(issue_ids)
-        Issue.query.filter(Issue.id.in_(issue_ids)).delete(synchronize_session=False)
+    from tests.conftest import remove_users
+    remove_users(made)
     row = db.session.get(AppSetting, lifecycle.SILENCE_KEY)
     if row is not None:
         db.session.delete(row)
-    db.session.commit()
-    from tests.conftest import remove_events_of
-    remove_events_of(made)   # an issue of kind event made an Event
-    from app import issue_proposals as _ip
-    for uid in made:
-        quality.detach_user(uid)
-        _ip.delete_reads(user_id=uid)     # what they read of other proposals
-        db.session.delete(db.session.get(User, uid))
-    db.session.commit()
-    db.session.expunge_all()  # SQLite hergebruikt id's; geen achtergebleven objecten
+        db.session.commit()
 
 
 @pytest.fixture

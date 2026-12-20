@@ -790,6 +790,15 @@ def delete_for_issues(issue_ids):
         Notification.query.filter(Notification.issue_id.in_(issue_ids)).delete(synchronize_session='evaluate')
 
 
+def delete_for_threads(thread_ids):
+    """Before conversations go: the notifications that point at them (a
+    foreign key; PostgreSQL refuses to delete a thread they still point at)."""
+    from app.models import Notification
+    thread_ids = list(thread_ids)
+    if thread_ids:
+        Notification.query.filter(Notification.thread_id.in_(thread_ids)).delete(synchronize_session='evaluate')
+
+
 def delete_for_user(user_id):
     """A deleted or anonymised account: its own notifications go, its name as
     the actor on someone else's is detached."""

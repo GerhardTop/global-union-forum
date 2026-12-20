@@ -44,8 +44,9 @@ def test_one_python_version_everywhere():
         'either, because it would win over .python-version. Change the version in .python-version '
         '(root and flask_registration/) and the two workflows.')
     for workflow in ('tests.yml', 'pip-audit.yml'):
+        # tests.yml has two jobs (SQLite and PostgreSQL), each with the same version.
         found = re.findall(r"python-version: '([^']+)'", _read(REPO, '.github', 'workflows', workflow))
-        assert found == [version], workflow
+        assert found and set(found) == {version}, workflow
     assert '%d.%d.%d' % sys.version_info[:3] == version
 
 

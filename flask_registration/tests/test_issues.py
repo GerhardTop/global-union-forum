@@ -37,11 +37,13 @@ def make_user(db):
         return u
 
     yield _make
-    from app import quality
+    from app import issues as _issues, quality
     from app.routes.forum import _delete_thread
+    for issue in Issue.query.filter(Issue.created_by_id.in_(made)).all():
+        _issues.purge(issue, commit=False)   # the app's own full delete (event days, notifications)
+    db.session.commit()
     for tid in [t.id for t in Thread.query.join(Post).filter(Post.user_id.in_(made)).distinct()]:
         _delete_thread(db.session.get(Thread, tid))
-    Issue.query.filter(Issue.created_by_id.in_(made)).delete(synchronize_session=False)
     db.session.commit()
     from tests.conftest import remove_events_of
     remove_events_of(made)   # an issue of kind event made an Event

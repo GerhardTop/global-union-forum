@@ -919,6 +919,7 @@ def purge(issue, commit=True):
     from app import events
     events.delete_empty([event_id])  # the last issue of an event takes the event along
     if thread_id:
+        notifications.delete_for_threads([thread_id])
         content_i18n.delete_for('threads', [thread_id])   # a bulk delete passes the ORM cleanup
         Thread.query.filter_by(id=thread_id).delete(synchronize_session=False)
     if commit:

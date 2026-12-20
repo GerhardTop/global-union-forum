@@ -29,7 +29,9 @@ def test_a_render_url_becomes_postgresql_and_keeps_the_options(monkeypatch):
     assert uri.startswith('postgresql://') and config.engine_options(uri) == config.NEON_ENGINE_OPTIONS
 
 
-def test_the_test_app_has_no_pool_options(app):
+def test_the_test_app_gets_the_options_of_its_database(app):
+    # SQLite (the default): none; PostgreSQL (GUF_TEST_DATABASE_URL): those of Neon, as in production.
     from app import db
-    assert app.config['SQLALCHEMY_ENGINE_OPTIONS'] == {}
-    assert db.engine.pool._pre_ping is False
+    postgres = db.engine.dialect.name == 'postgresql'
+    assert app.config['SQLALCHEMY_ENGINE_OPTIONS'] == (config.NEON_ENGINE_OPTIONS if postgres else {})
+    assert db.engine.pool._pre_ping is postgres

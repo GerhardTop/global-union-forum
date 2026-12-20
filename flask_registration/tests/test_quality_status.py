@@ -82,22 +82,18 @@ def world(db):
 
     yield {'user': user, 'thread': thread, 'post': post, 'awards': awards}
 
+    # The app's own deletes (PostgreSQL enforces the foreign keys): the
+    # threads with everything on their posts, then the users detached.
+    from app import quality as _quality
+    from app.routes.forum import _delete_thread
     for tid in made['threads']:
-        for p in Post.query.filter_by(thread_id=tid):
-            if p.quality_award:
-                for r in list(p.quality_award.reports) + list(p.quality_award.objections):
-                    db.session.delete(r)
-                db.session.delete(p.quality_award)
-        db.session.flush()
-        for p in Post.query.filter_by(thread_id=tid):
-            db.session.delete(p)
-        db.session.delete(db.session.get(Thread, tid))
-    db.session.commit()
+        thread = db.session.get(Thread, tid)
+        if thread is not None:
+            _delete_thread(thread)
     for uid in made['users']:
-        for r in QualityReport.query.filter((QualityReport.reporter_id == uid) | (QualityReport.decided_by_id == uid)):
-            db.session.delete(r)
         u = db.session.get(User, uid)
         if u:
+            _quality.detach_user(uid)
             db.session.delete(u)
     db.session.commit()
 

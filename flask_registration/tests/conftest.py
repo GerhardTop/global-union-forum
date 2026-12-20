@@ -31,11 +31,49 @@ from itsdangerous import URLSafeTimedSerializer
 _WORKER = os.environ.get("PYTEST_XDIST_WORKER", "main")
 _TEST_DB_PATH = tempfile.mktemp(suffix=".sqlite3", prefix=f"guf-test-{_WORKER}-")
 
+# The switch GUF_TEST_DATABASE_URL (a PostgreSQL server, for example
+# postgresql://postgres:postgres@127.0.0.1:5432/postgres; the second job of
+# .github/workflows/tests.yml): every worker gets a database of its own on
+# that server, made here and dropped when the session ends, with the same
+# set-up as with SQLite. Without the switch: a SQLite file per worker.
+_PG_SERVER_URL = os.environ.get("GUF_TEST_DATABASE_URL", "").strip()
+_PG_DB_NAME = None
+
+
+def _pg_admin(sql):
+    """Run one statement on the server's own database (no transaction:
+    CREATE and DROP DATABASE cannot run inside one)."""
+    import psycopg2
+    conn = psycopg2.connect(_PG_SERVER_URL)
+    try:
+        conn.autocommit = True
+        with conn.cursor() as cur:
+            cur.execute(sql)
+    finally:
+        conn.close()
+
+
+def _pg_database_url():
+    global _PG_DB_NAME
+    import re
+    from urllib.parse import urlsplit, urlunsplit
+    _PG_DB_NAME = re.sub(r"\W", "_", f"guf_test_{_WORKER}_{os.getpid()}").lower()
+    _pg_admin(f'DROP DATABASE IF EXISTS "{_PG_DB_NAME}"')
+    _pg_admin(f'CREATE DATABASE "{_PG_DB_NAME}"')
+    parts = urlsplit(_PG_SERVER_URL.replace("postgres://", "postgresql://", 1))
+    return urlunsplit(parts._replace(path=f"/{_PG_DB_NAME}"))
+
+
+def _drop_pg_database():
+    if _PG_DB_NAME:
+        _pg_admin(f'DROP DATABASE IF EXISTS "{_PG_DB_NAME}" WITH (FORCE)')
+
 # Stel testomgeving in vóór de import van de app — DATABASE_URL wijst al
 # hier naar het sqlite-testbestand (leeg zou terugvallen op de MySQL-branch
 # in config._build_db_url()).
 os.environ.setdefault("SECRET_KEY", "test-secret-do-not-use-in-prod")
-os.environ["DATABASE_URL"] = f"sqlite:///{_TEST_DB_PATH}"
+os.environ["GUF_ENV"] = "test"   # not production, also on PostgreSQL (app/__init__.py)
+os.environ["DATABASE_URL"] = _pg_database_url() if _PG_SERVER_URL else f"sqlite:///{_TEST_DB_PATH}"
 os.environ.setdefault("RESEND_API_KEY", "fake")
 os.environ.setdefault("ANTHROPIC_API_KEY", "fake")
 os.environ.setdefault("GOOGLE_CLIENT_ID", "fake-client-id")
@@ -223,10 +261,12 @@ def app():
         from app import db as _db
         _db.session.remove()
         _db.drop_all()
+        _db.engine.dispose()   # no open connection left: PostgreSQL drops the database below
 
-    # Opruimen: het sqlite-bestand weggooien na afloop van de testsessie.
+    # Opruimen: het sqlite-bestand (of de PostgreSQL-database) weggooien na afloop van de testsessie.
     if os.path.exists(_TEST_DB_PATH):
         os.remove(_TEST_DB_PATH)
+    _drop_pg_database()
 
 
 def create_app_for_tests(test_config_cls):
@@ -344,3 +384,53 @@ def remove_events_of(user_ids):
         issues.purge(issue, commit=False)
     events._remove(left)
     db.session.commit()
+
+
+def remove_users(made):
+    """Remove these test users and everything they made, with the app's own
+    delete functions (issues.purge, the forum's _delete_thread), in the order
+    the foreign keys need: PostgreSQL enforces them (GUF_TEST_DATABASE_URL),
+    and SQLite reuses ids, so nothing may be left for a later user."""
+    from app import db, issues
+    from app.models import Issue, IssueFollow, Post, Thread, User
+    made = list(made)
+    if not made:
+        return
+    from app import quality
+    from app.routes.forum import _delete_thread
+    db.session.rollback()
+    # The issues of these users go with the app's own full delete
+    # (issues.purge: proposals, posts, notifications, read stamps, reports),
+    # in the order PostgreSQL's foreign keys need.
+    from app.models import Event
+    event_ids = {e for (e,) in db.session.query(Event.id).filter(Event.created_by_id.in_(made))}
+    for issue in Issue.query.filter(Issue.created_by_id.in_(made)).all():
+        event_ids.add(issue.event_id)
+        issues.purge(issue, commit=False)
+    db.session.commit()
+    for tid in [t.id for t in Thread.query.join(Post).filter(Post.user_id.in_(made)).distinct()]:
+        _delete_thread(db.session.get(Thread, tid))
+    IssueFollow.query.filter(IssueFollow.user_id.in_(made)).delete(synchronize_session=False)
+    from app import events as _events
+    _events.delete_empty([e for e in event_ids if e])
+    db.session.commit()
+    # An event of these users that still has issues of someone else: delete it
+    # fully (events step 1m), or a later user with the same id inherits it.
+    from app import issues as _issues
+    left = [e for (e,) in db.session.query(Event.id).filter(Event.created_by_id.in_(made))]
+    for issue in Issue.query.filter(Issue.event_id.in_(left)).all() if left else []:
+        _issues.purge(issue, commit=False)
+    _events._remove(left)
+    db.session.commit()
+    from app import issue_proposals as _ip
+    for uid in made:
+        _events.delete_requests_for(uid)   # events step 1g: requests to organise events
+    from app.models import ModerationAction
+    ModerationAction.query.filter(ModerationAction.target_type == 'user', ModerationAction.target_id.in_(made)) \
+        .delete(synchronize_session=False)
+    for uid in made:
+        quality.detach_user(uid)
+        _ip.delete_reads(user_id=uid)     # what they read of other proposals
+        db.session.delete(db.session.get(User, uid))
+    db.session.commit()
+    db.session.expunge_all()  # SQLite hergebruikt id's; geen achtergebleven objecten

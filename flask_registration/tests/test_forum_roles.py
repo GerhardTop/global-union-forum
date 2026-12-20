@@ -171,12 +171,14 @@ class TestMigrationBackfill:
         # Via de volledige _migrate_columns() (zoals bij het opstarten), zodat
         # ook de volgorde ten opzichte van de andere migraties getest wordt:
         # een ORM-query op User vóór _migrate_roles zou hier crashen.
+        # Bound booleans and RETURNING: the same on SQLite and PostgreSQL.
         uids = [
             db.session.execute(text(
                 "INSERT INTO users (username, email, password_hash, is_admin, is_moderator, verified) "
-                f"VALUES ('mig_{n}', 'mig_{n}@example.com', 'x', 0, {mod}, 1)"
-            )).lastrowid
-            for n, mod in (('mod', 1), ('gewoon', 0))
+                "VALUES (:name, :email, 'x', :admin, :mod, :verified) RETURNING id"
+            ), {'name': f'mig_{n}', 'email': f'mig_{n}@example.com', 'admin': False, 'mod': mod,
+                'verified': True}).scalar_one()
+            for n, mod in (('mod', True), ('gewoon', False))
         ]
         db.session.commit()
         db.session.close()

@@ -38,23 +38,13 @@ def make_user(db):
         return u
 
     yield _make
-    from app import quality
-    for tid in [t.id for t in Thread.query.join(Post).filter(Post.user_id.in_(made)).distinct()]:
-        thread = db.session.get(Thread, tid)
-        ids = [p.id for p in Post.query.filter_by(thread_id=tid)]
-        quality.delete_for_posts(ids)
-        for p in Post.query.filter_by(thread_id=tid):
-            db.session.delete(p)
-        db.session.flush()
-        db.session.delete(thread)  # het voorstel gaat mee (cascade)
+    # The old proposals go with their threads (_delete_thread, through remove_users).
+    from tests.conftest import remove_users
+    remove_users(made)
     for key in list(proposals._SETTING_KEYS.values()):
         row = db.session.get(AppSetting, key)
         if row is not None:
             db.session.delete(row)
-    db.session.commit()
-    for uid in made:
-        quality.detach_user(uid)
-        db.session.delete(db.session.get(User, uid))
     db.session.commit()
 
 

@@ -93,20 +93,21 @@ def forum_users(db):
         users.append(u)
     db.session.commit()
     yield users
+    from app import quality
     for u in users:
         for p in Post.query.filter_by(user_id=u.id):
             p.user_id = None
+        quality.detach_user(u.id)   # notifications and the rest, before the account goes
         db.session.delete(u)
     db.session.commit()
 
 
 def _delete_thread(db, t):
-    # Via de ORM (niet bulk), zodat de sessie geen verouderde objecten houdt
-    # waarvan SQLite de ids daarna hergebruikt.
-    for p in Post.query.filter_by(thread_id=t.id):
-        db.session.delete(p)
-    db.session.delete(t)
-    db.session.commit()
+    # The app's own delete (notifications, awards, likes, posts, thread):
+    # PostgreSQL enforces the foreign keys.
+    from app.routes.forum import _delete_thread as delete_thread
+    delete_thread(t)
+    db.session.expire_all()   # the session reloads what is left
 
 
 @pytest.fixture

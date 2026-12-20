@@ -6,7 +6,7 @@ Dit document legt in gewone taal uit hoe het platform Global Union Forum (global
 
 - **Taal en framework.** Het platform is een webapplicatie in Python 3.11 met het framework Flask. De pagina's worden op de server gemaakt met Jinja-sjablonen, met eigen CSS en een klein beetje eigen JavaScript.
 - **Opbouw in onderdelen.** De code is verdeeld in Flask-blueprints, elk voor één deel van de site: de algemene pagina's, inloggen en registreren, het forum, de vraagstukken en voorstellen, events, het profiel en de meldingen, moderatie en beheer, en een beschermd intern deel voor de periodieke taak.
-- **Database.** De gegevens staan in een PostgreSQL-database. De code praat met de database via SQLAlchemy; in de tests is dat een SQLite-database.
+- **Database.** De gegevens staan in een PostgreSQL-database. De code praat met de database via SQLAlchemy; de tests draaien op SQLite en op PostgreSQL.
 - **Webserver.** In productie draait de app onder gunicorn met gthread-workers: een paar processen met elk meerdere threads, zodat bezoekers niet op elkaar wachten terwijl een verzoek op de database wacht.
 - **Schakelaars.** Nieuwe onderdelen staan achter een schakelaar in de configuratie (een omgevingsvariabele), bijvoorbeeld voor events, de achtergrondcijfers en de uitlegvideo. Zo kan een onderdeel eerst gebouwd en getest worden en pas later aan.
 - **Lettertype.** De letter Inter staat op de eigen server, niet bij Google Fonts. Zo gaat het IP-adres van een bezoeker niet naar Google.
@@ -29,7 +29,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 ## 3. Ontwikkelen en uitrollen
 
 - **Eén weg naar de hoofdlijn.** Wijzigingen gaan alleen naar GitHub via één script. Dat script draait eerst de volledige testsuite op precies de code die wordt gepusht, en pusht alleen als alle tests slagen en de code tijdens het testen niet veranderde.
-- **Tests op GitHub.** Dezelfde volledige suite draait ook op GitHub: bij elke push naar main, bij elk pull request, elke maandag en met de hand.
+- **Tests op GitHub.** Dezelfde volledige suite draait ook op GitHub, op SQLite en op PostgreSQL: bij elke push naar main, bij elk pull request, elke maandag en met de hand.
 - **Uitrollen.** Render zet een nieuwe versie van main pas live als de checks op GitHub voor die versie groen zijn.
 - **Vaste versies.** Elk Python-pakket, ook de pakketten die andere pakketten nodig hebben, ligt vast met versie en hash (gemaakt met pip-tools). Een pakket dat niet precies overeenkomt, wordt niet geïnstalleerd. De Python-versie ligt vast in het bestand `.python-version`; de Mac van de ontwikkelaar, GitHub en Render gebruiken dezelfde versie. Ook de browser-testtool Playwright ligt vast.
 - **Instellingen van Render.** De service op Render is met de hand ingesteld. Het bestand `render.yaml` in de repository leest Render niet; het staat er alleen als naslag voor de build- en startopdracht.
@@ -45,6 +45,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 - **Omvang.** Ongeveer 2.300 tests (20 december 2026).
 - **Willekeurige volgorde.** De tests draaien elke keer in een andere volgorde, zodat geen test stilletjes afhangt van wat een andere test achterliet. Bij een fout staat in de uitvoer hoe je precies die volgorde herhaalt.
 - **Parallel.** De tests draaien tegelijk op alle processorkernen, elk proces met een eigen database en een eigen testserver.
+- **Twee databases.** Op GitHub draait de volledige suite twee keer: op SQLite en op PostgreSQL 18, de database van productie. Beide moeten slagen voordat een nieuwe versie live gaat.
 - **Browsertests.** Een deel van de tests draait in een echte browser (Chromium, via Playwright): onder meer pagina's op een smal scherm van 320 pixels, het live gesprek, het wisselen tussen vertaling en origineel en het bewaren van concepttekst. Op GitHub mogen die tests niet worden overgeslagen.
 - **Geen netwerk.** Geen test mag het internet gebruiken. Een test die dat toch probeert, faalt. E-mail, de AI en andere diensten worden in de test zelf nagebootst.
 - **Vaste aantallen databasevragen.** Voor drukke pagina's ligt vast hoeveel databasevragen ze mogen doen, zodat een pagina niet ongemerkt trager wordt naarmate er meer inhoud is.

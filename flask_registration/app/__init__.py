@@ -871,7 +871,10 @@ def create_app():
     # logging-niveau), anders redirect Talisman testrequests naar https en
     # kan de Flask-testclient (die gewoon http gebruikt) de app niet bereiken.
     _db_url = os.environ.get("DATABASE_URL", "")
-    _production = bool(_db_url) and not _db_url.startswith("sqlite")
+    # GUF_ENV=test (tests/conftest.py): the tests against PostgreSQL are not
+    # production either.
+    _production = (os.environ.get("GUF_ENV") != "test"
+                   and bool(_db_url) and not _db_url.startswith("sqlite"))
     logging.basicConfig(level=logging.WARNING if _production else logging.DEBUG)
     app = Flask(__name__)
     app.session_interface = _SessionInterface()
