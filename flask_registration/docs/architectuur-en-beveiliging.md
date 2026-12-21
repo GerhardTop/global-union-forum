@@ -31,7 +31,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 
 - **Eén weg naar de hoofdlijn.** Wijzigingen gaan alleen naar GitHub via één script. Dat script draait eerst de volledige testsuite op precies de code die wordt gepusht, en pusht alleen als alle tests slagen en de code tijdens het testen niet veranderde.
 - **Tests op GitHub.** Dezelfde volledige suite draait ook op GitHub, op SQLite en op PostgreSQL: bij elke push naar main, bij elk pull request, elke maandag en met de hand.
-- **Uitrollen.** Render zet een nieuwe versie van main pas live als de checks op GitHub voor die versie groen zijn.
+- **Uitrollen.** Render zet een nieuwe versie van main pas live als de checks op GitHub voor die versie groen zijn. Vóór het live zetten werkt een apart commando de databases bij (tabellen en kolommen, per merk, veilig als het twee keer tegelijk draait); lukt dat niet, dan gaat de nieuwe versie niet live. Render controleert bij elke uitrol of de nieuwe versie antwoordt voordat hij live gaat.
 - **Vaste versies.** Elk Python-pakket, ook de pakketten die andere pakketten nodig hebben, ligt vast met versie en hash (gemaakt met pip-tools). Een pakket dat niet precies overeenkomt, wordt niet geïnstalleerd. De Python-versie ligt vast in het bestand `.python-version`; de Mac van de ontwikkelaar, GitHub en Render gebruiken dezelfde versie. Ook de browser-testtool Playwright ligt vast.
 - **Instellingen van Render.** De service op Render is met de hand ingesteld. Het bestand `render.yaml` in de repository leest Render niet; het staat er alleen als naslag voor de build- en startopdracht.
 

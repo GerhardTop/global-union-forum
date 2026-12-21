@@ -67,6 +67,32 @@ _CLEANUP_PROBABILITY = 1 / 500
 _SUPPORTED_DIALECTS = ("postgresql", "sqlite")
 
 
+def make_table():
+    """The table of the counters (in a MetaData of its own)."""
+    return sa.Table(
+        _TABLE_NAME,
+        sa.MetaData(),
+        sa.Column("limiter_key", sa.String(255), primary_key=True),
+        sa.Column("counter", sa.Integer, nullable=False),
+        # Index op expires_at (niet alleen de PK op limiter_key) zodat de
+        # opruim-DELETE een indexscan gebruikt i.p.v. de hele tabel te doorlopen.
+        sa.Column("expires_at", sa.Float, nullable=False, index=True),
+    )
+
+
+def create_table(engine):
+    """Make the table of the counters in this database, when it is missing
+    (also `flask migreren`). if_not_exists=True i.p.v. checkfirst: dat
+    laatste doet inspecteren-dan-aanmaken als twee losse stappen, wat bij een
+    gelijktijdige opstart van meerdere workers/instances kan racen ("tabel
+    bestaat al"-fout). IF NOT EXISTS is atomair op de DB."""
+    table = make_table()
+    with engine.begin() as conn:
+        conn.execute(sa.schema.CreateTable(table, if_not_exists=True))
+        for index in table.indexes:
+            conn.execute(sa.schema.CreateIndex(index, if_not_exists=True))
+
+
 class SQLStorage(Storage):
     """
     Fixed-window rate-limit-teller in een SQL-tabel i.p.v. in-memory.
@@ -115,30 +141,12 @@ class SQLStorage(Storage):
                 f"SQLStorage ondersteunt dialect {self._engines[None].dialect.name!r} niet "
                 f"(alleen {', '.join(_SUPPORTED_DIALECTS)})"
             )
-        metadata = sa.MetaData()
-        self._table = sa.Table(
-            _TABLE_NAME,
-            metadata,
-            sa.Column("limiter_key", sa.String(255), primary_key=True),
-            sa.Column("counter", sa.Integer, nullable=False),
-            # Index op expires_at (niet alleen de PK op limiter_key) zodat de
-            # opruim-DELETE hieronder een indexscan gebruikt i.p.v. de hele
-            # tabel te doorlopen.
-            sa.Column("expires_at", sa.Float, nullable=False, index=True),
-        )
+        self._table = make_table()
         self._create_table(self._engines[None])
 
     def _create_table(self, engine):
         try:
-            with engine.begin() as conn:
-                # if_not_exists=True i.p.v. checkfirst: dat laatste doet
-                # inspecteren-dan-aanmaken als twee losse stappen, wat bij een
-                # gelijktijdige opstart van meerdere workers/instances kan
-                # racen ("tabel bestaat al"-fout). IF NOT EXISTS is atomair
-                # op de DB.
-                conn.execute(sa.schema.CreateTable(self._table, if_not_exists=True))
-                for index in self._table.indexes:
-                    conn.execute(sa.schema.CreateIndex(index, if_not_exists=True))
+            create_table(engine)
         except sa.exc.SQLAlchemyError as exc:
             # Zelfde fail-open-afweging als in incr()/get() hieronder, maar
             # dan voor het allereerste moment: als de DB al onbereikbaar is

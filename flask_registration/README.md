@@ -132,6 +132,7 @@ Vereiste environment variabelen in Render dashboard:
 | `ERROR_MAIL_TO` | Adres voor de foutmail (een fout op de site of in een achtergrondtaak, hoogstens één mail per soort fout per kwartier). Leeg: geen mail, alleen een logregel |
 | `AI_MONTHLY_TOKEN_LIMIT` | Optioneel: maandlimiet in tokens voor de AI (pagina `/admin/ai-gebruik`). Daarboven wachten de achtergrondcijfers en het gebied; vertalen, kwaliteitsoordeel en de toets aan de gedragsregels gaan door. Leeg: geen limiet |
 | `HOST_CHECK` | Optioneel, standaard aan. `0` zet de controle van domeinen uit (noodrem, zie Domeinen hieronder) |
+| `MIGRATE_AT_START` | Optioneel, standaard aan: de start werkt de database bij. `0`: de start controleert alleen of het schema klopt (een merk waarbij het niet klopt geeft 503; bij Global Union Forum stopt de start); het bijwerken doet dan `flask --app run migreren --alle` vóór de uitrol (zie Migraties hieronder) |
 | `MULTITENANT` | Optioneel, standaard uit. `1` laat één installatie meer merken bedienen (docs/multitenant-plan.md); uit is het merk altijd Global Union Forum |
 
 ### Periodieke taak: voorstellen en dagelijkse samenvatting
@@ -173,6 +174,12 @@ Het commando voegt alleen toe wat ontbreekt en mag opnieuw draaien. Paginaweerga
 ### Domeinen
 
 De app kent zijn eigen domeinen (`app/tenants.py`): het hoofddomein `globalunionforum.org`, en `www.globalunionforum.org`, het adres op onrender.com en `RENDER_EXTERNAL_HOSTNAME`, die doorsturen naar het hoofddomein (308, met pad en query; `/health` en `/intern/tik` werken daar zonder doorsturen). Een onbekend domein krijgt een kale 404; `/health` antwoordt op elk domein (op een onbekend domein alleen dat de app draait, zonder database). Lokaal werken ook `localhost` en `127.0.0.1`. Links in mails gebruiken in productie altijd het hoofddomein. `HOST_CHECK=0` in Render zet de controle en het doorsturen uit, bijvoorbeeld als een nieuw domein nog niet in de lijst staat; de links in mails blijven dan op het hoofddomein.
+
+### Migraties
+
+`flask --app run migreren --alle` werkt de database van elk merk bij (tabellen, kolommen, het overzetten van oude gegevens, de demo-inhoud bij merken die die hebben, de tabel van de rate limit); `--tenant <slug>` doet één merk. Het commando mag vaker en tegelijk draaien (op PostgreSQL wacht het op een slot per merk) en eindigt met een foutcode als een merk mislukt.
+
+In Render staat het als Pre-Deploy Command, zodat elke uitrol eerst migreert en bij een fout niet live gaat. Volgorde bij het invoeren: eerst het Pre-Deploy Command `flask --app run migreren --alle` zetten, één uitrol laten slagen, en pas daarna `MIGRATE_AT_START=0`. Zolang `MIGRATE_AT_START` aan staat (standaard), migreert ook de start zelf, zoals vroeger.
 
 ### Meer merken (multi-tenant)
 

@@ -322,7 +322,6 @@ def _use_two_brands():
 @pytest.fixture(scope="session")
 def test2_database(app):
     """The database of test2, with every table, once per worker."""
-    import app as app_module
     from app import db as _db, tenants
     pg_name = None
     if _PG_SERVER_URL:
@@ -339,9 +338,9 @@ def test2_database(app):
     _use_two_brands()
     app.config["MULTITENANT"] = True
     try:
+        from app import migrations
         with tenants.activate("test2"):
-            app_module._prepare_database()
-            _db.session.commit()
+            migrations.migrate_current()     # as `flask migreren --tenant test2`
     finally:
         app.config["MULTITENANT"] = False
         tenants.set_source(None)
@@ -362,6 +361,7 @@ def two_brands(app, test2_database, monkeypatch):
     monkeypatch.setitem(app.config, "MULTITENANT", True)
     yield _test2_brand()
     _use_two_brands()      # a test may have changed the register
+    tenants._broken.clear()
     for brand in ("gu", "test2"):
         with tenants.activate(brand):
             _db.session.rollback()

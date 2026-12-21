@@ -858,21 +858,11 @@ def _prepare_database():
 
 
 def _prepare_brands(app):
-    """The database of every brand, one after the other. A failure of gu
-    stops the start as before; a failure of another brand is logged and
-    mailed, and only that brand answers 503 (tenants.mark_broken)."""
-    for brand in tenants.started(app):
-        with tenants.activate(brand.slug):
-            try:
-                _prepare_database()
-            except Exception as exc:
-                if brand.slug == tenants.DEFAULT:
-                    raise
-                try:
-                    db.session.rollback()
-                except Exception:  # noqa: BLE001  the database itself may be the problem
-                    pass
-                tenants.mark_broken(brand.slug, exc)
+    """The start: migrate the database of every brand, or with
+    MIGRATE_AT_START off only check its schema (app/migrations.py). A failure
+    of gu stops the start; another brand gets a 503 (tenants.mark_broken)."""
+    from app import migrations
+    migrations.start(app)
 
 
 def create_app():

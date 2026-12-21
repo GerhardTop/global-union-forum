@@ -15,6 +15,7 @@ Beheer-commando's voor de flask CLI.
     flask --app run rechten intrekken <e-mail> # rights: back to member (never the last admin)
     flask --app run rechten logboek            # the last changes of rights
     flask --app run tenants list               # the brands (no passwords or addresses)
+    flask --app run migreren --alle            # migrate every brand (before a deploy)
 
 Every command works as one brand: add --tenant <slug> after the command
 (default gu). reset-content and reset-for-test require it, and ask to type
@@ -58,9 +59,23 @@ def register_cli(app):
     app.cli.add_command(rights_group)
     app.cli.add_command(fill_monthly_metrics)
     app.cli.add_command(tenants_group)
+    app.cli.add_command(migrate_command)
     # Every command works as one brand (--tenant, default gu; the deleting
     # commands require it): app/tenants.py.
     tenants.add_tenant_option(app.cli)
+
+
+@click.command('migreren')
+@click.option('--alle', 'all_brands', is_flag=True, help='Every brand in the register (else the one of --tenant).')
+def migrate_command(all_brands):
+    """Migrate the database of a brand (or of all): tables, columns,
+    backfills, demo content where the brand has it, the rate limit table.
+    Exits with a code other than 0 when a brand fails."""
+    from app import migrations
+    slugs = [t.slug for t in tenants.all_tenants()] if all_brands else [tenants.slug()]
+    failed = migrations.run(slugs, echo=click.echo)
+    if failed:
+        raise click.ClickException(f'Migrating failed for: {", ".join(failed)}')
 
 
 @click.group('tenants')

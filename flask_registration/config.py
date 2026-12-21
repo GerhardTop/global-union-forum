@@ -162,6 +162,10 @@ class Config:
     # (emergency brake: no 404 for an unknown domain and no redirect).
     MULTITENANT = os.environ.get("MULTITENANT", "") == "1"
     HOST_CHECK = os.environ.get("HOST_CHECK", "1").strip() != "0"
+    # Multi-tenant step 2: the start migrates the database of every brand
+    # (default). "0": the start only checks the schema; `flask --app run
+    # migreren --alle` migrates, before the deploy (app/migrations.py).
+    MIGRATE_AT_START = os.environ.get("MIGRATE_AT_START", "1").strip() != "0"
 
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
