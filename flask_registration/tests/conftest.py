@@ -311,8 +311,10 @@ def _test2_brand():
     return tenants.Tenant(slug="test2", primary_domain="test2.example",
                           other_domains=("www.test2.example",),
                           database_env="TEST2_DATABASE_URL", secret_env="TEST2_SECRET_KEY",
-                          settings=MappingProxyType({"EVENTS": True, "SITE_NAME": "Test Two",
-                                                     "SITE_SHORT_NAME": "Test Two"}))
+                          settings=MappingProxyType({
+                              "EVENTS": True, "SITE_NAME": "Test Two", "SITE_SHORT_NAME": "Test Two",
+                              "COLORS": {"primary": "#2f6f4f", "accent": "#c0582a", "accent2": "#6b4c9a"},
+                              "STYLE_ELEMENT": {"shape": "dots", "colors": ("#2f6f4f", "#c0582a", "#6b4c9a")}}))
 
 
 def _use_two_brands():

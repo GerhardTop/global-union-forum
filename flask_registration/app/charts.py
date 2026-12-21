@@ -21,8 +21,19 @@ from babel.numbers import format_compact_decimal, format_decimal, format_percent
 
 SMALL, LARGE = 'kolom', 'groot'
 
+# The first series has the accent of the brand (tenants.tokens: '#1b74b8' for gu).
 COLORS = ('#1b74b8', '#e09400', '#108a4e', '#7048c8', '#0f8b8d', '#b4541a', '#c2378a', '#5b6b7d')
 AVERAGE_COLOR = '#6c7683'
+
+
+def series_colors():
+    """The colours of the series: the first is the accent of the current brand."""
+    from app import tenants
+    try:
+        first = tenants.tokens()['--gu-accent-ink']
+    except tenants.NoTenant:
+        first = COLORS[0]
+    return (first,) + COLORS[1:]
 GRID_COLOR = '#e4e9ef'
 ZERO_COLOR = '#a7b1bd'
 
@@ -337,7 +348,8 @@ def layout(data, keys, average_key=None, size=LARGE, locale='nl', period=None, h
             align = 'middle'
         view.x_labels.append(XLabel(x=x_of(year), label=str(year), align=align))
 
-    colors = {k: COLORS[i % len(COLORS)] for i, k in enumerate(keys)}
+    palette = series_colors()
+    colors = {k: palette[i % len(palette)] for i, k in enumerate(keys)}
     if average_key:
         colors[average_key] = AVERAGE_COLOR
 

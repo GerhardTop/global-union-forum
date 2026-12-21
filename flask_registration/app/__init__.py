@@ -882,6 +882,7 @@ def create_app():
     # other brand on gu's names (app/tenants.py).
     tenants.check_databases(app)
     tenants.check_secrets(app)
+    tenants.check_palettes(app)
     # Links in mails on the primary domain of the brand (app/tenants.py,
     # external_url): in production; elsewhere they follow the request.
     app.config["TENANT_URLS"] = _production
@@ -1115,6 +1116,7 @@ def create_app():
         return {'site_name': tenants.setting('SITE_NAME'), 'site_short': tenants.setting('SITE_SHORT_NAME'),
                 'brand_in_preparation': tenants.in_preparation(), 'brand_contact': tenants.setting('CONTACT_ADDRESS'),
                 'brand_privacy': tenants.setting('PRIVACY_ADDRESS'),
+                'brand_ink': tenants.tokens()['--gu-accent-ink'],
                 'brand_year': _date.today().year}
 
     @app.before_request

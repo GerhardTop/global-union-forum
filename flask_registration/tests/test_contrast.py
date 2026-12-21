@@ -79,3 +79,42 @@ def test_the_values_of_the_decision():
     assert _resolve('--gu-payoff', tokens).lower() == '#aaaaaa'
     assert _resolve('--gu-globe', tokens).lower() == '#3ab0f0'
     assert contrast(_resolve('--gu-globe', tokens), WHITE) < 4.5   # why it is never text
+
+
+# ── Multi-tenant step 3 (D): the same pairs for the palette of every brand ──
+
+def _brand_palettes():
+    """(name, tokens) per brand: gu with the tokens of the stylesheet, every
+    other brand with the tokens computed from its three colours."""
+    from app import tenants
+    from tests.conftest import _test2_brand
+    yield 'gu', _tokens()
+    for brand in (_test2_brand(),):
+        colours = dict(tenants.DEFAULT_COLORS, **brand.settings['COLORS'])
+        tokens = _tokens()
+        tokens.update(tenants.palette_tokens(colours))
+        yield brand.slug, tokens
+
+
+BRAND_PAIRS = [
+    (WHITE, '--gu-action', 4.5), (WHITE, '--gu-action-hover', 4.5),
+    ('--gu-link', WHITE, 4.5), ('--gu-link', GREY, 4.5), ('--gu-link-hover', WHITE, 4.5),
+    ('--gu-link', '--gu-bg-invite', 4.5), ('--gu-accent-ink', WHITE, 4.5),
+    ('--gu-accent-ink-strong', '--gu-bg-invite', 4.5), ('--gu-accent-ink-strong', '--gu-bg-tint-3', 4.5),
+    ('--gu-action', WHITE, 3),
+]
+
+
+@pytest.mark.parametrize('brand, tokens', list(_brand_palettes()), ids=lambda v: v if isinstance(v, str) else '')
+def test_the_pairs_for_every_brand(brand, tokens):
+    for foreground, background, minimum in BRAND_PAIRS:
+        fg = foreground if foreground.startswith('#') else _resolve(foreground, tokens)
+        bg = background if background.startswith('#') else _resolve(background, tokens)
+        assert contrast(fg, bg) >= minimum, (brand, foreground, background, round(contrast(fg, bg), 2))
+
+
+def test_the_standard_tokens_are_those_of_the_stylesheet():
+    """A mail and a chart (no stylesheet) use tenants.STANDARD_TOKENS: the same values as colors_and_type.css."""
+    from app import tenants
+    tokens = _tokens()
+    assert {name: _resolve(name, tokens).lower() for name in tenants.STANDARD_TOKENS} == dict(tenants.STANDARD_TOKENS)

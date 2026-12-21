@@ -62,6 +62,20 @@
   /* Events step 1j (K18): the light blue block "Take part in this event" and its border. */
   --gu-bg-invite:     #eaf2fb;
   --gu-border-invite: #c5dcf4;
+  /* Multi-tenant step 3 (D): the brand blues that kit.css and charts.css had fixed, as tokens; another brand
+     gets its own values from its colours (tenants.palette_tokens). */
+  --gu-bg-tint:        #f4faff;   /* the current row or item */
+  --gu-bg-tint-2:      #f7fbff;   /* a form to add something */
+  --gu-bg-tint-3:      #eef2fb;   /* a count pill in the management overview */
+  --gu-globe-soft:     rgba(58, 176, 240, 0.08);
+  --gu-globe-ring:     rgba(58, 176, 240, 0.15);
+  --gu-accent-ink:        #1b74b8;   /* accent as text, bars and buttons in mails (4.9 to 1 on white) */
+  --gu-accent-ink-strong: #1b5e9a;   /* text on the light blue blocks */
+  /* The lines before replies by depth: the continents for gu, the colours of another brand. */
+  --gu-depth-1: var(--gu-europe);
+  --gu-depth-2: var(--gu-oceania);
+  --gu-depth-3: var(--gu-asia);
+  --gu-depth-4: var(--gu-americas);
   /* Events step 1k: the warning block (gu-alert--warn) before an irreversible step. */
   --gu-bg-warn:        #fff7e6;
   --gu-border-warn:    #b45309;   /* border and triangle icon */
@@ -88,11 +102,11 @@
   --gu-link:         #005ea3;
   --gu-link-hover:   #004a80;
 
-  --gu-success:      var(--gu-oceania);
+  --gu-success:      #00a551;   /* the green of Oceania, as its own token (multi-tenant step 3) */
   /* Step 1r (C1): the text "Saved" next to a button (gu-saved), green with enough contrast. */
   --gu-fg-success:   #15803d;
   --gu-warning:      #f5a800;   /* losgekoppeld van --gu-africa: blijft amber, te fel als knalgeel voor waarschuwingen */
-  --gu-danger:       var(--gu-americas);
+  --gu-danger:       #ee1c25;   /* the red of the Americas, as its own token */
   --gu-quality:      #0F6B46;               /* kwaliteitsbijdrage (gevuld ruitje) */
   --gu-info:         var(--gu-globe);
 

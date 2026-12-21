@@ -687,20 +687,55 @@ def palette():
     return {key: colours.get(key, DEFAULT_COLORS[key]) for key in DEFAULT_COLORS}
 
 
+def _rgba(colour, alpha):
+    r, g, b = _rgb(colour)
+    return f'rgba({r}, {g}, {b}, {alpha})'
+
+
+# The values of the brand tokens in colors_and_type.css (gu): what a brand
+# with the standard colours has, also in a mail.
+STANDARD_TOKENS = MappingProxyType({
+    '--gu-action': '#0077cc', '--gu-action-hover': '#005ea3', '--gu-link': '#005ea3', '--gu-link-hover': '#004a80',
+    '--gu-bg-invite': '#eaf2fb', '--gu-border-invite': '#c5dcf4',
+    '--gu-bg-tint': '#f4faff', '--gu-bg-tint-2': '#f7fbff', '--gu-bg-tint-3': '#eef2fb',
+    '--gu-accent-ink': '#1b74b8', '--gu-accent-ink-strong': '#1b5e9a',
+    '--gu-globe': '#3ab0f0', '--gu-globe-deep': '#0077cc',
+})
+
+
 def palette_tokens(colours):
     """The tokens of colors_and_type.css that follow from three colours."""
     primary, accent, accent2 = colours['primary'], colours['accent'], colours['accent2']
+    darker = mix(primary, '#000000', 0.2)
     return {
         '--gu-action': primary,
-        '--gu-action-hover': mix(primary, '#000000', 0.2),
-        '--gu-link': mix(primary, '#000000', 0.2),
+        '--gu-action-hover': darker,
+        '--gu-link': darker,
         '--gu-link-hover': mix(primary, '#000000', 0.37),
         '--gu-bg-invite': mix(primary, WHITE, 0.91),
         '--gu-border-invite': mix(primary, WHITE, 0.77),
+        '--gu-bg-tint': mix(primary, WHITE, 0.96),
+        '--gu-bg-tint-2': mix(primary, WHITE, 0.97),
+        '--gu-bg-tint-3': mix(primary, WHITE, 0.92),
+        '--gu-accent-ink': primary,
+        '--gu-accent-ink-strong': darker,
         '--gu-globe': accent,
-        '--gu-info': accent,
         '--gu-globe-deep': accent2,
+        '--gu-info': accent,
+        '--gu-globe-soft': _rgba(accent, 0.08),
+        '--gu-globe-ring': _rgba(accent, 0.15),
+        '--gu-shadow-ring': f'0 0 0 4px {_rgba(accent, 0.2)}',
+        '--gu-depth-1': primary,
+        '--gu-depth-2': accent2,
+        '--gu-depth-3': accent,
+        '--gu-depth-4': mix(primary, '#000000', 0.4),
     }
+
+
+def tokens():
+    """The brand tokens of the current brand, for a mail or a chart (no CSS there)."""
+    colours = palette()
+    return dict(STANDARD_TOKENS) if colours == dict(DEFAULT_COLORS) else palette_tokens(colours)
 
 
 def theme_css():
