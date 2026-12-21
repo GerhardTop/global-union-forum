@@ -221,6 +221,17 @@ def _fresh_rate_limits_for_every_test(request):
             limiter.reset()
         except (AssertionError, OperationalError):
             pass   # a limiter without storage (RATELIMIT_ENABLED off): nothing to reset
+        # The counters of the other brands (test2) are in their own database: empty them too.
+        from sqlalchemy.exc import DBAPIError
+        storage = getattr(limiter, '_storage', None)
+        for slug, engine in list(getattr(storage, '_engines', {}).items()):
+            if slug is None:
+                continue
+            try:
+                with engine.begin() as conn:
+                    conn.execute(storage._table.delete())
+            except DBAPIError:
+                pass   # its database is gone (a test with a brand of its own)
     yield
 
 

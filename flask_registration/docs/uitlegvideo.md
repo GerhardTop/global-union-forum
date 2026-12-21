@@ -17,7 +17,7 @@ De bron om de video opnieuw te maken (animatie, stemmen, scripts) staat buiten d
 
 ## De bestanden per taal
 
-In `app/static/video/uitleg/`:
+In `app/static/brands/gu/video/uitleg/`:
 
 | Bestand | Wat |
 |---|---|
@@ -32,4 +32,4 @@ De taal is altijd die van de lezer (`i18n.current()`). Heeft een taal geen `<lan
 
 ## Een taal toevoegen
 
-Zet `<lang>.mp4`, `<lang>.vtt`, `<lang>.json` en (bij voorkeur) `poster_vraagstuk_<lang>.jpg` in `app/static/video/uitleg/`. Geen code: de kaart, de link en het venster verschijnen vanzelf in die taal. De teksten van de kaart en de link staan al in elke ingeschakelde taal in de catalogus.
+Zet `<lang>.mp4`, `<lang>.vtt`, `<lang>.json` en (bij voorkeur) `poster_vraagstuk_<lang>.jpg` in `app/static/brands/gu/video/uitleg/`. Geen code: de kaart, de link en het venster verschijnen vanzelf in die taal. De teksten van de kaart en de link staan al in elke ingeschakelde taal in de catalogus.

@@ -185,6 +185,8 @@ In Render staat het als Pre-Deploy Command, zodat elke uitrol eerst migreert en 
 
 Eén installatie kan meer merken bedienen, elk met eigen domeinen, een eigen database en een eigen geheim (`app/tenants.py`, docs/multitenant-plan.md). Zolang `MULTITENANT` uit staat, is het merk altijd Global Union Forum (`gu`), met `DATABASE_URL` en `SECRET_KEY`. Met `MULTITENANT=1` leest een ander merk zijn database en geheim uit de omgevingsvariabelen die het merk noemt; de app start niet als een merk geen geheim heeft of twee merken hetzelfde.
 
+Elk merk heeft zijn instellingen in het register (`app/tenants.py`), zijn eigen pagina's in `app/templates/brands/<slug>/` en zijn bestanden in `app/static/brands/<slug>/`; wat ontbreekt, komt uit de gedeelde, neutrale pagina's en uit `app/static/brands/default/`. Hoe je een merk toevoegt, staat in CLAUDE.md.
+
 Elk commando werkt op één merk: zet `--tenant <slug>` achter het commando (standaard `gu`), bijvoorbeeld `flask --app run maandcijfers-vullen --tenant gu`. `reset-content` en `reset-for-test` eisen `--tenant` en vragen vóór het verwijderen om de slug opnieuw te typen. `flask --app run tenants list` toont de merken, hun domeinen en of een database en een geheim zijn ingesteld (nooit hun waarden).
 
 ### Merken dat de site plat ligt

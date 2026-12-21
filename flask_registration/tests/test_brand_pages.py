@@ -139,3 +139,15 @@ def test_no_old_paths_left():
     assert not (ROOT / 'app' / 'static' / 'assets').exists()
     assert not (ROOT / 'app' / 'static' / 'downloads').exists()
     assert not (ROOT / 'app' / 'static' / 'site.webmanifest').exists()
+
+
+def test_explainer_video_per_brand(app, two_brands, monkeypatch):
+    """The explainer video is a file of gu: another brand has none, also with the switch on."""
+    from app import explainer
+    from tests.test_brand_pages import _with_settings
+    _with_settings(EXPLAINER_VIDEO=True)
+    monkeypatch.setitem(app.config, 'EXPLAINER_VIDEO', True)
+    with tenants.activate('gu'), app.test_request_context('/'):
+        assert explainer.for_language('nl')['video'].startswith('/static/brands/gu/video/uitleg/nl.mp4')
+    with tenants.activate('test2'), app.test_request_context('/', base_url=TEST2):
+        assert explainer.for_language('nl') is None

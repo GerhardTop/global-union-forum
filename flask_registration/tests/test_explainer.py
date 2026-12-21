@@ -21,7 +21,7 @@ from tests.test_forum_facts import proposal_thread  # noqa: F401  (fixture)
 from tests.test_forum_nested import _login, _req
 from tests.test_step_1t_d import people  # noqa: F401  (fixture)
 
-FOLDER = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'app', 'static', 'video', 'uitleg')
+FOLDER = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'app', 'static', 'brands', 'gu', 'video', 'uitleg')
 
 
 def _nl():
@@ -62,7 +62,7 @@ def test_the_card_on_the_home_page(app, switch):
     switch(True)
     page = _page(app.test_client(), '/')
     card = re.search(r'<a class="gu-hero__video" href="([^"]+)" data-explainer data-start="0"', page)
-    assert card and '/static/video/uitleg/nl.mp4' in card.group(1)
+    assert card and '/static/brands/gu/video/uitleg/nl.mp4' in card.group(1)
     # Right under the title, before the rows and the steps.
     assert page.index('</h1>') < page.index('gu-hero__video') < page.index('gu-hero__rows')
     assert 'Hoe werkt het?' in page and f'{_nl()["minutes"]} min' in page
@@ -123,7 +123,7 @@ def test_for_language(app, switch, without_english):
     with app.test_request_context('/'):
         ex = explainer.for_language('nl')
         assert ex['lang'] == 'nl' and ex['join_at'] == _nl()['join_at'] and ex['join_minutes'] == 1
-        assert ex['video'].startswith('/static/video/uitleg/nl.mp4?v=')
+        assert ex['video'].startswith('/static/brands/gu/video/uitleg/nl.mp4?v=')
         assert 'poster_vraagstuk_nl.jpg' in ex['poster_issue'] and 'poster_start.jpg' in ex['poster_start']
         assert explainer.for_language('en') is None
         assert explainer.for_language('../nl') is None
@@ -133,7 +133,7 @@ def test_for_language(app, switch, without_english):
 
 
 def test_the_video_answers_a_range_request(app):
-    resp = app.test_client().get('/static/video/uitleg/nl.mp4', headers={'Range': 'bytes=0-99'})
+    resp = app.test_client().get('/static/brands/gu/video/uitleg/nl.mp4', headers={'Range': 'bytes=0-99'})
     assert resp.status_code == 206
     assert len(resp.get_data()) == 100
     assert resp.headers['Content-Type'] == 'video/mp4'
@@ -158,9 +158,9 @@ def test_every_language_has_its_own_video(app, switch, lang):
     with open(os.path.join(FOLDER, f'{lang}.json'), encoding='utf-8') as f:
         data = json.load(f)
     page = _page(app.test_client(), '/', lang)
-    assert re.search(rf'class="gu-hero__video" href="/static/video/uitleg/{lang}\.mp4\?v=\d+"', page)
-    assert re.search(rf'data-src="/static/video/uitleg/{lang}\.mp4\?v=\d+"', page)
-    assert re.search(rf'<track kind="subtitles" src="/static/video/uitleg/{lang}\.vtt\?v=\d+" srclang="{lang}"', page)
+    assert re.search(rf'class="gu-hero__video" href="/static/brands/gu/video/uitleg/{lang}\.mp4\?v=\d+"', page)
+    assert re.search(rf'data-src="/static/brands/gu/video/uitleg/{lang}\.mp4\?v=\d+"', page)
+    assert re.search(rf'<track kind="subtitles" src="/static/brands/gu/video/uitleg/{lang}\.vtt\?v=\d+" srclang="{lang}"', page)
     import html
     text = html.unescape(page)
     assert all(p in text for p in data['transcript'])

@@ -72,7 +72,7 @@ O8. De indicatoren voor rapportage: vastleggen zodra bekend is bij welk fonds wo
 ## Volgorde
 1. Gedaan (21 december): inventaris en technisch plan, AI-gebruik bijhouden, maandcijfers en /admin/cijfers.
 2. Gedaan (21 december): stap 1 van de bouw, het fundament (vaste domeinen, het merk overal bekend, een eigen geheim en een eigen database per merk, threads en commando's per merk, de isolatietest). MULTITENANT staat uit; globalunionforum.org is niet veranderd.
-3. Stap 2: de migraties uit de start, naar een apart commando vóór het uitrollen.
-4. Stap 3: de merklaag (pagina's, bestanden, kleuren, teksten en vertalingen per merk; de GU-inhoud onder eigen namen; neutrale gedeelde teksten).
+3. Gedaan (22 december): stap 2, de migraties uit de start, naar een apart commando vóór het uitrollen (`flask --app run migreren --alle`; de schakelaar MIGRATE_AT_START).
+4. Gedaan (22 december): stap 3, de merklaag. De pagina's en bestanden van GU staan onder eigen namen (`brands/gu/`), andere merken krijgen neutrale pagina's met hun eigen naam; kleuren, stijlelement, afzender, adressen, Google, talen, FAQ-thema's en functies per merk; gedeelde teksten en prompts noemen het merk. De voorbeeldpagina's van Wikipolitics staan als ontwerp in `docs/design/wikipolitics/` (B13). Een neutraliteitstest bewaakt dat een ander merk niets van GU toont. MULTITENANT staat uit; globalunionforum.org is niet veranderd. Wat Gerhard voor Wikipolitics moet aanleveren, staat in docs/multitenant-plan.md (14).
 5. Stap 4, eerste mijlpaal: Wikipolitics live op wikipolitics.nl als tweede merk op dezelfde installatie, met eigen database, geheim, naam, logo, kleuren en teksten.
 6. Stap 5: de centrale database en de super-admin met merken en admins, huisstijl per merk met voorbeeld, pagina's en uploads per merk (B13), AI-kosten en overzicht per merk, en het aanbod voor derden. Daarna I1 en I2.

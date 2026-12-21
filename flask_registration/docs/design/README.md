@@ -78,3 +78,7 @@ In de repo heten deze tokens --gu-* (colors_and_type.css); ze komen grotendeels 
 ## Beoordelen (Beoordelen.dc.html), lay-out
 - Kruimelpad (Moderator / vraagstuk / Gemelde bijdrage), eyebrow "Melding beoordelen", H1 "Bijdrage in <vraagstuk>", context-pills.
 - Twee kolommen (1fr 420px). Links: card "De bijdrage in het gesprek" met vraagstuk-contextbalk, het bovenliggende bericht gedimd, de gemelde bijdrage uitgelicht (linkerrand in africa-kleur, lichte achtergrond), de reactie eronder gedimd; daaronder card "Meldingen bij deze bijdrage" met per melding de melder, diens cijfers en de reden. Rechts (aside): card "Beslissing" met drie knoppen (Niets doen / Verplaatsen naar achtergrond / Verbergen), een toelichtingsveld voor het logboek en uitleg; daaronder een tip-card.
+
+## Wikipolitics (bewaard ontwerp)
+
+`docs/design/wikipolitics/` bewaart de drie voorbeeldpagina's van Wikipolitics (ontwerp, overwegingen, voorbeeld van de home) als ontwerp (besluit B13); ze zijn geen pagina's van de site meer. Open ze los in een browser.

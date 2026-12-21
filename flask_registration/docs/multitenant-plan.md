@@ -76,7 +76,7 @@ De tellers staan in de database van het merk zelf (`SQLStorage` heeft een engine
 - **Per database** (gebouwd in stap 1). De migraties bij de start (inventaris 3.2) lopen in een lus over de merken (`_prepare_brands`): per merk `create_all`, dan `_migrate_columns`, dan de backfills, elk binnen `tenants.activate`. Alle stappen waren al idempotent; via de engines van het merk volgen ze het merk vanzelf. De centrale database krijgt later zijn eigen `create_all` met alleen de centrale tabellen.
 - **Een kapot merk blokkeert de rest niet.** Een fout bij één merk wordt gelogd, gemaild, en dat merk krijgt 503 tot de volgende start; de andere merken starten gewoon.
 - **Demo-inhoud** (`_seed_forum`, `seed_demo_awards`) draait alleen voor een merk met de instelling `DEMO_CONTENT`; GU heeft die, Wikipolitics niet.
-- **Stap 2** (besluit B13): de migraties uit de start halen en als apart commando vóór het uitrollen draaien (`flask migrate --all`), zodat de start niet trager wordt met elk merk.
+- **Stap 2** (besluit B13, gebouwd 22 december 2026): de migraties draaien als apart commando vóór het uitrollen, `flask --app run migreren --alle` (of `--tenant <slug>`), met een PostgreSQL advisory lock per merk; de schakelaar `MIGRATE_AT_START` (standaard aan) houdt ze tot de overstap ook bij de start. Staat hij op 0, dan controleert de start alleen het schema: klopt het niet, dan stopt de start (gu) of geeft het merk 503 (een ander merk), met een duidelijke regel in het log.
 
 ## 5. De centrale database
 
@@ -152,8 +152,8 @@ Elke stap is een of meer commits via `scripts/check_and_push.sh`, achter een sch
 |---|---|---|---|
 | 0 | AI-gebruik bijhouden (`ai_usage`, `/admin/ai-gebruik`, maandlimiet) | `AI_MONTHLY_TOKEN_LIMIT` | alleen de nieuwe beheerpagina (gedaan, 21 december 2026) |
 | 1 | Het fundament: vaste domeinen (1.1), het merk overal (instellingen, geheugen, foutmail), een eigen geheim per merk (1.3), een database per merk met migraties in een lus (1.2, 4), threads en commando's per merk (1.4, 3), de isolatietest (8) | `MULTITENANT` uit; `HOST_CHECK` | nee (gedaan, 21 december 2026; zie 13) |
-| 2 | Migraties uit de start, naar een apart commando vóór het uitrollen (4) | geen | nee |
-| 3 | De merklaag: templates onder eigen namen per merk, bestanden, kleuren, teksten en catalogi per merk, FAQ-thema's, `features`; de GU-inhoud naar `brands/gu/`; neutrale gedeelde teksten (`%(site)s`), prompts, afzender en Google per merk (6) | geen | nee (paginavergelijking gelijk) |
+| 2 | Migraties uit de start, naar een apart commando vóór het uitrollen (4) | `MIGRATE_AT_START` | nee (gedaan, 22 december 2026; zie 14) |
+| 3 | De merklaag: templates onder eigen namen per merk, bestanden, kleuren, teksten per merk, FAQ-thema's, `features`; de GU-inhoud naar `brands/gu/`; neutrale gedeelde teksten (`%(site)s`), prompts, afzender en Google per merk (6) | geen | nee (gedaan, 22 december 2026, paginavergelijking gelijk; zie 14) |
 | 4 | Wikipolitics live: eigen database, geheim en inhoud, eerst op een testdomein met `noindex`, dan isolatie- en neutraliteitstest groen, `MULTITENANT` aan, wikipolitics.nl live | `MULTITENANT` aan | nee |
 | 5 | De centrale database (5) met merken, domeinen, instellingen en huisstijl, `ai_usage` per merk; de superbeheerder (7); daarna merken van derden | `CENTRAL_DATABASE_URL`, `SUPER_ADMIN` | nee |
 
@@ -176,6 +176,7 @@ Bronnen: [Render](https://render.com/pricing), [Neon](https://neon.com/pricing),
 ## 11. Wat Gerhard zelf doet
 
 - **Render, nu al.** Het pad van de health check van de service is `/health` of leeg. Op een adres dat bij geen merk hoort, zegt `/health` sinds stap 1 alleen dat de app draait.
+- **Render, na stap 2.** Het Pre-Deploy Command `flask --app run migreren --alle` (de service begint in `flask_registration/`); na één geslaagde uitrol daarmee `MIGRATE_AT_START=0` (zie 14).
 - **Domeinen en DNS.** wikipolitics.nl in Cloudflare zetten (proxy aan), met dezelfde regel voor de kop `X-GU-Origin-Verify` als bij globalunionforum.org (vóór stap 4). Later opendemocracyplatform.org voor het platform en de superbeheerder (vóór stap 5).
 - **Render.** wikipolitics.nl als eigen domein bij de bestaande service toevoegen (stap 4). Zo nodig de instantie vergroten (stap 4). De nieuwe omgevingsvariabelen zetten: de database en het eigen geheim van Wikipolitics (de namen die het merk noemt, bijvoorbeeld `DATABASE_URL_WP` en `SECRET_KEY_WP`), `GOOGLE_CLIENT_ID_WP`, `GOOGLE_CLIENT_SECRET_WP` en daarna `MULTITENANT=1` (stap 4); `CENTRAL_DATABASE_URL` (stap 5).
 - **Neon.** Twee projecten maken in Frankfurt: dat van Wikipolitics (stap 4) en het centrale (stap 5), en hun verbindingsadres in Render zetten.
@@ -220,4 +221,51 @@ Stap 1 (het fundament) staat live, met `MULTITENANT` uit: globalunionforum.org i
 **Metingen** (lokaal, SQLite, de start na de eerste, drie keer, en een paar pagina's per merk): één merk start in 0,50 seconde met ten hoogste 105 MB geheugen; twee merken in 0,53 seconde met 107 MB. De eerste start op een lege database duurt 1,6 seconde (één merk) en 1,7 seconde (twee merken). Een merk kost dus vooral de migraties bij de start en de verbindingen van zijn pool, niet geheugen; stap 2 haalt de migraties uit de start.
 
 **Bewijs.** `tests/test_tenant_isolation.py` (en `test_tenant_context.py`, `test_tenant_secrets.py`, `test_tenant_database.py`, `test_tenant_commands.py`) draaien met `gu` en `test2`, elk met een eigen database, op SQLite en PostgreSQL. Een sabotagecontrole zette de sessie per merk, de engine per merk, het merk van een thread en de rate limit per merk één voor één uit: telkens werden tests rood, en na herstel weer groen.
+
+## 14. Stand na stap 2 en 3 (22 december 2026)
+
+Stap 2 en 3 staan live, met `MULTITENANT` uit: globalunionforum.org is niet zichtbaar veranderd (paginavergelijking na elk deel: 200 van 200 pagina's gelijk; de GU-bestanden staan op een nieuw pad, dat de vergelijking eerst in de opname naar het nieuwe pad zet).
+
+**Stap 2, de migraties.** `flask --app run migreren --alle` (of `--tenant <slug>`) doet per merk `create_all`, `_migrate_columns`, de backfills, de demo-inhoud bij een merk met `DEMO_CONTENT`, en maakt de tabel van de rate limit; de afsluitcode is 0 of niet 0. Een PostgreSQL advisory lock per merk (en een lock in het proces) maakt twee gelijktijdige runs veilig. De overstap bij Render, in deze volgorde:
+
+1. Het Pre-Deploy Command van de service: `flask --app run migreren --alle` (de service begint in `flask_registration/`).
+2. Eén uitrol die daarmee slaagt.
+3. Pas dan `MIGRATE_AT_START=0`: de start controleert dan alleen het schema.
+
+**Stap 3, de merklaag.** Waar alles van een merk staat:
+
+- **Instellingen**: `app/tenants.py`, het register (`_gu_settings` voor gu) en `SETTINGS`. Namen (`SITE_NAME`, `SITE_SHORT_NAME`), functies (`FEATURES`: manifest, founder, motion, think_tank), `STATUS` (`live` of `voorbereiding`: noindex en een robots.txt die alles weigert), kleuren (`COLORS`: hoofdkleur, accent, tweede accent), het stijlelement (`STYLE_ELEMENT`: pijlen, stippen, lijnen of niets, tot vijf kleuren), mail (`MAIL_FROM`, `MAIL_REPLY_TO`, `FEEDBACK_ADDRESS`, `CONTACT_ADDRESS`, `PRIVACY_ADDRESS`), de systeemauteur (`SYSTEM_NAME`, `SYSTEM_USERNAME`), Google (`GOOGLE_ENV`: de namen van de omgevingsvariabelen), `FAQ_THEMES` en de schakelaars van stap 1. Wat een merk niet zet, komt uit `BRAND_DEFAULTS` en `_brand_default`: een neutraal merk met zijn eigen naam en domein.
+- **Pagina's**: `app/templates/brands/<slug>/` (home, over ons, footer, privacy, en voor gu het manifest, de landenlijst, de initiatiefnemer en de motie). `tenants.page()` (in de templates `brand_page`) kiest de pagina van het merk, met de gedeelde pagina als terugval; de gedeelde home, over ons, footer en privacy zijn neutraal.
+- **Bestanden**: `app/static/brands/<slug>/` (logo's, favicons, de iconen van het webmanifest, de downloads, de uitlegvideo); `brand_asset()` geeft het bestand van het merk, anders dat in `app/static/brands/default/`. Het webmanifest is een route per merk.
+- **Kleuren**: de tokens van `colors_and_type.css` zijn die van gu; een merk met eigen kleuren krijgt een `<style>` met de tokens die de app uit drie kleuren berekent (`tenants.palette_tokens`). Een palet onder WCAG AA stopt de start; `tests/test_contrast.py` draait voor het palet van elk merk.
+
+**Afwijkingen van dit plan, en waarom.**
+
+- **De start slaat de controle over tijdens `migreren`.** Het commando laadt de app; met `MIGRATE_AT_START=0` zou de controle van het schema het commando zelf tegenhouden. De start herkent het commando aan de opdrachtregel.
+- **Naast de advisory lock een lock in het proces.** Twee runs in één proces (de tests) delen anders een SQLite-database zonder lock.
+- **Geen catalogus per merk** (6.2): niet nodig voor stap 3; de gedeelde teksten noemen het merk met `%(site)s` of `%(short)s`. Komt er een eigen woordenlijst voor Wikipolitics, dan alsnog.
+- **De `<style>` van een merk zonder nonce.** De CSP staat inline stijlen al toe (`style-src 'unsafe-inline'`), de nonce geldt alleen voor scripts; de CSP blijft voor alle merken gelijk.
+- **De foutmail** gaat centraal (de afzender van het eerste merk, `ERROR_MAIL_TO`) en noemt het merk in onderwerp en inhoud.
+- **De uitlegvideo** is een bestand van gu (`app/static/brands/gu/video/uitleg/`): een merk zonder eigen video heeft er geen, ook met `EXPLAINER_VIDEO` aan (open vraag 8).
+- **De uitnodigingsmail** noemt het platform alleen een denktank bij een merk met de functie `think_tank` (gu); andere merken krijgen een neutrale zin.
+- **Demo-inhoud en FAQ van gu blijven in de code** (`app/routes/forum.py`, `app/faq.py`), alleen voor gu (`DEMO_CONTENT`, `FAQ_THEMES`); `tests/test_brand_guard.py` staat ze toe met een maximum en een reden, en weigert elke nieuwe "Global Union" buiten `brands/gu/`.
+
+**Bewijs.** `tests/test_brand_neutrality.py` rendert voor test2 elke openbare pagina (als bezoeker en als lid) en elke soort mail in elke taal van test2, en roept elke prompt aan met een nepclient: geen "Global Union", "globalunionforum", "Freedom for all", "manifest", "Gerhard", bestanden van gu, continentkleuren of het blauw van GU, op een korte lijst met redenen na (het webmanifest van de browser, het Franse "infraction manifeste"). Een sabotagecontrole zette de paginakeuze, de kleuren en de afzender één voor één terug naar gu: telkens werden tests rood (7, 5 en 3), en na herstel weer groen.
+
+**Wat Gerhard voor Wikipolitics aanlevert** (vóór stap 4):
+
+| Wat | Vorm |
+|---|---|
+| Logo voor de kop op een lichte achtergrond | SVG, hoogte 60 px in de kop (`logo-navbar-transparent.svg`) |
+| Logo voor de footer en de donkere kop | SVG, wit of licht, hoogte 28 tot 60 px (`logo-navbar-dark.svg`) |
+| Symbool (inlogpagina's) | SVG, vierkant (`logo-symbol.svg`) |
+| Favicon | SVG en een PNG van 96 bij 96; daaruit maken we ook `favicon.ico`, de iOS-icoon (180 bij 180) en de app-iconen (192 en 512) |
+| Drie kleuren | hex: hoofdkleur (knoppen en links, wit erop minstens 4,5:1), accent en tweede accent (op wit minstens 3:1); de app berekent de tinten en weigert een palet onder WCAG AA |
+| Stijlelement | pijlen, stippen, lijnen of geen, met tot vijf kleuren |
+| Naam | de volledige naam en een korte naam |
+| Home | titel, een korte inleiding en eventueel een paar blokken tekst, in elke taal van het merk (of Nederlands en Engels, de rest vertalen we) |
+| Over ons | wie erachter zit, het doel, contact |
+| Privacyverklaring | wie de verwerkingsverantwoordelijke is (open vraag 2), het privacyadres, en waar de tekst afwijkt van die van GU |
+| Adressen | afzender (bijvoorbeeld `Wikipolitics <noreply@wikipolitics.nl>`), eventueel een antwoordadres, en de adressen voor feedback, contact en privacy |
+| Talen | welke van de vijf talen aan staan |
 

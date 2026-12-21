@@ -1,11 +1,13 @@
 """Step 1u: the explainer video (docs/uitlegvideo.md, docs/design/uitlegvideo.html).
 
-The files of one language sit in app/static/video/uitleg/: <lang>.mp4,
+The files of one language sit in the files of the brand,
+app/static/brands/<slug>/video/uitleg/: <lang>.mp4,
 <lang>.vtt, <lang>.json (duration, minutes, join_at, join_minutes,
 transcript) and, optionally, poster_vraagstuk_<lang>.jpg; poster_start.jpg and
 poster_thumb.jpg serve every language. A language is added by adding its
 files, without code. No database, no network: the JSON is read once per
-process per language (cached on path and mtime).
+process per language (cached on path and mtime). A brand without these
+files has no video.
 """
 import json
 import os
@@ -15,7 +17,11 @@ from flask import current_app
 from app import tenants
 from app import i18n
 
-FOLDER = os.path.join('video', 'uitleg')
+FOLDER = os.path.join('video', 'uitleg')   # under static/brands/<slug>/
+
+
+def _folder():
+    return os.path.join(tenants.BRAND_TEMPLATES, tenants.slug(), FOLDER)
 _cache = {}   # path -> (mtime, data)
 
 
@@ -24,7 +30,7 @@ def enabled(app=None):
 
 
 def _static(name):
-    return os.path.join(current_app.static_folder, FOLDER, name)
+    return os.path.join(current_app.static_folder, _folder(), name)
 
 
 def _url(name):
@@ -33,7 +39,7 @@ def _url(name):
         mtime = int(os.path.getmtime(_static(name)))
     except OSError:
         mtime = 0
-    return url_for('static', filename=f'{FOLDER}/{name}'.replace(os.sep, '/'), v=mtime)
+    return url_for('static', filename=f'{_folder()}/{name}'.replace(os.sep, '/'), v=mtime)
 
 
 def _read(path):

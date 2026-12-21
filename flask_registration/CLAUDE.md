@@ -22,7 +22,7 @@
 
 ## Uitlegvideo
 
-`docs/uitlegvideo.md` beschrijft de uitlegvideo (de videokaart onder de titel van de startpagina, de link bij de fasebalk van een vraagstuk, het venster; schakelaar EXPLAINER_VIDEO; een taal toevoegen door alleen bestanden in `app/static/video/uitleg/` te zetten) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/uitlegvideo.html`.
+`docs/uitlegvideo.md` beschrijft de uitlegvideo (de videokaart onder de titel van de startpagina, de link bij de fasebalk van een vraagstuk, het venster; schakelaar EXPLAINER_VIDEO; een taal toevoegen door alleen bestanden in `app/static/brands/<slug>/video/uitleg/` te zetten; de video van gu staat in `app/static/brands/gu/video/uitleg/`, een merk zonder eigen video heeft er geen) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/uitlegvideo.html`.
 
 ## Open Democracy Platform (multi-tenant)
 
@@ -35,6 +35,16 @@ Stap 1 (het fundament) is gebouwd: `app/tenants.py` is de enige plek die merken 
 - Geheugen van het proces met inhoud van een merk is per merk (`tenants.PerTenant`).
 - Code buiten een verzoek (een script, een test met twee merken) werkt binnen `tenants.activate(slug)`. Een commando krijgt `--tenant` vanzelf.
 - Tests met twee merken gebruiken de fixture `two_brands` (tests/conftest.py: het merk `test2` met een eigen database en geheim). tests/test_tenant_isolation.py bewaakt de scheiding en de regels hierboven.
+
+Stap 2 en 3 zijn gebouwd: de migraties draaien als eigen commando (`flask --app run migreren --alle`, of `--tenant <slug>`; `MIGRATE_AT_START=0` laat de start alleen het schema controleren), en de merklaag staat. Waar alles van een merk staat:
+
+- **Instellingen**: in het register in `app/tenants.py` (`_gu_settings` voor gu), met de sleutels in `tenants.SETTINGS`: naam en korte naam, `FEATURES` (functies van één merk, zoals het manifest), `STATUS` (`voorbereiding`: noindex en een robots.txt die alles weigert), `COLORS` (hoofdkleur, accent, tweede accent), `STYLE_ELEMENT`, de mailadressen, de systeemauteur, `GOOGLE_ENV`, `FAQ_THEMES`. Wat een merk niet zet, is neutraal (`BRAND_DEFAULTS`, met de naam en het domein van het merk). Lees ze met `tenants.setting(...)`.
+- **Pagina's**: `app/templates/brands/<slug>/<naam>` (home `index.html`, `about.html`, `_footer.html`, `privacy.html`, en pagina's van één merk). Render en include altijd via `tenants.page(naam)` (in templates `brand_page(naam)`); de gedeelde pagina is de neutrale terugval. Geen `if merk ==` in templates en geen Jinja-`ChoiceLoader`.
+- **Bestanden**: `app/static/brands/<slug>/` (logo's in `assets/`, favicons, de iconen van het webmanifest, downloads, de uitlegvideo), altijd via `brand_asset(naam)` (in Python `tenants.asset` of `tenants.asset_path`); zonder eigen bestand de neutrale in `app/static/brands/default/`.
+- **Teksten**: geen merknaam in gedeelde code, templates of msgids: gebruik `site_name` en `site_short` in templates, `%(site)s` of `%(short)s` in msgids en `{site}` in prompts (`tenants.named`). tests/test_brand_guard.py weigert elke nieuwe "Global Union" buiten `brands/gu/`; tests/test_brand_neutrality.py controleert pagina's, mails en prompts van test2.
+- **Kleuren**: alleen tokens (`colors_and_type.css`), nooit een vaste merkkleur in `kit.css`, `charts.css` of een mail (in een mail `brand_ink`); een merk met eigen kleuren krijgt de tokens van `tenants.palette_tokens`.
+
+Een merk toevoegen: (1) een `Tenant` in het register met slug, hoofddomein, andere domeinen, eigen `database_env` en `secret_env` (nooit `DATABASE_URL` of `SECRET_KEY`) en zijn instellingen, met `STATUS` `voorbereiding`; (2) zijn pagina's in `app/templates/brands/<slug>/` en bestanden in `app/static/brands/<slug>/` (of de neutrale houden); (3) zijn database, geheim en eventueel Google-client in de omgeving onder de namen die het merk noemt; (4) `flask --app run migreren --tenant <slug>`; (5) de neutraliteitstest draaien met het merk in plaats van test2 als controle; (6) pas live: `STATUS` `live` en `MULTITENANT` aan.
 
 ## Toegankelijkheid
 
