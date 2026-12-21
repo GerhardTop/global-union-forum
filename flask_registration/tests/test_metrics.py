@@ -87,7 +87,7 @@ def _world(made):
     carol = _user(made)                                      # only supports: an active participant
     _add(made, IssueProposalSupport(proposal_id=proposal.id, user_id=carol.id, created_at=AT))
     _add(made, PostLike(post_id=plain.id, user_id=anna.id, stance='eens', created_at=AT))
-    _add(made, Event(code=f'C{_uid()}', name='Avond', created_by_id=anna.id, created_at=AT))
+    _add(made, Event(code=f'C{_uid()[:7]}', name='Avond', created_by_id=anna.id, created_at=AT))
     _add(made, IssueFollowup(issue_id=issue.id, author_id=anna.id, body='In de krant', created_at=AT))
     _add(made, ParticipantProfile(user_id=ben.id, answered_at=AT))
     _add(made, PostReport(post_id=plain.id, reason='spam', created_at=AT))
