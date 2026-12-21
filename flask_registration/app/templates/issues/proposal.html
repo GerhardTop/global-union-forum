@@ -189,11 +189,14 @@
         {% endif %}
         <div class="gu-pv__statusrow">
           {% include 'issues/_ip_status.html' %}
-          <span>{{ _('by') }} {{ by_name }}</span>
-          {# The separator is bound to the item after it, so a line break never strands it. #}
-          <span class="gu-pv__metaitem"><span class="gu-pv__sep" aria-hidden="true">&middot;</span>
-          <span class="gu-pv__steun"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
-            {{- ngettext('%(num)d supporter', '%(num)d supporters', count) }}</span></span>
+          {#- The author and the support stay together on one line, so a line break never
+              leaves the separator at the start of a line; the separator only between the two. #}
+          <span class="gu-pv__metaitem">
+            {%- if by_name %}<span class="gu-pv__by" title="{{ _('by') }} {{ by_name }}">{{ _('by') }} {{ by_name }}</span>{% endif -%}
+            {%- if by_name and count is not none %}<span class="gu-pv__sep" aria-hidden="true">&middot;</span>{% endif -%}
+            {%- if count is not none %}<span class="gu-pv__steun"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+            {{- ngettext('%(num)d supporter', '%(num)d supporters', count) }}</span>{% endif -%}
+          </span>
           {% with next_url=request.path %}{% include 'issues/_ip_support.html' %}{% endwith %}
         </div>
 

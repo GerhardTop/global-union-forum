@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-21 19:32+0100\n"
+"POT-Creation-Date: 2026-12-21 20:10+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -1428,8 +1428,8 @@ msgstr "Facts"
 
 #. TRANSLATORS: figures page: proposals made in the month.
 #: app/routes/admin.py:852 app/routes/admin.py:1069
-#: app/templates/issues/proposal.html:58 app/templates/issues/proposal.html:317
-#: app/templates/issues/proposal.html:319 app/templates/issues/show.html:100
+#: app/templates/issues/proposal.html:58 app/templates/issues/proposal.html:320
+#: app/templates/issues/proposal.html:322 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
 #: app/templates/issues/show.html:164 app/templates/issues/show.html:206
 #: app/templates/moderator/beheer.html:93
@@ -4135,7 +4135,7 @@ msgstr "Delete my account"
 #: app/templates/issues/_chart_ask.html:24
 #: app/templates/issues/_facts_big.html:41
 #: app/templates/issues/final_new.html:61 app/templates/issues/new.html:233
-#: app/templates/issues/proposal.html:211
+#: app/templates/issues/proposal.html:214
 #: app/templates/issues/proposal_new.html:48
 #: app/templates/issues/verwijderen.html:76
 #: app/templates/moderator/gebruiker_verwijderen.html:68
@@ -5028,7 +5028,7 @@ msgstr "Give the event a name of at most 200 characters."
 
 #: app/templates/events/form.html:63 app/templates/events/manage.html:262
 #: app/templates/issues/_ip_fields.html:17 app/templates/issues/new.html:160
-#: app/templates/issues/proposal.html:266
+#: app/templates/issues/proposal.html:269
 #: app/templates/moderator/dashboard.html:180
 msgid "Explanation"
 msgstr "Explanation"
@@ -5521,7 +5521,7 @@ msgstr "Not relevant"
 msgid "Misleading"
 msgstr "Misleading"
 
-#: app/templates/events/manage.html:262 app/templates/issues/proposal.html:192
+#: app/templates/events/manage.html:262 app/templates/issues/proposal.html:195
 #: app/templates/moderator/dashboard.html:180
 #: app/templates/moderator/gebruiker.html:93
 msgid "by"
@@ -5885,7 +5885,7 @@ msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
 msgstr "Write your reply. Be concrete (a thought, a question, a pushback)."
 
 #: app/templates/forum/_discussion.html:35 app/templates/forum/_post.html:268
-#: app/templates/issues/proposal.html:290
+#: app/templates/issues/proposal.html:293
 msgid "Post"
 msgstr "Post"
 
@@ -7326,9 +7326,16 @@ msgstr "Voting on proposals on the voting list opens in the voting phase."
 msgid "%(num)s days"
 msgstr "%(num)s days"
 
+#. the line under the title of an issue whose voting phase is over; %(date)s is
+#. the day voting closed.
 #: app/templates/issues/_kind.html:27 app/templates/moderator/beheer.html:30
 msgid "For everyone"
 msgstr "For everyone"
+
+#: app/templates/issues/_kind.html:27
+#, python-format
+msgid "voting closed on %(date)s"
+msgstr "voting closed on %(date)s"
 
 #: app/templates/issues/_kind.html:27
 #, python-format
@@ -7464,9 +7471,9 @@ msgid "Most support"
 msgstr "Most support"
 
 #: app/templates/issues/_proposals_big.html:52
-#: app/templates/issues/proposal.html:243
-#: app/templates/issues/proposal.html:262
-#: app/templates/issues/proposal.html:327
+#: app/templates/issues/proposal.html:246
+#: app/templates/issues/proposal.html:265
+#: app/templates/issues/proposal.html:330
 #, python-format
 msgid "Version %(n)s"
 msgstr "Version %(n)s"
@@ -7717,7 +7724,7 @@ msgstr "Closing soon"
 
 #: app/templates/issues/index.html:125 app/templates/issues/proposal.html:99
 #: app/templates/issues/proposal.html:133
-#: app/templates/issues/proposal.html:332 app/templates/issues/show.html:125
+#: app/templates/issues/proposal.html:335 app/templates/issues/show.html:125
 #: app/templates/issues/show.html:126 app/templates/issues/show.html:206
 #: app/templates/issues/show.html:207
 msgid "Show more"
@@ -7941,85 +7948,85 @@ msgid "Manage issue"
 msgstr "Manage issue"
 
 #: app/templates/issues/proposal.html:187
-#: app/templates/issues/proposal.html:203
+#: app/templates/issues/proposal.html:206
 msgid "Adjust proposal"
 msgstr "Adjust proposal"
 
-#: app/templates/issues/proposal.html:196
+#: app/templates/issues/proposal.html:198
 #, python-format
 msgid "%(num)d supporter"
 msgid_plural "%(num)d supporters"
 msgstr[0] "%(num)d supporter"
 msgstr[1] "%(num)d supporters"
 
-#: app/templates/issues/proposal.html:207
+#: app/templates/issues/proposal.html:210
 msgid "Change the statement or the explanation."
 msgstr "Change the statement or the explanation."
 
-#: app/templates/issues/proposal.html:208
+#: app/templates/issues/proposal.html:211
 msgid "Each revision becomes a new version. Earlier versions stay visible."
 msgstr "Each revision becomes a new version. Earlier versions stay visible."
 
-#: app/templates/issues/proposal.html:210
+#: app/templates/issues/proposal.html:213
 msgid "Save the revision"
 msgstr "Save the revision"
 
-#: app/templates/issues/proposal.html:237
+#: app/templates/issues/proposal.html:240
 msgid "Earlier versions"
 msgstr "Earlier versions"
 
-#: app/templates/issues/proposal.html:247
+#: app/templates/issues/proposal.html:250
 msgid "Reactions"
 msgstr "Reactions"
 
-#: app/templates/issues/proposal.html:247
+#: app/templates/issues/proposal.html:250
 msgid "reactions"
 msgstr "reactions"
 
-#: app/templates/issues/proposal.html:252
+#: app/templates/issues/proposal.html:255
 #, python-format
 msgid "Reactions to version %(number)s"
 msgstr "Reactions to version %(number)s"
 
-#: app/templates/issues/proposal.html:254
+#: app/templates/issues/proposal.html:257
 msgid "No reactions to this version."
 msgstr "No reactions to this version."
 
-#: app/templates/issues/proposal.html:262
+#: app/templates/issues/proposal.html:265
 msgid "Current version"
 msgstr "Current version"
 
-#: app/templates/issues/proposal.html:270
+#: app/templates/issues/proposal.html:273
 msgid "No explanation."
 msgstr "No explanation."
 
-#: app/templates/issues/proposal.html:281
+#: app/templates/issues/proposal.html:284
 #, python-format
 msgid "Reactions to version %(current_version)s"
 msgstr "Reactions to version %(current_version)s"
 
-#: app/templates/issues/proposal.html:287
+#: app/templates/issues/proposal.html:290
 #, python-format
 msgid "Your reaction to version %(n)s"
 msgstr "Your reaction to version %(n)s"
 
-#: app/templates/issues/proposal.html:288
+#: app/templates/issues/proposal.html:291
 msgid "Write a reaction…"
 msgstr "Write a reaction…"
 
-#: app/templates/issues/proposal.html:297
+#: app/templates/issues/proposal.html:300
 msgid "No reactions to this version yet."
 msgstr "No reactions to this version yet."
 
-#: app/templates/issues/proposal.html:305
+#: app/templates/issues/proposal.html:308
 msgid "Withdraw proposal"
 msgstr "Withdraw proposal"
 
-#: app/templates/issues/proposal.html:306
+#: app/templates/issues/proposal.html:309
 msgid "You can withdraw your own proposal as long as nobody has reacted yet."
 msgstr "You can withdraw your own proposal as long as nobody has reacted yet."
 
-#: app/templates/issues/proposal.html:318 app/templates/issues/show.html:162
+#: app/templates/issues/proposal.html:321 app/templates/issues/show.html:162
 msgid "New proposal"
 msgstr "New proposal"
 

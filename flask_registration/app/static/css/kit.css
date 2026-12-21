@@ -4733,8 +4733,9 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-pv__statusrow .gu-ip-status { font-size: 0.75rem; padding: 3px 10px; }
 .gu-pv__statusrow .gu-ip-supportform { margin: 0; }
 .gu-pv__sep { color: var(--gu-n-300); }
-.gu-pv__metaitem { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.gu-pv__steun { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--gu-fg-2); }
+.gu-pv__metaitem { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0; max-width: 100%; }
+.gu-pv__by { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.gu-pv__steun { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--gu-fg-2); flex-shrink: 0; }
 
 /* The revise form opens in place under the head row. */
 .gu-pv__revise { display: none; margin-top: 16px; padding: 16px 18px; background: var(--gu-paper); border: 1px solid var(--gu-border); border-radius: 14px; }

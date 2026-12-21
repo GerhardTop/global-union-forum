@@ -1057,6 +1057,12 @@ class Issue(db.Model):
         return ISSUE_PHASES if self.final_vote else PROPOSAL_PHASES
 
     @property
+    def voting_over(self):
+        """The voting phase is behind this issue (summarising or follow-up)."""
+        phases = self.phases
+        return self.phase in phases and phases.index(self.phase) > phases.index('stemmen')
+
+    @property
     def phase_index(self):
         return self.phases.index(self.phase) if self.phase in self.phases else 0
 

@@ -137,6 +137,13 @@ def set_phase(issue, phase, start):
     issue.phase_deadline = _deadline(issue, phase, start)
     if phase == 'stemmen' and issue.phase_deadline is not None:
         issue.voting_deadline = issue.phase_deadline.date()
+    elif old == 'stemmen' and start is not None and issue.voting_deadline is not None:
+        # Voting is over: the date is the day it closed ("voting closed on"),
+        # also when it closed before the planned deadline.
+        from app.issues import to_local
+        closed = to_local(start - timedelta(seconds=1)).date()
+        if closed < issue.voting_deadline:
+            issue.voting_deadline = closed
     if phase in ('stemmen', 'samenvatten'):
         # Events step 1f (K7): "Everyone may vote" is fixed from the first vote on.
         from app import events

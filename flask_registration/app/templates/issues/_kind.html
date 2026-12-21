@@ -24,6 +24,6 @@
     {%- set when = (days[0].starts_at | local) if days else issue.event_date -%}
     {{ _('Event') }}{% if issue.event_name %} · {{ issue.event_name }}{% endif %}{% if when %} · {{ when | datetimeformat('d MMM y HH:mm') }} {{ tz_after(static=(in_link | default(false))) }}{% if days | length > 1 %} ({{ _('%(num)s days', num=days | length) }}){% endif %}{% endif %}{% if issue.event_location %}{{ ', ' if when else ' · ' }}{{ issue.event_location }}{% endif %}
   {%- else -%}
-    {{ _('For everyone') if events_on else _('Online') }}{% if issue.voting_deadline %} · {{ _('voting closes %(date)s', date=issue.voting_deadline | dateformat('d MMM y')) }}{% endif %}
+    {{ _('For everyone') if events_on else _('Online') }}{% if issue.voting_deadline %} · {% if issue.voting_over %}{#- TRANSLATORS: the line under the title of an issue whose voting phase is over; %(date)s is the day voting closed. #}{{ _('voting closed on %(date)s', date=issue.voting_deadline | dateformat('d MMM y')) }}{% else %}{{ _('voting closes %(date)s', date=issue.voting_deadline | dateformat('d MMM y')) }}{% endif %}{% endif %}
   {%- endif -%}
 </span>

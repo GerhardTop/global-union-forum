@@ -7,6 +7,9 @@ proposer only, top right, the reactions grouped per version), the proposals on
 the right (ten shown, the current one highlighted, each with its reaction
 count). On a phone the cockpit's tabs, with the proposal open first.
 """
+import re
+
+import pytest
 from datetime import datetime
 
 from app import issue_proposals as ip
@@ -192,10 +195,13 @@ def test_rules_card_replaces_the_meta_link_grey_support_and_pinned_button(app, d
     assert 'gu-pv__ruleslink' not in page and 'Stemregels bij dit vraagstuk' not in page
     assert page.index('id="stemregels"') < page.index('id="panel-proposals"')
     meta = page.split('class="gu-pv__statusrow"')[1].split('id="bijstellen"')[0]
-    # The separator travels with the support count, so a line break never strands it.
-    assert '<span class="gu-pv__metaitem"><span class="gu-pv__sep" aria-hidden="true">&middot;</span>' in meta
-    item = meta.split('gu-pv__metaitem')[1].split('</span></span>')[0]
-    assert 'steunbetuigingen' in item and meta.count('gu-pv__metaitem') == 1
+    # The author, the separator and the support count stay together, so a line break never
+    # leaves the separator at the start of a line; the separator only between the two.
+    item = meta.split('<span class="gu-pv__metaitem">')[1]
+    assert meta.count('gu-pv__metaitem') == 1 and meta.count('gu-pv__sep') == 1
+    parts = [item.index('class="gu-pv__by"'), item.index('class="gu-pv__sep"'), item.index('class="gu-pv__steun"')]
+    assert parts == sorted(parts) and 'steunbetuigingen' in item
+    assert not re.search(r'gu-pv__metaitem">\s*<span class="gu-pv__sep"', meta)
     en = _get(app, _detail(issue, proposal), host, 'en')
     assert 'Voting rules for this issue' not in en and '<span class="gu-cockpit__title">Voting rules</span>' in en
     css = _css(app)
@@ -362,3 +368,46 @@ def test_reads_go_with_a_deleted_proposal(app, db, make_user):
     assert IssueProposalRead.query.filter_by(issue_proposal_id=proposal.id).count() == 1
     issues_mod.purge_proposal(proposal)
     assert IssueProposalRead.query.count() == 0
+
+
+@pytest.mark.parametrize('lang,open_text,closed_text', [
+    ('nl', 'stemmen sluit ', 'stemmen gesloten op '), ('en', 'voting closes ', 'voting closed on '),
+    ('de', None, 'Abstimmung beendet am '), ('es', None, 'la votación cerró el '), ('fr', None, 'vote clos le ')])
+def test_the_line_under_the_title_after_voting(app, db, make_user, lang, open_text, closed_text):
+    """While voting runs "voting closes <date>"; after the voting phase "voting
+    closed on <date>", on the issue page and its card on /gesprekken (issues/_kind.html;
+    the proposal page does not show this line)."""
+    import uuid
+    from datetime import date
+    host = make_user()
+    title = f'Sluitdatum {uuid.uuid4().hex[:8]}'
+    issue = _issue(db, host, title)
+    issue.voting_deadline = date(2026, 12, 10)
+    issue.phase = 'stemmen'
+    db.session.commit()
+    page = _get(app, f'/vraagstuk/{issue.id}', host, lang)
+    if open_text:
+        assert open_text in page and closed_text not in page
+    for phase in ('samenvatten', 'vervolg'):
+        issue.phase = phase
+        db.session.commit()
+        page = _get(app, f'/vraagstuk/{issue.id}', host, lang)
+        assert closed_text in page, phase
+        if open_text:
+            assert open_text not in page
+        cards = _get(app, '/gesprekken', host, lang)
+        card = cards[cards.index(title):].split('gu-issuelist__titlelink')[0]   # up to the next card
+        assert closed_text in card, phase
+
+
+def test_voting_closed_early_keeps_the_day_it_closed(app, db, make_user):
+    from datetime import date
+    from app import issue_lifecycle
+    host = make_user()
+    issue = _issue(db, host)
+    issue.phase = 'stemmen'
+    issue.voting_deadline = date(2026, 12, 20)
+    db.session.commit()
+    issue_lifecycle.set_phase(issue, issue.phases[issue.phases.index('stemmen') + 1], datetime(2026, 12, 15, 12, 0))
+    db.session.commit()
+    assert issue.voting_over and issue.voting_deadline == date(2026, 12, 15)
