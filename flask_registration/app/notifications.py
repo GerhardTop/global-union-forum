@@ -35,6 +35,7 @@ from flask_babel import gettext, lazy_gettext, lazy_pgettext, pgettext
 from datetime import datetime, timedelta
 
 from app import content_i18n, db, i18n
+from app import tenants
 
 SUMMARY_FREQUENCIES = ('off', 'daily', 'weekly')
 DEFAULT_SUMMARY_FREQUENCY = 'weekly'
@@ -314,8 +315,8 @@ def open_token(*, notification=None, digest=None):
 def open_url(*, notification=None, digest=None):
     """The absolute short link for an email."""
     from flask import url_for
-    return url_for('profile.open_from_email', token=open_token(notification=notification, digest=digest),
-                   _external=True)
+    return tenants.external_url('profile.open_from_email',
+                                token=open_token(notification=notification, digest=digest))
 
 
 def read_token(token):
@@ -673,7 +674,7 @@ def email_for(user, n):
         subject = str((_SYSTEM_SUBJECTS if system else _SUBJECTS)[n.category])
         note = (str(_SYSTEM_NOTES[n.category]) if n.category in _SYSTEM_NOTES else None) if system else None
         html = render_template('email/notification.html', lang=lang, text=text, url=url, note=note,
-                               system=system, settings_url=url_for('profile.notificaties', _external=True))
+                               system=system, settings_url=tenants.external_url('profile.notificaties'))
     return subject, html
 
 

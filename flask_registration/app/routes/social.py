@@ -6,6 +6,7 @@ from flask_login import current_user, login_required
 
 from sqlalchemy.exc import IntegrityError
 
+from app import tenants
 from app import db, bcrypt, limiter, i18n
 from app.forms import FeedbackForm, InvitationForm, AanmeldenForm
 from app.mail import send_email, with_home_footer
@@ -113,7 +114,7 @@ def uitnodiging():
     invite_email = form.invite_email.data.strip()
     invite_message = (form.invite_message.data or '').strip()
 
-    register_url = url_for('social.aanmelden', _external=True)
+    register_url = tenants.external_url('social.aanmelden')
     # Geen fallback meer nodig: @login_required hierboven garandeert dat
     # current_user hier altijd een ingelogde gebruiker is.
     sender_name = f"{current_user.first_name} {current_user.last_name}"

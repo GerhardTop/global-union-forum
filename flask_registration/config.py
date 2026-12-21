@@ -156,6 +156,13 @@ class Config:
     LIVE_DISCUSSION_IDLE_SECONDS = int(os.environ.get("LIVE_DISCUSSION_IDLE_SECONDS", "30"))
     LIVE_DISCUSSION_ACTIVE_WINDOW = int(os.environ.get("LIVE_DISCUSSION_ACTIVE_WINDOW", "120"))
 
+    # Brands (app/tenants.py, docs/multitenant-plan.md). MULTITENANT "1" serves
+    # more brands from one installation; off: the brand is always gu. The
+    # check of domains works either way; HOST_CHECK "0" switches it off
+    # (emergency brake: no 404 for an unknown domain and no redirect).
+    MULTITENANT = os.environ.get("MULTITENANT", "") == "1"
+    HOST_CHECK = os.environ.get("HOST_CHECK", "1").strip() != "0"
+
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET", "")
 

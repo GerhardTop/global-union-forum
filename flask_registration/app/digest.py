@@ -28,6 +28,7 @@ from datetime import datetime, time, timedelta, timezone
 from flask import render_template, url_for
 from sqlalchemy import func, or_
 
+from app import tenants
 from app import db, i18n
 from app.models import (FACT_KIND, REMOVING_ACTIONS, ConductCase, Digest, Post, Proposal, ProposalFollow,
                         Thread, User)
@@ -222,8 +223,8 @@ def _email(items, lang, freq='daily', open_url=None):
     with i18n.force(lang):
         subject = gettext('Your weekly summary') if freq == 'weekly' else gettext('Your daily summary')
         html = render_template('email/digest.html', items=items, lang=lang, freq=freq, open_url=open_url,
-                               base=url_for('main.index', _external=True).rstrip('/'),
-                               profile_url=url_for('profile.profile', _external=True))
+                               base=tenants.external_url('main.index').rstrip('/'),
+                               profile_url=tenants.external_url('profile.profile'))
     return subject, html
 
 

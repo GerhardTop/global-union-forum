@@ -42,6 +42,7 @@ from flask_login import current_user, login_required
 from app import content_i18n, db, events, i18n, issues, limiter
 from app.routes.forum import _require_csrf, _rules_first_redirect, refuse_if_suspended
 from app.utils import _pop_form_state, _stash_form_state, real_client_ip, safe_next
+from app import tenants
 
 events_bp = Blueprint('events', __name__)
 
@@ -310,7 +311,7 @@ def lookup():
 
 def _qr(code, kind):
     event = _managed_event(code)
-    data = events.qr(url_for('events.page', code=event.code, _external=True), kind)
+    data = events.qr(tenants.external_url('events.page', code=event.code), kind)
     mimetype = 'image/svg+xml' if kind == 'svg' else 'image/png'
     resp = Response(data, mimetype=mimetype)
     resp.headers['Cache-Control'] = 'private, max-age=300'
@@ -463,7 +464,7 @@ def manage(code):
         unfinished_phases=', '.join(str(p) for p in phases),
         # Step 1r (A2b): Invite is open until the first day begins; nothing is remembered.
         invite=invite, invite_open=events.has_not_begun(event),
-        link=url_for('events.page', code=event.code, _external=True),
+        link=tenants.external_url('events.page', code=event.code),
         invitation=events.invitation_text(event, lang) if invite else None,
         event_phase=events.current_phase(event), event_phases=event.phases,
         next_phase=events.next_phase(event),

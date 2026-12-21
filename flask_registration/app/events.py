@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 from flask import current_app
 
 from app import db
+from app import tenants
 
 log = logging.getLogger(__name__)
 log.setLevel(logging.INFO)
@@ -1163,7 +1164,7 @@ def invitation_text(event, lang=None, link=None):
     from flask_babel import gettext
     from app import content_i18n, i18n
     lang = lang or i18n.current()
-    link = link or url_for('events.page', code=event.code, _external=True, _scheme='https')
+    link = link or tenants.external_url('events.page', code=event.code, _scheme='https')
     name = content_i18n.text_for(event, 'name', lang) or event.name
     note = (content_i18n.text_for(event, 'note', lang) or event.note or '').strip()
     # TRANSLATORS: first line of the invitation text an organiser copies; %(name)s is the name of the event.

@@ -131,6 +131,8 @@ Vereiste environment variabelen in Render dashboard:
 | `TICK_SECRET` | Geheim voor de periodieke taak `POST /intern/tik` (zie hieronder) |
 | `ERROR_MAIL_TO` | Adres voor de foutmail (een fout op de site of in een achtergrondtaak, hoogstens één mail per soort fout per kwartier). Leeg: geen mail, alleen een logregel |
 | `AI_MONTHLY_TOKEN_LIMIT` | Optioneel: maandlimiet in tokens voor de AI (pagina `/admin/ai-gebruik`). Daarboven wachten de achtergrondcijfers en het gebied; vertalen, kwaliteitsoordeel en de toets aan de gedragsregels gaan door. Leeg: geen limiet |
+| `HOST_CHECK` | Optioneel, standaard aan. `0` zet de controle van domeinen uit (noodrem, zie Domeinen hieronder) |
+| `MULTITENANT` | Optioneel, standaard uit. `1` laat één installatie meer merken bedienen (docs/multitenant-plan.md); uit is het merk altijd Global Union Forum |
 
 ### Periodieke taak: voorstellen en dagelijkse samenvatting
 
@@ -167,6 +169,10 @@ flask --app run maandcijfers-vullen
 ```
 
 Het commando voegt alleen toe wat ontbreekt en mag opnieuw draaien. Paginaweergaven zijn niet af te leiden en blijven voor die maanden leeg.
+
+### Domeinen
+
+De app kent zijn eigen domeinen (`app/tenants.py`): het hoofddomein `globalunionforum.org`, en `www.globalunionforum.org`, het adres op onrender.com en `RENDER_EXTERNAL_HOSTNAME`, die doorsturen naar het hoofddomein (308, met pad en query; `/health` en `/intern/tik` werken daar zonder doorsturen). Een onbekend domein krijgt een kale 404; `/health` antwoordt op elk domein. Lokaal werken ook `localhost` en `127.0.0.1`. Links in mails gebruiken in productie altijd het hoofddomein. `HOST_CHECK=0` in Render zet de controle en het doorsturen uit, bijvoorbeeld als een nieuw domein nog niet in de lijst staat; de links in mails blijven dan op het hoofddomein.
 
 ### Merken dat de site plat ligt
 

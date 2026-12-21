@@ -856,6 +856,9 @@ def create_app():
     app = Flask(__name__)
     app.session_interface = _SessionInterface()
     app.config.from_object(Config)
+    # Links in mails on the primary domain of the brand (app/tenants.py,
+    # external_url): in production; elsewhere they follow the request.
+    app.config["TENANT_URLS"] = _production
     # The Neon pool options only for Postgres, from the URI the app really
     # uses (a test may have replaced it after config.py was imported).
     app.config["SQLALCHEMY_ENGINE_OPTIONS"] = engine_options(app.config["SQLALCHEMY_DATABASE_URI"])
@@ -1160,6 +1163,12 @@ def create_app():
     # Alleen proto en host (voor https-redirect_uri's). x_for=0: REMOTE_ADDR
     # mag nooit uit het vervalsbare X-Forwarded-For komen; het client-IP komt
     # uit real_client_ip() in app/utils.py.
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=0, x_proto=1, x_host=1)
+    # Brands (app/tenants.py): the brand follows from the domain, in a layer
+    # right after ProxyFix (so with the forwarded host), before Flask opens
+    # the session. An unknown domain gets a bare 404.
+    from app import tenants
+    app.wsgi_app = ProxyFix(tenants.HostCheck(app.wsgi_app, production=_production,
+                                              enabled=app.config.get('HOST_CHECK', True)),
+                            x_for=0, x_proto=1, x_host=1)
 
     return app

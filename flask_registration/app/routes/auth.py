@@ -9,6 +9,7 @@ from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 
 from sqlalchemy.exc import IntegrityError
 
+from app import tenants
 from app import db, bcrypt, limiter, oauth, i18n, sessions
 from app.forms import (LoginForm, WachtwoordVergetenForm, WachtwoordResetForm,
                        KiesGebruikersnaamForm, DeleteAccountForm,
@@ -125,7 +126,7 @@ def wachtwoord_vergeten():
             email = form.email.data.strip().lower()
             user = User.query.filter_by(email=email).first()
             if user:
-                reset_url = url_for('auth.wachtwoord_reset', token=_make_reset_token(email), _external=True)
+                reset_url = tenants.external_url('auth.wachtwoord_reset', token=_make_reset_token(email))
                 mail_ok = _send_reset_email(user, reset_url, lang)
                 if not mail_ok:
                     flash(

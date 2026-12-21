@@ -6,6 +6,7 @@ from urllib.parse import urlparse
 from markupsafe import escape, Markup
 from flask import url_for, session, request
 from itsdangerous import URLSafeTimedSerializer
+from app import tenants
 
 _URL_RE = re.compile(r'(https?://[^\s<>"\']+)', re.IGNORECASE)
 
@@ -233,8 +234,8 @@ def _send_verify_email(user, lang, secret_key, next_path=None):
     # Events step 1g: the link brings you back to the event you signed up from,
     # also in another browser (only an internal path; see verify_email).
     next_path = safe_next(next_path, None)
-    verify_url = (url_for('auth.verify_email', token=token, next=next_path, _external=True) if next_path
-                  else url_for('auth.verify_email', token=token, _external=True))
+    verify_url = (tenants.external_url('auth.verify_email', token=token, next=next_path) if next_path
+                  else tenants.external_url('auth.verify_email', token=token))
     from flask_babel import gettext
     from app import i18n
     # In the language of the request (lang), Dutch when unknown.

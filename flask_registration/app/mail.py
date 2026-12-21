@@ -3,6 +3,7 @@ import re
 
 import resend as _resend
 from flask import has_request_context
+from app import tenants
 
 FROM_ADDRESS = "Global Union Forum <noreply@globalunionforum.org>"
 
@@ -27,7 +28,7 @@ def home_footer(lang=None) -> str:
     from flask import render_template, url_for
     from app import i18n
     with i18n.force(lang if lang else i18n.current()):
-        return render_template('email/_home_link.html', home_url=url_for('main.index', _external=True))
+        return render_template('email/_home_link.html', home_url=tenants.external_url('main.index'))
 
 
 def with_home_footer(html: str, lang=None) -> str:
