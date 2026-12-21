@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 13:28+0100\n"
+"POT-Creation-Date: 2026-12-21 13:00+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -23,7 +23,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Connectez-vous pour voir cette page."
 
-#: app/__init__.py:963
+#: app/__init__.py:965
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Trop de tentatives. Réessayez dans une minute."
 
@@ -74,7 +74,7 @@ msgstr "%(place)s, %(country)s"
 msgid "Respect"
 msgstr "Respect"
 
-#: app/conduct.py:43 app/conduct.py:52 app/templates/_rules_list.html:31
+#: app/conduct.py:43 app/conduct.py:52 app/templates/_rules_list.html:33
 msgid "On topic"
 msgstr "Rester dans le sujet"
 
@@ -82,7 +82,7 @@ msgstr "Rester dans le sujet"
 msgid "Spam"
 msgstr "Spam"
 
-#: app/conduct.py:50 app/templates/_rules_list.html:22
+#: app/conduct.py:50 app/templates/_rules_list.html:24
 msgid "About the idea, not the person"
 msgstr "Sur l'idée, pas sur la personne"
 
@@ -563,31 +563,41 @@ msgstr "Quel est l'âge minimum ?"
 msgid "Sixteen."
 msgstr "Seize ans."
 
-#. TRANSLATORS: faq, vraag 4.6 en antwoord 4.6
+#. TRANSLATORS: faq, vraag 4.5b en antwoord 4.5b (artboard 20: the checkbox "I
+#. am 16 or older" at sign-up)
 #: app/faq.py:188
+msgid "Why do I have to be 16 or older?"
+msgstr "Pourquoi dois-je avoir 16 ans ou plus ?"
+
+#: app/faq.py:189
+msgid "In the Netherlands and much of Europe you can give consent for the use of your personal data yourself from the age of 16. If you are younger, you need permission from a parent. That is why Global Union Forum is open from 16."
+msgstr "Aux Pays-Bas et dans une grande partie de l'Europe, vous pouvez consentir vous-même à l'utilisation de vos données personnelles à partir de 16 ans. Si vous êtes plus jeune, il vous faut l'autorisation d'un parent. C'est pourquoi Global Union Forum est ouvert à partir de 16 ans."
+
+#. TRANSLATORS: faq, vraag 4.6 en antwoord 4.6
+#: app/faq.py:193
 msgid "How do I delete my account or my data?"
 msgstr "Comment supprimer mon compte ou mes données ?"
 
-#: app/faq.py:189
+#: app/faq.py:194
 msgid "You can do that in your account settings or on request. Your personal data, such as your email address and profile, is then erased."
 msgstr "Vous pouvez le faire dans les paramètres de votre compte ou sur demande. Vos données personnelles, comme votre adresse e-mail et votre profil, sont alors effacées."
 
 #. TRANSLATORS: faq, vraag 4.7 en antwoord 4.7
-#: app/faq.py:192
+#: app/faq.py:197
 msgid "What happens to my contributions after I delete my account?"
 msgstr "Que deviennent mes contributions après la suppression de mon compte ?"
 
-#: app/faq.py:193
+#: app/faq.py:198
 msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
 msgstr "Vos contributions restent, mais ne sont plus liées à votre nom. Ainsi, les débats et les votes auxquels d'autres ont participé gardent leur cohérence. Seul le lien avec vous disparaît."
 
-#: app/forms.py:12 app/templates/aanmelden/aanmelden.html:68
-#: app/templates/profile.html:244 app/templates/wachtwoord_reset.html:47
+#: app/forms.py:12 app/templates/aanmelden/aanmelden.html:63
+#: app/templates/profile.html:239 app/templates/wachtwoord_reset.html:45
 msgid "Password: 8 to 72 characters, with at least one capital letter, one number and one special character."
 msgstr "Mot de passe : 8 à 72 caractères, avec au moins une majuscule, un chiffre et un caractère spécial."
 
-#: app/forms.py:27 app/templates/aanmelden/aanmelden.html:87
-#: app/templates/profile.html:265 app/templates/wachtwoord_reset.html:67
+#: app/forms.py:27 app/templates/aanmelden/aanmelden.html:79
+#: app/templates/profile.html:257 app/templates/wachtwoord_reset.html:62
 msgid "Passwords do not match."
 msgstr "Les mots de passe ne correspondent pas."
 
@@ -650,15 +660,15 @@ msgstr "Réviser la proposition"
 msgid "Former account"
 msgstr "Ancien compte"
 
-#: app/models.py:284 app/templates/forum/thread.html:34
+#: app/models.py:294 app/templates/forum/thread.html:34
 msgid "Forum · conversation"
 msgstr "Forum · conversation"
 
-#: app/models.py:285
+#: app/models.py:295
 msgid "Forum · proposal"
 msgstr "Forum · proposition"
 
-#: app/models.py:286 app/templates/forum/thread.html:34
+#: app/models.py:296 app/templates/forum/thread.html:34
 #: app/templates/issues/proposal_new.html:15 app/templates/issues/show.html:97
 #: app/templates/moderator/melding_beoordelen.html:19
 #: app/templates/moderator/melding_beoordelen.html:72
@@ -667,30 +677,30 @@ msgstr "Dossier"
 
 #. TRANSLATORS: shown, between square brackets, instead of the text of a post
 #. its author deleted.
-#: app/models.py:419
+#: app/models.py:429
 msgid "Message deleted"
 msgstr "Message supprimé"
 
-#: app/models.py:463
+#: app/models.py:473
 #, python-format
 msgid "%(num)d day ago"
 msgid_plural "%(num)d days ago"
 msgstr[0] "il y a %(num)d jour"
 msgstr[1] "il y a %(num)d jours"
 
-#: app/models.py:466
+#: app/models.py:476
 #, python-format
 msgid "%(num)d hour ago"
 msgid_plural "%(num)d hours ago"
 msgstr[0] "il y a %(num)d heure"
 msgstr[1] "il y a %(num)d heures"
 
-#: app/models.py:469
+#: app/models.py:479
 #, python-format
 msgid "%(num)d min ago"
 msgstr "il y a %(num)d min"
 
-#: app/models.py:470
+#: app/models.py:480
 msgid "just now"
 msgstr "à l'instant"
 
@@ -1423,43 +1433,43 @@ msgstr "Aucune adresse e-mail reçue de Google."
 msgid "Your Google email address is not verified. Please verify it with Google first."
 msgstr "Votre adresse e-mail Google n'est pas encore vérifiée. Vérifiez-la d'abord auprès de Google."
 
-#: app/routes/auth.py:366
+#: app/routes/auth.py:372
 msgid "Username set."
 msgstr "Nom d'utilisateur enregistré."
 
-#: app/routes/auth.py:405
+#: app/routes/auth.py:412
 msgid "This verification link has expired. Request a new one."
 msgstr "Ce lien de vérification a expiré. Demandez-en un nouveau."
 
-#: app/routes/auth.py:411
+#: app/routes/auth.py:418
 msgid "Invalid verification link."
 msgstr "Lien de vérification non valide."
 
 #. TRANSLATORS: message at the top of the page after clicking the confirmation
 #. link in the email.
-#: app/routes/auth.py:430
+#: app/routes/auth.py:437
 msgid "Email address confirmed. You are now logged in."
 msgstr "Adresse e-mail confirmée. Vous êtes maintenant connecté."
 
-#: app/routes/auth.py:449
+#: app/routes/auth.py:456
 msgid "Verification email resent: check your inbox."
 msgstr "E-mail de vérification renvoyé : consultez votre boîte de réception."
 
 #. TRANSLATORS: message at the top of the login page after the confirmation
 #. email was sent again.
-#: app/routes/auth.py:488 app/templates/login.html:30
+#: app/routes/auth.py:495 app/templates/login.html:31
 msgid "Confirmation email resent."
 msgstr "E-mail de confirmation renvoyé."
 
-#: app/routes/auth.py:501
+#: app/routes/auth.py:508
 msgid "Admin accounts cannot be deleted."
 msgstr "Les comptes d'administration ne peuvent pas être supprimés."
 
-#: app/routes/auth.py:517
+#: app/routes/auth.py:524
 msgid "An error occurred. Please try again."
 msgstr "Une erreur s'est produite. Réessayez."
 
-#: app/routes/auth.py:527
+#: app/routes/auth.py:534
 msgid "Your account has been deleted."
 msgstr "Votre compte a été supprimé."
 
@@ -1650,7 +1660,7 @@ msgstr[1] "Notifications, %(num)d nouvelles"
 #: app/templates/meldingen.html:13 app/templates/meldingen.html:18
 #: app/templates/meldingen_samenvatting.html:12
 #: app/templates/notificaties.html:17 app/templates/notificaties.html:18
-#: app/templates/profile.html:201
+#: app/templates/profile.html:202
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -1718,7 +1728,7 @@ msgstr "Merci pour votre avis."
 msgid "Please fill in all fields."
 msgstr "Remplissez tous les champs."
 
-#: app/routes/social.py:256 app/routes/social.py:337
+#: app/routes/social.py:256 app/routes/social.py:345
 msgid "Check your inbox for a confirmation link."
 msgstr "Consultez votre boîte de réception : un lien de confirmation vous y attend."
 
@@ -1830,7 +1840,7 @@ msgstr "Vidéo explicative"
 #: app/templates/_explainer.html:29 app/templates/base.html:52
 #: app/templates/base.html:93 app/templates/index.html:261
 #: app/templates/index.html:317 app/templates/issues/_facts_big.html:31
-#: app/templates/login.html:21
+#: app/templates/login.html:22
 msgid "Close"
 msgstr "Fermer"
 
@@ -1859,13 +1869,12 @@ msgstr "Participer"
 msgid "Join the thinking"
 msgstr "Réfléchissez avec nous"
 
-#: app/templates/_footer.html:25 app/templates/aanmelden/aanmelden.html:144
-#: app/templates/kies_gebruikersnaam.html:46 app/templates/spelregels.html:2
+#: app/templates/_footer.html:25 app/templates/spelregels.html:2
 #: app/templates/spelregels.html:9
 msgid "Ground rules"
 msgstr "Règles du jeu"
 
-#: app/templates/_footer.html:26 app/templates/aanmelden/aanmelden.html:96
+#: app/templates/_footer.html:26
 msgid "Privacy"
 msgstr "Confidentialité"
 
@@ -1950,14 +1959,32 @@ msgid "Log out"
 msgstr "Se déconnecter"
 
 #: app/templates/_header.html:92 app/templates/events/page.html:77
-#: app/templates/login.html:2 app/templates/login.html:62
-#: app/templates/login.html:115 app/templates/success.html:11
+#: app/templates/login.html:3 app/templates/login.html:63
+#: app/templates/login.html:113 app/templates/success.html:11
 msgid "Log in"
 msgstr "Se connecter"
 
 #: app/templates/_header.html:97
 msgid "Menu"
 msgstr "Menu"
+
+#: app/templates/_join_checks.html:15 app/templates/spelregels.html:36
+msgid "I accept the conduct rules"
+msgstr "J'accepte les règles de conduite"
+
+#: app/templates/_join_checks.html:17
+msgid "Please accept the conduct rules to continue."
+msgstr "Acceptez les règles de conduite pour continuer."
+
+#. sign-up, the required checkbox under "I accept the conduct rules".
+#: app/templates/_join_checks.html:21
+msgid "I am 16 or older"
+msgstr "J'ai 16 ans ou plus"
+
+#. sign-up, the error when the checkbox "I am 16 or older" is not ticked.
+#: app/templates/_join_checks.html:24
+msgid "Confirm that you are 16 or older to continue."
+msgstr "Confirmez que vous avez 16 ans ou plus pour continuer."
 
 #. under a text shown in a machine translation. %(language)s is the name of the
 #. original language in the reader's language, in its base form (as in a
@@ -2014,7 +2041,17 @@ msgstr "Nouvelles contributions"
 msgid "New:"
 msgstr "Nouveau :"
 
-#: app/templates/_rules_list.html:16 app/templates/events/manage.html:166
+#: app/templates/_pw_toggle.html:9 app/templates/_pw_toggle.html:10
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+#. the label of the eye button in a password field after a click, when the
+#. password is visible.
+#: app/templates/_pw_toggle.html:12
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
+
+#: app/templates/_rules_list.html:18 app/templates/events/manage.html:166
 #: app/templates/events/manage.html:215 app/templates/events/manage.html:235
 #: app/templates/moderator/dashboard.html:282
 #: app/templates/moderator/dashboard.html:293
@@ -2022,60 +2059,60 @@ msgstr "Nouveau :"
 msgid "Conduct rules"
 msgstr "Règles de conduite"
 
-#: app/templates/_rules_list.html:17
+#: app/templates/_rules_list.html:19
 msgid "These rules apply to everyone in the forum."
 msgstr "Ces règles s'appliquent à tout le monde dans le forum."
 
-#: app/templates/_rules_list.html:23
+#: app/templates/_rules_list.html:25
 msgid "Criticise arguments, not people. No personal attacks, insults or assumptions about someone's intentions."
 msgstr "Critiquez les arguments, pas les personnes. Pas d'attaques personnelles, d'insultes ni de suppositions sur les intentions d'autrui."
 
 #. conduct rule 1, added after the sentence above (step 1q): no swearing or
 #. obscenities.
-#: app/templates/_rules_list.html:25
+#: app/templates/_rules_list.html:27
 msgid "No vulgar language."
 msgstr "Pas de langage grossier."
 
-#: app/templates/_rules_list.html:32
+#: app/templates/_rules_list.html:34
 msgid "Respond to the question of the conversation. Have a different topic? Then start a new conversation."
 msgstr "Répondez à la question de la conversation. Vous avez un autre sujet ? Lancez alors une nouvelle conversation."
 
 #. conduct rule 2, added after the sentences above (step 1q): what a new issue
 #. must be about.
-#: app/templates/_rules_list.html:34
+#: app/templates/_rules_list.html:36
 msgid "An issue is a political or societal question."
 msgstr "Un dossier porte sur une question politique ou de société."
 
-#: app/templates/_rules_list.html:40
+#: app/templates/_rules_list.html:42
 msgid "One account per person"
 msgstr "Un compte par personne"
 
-#: app/templates/_rules_list.html:41
+#: app/templates/_rules_list.html:43
 msgid "Everyone speaks with one voice. More than one account per person is not allowed, not even under another username."
 msgstr "Chaque personne parle d'une seule voix. Avoir plusieurs comptes est interdit, même sous un autre nom d'utilisateur."
 
-#: app/templates/_rules_list.html:47 app/templates/forum/_proposal_vote.html:57
+#: app/templates/_rules_list.html:50 app/templates/forum/_proposal_vote.html:57
 #: app/templates/issues/_ip_vote.html:98
 msgid "Quality guidelines"
 msgstr "Lignes directrices de qualité"
 
-#: app/templates/_rules_list.html:48
+#: app/templates/_rules_list.html:51
 msgid "This is not an obligation. Follow them and your contribution is more likely to earn the quality mark."
 msgstr "Ce n'est pas une obligation. Si vous les suivez, votre contribution a plus de chances d'obtenir le label de qualité."
 
-#: app/templates/_rules_list.html:53
+#: app/templates/_rules_list.html:56
 msgid "Substantiated"
 msgstr "Étayé"
 
-#: app/templates/_rules_list.html:54
+#: app/templates/_rules_list.html:57
 msgid "A fact has a source. You are always free to give your opinion, but make clear what is fact and what is opinion."
 msgstr "Un fait a une source. Vous pouvez toujours donner votre opinion, mais indiquez clairement ce qui relève du fait et ce qui relève de l'opinion."
 
-#: app/templates/_rules_list.html:60
+#: app/templates/_rules_list.html:63
 msgid "Concrete"
 msgstr "Concret"
 
-#: app/templates/_rules_list.html:61
+#: app/templates/_rules_list.html:64
 msgid "Make your point as specific as possible: an example, a figure, a proposal. One clear argument beats ten vague ones."
 msgstr "Formulez votre idée de façon aussi précise que possible : un exemple, un chiffre, une proposition. Mieux vaut un argument clair que dix arguments vagues."
 
@@ -2433,13 +2470,13 @@ msgstr "Connectez-vous pour envoyer un avis"
 msgid "Invite someone"
 msgstr "Inviter quelqu'un"
 
-#: app/templates/aanmelden/aanmelden.html:46 app/templates/index.html:278
-#: app/templates/index.html:344 app/templates/login.html:69
-#: app/templates/profile.html:25 app/templates/wachtwoord_vergeten.html:35
+#: app/templates/aanmelden/aanmelden.html:44 app/templates/index.html:278
+#: app/templates/index.html:344 app/templates/login.html:70
+#: app/templates/profile.html:26 app/templates/wachtwoord_vergeten.html:35
 msgid "Email address"
 msgstr "Adresse e-mail"
 
-#: app/templates/aanmelden/aanmelden.html:49 app/templates/index.html:281
+#: app/templates/aanmelden/aanmelden.html:47 app/templates/index.html:281
 #: app/templates/index.html:347
 msgid "name@example.com"
 msgstr "nom@exemple.fr"
@@ -2523,51 +2560,41 @@ msgstr "Choisissez votre nom d'utilisateur."
 msgid "This is how other participants will see you in the conversation."
 msgstr "C'est ainsi que les autres participants vous verront dans la conversation."
 
-#: app/templates/aanmelden/aanmelden.html:28
-#: app/templates/kies_gebruikersnaam.html:26 app/templates/profile.html:21
+#: app/templates/aanmelden/aanmelden.html:27
+#: app/templates/kies_gebruikersnaam.html:25 app/templates/profile.html:22
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: app/templates/aanmelden/aanmelden.html:29
-#: app/templates/kies_gebruikersnaam.html:27
-msgid "publicly visible"
-msgstr "visible publiquement"
+#. the hint under the username on the sign-up form and after signing up with
+#. Google.
+#: app/templates/aanmelden/aanmelden.html:34
+#: app/templates/kies_gebruikersnaam.html:31
+msgid "Everyone can see this name. 3 to 20 characters: letters, numbers, - and _"
+msgstr "Tout le monde peut voir ce nom. 3 à 20 caractères : lettres, chiffres, - et _"
 
-#: app/templates/aanmelden/aanmelden.html:36
-#: app/templates/aanmelden/aanmelden.html:41
-#: app/templates/aanmelden/aanmelden.html:225
-#: app/templates/aanmelden/aanmelden.html:307
+#: app/templates/aanmelden/aanmelden.html:37
+#: app/templates/aanmelden/aanmelden.html:276
 #: app/templates/kies_gebruikersnaam.html:34
-#: app/templates/kies_gebruikersnaam.html:39
-#: app/templates/kies_gebruikersnaam.html:72
-msgid "3-20 characters: letters, numbers, - and _"
-msgstr "3 à 20 caractères : lettres, chiffres, tiret (-) et tiret bas (_)"
-
-#: app/templates/aanmelden/aanmelden.html:39
-#: app/templates/aanmelden/aanmelden.html:309
-#: app/templates/kies_gebruikersnaam.html:37
-#: app/templates/kies_gebruikersnaam.html:74
+#: app/templates/kies_gebruikersnaam.html:61
 msgid "This username is already taken."
 msgstr "Ce nom d'utilisateur est déjà pris."
 
-#: app/templates/aanmelden/aanmelden.html:40
-#: app/templates/aanmelden/aanmelden.html:308
-#: app/templates/kies_gebruikersnaam.html:38
-#: app/templates/kies_gebruikersnaam.html:73
+#: app/templates/aanmelden/aanmelden.html:38
+#: app/templates/aanmelden/aanmelden.html:275
+#: app/templates/kies_gebruikersnaam.html:35
+#: app/templates/kies_gebruikersnaam.html:60
 msgid "This username is not available."
 msgstr "Ce nom d'utilisateur n'est pas disponible."
 
-#: app/templates/aanmelden/aanmelden.html:149
-#: app/templates/kies_gebruikersnaam.html:51 app/templates/spelregels.html:36
-msgid "I accept the conduct rules"
-msgstr "J'accepte les règles de conduite"
+#: app/templates/aanmelden/aanmelden.html:39
+#: app/templates/aanmelden/aanmelden.html:202
+#: app/templates/aanmelden/aanmelden.html:274
+#: app/templates/kies_gebruikersnaam.html:36
+#: app/templates/kies_gebruikersnaam.html:59
+msgid "3-20 characters: letters, numbers, - and _"
+msgstr "3 à 20 caractères : lettres, chiffres, tiret (-) et tiret bas (_)"
 
-#: app/templates/aanmelden/aanmelden.html:151
-#: app/templates/kies_gebruikersnaam.html:54
-msgid "Please accept the conduct rules to continue."
-msgstr "Acceptez les règles de conduite pour continuer."
-
-#: app/templates/kies_gebruikersnaam.html:61
+#: app/templates/kies_gebruikersnaam.html:47
 msgid "Save and continue"
 msgstr "Enregistrer et continuer"
 
@@ -2651,89 +2678,81 @@ msgstr "Activité"
 #. the summary by email.
 #: app/templates/events/form.html:2 app/templates/events/form.html:38
 #: app/templates/events/manage.html:42 app/templates/landing.html:33
-#: app/templates/meldingen.html:27 app/templates/profile.html:164
+#: app/templates/meldingen.html:27 app/templates/profile.html:165
 msgid "Settings"
 msgstr "Paramètres"
 
 #. message at the top of the login page when the email address of the account
 #. is not confirmed yet; followed by the button "Resend confirmation email".
-#: app/templates/login.html:14
+#: app/templates/login.html:15
 msgid "Your email address is not confirmed yet. Check your inbox."
 msgstr "Votre adresse e-mail n'est pas encore confirmée. Consultez votre boîte de réception."
 
-#: app/templates/login.html:18
+#: app/templates/login.html:19
 msgid "Resend confirmation email"
 msgstr "Renvoyer l'e-mail de confirmation"
 
-#: app/templates/login.html:29 app/templates/login.html:186
+#: app/templates/login.html:30 app/templates/login.html:176
 msgid "Too many attempts. Please try again in an hour."
 msgstr "Trop de tentatives. Réessayez dans une heure."
 
-#: app/templates/login.html:63
+#: app/templates/login.html:64
 msgid "Welcome back."
 msgstr "Content de vous revoir."
 
-#: app/templates/login.html:72 app/templates/wachtwoord_vergeten.html:37
+#: app/templates/login.html:73 app/templates/wachtwoord_vergeten.html:37
 msgid "john.doe@example.com"
 msgstr "jean.dupont@exemple.fr"
 
-#: app/templates/aanmelden/aanmelden.html:53 app/templates/login.html:75
+#: app/templates/aanmelden/aanmelden.html:51 app/templates/login.html:76
 msgid "Enter a valid email address."
 msgstr "Saisissez une adresse e-mail valide."
 
-#: app/templates/aanmelden/aanmelden.html:57 app/templates/login.html:81
+#: app/templates/aanmelden/aanmelden.html:55 app/templates/login.html:82
 msgid "Password"
 msgstr "Mot de passe"
 
-#: app/templates/aanmelden/aanmelden.html:62
-#: app/templates/aanmelden/aanmelden.html:82 app/templates/login.html:87
-#: app/templates/profile.html:220 app/templates/profile.html:238
-#: app/templates/profile.html:260 app/templates/wachtwoord_reset.html:41
-#: app/templates/wachtwoord_reset.html:62
-msgid "Show password"
-msgstr "Afficher le mot de passe"
-
-#: app/templates/login.html:102
+#: app/templates/login.html:100
 msgid "Invalid email or password."
 msgstr "Adresse e-mail ou mot de passe incorrect."
 
-#: app/templates/login.html:108
+#: app/templates/login.html:106
 msgid "Forgot password?"
 msgstr "Mot de passe oublié ?"
 
-#: app/templates/aanmelden/aanmelden.html:162 app/templates/login.html:120
+#: app/templates/aanmelden/aanmelden.html:146 app/templates/login.html:118
 msgid "or"
 msgstr "ou"
 
-#: app/templates/login.html:131
+#: app/templates/login.html:129
 msgid "Sign in with Google"
 msgstr "Se connecter avec Google"
 
-#: app/templates/login.html:137
+#: app/templates/login.html:135
 msgid "No account yet?"
 msgstr "Pas encore de compte ?"
 
-#: app/templates/login.html:138
+#: app/templates/login.html:136
 msgid "Register here"
 msgstr "Inscrivez-vous ici"
 
 #. on the login and sign-up pages; followed by the link "Enter your event
 #. code." to the page Events.
-#: app/templates/aanmelden/aanmelden.html:183 app/templates/login.html:143
+#: app/templates/aanmelden/aanmelden.html:167 app/templates/login.html:141
 msgid "Are you at an event?"
 msgstr "Vous êtes à un événement ?"
 
 #. link on the login and sign-up pages to the page Events, after "Are you at an
 #. event?".
-#: app/templates/aanmelden/aanmelden.html:185 app/templates/login.html:145
+#: app/templates/aanmelden/aanmelden.html:169 app/templates/login.html:143
 msgid "Enter your event code."
 msgstr "Saisissez votre code d'événement."
 
-#: app/templates/login.html:171
+#: app/templates/login.html:161
 msgid "Please enter your email address first."
 msgstr "Saisissez d'abord votre adresse e-mail."
 
-#: app/templates/login.html:189 app/templates/wachtwoord_vergeten.html:28
+#: app/templates/login.html:179 app/templates/wachtwoord_vergeten.html:28
 msgid "Reset link sent (check your inbox)."
 msgstr "Lien de réinitialisation envoyé (consultez votre boîte de réception)."
 
@@ -3308,7 +3327,7 @@ msgid "No notifications yet."
 msgstr "Pas encore de notifications."
 
 #: app/templates/meldingen_samenvatting.html:7
-#: app/templates/meldingen_samenvatting.html:13 app/templates/profile.html:201
+#: app/templates/meldingen_samenvatting.html:13 app/templates/profile.html:202
 msgid "Summaries"
 msgstr "Résumés"
 
@@ -3455,7 +3474,7 @@ msgstr "Modération"
 msgid "for moderators"
 msgstr "pour les modérateurs"
 
-#: app/templates/notificaties.html:61 app/templates/profile.html:200
+#: app/templates/notificaties.html:61 app/templates/profile.html:201
 msgid "Summary by email"
 msgstr "Résumé par e-mail"
 
@@ -3492,8 +3511,8 @@ msgstr "Hebdomadaire"
 #: app/templates/issues/_lifecycle.html:56
 #: app/templates/moderator/beheer.html:84
 #: app/templates/moderator/rechten.html:44 app/templates/notificaties.html:73
-#: app/templates/profile.html:101 app/templates/profile.html:151
-#: app/templates/profile.html:269
+#: app/templates/profile.html:102 app/templates/profile.html:152
+#: app/templates/profile.html:261
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -3530,10 +3549,11 @@ msgstr "Global Union Forum est géré par la Stichting Global Union Forum (fonda
 msgid "What data we collect"
 msgstr "Les données que nous collectons"
 
-#. privacy, alinea 4
+#. privacy, alinea 4 (21 December 2026: a name filled in at sign-up means
+#. taking part under it; the age checkbox)
 #: app/templates/privacy.html:30
-msgid "Your username, which is public. Your email address, which is private and not visible to other users. Your password, which we store encrypted. If you fill them in yourself: your first and last name and your LinkedIn address, which stay private unless you choose in your profile to show your real name. What you write on the forum, your replies, and your agree and disagree votes; your contributions are public under your username. And your IP address and technical log data, which we use to prevent abuse."
-msgstr "Votre nom d'utilisateur, qui est public. Votre adresse e-mail, qui est privée et invisible pour les autres utilisateurs. Votre mot de passe, que nous stockons sous forme chiffrée. Si vous les renseignez vous-même : vos prénom et nom et votre adresse LinkedIn, qui restent privés, sauf si vous choisissez dans votre profil d'afficher votre vrai nom. Ce que vous écrivez sur le forum, vos réponses et vos votes d'accord et de désaccord ; vos contributions sont publiques sous votre nom d'utilisateur. Et votre adresse IP et vos données techniques de journalisation, que nous utilisons pour prévenir les abus."
+msgid "Your username, which is public. Your email address, which is private and not visible to other users. Your password, which we store encrypted. If you fill them in yourself, when you sign up or in your profile: your first and last name and your LinkedIn address. You then take part under your own name, and others see them with your contributions; you can switch back to your username in your profile. That you confirmed you are 16 or older, and when. What you write on the forum, your replies, and your agree and disagree votes; your contributions are public. And your IP address and technical log data, which we use to prevent abuse."
+msgstr "Votre nom d'utilisateur, qui est public. Votre adresse e-mail, qui est privée et invisible pour les autres utilisateurs. Votre mot de passe, que nous stockons sous forme chiffrée. Si vous les renseignez vous-même, à l'inscription ou dans votre profil : vos prénom et nom et votre adresse LinkedIn. Vous participez alors sous votre propre nom, et les autres les voient à côté de vos contributions ; vous pouvez revenir à votre nom d'utilisateur dans votre profil. Le fait que vous avez confirmé avoir 16 ans ou plus, et quand. Ce que vous écrivez sur le forum, vos réponses et vos votes d'accord et de désaccord ; vos contributions sont publiques. Et votre adresse IP et vos données techniques de journalisation, que nous utilisons pour prévenir les abus."
 
 #. privacy, alinea 4g (20 December 2026): signing in with Google; "a fixed
 #. code" is the permanent account identifier Google sends, say it in plain
@@ -3618,8 +3638,8 @@ msgstr "Avec qui nous partageons des données"
 #. privacy, alinea 8 (20 December 2026: Neon and Render in Frankfurt, Google
 #. among the providers)
 #: app/templates/privacy.html:61
-msgid "We do not sell your data. We do use service providers that process data on our behalf: Neon (database) and Render (hosting), both in Frankfurt, inside the European Union; Cloudflare (traffic and security), Resend (email), Google (signing in with Google) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn only if you choose so."
-msgstr "Nous ne vendons pas vos données. Nous faisons toutefois appel à des prestataires qui traitent des données pour notre compte : Neon (base de données) et Render (hébergement), tous deux à Francfort, dans l'Union européenne ; Cloudflare (trafic et sécurité), Resend (e-mail), Google (connexion avec Google) et Anthropic (traduction automatique et évaluation de qualité). Pour ce dernier, le texte de votre contribution est envoyé à Anthropic pour être traduit et évalué. Certains de ces services peuvent traiter des données en dehors de l'Union européenne ; dans ce cas, nous veillons à des garanties appropriées, comme les clauses contractuelles types de la Commission européenne. Vos contributions publiques sont visibles par tous ; votre vrai nom et votre LinkedIn uniquement si vous le choisissez."
+msgid "We do not sell your data. We do use service providers that process data on our behalf: Neon (database) and Render (hosting), both in Frankfurt, inside the European Union; Cloudflare (traffic and security), Resend (email), Google (signing in with Google) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn too if you take part under your own name."
+msgstr "Nous ne vendons pas vos données. Nous faisons toutefois appel à des prestataires qui traitent des données pour notre compte : Neon (base de données) et Render (hébergement), tous deux à Francfort, dans l'Union européenne ; Cloudflare (trafic et sécurité), Resend (e-mail), Google (connexion avec Google) et Anthropic (traduction automatique et évaluation de qualité). Pour ce dernier, le texte de votre contribution est envoyé à Anthropic pour être traduit et évalué. Certains de ces services peuvent traiter des données en dehors de l'Union européenne ; dans ce cas, nous veillons à des garanties appropriées, comme les clauses contractuelles types de la Commission européenne. Vos contributions publiques sont visibles par tous ; votre vrai nom et votre LinkedIn aussi, si vous participez sous votre propre nom."
 
 #. privacy, alinea 8b (step 1q2): reports in an event that is not public;
 #. "organiser" is the person who made the event.
@@ -3718,213 +3738,212 @@ msgstr "Modifications"
 msgid "We may update this statement. The date at the top shows when we last did so."
 msgstr "Nous pouvons modifier cette politique. La date en haut de la page indique quand nous l'avons fait pour la dernière fois."
 
-#: app/templates/profile.html:3 app/templates/profile.html:11
+#: app/templates/profile.html:4 app/templates/profile.html:12
 msgid "My profile"
 msgstr "Mon profil"
 
 #. profile, the eyebrow of the first section (username, email address, status).
-#: app/templates/profile.html:18
+#: app/templates/profile.html:19
 msgid "Account"
 msgstr "Compte"
 
 #. accessible name of the status buttons above the list of issues (All,
 #. Ongoing, Voting open, Finished).
-#: app/templates/issues/index.html:88 app/templates/profile.html:33
+#: app/templates/issues/index.html:88 app/templates/profile.html:34
 msgid "Status"
 msgstr "Statut"
 
-#: app/templates/profile.html:35
+#: app/templates/profile.html:36
 msgid "right to vote"
 msgstr "droit de vote"
 
 #. profile, a link next to your status to the FAQ question about the right to
 #. vote.
-#: app/templates/profile.html:36
+#: app/templates/profile.html:37
 #, python-format
 msgid "%(num)d topic"
 msgid_plural "%(num)d topics"
 msgstr[0] "%(num)d sujet"
 msgstr[1] "%(num)d sujets"
 
-#: app/templates/profile.html:36
+#: app/templates/profile.html:37
 #, python-format
 msgid "%(count)s quality contribution in %(topics)s"
 msgid_plural "%(count)s quality contributions in %(topics)s"
 msgstr[0] "%(count)s contribution de qualité dans %(topics)s"
 msgstr[1] "%(count)s contributions de qualité dans %(topics)s"
 
-#: app/templates/profile.html:36
+#: app/templates/profile.html:37
 msgid "How does this work?"
 msgstr "Comment cela fonctionne-t-il ?"
 
-#: app/templates/profile.html:39
+#: app/templates/profile.html:40
 #, python-format
 msgid "On the way to the right to vote: %(quality_count)s of %(needed)s quality contributions."
 msgstr "En route vers le droit de vote : %(quality_count)s contributions de qualité sur %(needed)s."
 
-#: app/templates/issues/show.html:228 app/templates/profile.html:41
+#: app/templates/issues/show.html:228 app/templates/profile.html:42
 msgid "Progress to the right to vote"
 msgstr "Progression vers le droit de vote"
 
-#: app/templates/profile.html:55
+#: app/templates/profile.html:56
 msgid "How do you appear in the forum?"
 msgstr "Comment apparaissez-vous dans le forum ?"
 
 #. profile, the explanation above the choice between username and real name.
-#: app/templates/profile.html:56
+#: app/templates/profile.html:57
 msgid "Most people take part under their username. That is fine. Are you an expert or someone with lived experience? Then it makes sense to use your real name. You can always switch back."
 msgstr "La plupart des gens participent sous leur nom d'utilisateur. C'est très bien ainsi. Vous avez une expertise ou une expérience vécue du sujet ? Il est alors logique d'utiliser votre vrai nom. Vous pouvez toujours revenir en arrière."
 
 #. profile, a choice: take part under your username; %(username)s is the
 #. username.
-#: app/templates/profile.html:59
+#: app/templates/profile.html:60
 #, python-format
 msgid "Under my username (@%(username)s)"
 msgstr "Sous mon nom d'utilisateur (@%(username)s)"
 
 #. profile, a choice: take part under your real name (first and last name).
-#: app/templates/profile.html:64
+#: app/templates/profile.html:65
 msgid "Under my real name"
 msgstr "Sous mon vrai nom"
 
-#: app/templates/aanmelden/aanmelden.html:101 app/templates/profile.html:69
+#: app/templates/aanmelden/aanmelden.html:94 app/templates/profile.html:70
 msgid "First name"
 msgstr "Prénom"
 
 #. profile, an error under the first name field (real name chosen).
-#: app/templates/profile.html:73
+#: app/templates/profile.html:74
 msgid "Enter your first name."
 msgstr "Saisissez votre prénom."
 
-#: app/templates/aanmelden/aanmelden.html:107 app/templates/profile.html:76
+#: app/templates/aanmelden/aanmelden.html:100 app/templates/profile.html:77
 msgid "Last name"
 msgstr "Nom"
 
 #. profile, an error under the last name field (real name chosen).
-#: app/templates/profile.html:80
+#: app/templates/profile.html:81
 msgid "Enter your last name."
 msgstr "Saisissez votre nom."
 
-#: app/templates/admin/dashboard.html:87 app/templates/profile.html:84
+#: app/templates/admin/dashboard.html:87 app/templates/profile.html:85
 msgid "LinkedIn profile"
 msgstr "Profil LinkedIn"
 
 #: app/templates/events/form.html:63 app/templates/issues/new.html:160
-#: app/templates/profile.html:84
+#: app/templates/profile.html:85
 msgid "optional"
 msgstr "facultatif"
 
-#: app/templates/aanmelden/aanmelden.html:125 app/templates/profile.html:88
+#: app/templates/aanmelden/aanmelden.html:118 app/templates/profile.html:89
 msgid "https://www.linkedin.com/in/your-name"
 msgstr "https://www.linkedin.com/in/votre-nom"
 
-#: app/templates/aanmelden/aanmelden.html:133 app/templates/profile.html:89
+#: app/templates/aanmelden/aanmelden.html:126 app/templates/profile.html:90
 msgid "Enter a valid LinkedIn URL (https://www.linkedin.com/in/…)."
 msgstr "Saisissez une URL LinkedIn valide (https://www.linkedin.com/in/…)."
 
 #. profile, the checkbox before you take part under your real name.
-#: app/templates/profile.html:94
+#: app/templates/profile.html:95
 msgid "I understand that my real name will then be visible on all my contributions in the forum."
 msgstr "Je comprends que mon vrai nom sera alors visible sur toutes mes contributions dans le forum."
 
-#: app/templates/profile.html:96
+#: app/templates/profile.html:97
 msgid "Please first confirm that your real name may become visible."
 msgstr "Confirmez d'abord que votre vrai nom peut devenir visible."
 
 #. profile, the eyebrow of the section with what you may fill in but do not
 #. have to.
-#: app/templates/aanmelden/aanmelden.html:92
 #: app/templates/issues/final_new.html:48 app/templates/issues/new.html:219
-#: app/templates/issues/proposal_new.html:33 app/templates/profile.html:139
+#: app/templates/issues/proposal_new.html:33 app/templates/profile.html:140
 msgid "Optional"
 msgstr "Facultatif"
 
 #. profile, About me: the title of the voluntary questions (who takes part in
 #. the votes).
 #: app/templates/issues/_ip_vote.html:78 app/templates/issues/_ip_vote.html:87
-#: app/templates/issues/_ip_vote.html:92 app/templates/profile.html:143
+#: app/templates/issues/_ip_vote.html:92 app/templates/profile.html:144
 msgid "Who votes?"
 msgstr "Qui vote ?"
 
 #. profile, About me: why we ask. "results": the outcome of the votes of an
 #. issue.
-#: app/templates/issues/_ip_vote.html:79 app/templates/profile.html:145
+#: app/templates/issues/_ip_vote.html:79 app/templates/profile.html:146
 msgid "When results are shown, we show how the group of voters is made up, only in groups of at least 10 people. Never who voted what."
 msgstr "Lors des résultats, nous montrons la composition du groupe de votants, uniquement par groupes d'au moins 10 personnes. Jamais qui a voté quoi."
 
 #. a link to the privacy statement.
 #: app/templates/issues/_ip_vote.html:80
 #: app/templates/issues/_participation.html:18
-#: app/templates/issues/_participation.html:69 app/templates/profile.html:146
+#: app/templates/issues/_participation.html:69 app/templates/profile.html:147
 msgid "Why we ask this"
 msgstr "Pourquoi nous le demandons"
 
 #. profile, About me: a button that removes the answers.
-#: app/templates/profile.html:152
+#: app/templates/profile.html:153
 msgid "Clear answers"
 msgstr "Effacer les réponses"
 
 #. profile, Settings: the heading above the language buttons.
 #: app/templates/admin/language_monitor.html:31
-#: app/templates/admin/language_monitor.html:70 app/templates/profile.html:167
+#: app/templates/admin/language_monitor.html:70 app/templates/profile.html:168
 msgid "Language"
 msgstr "Langue"
 
 #. profile, Settings: the heading above the switch for automatic translation.
-#: app/templates/profile.html:178
+#: app/templates/profile.html:179
 msgid "Automatic translation"
 msgstr "Traduction automatique"
 
-#: app/templates/profile.html:190
+#: app/templates/profile.html:191
 msgid "Automatically translate posts to English"
 msgstr "Traduire automatiquement les messages en français"
 
-#: app/templates/profile.html:194
+#: app/templates/profile.html:195
 msgid "Posts in another language are automatically translated when you open a conversation."
 msgstr "Les messages dans une autre langue sont traduits automatiquement à l'ouverture d'une conversation."
 
-#: app/templates/profile.html:201
+#: app/templates/profile.html:202
 msgid "choose what you hear about, and where"
 msgstr "choisissez les sujets de vos notifications, et où les recevoir"
 
-#: app/templates/profile.html:207
+#: app/templates/profile.html:208
 msgid "Change password"
 msgstr "Changer le mot de passe"
 
-#: app/templates/profile.html:214
+#: app/templates/profile.html:215
 msgid "Current password"
 msgstr "Mot de passe actuel"
 
-#: app/templates/profile.html:226
+#: app/templates/profile.html:224
 msgid "Enter your current password."
 msgstr "Saisissez votre mot de passe actuel."
 
-#: app/templates/profile.html:232 app/templates/wachtwoord_reset.html:27
-#: app/templates/wachtwoord_reset.html:35
+#: app/templates/profile.html:230 app/templates/wachtwoord_reset.html:28
+#: app/templates/wachtwoord_reset.html:36
 msgid "New password"
 msgstr "Nouveau mot de passe"
 
 #. profile, the label of the field where you type the new password again.
-#: app/templates/profile.html:254
+#: app/templates/profile.html:249
 msgid "Repeat new password"
 msgstr "Répétez le nouveau mot de passe"
 
-#: app/templates/aanmelden/aanmelden.html:356 app/templates/profile.html:347
-#: app/templates/wachtwoord_reset.html:112
+#: app/templates/aanmelden/aanmelden.html:323 app/templates/profile.html:331
+#: app/templates/wachtwoord_reset.html:99
 msgid "Weak"
 msgstr "Faible"
 
-#: app/templates/aanmelden/aanmelden.html:356 app/templates/profile.html:347
-#: app/templates/wachtwoord_reset.html:112
+#: app/templates/aanmelden/aanmelden.html:323 app/templates/profile.html:331
+#: app/templates/wachtwoord_reset.html:99
 msgid "Fair"
 msgstr "Moyen"
 
-#: app/templates/aanmelden/aanmelden.html:356 app/templates/profile.html:347
-#: app/templates/wachtwoord_reset.html:112
+#: app/templates/aanmelden/aanmelden.html:323 app/templates/profile.html:331
+#: app/templates/wachtwoord_reset.html:99
 msgid "Strong"
 msgstr "Fort"
 
-#: app/templates/profile.html:378
+#: app/templates/profile.html:362
 msgid "Danger zone"
 msgstr "Zone de danger"
 
@@ -3932,17 +3951,17 @@ msgstr "Zone de danger"
 #: app/templates/moderator/gebruiker.html:220
 #: app/templates/moderator/gebruiker.html:227
 #: app/templates/moderator/gebruiker_verwijderen.html:2
-#: app/templates/profile.html:381
+#: app/templates/profile.html:365
 msgid "Delete account"
 msgstr "Supprimer le compte"
 
 #. profile, Danger zone and the confirmation window: what deleting your account
 #. does. Contributions stay under a placeholder name, without yours.
-#: app/templates/profile.html:385 app/templates/profile.html:416
+#: app/templates/profile.html:369 app/templates/profile.html:400
 msgid "This deletes your account and your personal data. Your contributions stay, without your name, so the conversations remain readable. This cannot be undone."
 msgstr "Cela supprime votre compte et vos données personnelles. Vos contributions restent, sans votre nom, afin que les conversations restent lisibles. Cette action est irréversible."
 
-#: app/templates/profile.html:390
+#: app/templates/profile.html:374
 msgid "Delete my account"
 msgstr "Supprimer mon compte"
 
@@ -3961,15 +3980,15 @@ msgstr "Supprimer mon compte"
 #: app/templates/issues/proposal_new.html:48
 #: app/templates/issues/verwijderen.html:76
 #: app/templates/moderator/gebruiker_verwijderen.html:68
-#: app/templates/profile.html:403 app/templates/profile.html:424
+#: app/templates/profile.html:387 app/templates/profile.html:408
 msgid "Cancel"
 msgstr "Annuler"
 
-#: app/templates/profile.html:412
+#: app/templates/profile.html:396
 msgid "Are you sure?"
 msgstr "Vous confirmez ?"
 
-#: app/templates/profile.html:428
+#: app/templates/profile.html:412
 msgid "Yes, delete my account"
 msgstr "Oui, supprimer mon compte"
 
@@ -4003,45 +4022,45 @@ msgstr "Votre compte a bien été créé. Vous pouvez maintenant vous connecter.
 msgid "Create another account"
 msgstr "Créer un autre compte"
 
-#: app/templates/wachtwoord_reset.html:2
+#: app/templates/wachtwoord_reset.html:3
 msgid "Choose new password"
 msgstr "Choisir un nouveau mot de passe"
 
-#: app/templates/wachtwoord_reset.html:15
+#: app/templates/wachtwoord_reset.html:16
 msgid "Link expired"
 msgstr "Lien expiré"
 
-#: app/templates/wachtwoord_reset.html:16
+#: app/templates/wachtwoord_reset.html:17
 msgid "This link is no longer valid."
 msgstr "Ce lien n'est plus valide."
 
-#: app/templates/wachtwoord_reset.html:18
+#: app/templates/wachtwoord_reset.html:19
 msgid "The reset link has expired or is invalid. Request a new one below."
 msgstr "Le lien de réinitialisation a expiré ou n'est pas valide. Demandez-en un nouveau ci-dessous."
 
-#: app/templates/wachtwoord_reset.html:22
+#: app/templates/wachtwoord_reset.html:23
 msgid "Request new link"
 msgstr "Demander un nouveau lien"
 
-#: app/templates/wachtwoord_reset.html:28
+#: app/templates/wachtwoord_reset.html:29
 msgid "Choose a new password."
 msgstr "Choisissez un nouveau mot de passe."
 
-#: app/templates/aanmelden/aanmelden.html:61
-#: app/templates/wachtwoord_reset.html:39
+#: app/templates/aanmelden/aanmelden.html:59
+#: app/templates/wachtwoord_reset.html:40
 msgid "Min. 8 characters"
 msgstr "Min. 8 caractères"
 
-#: app/templates/wachtwoord_reset.html:56
+#: app/templates/wachtwoord_reset.html:54
 msgid "Confirm new password"
 msgstr "Confirmer le nouveau mot de passe"
 
-#: app/templates/aanmelden/aanmelden.html:81
-#: app/templates/wachtwoord_reset.html:60
+#: app/templates/aanmelden/aanmelden.html:76
+#: app/templates/wachtwoord_reset.html:58
 msgid "Repeat your password"
 msgstr "Répétez votre mot de passe"
 
-#: app/templates/wachtwoord_reset.html:72
+#: app/templates/wachtwoord_reset.html:67
 msgid "Save new password"
 msgstr "Enregistrer le nouveau mot de passe"
 
@@ -4066,65 +4085,69 @@ msgstr "Envoyer le lien"
 msgid "Back to log in"
 msgstr "Retour à la connexion"
 
-#: app/templates/aanmelden/aanmelden.html:2
+#: app/templates/aanmelden/aanmelden.html:3
 msgid "Join us"
 msgstr "Participez"
 
-#: app/templates/aanmelden/aanmelden.html:19
+#: app/templates/aanmelden/aanmelden.html:20
 msgid "Join the conversation."
 msgstr "Rejoignez la conversation."
 
 #. sign-up, the line under the heading.
-#: app/templates/aanmelden/aanmelden.html:22
+#: app/templates/aanmelden/aanmelden.html:23
 msgid "Expert or layperson, 16 or 96, under a username and optionally under your own name with LinkedIn."
 msgstr "Expert ou profane, 16 ou 96 ans, sous un nom d'utilisateur et, si vous le souhaitez, sous votre propre nom avec LinkedIn."
 
-#: app/templates/aanmelden/aanmelden.html:24
-msgid "You must be at least 16 years old."
-msgstr "Vous devez avoir au moins 16 ans."
-
-#: app/templates/aanmelden/aanmelden.html:51
+#: app/templates/aanmelden/aanmelden.html:49
 msgid "This email address is already in use."
 msgstr "Cette adresse e-mail est déjà utilisée."
 
-#: app/templates/aanmelden/aanmelden.html:77
+#: app/templates/aanmelden/aanmelden.html:72
 msgid "Confirm password"
 msgstr "Confirmer le mot de passe"
 
-#: app/templates/aanmelden/aanmelden.html:95
-msgid "These details stay private. In your profile you can later choose to show your real name and LinkedIn; only then are they visible to others."
-msgstr "Ces informations restent privées. Dans votre profil, vous pourrez choisir plus tard d'afficher votre vrai nom et votre LinkedIn ; ils ne seront visibles par les autres qu'à ce moment-là."
+#. sign-up, the heading above first name, last name and LinkedIn.
+#: app/templates/aanmelden/aanmelden.html:85
+msgid "Take part under your own name (optional)"
+msgstr "Participer sous votre propre nom (facultatif)"
 
-#: app/templates/aanmelden/aanmelden.html:114
+#. sign-up, under the heading "Take part under your own name (optional)"; with
+#. a name the account starts under the real name, as the choice "Under my real
+#. name" in the profile.
+#: app/templates/aanmelden/aanmelden.html:89
+msgid "If you fill in your name, others will see it with your contributions instead of your username. You can always switch back in your profile."
+msgstr "Si vous indiquez votre nom, les autres le verront à côté de vos contributions au lieu de votre nom d'utilisateur. Vous pouvez revenir en arrière à tout moment dans votre profil."
+
+#: app/templates/aanmelden/aanmelden.html:107
 msgid "Fill in both first and last name, or leave both empty."
 msgstr "Indiquez à la fois le prénom et le nom, ou laissez les deux vides."
 
-#: app/templates/aanmelden/aanmelden.html:119
+#: app/templates/aanmelden/aanmelden.html:112
 msgid "LinkedIn profile URL"
 msgstr "URL du profil LinkedIn"
 
-#: app/templates/aanmelden/aanmelden.html:129
+#: app/templates/aanmelden/aanmelden.html:122
 msgid "Find my profile"
 msgstr "Trouver mon profil"
 
-#: app/templates/aanmelden/aanmelden.html:136
+#: app/templates/aanmelden/aanmelden.html:129
 msgid "Find your profile, click on it and copy the URL from the address bar."
 msgstr "Trouvez votre profil, cliquez dessus et copiez l'URL de la barre d'adresse."
 
 #. button in the block "Take part": sign up.
-#: app/templates/aanmelden/aanmelden.html:156 app/templates/events/page.html:76
+#: app/templates/aanmelden/aanmelden.html:140 app/templates/events/page.html:76
 msgid "Create account"
 msgstr "Créer un compte"
 
-#: app/templates/aanmelden/aanmelden.html:173
+#: app/templates/aanmelden/aanmelden.html:157
 msgid "Register with Google"
 msgstr "S'inscrire avec Google"
 
-#: app/templates/aanmelden/aanmelden.html:177
+#: app/templates/aanmelden/aanmelden.html:161
 msgid "Already have an account?"
 msgstr "Vous avez déjà un compte ?"
 
-#: app/templates/aanmelden/aanmelden.html:178
+#: app/templates/aanmelden/aanmelden.html:162
 msgid "Log in here."
 msgstr "Connectez-vous ici."
 

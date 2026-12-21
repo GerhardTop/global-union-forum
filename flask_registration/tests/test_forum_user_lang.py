@@ -39,7 +39,7 @@ class TestRegistration:
         name = f'r_{uuid.uuid4().hex[:6]}'
         data = {'username': name, 'email': f'{name}@example.com', 'first_name': '', 'last_name': '',
                 'linkedin_url': '', 'password': 'ValidPassword123!', 'password_confirm': 'ValidPassword123!',
-                'accept_rules': '1'}
+                'accept_rules': '1', 'confirm_age': '1'}
         _req(_client(app, lang=lang), 'POST', '/aanmelden', data=data)
         user = User.query.filter_by(username=name).one()
         assert user.lang == lang

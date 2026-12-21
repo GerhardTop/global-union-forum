@@ -264,6 +264,7 @@ def aanmelden():
         form_data["email"]        = request.form.get("email", "").strip().lower()
         form_data["linkedin_url"] = request.form.get("linkedin_url", "").strip()
         form_data["accept_rules"] = request.form.get("accept_rules") == "1"
+        form_data["confirm_age"]  = request.form.get("confirm_age") == "1"
         password         = request.form.get("password", "")
         password_confirm = request.form.get("password_confirm", "")
 
@@ -296,6 +297,9 @@ def aanmelden():
         # Forum fase A: verplicht akkoord op de spelregels (/spelregels).
         if not form_data["accept_rules"]:
             errors["rules"] = True
+        # Artboard 20: 16 or older, required (the browser checks it first).
+        if not form_data["confirm_age"]:
+            errors["age"] = True
 
         if not errors:
             password_hash = bcrypt.generate_password_hash(password).decode("utf-8")
@@ -313,6 +317,10 @@ def aanmelden():
                 verified=bypass_verificatie,
             )
             user.accept_rules()  # wordt zo Contributor, zie errors["rules"] hierboven
+            user.confirm_age()
+            # Artboard 20: a name filled in means taking part under it, exactly
+            # the choice "Under my real name" in the profile (LinkedIn with it).
+            user.show_real_name = bool(form_data["first_name"] and form_data["last_name"])
             db.session.add(user)
             try:
                 db.session.commit()

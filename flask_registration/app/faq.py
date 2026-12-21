@@ -184,6 +184,11 @@ FAQ = [
         # TRANSLATORS: faq, vraag 4.5 en antwoord 4.5
         (lazy_gettext('What is the minimum age?'),
          lazy_gettext('Sixteen.')),
+        # TRANSLATORS: faq, vraag 4.5b en antwoord 4.5b (artboard 20: the checkbox "I am 16 or older" at sign-up)
+        (lazy_gettext('Why do I have to be 16 or older?'),
+         lazy_gettext('In the Netherlands and much of Europe you can give consent for the use of your personal data '
+                       'yourself from the age of 16. If you are younger, you need permission from a parent. That is '
+                       'why Global Union Forum is open from 16.')),
         # TRANSLATORS: faq, vraag 4.6 en antwoord 4.6
         (lazy_gettext('How do I delete my account or my data?'),
          lazy_gettext('You can do that in your account settings or on request. Your personal data, such as your email '

@@ -338,6 +338,7 @@ def kies_gebruikersnaam():
     if form.validate_on_submit():
         username = form.username.data.strip()
         accept_rules = request.form.get("accept_rules") == "1"
+        confirm_age = request.form.get("confirm_age") == "1"
         if not is_username_valid_format(username):
             errors = {"username_format": True}
         elif is_username_blacklisted(username):
@@ -348,13 +349,18 @@ def kies_gebruikersnaam():
             errors = {}
         if needs_rules and not accept_rules:
             errors["rules"] = True
+        # Artboard 20: 16 or older, required for a new account (with the rules).
+        if needs_rules and not confirm_age:
+            errors["age"] = True
         if errors:
             _stash_form_state("kies_gebruikersnaam", errors,
-                              {"username": username, "accept_rules": accept_rules})
+                              {"username": username, "accept_rules": accept_rules,
+                               "confirm_age": confirm_age})
             return redirect(url_for('auth.kies_gebruikersnaam'), code=303)
         current_user.username = username
         if needs_rules:
             current_user.accept_rules()
+            current_user.confirm_age()
         try:
             db.session.commit()
         except IntegrityError:
@@ -373,7 +379,8 @@ def kies_gebruikersnaam():
 
     errors, stashed_data = _pop_form_state("kies_gebruikersnaam")
     form_data = {"username": stashed_data.get("username", ""),
-                 "accept_rules": stashed_data.get("accept_rules", False)}
+                 "accept_rules": stashed_data.get("accept_rules", False),
+                 "confirm_age": stashed_data.get("confirm_age", False)}
     return render_template('kies_gebruikersnaam.html', errors=errors, form_data=form_data, form=form,
                            needs_rules=needs_rules)
 

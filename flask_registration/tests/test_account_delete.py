@@ -134,7 +134,7 @@ def test_deleted_account_cannot_log_in_and_name_and_email_are_free(app, db, worl
 
     monkeypatch.setattr(social_module, '_send_verify_email', lambda *a, **k: None)
     _fresh(client, 'POST', '/aanmelden', data={
-        'accept_rules': '1', 'username': name, 'email': email,
+        'accept_rules': '1', 'confirm_age': '1', 'username': name, 'email': email,
         'password': PASSWORD, 'password_confirm': PASSWORD, 'age_ok': '1', 'age_confirmed': '1'})
     db.session.expire_all()
     fresh = User.query.filter_by(email=email).one()

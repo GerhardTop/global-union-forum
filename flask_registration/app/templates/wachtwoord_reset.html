@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_pw_toggle.html" import pw_toggle %}
 {% block title %}{{ _('Choose new password') }} · Global Union{% endblock %}
 
 {% block content_outer %}{% block content %}
@@ -38,10 +39,7 @@
                    class="gu-input{% if password_weak or password_mismatch %} gu-input--error{% endif %}"
                    placeholder="{{ _('Min. 8 characters') }}"
                    autocomplete="new-password" required>
-            <button type="button" class="gu-pw-toggle" aria-label="{{ _('Show password') }}">
-              <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-            </button>
+            {{ pw_toggle() }}
           </div>
           <p class="{{ 'gu-join__formError' if password_weak else 'gu-pw-hint' }}">
             {{ _('Password: 8 to 72 characters, with at least one capital letter, one number and one special character.') }}
@@ -59,10 +57,7 @@
                    class="gu-input{% if password_mismatch %} gu-input--error{% endif %}"
                    placeholder="{{ _('Repeat your password') }}"
                    autocomplete="new-password" required>
-            <button type="button" class="gu-pw-toggle" aria-label="{{ _('Show password') }}">
-              <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-            </button>
+            {{ pw_toggle() }}
           </div>
           <p class="gu-join__formError" id="pwMismatchError"{% if not password_mismatch %} style="display:none;"{% endif %}>{{ _('Passwords do not match.') }}</p>
         </div>
@@ -78,14 +73,6 @@
   </div>
 </div>
 <script nonce="{{ csp_nonce() }}">
-  document.querySelectorAll('.gu-pw-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var input = this.closest('.gu-pw-wrap').querySelector('input');
-      var isHidden = input.type === 'password';
-      input.type = isHidden ? 'text' : 'password';
-      this.classList.toggle('is-visible', isHidden);
-    });
-  });
 
   /* ── Blur-gebaseerde mismatch-validatie (zie aanmelden.html voor de
      NN/G-onderbouwing: niet per toetsaanslag, wel bij het verlaten van

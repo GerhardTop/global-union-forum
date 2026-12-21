@@ -90,6 +90,11 @@ class User(UserMixin, db.Model):
     # is_moderator blijft bestaan en wordt via set_role() synchroon gehouden.
     role                = db.Column(db.String(20), nullable=True, default=None)
     rules_accepted_at   = db.Column(db.DateTime, nullable=True, default=None)
+    # Artboard 20 (21 December 2026): when the member confirmed being 16 or
+    # older (the checkbox on the sign-up form or after signing up with
+    # Google). NULL for accounts from before; kept on anonymising, like
+    # rules_accepted_at (only a moment, no personal detail).
+    age_confirmed_at    = db.Column(db.DateTime, nullable=True, default=None)
     # Naamweergave in het forum: standaard het pseudoniem (@username). Alleen
     # als de gebruiker dit zelf aanzet (met bevestiging, zie profiel) komen
     # de echte naam en LinkedIn publiek bij zijn bijdragen te staan.
@@ -238,6 +243,11 @@ class User(UserMixin, db.Model):
             raise ValueError(f'onbekende rol: {role}')
         self.role = role
         self.is_moderator = role in _MODERATING_ROLES
+
+    def confirm_age(self):
+        """The member confirmed being 16 or older (sign-up)."""
+        if self.age_confirmed_at is None:
+            self.age_confirmed_at = datetime.utcnow()
 
     def accept_rules(self):
         """Akkoord op de spelregels; een nieuwe gebruiker wordt zo Contributor."""

@@ -48,6 +48,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Een andere grafiek vragen, en Grafiek vragen in de kolom Feiten (stap 1t) | /vraagstuk/<id>/cijfer/<post_id>, /vraagstuk/<id> | docs/design/andere-grafiek.html |
 | Discussie: sorteren op Beste of Tijd, met het i-knopje (stap 1t, familietest punt a) | /vraagstuk/<id> (discussie), Het gesprek | docs/design/discussie-sorteren.html |
 | Uitlegvideo: videokaart onder de titel van de startpagina (computer en telefoon) en het venster na een klik (stap 1u, familietest punt c) | / | docs/design/uitlegvideo.html |
+| Aanmeldformulier (artboard 20): rode sterretjes bij verplichte velden, smalle velden, onder je eigen naam meedoen (optioneel), alleen de gedragsregels, het vinkje 16 jaar of ouder; ook de gebruikersnaam na aanmelden met Google | /aanmelden, /kies-gebruikersnaam | docs/design/aanmelden.html |
 
 Main.html toont nu ook de ingang naar het vraagstukbeheer: in de rechterkolom "Vraagstukken beheren" staat per vraagstuk een Beheer-link naar docs/design/beheer.html. Toegang.html is niet het rollenbeheer, maar de ingang van de verwijder-flow: het Beheer-menu op het vraagstuk (fasen beheren, archiveren, verwijderen). Gebruiker.html (gebruikersmoderatie: waarschuwingen, schorsingen, account verwijderen) is een geplande functie en nog niet gebouwd.
 

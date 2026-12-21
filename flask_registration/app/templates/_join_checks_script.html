@@ -1,0 +1,39 @@
+{#
+  With _join_checks.html: an error from the server on one of the two
+  checkboxes brings it into view with the focus on it; ticking it hides its
+  error. On a form with data-join-checks (choosing a username) the script
+  also checks both before sending; the sign-up form checks them in its own
+  check of all fields.
+#}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    var pairs = [['accept_rules', 'rulesError'], ['confirm_age', 'ageError']];
+    pairs.forEach(function (p) {
+      var box = document.getElementById(p[0]), err = document.getElementById(p[1]);
+      if (box && err) box.addEventListener('change', function () { if (this.checked) err.style.display = 'none'; });
+    });
+    var form = document.querySelector('form[data-join-checks]');
+    if (form) form.addEventListener('submit', function (e) {
+      var first = null;
+      pairs.forEach(function (p) {
+        var box = document.getElementById(p[0]), err = document.getElementById(p[1]);
+        if (!box || !err) return;
+        err.style.display = box.checked ? 'none' : '';
+        if (!box.checked && !first) first = box;
+      });
+      if (first) {
+        e.preventDefault();
+        first.scrollIntoView({ block: 'center' });
+        first.focus({ preventScroll: true });
+      }
+    });
+    {%- set first_error = 'accept_rules' if errors.rules else ('confirm_age' if errors.age else '') %}
+    {%- if first_error %}
+    var bad = document.getElementById({{ first_error | tojson }});
+    if (bad) {
+      bad.focus({ preventScroll: true });
+      bad.scrollIntoView({ block: 'center' });
+    }
+    {%- endif %}
+  })();
+</script>

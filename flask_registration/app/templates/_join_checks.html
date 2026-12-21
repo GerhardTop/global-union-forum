@@ -1,0 +1,25 @@
+{#
+  The end of the sign-up form (aanmelden/aanmelden.html) and of choosing a
+  username after signing up with Google (kies_gebruikersnaam.html, only when
+  the rules are not accepted yet): the conduct rules, without a frame or the
+  quality guidelines (docs/design/aanmelden.html), and two required
+  checkboxes: the conduct rules and the age. The server checks both again
+  (errors.rules, errors.age); _join_checks_script.html checks them in the
+  browser before sending and brings a server error into view.
+  Context: errors, form_data.
+#}
+<div class="gu-join__field" id="rulesField">
+  {% with compact=true, only_conduct=true %}{% include '_rules_list.html' %}{% endwith %}
+  <label class="gu-join__check" for="accept_rules">
+    <input type="checkbox" id="accept_rules" name="accept_rules" value="1"{% if form_data.accept_rules %} checked{% endif %}>
+    <span>{{ _('I accept the conduct rules') }}</span>
+  </label>
+  <p class="gu-join__formError" id="rulesError"{% if not errors.rules %} style="display:none;"{% endif %}>{{ _('Please accept the conduct rules to continue.') }}</p>
+  <label class="gu-join__check" for="confirm_age">
+    <input type="checkbox" id="confirm_age" name="confirm_age" value="1"{% if form_data.confirm_age %} checked{% endif %}>
+    {#- TRANSLATORS: sign-up, the required checkbox under "I accept the conduct rules". #}
+    <span>{{ _('I am 16 or older') }}</span>
+  </label>
+  {#- TRANSLATORS: sign-up, the error when the checkbox "I am 16 or older" is not ticked. #}
+  <p class="gu-join__formError" id="ageError"{% if not errors.age %} style="display:none;"{% endif %}>{{ _('Confirm that you are 16 or older to continue.') }}</p>
+</div>

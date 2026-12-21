@@ -68,7 +68,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 
 ## 7. Privacy
 
-- **Weinig gegevens.** We vragen alleen wat nodig is: een gebruikersnaam, een e-mailadres en een wachtwoord (of inloggen met Google). Een naam en LinkedIn zijn vrijwillig.
+- **Weinig gegevens.** We vragen alleen wat nodig is: een gebruikersnaam, een e-mailadres en een wachtwoord (of inloggen met Google), en de bevestiging dat je 16 jaar of ouder bent (we bewaren alleen het moment). Een naam en LinkedIn zijn vrijwillig; wie ze invult, doet mee onder de eigen naam en kan in het profiel altijd terug naar de gebruikersnaam.
 - **Gebruikersnamen.** Bijdragen staan op het forum onder je gebruikersnaam. Je echte naam is alleen zichtbaar als je daar zelf voor kiest; je e-mailadres ziet niemand.
 - **Een account verwijderen.** Als je je account verwijdert, halen we je persoonsgegevens weg. Je openbare bijdragen blijven staan maar worden geanonimiseerd, zodat een gesprek leesbaar blijft.
 - **Representativiteit.** De vragen over wie er stemt (geboortejaar, geslacht, opleiding, land) zijn vrijwillig. Niemand ziet jouw antwoorden, ook een moderator niet. Bij een uitslag tonen we alleen totalen van groepen van minstens 10 mensen, nooit wie wat stemde.

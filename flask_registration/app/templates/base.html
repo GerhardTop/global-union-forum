@@ -117,5 +117,7 @@
     {% include '_saved_script.html' %}
     {# Accessibility: fields with an error are linked to their error text (static/js/field_errors.js). #}
     <script src="{{ static_v('js/field_errors.js') }}" nonce="{{ csp_nonce() }}" defer></script>
+    {# The eye button in a password field (templates/_pw_toggle.html). #}
+    <script src="{{ static_v('js/pw_toggle.js') }}" nonce="{{ csp_nonce() }}" defer></script>
 </body>
 </html>

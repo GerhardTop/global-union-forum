@@ -284,6 +284,7 @@ class TestNewUsersMustAcceptRules:
                 'password': 'ValidPassword123!', 'password_confirm': 'ValidPassword123!'}
         if accept:
             data['accept_rules'] = '1'
+            data['confirm_age'] = '1'
         return data, _req(client, 'POST', '/aanmelden', data=data)
 
     def test_registration_without_acceptance_is_refused(self, app, db):
@@ -293,7 +294,7 @@ class TestNewUsersMustAcceptRules:
         assert User.query.filter_by(email=data['email']).count() == 0
         page = _req(client, 'GET', '/aanmelden').get_data(as_text=True)
         assert 'Ga akkoord met de gedragsregels om verder te gaan.' in page
-        assert "getElementById('rulesField').scrollIntoView" in page
+        assert 'var bad = document.getElementById("accept_rules")' in page and 'bad.scrollIntoView' in page
         # Ingevulde gegevens blijven staan (PRG), het vinkje staat nog uit.
         assert data['username'] in page
 
@@ -317,7 +318,7 @@ class TestNewUsersMustAcceptRules:
         db.session.expire_all()
         assert db.session.get(User, google_user.id).username == 'user_abc123'
 
-        _req(client, 'POST', '/kies-gebruikersnaam', data={'username': 'gekozen_naam', 'accept_rules': '1'})
+        _req(client, 'POST', '/kies-gebruikersnaam', data={'username': 'gekozen_naam', 'accept_rules': '1', 'confirm_age': '1'})
         db.session.expire_all()
         saved = db.session.get(User, google_user.id)
         assert saved.username == 'gekozen_naam' and saved.can_contribute()

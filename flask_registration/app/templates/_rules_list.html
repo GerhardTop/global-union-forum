@@ -6,7 +6,9 @@
   kwaliteitskeurmerk). Nummering per groep. Gebruikt op /spelregels en
   compact in het registratieformulier (aanmelden, kies-gebruikersnaam), zodat
   je ze daar in één keer leest zonder weg te navigeren.
-  Context: lang, compact (true voor de compacte variant).
+  Context: lang, compact (true voor de compacte variant), only_conduct (true:
+  alleen de gedragsregels, zonder de kwaliteitsrichtlijnen; het
+  registratieformulier, docs/design/aanmelden.html).
 #}
 {# Headings h2 and h3 in both variants: the page around them has one h1
    (accessibility, docs/toegankelijkheid.md); the compact look comes from the classes. #}
@@ -43,6 +45,7 @@
     </li>
   </ol>
 </section>
+{% if not only_conduct %}
 <section class="gu-rules-group{% if compact %} gu-rules-group--compact{% endif %}" id="kwaliteitsrichtlijnen" aria-labelledby="kwaliteitsrichtlijnen-title">
   <{{ hg }} class="gu-rules-group__title" id="kwaliteitsrichtlijnen-title">{{ _('Quality guidelines') }}</{{ hg }}>
   <p class="gu-rules-group__intro">{{ _('This is not an obligation. Follow them and your contribution is more likely to earn the quality mark.') }}</p>
@@ -63,3 +66,4 @@
     </li>
   </ol>
 </section>
+{% endif %}

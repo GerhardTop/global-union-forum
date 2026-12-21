@@ -308,10 +308,12 @@ class TestNoTranslateHint:
 class TestRegistrationForm:
     def test_privacy_note_rules_block_and_client_validation(self, app):
         html = _req(_client(app), 'GET', '/aanmelden').get_data(as_text=True)
-        assert 'Deze gegevens blijven privé.' in html
-        block = html[html.index('class="gu-join__rules"'):html.index('id="accept_rules"')]
-        for anchor in ('gedrag-1', 'gedrag-2', 'gedrag-3', 'kwaliteit-1', 'kwaliteit-2'):
+        assert 'Vul je je naam in, dan zien anderen die bij je bijdragen' in html
+        # Artboard 20: only the conduct rules, without a frame or the quality guidelines.
+        block = html[html.index('id="rulesField"'):html.index('id="accept_rules"')]
+        for anchor in ('gedrag-1', 'gedrag-2', 'gedrag-3'):
             assert f'id="{anchor}"' in block
+        assert 'kwaliteit-1' not in html and 'class="gu-join__rules"' not in html
         assert 'gu-rules--compact' in block and 'Over het idee, niet de persoon' in block
         assert "form.addEventListener('submit'" in html and 'id="rulesError"' in html
 
@@ -363,7 +365,7 @@ RULES = {
 
 class TestRulesInTwoGroups:
     @pytest.mark.parametrize('lang', ['nl', 'en'])
-    @pytest.mark.parametrize('path', ['/spelregels', '/aanmelden'])
+    @pytest.mark.parametrize('path', ['/spelregels'])
     def test_two_groups_with_intro_and_existing_texts(self, app, lang, path):
         html = _req(_client(app, lang=lang), 'GET', path).get_data(as_text=True)
         expected = RULES[lang]
@@ -383,10 +385,10 @@ class TestRulesInTwoGroups:
     def test_other_language_does_not_leak(self, app):
         nl = _req(_client(app, lang='nl'), 'GET', '/aanmelden').get_data(as_text=True)
         en = _req(_client(app, lang='en'), 'GET', '/aanmelden').get_data(as_text=True)
-        for text in ('Conduct rules', 'Quality guidelines', 'I accept the conduct rules',
-                     'You must be at least 16 years old.', 'Password: 8 to 72 characters'):
+        for text in ('Conduct rules', 'I accept the conduct rules', 'I am 16 or older',
+                     'Password: 8 to 72 characters'):
             assert text not in nl and text in en
-        assert 'Deze gegevens blijven privé.' in nl  # de catalogus is compleet, geen terugval op Engels
+        assert 'Onder je eigen naam meedoen (optioneel)' in nl  # de catalogus is compleet, geen terugval op Engels
 
     @pytest.mark.parametrize('lang,moderators,old', [
         ('nl', ('Moderators houden toezicht op de gedragsregels.', 'wordt niet verwijderd maar verplaatst',
@@ -403,10 +405,10 @@ class TestRulesInTwoGroups:
         assert old not in html and 'href="/achtergrond"' in html
 
     @pytest.mark.parametrize('lang,texts', [
-        ('nl', ('Je moet minstens 16 jaar zijn.',
+        ('nl', ('Ik ben 16 jaar of ouder',
                 'Wachtwoord: 8 tot 72 tekens, met minstens een hoofdletter, een cijfer en een speciaal teken.',
                 'Ik ga akkoord met de gedragsregels')),
-        ('en', ('You must be at least 16 years old.',
+        ('en', ('I am 16 or older',
                 'Password: 8 to 72 characters, with at least one capital letter, one number and one special character.',
                 'I accept the conduct rules')),
     ])
@@ -415,9 +417,9 @@ class TestRulesInTwoGroups:
         for text in texts:
             assert text in html
         assert 'Password must be between' not in html and 'Wachtwoord moet tussen' not in html
-        # Het vinkje volgt op beide groepen: je accepteert de gedragsregels, de
-        # richtlijnen zijn alleen informatie.
-        assert html.index('id="kwaliteitsrichtlijnen"') < html.index('id="accept_rules"')
+        # The checkbox follows the conduct rules; the age checkbox comes after it.
+        assert html.index('id="gedragsregels"') < html.index('id="accept_rules"') < html.index('id="confirm_age"')
+        assert 'You must be at least 16 years old.' not in html and 'Je moet minstens 16 jaar zijn.' not in html
 
     def test_missing_checkbox_error_mentions_conduct_rules(self, app):
         data = {'username': f'r_{uuid.uuid4().hex[:6]}', 'email': f'{uuid.uuid4().hex[:6]}@example.com',
@@ -537,7 +539,7 @@ class TestAcceptanceTextsConsistent:
 # ── Privacyverklaring ────────────────────────────────────────────────────
 
 PRIVACY = {
-    'nl': ['Privacyverklaring Global Union Forum', 'Laatst bijgewerkt: 20 december 2026',
+    'nl': ['Privacyverklaring Global Union Forum', 'Laatst bijgewerkt: 21 december 2026',
            'Stichting Global Union Forum (in oprichting)', 'Welke gegevens we verzamelen',
            'Anthropic (automatische vertaling en het kwaliteitsoordeel)',
            'Neon (database) en Render (hosting), allebei in Frankfurt, binnen de Europese Unie',
@@ -547,7 +549,7 @@ PRIVACY = {
            'Technische loggegevens bewaren we zes maanden.',
            'Je moet minstens 16 jaar zijn om een account aan te maken.',
            'Autoriteit Persoonsgegevens', 'De datum bovenaan laat zien wanneer we dat voor het laatst deden.'],
-    'en': ['Privacy statement Global Union Forum', 'Last updated: 20 December 2026',
+    'en': ['Privacy statement Global Union Forum', 'Last updated: 21 December 2026',
            'Stichting Global Union Forum (in formation)', 'What data we collect',
            'Anthropic (automatic translation and the quality assessment)',
            'both in Frankfurt, inside the European Union', 'Google (signing in with Google)',
@@ -562,14 +564,14 @@ PRIVACY = {
 
 class TestPrivacyPage:
     @pytest.mark.parametrize('lang,expected,later', [
-        ('nl', 'Laatst bijgewerkt: 20 december 2026', 'Laatst bijgewerkt: 5 maart 2027'),
-        ('de', 'Zuletzt aktualisiert: 20. Dezember 2026', 'Zuletzt aktualisiert: 5. März 2027'),
+        ('nl', 'Laatst bijgewerkt: 21 december 2026', 'Laatst bijgewerkt: 5 maart 2027'),
+        ('de', 'Zuletzt aktualisiert: 21. Dezember 2026', 'Zuletzt aktualisiert: 5. März 2027'),
     ])
     def test_the_date_comes_from_the_code_in_the_readers_language(self, app, monkeypatch, lang, expected, later):
         from datetime import date
         import sys
         main_routes = sys.modules["app.routes.main"]   # (app.routes.main is also the blueprint's name)
-        assert main_routes.PRIVACY_UPDATED == date(2026, 12, 20)   # Google sign-in, Frankfurt (sessions before)
+        assert main_routes.PRIVACY_UPDATED == date(2026, 12, 21)   # artboard 20 (Google sign-in before)
         html = _req(_client(app, lang=lang), 'GET', '/privacy').get_data(as_text=True)
         assert f'class="gu-legal__updated">{expected}</p>' in html
         # A change in substance: only PRIVACY_UPDATED changes, the sentence follows.
@@ -594,7 +596,8 @@ class TestPrivacyPage:
     def test_link_on_registration_page_and_in_footer(self, app, lang):
         html = _req(_client(app, lang=lang), 'GET', '/aanmelden').get_data(as_text=True)
         form = html[html.index('class="gu-join__panel"'):html.index('</form>')]
-        assert '<a href="/privacy" class="gu-join__privacyLink">Privacy</a>' in form
+        # Artboard 20: the link in the block with your own name went; the footer keeps it.
+        assert 'gu-join__privacyLink' not in form
         footer = html[html.index('<footer'):]
         rules = '>Spelregels</a>' if lang == 'nl' else '>Ground rules</a>'
         after_rules = footer[footer.index(rules):]

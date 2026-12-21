@@ -839,6 +839,13 @@ select[size="0"]:not([multiple]) {
 }
 .gu-input--error { border-color: var(--gu-danger) !important; box-shadow: 0 0 0 3px rgba(238,28,37,.12); }
 .gu-join__formError { font-size: 14px; color: var(--gu-danger); margin: 6px 0 8px; }
+/* Artboard 20 (docs/design/aanmelden.html): a small red asterisk after the label of a
+   required field (aria-hidden; the field itself is required), and narrow fields
+   for username and passwords (full width on the phone). */
+.gu-join__req { color: var(--gu-danger); margin-inline-start: 3px; }
+.gu-join__field--narrow { max-width: 340px; }
+.gu-join__field > .gu-rules-group { margin-bottom: 12px; }
+.gu-join__field > .gu-join__check ~ .gu-join__check { margin-top: 6px; }
 .gu-join__badge {
   font-size: 12px;
   font-weight: 400;
@@ -1255,6 +1262,7 @@ select[size="0"]:not([multiple]) {
   margin: 5px 0 0;
   line-height: 1.5;
 }
+.gu-pw-strength[hidden] { display: none; }   /* the bar only once you type (display: flex beat [hidden]) */
 .gu-pw-strength {
   display: flex;
   align-items: center;
@@ -3427,6 +3435,7 @@ select[size="0"]:not([multiple]) {
   /* ── Aanmelden flow ─────────────────────────────────────── */
   .gu-join-page__inner { padding: 32px 20px 64px; }
   .gu-join__field--row { flex-direction: column; gap: 20px; }
+  .gu-join__field--narrow { max-width: none; }
   .gu-join__stepLabel { display: none; }
   .gu-join__panel { padding: 24px 20px 20px; }
 }

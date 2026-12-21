@@ -18,20 +18,17 @@
       {{ _('This is how other participants will see you in the conversation.') }}
     </p>
 
-    <form method="POST" action="{{ url_for('auth.kies_gebruikersnaam') }}" novalidate>
+    <form method="POST" action="{{ url_for('auth.kies_gebruikersnaam') }}" novalidate{% if needs_rules %} data-join-checks{% endif %}>
       {{ form.hidden_tag() }}
 
-      <div class="gu-join__field">
-        <label for="username">
-          {{ _('Username') }}
-          <span class="gu-join__badge">{{ _('publicly visible') }}</span>
-        </label>
+      <div class="gu-join__field gu-join__field--narrow">
+        <label for="username">{{ _('Username') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
         <input id="username" name="username" type="text"
                class="gu-input{% if errors.username_format or errors.username_blacklisted or errors.username_taken %} gu-input--error{% endif %}"
                value="{{ form_data.username }}" placeholder="sara_dv"
-               autofocus required minlength="3" maxlength="20">
+               {% if not (errors.rules or errors.age) %}autofocus {% endif %}required minlength="3" maxlength="20">
         <p class="gu-join__hint" id="usernameHint">
-          {{ _('3-20 characters: letters, numbers, - and _') }}
+          {{ _('Everyone can see this name. 3 to 20 characters: letters, numbers, - and _') }}
         </p>
         <p class="gu-join__formError" id="usernameError"{% if not (errors.username_format or errors.username_blacklisted or errors.username_taken) %} style="display:none;"{% endif %}>
           {% if errors.username_taken %}{{ _('This username is already taken.') }}
@@ -41,19 +38,8 @@
       </div>
 
       {% if needs_rules %}
-      <div class="gu-join__field" id="rulesField">
-        <section class="gu-join__rules" aria-labelledby="rulesHeading">
-          <p class="gu-join__optionalLabel" id="rulesHeading">{{ _('Ground rules') }}</p>
-          {% with compact=true %}{% include '_rules_list.html' %}{% endwith %}
-        </section>
-        <label class="gu-join__check" for="accept_rules">
-          <input type="checkbox" id="accept_rules" name="accept_rules" value="1"{% if form_data.accept_rules %} checked{% endif %}>
-          <span>{{ _('I accept the conduct rules') }}</span>
-        </label>
-        {% if errors.rules %}
-        <p class="gu-join__formError" id="rulesError">{{ _('Please accept the conduct rules to continue.') }}</p>
-        {% endif %}
-      </div>
+      <hr class="gu-join__divider">
+      {% include '_join_checks.html' %}
       {% endif %}
 
       <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg"
@@ -66,6 +52,7 @@
 
   </div>
 </div>
+{% if needs_rules %}{% include '_join_checks_script.html' %}{% endif %}
 <script nonce="{{ csp_nonce() }}">
   (function () {
     var messages = {

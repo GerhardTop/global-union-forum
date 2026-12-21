@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_pw_toggle.html" import pw_toggle %}
 {% block title %}{{ _('Join us') }} · Global Union{% endblock %}
 
 {% block content_outer %}{% block content %}
@@ -21,19 +22,16 @@
       <p class="gu-join__sub">
         {# TRANSLATORS: sign-up, the line under the heading. #}{{ _('Expert or layperson, 16 or 96, under a username and optionally under your own name with LinkedIn.') }}
       </p>
-      <p class="gu-join__hint gu-join__age">{{ _('You must be at least 16 years old.') }}</p>
 
-      <div class="gu-join__field">
-        <label for="username">
-          {{ _('Username') }}
-          <span class="gu-join__badge">{{ _('publicly visible') }}</span>
-        </label>
+      <div class="gu-join__field gu-join__field--narrow">
+        <label for="username">{{ _('Username') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
         <input id="username" name="username" type="text"
                class="gu-input{% if errors.username_format or errors.username_blacklisted or errors.username_taken %} gu-input--error{% endif %}"
-               value="{{ form_data.username }}" placeholder="sara_dv" required{% if not errors.rules %} autofocus{% endif %}
+               value="{{ form_data.username }}" placeholder="sara_dv" required{% if not (errors.rules or errors.age) %} autofocus{% endif %}
                minlength="3" maxlength="20">
         <p class="gu-join__hint" id="usernameHint">
-          {{ _('3-20 characters: letters, numbers, - and _') }}
+          {#- TRANSLATORS: the hint under the username on the sign-up form and after signing up with Google. #}
+          {{ _('Everyone can see this name. 3 to 20 characters: letters, numbers, - and _') }}
         </p>
         <p class="gu-join__formError" id="usernameError"{% if not (errors.username_format or errors.username_blacklisted or errors.username_taken) %} style="display:none;"{% endif %}>
           {% if errors.username_taken %}{{ _('This username is already taken.') }}
@@ -43,7 +41,7 @@
       </div>
 
       <div class="gu-join__field">
-        <label for="email">{{ _('Email address') }}</label>
+        <label for="email">{{ _('Email address') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
         <input id="email" name="email" type="email"
                class="gu-input{% if errors.email or errors.email_in_use %} gu-input--error{% endif %}"
                value="{{ form_data.email }}" placeholder="{{ _('name@example.com') }}" required>
@@ -53,16 +51,13 @@
         <p class="gu-join__formError" id="emailError"{% if not errors.email %} style="display:none;"{% endif %}>{{ _('Enter a valid email address.') }}</p>
       </div>
 
-      <div class="gu-join__field">
-        <label for="password">{{ _('Password') }}</label>
+      <div class="gu-join__field gu-join__field--narrow">
+        <label for="password">{{ _('Password') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
         <div class="gu-pw-wrap">
           <input id="password" name="password" type="password"
                  class="gu-input{% if errors.password or errors.password_mismatch %} gu-input--error{% endif %}"
                  placeholder="{{ _('Min. 8 characters') }}" required>
-          <button type="button" class="gu-pw-toggle" aria-label="{{ _('Show password') }}">
-            <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-          </button>
+          {{ pw_toggle() }}
         </div>
         <p class="{{ 'gu-join__formError' if errors.password else 'gu-pw-hint' }}" id="pwHint">
           {{ _('Password: 8 to 72 characters, with at least one capital letter, one number and one special character.') }}
@@ -73,27 +68,25 @@
         </div>
       </div>
 
-      <div class="gu-join__field">
-        <label for="password_confirm">{{ _('Confirm password') }}</label>
+      <div class="gu-join__field gu-join__field--narrow">
+        <label for="password_confirm">{{ _('Confirm password') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
         <div class="gu-pw-wrap">
           <input id="password_confirm" name="password_confirm" type="password"
                  class="gu-input{% if errors.password_mismatch %} gu-input--error{% endif %}"
                  placeholder="{{ _('Repeat your password') }}" required>
-          <button type="button" class="gu-pw-toggle" aria-label="{{ _('Show password') }}">
-            <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-          </button>
+          {{ pw_toggle() }}
         </div>
         <p class="gu-join__formError" id="pwMismatchError"{% if not errors.password_mismatch %} style="display:none;"{% endif %}>{{ _('Passwords do not match.') }}</p>
       </div>
 
       <hr class="gu-join__divider">
       <p class="gu-join__optionalLabel">
-        {{ _('Optional') }}
+        {#- TRANSLATORS: sign-up, the heading above first name, last name and LinkedIn. #}
+        {{ _('Take part under your own name (optional)') }}
       </p>
       <p class="gu-join__hint gu-join__optionalNote">
-        {{ _('These details stay private. In your profile you can later choose to show your real name and LinkedIn; only then are they visible to others.') }}
-        <a href="{{ url_for('main.privacy') }}" class="gu-join__privacyLink">{{ _('Privacy') }}</a>
+        {#- TRANSLATORS: sign-up, under the heading "Take part under your own name (optional)"; with a name the account starts under the real name, as the choice "Under my real name" in the profile. #}
+        {{ _('If you fill in your name, others will see it with your contributions instead of your username. You can always switch back in your profile.') }}
       </p>
 
       <div class="gu-join__field gu-join__field--row">
@@ -137,19 +130,10 @@
         </p>
       </div>
 
-      <div class="gu-join__field" id="rulesField">
-        {# Punt 4: de spelregels volledig en compact in het formulier. Je gaat
-           akkoord met de gedragsregels; de kwaliteitsrichtlijnen zijn informatie. #}
-        <section class="gu-join__rules" aria-labelledby="rulesHeading">
-          <p class="gu-join__optionalLabel" id="rulesHeading">{{ _('Ground rules') }}</p>
-          {% with compact=true %}{% include '_rules_list.html' %}{% endwith %}
-        </section>
-        <label class="gu-join__check" for="accept_rules">
-          <input type="checkbox" id="accept_rules" name="accept_rules" value="1"{% if form_data.accept_rules %} checked{% endif %}>
-          <span>{{ _('I accept the conduct rules') }}</span>
-        </label>
-        <p class="gu-join__formError" id="rulesError"{% if not errors.rules %} style="display:none;"{% endif %}>{{ _('Please accept the conduct rules to continue.') }}</p>
-      </div>
+      <hr class="gu-join__divider">
+      {# Artboard 20 (docs/design/aanmelden.html): only the conduct rules, which you
+         accept here; the quality guidelines are on /spelregels. #}
+      {% include '_join_checks.html' %}
 
       <div class="gu-join__actions gu-join__actions--right">
         <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
@@ -188,14 +172,7 @@
     </form>
   </div>
 </div>
-{% if errors.rules %}
-<script nonce="{{ csp_nonce() }}">
-  // Fout bij het spelregel-vinkje: in beeld brengen (het staat onderaan het
-  // formulier) en de focus erop zetten, in plaats van op de gebruikersnaam.
-  document.getElementById('accept_rules').focus({ preventScroll: true });
-  document.getElementById('rulesField').scrollIntoView({ block: 'center' });
-</script>
-{% endif %}
+{% include '_join_checks_script.html' %}
 <script nonce="{{ csp_nonce() }}">
   // Punt 3: controleer vóór verzenden wat de browser al kan controleren
   // (zelfde regels als de server), zodat je bij een vergeten vinkje of een
@@ -233,25 +210,15 @@
       first.classList.toggle('gu-input--error', pairBad);
       if (mark(last, el('namePairError'), pairBad)) problems.push(first);
       if (mark(null, el('rulesError'), !rules.checked)) problems.push(rules);
+      if (mark(null, el('ageError'), !el('confirm_age').checked)) problems.push(el('confirm_age'));
       if (problems.length) {
         e.preventDefault();
         problems[0].scrollIntoView({ block: 'center' });
         problems[0].focus({ preventScroll: true });
       }
     });
-    el('accept_rules').addEventListener('change', function () {
-      if (this.checked) el('rulesError').style.display = 'none';
-    });
   })();
 
-  document.querySelectorAll('.gu-pw-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var input = this.closest('.gu-pw-wrap').querySelector('input');
-      var isHidden = input.type === 'password';
-      input.type = isHidden ? 'text' : 'password';
-      this.classList.toggle('is-visible', isHidden);
-    });
-  });
 
   /* ── Blur-gebaseerde mismatch-validatie ──────────────────────────
      NN/G: niet per toetsaanslag (een confirm-veld is per definitie "fout"

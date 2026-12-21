@@ -113,6 +113,8 @@ def _migrate_columns():
                 alters.append('ALTER TABLE users ADD UNIQUE INDEX uq_users_google_id (google_id)')
         if 'password_changed_at' not in cols:
             alters.append('ALTER TABLE users ADD COLUMN password_changed_at TIMESTAMP NULL DEFAULT NULL')
+        if 'age_confirmed_at' not in cols:   # artboard 20: the age checkbox at sign-up
+            alters.append('ALTER TABLE users ADD COLUMN age_confirmed_at TIMESTAMP NULL DEFAULT NULL')
         # Pseudoniem-model (fase 1): first_name/last_name worden optioneel.
         for _col_name in ('first_name', 'last_name'):
             _col_info = next((c for c in user_col_list if c['name'] == _col_name), None)

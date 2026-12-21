@@ -148,3 +148,11 @@ Niet meer gebruiken: "Almost there!", "Email address confirmed!" (geen uitroepte
 | service providers | dienstverleners | Dienstleister | Bestaande vertaling uit de alinea over wie gegevens verwerkt. |
 | a fixed code of your Google account | een vaste code van je Google-account | fester Code deines Google-Kontos | De vaste id van het account bij Google, in gewone woorden; geen technische term als "ID" of "identifier". |
 | in Frankfurt, inside the European Union | in Frankfurt, binnen de Europese Unie | in Frankfurt, innerhalb der Europäischen Union | Waar de database (Neon) en de hosting (Render) staan. Stad: Frankfurt (Duitse naam, zonder "am Main"). |
+
+## Aanmeldformulier, artboard 20 (21 december 2026)
+
+| EN | NL | DE | Waarom |
+|---|---|---|---|
+| Take part under your own name (optional) | Onder je eigen naam meedoen (optioneel) | Unter deinem eigenen Namen mitmachen (optional) | Kop boven voornaam, achternaam en LinkedIn bij het aanmelden; een ingevulde naam betekent meedoen onder die naam. |
+| I am 16 or older | Ik ben 16 jaar of ouder | Ich bin 16 Jahre oder älter | Het verplichte vinkje onder de gedragsregels; ik-vorm zoals het vinkje voor de gedragsregels. |
+| Hide password | Wachtwoord verbergen | Passwort verbergen | Het label van het oogje als het wachtwoord zichtbaar is; tegenhanger van "Show password". |
