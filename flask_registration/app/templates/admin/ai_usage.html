@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{#
+  AI usage, for the admin (app/ai_usage.py): per month and purpose the number
+  of AI calls, the tokens and an estimated price, and whether the monthly
+  limit (AI_MONTHLY_TOKEN_LIMIT) is reached. Context: routes/admin.py ai_usage_page().
+#}
+{% block title %}{{ _('AI usage') }} · Global Union{% endblock %}
+
+{% block content_outer %}{% block content %}
+<div class="gu-admin" lang="{{ lang }}">
+  <div class="gu-admin__inner">
+    <div class="gu-admin__head">
+      <p class="gu-eyebrow"><a href="{{ url_for('admin.admin_dashboard') }}" class="gu-admin-table__threadlink">{{ _('Admin') }}</a></p>
+      <h1 class="gu-admin__title">{{ _('AI usage') }}</h1>
+      {#- TRANSLATORS: AI usage page, under the title; %(date)s is the date of the price list, %(months)s a number. #}
+      <p class="gu-quality__meta">{{ _('Estimated price in US dollars, from the list prices of %(date)s, without discounts. We keep the figures for %(months)s months.', date=prices_date, months=keep_months) }}</p>
+    </div>
+
+    <section class="gu-admin__section">
+      {#- TRANSLATORS: AI usage page: the heading above the monthly limit. #}
+      <p class="gu-eyebrow gu-eyebrow--section">{{ _('Monthly limit') }}</p>
+      {% if not cap %}
+      {#- TRANSLATORS: AI usage page: no monthly limit is set; %(num)s is a number of tokens. #}
+      <p class="gu-quality__meta" data-ai-limit="none">{{ _('No limit. This month: %(num)s tokens.', num=used | decimal) }}</p>
+      {% elif reached %}
+      {#- TRANSLATORS: AI usage page: the monthly limit is reached; %(used)s and %(limit)s are numbers of tokens. #}
+      <p class="gu-monitor__diff" data-ai-limit="reached">{{ _('Limit reached: %(used)s of %(limit)s tokens. Background figures and determining the area wait until next month; translation, the quality assessment and the conduct check go on.', used=used | decimal, limit=cap | decimal) }}</p>
+      {% else %}
+      {#- TRANSLATORS: AI usage page: the monthly limit is not reached yet; %(used)s and %(limit)s are numbers of tokens. #}
+      <p class="gu-quality__meta" data-ai-limit="ok">{{ _('This month: %(used)s of %(limit)s tokens.', used=used | decimal, limit=cap | decimal) }}</p>
+      {% endif %}
+    </section>
+
+    <section class="gu-admin__section">
+      {#- TRANSLATORS: AI usage page: the heading above the table per month. #}
+      <p class="gu-eyebrow gu-eyebrow--section">{{ _('Per month') }}</p>
+      {% if not months %}
+      {#- TRANSLATORS: AI usage page: the table is empty (T8: "Nog geen <dingen>."). #}
+      <p class="gu-quality__meta">{{ _('No AI calls yet.') }}</p>
+      {% else %}
+      <div class="gu-admin-table-wrap">
+        <table class="gu-admin-table" data-ai-usage>
+          <thead>
+            <tr>
+              {#- TRANSLATORS: AI usage page, table heading: what the AI was used for. #}
+              <th>{{ _('Purpose') }}</th>
+              {#- TRANSLATORS: AI usage page, table heading: the number of AI calls. #}
+              <th>{{ _('Calls') }}</th>
+              {#- TRANSLATORS: AI usage page, table heading: the tokens sent to the AI. #}
+              <th>{{ _('Input tokens') }}</th>
+              {#- TRANSLATORS: AI usage page, table heading: the tokens the AI wrote. #}
+              <th>{{ _('Output tokens') }}</th>
+              {#- TRANSLATORS: AI usage page, table heading: the estimated price in US dollars. #}
+              <th>{{ _('Price (USD)') }}</th>
+            </tr>
+          </thead>
+          {% for month_name, data, purposes in months %}
+          <tbody>
+            <tr><th colspan="5" scope="colgroup">{{ month_name }}</th></tr>
+            {% for label, key, line in purposes %}
+            <tr data-ai-row="{{ key }}">
+              <td>{{ label }}</td>
+              <td>{{ line.calls | decimal }}</td>
+              <td>{{ line.input | decimal }}</td>
+              <td>{{ line.output | decimal }}</td>
+              <td>{{ line.price | decimal(2) }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+              <td><strong>{{ _('Total') }}</strong></td>
+              <td><strong>{{ data.calls | decimal }}</strong></td>
+              <td><strong>{{ data.input | decimal }}</strong></td>
+              <td><strong>{{ data.output | decimal }}</strong></td>
+              <td data-ai-total><strong>{{ data.price | decimal(2) }}</strong></td>
+            </tr>
+          </tbody>
+          {% endfor %}
+        </table>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}{% endblock %}

@@ -5,7 +5,8 @@
   checks an empty field and the format (the sign-up form calls it in its
   own check before sending); on a form with data-username-submit it runs
   before sending too. On leaving the field the server says whether the
-  name is free. The server stays the safety net.
+  name is free; an answer about a name no longer in the field is ignored.
+  The server stays the safety net.
 */
 (function () {
   var FORMAT = /^[A-Za-z0-9_-]{3,20}$/;
@@ -40,6 +41,7 @@
       fetch(input.dataset.checkUrl, { method: 'POST', body: new URLSearchParams({ username: value }) })
         .then(function (r) { return r.json(); })
         .then(function (data) {
+          if (input.value.trim() !== value) return;   // typed on since: an old answer
           var key = { format: 'msgFormat', blacklisted: 'msgBlacklisted', taken: 'msgTaken' }[data.reason] || 'msgFormat';
           show(input, data.ok ? '' : input.dataset[key]);
         })

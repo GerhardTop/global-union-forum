@@ -14,6 +14,8 @@
         · <a href="{{ url_for('admin.admin_proposal_limits') }}" class="gu-admin-table__threadlink">{{ _('Proposals: maximum duration per phase') }}</a>
         · <a href="{{ url_for('admin.rights_settings') }}" class="gu-admin-table__threadlink">{{ _('Rights') }}</a>
         · <a href="{{ url_for('admin.translations_backlog') }}" class="gu-admin-table__threadlink">{{ _('Translations') }}</a>
+        {#- TRANSLATORS: link on the admin dashboard to the page with the use of the AI per month. #}
+        · <a href="{{ url_for('admin.ai_usage_page') }}" class="gu-admin-table__threadlink">{{ _('AI usage') }}</a>
       </p>
     </div>
 

@@ -120,6 +120,11 @@ class Config:
 
 
     ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+    # AI usage (app/ai_usage.py): a monthly limit of input plus output tokens.
+    # Empty: no limit. Above it only the tasks that can wait (background
+    # figures, determining the area) are skipped; translation, the quality
+    # assessment and the conduct check keep working.
+    AI_MONTHLY_TOKEN_LIMIT = int(os.environ["AI_MONTHLY_TOKEN_LIMIT"]) if os.environ.get("AI_MONTHLY_TOKEN_LIMIT", "").strip() else None
     # Background figures (docs/achtergrondcijfers.md): "1" switches on the AI
     # selection of charts (step 1d). Off by default; switch on after step 1h.
     BACKGROUND_FIGURES = os.environ.get("BACKGROUND_FIGURES", "") == "1"

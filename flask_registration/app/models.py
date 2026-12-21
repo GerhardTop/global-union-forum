@@ -1341,6 +1341,21 @@ class RoleChange(db.Model):
     created_at  = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
 
 
+class AiUsage(db.Model):
+    """One row per AI call (app/ai_usage.py): when, what for, which model and
+    how many tokens. No user and no text: no personal data. Rows older than
+    24 months go at the hourly tick. `tenant` is for later (one platform,
+    several brands); for now always "gu"."""
+    __tablename__ = 'ai_usage'
+    id = db.Column(db.Integer, primary_key=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
+    purpose = db.Column(db.String(30), nullable=False)
+    model = db.Column(db.String(80), nullable=False, default='')
+    input_tokens = db.Column(db.Integer, nullable=False, default=0)
+    output_tokens = db.Column(db.Integer, nullable=False, default=0)
+    tenant = db.Column(db.String(40), nullable=False, default='gu', server_default='gu')
+
+
 class ModerationAction(db.Model):
     """Delete rights step 1: audit log of hiding, unhiding and deleting issues
     and proposals. target_id is no foreign key: the target may be gone, so a

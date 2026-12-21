@@ -280,7 +280,9 @@ def translate_text(source, target_lang, client=None, kind='text'):
     kind = kind if kind in TRANSLATE_KINDS else 'text'
     model = SHORT_TRANSLATION_MODEL if kind == 'short' else TRANSLATION_MODEL
     extra = {'thinking': TRANSLATION_THINKING[model]} if model in TRANSLATION_THINKING else {}
-    message = client.messages.create(
+    from app import ai_usage
+    message = ai_usage.create(
+        client, ai_usage.TRANSLATION,
         model=model,
         max_tokens=1024 if kind == 'text' else 200,
         system=_TRANSLATE_SYSTEM[kind].format(language=language),
@@ -392,7 +394,9 @@ def judge_post(post_id):
             f'{language_rule(lang)}'
         )
         system = _with_language_rule(_JUDGE_SYSTEM, lang)
-        response = client.messages.create(
+        from app import ai_usage
+        response = ai_usage.create(
+            client, ai_usage.QUALITY,
             model=JUDGE_MODEL,
             max_tokens=2048,
             system=system,
@@ -565,7 +569,9 @@ def judge_item(kind, item_id, client=None):
             f'the {what} keeps to the conduct rules, otherwise what in the text the doubt is based on.\n\n'
             f'{language_rule(lang)}'
         )
-        response = client.messages.create(
+        from app import ai_usage
+        response = ai_usage.create(
+            client, ai_usage.ENFORCEMENT,
             model=JUDGE_MODEL, max_tokens=1024, system=system,
             messages=[{'role': 'user', 'content': user_msg}],
             output_config={'format': {'type': 'json_schema', 'schema': _ITEM_JUDGE_SCHEMA}},

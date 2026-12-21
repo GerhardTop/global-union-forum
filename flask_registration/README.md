@@ -130,6 +130,7 @@ Vereiste environment variabelen in Render dashboard:
 | `ORIGIN_VERIFY_SECRET` | Geheime waarde die Cloudflare meestuurt in de header `X-GU-Origin-Verify` (zie hieronder) |
 | `TICK_SECRET` | Geheim voor de periodieke taak `POST /intern/tik` (zie hieronder) |
 | `ERROR_MAIL_TO` | Adres voor de foutmail (een fout op de site of in een achtergrondtaak, hoogstens één mail per soort fout per kwartier). Leeg: geen mail, alleen een logregel |
+| `AI_MONTHLY_TOKEN_LIMIT` | Optioneel: maandlimiet in tokens voor de AI (pagina `/admin/ai-gebruik`). Daarboven wachten de achtergrondcijfers en het gebied; vertalen, kwaliteitsoordeel en de toets aan de gedragsregels gaan door. Leeg: geen limiet |
 
 ### Periodieke taak: voorstellen en dagelijkse samenvatting
 

@@ -76,4 +76,11 @@ def tik():
     result['charts'], result['charts_failed'] = background_figures.backfill()
     # Step 3a: the catalogue of Eurostat's main tables, once a week.
     result['eurostat_catalog'] = background_figures.refresh_eurostat_catalog()
+    # AI usage (app/ai_usage.py): rows older than 24 months go.
+    from app import ai_usage
+    try:
+        result['ai_usage_removed'] = ai_usage.purge()
+    except Exception:   # never the tick itself
+        current_app.logger.warning('AI usage: purge failed', exc_info=True)
+        result['ai_usage_removed'] = 0
     return jsonify(result)

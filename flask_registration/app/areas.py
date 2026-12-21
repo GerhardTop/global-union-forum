@@ -153,8 +153,9 @@ def determine(issue, client):
     from app import quality
     user_msg = f'<issue>\nTitle: {issue.title}\nIntroduction: {issue.intro or ""}\n</issue>'
     try:
-        response = client.messages.create(model=quality.JUDGE_MODEL, max_tokens=200, system=_DETERMINE_SYSTEM,
-                                          messages=[{'role': 'user', 'content': user_msg}])
+        from app import ai_usage   # above the monthly limit: LimitReached, the area stays empty
+        response = ai_usage.create(client, ai_usage.AREA, model=quality.JUDGE_MODEL, max_tokens=200,
+                                   system=_DETERMINE_SYSTEM, messages=[{'role': 'user', 'content': user_msg}])
         text = quality.response_text(response) or ''
         start, end = text.find('{'), text.rfind('}')
         answer = _json.loads(text[start:end + 1]) if 0 <= start < end else None

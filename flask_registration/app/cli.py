@@ -292,8 +292,9 @@ def reset_content(execute, yes, list_users):
 
 # The settings of the platform: kept whole (thresholds and other settings, the
 # Eurostat catalogue and the remembered rejected charts as sources), and the
-# log of rights (role_changes), which outlives every account it names.
-RESET_KEEP_TABLES = ('app_settings', 'eurostat_catalog', 'owid_rejected_slugs', 'role_changes')
+# log of rights (role_changes), which outlives every account it names, and the
+# AI usage (ai_usage: no personal data, the costs of the platform).
+RESET_KEEP_TABLES = ('ai_usage', 'app_settings', 'eurostat_catalog', 'owid_rejected_slugs', 'role_changes')
 # Rows of an account: kept for a kept account, gone with every other account.
 RESET_USER_TABLES = {'participant_profiles': 'user_id', 'event_organiser_requests': 'user_id',
                      'quality_promotions': 'user_id'}

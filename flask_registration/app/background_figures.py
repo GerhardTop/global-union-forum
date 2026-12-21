@@ -358,8 +358,9 @@ def _parse_json(text):
 
 
 def _ask(client, model, system, user_msg, max_tokens):
-    response = client.messages.create(model=model, max_tokens=max_tokens, system=system,
-                                      messages=[{'role': 'user', 'content': user_msg}])
+    from app import ai_usage
+    response = ai_usage.create(client, ai_usage.BACKGROUND_FIGURES, model=model, max_tokens=max_tokens,
+                               system=system, messages=[{'role': 'user', 'content': user_msg}])
     from app import quality
     return quality.response_text(response)   # text blocks only, thinking blocks skipped
 
@@ -1632,6 +1633,9 @@ def run(run_id, client=None, http=None):
     from app import quality
     from app.models import ChartSelectionRun, Issue, IssueProposal
     if not enabled():
+        return None
+    from app import ai_usage
+    if ai_usage.over_limit():   # the monthly AI limit: the round waits (pending) until next month
         return None
     run_row = db.session.get(ChartSelectionRun, run_id)
     if run_row is None or run_row.status not in ('pending', 'failed') or not _claim(run_row):

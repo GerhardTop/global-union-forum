@@ -781,6 +781,47 @@ def language_monitor():
                            sample=status.monitor_sample(sample_lang), sample_lang=sample_lang)
 
 
+# ── AI usage (app/ai_usage.py) ──────────────────────────────────────────────
+
+_AI_PURPOSE_LABELS = {
+    # TRANSLATORS: AI usage page (admin): what the AI was used for.
+    'translation': lambda: gettext('Translation'),
+    # TRANSLATORS: AI usage page: the quality assessment of a contribution.
+    'quality': lambda: gettext('Quality assessment'),
+    # TRANSLATORS: AI usage page: the check of issues and proposals against the conduct rules.
+    'enforcement': lambda: gettext('Conduct check'),
+    # TRANSLATORS: AI usage page: the charts the AI selects (background figures).
+    'background_figures': lambda: gettext('Background figures'),
+    # TRANSLATORS: AI usage page: determining the area (world, region, country, place) of an issue.
+    'area': lambda: gettext('Area'),
+}
+
+
+@admin_bp.route('/admin/ai-gebruik')
+@login_required
+def ai_usage_page():
+    """Per month and purpose the AI calls, the tokens and an estimated price;
+    whether the monthly limit is reached (app/ai_usage.py)."""
+    from datetime import date
+    from babel.dates import format_date
+    from app import ai_usage
+    if not current_user.is_admin:
+        abort(403)
+    locale = i18n.format_locale(i18n.current())
+    months = []
+    for (year, month), data in ai_usage.summary():
+        purposes = [(_AI_PURPOSE_LABELS.get(p, lambda p=p: p)(), p, data['purposes'][p])
+                    for p in ai_usage.PURPOSES if p in data['purposes']]
+        purposes += [(p, p, line) for p, line in data['purposes'].items() if p not in ai_usage.PURPOSES]
+        months.append((format_date(date(year, month, 1), 'LLLL yyyy', locale=locale), data, purposes))
+    cap = ai_usage.limit()
+    used = ai_usage.tokens_this_month()
+    return render_template('admin/ai_usage.html', months=months, cap=cap, used=used,
+                           reached=bool(cap) and used >= cap, prices_date=format_date(
+                               date.fromisoformat(ai_usage.PRICES_DATE), 'long', locale=locale),
+                           keep_months=ai_usage.KEEP_MONTHS)
+
+
 # ── Multilingual phase 2: the translation backlog ─────────────────────────
 
 _BACKLOG_KIND_LABELS = {
