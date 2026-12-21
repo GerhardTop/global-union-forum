@@ -112,7 +112,7 @@ def test_rate_limit_counters_live_in_the_brands_database(app, db, two_brands, tm
         assert storage.get(key) == 0
         assert storage.incr(key, 60) == 1
         assert storage._engine is not storage._engines[None]
-        assert str(storage._engine.url) == tenants.database_url(two_brands)
+        assert storage._engine.url.render_as_string(hide_password=False) == tenants.database_url(two_brands)
     with app.test_request_context('/', environ_overrides={tenants.ENVIRON_KEY: 'gu'}):
         assert storage.get(key) == 2
     with app.test_request_context('/', environ_overrides={tenants.ENVIRON_KEY: 'test2'}):
