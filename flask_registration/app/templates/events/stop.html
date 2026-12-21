@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Stop taking part') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{% block title %}{{ _('Stop taking part') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · {{ site_short }}{% endblock %}
 {#
   Events step 1o3 (K24, docs/design/event-events.html): "Stop taking part"
   without JavaScript, a small confirmation with the same question as in the

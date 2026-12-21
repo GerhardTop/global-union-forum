@@ -1,0 +1,13 @@
+{#- The style element of a brand (STYLE_ELEMENT in app/tenants.py): a row of arrows, dots or lines in up to
+    five colours, or nothing. gu: the arrows in the colours of the continents. -#}
+{% macro style_element(class_name, large=false) -%}
+{%- set mark = brand_style_element() -%}
+{%- set shape = {'arrows': 'gu-arrow', 'dots': 'gu-mark-dot', 'lines': 'gu-mark-line'}.get(mark.shape) -%}
+{%- if shape and mark.colors -%}
+<div class="{{ class_name }}">
+{%- for colour in mark.colors %}
+    <span class="{{ shape }}{% if large %} {{ shape }}--lg{% endif %}" style="background: {{ colour }}"></span>
+{%- endfor %}
+  </div>
+{%- endif -%}
+{%- endmacro %}

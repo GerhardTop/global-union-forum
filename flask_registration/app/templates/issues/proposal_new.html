@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Make a new proposal') }} · {{ content_i18n.display(issue, 'title', lang) }} · Global Union{% endblock %}
+{% block title %}{{ _('Make a new proposal') }} · {{ content_i18n.display(issue, 'title', lang) }} · {{ site_short }}{% endblock %}
 
 {% block content_outer %}{% block content %}
 {% from '_back.html' import back_issue with context %}

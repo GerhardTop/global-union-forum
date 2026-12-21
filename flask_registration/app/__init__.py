@@ -34,9 +34,7 @@ login_manager.localize_callback = str
 limiter = Limiter(key_func=real_client_ip, default_limits=[])
 oauth = OAuth()
 babel = Babel()
-# Op module-niveau zodat blueprints hem als per-view-decorator kunnen
-# gebruiken (@talisman(content_security_policy=...)); init_app() gebeurt in
-# create_app().
+# At module level; init_app() happens in create_app(). One policy for the whole site.
 talisman = Talisman()
 
 
@@ -1047,14 +1045,13 @@ def create_app():
             return
         return redirect(url_for('auth.kies_gebruikersnaam'))
 
-    from app.routes import main, auth, forum_bp, profile_bp, admin_bp, social, wikipolitics, intern, issues_bp
+    from app.routes import main, auth, forum_bp, profile_bp, admin_bp, social, intern, issues_bp
     app.register_blueprint(main)
     app.register_blueprint(auth)
     app.register_blueprint(forum_bp)
     app.register_blueprint(profile_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(social)
-    app.register_blueprint(wikipolitics)
     app.register_blueprint(intern)
     app.register_blueprint(issues_bp)
     from app.routes.events import events_bp
@@ -1105,6 +1102,20 @@ def create_app():
         'new' if _nm.is_new_item(created_at, author_id, previous, _cu) else '')
     app.jinja_env.globals['new_menu_dot'] = lambda: _nm.menu_dot(_cu)
     app.jinja_env.globals['new_markers_on'] = lambda: _nm.enabled()
+    # Multi-tenant step 3: the pages, files, functions and colours of the brand.
+    app.jinja_env.globals['brand_page'] = tenants.page
+    app.jinja_env.globals['brand_asset'] = tenants.asset
+    app.jinja_env.globals['has_feature'] = tenants.has_feature
+    app.jinja_env.globals['theme_css'] = tenants.theme_css
+    app.jinja_env.globals['brand_style_element'] = lambda: tenants.setting('STYLE_ELEMENT')
+
+    @app.context_processor
+    def inject_brand():
+        from datetime import date as _date
+        return {'site_name': tenants.setting('SITE_NAME'), 'site_short': tenants.setting('SITE_SHORT_NAME'),
+                'brand_in_preparation': tenants.in_preparation(), 'brand_contact': tenants.setting('CONTACT_ADDRESS'),
+                'brand_privacy': tenants.setting('PRIVACY_ADDRESS'),
+                'brand_year': _date.today().year}
 
     @app.before_request
     def _new_markers_since():

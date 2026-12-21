@@ -44,6 +44,11 @@ body {
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .gu-arrow--lg { width: 22px; height: 13px; }
+/* The other style elements of a brand (STYLE_ELEMENT): dots and lines */
+.gu-mark-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.gu-mark-dot--lg { width: 13px; height: 13px; }
+.gu-mark-line { display: inline-block; width: 14px; height: 3px; }
+.gu-mark-line--lg { width: 22px; height: 4px; }
 
 /* Eyebrows */
 .gu-eyebrow {

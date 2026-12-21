@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ content_i18n.display(fact, 'fact_title', lang) }} · Global Union{% endblock %}
+{% block title %}{{ content_i18n.display(fact, 'fact_title', lang) }} · {{ site_short }}{% endblock %}
 {# Background figures: the chart (static/css/charts.css). #}
 {% block extra_css %}
     <link rel="stylesheet" href="{{ static_v('css/charts.css') }}">{% endblock %}

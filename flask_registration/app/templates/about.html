@@ -1,116 +1,15 @@
 {% extends "base.html" %}
-{% block title %}{# TRANSLATORS: about, tekst 1 #}{{ _('About') }} · Global Union{% endblock %}
+{#- The page About of a brand without one of its own (templates/brands/<slug>/about.html). #}
+{% block title %}{{ _('About') }} · {{ site_short }}{% endblock %}
 
-{% block content_outer %}
 {% block content %}
-<div class="gu-about" lang="{{ lang }}">
-
-  {# ── 1. Hero (incl. "wat we nu doen", samengevoegd tot één blok) ── #}
-  <section class="gu-about__section gu-about__hero">
-    <div class="gu-about__inner">
-      <p class="gu-eyebrow">{# TRANSLATORS: about, tekst 2 #}{{ _('About Global Union Forum') }}</p>
-      <h1 class="gu-display gu-about__title">
-        {# TRANSLATORS: about, titel #}{% trans %}A think tank<br><em>with strong intent</em>{% endtrans %}
-      </h1>
-      <p class="gu-lead gu-about__leadwide">
-        {# TRANSLATORS: about, tekst 3 #}
-          {% trans %}The goal is clear. The idea exists in broad strokes. We want to work it out further. We're looking for experts and other enthusiasts. Everyone who wants to contribute to wellbeing and prospects for people in Europe and beyond is welcome. Young or retired, heart surgeon or plumber, supporter or opponent. Everyone who holds the conversation with respect.{% endtrans %}
-        
-      </p>
-      <p class="gu-lead gu-about__leadwide">
-        {# TRANSLATORS: about, tekst 4 #}
-          {% trans value='https://www.linkedin.com/in/gerhardtop/' %}No membership. No fees. Just an online space where the thinking happens. The first site has now been set up by <a href="{{ value }}" rel="noopener">Gerhard Top</a>. The next step is gathering feedback from a handful of beta users and involving a few co-initiators, both experts and other enthusiasts. After that we'll build on the discussion with an improved version, invite many more people to join, and set up a foundation with the goal of growing into a movement that makes the Global Union happen, and succeed.{% endtrans %}
-        
-      </p>
-
-      <div class="gu-about__lookingGrid">
-
-        <div class="gu-about__looking">
-          <div class="gu-about__lookingHead">
-            <span class="gu-arrow gu-arrow--lg" style="background:var(--gu-globe)"></span>
-            <h2 class="gu-about__lookingTitle">{# TRANSLATORS: about, tekst 5 #}{{ _('Co-thinkers') }}</h2>
-          </div>
-          <p class="gu-about__lookingBody">{# TRANSLATORS: about, tekst 6 #}{{ _('Everyone who wants to join in, even without expertise, every argument can matter.') }}</p>
-        </div>
-
-        <div class="gu-about__looking">
-          <div class="gu-about__lookingHead">
-            <span class="gu-arrow gu-arrow--lg" style="background:var(--gu-globe)"></span>
-            <h2 class="gu-about__lookingTitle">{# TRANSLATORS: about, tekst 7 #}{{ _('Experts') }}</h2>
-          </div>
-          <p class="gu-about__lookingBody">{# TRANSLATORS: about, tekst 8 #}{{ _('Share knowledge, highlight interesting developments, proposals and critical questions.') }}</p>
-        </div>
-
-        <div class="gu-about__looking">
-          <div class="gu-about__lookingHead">
-            <span class="gu-arrow gu-arrow--lg" style="background:var(--gu-globe)"></span>
-            <h2 class="gu-about__lookingTitle">{# TRANSLATORS: about, tekst 9 #}{{ _('Moderators') }}</h2>
-          </div>
-          <p class="gu-about__lookingBody">{# TRANSLATORS: about, tekst 10 #}{% trans value=url_for('forum.achtergrond') %}Keep the conversation flowing and oversee the conduct rules. A violation is not deleted but moved to the public <a href="{{ value }}">background page</a>; spam or abuse is hidden completely. The author can object, and a moderator decides.{% endtrans %}</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  {# ── 2. In goed overleg ──────────────────────────────────── #}
-  <section class="gu-about__section gu-about__section--soft">
-    <div class="gu-about__inner">
-      <div class="gu-about__identity">
-
-        <div class="gu-about__identityHead">
-          <p class="gu-eyebrow">{# TRANSLATORS: about, tekst 11 #}{{ _('By mutual agreement') }}</p>
-          <h2 class="gu-h2">{# TRANSLATORS: about, tekst 12 #}{{ _('The conversation is held with respect.') }}</h2>
-        </div>
-
-        <div class="gu-about__identityBody">
-          <p class="gu-lead">
-            {# TRANSLATORS: about, tekst 13 #}
-              {% trans %}The conversation is held with respect, with the aim of arriving at proposals that are broadly supported. Following the example of Wikipedia, we'll work out our '4 pillars' further together and add functionality.{% endtrans %}
-            
-          </p>
-        </div>
-
-        <aside class="gu-about__verifyCard">
-          <p class="gu-eyebrow" style="margin-bottom:20px;">{# TRANSLATORS: about, tekst 14 #}{{ _('Our four pillars') }}</p>
-          <div class="gu-about__pillars">
-            <div class="gu-about__verifyAccount">
-              <span class="gu-arrow" style="background:var(--gu-europe)"></span>
-              <span>{# TRANSLATORS: about, tekst 15 #}{{ _('A democratic force for everyone.') }}</span>
-            </div>
-            <div class="gu-about__verifyAccount">
-              <span class="gu-arrow" style="background:var(--gu-asia)"></span>
-              <span>{# TRANSLATORS: about, tekst 16 #}{{ _('We treat each other with respect.') }}</span>
-            </div>
-            <div class="gu-about__verifyAccount">
-              <span class="gu-arrow" style="background:var(--gu-americas)"></span>
-              <span>{# TRANSLATORS: about, tekst 17 #}{{ _('Facts from a neutral point of view.') }}</span>
-            </div>
-            <div class="gu-about__verifyAccount">
-              <span class="gu-arrow" style="background:var(--gu-africa)"></span>
-              <span>{# TRANSLATORS: about, tekst 18 #}{{ _('Content freely available to everyone.') }}</span>
-            </div>
-          </div>
-        </aside>
-
-      </div>
-    </div>
-  </section>
-
-  {# ── 3. Contact (ongewijzigd, fase 2) ───────────────────── #}
-  <section class="gu-about__section gu-about__section--soft" style="padding-top: 0;">
-    <div class="gu-about__inner">
-      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-        <a href="{{ url_for('social.aanmelden') }}" class="gu-btn gu-btn--primary gu-btn--lg">
-          {{ _('Join the thinking') }}
-          <span class="gu-arrow"></span>
-        </a>
-        <a href="mailto:info@globalunionforum.org" class="gu-btn gu-btn--primary gu-btn--lg">
-          Feedback
-        </a>
-      </div>
-    </div>
-  </section>
-
+{% set mail %}<a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a>{% endset %}
+<div class="gu-profile">
+  <div class="gu-profile__head">
+    <h1 class="gu-profile__title">{# TRANSLATORS: the title of the page About of a platform; %(site)s is its name. #}{{ _('About %(site)s', site=site_name) }}</h1>
+  </div>
+  <div class="gu-join__panel">
+    <p>{# TRANSLATORS: on the page About of a platform; {{ mail }} is an email address. #}{% trans mail=mail %}Questions or ideas? Email {{ mail }}.{% endtrans %}</p>
+  </div>
 </div>
-{% endblock %}{% endblock %}
+{% endblock %}

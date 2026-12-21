@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% from "_pw_toggle.html" import pw_toggle %}
 
-{% block title %}{{ _('My profile') }} · Global Union{% endblock %}
+{% block title %}{{ _('My profile') }} · {{ site_short }}{% endblock %}
 
 {% block content %}
 {% from '_saved.html' import saved_mark with context %}
 <div class="gu-profile">
 
   <div class="gu-profile__head">
-    <p class="gu-eyebrow">Global Union</p>
+    <p class="gu-eyebrow">{{ site_short }}</p>
     <h1 class="gu-profile__title">{{ _('My profile') }}</h1>
   </div>
 

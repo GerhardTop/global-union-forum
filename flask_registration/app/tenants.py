@@ -80,7 +80,7 @@ def _code_source():
         others.append(render_host)
     return (Tenant(slug=DEFAULT, primary_domain='globalunionforum.org', other_domains=tuple(others),
                    database_env=GU_DATABASE_ENV, secret_env=GU_SECRET_ENV,
-                   settings=MappingProxyType({'DEMO_CONTENT': True})),)
+                   settings=_gu_settings()),)
 
 
 _source: Callable[[], tuple] = _code_source
@@ -512,23 +512,267 @@ class PerTenant(MutableMapping):
 
 # The settings a brand can have (B12): a brand without its own value uses the
 # configuration of the installation (config.py, the environment).
+# The settings a brand can have. The switches (the first line) fall back to
+# the configuration of the app; the identity of a brand (the rest) to
+# BRAND_DEFAULTS, a neutral brand.
 SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO', 'PARTICIPANT_PROFILE',
-            'NEW_MARKERS', 'AI_MONTHLY_TOKEN_LIMIT', 'ENABLED_LANGUAGES', 'DEMO_CONTENT')
+            'NEW_MARKERS', 'AI_MONTHLY_TOKEN_LIMIT', 'ENABLED_LANGUAGES', 'DEMO_CONTENT',
+            'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
+            'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
+            'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES')
+
+# Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
+STATUS_LIVE = 'live'
+STATUS_PREPARATION = 'voorbereiding'
+
+# A neutral brand: what a brand has when it does not set it itself.
+BRAND_DEFAULTS = MappingProxyType({
+    'DEMO_CONTENT': False,
+    'FEATURES': (),
+    'STATUS': STATUS_LIVE,
+    'COLORS': None,                     # the tokens of colors_and_type.css
+    'STYLE_ELEMENT': MappingProxyType({'shape': 'none', 'colors': ()}),
+    'MAIL_REPLY_TO': None,
+    'PLACE': None,
+    'FAQ_THEMES': None,                 # None: the shared themes only
+})
+
+
+def _gu_settings():
+    """The settings of gu: what the code had fixed until step 3, so nothing
+    changes for globalunionforum.org."""
+    return MappingProxyType({
+        'DEMO_CONTENT': True,
+        'SITE_NAME': 'Global Union Forum',
+        'SITE_SHORT_NAME': 'Global Union',
+        'FEATURES': ('manifest', 'founder', 'motion'),
+        'STATUS': STATUS_LIVE,
+        'COLORS': None,
+        # The arrows in the colours of the continents (tokens of colors_and_type.css).
+        'STYLE_ELEMENT': MappingProxyType({'shape': 'arrows', 'colors': (
+            'var(--gu-europe)', 'var(--gu-asia)', 'var(--gu-americas)', 'var(--gu-africa)', 'var(--gu-oceania)')}),
+        'MAIL_FROM': 'Global Union Forum <noreply@globalunionforum.org>',
+        'FEEDBACK_ADDRESS': 'feedback@globalunionforum.org',
+        'CONTACT_ADDRESS': 'info@globalunionforum.org',
+        'PRIVACY_ADDRESS': 'privacy@globalunionforum.org',
+        'PLACE': 'Amsterdam',
+        'SYSTEM_NAME': 'Global Union Forum',
+        'SYSTEM_USERNAME': 'global.union',
+        'GOOGLE_ENV': ('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'),
+        'FAQ_THEMES': ('gu',),
+    })
+
+
+def _brand_default(tenant, name):
+    """The neutral value of an identity setting a brand did not set."""
+    if name in BRAND_DEFAULTS:
+        return BRAND_DEFAULTS[name]
+    host = tenant.primary_domain
+    return {
+        'SITE_NAME': tenant.slug.capitalize(),
+        'SITE_SHORT_NAME': None,          # the full name
+        'MAIL_FROM': f'noreply@{host}',
+        'FEEDBACK_ADDRESS': f'feedback@{host}',
+        'CONTACT_ADDRESS': f'info@{host}',
+        'PRIVACY_ADDRESS': f'privacy@{host}',
+        'SYSTEM_NAME': None,              # the site name
+        'SYSTEM_USERNAME': tenant.slug,
+        'GOOGLE_ENV': (f'GOOGLE_CLIENT_ID_{tenant.slug.upper()}', f'GOOGLE_CLIENT_SECRET_{tenant.slug.upper()}'),
+    }.get(name, _MISSING)
+
 
 _MISSING = object()
+
+# The identity of a brand: no fallback to the configuration of the app.
+_IDENTITY = SETTINGS[SETTINGS.index('SITE_NAME'):]
 
 
 def setting(name, app=None, default=_MISSING):
     """The value of a setting for the current brand: its own value, else
-    `default`, else the configuration of the app."""
+    `default`, else (identity) the neutral default or (switch) the
+    configuration of the app."""
     if name not in SETTINGS:
         raise KeyError(name)
-    value = current().settings.get(name, _MISSING)
+    tenant = current()
+    value = tenant.settings.get(name, _MISSING)
     if value is not _MISSING:
         return value
     if default is not _MISSING:
         return default
+    if name in _IDENTITY or name == 'DEMO_CONTENT':
+        value = _brand_default(tenant, name)
+        if value is _MISSING:
+            raise KeyError(name)
+        if value is None and name == 'SITE_SHORT_NAME':
+            return setting('SITE_NAME')
+        if value is None and name == 'SYSTEM_NAME':
+            return setting('SITE_NAME')
+        return value
     return (app or current_app).config.get(name)
+
+
+def has_feature(name):
+    """Whether the current brand has a function of its own (FEATURES)."""
+    return name in (setting('FEATURES') or ())
+
+
+def feature_required(name):
+    """A route only for brands with this function: 404 for the others."""
+    import functools
+
+    def decorate(view):
+        @functools.wraps(view)
+        def wrapped(*args, **kwargs):
+            if not has_feature(name):
+                from flask import abort
+                abort(404)
+            return view(*args, **kwargs)
+        return wrapped
+    return decorate
+
+
+def in_preparation():
+    return setting('STATUS') == STATUS_PREPARATION
+
+
+# ── The colours of a brand ──────────────────────────────────────────────────
+# Three colours on top of the tokens of colors_and_type.css: the main colour
+# (buttons and links), an accent and a second accent. The app works out the
+# tints. Only a brand that differs from the standard gets a <style> in
+# base.html. A palette under WCAG AA is refused at the start.
+
+DEFAULT_COLORS = MappingProxyType({'primary': '#0077cc', 'accent': '#3ab0f0', 'accent2': '#0077cc'})
+WHITE = '#ffffff'
+
+
+class BadPalette(BadBrand):
+    """The colours of a brand do not meet WCAG AA."""
+
+
+def _rgb(hex_colour):
+    value = hex_colour.lstrip('#')
+    if len(value) == 3:
+        value = ''.join(ch * 2 for ch in value)
+    if len(value) != 6:
+        raise ValueError(f'not a colour: {hex_colour!r}')
+    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _hex(rgb):
+    return '#' + ''.join(f'{max(0, min(255, round(c))):02x}' for c in rgb)
+
+
+def mix(colour, other, share):
+    """`colour` with `share` (0 to 1) of `other` mixed in."""
+    a, b = _rgb(colour), _rgb(other)
+    return _hex(tuple(x * (1 - share) + y * share for x, y in zip(a, b)))
+
+
+def luminance(colour):
+    def channel(c):
+        c = c / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (channel(c) for c in _rgb(colour))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast(a, b):
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def palette():
+    """The three colours of the current brand."""
+    colours = setting('COLORS') or {}
+    return {key: colours.get(key, DEFAULT_COLORS[key]) for key in DEFAULT_COLORS}
+
+
+def palette_tokens(colours):
+    """The tokens of colors_and_type.css that follow from three colours."""
+    primary, accent, accent2 = colours['primary'], colours['accent'], colours['accent2']
+    return {
+        '--gu-action': primary,
+        '--gu-action-hover': mix(primary, '#000000', 0.2),
+        '--gu-link': mix(primary, '#000000', 0.2),
+        '--gu-link-hover': mix(primary, '#000000', 0.37),
+        '--gu-bg-invite': mix(primary, WHITE, 0.91),
+        '--gu-border-invite': mix(primary, WHITE, 0.77),
+        '--gu-globe': accent,
+        '--gu-info': accent,
+        '--gu-globe-deep': accent2,
+    }
+
+
+def theme_css():
+    """The <style> of the current brand, or '' when it has the standard colours."""
+    colours = palette()
+    if colours == dict(DEFAULT_COLORS):
+        return ''
+    return ':root{' + ''.join(f'{k}:{v};' for k, v in palette_tokens(colours).items()) + '}'
+
+
+def palette_problems(colours):
+    """What in three colours does not meet WCAG AA: white text on a button
+    and a link on white (4.5 to 1), the accents as a graphic on white (3 to 1)."""
+    tokens = palette_tokens(colours)
+    checks = [('primary with white text', colours['primary'], WHITE, 4.5),
+              ('link', tokens['--gu-link'], WHITE, 4.5),
+              ('link on the invite background', tokens['--gu-link'], tokens['--gu-bg-invite'], 4.5),
+              ('accent', colours['accent'], WHITE, 3.0) if colours['accent'] != DEFAULT_COLORS['accent'] else None,
+              ('second accent', colours['accent2'], WHITE, 3.0)]
+    return [f'{name}: {contrast(fg, bg):.2f} to 1 (needs {need})'
+            for item in checks if item for name, fg, bg, need in [item] if contrast(fg, bg) < need]
+
+
+def check_palettes(app):
+    """At start: every brand's colours meet WCAG AA, or the app does not start."""
+    brands = all_tenants() if app.config.get('MULTITENANT') else (get(DEFAULT),)
+    for tenant in brands:
+        colours = tenant.settings.get('COLORS')
+        if not colours:
+            continue
+        full = {key: colours.get(key, DEFAULT_COLORS[key]) for key in DEFAULT_COLORS}
+        problems = palette_problems(full)
+        if problems:
+            raise BadPalette(f'Brand {tenant.slug}: colours under WCAG AA ({"; ".join(problems)})')
+
+
+# ── Pages and files of a brand ──────────────────────────────────────────────
+# A brand has its pages under names of its own (templates/brands/<slug>/...)
+# and its files under static/brands/<slug>/. Not a ChoiceLoader per brand:
+# Jinja keeps a loaded page by its name for the whole app, so a second brand
+# would get the first brand's page.
+
+BRAND_TEMPLATES = 'brands'
+DEFAULT_ASSETS = 'default'     # static/brands/default/: the files of a brand without its own
+
+
+def _templates(app):
+    found = app.extensions.get('tenant_templates')
+    if found is None:
+        found = app.extensions['tenant_templates'] = frozenset(
+            n for n in app.jinja_env.list_templates() if n.startswith(BRAND_TEMPLATES + '/'))
+    return found
+
+
+def page(name):
+    """The page `name` of the current brand: its own (brands/<slug>/name), else the shared one."""
+    own = f'{BRAND_TEMPLATES}/{current().slug}/{name}'
+    return own if own in _templates(current_app._get_current_object()) else name
+
+
+def asset_path(name):
+    """The path under static/ of a file of the current brand, else of the neutral default."""
+    root = current_app.static_folder
+    own = f'{BRAND_TEMPLATES}/{current().slug}/{name}'
+    if os.path.exists(os.path.join(root, own)):
+        return own
+    return f'{BRAND_TEMPLATES}/{DEFAULT_ASSETS}/{name}'
+
+
+def asset(name):
+    """The address of a file of the current brand (brand_asset in the templates)."""
+    return url_for('static', filename=asset_path(name))
 
 
 def external_url(endpoint, **values):

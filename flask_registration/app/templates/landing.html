@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}{{ _('Dashboard') }} · Global Union{% endblock %}
+{% block title %}{{ _('Dashboard') }} · {{ site_short }}{% endblock %}
 
 {% block content %}
 <div class="gu-dashboard">
 
   <div class="gu-dashboard__head">
-    <p class="gu-eyebrow">Global Union</p>
+    <p class="gu-eyebrow">{{ site_short }}</p>
     <h1 class="gu-dashboard__title">
       {{ _('Welcome back, %(name)s.', name=current_user.first_name) }}
     </h1>

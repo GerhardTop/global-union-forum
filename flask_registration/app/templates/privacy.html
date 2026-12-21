@@ -1,18 +1,19 @@
 {% extends "base.html" %}
 {#
-  Privacy statement (/privacy). Long editorial text in the translation
+  Privacy statement (/privacy) of a brand without one of its own
+  (templates/brands/<slug>/privacy.html). Long editorial text in the translation
   catalog, one msgid per paragraph (comment "privacy, alinea N"). When the
   content changes, also update the date.
 #}
-{% block title %}{# TRANSLATORS: privacy, tekst 1 #}{{ _('Privacy statement') }} · Global Union{% endblock %}
+{% block title %}{# TRANSLATORS: privacy, tekst 1 #}{{ _('Privacy statement') }} · {{ site_short }}{% endblock %}
 
 {% block content %}
-{% set mail %}<a href="mailto:privacy@globalunionforum.org">privacy@globalunionforum.org</a>{% endset %}
+{% set privacy_address = brand_privacy %}{% set mail %}<a href="mailto:{{ privacy_address }}">{{ privacy_address }}</a>{% endset %}
 <div class="gu-profile">
 
   <div class="gu-profile__head">
     <p class="gu-eyebrow">Privacy</p>
-    <h1 class="gu-profile__title">{# TRANSLATORS: privacy, tekst 2 #}{{ _('Privacy statement Global Union Forum') }}</h1>
+    <h1 class="gu-profile__title">{# TRANSLATORS: privacy, tekst 2 of a platform without a statement of its own; %(site)s is its name. #}{{ _('Privacy statement %(site)s', site=site_name) }}</h1>
     <p class="gu-legal__updated">{# TRANSLATORS: privacy, tekst 3; %(date)s is the date, already written out in the reader's language (for example "24 november 2026") #}{{ _('Last updated: %(date)s', date=privacy_updated) }}</p>
   </div>
 
@@ -22,7 +23,7 @@
 
     <section id="wie-zijn-wij">
       <h2>{# TRANSLATORS: privacy, kop 1 #}{% trans %}Who we are{% endtrans %}</h2>
-      <p>{# TRANSLATORS: privacy, alinea 2 #}{% trans mail=mail %}Global Union Forum is run by Stichting Global Union Forum (in formation). If you have a question about your data, email {{ mail }}.{% endtrans %}</p>
+      <p>{# TRANSLATORS: privacy, alinea 2 of a platform without a statement of its own; {{ site }} is its name, {{ mail }} an email address. #}{% trans mail=mail, site=site_name %}{{ site }} is responsible for your data on this site. If you have a question about your data, email {{ mail }}.{% endtrans %}</p>
     </section>
 
     <section id="gegevens">
@@ -61,7 +62,7 @@
       <p>{# TRANSLATORS: privacy, alinea 8 (20 December 2026: Neon and Render in Frankfurt, Google among the providers) #}{% trans %}We do not sell your data. We do use service providers that process data on our behalf: Neon (database) and Render (hosting), both in Frankfurt, inside the European Union; Cloudflare (traffic and security), Resend (email), Google (signing in with Google) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn too if you take part under your own name.{% endtrans %}</p>
       {%- if events_on %}
       <p>{# TRANSLATORS: privacy, alinea 8b (step 1q2): reports in an event that is not public; "organiser" is the person who made the event. #}{% trans %}If you report something in an event that is not public, its organiser sees your report with your name, just like the moderators do.{% endtrans %}</p>
-      <p>{# TRANSLATORS: privacy, alinea 8c (step 1r): what happens with an event after it ends; "organiser" is the person who made the event, "Global Union forum" is the public forum of the site. #}{% trans %}What you write in an event becomes public in the Global Union forum after the event only if its organiser chooses so; the invitation says beforehand what the organiser chose.{% endtrans %}</p>
+      <p>{# TRANSLATORS: privacy, alinea 8c (step 1r): what happens with an event after it ends; "organiser" is the person who made the event, "the %(site)s forum" is the public forum of the site, %(site)s its name. #}{% trans site=site_short %}What you write in an event becomes public in the {{ site }} forum after the event only if its organiser chooses so; the invitation says beforehand what the organiser chose.{% endtrans %}</p>
       {%- endif %}
     </section>
 

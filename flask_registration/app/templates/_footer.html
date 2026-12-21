@@ -1,22 +1,10 @@
+{% from '_brand.html' import style_element %}{#- The footer of a brand without one of its own (templates/brands/<slug>/_footer.html). #}
 <footer class="gu-footer">
   <div class="gu-container">
-  <div class="gu-footer__flags">
-    <span class="gu-arrow gu-arrow--lg" style="background: var(--gu-europe)"></span>
-    <span class="gu-arrow gu-arrow--lg" style="background: var(--gu-asia)"></span>
-    <span class="gu-arrow gu-arrow--lg" style="background: var(--gu-americas)"></span>
-    <span class="gu-arrow gu-arrow--lg" style="background: var(--gu-africa)"></span>
-    <span class="gu-arrow gu-arrow--lg" style="background: var(--gu-oceania)"></span>
-  </div>
+  {{ style_element('gu-footer__flags', large=true) }}
   <div class="gu-footer__grid">
     <div class="gu-footer__brand">
-      <img src="{{ url_for('static', filename='assets/logo-navbar-dark.svg') }}" alt="Global Union" height="28">
-      <p class="gu-payoff gu-payoff--on-night">{# TRANSLATORS: Slogan, niet vertalen. #}{{ _('Freedom for all') }}</p>
-    </div>
-    <div>
-      <p class="gu-eyebrow gu-eyebrow--on-night">{{ _('The Think Tank') }}</p>
-      <ul>
-        <li><a href="{{ url_for('main.manifest') }}">{{ _('Manifesto') }}</a></li>
-      </ul>
+      <img src="{{ brand_asset('assets/logo-navbar-dark.svg') }}" alt="{{ site_short }}" height="28">
     </div>
     <div>
       <p class="gu-eyebrow gu-eyebrow--on-night">{{ _('Participate') }}</p>
@@ -30,13 +18,12 @@
     <div>
       <p class="gu-eyebrow gu-eyebrow--on-night">{{ _('Contact') }}</p>
       <ul>
-        <li><a href="mailto:info@globalunionforum.org">info@globalunionforum.org</a></li>
-        <li>{{ _('Amsterdam, The Netherlands') }}</li>
+        <li><a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a></li>
       </ul>
     </div>
   </div>
   <div class="gu-footer__legal">
-    <span>&copy; 2026 Global Union Forum<br>{{ _('a movement in the making') }}</span>
+    <span>&copy; {{ brand_year }} {{ site_name }}</span>
     {% if machine_translated %}
     {# TRANSLATORS: footer note, only shown in a language whose translation has not been reviewed by a native speaker yet. #}
     <span class="gu-footer__machine">{{ _('This page was translated by machine.') }}</span>

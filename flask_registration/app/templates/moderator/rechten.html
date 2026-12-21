@@ -2,7 +2,7 @@
 {#- Delete rights step 4: the admin sets the two delete-rights settings
     (app.issues.DELETE_SETTINGS). Each is an on/off switch showing its stored
     state; a switch that is off sends nothing, so it is saved as off. -#}
-{% block title %}{{ _('Rights') }} · Global Union{% endblock %}
+{% block title %}{{ _('Rights') }} · {{ site_short }}{% endblock %}
 
 {% block content_outer %}{% block content %}
 {% from '_saved.html' import saved_mark with context %}

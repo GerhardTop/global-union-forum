@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ _('All issues to %(phase)s', phase=quoted(phase_label)) }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{% block title %}{{ _('All issues to %(phase)s', phase=quoted(phase_label)) }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · {{ site_short }}{% endblock %}
 {#
   Events step 1j (K19): confirm moving all issues of the event to the next
   phase at once. Its own page with an h1; only for whoever manages the event.

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{% block title %}{{ content_i18n.text_for(event, 'name', lang) or event.name }} · {{ site_short }}{% endblock %}
 
 {#
   Events step 1d (docs/events.md, K2, K4, K8, K10, K13), built to

@@ -1,0 +1,49 @@
+{% from '_brand.html' import style_element %}<footer class="gu-footer">
+  <div class="gu-container">
+  {{ style_element('gu-footer__flags', large=true) }}
+  <div class="gu-footer__grid">
+    <div class="gu-footer__brand">
+      <img src="{{ brand_asset('assets/logo-navbar-dark.svg') }}" alt="Global Union" height="28">
+      <p class="gu-payoff gu-payoff--on-night">{# TRANSLATORS: Slogan, niet vertalen. #}{{ _('Freedom for all') }}</p>
+    </div>
+    <div>
+      <p class="gu-eyebrow gu-eyebrow--on-night">{{ _('The Think Tank') }}</p>
+      <ul>
+        <li><a href="{{ url_for('main.manifest') }}">{{ _('Manifesto') }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="gu-eyebrow gu-eyebrow--on-night">{{ _('Participate') }}</p>
+      <ul>
+        <li><a href="{{ url_for('issues.index') }}">{{ _('Join the thinking') }}</a></li>
+        <li><a href="{{ url_for('main.spelregels') }}">{{ _('Ground rules') }}</a></li>
+        <li><a href="{{ url_for('main.privacy') }}">{{ _('Privacy') }}</a></li>
+        <li><a href="{{ url_for('forum.achtergrond') }}">{{ _('Background') }}</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="gu-eyebrow gu-eyebrow--on-night">{{ _('Contact') }}</p>
+      <ul>
+        <li><a href="mailto:info@globalunionforum.org">info@globalunionforum.org</a></li>
+        <li>{{ _('Amsterdam, The Netherlands') }}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="gu-footer__legal">
+    <span>&copy; 2026 Global Union Forum<br>{{ _('a movement in the making') }}</span>
+    {% if machine_translated %}
+    {# TRANSLATORS: footer note, only shown in a language whose translation has not been reviewed by a native speaker yet. #}
+    <span class="gu-footer__machine">{{ _('This page was translated by machine.') }}</span>
+    {% endif %}
+  </div>
+  {% if not current_user.is_authenticated %}
+  <div class="gu-footer__lang">
+    {% for language in languages %}
+    {% if not loop.first %}<span class="gu-footer__lang-sep">|</span>{% endif %}
+    <a href="{{ url_for('main.set_lang', code=language.code) }}"
+       class="{% if language.code == lang %}is-active{% endif %}" lang="{{ language.code }}" hreflang="{{ language.code }}">{{ language.code | upper }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  </div>
+</footer>

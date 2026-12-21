@@ -7,13 +7,13 @@
   Langere redactionele tekst inline tweetalig; korte labels via de catalogus.
   Context: cases (ConductCase), hidden_threads (gesprekken die deze lezer niet ziet).
 #}
-{% block title %}{{ _('Background') }} · Global Union{% endblock %}
+{% block title %}{{ _('Background') }} · {{ site_short }}{% endblock %}
 
 {% block content %}
 <div class="gu-profile">
 
   <div class="gu-profile__head">
-    <p class="gu-eyebrow">Global Union Forum</p>
+    <p class="gu-eyebrow">{{ site_name }}</p>
     <h1 class="gu-profile__title">{{ _('Background') }}</h1>
     <p class="gu-background__intro">
       {% trans value=url_for('main.spelregels') %}This page lists contributions that were moved out of a conversation because they broke a <a href="{{ value }}#gedragsregels">conduct rule</a>. We delete nothing: every move is listed here with the rule, the explanation and the status, so anyone can check how moderation works. The author stays anonymous and can object within seven days; a moderator decides.{% endtrans %}

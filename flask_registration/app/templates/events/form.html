@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{% if event %}{{ _('Settings') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }}{% else %}{{ _('New event') }}{% endif %} · Global Union{% endblock %}
+{% block title %}{% if event %}{{ _('Settings') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }}{% else %}{{ _('New event') }}{% endif %} · {{ site_short }}{% endblock %}
 
 {#
   Events step 1c (docs/events.md, K3, K4, K6, K7, K10, K13), built to

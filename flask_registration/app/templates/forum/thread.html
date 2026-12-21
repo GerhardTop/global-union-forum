@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}
   {%- set tp, ta, ts = thread.title(lang) -%}
-  {{ tp }}{% if ta %} {{ ta }}{% endif %}{{ ts }} · Global Union
+  {{ tp }}{% if ta %} {{ ta }}{% endif %}{{ ts }} · {{ site_short }}
 {% endblock %}
 
 {% block content_outer %}{% block content %}

@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Global Union{% endblock %}</title>{% if request.environ.get('guf.noindex') %}
+    <title>{% block title %}{{ site_short }}{% endblock %}</title>{% if request.environ.get('guf.noindex') or brand_in_preparation %}
     <meta name="robots" content="noindex">{% endif %}
-    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
-    <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='favicon-96x96.png') }}">
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
-    <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+    <link rel="shortcut icon" href="{{ brand_asset('favicon.ico') }}">
+    <link rel="icon" type="image/x-icon" href="{{ brand_asset('favicon.ico') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ brand_asset('favicon.svg') }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ brand_asset('favicon-96x96.png') }}">
+    <link rel="apple-touch-icon" href="{{ brand_asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ url_for('main.webmanifest') }}">
     <link rel="stylesheet" href="{{ static_v('css/colors_and_type.css') }}">
     <link rel="stylesheet" href="{{ static_v('css/kit.css') }}">
-    <link rel="stylesheet" href="{{ static_v('css/style.css') }}">{% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{{ static_v('css/style.css') }}">{% set brand_theme = theme_css() %}{% if brand_theme %}
+    <style>{{ brand_theme }}</style>{% endif %}{% block extra_css %}{% endblock %}
 </head>
 {#- Sessions (app/sessions.py, static/js/drafts.js): whose drafts this page may show, and whether a visitor
     page keeps them (the login page and the page in which the session just ran out). #}
@@ -102,7 +103,7 @@
             {% block content_outer %}<div class="gu-container">{% block content %}{% endblock %}</div>{% endblock %}
         </main>
 
-        {% include '_footer.html' %}
+        {% include brand_page('_footer.html') %}
     </div>
     {#- Step 1u: the window of the explainer video, once, when this page shows its card or link. #}
     {%- set used_explainer = explainer_used() %}{% if used_explainer %}{% from '_explainer.html' import dialog with context %}

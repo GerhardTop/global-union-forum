@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_pw_toggle.html" import pw_toggle %}
-{% block title %}{{ _('Log in') }} · Global Union{% endblock %}
+{% block title %}{{ _('Log in') }} · {{ site_short }}{% endblock %}
 
 {% block content_outer %}{% block content %}
 {% if unverified_email %}
@@ -56,8 +56,8 @@
   <div class="gu-auth-panel">
 
     <div class="gu-auth__brand">
-      <img src="{{ url_for('static', filename='assets/logo-symbol.svg') }}" height="28" alt="">
-      <p class="gu-eyebrow" style="margin: 0;">Global Union</p>
+      <img src="{{ brand_asset('assets/logo-symbol.svg') }}" height="28" alt="">
+      <p class="gu-eyebrow" style="margin: 0;">{{ site_short }}</p>
     </div>
 
     <p class="gu-eyebrow">{{ _('Log in') }}</p>

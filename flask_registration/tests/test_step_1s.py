@@ -103,7 +103,7 @@ def test_one_form_is_hidden_at_960_px():
 def test_the_home_page_in_every_language_without_a_missing_translation(app, lang):
     with open(os.path.join(ROOT, 'translations', lang, 'LC_MESSAGES', 'messages.po'), 'rb') as f:
         catalog = read_po(f)
-    with open(os.path.join(ROOT, 'templates', 'index.html'), encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'templates', 'brands', 'gu', 'index.html'), encoding='utf-8') as f:
         template = f.read()
     ids = re.findall(r"_\('([^']+)'\)", template)
     assert len(ids) > 20

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from 'moderator/_userlink.html' import user_link with context %}
 {% from '_mt.html' import mt, mt_fact, mt_inline with context %}
-{% block title %}{{ _('Moderator') }} · Global Union{% endblock %}
+{% block title %}{{ _('Moderator') }} · {{ site_short }}{% endblock %}
 
 {# Fase 2c: compacte rijen (mrow); step 1q2: the macros are shared with the manage page of an event. #}
 {% from 'moderator/_rows.html' import ctx_pill, post_ctx, age_pill, excerpt, review_summary with context %}

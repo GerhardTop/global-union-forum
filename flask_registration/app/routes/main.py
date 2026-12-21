@@ -7,6 +7,7 @@ from flask import Blueprint, render_template, redirect, url_for, request, sessio
 from flask_babel import format_date, get_locale, gettext, lazy_gettext
 from flask_login import current_user, login_required
 
+from app import tenants
 from app import db, i18n
 from app.forms import RulesAcceptForm
 from app.utils import safe_next
@@ -125,40 +126,70 @@ def set_lang(code):
 
 @main.route("/")
 def index():
-    return render_template("index.html")
+    return render_template(tenants.page("index.html"))
 
 
 @main.route("/manifest")
+@tenants.feature_required('manifest')
 def manifest():
-    return render_template("manifest.html")
+    return render_template(tenants.page("manifest.html"))
 
 
 @main.route("/manifest/landen")
+@tenants.feature_required('manifest')
 def landenlijst():
     lang = i18n.normalize(str(get_locale()))
     countries = [dict(row, name=country_name(row, lang), remark=country_remark(row, lang),
                       level_label=LEVEL_LABELS[row["level_class"]]) for row in _LANDEN_DATA]
     xlsx, pdf = landen_downloads(lang)
-    return render_template("landenlijst.html", countries=countries, download_xlsx=xlsx, download_pdf=pdf)
+    return render_template(tenants.page("landenlijst.html"), countries=countries,
+                           download_xlsx=tenants.asset_path(xlsx), download_pdf=tenants.asset_path(pdf))
 
 
 @main.route("/about")
 def about():
-    return render_template("about.html")
+    return render_template(tenants.page("about.html"))
 
 
 @main.route("/gerhardtop")
+@tenants.feature_required('founder')
 def initiatiefnemer():
     """The page about the initiator (about-1, 5 December 2026): nothing links
     to it, not in a sitemap or menu; noindex via base.html. /initiatiefnemer
     is gone (404, no redirect)."""
     request.environ['guf.noindex'] = True
-    return render_template("initiatiefnemer.html")
+    return render_template(tenants.page("initiatiefnemer.html"))
 
 
 @main.route("/motie_d66")
+@tenants.feature_required('motion')
 def motie_d66():
-    return render_template("motie_d66.html")
+    return render_template(tenants.page("motie_d66.html"))
+
+
+@main.route("/site.webmanifest")
+def webmanifest():
+    """The web app manifest of the brand: its name and its icons."""
+    import json
+    from flask import Response
+    data = {
+        "name": tenants.setting('SITE_NAME'),
+        "short_name": tenants.setting('SITE_SHORT_NAME'),
+        "icons": [{"src": tenants.asset(f'web-app-manifest-{size}x{size}.png'), "sizes": f"{size}x{size}",
+                   "type": "image/png", "purpose": "maskable"} for size in (192, 512)],
+        "theme_color": tenants.palette()['accent'],
+        "background_color": "#ffffff",
+        "display": "standalone",
+    }
+    return Response(json.dumps(data, indent=2), mimetype='application/manifest+json')
+
+
+@main.route("/robots.txt")
+def robots():
+    """A brand in preparation refuses every robot; a live brand allows all."""
+    from flask import Response
+    body = "User-agent: *\nDisallow: /\n" if tenants.in_preparation() else "User-agent: *\nDisallow:\n"
+    return Response(body, mimetype='text/plain')
 
 
 @main.route("/success")
@@ -189,7 +220,7 @@ def privacy():
     shown = participants.enabled()
     dates = [PRIVACY_UPDATED] + ([PARTICIPANT_PRIVACY_UPDATED] if shown else []) + \
         ([EVENTS_PRIVACY_UPDATED] if events.enabled() else [])
-    return render_template("privacy.html", privacy_updated=format_date(max(dates), format='long'),
+    return render_template(tenants.page("privacy.html"), privacy_updated=format_date(max(dates), format='long'),
                            participant_profile=shown)
 
 

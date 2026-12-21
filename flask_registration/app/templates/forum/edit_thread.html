@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{%- set tp, ta, ts = thread.title(lang) -%}{{ _('Edit conversation') }} · {{ tp }}{% if ta %} {{ ta }}{% endif %}{{ ts }} · Global Union{% endblock %}
+{% block title %}{%- set tp, ta, ts = thread.title(lang) -%}{{ _('Edit conversation') }} · {{ tp }}{% if ta %} {{ ta }}{% endif %}{{ ts }} · {{ site_short }}{% endblock %}
 
 {% block content_outer %}{% block content %}
 {% from '_back.html' import back, back_issue, back_event with context %}

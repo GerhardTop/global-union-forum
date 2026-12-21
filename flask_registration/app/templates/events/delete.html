@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Delete') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{% block title %}{{ _('Delete') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · {{ site_short }}{% endblock %}
 
 {#
   Events step 1m (K21, docs/design/event-verwijderen.html B): delete an

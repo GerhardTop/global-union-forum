@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Manage') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · Global Union{% endblock %}
+{% block title %}{{ _('Manage') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · {{ site_short }}{% endblock %}
 {#
   Step 1q2 (K26, docs/design/event-beheer.html), step 1r (K27,
   docs/design/familietest-2.html E1 to E3): the manage page of an event, for

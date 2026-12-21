@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from 'moderator/_userlink.html' import user_link with context %}
-{% block title %}{{ _('Review report') }} · Global Union{% endblock %}
+{% block title %}{{ _('Review report') }} · {{ site_short }}{% endblock %}
 
 {% macro rep_line(a, full=False) -%}
 {%- if a -%}

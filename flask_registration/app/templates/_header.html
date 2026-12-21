@@ -2,8 +2,8 @@
 <header class="gu-header gu-header--{{ header_variant }}" id="siteHeader">
 
   <a class="gu-header__brand" href="{{ url_for('main.index') }}">
-    <img src="{{ url_for('static', filename='assets/logo-navbar-' + ('dark' if header_variant == 'night' else 'transparent') + '.svg') }}"
-         alt="Global Union" height="60">
+    <img src="{{ brand_asset('assets/logo-navbar-' + ('dark' if header_variant == 'night' else 'transparent') + '.svg') }}"
+         alt="{{ site_short }}" height="60">
   </a>
 
   <nav class="gu-header__nav" id="siteNav" aria-label="{{ _('Navigation') }}">
@@ -22,8 +22,10 @@
       {#- TRANSLATORS: for screen readers, after the menu item Event or Events: something in it is new. #}
       <span class="gu-sr-only">{{ _(', new') }}</span>{% endif %}</a>
     {%- endif %}
+    {%- if has_feature('manifest') %}
     <a href="{{ url_for('main.manifest') }}"
        {% if request.endpoint == 'main.manifest' %}class="is-active"{% endif %}>{{ _('Manifesto') }}</a>
+    {%- endif %}
     <a href="{{ url_for('main.faq') }}"
        {% if request.endpoint == 'main.faq' %}class="is-active"{% endif %}>FAQ</a>
     <a href="{{ url_for('main.about') }}"

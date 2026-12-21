@@ -5,7 +5,7 @@
   bereikbaar zolang het keurmerk is toegekend (zie _quality_page_visible).
   Context: post, award.
 #}
-{% block title %}{{ _('Quality judgement') }} · Global Union{% endblock %}
+{% block title %}{{ _('Quality judgement') }} · {{ site_short }}{% endblock %}
 
 {% macro when(dt) %}{{ dt.strftime('%d-%m-%Y %H:%M') if dt else '' }} UTC{% endmacro %}
 {% macro yesno(v) %}{% if v %}{{ _('yes') }}{% else %}{{ _('no') }}{% endif %}{% endmacro %}
