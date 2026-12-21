@@ -69,6 +69,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 - **Veilig terugsturen.** Na het inloggen stuurt de app alleen terug naar een pagina op de eigen site, nooit naar een ander adres.
 - **Kwetsbare pakketten.** Elke maandag, en bij elke wijziging van de pakketlijst, controleert pip-audit alle pakketten op bekende kwetsbaarheden. Daarnaast staan de Dependabot-meldingen van GitHub aan.
 - **Geheimen.** Wachtwoorden en sleutels staan nooit in de code, alleen in de instellingen van Render en GitHub. GitHub Secret Protection staat aan, met push protection: een push met een herkend geheim erin wordt tegengehouden.
+- **Eén geheim per merk.** Als het platform meer merken bedient, heeft elk merk een eigen geheime sleutel, niet afgeleid van een andere. De sessie, de bescherming tegen vervalste formulieren en elke ondertekende link (e-mailbevestiging, nieuw wachtwoord, meldingen, het eventcookie) gebruiken de sleutel van het merk, zodat niets wat voor het ene merk is ondertekend bij een ander werkt. De app start niet als een merk geen sleutel heeft of twee merken dezelfde.
 
 ## 7. Privacy
 

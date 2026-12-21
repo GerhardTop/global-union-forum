@@ -223,12 +223,12 @@ def mail_global_key():
 
 # ── E-mail verificatie (gedeeld door auth en social) ────────────────────────
 
-def _make_verify_token(email, secret_key):
-    s = URLSafeTimedSerializer(secret_key)
+def _make_verify_token(email, secret_key=None):
+    s = URLSafeTimedSerializer(secret_key or tenants.secret())
     return s.dumps(email, salt='email-verify')
 
 
-def _send_verify_email(user, lang, secret_key, next_path=None):
+def _send_verify_email(user, lang, secret_key=None, next_path=None):
     from app.mail import send_email, with_home_footer
     token = _make_verify_token(user.email, secret_key)
     # Events step 1g: the link brings you back to the event you signed up from,

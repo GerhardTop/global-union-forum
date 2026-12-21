@@ -510,7 +510,7 @@ _PENDING = '_guf_events_cookie'
 
 def _serializer():
     from itsdangerous import URLSafeTimedSerializer
-    return URLSafeTimedSerializer(current_app.secret_key, salt='guf-events')
+    return URLSafeTimedSerializer(tenants.secret(), salt='guf-events')
 
 
 def pack(ids):

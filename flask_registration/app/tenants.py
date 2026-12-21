@@ -32,6 +32,8 @@ from types import MappingProxyType
 from typing import Callable, Mapping, Optional
 from urllib.parse import quote, urlunsplit
 
+from flask import Config, Flask, current_app, has_app_context, has_request_context, request, url_for
+
 DEFAULT = 'gu'
 
 # Hosts that serve the default brand outside production (the development
@@ -133,12 +135,10 @@ class NoTenant(RuntimeError):
 
 
 def multitenant():
-    from flask import current_app, has_app_context
     return bool(has_app_context() and current_app.config.get('MULTITENANT'))
 
 
 def _requested_slug():
-    from flask import has_request_context, request
     if has_request_context() and ENVIRON_KEY in request.environ:
         return request.environ[ENVIRON_KEY]
     return _active.get()
@@ -171,6 +171,65 @@ def activate(slug_):
         yield get(slug_)
     finally:
         _active.reset(token)
+
+
+# ── The secret of a brand ───────────────────────────────────────────────────
+# Every brand has a secret of its own, never derived from another: gu the
+# SECRET_KEY of the configuration, another brand the environment variable its
+# entry names. The configuration gives it as SECRET_KEY (TenantConfig), so the
+# session, CSRF, the remember cookie, the Google sign-in and every signed token (email verification, password reset, notification links,
+# the event cookie) use secret(), so nothing signed for one brand is valid
+# for another.
+
+class NoSecret(RuntimeError):
+    """A brand without a secret, or two brands with the same one."""
+
+
+def secret(tenant=None):
+    tenant = tenant or current()
+    if tenant.slug == DEFAULT:
+        value = dict.get(current_app.config, 'SECRET_KEY')
+    else:
+        value = os.environ.get(tenant.secret_env)
+    if not value:
+        raise NoSecret(f'Brand {tenant.slug} has no secret ({tenant.secret_env})')
+    return value
+
+
+def check_secrets(app):
+    """At start, with MULTITENANT on: every brand has a secret and no two
+    brands share one. Raises NoSecret; the app does not start."""
+    if not app.config.get('MULTITENANT'):
+        return
+    seen = {}
+    with app.app_context():
+        for tenant in all_tenants():
+            value = secret(tenant)
+            if value in seen:
+                raise NoSecret(f'Brands {seen[value]} and {tenant.slug} have the same secret')
+            seen[value] = tenant.slug
+
+
+class TenantConfig(Config):
+    """The configuration of the app, in which SECRET_KEY is the secret of
+    the current brand when MULTITENANT is on. Flask (sessions,
+    app.secret_key), Flask-WTF (CSRF), Flask-Login (the remember cookie)
+    and authlib (the Google sign-in, through the session) all read it here."""
+
+    def __getitem__(self, key):
+        if key == 'SECRET_KEY' and dict.get(self, 'MULTITENANT'):
+            return secret()
+        return dict.__getitem__(self, key)
+
+    def get(self, key, default=None):
+        if key == 'SECRET_KEY' and dict.get(self, 'MULTITENANT'):
+            return secret()
+        return dict.get(self, key, default)
+
+
+class TenantFlask(Flask):
+    """Flask with TenantConfig."""
+    config_class = TenantConfig
 
 
 # ── Memory of the process per brand ──────────────────────────────────────
@@ -222,7 +281,6 @@ def setting(name, app=None, default=_MISSING):
         return value
     if default is not _MISSING:
         return default
-    from flask import current_app
     return (app or current_app).config.get(name)
 
 
@@ -230,7 +288,6 @@ def external_url(endpoint, **values):
     """An absolute link for a mail or a text to paste: in production on the
     primary domain of the brand (https), whatever domain the request came in
     on; outside production on the host of the request, as url_for does."""
-    from flask import current_app, url_for
     if not current_app.config.get('TENANT_URLS'):
         return url_for(endpoint, _external=True, **values)
     anchor = values.pop('_anchor', None)

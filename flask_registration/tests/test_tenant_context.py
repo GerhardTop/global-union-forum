@@ -23,6 +23,7 @@ def two_brands(app, monkeypatch):
                                                       'ENABLED_LANGUAGES': ('en',),
                                                       'AI_MONTHLY_TOKEN_LIMIT': 123}))
     tenants.set_source(lambda: (gu, test2))
+    monkeypatch.setenv('TEST2_SECRET_KEY', 'test2-secret-do-not-use-in-prod')
     monkeypatch.setitem(app.config, 'MULTITENANT', True)
     yield test2
     tenants.set_source(None)

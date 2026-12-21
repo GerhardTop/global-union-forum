@@ -303,7 +303,7 @@ OPEN_MAX_AGE = 30 * 24 * 3600
 def _serializer():
     from flask import current_app
     from itsdangerous import URLSafeTimedSerializer
-    return URLSafeTimedSerializer(current_app.config['SECRET_KEY'], salt=OPEN_SALT)
+    return URLSafeTimedSerializer(tenants.secret(), salt=OPEN_SALT)
 
 
 def open_token(*, notification=None, digest=None):

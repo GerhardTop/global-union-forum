@@ -344,7 +344,7 @@ def aanmelden():
                     f"- bypass actief tot {_VERIFY_BYPASS_DEADLINE.isoformat()}"
                 )
             else:
-                _send_verify_email(user, i18n.current(), current_app.config['SECRET_KEY'],
+                _send_verify_email(user, i18n.current(),
                                    next_path=session.get('return_to') if tenants.setting('EVENTS') else None)
             # Step 1o4: a small message at the top of the content, no window.
             flash(gettext('Check your inbox for a confirmation link.'), 'success')

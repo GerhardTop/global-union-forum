@@ -27,12 +27,12 @@ auth = Blueprint("auth", __name__)
 # ── Wachtwoord reset helpers ─────────────────────────────────────────────────
 
 def _make_reset_token(email):
-    s = URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
+    s = URLSafeTimedSerializer(tenants.secret())
     return s.dumps(email, salt='password-reset')
 
 
 def _verify_reset_token(token):
-    s = URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
+    s = URLSafeTimedSerializer(tenants.secret())
     try:
         email, issued_at = s.loads(
             token, salt='password-reset', max_age=3600, return_timestamp=True
@@ -410,7 +410,7 @@ def _inject_verify_resend_form():
 @auth.route("/verify/<token>")
 @limiter.limit("10 per hour")
 def verify_email(token):
-    s = URLSafeTimedSerializer(current_app.config['SECRET_KEY'])
+    s = URLSafeTimedSerializer(tenants.secret())
     lang = i18n.current()
     try:
         email = s.loads(token, salt='email-verify', max_age=86400)
@@ -458,7 +458,7 @@ def verify_resend():
     lang = i18n.current()
     if current_user.verified:
         return redirect(url_for('main.index'))
-    _send_verify_email(current_user, lang, current_app.config['SECRET_KEY'])
+    _send_verify_email(current_user, lang)
     flash(
         gettext('Verification email resent: check your inbox.'),
         "success"
@@ -495,7 +495,7 @@ def verify_resend_onbevestigd():
     email = (request.form.get('email') or '').strip().lower()
     user = User.query.filter_by(email=email).first()
     if user and not user.verified:
-        _send_verify_email(user, lang, current_app.config['SECRET_KEY'])
+        _send_verify_email(user, lang)
     if xhr:
         return jsonify({'ok': True})
     # TRANSLATORS: message at the top of the login page after the confirmation email was sent again.
