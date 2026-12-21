@@ -330,7 +330,12 @@ def test_the_manage_page_does_a_fixed_number_of_queries(app, make_user, on):
 
 def test_no_dot_for_your_own_issue_after_your_own_phase_step(app, make_user, markers):
     organiser = make_user(organise=True)
-    event = _event(organiser, event_day=date.today().isoformat(), event_from='00:00', event_to='23:59')
+    # Running now, whatever the time of day: today and tomorrow in Amsterdam (the event's time zone),
+    # so the last minute before midnight is no longer the end of the event.
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo('Europe/Amsterdam')).date()
+    event = _event(organiser, event_day=[today.isoformat(), (today + timedelta(days=1)).isoformat()],
+                   event_from=['00:00', '00:00'], event_to=['23:59', '23:59'])
     client = _client(app, organiser)
     title = f'Vraag {_uid()}'
     # Made through the real route: to the issue, then the event page.
