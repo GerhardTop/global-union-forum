@@ -8,7 +8,6 @@ when a brand has no secret or two brands share one.
 """
 import ast
 import pathlib
-from types import MappingProxyType
 
 import pytest
 from flask import request
@@ -17,20 +16,7 @@ from itsdangerous import BadSignature
 from app import tenants
 
 APP_DIR = pathlib.Path(__file__).resolve().parent.parent / 'app'
-TEST2_SECRET = 'test2-secret-do-not-use-in-prod'
-
-
-@pytest.fixture
-def two_brands(app, monkeypatch):
-    gu = tenants.get('gu')
-    test2 = tenants.Tenant(slug='test2', primary_domain='test2.example',
-                           database_env='TEST2_DATABASE_URL', secret_env='TEST2_SECRET_KEY',
-                           settings=MappingProxyType({}))
-    tenants.set_source(lambda: (gu, test2))
-    monkeypatch.setenv('TEST2_SECRET_KEY', TEST2_SECRET)
-    monkeypatch.setitem(app.config, 'MULTITENANT', True)
-    yield test2
-    tenants.set_source(None)
+from tests.conftest import TEST2_SECRET
 
 
 def _in(app, brand, **kw):

@@ -26,13 +26,21 @@ preload_app = True
 
 
 def post_fork(server, worker):
+    dispose_after_fork()
+
+
+def dispose_after_fork():
+    """Every engine made before the fork, of every brand: the app's and the
+    rate limit's. close=False: de verbindingen van het hoofdproces niet
+    sluiten (die zijn van het hoofdproces), alleen niet meer gebruiken in
+    deze worker."""
     from app import db, limiter
     from run import app
 
-    with app.app_context():
-        # close=False: de verbindingen van het hoofdproces niet sluiten (die
-        # zijn van het hoofdproces), alleen niet meer gebruiken in deze worker.
-        db.engine.dispose(close=False)
-        engine = getattr(limiter.storage, '_engine', None) if limiter.enabled else None
-        if engine is not None:
-            engine.dispose(close=False)
+    engines = list(db.all_engines(app))
+    storage = getattr(limiter, '_storage', None) if limiter.enabled else None
+    if storage is not None and hasattr(storage, 'all_engines'):
+        engines.extend(storage.all_engines())
+    for engine in engines:
+        engine.dispose(close=False)
+    return engines

@@ -26,12 +26,15 @@ from __future__ import annotations
 import contextlib
 import contextvars
 import os
+import threading
+from weakref import WeakKeyDictionary
 from dataclasses import dataclass, field
 from collections.abc import MutableMapping
 from types import MappingProxyType
 from typing import Callable, Mapping, Optional
 from urllib.parse import quote, urlunsplit
 
+from flask_sqlalchemy import SQLAlchemy
 from flask import Config, Flask, current_app, has_app_context, has_request_context, request, url_for
 
 DEFAULT = 'gu'
@@ -232,6 +235,120 @@ class TenantFlask(Flask):
     config_class = TenantConfig
 
 
+# ── The database of a brand ─────────────────────────────────────────────────
+# gu uses the database of the configuration (SQLALCHEMY_DATABASE_URI) with
+# its own pool, unchanged. Another brand has a database of its own, from the
+# environment variable its entry names, with a small pool, made the first
+# time the brand needs it. db.session, Model.query, db.engine and
+# db.create_all follow the brand: the session is scoped per app context and
+# brand, the engines are those of the brand.
+
+# A small pool for the database of another brand (PostgreSQL).
+TENANT_POOL = {'pool_size': 2, 'max_overflow': 2}
+
+
+def database_url(tenant):
+    """The address of the database of another brand (never gu's)."""
+    url = os.environ.get(tenant.database_env, '')
+    if url.startswith('postgres://'):
+        url = 'postgresql://' + url[len('postgres://'):]
+    if not url:
+        raise NoTenant(f'Brand {tenant.slug} has no database ({tenant.database_env})')
+    return url
+
+
+def session_scope():
+    """The scope of db.session: the app context and the brand."""
+    from flask_sqlalchemy.session import _app_ctx_id
+    return (_app_ctx_id(), _requested_slug() if multitenant() else None)
+
+
+class TenantSQLAlchemy(SQLAlchemy):
+    """Flask-SQLAlchemy whose engines are those of the current brand."""
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault('session_options', {}).setdefault('scopefunc', session_scope)
+        super().__init__(*args, **kwargs)
+        self._tenant_engines = WeakKeyDictionary()   # {app: {slug: {None: engine}}}
+        self._tenant_lock = threading.Lock()
+
+    @property
+    def engines(self):
+        base = super().engines
+        if not multitenant():
+            return base
+        tenant = current()
+        if tenant.slug == DEFAULT:
+            return base
+        app = current_app._get_current_object()
+        with self._tenant_lock:
+            per_app = self._tenant_engines.setdefault(app, {})
+            engines = per_app.get(tenant.slug)
+            if engines is None:
+                engines = per_app[tenant.slug] = {None: self._make_tenant_engine(app, tenant)}
+        return engines
+
+    def _make_tenant_engine(self, app, tenant):
+        from config import engine_options
+        url = database_url(tenant)
+        options = dict(engine_options(url))
+        if url.startswith('postgresql'):
+            options.update(TENANT_POOL)
+        options['url'] = url
+        options.setdefault('echo', app.config.get('SQLALCHEMY_ECHO', False))
+        options.setdefault('echo_pool', app.config.get('SQLALCHEMY_ECHO', False))
+        self._apply_driver_defaults(options, app)
+        return self._make_engine(None, options, app)
+
+    def all_engines(self, app):
+        """Every engine of the app: gu's and those of the brands made so far."""
+        found = list(self._app_engines.get(app, {}).values())
+        for engines in self._tenant_engines.get(app, {}).values():
+            found.extend(engines.values())
+        return found
+
+    def _teardown_session(self, exc):
+        """Remove the sessions of every brand of this app context."""
+        from flask_sqlalchemy.session import _app_ctx_id
+        ctx = _app_ctx_id()
+        registry = self.session.registry.registry
+        for key in [k for k in list(registry) if isinstance(k, tuple) and k[0] == ctx]:
+            session = registry.pop(key, None)
+            if session is not None:
+                session.close()
+
+
+def started(app):
+    """The brands whose database the start prepares: gu alone with
+    MULTITENANT off, else every brand in the register."""
+    if not app.config.get('MULTITENANT'):
+        return (get(DEFAULT),)
+    return all_tenants()
+
+
+# ── A brand whose database failed at the start ──────────────────────────────
+
+_broken = {}
+
+
+def mark_broken(slug_, exc):
+    """The start of brand slug_ failed: it answers 503 until the next start.
+    Logged and mailed; the other brands go on."""
+    import logging
+    _broken[slug_] = type(exc).__name__
+    logging.getLogger(__name__).error('Brand %s: the start failed (%s); it answers 503',
+                                      slug_, type(exc).__name__, exc_info=exc)
+    try:
+        from app.mail import report_error
+        report_error(exc, task=f'start of brand {slug_}')
+    except Exception:  # noqa: BLE001  the other brands must start
+        pass
+
+
+def is_broken(slug_):
+    return slug_ in _broken
+
+
 # ── Memory of the process per brand ──────────────────────────────────────
 
 class PerTenant(MutableMapping):
@@ -299,6 +416,12 @@ def external_url(endpoint, **values):
 
 # ── The WSGI layer ────────────────────────────────────────────────────────
 
+def _plain(start_response, status, body, content_type='text/plain; charset=utf-8'):
+    start_response(status, [('Content-Type', content_type), ('Content-Length', str(len(body))),
+                            ('Cache-Control', 'no-store')])
+    return [body]
+
+
 def _bare_404(start_response):
     body = b'Not Found'
     start_response('404 Not Found', [('Content-Type', 'text/plain; charset=utf-8'),
@@ -326,10 +449,12 @@ class HostCheck:
             return self.wsgi_app(environ, start_response)
         if tenant is None:
             if path == '/health':
-                environ[ENVIRON_KEY] = None
-                return self.wsgi_app(environ, start_response)
+                # Only "the app runs": no brand, so no database.
+                return _plain(start_response, '200 OK', b'{"status":"ok"}', 'application/json')
             return _bare_404(start_response)
         environ[ENVIRON_KEY] = tenant.slug
+        if is_broken(tenant.slug):
+            return _plain(start_response, '503 Service Unavailable', b'Service Unavailable')
         if not primary and path not in NO_REDIRECT_PATHS:
             # The path as it came in (WSGI gives it decoded as latin-1), the query untouched.
             raw = (environ.get('SCRIPT_NAME', '') + path).encode('latin-1')

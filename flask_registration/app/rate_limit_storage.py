@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import logging
 import random
+import threading
 import time
 
 import sqlalchemy as sa
@@ -103,10 +104,15 @@ class SQLStorage(Storage):
         if not is_sqlite_memory:
             engine_kwargs["pool_size"] = 2
             engine_kwargs["max_overflow"] = 2
-        self._engine = sa.create_engine(uri, **engine_kwargs)
-        if self._engine.dialect.name not in _SUPPORTED_DIALECTS:
+        self._engine_kwargs = engine_kwargs
+        # Multi-tenant step 1: the counters of a brand live in the brand's own
+        # database. None is the database of the configuration (gu); the engine
+        # of another brand is made the first time it counts (_engine below).
+        self._engines = {None: sa.create_engine(uri, **engine_kwargs)}
+        self._lock = threading.Lock()
+        if self._engines[None].dialect.name not in _SUPPORTED_DIALECTS:
             raise ValueError(
-                f"SQLStorage ondersteunt dialect {self._engine.dialect.name!r} niet "
+                f"SQLStorage ondersteunt dialect {self._engines[None].dialect.name!r} niet "
                 f"(alleen {', '.join(_SUPPORTED_DIALECTS)})"
             )
         metadata = sa.MetaData()
@@ -120,8 +126,11 @@ class SQLStorage(Storage):
             # tabel te doorlopen.
             sa.Column("expires_at", sa.Float, nullable=False, index=True),
         )
+        self._create_table(self._engines[None])
+
+    def _create_table(self, engine):
         try:
-            with self._engine.begin() as conn:
+            with engine.begin() as conn:
                 # if_not_exists=True i.p.v. checkfirst: dat laatste doet
                 # inspecteren-dan-aanmaken als twee losse stappen, wat bij een
                 # gelijktijdige opstart van meerdere workers/instances kan
@@ -146,6 +155,31 @@ class SQLStorage(Storage):
                 "tot de volgende herstart: %s",
                 _TABLE_NAME, exc,
             )
+
+    @property
+    def _engine(self):
+        """The engine of the current brand (gu: the configuration's)."""
+        from app import tenants
+        if not tenants.multitenant():
+            return self._engines[None]
+        brand = tenants.current()
+        if brand.slug == tenants.DEFAULT:
+            return self._engines[None]
+        with self._lock:
+            engine = self._engines.get(brand.slug)
+            if engine is None:
+                url = tenants.database_url(brand)
+                kwargs = dict(self._engine_kwargs)
+                if not url.startswith(("postgresql", "sqlite")):
+                    raise ValueError(f"SQLStorage: no SQL database for brand {brand.slug}")
+                engine = self._engines[brand.slug] = sa.create_engine(url, **kwargs)
+                self._create_table(engine)
+        return engine
+
+    def all_engines(self):
+        """Every engine made so far (gu's and those of other brands)."""
+        with self._lock:
+            return list(self._engines.values())
 
     @property
     def base_exceptions(self):

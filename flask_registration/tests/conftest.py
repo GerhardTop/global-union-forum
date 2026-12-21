@@ -291,6 +291,78 @@ def create_app_for_tests(test_config_cls):
     return flask_app
 
 
+# ── A second brand, test2 (multi-tenant step 1) ─────────────────────────────
+# Only in the tests: a brand with a database of its own (a SQLite file per
+# worker, or a database of its own on the PostgreSQL server) and a secret of
+# its own. The database is made once per worker; `two_brands` switches
+# MULTITENANT on for one test, with gu and test2 in the register.
+TEST2_SECRET = "test2-secret-do-not-use-in-prod"
+_TEST2_DB_PATH = tempfile.mktemp(suffix=".sqlite3", prefix=f"guf-test2-{_WORKER}-")
+
+
+def _test2_brand():
+    from types import MappingProxyType
+    from app import tenants
+    return tenants.Tenant(slug="test2", primary_domain="test2.example",
+                          other_domains=("www.test2.example",),
+                          database_env="TEST2_DATABASE_URL", secret_env="TEST2_SECRET_KEY",
+                          settings=MappingProxyType({"EVENTS": True}))
+
+
+def _use_two_brands():
+    from app import tenants
+    tenants.set_source(lambda: (tenants._code_source()[0], _test2_brand()))
+
+
+@pytest.fixture(scope="session")
+def test2_database(app):
+    """The database of test2, with every table, once per worker."""
+    import app as app_module
+    from app import db as _db, tenants
+    pg_name = None
+    if _PG_SERVER_URL:
+        from urllib.parse import urlsplit, urlunsplit
+        pg_name = f"{_PG_DB_NAME}_t2"
+        _pg_admin(f'DROP DATABASE IF EXISTS "{pg_name}"')
+        _pg_admin(f'CREATE DATABASE "{pg_name}"')
+        parts = urlsplit(_PG_SERVER_URL.replace("postgres://", "postgresql://", 1))
+        url = urlunsplit(parts._replace(path=f"/{pg_name}"))
+    else:
+        url = f"sqlite:///{_TEST2_DB_PATH}"
+    os.environ["TEST2_DATABASE_URL"] = url
+    os.environ["TEST2_SECRET_KEY"] = TEST2_SECRET
+    _use_two_brands()
+    app.config["MULTITENANT"] = True
+    try:
+        with tenants.activate("test2"):
+            app_module._prepare_database()
+            _db.session.commit()
+    finally:
+        app.config["MULTITENANT"] = False
+        tenants.set_source(None)
+    yield url
+    for engine in _db._tenant_engines.get(app, {}).get("test2", {}).values():
+        engine.dispose()
+    if os.path.exists(_TEST2_DB_PATH):
+        os.remove(_TEST2_DB_PATH)
+    if pg_name:
+        _pg_admin(f'DROP DATABASE IF EXISTS "{pg_name}" WITH (FORCE)')
+
+
+@pytest.fixture()
+def two_brands(app, test2_database, monkeypatch):
+    """MULTITENANT on for this test, with gu and test2 in the register."""
+    from app import db as _db, tenants
+    _use_two_brands()
+    monkeypatch.setitem(app.config, "MULTITENANT", True)
+    yield _test2_brand()
+    for brand in ("gu", "test2"):
+        with tenants.activate(brand):
+            _db.session.rollback()
+            _db.session.expunge_all()
+    tenants.set_source(None)
+
+
 @pytest.fixture()
 def client(app):
     """Geeft een Flask-testclient terug."""

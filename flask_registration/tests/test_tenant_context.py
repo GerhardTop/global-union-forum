@@ -14,19 +14,14 @@ from app import tenants
 
 
 @pytest.fixture
-def two_brands(app, monkeypatch):
-    """gu as in the code plus a brand test2 with its own settings."""
+def brand_settings(two_brands):
+    """test2 (tests/conftest.py) with settings of its own."""
+    import dataclasses
+    test2 = dataclasses.replace(two_brands, settings=MappingProxyType({
+        'EVENTS': False, 'NEW_MARKERS': True, 'ENABLED_LANGUAGES': ('en',), 'AI_MONTHLY_TOKEN_LIMIT': 123}))
     gu = tenants.get('gu')
-    test2 = tenants.Tenant(slug='test2', primary_domain='test2.example',
-                           database_env='TEST2_DATABASE_URL', secret_env='TEST2_SECRET_KEY',
-                           settings=MappingProxyType({'EVENTS': False, 'NEW_MARKERS': True,
-                                                      'ENABLED_LANGUAGES': ('en',),
-                                                      'AI_MONTHLY_TOKEN_LIMIT': 123}))
     tenants.set_source(lambda: (gu, test2))
-    monkeypatch.setenv('TEST2_SECRET_KEY', 'test2-secret-do-not-use-in-prod')
-    monkeypatch.setitem(app.config, 'MULTITENANT', True)
-    yield test2
-    tenants.set_source(None)
+    return test2
 
 
 # ── current() ───────────────────────────────────────────────────────────────
@@ -82,7 +77,7 @@ def test_a_setting_comes_from_the_configuration_by_default(app):
             assert tenants.setting(name) == app.config.get(name)
 
 
-def test_a_brand_overrides_a_setting(app, two_brands):
+def test_a_brand_overrides_a_setting(app, brand_settings):
     from app import events, i18n, new_markers
     with app.app_context():
         with tenants.activate('test2'):
@@ -130,25 +125,29 @@ def test_ai_rows_and_metrics_carry_the_brand(app, db, two_brands):
             assert ai_usage.tokens_this_month() == before_gu
             assert metrics.pending(month) == metrics._pending.get('gu', {}).get(month, 0)
         metrics._pending.pop('test2', None)
-        db.session.execute(db.text("DELETE FROM ai_usage WHERE purpose = 'test-brand'"))
-        db.session.commit()
+        with tenants.activate('test2'):
+            db.session.execute(db.text("DELETE FROM ai_usage WHERE purpose = 'test-brand'"))
+            db.session.commit()
 
 
 def test_page_views_are_written_per_brand(app, db, two_brands):
     from app import metrics
     with app.app_context():
         month = metrics.current_month()
-        gu_before = metrics.stored([month], tenant='gu').get(month, {}).get('page_views', 0)
+        with tenants.activate('gu'):
+            gu_before = metrics.stored([month]).get(month, {}).get('page_views', 0)
         with tenants.activate('test2'):
             metrics._pending['test2'] = {month: 5}
             before = metrics.stored([month]).get(month, {}).get('page_views', 0)
             assert metrics.flush() == 5
             assert metrics.stored([month])[month]['page_views'] == before + 5
             assert 'test2' not in metrics._pending
-        assert metrics.stored([month], tenant='gu').get(month, {}).get('page_views', 0) == gu_before
-        t = metrics._table()
-        db.session.execute(t.delete().where(t.c.tenant == 'test2'))
-        db.session.commit()
+        with tenants.activate('gu'):
+            assert metrics.stored([month]).get(month, {}).get('page_views', 0) == gu_before
+        with tenants.activate('test2'):
+            t = metrics._table()
+            db.session.execute(t.delete().where(t.c.tenant == 'test2'))
+            db.session.commit()
 
 
 # ── memory of the process per brand ─────────────────────────────────────────

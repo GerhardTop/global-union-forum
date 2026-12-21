@@ -4,7 +4,6 @@ import time
 from datetime import datetime
 from flask import Flask, g, session, request, redirect, url_for, flash, jsonify, render_template
 from flask.sessions import SecureCookieSessionInterface
-from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager
 from flask_limiter import Limiter
@@ -20,7 +19,9 @@ from . import rate_limit_storage  # noqa: F401  (side effect on import: register
 from .utils import real_client_ip
 from . import tenants
 
-db = SQLAlchemy()
+# The database follows the brand (app/tenants.py): gu's as before, another
+# brand its own.
+db = tenants.TenantSQLAlchemy()
 bcrypt = Bcrypt()
 login_manager = LoginManager()
 login_manager.login_view = "auth.login"
@@ -842,6 +843,38 @@ def _backfill_usernames():
     db.session.commit()
 
 
+def _prepare_database():
+    """The tables and migrations of the current brand's database, and the
+    demo content where the brand has it (idempotent)."""
+    db.create_all()
+    _migrate_columns()
+    if tenants.setting('DEMO_CONTENT', default=False):
+        from app.routes.forum import _seed_forum
+        _seed_forum()
+        from app.quality import seed_demo_awards
+        seed_demo_awards()
+    if tenants.slug() in _QUALITY_STATUS_COLUMN_ADDED:
+        _initial_status_backfill()
+
+
+def _prepare_brands(app):
+    """The database of every brand, one after the other. A failure of gu
+    stops the start as before; a failure of another brand is logged and
+    mailed, and only that brand answers 503 (tenants.mark_broken)."""
+    for brand in tenants.started(app):
+        with tenants.activate(brand.slug):
+            try:
+                _prepare_database()
+            except Exception as exc:
+                if brand.slug == tenants.DEFAULT:
+                    raise
+                try:
+                    db.session.rollback()
+                except Exception:  # noqa: BLE001  the database itself may be the problem
+                    pass
+                tenants.mark_broken(brand.slug, exc)
+
+
 def create_app():
     # sqlite is uitsluitend een test-artefact in dit project (productie=Neon/
     # Postgres, lokale fallback=MySQL) — een sqlite-DATABASE_URL mag dus nooit
@@ -1151,17 +1184,10 @@ def create_app():
             return url_for('static', filename=filename, v=mtime)
         return {'static_v': static_v}
 
+    from app.models import never_reuse_ids
+    never_reuse_ids()
     with app.app_context():
-        from app.models import never_reuse_ids
-        never_reuse_ids()
-        db.create_all()
-        _migrate_columns()
-        from app.routes.forum import _seed_forum
-        _seed_forum()
-        from app.quality import seed_demo_awards
-        seed_demo_awards()
-        if tenants.slug() in _QUALITY_STATUS_COLUMN_ADDED:
-            _initial_status_backfill()
+        _prepare_brands(app)
 
     from werkzeug.middleware.proxy_fix import ProxyFix
     # Alleen proto en host (voor https-redirect_uri's). x_for=0: REMOTE_ADDR
