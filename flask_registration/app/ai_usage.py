@@ -96,10 +96,31 @@ def record(purpose, model, response, tenant=TENANT):
         row = {'created_at': datetime.utcnow(), 'purpose': purpose, 'model': (model or '')[:80],
                'input_tokens': int(getattr(usage, 'input_tokens', 0) or 0),
                'output_tokens': int(getattr(usage, 'output_tokens', 0) or 0), 'tenant': tenant}
-        with db.engine.begin() as conn:
-            conn.execute(_table().insert().values(**row))
+        _insert(row)
     except Exception:
         log.warning('AI usage: could not record a %s call', purpose, exc_info=True)
+
+
+def _insert(row):
+    """Over its own connection, so a rollback of the caller keeps the row.
+    SQLite (development and tests) locks the whole file: when the caller's
+    own transaction holds the write lock, the row goes into that transaction
+    at once instead of waiting for the lock."""
+    insert = _table().insert().values(**row)
+    if db.engine.dialect.name != 'sqlite':
+        with db.engine.begin() as conn:
+            conn.execute(insert)
+        return
+    from sqlalchemy.exc import OperationalError
+    try:
+        with db.engine.begin() as conn:
+            conn.exec_driver_sql('PRAGMA busy_timeout = 0')
+            try:
+                conn.execute(insert)
+            finally:
+                conn.exec_driver_sql('PRAGMA busy_timeout = 5000')
+    except OperationalError:
+        db.session.execute(insert)
 
 
 def create(client, purpose, **kwargs):

@@ -202,3 +202,22 @@ def test_the_admin_page(app, rows, monkeypatch):
         assert resp.status_code == 403
     finally:
         remove_users(made)
+
+
+def test_a_write_lock_of_the_caller_costs_no_waiting(app, rows, no_limit):
+    """SQLite locks the whole file: while the caller's own transaction is
+    writing (a selection round claims its row before asking the AI), the
+    row goes into that transaction instead of waiting five seconds for the
+    lock. On PostgreSQL the row has its own connection."""
+    import time
+    from app.models import AppSetting
+    key = f'ai-usage-lock-{uuid.uuid4().hex[:6]}'
+    _db.session.add(AppSetting(key=key, value=1))
+    _db.session.flush()                                   # the caller now holds the write lock
+    started = time.monotonic()
+    quality.translate_text('Hello', 'nl', client=_Client(text='Hallo'))
+    assert time.monotonic() - started < 2
+    _db.session.commit()
+    assert [r.purpose for r in rows()] == ['translation']
+    AppSetting.query.filter_by(key=key).delete()
+    _db.session.commit()
