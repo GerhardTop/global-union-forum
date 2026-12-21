@@ -856,8 +856,8 @@ _METRIC_LABELS = {
     'events': lambda: gettext('Events'),
     # TRANSLATORS: figures page: follow-up updates of issues (media, politics) in the month.
     'followups': lambda: gettext('Follow-up updates'),
-    # TRANSLATORS: figures page: voters who answered the questions about who takes part (only the number).
-    'representativeness': lambda: gettext('Answered the questions about who takes part'),
+    # TRANSLATORS: figures page: people who voted in the month and answered the questions about who takes part (only the number).
+    'representativeness': lambda: gettext('Voters who answered the questions about who takes part'),
     # TRANSLATORS: figures page: the percentage of the contributions of the month with a quality mark.
     'quality_share': lambda: gettext('Share of contributions with a quality mark'),
     # TRANSLATORS: figures page: reports by people in the month.
@@ -940,11 +940,14 @@ def _metrics_page(errors=None, form_values=None, status=200):
                 label.label = short[int(label.label)]
             value = values[last_i] if last_i >= 0 else None
             before = values[last_i - 1] if last_i >= 1 else None
+            diff = _metric_diff(metric, value, before, locale)
             cards.append(SimpleNamespace(
                 key=metric.key, name=name, view=view,
                 month=long[last_i] if last_i >= 0 else None,
                 previous=long[last_i - 1] if last_i >= 1 else None,
-                value=_metric_text(metric, value, locale), diff=_metric_diff(metric, value, before, locale)))
+                value=_metric_text(metric, value, locale), diff=diff,
+                # A difference that shows as 0 reads "equal to <month>", not "+0".
+                same=diff is not None and not any(c in '123456789' for c in diff)))
             columns.append((metric, name))
         table = SimpleNamespace(
             table_columns=[(m.key, name) for m, name in columns], table_flags=[],

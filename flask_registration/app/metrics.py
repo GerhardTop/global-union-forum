@@ -32,6 +32,7 @@ from datetime import datetime
 from typing import Callable, Optional
 
 from flask import request
+from sqlalchemy import select as sa_select
 
 from app import db
 
@@ -193,12 +194,20 @@ def _followups(start, end, excluded):
 
 
 def _representativeness(start, end, excluded):
-    """Voters who answered the questions about representativeness: only the
-    number, never who."""
-    from app.models import ParticipantProfile
+    """Voters of the month who answered the questions about who takes part
+    (docs/representativiteit.md): only the number, never who. Answers given in
+    the profile without a vote do not count (December 2026)."""
+    from app.models import IssueProposalVote, ParticipantProfile, ProposalVote, RoundVote
+    voters = set()
+    for model in (IssueProposalVote, ProposalVote, RoundVote):
+        voters.update(uid for (uid,) in db.session.query(model.user_id).filter(
+            _in(model.created_at, start, end), model.user_id.isnot(None),
+            _not_excluded(model.user_id, excluded)).distinct())
+    if not voters:
+        return 0
     return _count(db.session.query(db.func.count(ParticipantProfile.id))
-                  .filter(_in(ParticipantProfile.answered_at, start, end),
-                          _not_excluded(ParticipantProfile.user_id, excluded)))
+                  .filter(ParticipantProfile.user_id.in_(voters), ParticipantProfile.answered_at.isnot(None),
+                          ParticipantProfile.answered_at < end))
 
 
 def _quality_share(start, end, excluded):
@@ -344,6 +353,40 @@ def _store_missing(month, values, tenant=TENANT):
                                              computed_at=now))
         added += 1
     return added
+
+
+# Figures whose definition changed after months were stored: the stored rows
+# computed before that moment are computed again, once (at the start).
+REDEFINED = {'representativeness': datetime(2026, 12, 21, 20, 0)}   # UTC: only voters count
+
+
+def recompute_redefined(tenant=TENANT):
+    """Compute again the stored rows of a figure whose definition changed
+    (REDEFINED); idempotent, as a recomputed row is newer than the change.
+    Returns the number of rows changed."""
+    t = _table()
+    excluded = None
+    changed = 0
+    for key, since in REDEFINED.items():
+        rows = db.session.execute(sa_select(t.c.id, t.c.month).where(
+            t.c.tenant == tenant, t.c.key == key, t.c.computed_at < since)).all()
+        if rows and excluded is None:
+            excluded = _excluded_user_ids()
+        metric = next(m for m in METRICS if m.key == key)
+        for row_id, month in rows:
+            start, end = bounds(month)
+            value = metric.compute(start, end, excluded)
+            if value is None:
+                db.session.execute(t.delete().where(t.c.id == row_id))
+            else:
+                # Never before the change, so a second start finds nothing to do.
+                db.session.execute(t.update().where(t.c.id == row_id).values(
+                    value=float(value), computed_at=max(datetime.utcnow(), since)))
+            changed += 1
+    if changed:
+        db.session.commit()
+        log.info('Monthly figures: %d rows computed again after a new definition', changed)
+    return changed
 
 
 def close_month(month, tenant=TENANT):
@@ -524,18 +567,28 @@ def series(months, tenant=TENANT):
     return out
 
 
+def start_month(tenant=TENANT):
+    """The first month with figures: the first account, issue or
+    contribution, or an earlier stored row (such as a fixed cost)."""
+    start = first_month()
+    t = _table()
+    stored_first = db.session.query(db.func.min(t.c.month)).filter(t.c.tenant == tenant).scalar()
+    if stored_first and (start is None or stored_first < start):
+        start = stored_first
+    return start
+
+
 def overview_months(all_months=False):
     """The months of the overview: the last 12 (with the current one), or
-    every month since the start."""
+    every month since the start; never a month before the start."""
     now = current_month()
+    start = min(start_month() or now, now)
     if all_months:
-        start = first_month() or now
-        stored_first = db.session.query(db.func.min(_table().c.month)).filter(_table().c.tenant == TENANT).scalar()
-        if stored_first and stored_first < start:
-            start = stored_first
-        return months_between(min(start, now), now)
+        return months_between(start, now)
     out, month = [], now
     for _ in range(12):
+        if month < start:
+            break
         out.insert(0, month)
         month = previous(month)
     return out

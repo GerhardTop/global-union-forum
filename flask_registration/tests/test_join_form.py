@@ -126,6 +126,26 @@ def test_the_browser_checks_the_age_before_sending(app):
     assert "mark(null, el('ageError'), !el('confirm_age').checked)" in html
 
 
+@pytest.mark.parametrize('lang,label', [('nl', 'LinkedIn-profiel (URL)'), ('en', 'LinkedIn profile URL'),
+                                        ('de', 'URL deines LinkedIn-Profils')])
+def test_the_linkedin_label_on_sign_up_and_in_the_profile(app, made, lang, label):
+    """Dutch: "LinkedIn-profiel (URL)" on both pages (decision 21 December
+    2026); the other languages keep their own label in the profile."""
+    form = _req(_client(app, lang=lang), 'GET', '/aanmelden').get_data(as_text=True)
+    assert re.search(r'<label for="linkedin_url">\s*%s\s*</label>' % re.escape(label), form)
+    from datetime import datetime
+    name = f'li_{uuid.uuid4().hex[:8]}'
+    user = User(username=name, email=f'{name}@example.com', verified=True, password_hash='x',
+                rules_accepted_at=datetime.utcnow(), age_confirmed_at=datetime.utcnow())
+    db.session.add(user)
+    db.session.commit()
+    made.append(user.id)
+    page = _req(_client(app, user, lang=lang), 'GET', '/profile').get_data(as_text=True)
+    own = read_po(open(f'app/translations/{lang}/LC_MESSAGES/messages.po', 'rb'))['LinkedIn profile'].string
+    profile_label = 'LinkedIn-profiel (URL)' if lang == 'nl' else (own or 'LinkedIn profile')
+    assert f'<label for="linkedin_url">{profile_label} <span' in page
+
+
 def test_an_account_with_a_name_takes_part_under_it(app, made):
     client = _client(app)
     data, resp = _signup(client, first_name='Sara', last_name='Jansen',

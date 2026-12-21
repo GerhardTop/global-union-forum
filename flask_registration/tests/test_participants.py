@@ -620,7 +620,9 @@ def test_freeze_at_the_end_of_voting_once(app, db, make_user, voting, switch_on)
     counts = json.loads(row.counts)
     assert counts['gender'] == [['f', 16], ['m', 16], ['x', 0], ['na', 0]]
     assert counts['country'] == [['NL', 32], ['na', 0]]
-    assert 'user' not in row.counts and str(first.user_id) not in json.dumps(counts['country'])
+    # Only codes and totals: no user ids (the exact lists above leave no room for one;
+    # a substring check on the id failed whenever the id was a digit of a total).
+    assert 'user' not in row.counts
     # Reopen, vote again, end voting again: the first row stays.
     issue_lifecycle.reopen(issue)
     db.session.commit()

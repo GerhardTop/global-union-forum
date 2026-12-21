@@ -85,6 +85,9 @@
             {%- if card.value is none -%}
             {#- TRANSLATORS: figures page, under a chart: there is no figure for that month; %(month)s is a month and year. #}
             {{ _('%(month)s: no figure', month=card.month) }}
+            {%- elif card.same -%}
+            {#- TRANSLATORS: figures page, under a chart: the figure of the last finished month, the same as the month before, e.g. "november 2026: 12 (equal to october 2026)". #}
+            {{ _('%(month)s: %(value)s (equal to %(previous)s)', month=card.month, value=card.value, previous=card.previous) }}
             {%- elif card.diff -%}
             {#- TRANSLATORS: figures page, under a chart: the figure of the last finished month and the difference with the month before, e.g. "november 2026: 1,234 (+56 compared with october 2026)". #}
             {{ _('%(month)s: %(value)s (%(diff)s compared with %(previous)s)', month=card.month, value=card.value, diff=card.diff, previous=card.previous) }}

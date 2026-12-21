@@ -184,6 +184,9 @@ def _migrate_columns():
     # content_i18n.delete_for): remove them (idempotent, logged per type).
     from app import content_i18n
     content_i18n.remove_orphans()
+    # Monthly figures whose definition changed: stored months again (idempotent).
+    from app import metrics as _metrics_start
+    _metrics_start.recompute_redefined()
     # Eurostat display: "Selection" without the unit (idempotent).
     from app import background_figures
     background_figures.refresh_selection_labels()

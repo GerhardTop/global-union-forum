@@ -24,6 +24,10 @@
 
 `docs/uitlegvideo.md` beschrijft de uitlegvideo (de videokaart onder de titel van de startpagina, de link bij de fasebalk van een vraagstuk, het venster; schakelaar EXPLAINER_VIDEO; een taal toevoegen door alleen bestanden in `app/static/video/uitleg/` te zetten) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/uitlegvideo.html`.
 
+## Open Democracy Platform (multi-tenant)
+
+`docs/open-democracy-platform.md` is leidend voor de besluiten over het Open Democracy Platform (één installatie voor meerdere merken, zoals Global Union Forum en Wikipolitics); `docs/multitenant-plan.md` en `docs/multitenant-inventaris.md` zijn leidend voor de techniek. Bij verschil gelden de besluiten. Spelregel B12 geldt voor alles wat in de tussentijd in GU wordt gebouwd: geen nieuwe vaste GU-teksten, -namen of losse schakelaars in de code; nieuwe instellingen via één centrale plek, zodat ze later per merk instelbaar worden.
+
 ## Toegankelijkheid
 
 `docs/toegankelijkheid.md` is leidend voor kleuren, focus en toegankelijkheid op de hele site (WCAG 2.2 AA: de tokens voor knoppen, links, secundaire tekst en veldranden, de focuslijn, onderstreepte links, paginatitels, de sprong naar de inhoud, meldingen) en geldt voor elk nieuw artboard en elke bouwstap met schermen. Artboards in `docs/design/` zijn leidend voor de indeling en de teksten; maten en kleuren komen altijd uit de klassen en tokens in `app/static/css/kit.css` en `app/static/css/colors_and_type.css`. tests/test_contrast.py en tests/test_accessibility.py bewaken de regels die automatisch te controleren zijn.

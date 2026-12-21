@@ -89,7 +89,8 @@ def _world(made):
     _add(made, PostLike(post_id=plain.id, user_id=anna.id, stance='eens', created_at=AT))
     _add(made, Event(code=f'C{_uid()[:7]}', name='Avond', created_by_id=anna.id, created_at=AT))
     _add(made, IssueFollowup(issue_id=issue.id, author_id=anna.id, body='In de krant', created_at=AT))
-    _add(made, ParticipantProfile(user_id=ben.id, answered_at=AT))
+    _add(made, ParticipantProfile(user_id=anna.id, answered_at=AT))   # a voter who answered: counts
+    _add(made, ParticipantProfile(user_id=ben.id, answered_at=AT))    # answered in the profile, no vote: not
     _add(made, PostReport(post_id=plain.id, reason='spam', created_at=AT))
     _add(made, IssueReport(issue_id=issue.id, reason='twijfel', source='ai', created_at=AT))   # the AI: not a report
     _add(made, ConductCase(post_id=plain.id, action=REMOVING_ACTIONS[0], acted_at=AT))
@@ -117,6 +118,36 @@ def test_every_figure_on_a_small_set(app, clean):
     _world(clean)
     assert metrics.compute(MONTH) == EXPECTED
     assert {m.key for m in metrics.METRICS} == set(EXPECTED) | {'page_views'}
+
+
+def test_answers_without_a_vote_do_not_count(app, clean):
+    """The questions can be answered in the profile without voting: only
+    voters of the month count, and a stored row of the old definition is
+    computed again once."""
+    anna, ben, _carol = _world(clean)
+    assert metrics.compute(MONTH)['representativeness'] == 1
+    t = MonthlyMetric.__table__
+    with _db.engine.begin() as conn:
+        conn.execute(t.insert().values(tenant='gu', month=MONTH, key='representativeness', value=2.0,
+                                       computed_at=datetime(2026, 12, 1)))
+    assert metrics.recompute_redefined() >= 1
+    assert metrics.stored([MONTH])[MONTH]['representativeness'] == 1.0
+    assert metrics.recompute_redefined() == 0                  # once
+
+
+def test_answers_cannot_outlive_their_account(app):
+    """Every way an account goes takes its answers along
+    (participants.delete_for_user); the database refuses answers without an
+    account."""
+    col = ParticipantProfile.__table__.c.user_id
+    assert not col.nullable and [fk.column.table.name for fk in col.foreign_keys] == ['users']
+    import inspect
+    from app import cli, users
+    from app.routes import admin
+    assert 'participants.delete_for_user' in inspect.getsource(users.anonymise)
+    assert 'participants.delete_for_user' in inspect.getsource(admin)
+    assert 'participants.delete_for_user' in inspect.getsource(cli)
+    assert 'participant_profiles' in cli.RESET_USER_TABLES
 
 
 def test_a_month_is_closed_once(app, clean):
@@ -271,3 +302,20 @@ def test_fixed_costs_add_change_delete(app, clean):
     assert metrics.stored([month])[month]['fixed_costs'] == 0.0
     page = c.get('/admin/cijfers').get_data(as_text=True)
     assert 'Fixed cost deleted.' in page
+
+
+def test_the_overview_starts_at_the_first_month_with_figures(app, clean, monkeypatch):
+    now = metrics.current_month()
+    start = metrics.previous(metrics.previous(now))
+    monkeypatch.setattr(metrics, 'start_month', lambda tenant=metrics.TENANT: start)
+    assert metrics.overview_months() == [start, metrics.previous(now), now]        # not 12 months
+    assert metrics.overview_months(all_months=True) == [start, metrics.previous(now), now]
+    # A difference of 0 reads "equal to <month>", not "+0".
+    monkeypatch.setattr(metrics, 'series', lambda months: {m.key: [5] * len(months) for m in metrics.METRICS})
+    admin = _user(clean, at=datetime.utcnow(), is_admin=True)
+    _db.session.commit()
+    html = _as(app, admin).get('/admin/cijfers').get_data(as_text=True)
+    assert '(equal to ' in html and '+0' not in html
+    assert 'No figure</td>' not in html
+    nl = _as(app, admin, 'nl').get('/admin/cijfers').get_data(as_text=True)
+    assert '(gelijk aan ' in nl

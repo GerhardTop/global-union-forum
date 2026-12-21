@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-21 18:00+0100\n"
+"POT-Creation-Date: 2026-12-21 19:32+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Please log in to access this page."
 
-#: app/__init__.py:965
+#: app/__init__.py:968
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Too many attempts. Please try again in a minute."
 
@@ -1421,13 +1421,13 @@ msgid "Contributions"
 msgstr "Contributions"
 
 #. TRANSLATORS: figures page: facts added in the month.
-#: app/routes/admin.py:850 app/routes/admin.py:1069
+#: app/routes/admin.py:850 app/routes/admin.py:1072
 #: app/templates/forum/_facts.html:19 app/templates/moderator/gebruiker.html:68
 msgid "Facts"
 msgstr "Facts"
 
 #. TRANSLATORS: figures page: proposals made in the month.
-#: app/routes/admin.py:852 app/routes/admin.py:1066
+#: app/routes/admin.py:852 app/routes/admin.py:1069
 #: app/templates/issues/proposal.html:58 app/templates/issues/proposal.html:317
 #: app/templates/issues/proposal.html:319 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
@@ -1446,7 +1446,7 @@ msgstr "Votes"
 #. explanations of events.
 #. the title of the page Events (/events): the event code and your events.
 #. heading in the moderator overview: the link to all events.
-#: app/routes/admin.py:856 app/routes/admin.py:1071
+#: app/routes/admin.py:856 app/routes/admin.py:1074
 #: app/templates/_header.html:19 app/templates/_header.html:79
 #: app/templates/events/form.html:33 app/templates/events/index.html:3
 #: app/templates/events/index.html:23 app/templates/events/notice.html:20
@@ -1456,15 +1456,15 @@ msgstr "Events"
 
 #. TRANSLATORS: figures page: follow-up updates of issues (media, politics) in
 #. the month.
-#: app/routes/admin.py:858 app/routes/admin.py:1068
+#: app/routes/admin.py:858 app/routes/admin.py:1071
 msgid "Follow-up updates"
 msgstr "Follow-up updates"
 
-#. TRANSLATORS: figures page: voters who answered the questions about who takes
-#. part (only the number).
+#. TRANSLATORS: figures page: people who voted in the month and answered the
+#. questions about who takes part (only the number).
 #: app/routes/admin.py:860
-msgid "Answered the questions about who takes part"
-msgstr "Answered the questions about who takes part"
+msgid "Voters who answered the questions about who takes part"
+msgstr "Voters who answered the questions about who takes part"
 
 #. TRANSLATORS: figures page: the percentage of the contributions of the month
 #. with a quality mark.
@@ -1523,30 +1523,30 @@ msgstr "Other"
 
 #. TRANSLATORS: figures page, after deleting a line of fixed costs (the line is
 #. gone, so a short message).
-#: app/routes/admin.py:1058
+#: app/routes/admin.py:1061
 msgid "Fixed cost deleted."
 msgstr "Fixed cost deleted."
 
 #. heading of the list of issues on the event page (the number follows).
-#: app/routes/admin.py:1065 app/templates/events/form.html:106
+#: app/routes/admin.py:1068 app/templates/events/form.html:106
 #: app/templates/events/manage.html:298 app/templates/events/page.html:94
 #: app/templates/issues/index.html:22 app/templates/moderator/events.html:32
 msgid "Issues"
 msgstr "Issues"
 
-#: app/routes/admin.py:1067
+#: app/routes/admin.py:1070
 msgid "Versions of a proposal"
 msgstr "Versions of a proposal"
 
-#: app/routes/admin.py:1108 app/templates/admin/translations.html:61
+#: app/routes/admin.py:1111 app/templates/admin/translations.html:61
 msgid "There is no AI key here, so nothing can be translated."
 msgstr "There is no AI key here, so nothing can be translated."
 
-#: app/routes/admin.py:1110
+#: app/routes/admin.py:1113
 msgid "Started: the backlog is being translated in the background."
 msgstr "Started: the backlog is being translated in the background."
 
-#: app/routes/admin.py:1112
+#: app/routes/admin.py:1115
 msgid "A run is already busy."
 msgstr "A run is already busy."
 
@@ -3651,7 +3651,7 @@ msgid "Weekly"
 msgstr "Weekly"
 
 #. the button under the form "New event" (Save in the settings).
-#: app/templates/admin/metrics.html:128
+#: app/templates/admin/metrics.html:131
 #: app/templates/admin/proposal_limits.html:29
 #: app/templates/admin/proposal_limits.html:44
 #: app/templates/admin/thresholds.html:32 app/templates/events/form.html:257
@@ -3981,7 +3981,10 @@ msgstr "Last name"
 msgid "Enter your last name."
 msgstr "Enter your last name."
 
-#: app/templates/admin/dashboard.html:91 app/templates/profile.html:85
+#. profile, the label of the field with the address of your LinkedIn profile
+#. (nl: as on the sign-up form).
+#: app/templates/profile.html:85
+msgctxt "profile field"
 msgid "LinkedIn profile"
 msgstr "LinkedIn profile"
 
@@ -4494,6 +4497,10 @@ msgstr "Senior moderator"
 msgid "No conduct rules acceptance yet"
 msgstr "No conduct rules acceptance yet"
 
+#: app/templates/admin/dashboard.html:91
+msgid "LinkedIn profile"
+msgstr "LinkedIn profile"
+
 #: app/templates/admin/dashboard.html:111
 msgid "Change role"
 msgstr "Change role"
@@ -4612,7 +4619,7 @@ msgid "No judgements yet."
 msgstr "No judgements yet."
 
 #. figures page, fixed costs: the month a cost belongs to.
-#: app/templates/admin/metrics.html:22 app/templates/admin/metrics.html:102
+#: app/templates/admin/metrics.html:22 app/templates/admin/metrics.html:105
 msgid "Month"
 msgstr "Month"
 
@@ -4671,17 +4678,24 @@ msgstr "%(name)s per month"
 msgid "%(month)s: no figure"
 msgstr "%(month)s: no figure"
 
+#. figures page, under a chart: the figure of the last finished month, the same
+#. as the month before, e.g. "november 2026: 12 (equal to october 2026)".
+#: app/templates/admin/metrics.html:90
+#, python-format
+msgid "%(month)s: %(value)s (equal to %(previous)s)"
+msgstr "%(month)s: %(value)s (equal to %(previous)s)"
+
 #. figures page, under a chart: the figure of the last finished month and the
 #. difference with the month before, e.g. "november 2026: 1,234 (+56 compared
 #. with october 2026)".
-#: app/templates/admin/metrics.html:90
+#: app/templates/admin/metrics.html:93
 #, python-format
 msgid "%(month)s: %(value)s (%(diff)s compared with %(previous)s)"
 msgstr "%(month)s: %(value)s (%(diff)s compared with %(previous)s)"
 
 #. figures page, under a chart: the figure of the last finished month;
 #. %(month)s is a month and year.
-#: app/templates/admin/metrics.html:93
+#: app/templates/admin/metrics.html:96
 #, python-format
 msgid "%(month)s: %(value)s"
 msgstr "%(month)s: %(value)s"
@@ -4689,32 +4703,32 @@ msgstr "%(month)s: %(value)s"
 #. figures page: the caption of the table with the figures of a block, for
 #. screen readers; %(block)s is Reach, Activity, Quality or Costs. The second
 #. text is an empty cell of that table.
-#: app/templates/admin/metrics.html:102
+#: app/templates/admin/metrics.html:105
 #, python-format
 msgid "%(block)s per month"
 msgstr "%(block)s per month"
 
-#: app/templates/admin/metrics.html:102
+#: app/templates/admin/metrics.html:105
 msgid "No figure"
 msgstr "No figure"
 
 #. figures page: the heading above the form for fixed costs (hosting, database,
 #. email, domains).
-#: app/templates/admin/metrics.html:109
+#: app/templates/admin/metrics.html:112
 msgid "Fixed costs"
 msgstr "Fixed costs"
 
 #. figures page: add a line of fixed costs.
-#: app/templates/admin/metrics.html:115 app/templates/issues/_facts_big.html:40
+#: app/templates/admin/metrics.html:118 app/templates/issues/_facts_big.html:40
 msgid "Add"
 msgstr "Add"
 
 #. figures page: no fixed costs entered yet (T8).
-#: app/templates/admin/metrics.html:120
+#: app/templates/admin/metrics.html:123
 msgid "No fixed costs yet."
 msgstr "No fixed costs yet."
 
-#: app/templates/admin/metrics.html:133 app/templates/events/delete.html:2
+#: app/templates/admin/metrics.html:136 app/templates/events/delete.html:2
 #: app/templates/events/manage.html:192 app/templates/forum/_facts.html:68
 #: app/templates/forum/_post.html:165 app/templates/issues/_fact_card.html:72
 #: app/templates/issues/_fact_card.html:126
@@ -9295,4 +9309,7 @@ msgstr "What is the highest level of education you have completed or are followi
 
 #~ msgid "Contributions with a quality mark (%)"
 #~ msgstr "Contributions with a quality mark (%)"
+
+#~ msgid "Answered the questions about who takes part"
+#~ msgstr "Answered the questions about who takes part"
 

@@ -82,7 +82,7 @@
               </div>
             </div>
             <div class="gu-join__field">
-              <label for="linkedin_url">{{ _('LinkedIn profile') }} <span class="gu-namechoice__optional">({{ _('optional') }})</span></label>
+              <label for="linkedin_url">{#- TRANSLATORS: profile, the label of the field with the address of your LinkedIn profile (nl: as on the sign-up form). #}{{ pgettext('profile field', 'LinkedIn profile') }} <span class="gu-namechoice__optional">({{ _('optional') }})</span></label>
               <input id="linkedin_url" name="linkedin_url" type="url" maxlength="255"
                      class="gu-input{% if 'linkedin' in name_errors %} gu-input--error{% endif %}"
                      value="{{ nd.get('linkedin_url', current_user.linkedin_url or '') }}"
