@@ -242,7 +242,7 @@ def _start(app, keys):
     """Run the translations in a thread. Tests replace this to run them in line."""
     if not ai_available(app):
         return  # no AI here: the tick fills the gaps once there is
-    threading.Thread(target=run, args=(app, keys), daemon=True, name='content-translations').start()
+    tenants.spawn(run, app, keys, name='content-translations')
 
 
 def run(app, keys, client=None):
@@ -331,7 +331,7 @@ def backlog_running():
 
 def _spawn(target, args):
     """Start a daemon thread. Tests replace this to run it in line."""
-    threading.Thread(target=target, args=args, daemon=True, name='content-translations-backlog').start()
+    tenants.spawn(target, *args, name='content-translations-backlog')
 
 
 def start_backlog_run(app, limit=BACKLOG_LIMIT):

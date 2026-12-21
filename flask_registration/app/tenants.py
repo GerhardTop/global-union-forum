@@ -150,6 +150,10 @@ def _requested_slug():
 def current():
     """The brand of the request, the thread or the command. With MULTITENANT
     off always gu; with it on a brand must be known, never silently gu."""
+    if not has_app_context():
+        # A thread before its app context (tenants.spawn): the brand it was
+        # started with; nothing else runs without an app context.
+        return get(_active.get() or DEFAULT)
     if not multitenant():
         return get(DEFAULT)
     slug = _requested_slug()
@@ -174,6 +178,87 @@ def activate(slug_):
         yield get(slug_)
     finally:
         _active.reset(token)
+
+
+# ── Threads ─────────────────────────────────────────────────────────────────
+
+def spawn(target, *args, name=None):
+    """Start target(*args) in a daemon thread that works as the current
+    brand. The only place that starts a thread (tests/test_tenant_isolation.py
+    guards it). Without a brand (MULTITENANT on, outside a request, thread or
+    command) nothing starts: NoTenant."""
+    brand = slug()
+
+    def _run():
+        with activate(brand):
+            target(*args)
+
+    thread = threading.Thread(target=_run, daemon=True, name=name)
+    thread.start()
+    return thread
+
+
+# ── Commands ────────────────────────────────────────────────────────────────
+# Every flask command works as one brand: `flask --app run <command> --tenant
+# <slug>`, default gu. The commands that delete (REQUIRE_TENANT) have no
+# default and ask to type the slug again before they delete.
+
+REQUIRE_TENANT = ('reset-content', 'reset-for-test')
+
+
+def add_tenant_option(group):
+    """Give every command of the group (and of its subgroups) --tenant."""
+    import click
+    for command in list(group.commands.values()):
+        if isinstance(command, click.Group):
+            add_tenant_option(command)
+        elif not any(p.name == 'tenant_slug' for p in command.params):
+            _with_tenant(command, command.name in REQUIRE_TENANT)
+
+
+def _with_tenant(command, required):
+    import functools
+    import click
+    command.params.append(click.Option(
+        ['--tenant', 'tenant_slug'], metavar='SLUG', required=required,
+        default=None if required else DEFAULT, show_default=not required,
+        help='The brand to work on.' + (' Required.' if required else '')))
+    callback = command.callback
+
+    @functools.wraps(callback)
+    def run(*args, tenant_slug, **kwargs):
+        if get(tenant_slug) is None:
+            raise click.BadParameter(f'unknown brand {tenant_slug!r}', param_hint='--tenant')
+        with activate(tenant_slug):
+            return callback(*args, **kwargs)
+
+    command.callback = run
+
+
+def confirm_tenant():
+    """Before deleting: type the slug of the brand again."""
+    import click
+    expected = slug() if multitenant() else (_active.get() or DEFAULT)
+    typed = click.prompt(f'\nBrand {expected}. Type its name ({expected}) to go on')
+    if typed != expected:
+        raise click.ClickException('The brand does not match; nothing is deleted.')
+
+
+def describe():
+    """The brands for `flask tenants list`: slug, domains and which
+    settings they set; whether a database and a secret are configured, never
+    their values."""
+    rows = []
+    for tenant in all_tenants():
+        if tenant.slug == DEFAULT:
+            has_db = bool(os.environ.get('DATABASE_URL')) or has_app_context()
+            has_secret = bool(has_app_context() and dict.get(current_app.config, 'SECRET_KEY'))
+        else:
+            has_db = bool(os.environ.get(tenant.database_env))
+            has_secret = bool(os.environ.get(tenant.secret_env))
+        rows.append({'slug': tenant.slug, 'domains': tenant.domains, 'settings': sorted(tenant.settings),
+                     'database': has_db, 'secret': has_secret, 'broken': is_broken(tenant.slug)})
+    return rows
 
 
 # ── The secret of a brand ───────────────────────────────────────────────────

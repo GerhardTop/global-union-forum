@@ -126,6 +126,10 @@ def _no_network(monkeypatch):
         pytest.fail(f"the test tried to reach the network: {attempts}")
 
 
+# The functions the autouse fixtures below replace, for a test that needs the real one.
+ORIGINALS = {}
+
+
 @pytest.fixture(autouse=True)
 def _no_background_translations(monkeypatch):
     """Multilingual phase 2a: the suite runs with ANTHROPIC_API_KEY=fake, so
@@ -133,6 +137,7 @@ def _no_background_translations(monkeypatch):
     that calls the real AI, and the tick's safety net would too. Off for every
     test; tests/test_content_jobs.py runs the jobs itself with a fake client."""
     from app import content_jobs
+    ORIGINALS.setdefault('content_jobs._start', content_jobs._start)
     monkeypatch.setattr(content_jobs, '_start', lambda app, keys: None)
     monkeypatch.setattr(content_jobs, 'ai_available', lambda app=None: False)
 

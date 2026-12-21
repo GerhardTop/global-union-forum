@@ -115,7 +115,7 @@ def _counts():
 
 
 def _run(app, *args, input=None):
-    return app.test_cli_runner().invoke(args=['reset-content', *args], input=input)
+    return app.test_cli_runner().invoke(args=['reset-content', '--tenant', 'gu', *args], input=input)
 
 
 class TestDryRun:
@@ -164,14 +164,14 @@ class TestExecute:
 
     def test_confirmation_prompt_must_match(self, app, world):
         before = _counts()
-        result = _run(app, '--execute', input='verkeerd\n')
+        result = _run(app, '--execute', input='gu\nverkeerd\n')   # the brand right, the database wrong
         assert result.exit_code != 0
         assert 'niets verwijderd' in result.output
         assert _counts() == before
 
     def test_confirmation_prompt_accepts_database_name(self, app, world):
         demo = User.query.filter(User.email.in_(DEMO_USER_EMAILS.values())).count()
-        result = _run(app, '--execute', input=f'{db.engine.url.database}\n')   # the database file
+        result = _run(app, '--execute', input=f'gu\n{db.engine.url.database}\n')   # the brand, the database file
         assert result.exit_code == 0, result.output
         assert User.query.count() == 1 + demo
 

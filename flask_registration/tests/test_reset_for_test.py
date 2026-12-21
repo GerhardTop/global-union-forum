@@ -56,7 +56,7 @@ def _count(model):
 
 
 def _run(app, *args, input=None):
-    return app.test_cli_runner().invoke(args=['reset-for-test', *args], input=input)
+    return app.test_cli_runner().invoke(args=['reset-for-test', '--tenant', 'gu', *args], input=input)
 
 
 def test_every_table_is_in_the_plan(app):
@@ -163,6 +163,8 @@ def test_safety_nets_delete_nothing(app):
     assert _run(app, '--keep-username', 'gt01', '--keep-username', 'nobody', '--execute', '--yes').exit_code != 0
     assert _run(app, '--execute', '--yes').exit_code != 0
     result = _run(app, '--keep-username', 'gt01', '--execute', input='verkeerd\n')
+    assert result.exit_code != 0 and 'nothing is deleted' in result.output
+    result = _run(app, '--keep-username', 'gt01', '--execute', input='gu\nverkeerd\n')
     assert result.exit_code != 0 and 'nothing is deleted' in result.output
     assert {t.name: _count(t) for t in db.metadata.sorted_tables} == before
 

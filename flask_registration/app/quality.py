@@ -19,12 +19,12 @@ toekenningspercentage per taal kan tonen.
 import logging
 import json
 import re
-import threading
 from datetime import datetime
 
 from flask import current_app
 from flask_babel import lazy_gettext
 
+from app import tenants
 from app import db, i18n
 from app.models import Post, QualityAward, QualityReport
 
@@ -482,7 +482,7 @@ def _schedule(func, arg, name):
         with app.app_context():
             func(arg)
 
-    threading.Thread(target=_run, daemon=True, name=f'{name}-{arg}').start()
+    tenants.spawn(_run, name=f'{name}-{arg}')
 
 
 def schedule_judgement(post_id):

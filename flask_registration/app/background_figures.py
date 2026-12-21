@@ -26,7 +26,6 @@ link a person undid are remembered (ChartBlock) and do not come back.
 import json
 import logging
 import re
-import threading
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
@@ -177,8 +176,7 @@ def _start(app, run_ids):
     """Run the rounds in a thread. Tests replace this."""
     if not app.config.get('ANTHROPIC_API_KEY'):
         return   # no AI here: the tick tries again once there is
-    threading.Thread(target=_run_in_thread, args=(app, run_ids), daemon=True,
-                     name='background-figures').start()
+    tenants.spawn(_run_in_thread, app, run_ids, name='background-figures')
 
 
 def _run_in_thread(app, run_ids):

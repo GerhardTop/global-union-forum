@@ -14,6 +14,11 @@ Beheer-commando's voor de flask CLI.
     flask --app run rechten moderator <e-mail> # rights: moderator
     flask --app run rechten intrekken <e-mail> # rights: back to member (never the last admin)
     flask --app run rechten logboek            # the last changes of rights
+    flask --app run tenants list               # the brands (no passwords or addresses)
+
+Every command works as one brand: add --tenant <slug> after the command
+(default gu). reset-content and reset-for-test require it, and ask to type
+the slug again before they delete.
 
 reset-content verwijdert alle gebruikers en alle content, behalve:
   * adminaccounts: is_admin in de database;
@@ -52,6 +57,27 @@ def register_cli(app):
     app.cli.add_command(redo_short_translations)
     app.cli.add_command(rights_group)
     app.cli.add_command(fill_monthly_metrics)
+    app.cli.add_command(tenants_group)
+    # Every command works as one brand (--tenant, default gu; the deleting
+    # commands require it): app/tenants.py.
+    tenants.add_tenant_option(app.cli)
+
+
+@click.group('tenants')
+def tenants_group():
+    """The brands of this installation."""
+
+
+@tenants_group.command('list')
+def tenants_list():
+    """Every brand: slug, domains, its own settings, and whether a database
+    and a secret are set (never their values)."""
+    for row in tenants.describe():
+        click.echo(f"{row['slug']}: {', '.join(row['domains'])}")
+        click.echo(f"  settings: {', '.join(row['settings']) or '-'}")
+        click.echo(f"  database: {'set' if row['database'] else 'missing'}; "
+                   f"secret: {'set' if row['secret'] else 'missing'}"
+                   + ('; did not start' if row['broken'] else ''))
 
 
 @click.command('maandcijfers-vullen')
@@ -292,6 +318,7 @@ def reset_content(execute, yes, list_users):
         return
 
     if not yes:
+        tenants.confirm_tenant()
         expected = url.database or 'database'
         typed = click.prompt(f'\nDit is onomkeerbaar. Typ de databasenaam ({expected}) om door te gaan')
         if typed != expected:
@@ -467,6 +494,7 @@ def reset_for_test(keep_usernames, execute, yes):
         click.echo('\nDRY-RUN: nothing was deleted. Add --execute to delete.')
         return
     if not yes:
+        tenants.confirm_tenant()
         expected = url.database or 'database'
         typed = click.prompt(f'\nThis cannot be undone. Type the name of the database ({expected}) to go on')
         if typed != expected:
