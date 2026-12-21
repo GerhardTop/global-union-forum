@@ -1,465 +1,84 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<!-- Artboard 20 van het canvas (21 december 2026), leidend voor indeling, volgorde en teksten van het aanmeldformulier (B, C) en de pagina na aanmelden met Google (D). A is de oude toestand, ter vergelijking. -->
 <meta charset="utf-8">
-<title>Aanmeldformulier (artboard 20)</title>
-<!-- Leidend voor de indeling en de teksten van het aanmeldformulier (/aanmelden) en van de gebruikersnaam na aanmelden met Google (/kies-gebruikersnaam), artboard 20 op het canvas (Aanmelden.dc.html, notitie n21), besluit Gerhard, 21 december 2026. Vastgelegd naar de opdracht en de gebouwde pagina's (nl): B het formulier, C het formulier op de telefoon met de fout bij het leeftijdsvinkje, D de gebruikersnaam na aanmelden met Google. Maten en kleuren komen uit kit.css (gu-join__req, gu-join__field--narrow); de regels met ab- horen alleen bij het artboard. -->
+<title>Aanmelden: verplicht, optioneel en gedragsregels</title>
 <link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
 <link rel="stylesheet" href="../../app/static/css/kit.css">
-<link rel="stylesheet" href="inter.css">
-<style>
-body{margin:0;background:#f5f7f9;padding:32px}
-.ab-label{margin:0 0 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}
-.ab-row{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
-.ab-desktop{width:760px}
-.ab-mobile{width:390px}
-.ab-mobile .gu-join-page__inner{padding:16px 0}
-.ab-mobile .gu-join__panel{padding:24px 20px 20px}
-.ab-mobile .gu-join__field--row{flex-direction:column;gap:20px}
-.ab-mobile .gu-join__field--narrow{max-width:none}
-.ab-note{font:13px/1.5 Inter,system-ui,sans-serif;color:#3a434e;max-width:760px;margin:0 0 28px}
-</style>
 </head>
 <body>
-<p class="ab-note">Verplichte velden: een klein rood sterretje achter het label, zonder uitleg. Gebruikersnaam, wachtwoord en bevestigen smal (340px, op de telefoon de volle breedte); e-mailadres en LinkedIn breed. Drie blokken, gescheiden door een lijn: account, onder je eigen naam meedoen (optioneel), de gedragsregels met de twee verplichte vinkjes. Een ingevulde voor- en achternaam betekent meedoen onder je eigen naam (zoals de keuze "Onder mijn echte naam" in het profiel).</p>
+<link rel="stylesheet" href="inter.css">
+<style>
+body{margin:0;background:#fff}
+.ab-label{margin:0 0 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877;max-width:760px}
+.ab-row{display:flex;gap:48px;align-items:flex-start}
+.ab-bg{background:var(--gu-bg);padding:32px;border-radius:10px;border:1px solid #d8dde4}
+/* Nieuw bij de bouw: het rode sterretje achter het label van een verplicht veld (alleen voor het oog; het veld heeft al required) */
+.ab-req{color:var(--gu-danger);margin-inline-start:3px;font-weight:500}
+.gu-join__check + .gu-join__check{margin-top:10px}
+/* Nieuw bij de bouw: korte velden (gebruikersnaam, wachtwoord) op de computer half zo breed; op de telefoon volle breedte */
+.gu-join__field--narrow{max-width:340px}
+.ab-mobile .gu-join__field--narrow{max-width:none}
+.ab-mobile .gu-join__panel{padding:24px 20px;border-radius:12px}
+.ab-mobile .gu-join__field--row{flex-direction:column}
+</style>
+<div style="box-sizing:border-box;padding:24px;font-family:Inter,system-ui,sans-serif;color:#1a1a1a;width:2700px">
 <div class="ab-row">
-<div class="ab-desktop">
-<p class="ab-label">B. Aanmelden, computer (1280px)</p>
-<div class="gu-join-page"><div class="gu-join-page__inner">
-<form class="gu-join__panel" method="POST" action="/aanmelden" novalidate>
-      <h1 class="gu-join__h2">
-        Doe mee aan het gesprek.
-      </h1>
-      <p class="gu-join__sub">
-        Expert of leek, 16 of 96, onder gebruikersnaam en eventueel onder je eigen naam met LinkedIn adres.
-      </p>
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="username">Gebruikersnaam<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <input id="username" name="username" type="text"
-               class="gu-input"
-               value="" placeholder="sara_dv" required autofocus
-               minlength="3" maxlength="20">
-        <p class="gu-join__hint" id="usernameHint">
-          Iedereen kan deze naam zien. 3 tot 20 tekens: letters, cijfers, - en _
-        </p>
-        <p class="gu-join__formError" id="usernameError" style="display:none;">
-          3-20 tekens: letters, cijfers, - en _
-        </p>
-      </div>
-      <div class="gu-join__field">
-        <label for="email">E-mailadres<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <input id="email" name="email" type="email"
-               class="gu-input"
-               value="" placeholder="naam@voorbeeld.nl" required>
-        <p class="gu-join__formError" id="emailError" style="display:none;">Vul een geldig e-mailadres in.</p>
-      </div>
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="password">Wachtwoord<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <div class="gu-pw-wrap">
-          <input id="password" name="password" type="password"
-                 class="gu-input"
-                 placeholder="Min. 8 tekens" required>
-          <button type="button" class="gu-pw-toggle" aria-pressed="false"
-        aria-label="Wachtwoord tonen"
-        data-label-show="Wachtwoord tonen"
-        data-label-hide="Wachtwoord verbergen">
-  <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-  <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-</button>
-        </div>
-        <p class="gu-pw-hint" id="pwHint">
-          Wachtwoord: 8 tot 72 tekens, met minstens een hoofdletter, een cijfer en een speciaal teken.
-        </p>
-        <div class="gu-pw-strength" id="pwStrength" hidden>
-          <div class="gu-pw-strength__bar"><div class="gu-pw-strength__fill"></div></div>
-          <span class="gu-pw-strength__label"></span>
-        </div>
-      </div>
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="password_confirm">Bevestig wachtwoord<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <div class="gu-pw-wrap">
-          <input id="password_confirm" name="password_confirm" type="password"
-                 class="gu-input"
-                 placeholder="Herhaal je wachtwoord" required>
-          <button type="button" class="gu-pw-toggle" aria-pressed="false"
-        aria-label="Wachtwoord tonen"
-        data-label-show="Wachtwoord tonen"
-        data-label-hide="Wachtwoord verbergen">
-  <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-  <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-</button>
-        </div>
-        <p class="gu-join__formError" id="pwMismatchError" style="display:none;">Wachtwoorden komen niet overeen.</p>
-      </div>
-      <hr class="gu-join__divider">
-      <p class="gu-join__optionalLabel">
-        Onder je eigen naam meedoen (optioneel)
-      </p>
-      <p class="gu-join__hint gu-join__optionalNote">
-        Vul je je naam in, dan zien anderen die bij je bijdragen in plaats van je gebruikersnaam. Terugzetten kan altijd in je profiel.
-      </p>
-      <div class="gu-join__field gu-join__field--row">
-        <div class="gu-join__sub-field">
-          <label for="first_name">Voornaam</label>
-          <input id="first_name" name="first_name" type="text"
-                 class="gu-input"
-                 value="" placeholder="Sara">
-        </div>
-        <div class="gu-join__sub-field">
-          <label for="last_name">Achternaam</label>
-          <input id="last_name" name="last_name" type="text"
-                 class="gu-input"
-                 value="" placeholder="De Vries">
-        </div>
-      </div>
-      <p class="gu-join__formError" id="namePairError" style="display:none;">
-        Vul zowel voor- als achternaam in, of laat beide leeg.
-      </p>
-      <div class="gu-join__field">
-        <label for="linkedin_url">
-          LinkedIn profiel URL
-        </label>
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <input id="linkedin_url" name="linkedin_url" type="url"
-                 class="gu-input"
-                 value=""
-                 placeholder="https://www.linkedin.com/in/jouw-naam"
-                 style="flex: 1; min-width: 0;">
-          <button type="button" id="guLinkedInSearch" class="gu-btn gu-btn--ghost"
-                  style="white-space: nowrap; flex-shrink: 0;">
-            Zoek mijn profiel
-          </button>
-        </div>
-        <p class="gu-join__hint" style="margin-top: 6px;">
-          Zoek je profiel, klik erop en kopieer de URL uit de adresbalk.
-        </p>
-      </div>
-      <hr class="gu-join__divider">
-<div class="gu-join__field" id="rulesField">
-<section class="gu-rules-group gu-rules-group--compact" id="gedragsregels" aria-labelledby="gedragsregels-title">
-  <h2 class="gu-rules-group__title" id="gedragsregels-title">Gedragsregels</h2>
-  <p class="gu-rules-group__intro">Deze regels gelden voor iedereen in het forum.</p>
-  <ol class="gu-rules gu-rules--compact">
-    <li class="gu-rules__item" id="gedrag-1">
-      <span class="gu-rules__n">1</span>
-      <div>
-        <h3 class="gu-rules__title">Over het idee, niet de persoon</h3>
-        <p>Bekritiseer argumenten, geen mensen. Geen persoonlijke aanvallen, beledigingen of aannames over iemands bedoelingen.
-          Geen grof taalgebruik.</p>
-      </div>
-    </li>
-    <li class="gu-rules__item" id="gedrag-2">
-      <span class="gu-rules__n">2</span>
-      <div>
-        <h3 class="gu-rules__title">Bij het onderwerp</h3>
-        <p>Reageer op de vraag van het gesprek. Heb je een ander onderwerp? Start dan een nieuw gesprek.
-          Een vraagstuk gaat over een politieke of maatschappelijke vraag.</p>
-      </div>
-    </li>
-    <li class="gu-rules__item" id="gedrag-3">
-      <span class="gu-rules__n">3</span>
-      <div>
-        <h3 class="gu-rules__title">Eén account per persoon</h3>
-        <p>Iedereen spreekt met één stem. Meerdere accounts per persoon zijn niet toegestaan, ook niet onder een andere gebruikersnaam.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-  <label class="gu-join__check" for="accept_rules">
-    <input type="checkbox" id="accept_rules" name="accept_rules" value="1">
-    <span>Ik ga akkoord met de gedragsregels</span>
-  </label>
-  <p class="gu-join__formError" id="rulesError" style="display:none;">Ga akkoord met de gedragsregels om verder te gaan.</p>
-  <label class="gu-join__check" for="confirm_age">
-    <input type="checkbox" id="confirm_age" name="confirm_age" value="1">
-    <span>Ik ben 16 jaar of ouder</span>
-  </label>
-  <p class="gu-join__formError" id="ageError" style="display:none;">Bevestig dat je 16 jaar of ouder bent om verder te gaan.</p>
-</div>
-      <div class="gu-join__actions gu-join__actions--right">
-        <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
-          Account aanmaken
-          <span class="gu-arrow"></span>
-        </button>
-      </div>
-      <div class="gu-auth__or">
-        <span>of</span>
-      </div>
-      <a href="/auth/google" class="gu-btn gu-btn--google">
-        <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          <path fill="none" d="M0 0h48v48H0z"/>
-        </svg>
-        Registreren met Google
-      </a>
-      <p class="gu-auth__footer">
-        Al een account?
-        <a href="/login">Log hier in.</a>
-      </p>
-    </form>
-</div></div>
-</div>
-<div class="ab-mobile">
-<p class="ab-label">C. Aanmelden, telefoon (390px), fout bij het leeftijdsvinkje</p>
-<div class="gu-join-page"><div class="gu-join-page__inner">
-<form class="gu-join__panel" method="POST" action="/aanmelden" novalidate>
-      <h1 class="gu-join__h2">
-        Doe mee aan het gesprek.
-      </h1>
-      <p class="gu-join__sub">
-        Expert of leek, 16 of 96, onder gebruikersnaam en eventueel onder je eigen naam met LinkedIn adres.
-      </p>
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="username">Gebruikersnaam<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <input id="username" name="username" type="text"
-               class="gu-input"
-               value="sara_dv" placeholder="sara_dv" required
-               minlength="3" maxlength="20">
-        <p class="gu-join__hint" id="usernameHint">
-          Iedereen kan deze naam zien. 3 tot 20 tekens: letters, cijfers, - en _
-        </p>
-        <p class="gu-join__formError" id="usernameError" style="display:none;">
-          3-20 tekens: letters, cijfers, - en _
-        </p>
-      </div>
-      <div class="gu-join__field">
-        <label for="email">E-mailadres<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <input id="email" name="email" type="email"
-               class="gu-input"
-               value="sara@voorbeeld.nl" placeholder="naam@voorbeeld.nl" required>
-        <p class="gu-join__formError" id="emailError" style="display:none;">Vul een geldig e-mailadres in.</p>
-      </div>
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="password">Wachtwoord<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <div class="gu-pw-wrap">
-          <input id="password" name="password" type="password"
-                 class="gu-input"
-                 placeholder="Min. 8 tekens" required>
-          <button type="button" class="gu-pw-toggle" aria-pressed="false"
-        aria-label="Wachtwoord tonen"
-        data-label-show="Wachtwoord tonen"
-        data-label-hide="Wachtwoord verbergen">
-  <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-  <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-</button>
-        </div>
-        <p class="gu-pw-hint" id="pwHint">
-          Wachtwoord: 8 tot 72 tekens, met minstens een hoofdletter, een cijfer en een speciaal teken.
-        </p>
-        <div class="gu-pw-strength" id="pwStrength" hidden>
-          <div class="gu-pw-strength__bar"><div class="gu-pw-strength__fill"></div></div>
-          <span class="gu-pw-strength__label"></span>
-        </div>
-      </div>
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="password_confirm">Bevestig wachtwoord<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <div class="gu-pw-wrap">
-          <input id="password_confirm" name="password_confirm" type="password"
-                 class="gu-input"
-                 placeholder="Herhaal je wachtwoord" required>
-          <button type="button" class="gu-pw-toggle" aria-pressed="false"
-        aria-label="Wachtwoord tonen"
-        data-label-show="Wachtwoord tonen"
-        data-label-hide="Wachtwoord verbergen">
-  <svg class="gu-pw-eye-open" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-  <svg class="gu-pw-eye-closed" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-</button>
-        </div>
-        <p class="gu-join__formError" id="pwMismatchError" style="display:none;">Wachtwoorden komen niet overeen.</p>
-      </div>
-      <hr class="gu-join__divider">
-      <p class="gu-join__optionalLabel">
-        Onder je eigen naam meedoen (optioneel)
-      </p>
-      <p class="gu-join__hint gu-join__optionalNote">
-        Vul je je naam in, dan zien anderen die bij je bijdragen in plaats van je gebruikersnaam. Terugzetten kan altijd in je profiel.
-      </p>
-      <div class="gu-join__field gu-join__field--row">
-        <div class="gu-join__sub-field">
-          <label for="first_name">Voornaam</label>
-          <input id="first_name" name="first_name" type="text"
-                 class="gu-input"
-                 value="Sara" placeholder="Sara">
-        </div>
-        <div class="gu-join__sub-field">
-          <label for="last_name">Achternaam</label>
-          <input id="last_name" name="last_name" type="text"
-                 class="gu-input"
-                 value="De Vries" placeholder="De Vries">
-        </div>
-      </div>
-      <p class="gu-join__formError" id="namePairError" style="display:none;">
-        Vul zowel voor- als achternaam in, of laat beide leeg.
-      </p>
-      <div class="gu-join__field">
-        <label for="linkedin_url">
-          LinkedIn profiel URL
-        </label>
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <input id="linkedin_url" name="linkedin_url" type="url"
-                 class="gu-input"
-                 value=""
-                 placeholder="https://www.linkedin.com/in/jouw-naam"
-                 style="flex: 1; min-width: 0;">
-          <button type="button" id="guLinkedInSearch" class="gu-btn gu-btn--ghost"
-                  style="white-space: nowrap; flex-shrink: 0;">
-            Zoek mijn profiel
-          </button>
-        </div>
-        <p class="gu-join__hint" style="margin-top: 6px;">
-          Zoek je profiel, klik erop en kopieer de URL uit de adresbalk.
-        </p>
-      </div>
-      <hr class="gu-join__divider">
-<div class="gu-join__field" id="rulesField">
-<section class="gu-rules-group gu-rules-group--compact" id="gedragsregels" aria-labelledby="gedragsregels-title">
-  <h2 class="gu-rules-group__title" id="gedragsregels-title">Gedragsregels</h2>
-  <p class="gu-rules-group__intro">Deze regels gelden voor iedereen in het forum.</p>
-  <ol class="gu-rules gu-rules--compact">
-    <li class="gu-rules__item" id="gedrag-1">
-      <span class="gu-rules__n">1</span>
-      <div>
-        <h3 class="gu-rules__title">Over het idee, niet de persoon</h3>
-        <p>Bekritiseer argumenten, geen mensen. Geen persoonlijke aanvallen, beledigingen of aannames over iemands bedoelingen.
-          Geen grof taalgebruik.</p>
-      </div>
-    </li>
-    <li class="gu-rules__item" id="gedrag-2">
-      <span class="gu-rules__n">2</span>
-      <div>
-        <h3 class="gu-rules__title">Bij het onderwerp</h3>
-        <p>Reageer op de vraag van het gesprek. Heb je een ander onderwerp? Start dan een nieuw gesprek.
-          Een vraagstuk gaat over een politieke of maatschappelijke vraag.</p>
-      </div>
-    </li>
-    <li class="gu-rules__item" id="gedrag-3">
-      <span class="gu-rules__n">3</span>
-      <div>
-        <h3 class="gu-rules__title">Eén account per persoon</h3>
-        <p>Iedereen spreekt met één stem. Meerdere accounts per persoon zijn niet toegestaan, ook niet onder een andere gebruikersnaam.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-  <label class="gu-join__check" for="accept_rules">
-    <input type="checkbox" id="accept_rules" name="accept_rules" value="1" checked>
-    <span>Ik ga akkoord met de gedragsregels</span>
-  </label>
-  <p class="gu-join__formError" id="rulesError" style="display:none;">Ga akkoord met de gedragsregels om verder te gaan.</p>
-  <label class="gu-join__check" for="confirm_age">
-    <input type="checkbox" id="confirm_age" name="confirm_age" value="1">
-    <span>Ik ben 16 jaar of ouder</span>
-  </label>
-  <p class="gu-join__formError" id="ageError">Bevestig dat je 16 jaar of ouder bent om verder te gaan.</p>
-</div>
-      <div class="gu-join__actions gu-join__actions--right">
-        <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg">
-          Account aanmaken
-          <span class="gu-arrow"></span>
-        </button>
-      </div>
-      <div class="gu-auth__or">
-        <span>of</span>
-      </div>
-      <a href="/auth/google" class="gu-btn gu-btn--google">
-        <svg width="18" height="18" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.36-8.16 2.36-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-          <path fill="none" d="M0 0h48v48H0z"/>
-        </svg>
-        Registreren met Google
-      </a>
-      <p class="gu-auth__footer">
-        Al een account?
-        <a href="/login">Log hier in.</a>
-      </p>
-    </form>
-</div></div>
-</div>
-<div class="ab-mobile">
-<p class="ab-label">D. Gebruikersnaam na aanmelden met Google (vinkjes alleen voor een nieuw account)</p>
-<div class="gu-auth-page">
-<div class="gu-auth-panel">
-    <div class="gu-auth__brand">
-      <img src="../../app/static/assets/logo-symbol.svg" height="28" alt="">
-      <p class="gu-eyebrow" style="margin: 0;">Global Union</p>
-    </div>
-    <p class="gu-eyebrow">BIJNA KLAAR</p>
-    <h1 class="gu-join__h2">
-      Kies je gebruikersnaam.
-    </h1>
-    <p style="color: var(--gu-fg-2); font-size: 0.9375rem; line-height: 1.6; margin: 0 0 28px;">
-      Zo zien andere deelnemers je in het gesprek.
-    </p>
-    <form method="POST" action="/kies-gebruikersnaam" novalidate data-join-checks>
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="username">Gebruikersnaam<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <input id="username" name="username" type="text"
-               class="gu-input"
-               value="" placeholder="sara_dv"
-               autofocus required minlength="3" maxlength="20">
-        <p class="gu-join__hint" id="usernameHint">
-          Iedereen kan deze naam zien. 3 tot 20 tekens: letters, cijfers, - en _
-        </p>
-        <p class="gu-join__formError" id="usernameError" style="display:none;">
-          3-20 tekens: letters, cijfers, - en _
-        </p>
-      </div>
-      <hr class="gu-join__divider">
-<div class="gu-join__field" id="rulesField">
-<section class="gu-rules-group gu-rules-group--compact" id="gedragsregels" aria-labelledby="gedragsregels-title">
-  <h2 class="gu-rules-group__title" id="gedragsregels-title">Gedragsregels</h2>
-  <p class="gu-rules-group__intro">Deze regels gelden voor iedereen in het forum.</p>
-  <ol class="gu-rules gu-rules--compact">
-    <li class="gu-rules__item" id="gedrag-1">
-      <span class="gu-rules__n">1</span>
-      <div>
-        <h3 class="gu-rules__title">Over het idee, niet de persoon</h3>
-        <p>Bekritiseer argumenten, geen mensen. Geen persoonlijke aanvallen, beledigingen of aannames over iemands bedoelingen.
-          Geen grof taalgebruik.</p>
-      </div>
-    </li>
-    <li class="gu-rules__item" id="gedrag-2">
-      <span class="gu-rules__n">2</span>
-      <div>
-        <h3 class="gu-rules__title">Bij het onderwerp</h3>
-        <p>Reageer op de vraag van het gesprek. Heb je een ander onderwerp? Start dan een nieuw gesprek.
-          Een vraagstuk gaat over een politieke of maatschappelijke vraag.</p>
-      </div>
-    </li>
-    <li class="gu-rules__item" id="gedrag-3">
-      <span class="gu-rules__n">3</span>
-      <div>
-        <h3 class="gu-rules__title">Eén account per persoon</h3>
-        <p>Iedereen spreekt met één stem. Meerdere accounts per persoon zijn niet toegestaan, ook niet onder een andere gebruikersnaam.</p>
-      </div>
-    </li>
-  </ol>
-</section>
-  <label class="gu-join__check" for="accept_rules">
-    <input type="checkbox" id="accept_rules" name="accept_rules" value="1">
-    <span>Ik ga akkoord met de gedragsregels</span>
-  </label>
-  <p class="gu-join__formError" id="rulesError" style="display:none;">Ga akkoord met de gedragsregels om verder te gaan.</p>
-  <label class="gu-join__check" for="confirm_age">
-    <input type="checkbox" id="confirm_age" name="confirm_age" value="1">
-    <span>Ik ben 16 jaar of ouder</span>
-  </label>
-  <p class="gu-join__formError" id="ageError" style="display:none;">Bevestig dat je 16 jaar of ouder bent om verder te gaan.</p>
-</div>
-      <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg"
-              style="width: 100%; justify-content: center; margin-top: 8px;">
-        Opslaan en doorgaan
-        <span class="gu-arrow"></span>
-      </button>
-    </form>
-  </div>
-</div>
+<div><p class="ab-label">A. Nu (computer)</p><div class="ab-bg" style="width:760px;box-sizing:border-box"><form class="gu-join__panel" onsubmit="return false"><h1 class="gu-join__h2">Doe mee aan het gesprek.</h1>
+<p class="gu-join__sub">Expert of leek, 16 of 96, onder een gebruikersnaam en eventueel onder je eigen naam met LinkedIn.</p><p class="gu-join__hint gu-join__age">Je moet minstens 16 jaar zijn.</p>
+<div class="gu-join__field"><label for="u">Gebruikersnaam <span class="gu-join__badge">publiek zichtbaar</span></label><input id="u" class="gu-input" placeholder="sara_dv"><p class="gu-join__hint">3-20 tekens: letters, cijfers, - en _</p></div><div class="gu-join__field"><label>E-mailadres</label><input class="gu-input" placeholder="naam@voorbeeld.nl"></div>
+<div class="gu-join__field"><label>Wachtwoord</label><div class="gu-pw-wrap"><input type="password" class="gu-input" placeholder="Min. 8 tekens"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="gu-pw-hint">Wachtwoord: 8 tot 72 tekens, met minstens één hoofdletter, één cijfer en één speciaal teken.</p></div>
+<div class="gu-join__field"><label>Wachtwoord bevestigen</label><div class="gu-pw-wrap"><input type="password" class="gu-input" placeholder="Herhaal je wachtwoord"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><hr class="gu-join__divider"><p class="gu-join__optionalLabel">Optioneel</p><p class="gu-join__hint gu-join__optionalNote">Deze gegevens blijven privé. In je profiel kun je later kiezen om je echte naam en LinkedIn te tonen; pas dan zijn ze zichtbaar voor anderen. <a href="#" class="gu-join__privacyLink">Privacy</a></p><div class="gu-join__field gu-join__field--row" style="margin-top:16px"><div class="gu-join__sub-field"><label>Voornaam</label><input class="gu-input" placeholder="Sara"></div><div class="gu-join__sub-field"><label>Achternaam</label><input class="gu-input" placeholder="De Vries"></div></div>
+<div class="gu-join__field"><label>LinkedIn-profiel URL</label><div style="display:flex;gap:8px;align-items:center"><input class="gu-input" placeholder="https://www.linkedin.com/in/jouw-naam" style="flex:1;min-width:0"><button type="button" class="gu-btn gu-btn--ghost" style="white-space:nowrap">Zoek mijn profiel</button></div><p class="gu-join__hint" style="margin-top:6px">Zoek je profiel, klik erop en kopieer de URL uit de adresbalk.</p></div><div class="gu-join__field"><section class="gu-join__rules"><p class="gu-join__optionalLabel">Spelregels</p><section class="gu-rules-group gu-rules-group--compact"><h2 class="gu-rules-group__title">Gedragsregels</h2><p class="gu-rules-group__intro">Deze regels gelden voor iedereen in het forum.</p><ol class="gu-rules gu-rules--compact">
+<li class="gu-rules__item"><span class="gu-rules__n">1</span><div><h3 class="gu-rules__title">Over het idee, niet de persoon</h3><p>Bekritiseer argumenten, geen mensen. Geen persoonlijke aanvallen, beledigingen of aannames over iemands bedoelingen. Geen grof taalgebruik.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">2</span><div><h3 class="gu-rules__title">Bij het onderwerp</h3><p>Reageer op de vraag van het gesprek. Ander onderwerp? Start dan een nieuw gesprek. Een vraagstuk is een politieke of maatschappelijke vraag.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">3</span><div><h3 class="gu-rules__title">Eén account per persoon</h3><p>Iedereen spreekt met één stem. Meer dan één account per persoon mag niet, ook niet onder een andere gebruikersnaam.</p></div></li>
+</ol></section><section class="gu-rules-group gu-rules-group--compact"><h2 class="gu-rules-group__title">Kwaliteitsrichtlijnen</h2><p class="gu-rules-group__intro">Dit is geen verplichting. Volg je ze, dan krijgt je bijdrage eerder het kwaliteitskeurmerk.</p><ol class="gu-rules gu-rules--compact">
+<li class="gu-rules__item"><span class="gu-rules__n">1</span><div><h3 class="gu-rules__title">Onderbouwd</h3><p>Een feit heeft een bron. Je mening geven mag altijd, maar maak duidelijk wat feit is en wat mening.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">2</span><div><h3 class="gu-rules__title">Concreet</h3><p>Maak je punt zo specifiek mogelijk: een voorbeeld, een getal, een voorstel. Eén helder argument wint van tien vage.</p></div></li>
+</ol></section></section>
+<label class="gu-join__check"><input type="checkbox"><span>Ik accepteer de gedragsregels</span></label></div><div class="gu-join__actions gu-join__actions--right"><button type="button" class="gu-btn gu-btn--primary gu-btn--lg">Account aanmaken <span class="gu-arrow"></span></button></div>
+<div class="gu-auth__or"><span>of</span></div><a href="#" class="gu-btn gu-btn--google">Registreren met Google</a>
+<p class="gu-auth__footer">Heb je al een account? <a href="#">Log hier in.</a></p></form></div></div>
+<div><p class="ab-label">B. Nieuw (computer): sterretje bij de vier verplichte velden, korte velden smaller, hint onder de gebruikersnaam, eigen naam is meteen zichtbaar, lijn voor de gedragsregels, alleen de gedragsregels, vinkje voor de leeftijd</p><div class="ab-bg" style="width:760px;box-sizing:border-box"><form class="gu-join__panel" onsubmit="return false"><h1 class="gu-join__h2">Doe mee aan het gesprek.</h1>
+<p class="gu-join__sub">Expert of leek, 16 of 96, onder een gebruikersnaam en eventueel onder je eigen naam met LinkedIn.</p>
+<div class="gu-join__field gu-join__field--narrow"><label for="u">Gebruikersnaam<span class="ab-req" aria-hidden="true">*</span></label><input id="u" class="gu-input" placeholder="sara_dv" required><p class="gu-join__hint">Iedereen kan deze naam zien. 3 tot 20 tekens: letters, cijfers, - en _</p></div><div class="gu-join__field"><label>E-mailadres<span class="ab-req" aria-hidden="true">*</span></label><input class="gu-input" placeholder="naam@voorbeeld.nl"></div>
+<div class="gu-join__field gu-join__field--narrow"><label>Wachtwoord<span class="ab-req" aria-hidden="true">*</span></label><div class="gu-pw-wrap"><input type="password" class="gu-input" placeholder="Min. 8 tekens"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="gu-pw-hint">Wachtwoord: 8 tot 72 tekens, met minstens één hoofdletter, één cijfer en één speciaal teken.</p></div>
+<div class="gu-join__field gu-join__field--narrow"><label>Wachtwoord bevestigen<span class="ab-req" aria-hidden="true">*</span></label><div class="gu-pw-wrap"><input type="password" class="gu-input" placeholder="Herhaal je wachtwoord"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><hr class="gu-join__divider"><p class="gu-join__optionalLabel">Onder je eigen naam meedoen (optioneel)</p><p class="gu-join__hint gu-join__optionalNote">Vul je je naam in, dan zien anderen die bij je bijdragen in plaats van je gebruikersnaam. Terugzetten kan altijd in je profiel.</p><div class="gu-join__field gu-join__field--row" style="margin-top:16px"><div class="gu-join__sub-field"><label>Voornaam</label><input class="gu-input" placeholder="Sara"></div><div class="gu-join__sub-field"><label>Achternaam</label><input class="gu-input" placeholder="De Vries"></div></div>
+<div class="gu-join__field"><label>LinkedIn-profiel URL</label><div style="display:flex;gap:8px;align-items:center"><input class="gu-input" placeholder="https://www.linkedin.com/in/jouw-naam" style="flex:1;min-width:0"><button type="button" class="gu-btn gu-btn--ghost" style="white-space:nowrap">Zoek mijn profiel</button></div><p class="gu-join__hint" style="margin-top:6px">Zoek je profiel, klik erop en kopieer de URL uit de adresbalk.</p></div><hr class="gu-join__divider"><div class="gu-join__field"><section class="gu-rules-group gu-rules-group--compact"><h2 class="gu-rules-group__title">Gedragsregels</h2><p class="gu-rules-group__intro">Deze regels gelden voor iedereen in het forum.</p><ol class="gu-rules gu-rules--compact">
+<li class="gu-rules__item"><span class="gu-rules__n">1</span><div><h3 class="gu-rules__title">Over het idee, niet de persoon</h3><p>Bekritiseer argumenten, geen mensen. Geen persoonlijke aanvallen, beledigingen of aannames over iemands bedoelingen. Geen grof taalgebruik.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">2</span><div><h3 class="gu-rules__title">Bij het onderwerp</h3><p>Reageer op de vraag van het gesprek. Ander onderwerp? Start dan een nieuw gesprek. Een vraagstuk is een politieke of maatschappelijke vraag.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">3</span><div><h3 class="gu-rules__title">Eén account per persoon</h3><p>Iedereen spreekt met één stem. Meer dan één account per persoon mag niet, ook niet onder een andere gebruikersnaam.</p></div></li>
+</ol></section>
+<label class="gu-join__check" style="margin-top:14px"><input type="checkbox"><span>Ik accepteer de gedragsregels</span></label>
+<label class="gu-join__check"><input type="checkbox"><span>Ik ben 16 jaar of ouder</span></label></div><div class="gu-join__actions gu-join__actions--right"><button type="button" class="gu-btn gu-btn--primary gu-btn--lg">Account aanmaken <span class="gu-arrow"></span></button></div>
+<div class="gu-auth__or"><span>of</span></div><a href="#" class="gu-btn gu-btn--google">Registreren met Google</a>
+<p class="gu-auth__footer">Heb je al een account? <a href="#">Log hier in.</a></p></form></div></div>
+<div><p class="ab-label" style="max-width:390px">C. Nieuw (telefoon, 390 px)</p><div class="ab-mobile" style="width:390px;background:var(--gu-bg);padding:12px;box-sizing:border-box;border:1px solid #d8dde4;border-radius:10px"><form class="gu-join__panel" onsubmit="return false"><h1 class="gu-join__h2">Doe mee aan het gesprek.</h1>
+<p class="gu-join__sub">Expert of leek, 16 of 96, onder een gebruikersnaam en eventueel onder je eigen naam met LinkedIn.</p>
+<div class="gu-join__field gu-join__field--narrow"><label for="u">Gebruikersnaam<span class="ab-req" aria-hidden="true">*</span></label><input id="u" class="gu-input" placeholder="sara_dv" required><p class="gu-join__hint">Iedereen kan deze naam zien. 3 tot 20 tekens: letters, cijfers, - en _</p></div><div class="gu-join__field"><label>E-mailadres<span class="ab-req" aria-hidden="true">*</span></label><input class="gu-input" placeholder="naam@voorbeeld.nl"></div>
+<div class="gu-join__field gu-join__field--narrow"><label>Wachtwoord<span class="ab-req" aria-hidden="true">*</span></label><div class="gu-pw-wrap"><input type="password" class="gu-input" placeholder="Min. 8 tekens"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div><p class="gu-pw-hint">Wachtwoord: 8 tot 72 tekens, met minstens één hoofdletter, één cijfer en één speciaal teken.</p></div>
+<div class="gu-join__field gu-join__field--narrow"><label>Wachtwoord bevestigen<span class="ab-req" aria-hidden="true">*</span></label><div class="gu-pw-wrap"><input type="password" class="gu-input" placeholder="Herhaal je wachtwoord"><button type="button" class="gu-pw-toggle" aria-label="Wachtwoord tonen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><hr class="gu-join__divider"><p class="gu-join__optionalLabel">Onder je eigen naam meedoen (optioneel)</p><p class="gu-join__hint gu-join__optionalNote">Vul je je naam in, dan zien anderen die bij je bijdragen in plaats van je gebruikersnaam. Terugzetten kan altijd in je profiel.</p><div class="gu-join__field gu-join__field--row" style="margin-top:16px"><div class="gu-join__sub-field"><label>Voornaam</label><input class="gu-input" placeholder="Sara"></div><div class="gu-join__sub-field"><label>Achternaam</label><input class="gu-input" placeholder="De Vries"></div></div>
+<div class="gu-join__field"><label>LinkedIn-profiel URL</label><div style="display:flex;gap:8px;align-items:center"><input class="gu-input" placeholder="https://www.linkedin.com/in/jouw-naam" style="flex:1;min-width:0"><button type="button" class="gu-btn gu-btn--ghost" style="white-space:nowrap">Zoek mijn profiel</button></div><p class="gu-join__hint" style="margin-top:6px">Zoek je profiel, klik erop en kopieer de URL uit de adresbalk.</p></div><hr class="gu-join__divider"><div class="gu-join__field"><section class="gu-rules-group gu-rules-group--compact"><h2 class="gu-rules-group__title">Gedragsregels</h2><p class="gu-rules-group__intro">Deze regels gelden voor iedereen in het forum.</p><ol class="gu-rules gu-rules--compact">
+<li class="gu-rules__item"><span class="gu-rules__n">1</span><div><h3 class="gu-rules__title">Over het idee, niet de persoon</h3><p>Bekritiseer argumenten, geen mensen. Geen persoonlijke aanvallen, beledigingen of aannames over iemands bedoelingen. Geen grof taalgebruik.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">2</span><div><h3 class="gu-rules__title">Bij het onderwerp</h3><p>Reageer op de vraag van het gesprek. Ander onderwerp? Start dan een nieuw gesprek. Een vraagstuk is een politieke of maatschappelijke vraag.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">3</span><div><h3 class="gu-rules__title">Eén account per persoon</h3><p>Iedereen spreekt met één stem. Meer dan één account per persoon mag niet, ook niet onder een andere gebruikersnaam.</p></div></li>
+</ol></section>
+<label class="gu-join__check" style="margin-top:14px"><input type="checkbox"><span>Ik accepteer de gedragsregels</span></label>
+<label class="gu-join__check"><input type="checkbox"><span>Ik ben 16 jaar of ouder</span></label></div><div class="gu-join__actions gu-join__actions--right"><button type="button" class="gu-btn gu-btn--primary gu-btn--lg">Account aanmaken <span class="gu-arrow"></span></button></div>
+<div class="gu-auth__or"><span>of</span></div><a href="#" class="gu-btn gu-btn--google">Registreren met Google</a>
+<p class="gu-auth__footer">Heb je al een account? <a href="#">Log hier in.</a></p></form></div></div>
+<div><p class="ab-label" style="max-width:520px">D. Nieuw: na aanmelden met Google (gebruikersnaam kiezen)</p><div class="ab-bg" style="width:520px;box-sizing:border-box"><div class="gu-auth-panel" style="max-width:none;margin:0"><p class="gu-eyebrow">BIJNA KLAAR</p><h1 class="gu-join__h2">Kies je gebruikersnaam.</h1>
+<p style="color:var(--gu-fg-2);font-size:.9375rem;line-height:1.6;margin:0 0 28px">Zo zien andere deelnemers je in het gesprek.</p>
+<div class="gu-join__field gu-join__field--narrow"><label for="u">Gebruikersnaam<span class="ab-req" aria-hidden="true">*</span></label><input id="u" class="gu-input" placeholder="sara_dv" required><p class="gu-join__hint">Iedereen kan deze naam zien. 3 tot 20 tekens: letters, cijfers, - en _</p></div><hr class="gu-join__divider"><div class="gu-join__field"><section class="gu-rules-group gu-rules-group--compact"><h2 class="gu-rules-group__title">Gedragsregels</h2><p class="gu-rules-group__intro">Deze regels gelden voor iedereen in het forum.</p><ol class="gu-rules gu-rules--compact">
+<li class="gu-rules__item"><span class="gu-rules__n">1</span><div><h3 class="gu-rules__title">Over het idee, niet de persoon</h3><p>Bekritiseer argumenten, geen mensen. Geen persoonlijke aanvallen, beledigingen of aannames over iemands bedoelingen. Geen grof taalgebruik.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">2</span><div><h3 class="gu-rules__title">Bij het onderwerp</h3><p>Reageer op de vraag van het gesprek. Ander onderwerp? Start dan een nieuw gesprek. Een vraagstuk is een politieke of maatschappelijke vraag.</p></div></li>
+<li class="gu-rules__item"><span class="gu-rules__n">3</span><div><h3 class="gu-rules__title">Eén account per persoon</h3><p>Iedereen spreekt met één stem. Meer dan één account per persoon mag niet, ook niet onder een andere gebruikersnaam.</p></div></li>
+</ol></section>
+<label class="gu-join__check" style="margin-top:14px"><input type="checkbox"><span>Ik accepteer de gedragsregels</span></label>
+<label class="gu-join__check"><input type="checkbox"><span>Ik ben 16 jaar of ouder</span></label></div>
+<button type="button" class="gu-btn gu-btn--primary gu-btn--lg" style="width:100%;justify-content:center;margin-top:8px">Opslaan en verder <span class="gu-arrow"></span></button></div></div></div>
 </div>
 </div>
 </body>

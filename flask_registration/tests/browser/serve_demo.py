@@ -103,6 +103,24 @@ def _as_admin():
     return redirect('/')
 
 
+@app.route('/_as_google')
+def _as_google():
+    """A new account from signing up with Google (placeholder username, rules
+    not accepted yet), signed in: the page /kies-gebruikersnaam
+    (tests/test_join_fields.py)."""
+    import uuid
+    from flask import redirect, request, session
+    from flask_login import login_user
+    code = uuid.uuid4().hex[:10]
+    user = User(username=f'user_{code}', email=f'g_{code}@example.com', google_id=code, verified=True,
+                password_hash=bcrypt.generate_password_hash(code).decode())
+    db.session.add(user)
+    db.session.commit()
+    login_user(user)
+    session['lang'] = request.args.get('lang', 'nl')
+    return redirect('/kies-gebruikersnaam')
+
+
 @app.route('/_expire')
 def _expire():
     """The session runs out: signed in and last active three days ago

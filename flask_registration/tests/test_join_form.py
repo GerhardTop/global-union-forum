@@ -8,6 +8,7 @@ only the conduct rules, and the required checkbox "I am 16 or older"
 label follows the state (templates/_pw_toggle.html, static/js/pw_toggle.js).
 """
 import json
+import re
 import os
 import subprocess
 import uuid
@@ -81,8 +82,8 @@ def test_the_sign_up_form(app, lang):
     assert REQ not in form[form.index('for="first_name"'):form.index('id="rulesField"')]
     assert _html(HINT[lang]) in form and 'gu-join__badge' not in form
     for field in ('username', 'password', 'password_confirm'):
-        assert f'gu-join__field gu-join__field--narrow">\n        <label for="{field}">' in form, field
-    assert 'gu-join__field gu-join__field--narrow">\n        <label for="email">' not in form
+        assert re.search(r'gu-join__field gu-join__field--narrow">\s*<label for="%s">' % field, form), field
+    assert not re.search(r'gu-join__field--narrow">\s*<label for="email">', form)
     assert form.count('<hr class="gu-join__divider">') == 2
     assert 'gu-join__privacyLink' not in form and 'class="gu-join__rules"' not in form
     assert 'id="gedragsregels"' in form and 'id="kwaliteitsrichtlijnen"' not in form

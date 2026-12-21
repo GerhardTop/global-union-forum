@@ -1,0 +1,32 @@
+{#
+  The username field on the sign-up form (aanmelden/aanmelden.html) and after
+  signing up with Google (kies_gebruikersnaam.html), docs/design/aanmelden.html:
+  the grey hint under the field, or the red error in its place, never both
+  (also after an error from the server). static/js/username_field.js checks
+  it in the browser. Context: errors, form_data, autofocus.
+#}
+{%- set bad = errors.username_empty or errors.username_format or errors.username_blacklisted or errors.username_taken %}
+<div class="gu-join__field gu-join__field--narrow">
+  <label for="username">{{ _('Username') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
+  <input id="username" name="username" type="text"
+         class="gu-input{% if bad %} gu-input--error{% endif %}"
+         value="{{ form_data.username }}" placeholder="sara_dv" required{% if autofocus %} autofocus{% endif %}
+         minlength="3" maxlength="20" data-username-field
+         data-check-url="{{ url_for('social.username_check') }}"
+         {#- TRANSLATORS: the error under an empty username on the sign-up form and after signing up with Google. #}
+         data-msg-empty="{{ _('Choose a username.') }}"
+         data-msg-format="{{ _('3-20 characters: letters, numbers, - and _') }}"
+         data-msg-blacklisted="{{ _('This username is not available.') }}"
+         data-msg-taken="{{ _('This username is already taken.') }}">
+  <p class="gu-join__hint" id="usernameHint"{% if bad %} style="display:none;"{% endif %}>
+    {#- TRANSLATORS: the hint under the username on the sign-up form and after signing up with Google. #}
+    {{ _('Everyone can see this name. 3 to 20 characters: letters, numbers, - and _') }}
+  </p>
+  <p class="gu-join__formError" id="usernameError"{% if not bad %} style="display:none;"{% endif %}>
+    {%- if errors.username_empty %}{{ _('Choose a username.') }}
+    {%- elif errors.username_taken %}{{ _('This username is already taken.') }}
+    {%- elif errors.username_blacklisted %}{{ _('This username is not available.') }}
+    {%- else %}{{ _('3-20 characters: letters, numbers, - and _') }}{% endif -%}
+  </p>
+</div>
+<script src="{{ static_v('js/username_field.js') }}" nonce="{{ csp_nonce() }}" defer></script>

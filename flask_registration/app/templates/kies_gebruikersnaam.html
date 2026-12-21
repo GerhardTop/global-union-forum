@@ -18,24 +18,10 @@
       {{ _('This is how other participants will see you in the conversation.') }}
     </p>
 
-    <form method="POST" action="{{ url_for('auth.kies_gebruikersnaam') }}" novalidate{% if needs_rules %} data-join-checks{% endif %}>
+    <form method="POST" action="{{ url_for('auth.kies_gebruikersnaam') }}" novalidate data-username-submit{% if needs_rules %} data-join-checks{% endif %}>
       {{ form.hidden_tag() }}
 
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="username">{{ _('Username') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <input id="username" name="username" type="text"
-               class="gu-input{% if errors.username_format or errors.username_blacklisted or errors.username_taken %} gu-input--error{% endif %}"
-               value="{{ form_data.username }}" placeholder="sara_dv"
-               {% if not (errors.rules or errors.age) %}autofocus {% endif %}required minlength="3" maxlength="20">
-        <p class="gu-join__hint" id="usernameHint">
-          {{ _('Everyone can see this name. 3 to 20 characters: letters, numbers, - and _') }}
-        </p>
-        <p class="gu-join__formError" id="usernameError"{% if not (errors.username_format or errors.username_blacklisted or errors.username_taken) %} style="display:none;"{% endif %}>
-          {% if errors.username_taken %}{{ _('This username is already taken.') }}
-          {% elif errors.username_blacklisted %}{{ _('This username is not available.') }}
-          {% else %}{{ _('3-20 characters: letters, numbers, - and _') }}{% endif %}
-        </p>
-      </div>
+      {% with autofocus = not (errors.rules or errors.age) %}{% include '_username_field.html' %}{% endwith %}
 
       {% if needs_rules %}
       <hr class="gu-join__divider">
@@ -53,40 +39,4 @@
   </div>
 </div>
 {% if needs_rules %}{% include '_join_checks_script.html' %}{% endif %}
-<script nonce="{{ csp_nonce() }}">
-  (function () {
-    var messages = {
-      format: {{ _('3-20 characters: letters, numbers, - and _') | tojson }},
-      blacklisted: {{ _('This username is not available.') | tojson }},
-      taken: {{ _('This username is already taken.') | tojson }}
-    };
-    var input = document.getElementById('username');
-    var errorEl = document.getElementById('usernameError');
-    var checkUrl = '{{ url_for("social.username_check") }}';
-    if (!input || !errorEl) return;
-
-    input.addEventListener('blur', function () {
-      var value = input.value.trim();
-      if (!value) { errorEl.style.display = 'none'; input.classList.remove('gu-input--error'); return; }
-      var body = new URLSearchParams({ username: value });
-      fetch(checkUrl, { method: 'POST', body: body })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          if (data.ok) {
-            errorEl.style.display = 'none';
-            input.classList.remove('gu-input--error');
-          } else {
-            var msg = messages[data.reason] || messages.format;
-            errorEl.textContent = msg;
-            errorEl.style.display = '';
-            input.classList.add('gu-input--error');
-          }
-        })
-        .catch(function () { /* server-side vangt bij submit */ });
-    });
-    input.addEventListener('input', function () {
-      if (errorEl.style.display !== 'none') { errorEl.style.display = 'none'; input.classList.remove('gu-input--error'); }
-    });
-  })();
-</script>
 {% endblock %}{% endblock %}

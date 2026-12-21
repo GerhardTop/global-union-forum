@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-21 13:00+0100\n"
+"POT-Creation-Date: 2026-12-21 13:39+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -591,13 +591,15 @@ msgstr "What happens to my contributions after I delete my account?"
 msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
 msgstr "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
 
-#: app/forms.py:12 app/templates/aanmelden/aanmelden.html:63
+#: app/forms.py:12 app/templates/aanmelden/aanmelden.html:48
 #: app/templates/profile.html:239 app/templates/wachtwoord_reset.html:45
 msgid "Password: 8 to 72 characters, with at least one capital letter, one number and one special character."
 msgstr "Password: 8 to 72 characters, with at least one capital letter, one number and one special character."
 
-#: app/forms.py:27 app/templates/aanmelden/aanmelden.html:79
-#: app/templates/profile.html:257 app/templates/wachtwoord_reset.html:62
+#: app/forms.py:27 app/templates/aanmelden/aanmelden.html:65
+#: app/templates/aanmelden/aanmelden.html:182
+#: app/templates/aanmelden/aanmelden.html:227 app/templates/profile.html:257
+#: app/templates/wachtwoord_reset.html:62
 msgid "Passwords do not match."
 msgstr "Passwords do not match."
 
@@ -1435,43 +1437,43 @@ msgstr "No email address received from Google."
 msgid "Your Google email address is not verified. Please verify it with Google first."
 msgstr "Your Google email address is not verified. Please verify it with Google first."
 
-#: app/routes/auth.py:372
+#: app/routes/auth.py:374
 msgid "Username set."
 msgstr "Username set."
 
-#: app/routes/auth.py:412
+#: app/routes/auth.py:418
 msgid "This verification link has expired. Request a new one."
 msgstr "This verification link has expired. Request a new one."
 
-#: app/routes/auth.py:418
+#: app/routes/auth.py:424
 msgid "Invalid verification link."
 msgstr "Invalid verification link."
 
 #. TRANSLATORS: message at the top of the page after clicking the confirmation
 #. link in the email.
-#: app/routes/auth.py:437
+#: app/routes/auth.py:443
 msgid "Email address confirmed. You are now logged in."
 msgstr "Email address confirmed. You are now logged in."
 
-#: app/routes/auth.py:456
+#: app/routes/auth.py:462
 msgid "Verification email resent: check your inbox."
 msgstr "Verification email resent: check your inbox."
 
 #. TRANSLATORS: message at the top of the login page after the confirmation
 #. email was sent again.
-#: app/routes/auth.py:495 app/templates/login.html:31
+#: app/routes/auth.py:501 app/templates/login.html:31
 msgid "Confirmation email resent."
 msgstr "Confirmation email resent."
 
-#: app/routes/auth.py:508
+#: app/routes/auth.py:514
 msgid "Admin accounts cannot be deleted."
 msgstr "Admin accounts cannot be deleted."
 
-#: app/routes/auth.py:524
+#: app/routes/auth.py:530
 msgid "An error occurred. Please try again."
 msgstr "An error occurred. Please try again."
 
-#: app/routes/auth.py:534
+#: app/routes/auth.py:540
 msgid "Your account has been deleted."
 msgstr "Your account has been deleted."
 
@@ -1731,7 +1733,7 @@ msgstr "Thanks for your feedback."
 msgid "Please fill in all fields."
 msgstr "Please fill in all fields."
 
-#: app/routes/social.py:256 app/routes/social.py:345
+#: app/routes/social.py:256 app/routes/social.py:349
 msgid "Check your inbox for a confirmation link."
 msgstr "Check your inbox for a confirmation link."
 
@@ -2126,6 +2128,34 @@ msgstr "Make your point as specific as possible: an example, a figure, a proposa
 msgid "Saved"
 msgstr "Saved"
 
+#: app/templates/_username_field.html:10 app/templates/profile.html:22
+msgid "Username"
+msgstr "Username"
+
+#. the error under an empty username on the sign-up form and after signing up
+#. with Google.
+#: app/templates/_username_field.html:17 app/templates/_username_field.html:26
+msgid "Choose a username."
+msgstr "Choose a username."
+
+#: app/templates/_username_field.html:18 app/templates/_username_field.html:29
+msgid "3-20 characters: letters, numbers, - and _"
+msgstr "3-20 characters: letters, numbers, - and _"
+
+#: app/templates/_username_field.html:19 app/templates/_username_field.html:28
+msgid "This username is not available."
+msgstr "This username is not available."
+
+#: app/templates/_username_field.html:20 app/templates/_username_field.html:27
+msgid "This username is already taken."
+msgstr "This username is already taken."
+
+#. the hint under the username on the sign-up form and after signing up with
+#. Google.
+#: app/templates/_username_field.html:23
+msgid "Everyone can see this name. 3 to 20 characters: letters, numbers, - and _"
+msgstr "Everyone can see this name. 3 to 20 characters: letters, numbers, - and _"
+
 #. about, tekst 2
 #: app/templates/about.html:11
 msgid "About Global Union Forum"
@@ -2474,13 +2504,13 @@ msgstr "Log in to send feedback"
 msgid "Invite someone"
 msgstr "Invite someone"
 
-#: app/templates/aanmelden/aanmelden.html:44 app/templates/index.html:278
+#: app/templates/aanmelden/aanmelden.html:29 app/templates/index.html:278
 #: app/templates/index.html:344 app/templates/login.html:70
 #: app/templates/profile.html:26 app/templates/wachtwoord_vergeten.html:35
 msgid "Email address"
 msgstr "Email address"
 
-#: app/templates/aanmelden/aanmelden.html:47 app/templates/index.html:281
+#: app/templates/aanmelden/aanmelden.html:32 app/templates/index.html:281
 #: app/templates/index.html:347
 msgid "name@example.com"
 msgstr "name@example.com"
@@ -2564,41 +2594,7 @@ msgstr "Choose your username."
 msgid "This is how other participants will see you in the conversation."
 msgstr "This is how other participants will see you in the conversation."
 
-#: app/templates/aanmelden/aanmelden.html:27
-#: app/templates/kies_gebruikersnaam.html:25 app/templates/profile.html:22
-msgid "Username"
-msgstr "Username"
-
-#. the hint under the username on the sign-up form and after signing up with
-#. Google.
-#: app/templates/aanmelden/aanmelden.html:34
-#: app/templates/kies_gebruikersnaam.html:31
-msgid "Everyone can see this name. 3 to 20 characters: letters, numbers, - and _"
-msgstr "Everyone can see this name. 3 to 20 characters: letters, numbers, - and _"
-
-#: app/templates/aanmelden/aanmelden.html:37
-#: app/templates/aanmelden/aanmelden.html:276
-#: app/templates/kies_gebruikersnaam.html:34
-#: app/templates/kies_gebruikersnaam.html:61
-msgid "This username is already taken."
-msgstr "This username is already taken."
-
-#: app/templates/aanmelden/aanmelden.html:38
-#: app/templates/aanmelden/aanmelden.html:275
-#: app/templates/kies_gebruikersnaam.html:35
-#: app/templates/kies_gebruikersnaam.html:60
-msgid "This username is not available."
-msgstr "This username is not available."
-
-#: app/templates/aanmelden/aanmelden.html:39
-#: app/templates/aanmelden/aanmelden.html:202
-#: app/templates/aanmelden/aanmelden.html:274
-#: app/templates/kies_gebruikersnaam.html:36
-#: app/templates/kies_gebruikersnaam.html:59
-msgid "3-20 characters: letters, numbers, - and _"
-msgstr "3-20 characters: letters, numbers, - and _"
-
-#: app/templates/kies_gebruikersnaam.html:47
+#: app/templates/kies_gebruikersnaam.html:33
 msgid "Save and continue"
 msgstr "Save and continue"
 
@@ -2708,11 +2704,11 @@ msgstr "Welcome back."
 msgid "john.doe@example.com"
 msgstr "john.doe@example.com"
 
-#: app/templates/aanmelden/aanmelden.html:51 app/templates/login.html:76
+#: app/templates/aanmelden/aanmelden.html:36 app/templates/login.html:76
 msgid "Enter a valid email address."
 msgstr "Enter a valid email address."
 
-#: app/templates/aanmelden/aanmelden.html:55 app/templates/login.html:82
+#: app/templates/aanmelden/aanmelden.html:40 app/templates/login.html:82
 msgid "Password"
 msgstr "Password"
 
@@ -2724,7 +2720,7 @@ msgstr "Invalid email or password."
 msgid "Forgot password?"
 msgstr "Forgot password?"
 
-#: app/templates/aanmelden/aanmelden.html:146 app/templates/login.html:118
+#: app/templates/aanmelden/aanmelden.html:133 app/templates/login.html:118
 msgid "or"
 msgstr "or"
 
@@ -2742,13 +2738,13 @@ msgstr "Register here"
 
 #. on the login and sign-up pages; followed by the link "Enter your event
 #. code." to the page Events.
-#: app/templates/aanmelden/aanmelden.html:167 app/templates/login.html:141
+#: app/templates/aanmelden/aanmelden.html:154 app/templates/login.html:141
 msgid "Are you at an event?"
 msgstr "Are you at an event?"
 
 #. link on the login and sign-up pages to the page Events, after "Are you at an
 #. event?".
-#: app/templates/aanmelden/aanmelden.html:169 app/templates/login.html:143
+#: app/templates/aanmelden/aanmelden.html:156 app/templates/login.html:143
 msgid "Enter your event code."
 msgstr "Enter your event code."
 
@@ -3811,7 +3807,7 @@ msgstr "Under my username (@%(username)s)"
 msgid "Under my real name"
 msgstr "Under my real name"
 
-#: app/templates/aanmelden/aanmelden.html:94 app/templates/profile.html:70
+#: app/templates/aanmelden/aanmelden.html:81 app/templates/profile.html:70
 msgid "First name"
 msgstr "First name"
 
@@ -3820,7 +3816,7 @@ msgstr "First name"
 msgid "Enter your first name."
 msgstr "Enter your first name."
 
-#: app/templates/aanmelden/aanmelden.html:100 app/templates/profile.html:77
+#: app/templates/aanmelden/aanmelden.html:87 app/templates/profile.html:77
 msgid "Last name"
 msgstr "Last name"
 
@@ -3838,11 +3834,11 @@ msgstr "LinkedIn profile"
 msgid "optional"
 msgstr "optional"
 
-#: app/templates/aanmelden/aanmelden.html:118 app/templates/profile.html:89
+#: app/templates/aanmelden/aanmelden.html:105 app/templates/profile.html:89
 msgid "https://www.linkedin.com/in/your-name"
 msgstr "https://www.linkedin.com/in/your-name"
 
-#: app/templates/aanmelden/aanmelden.html:126 app/templates/profile.html:90
+#: app/templates/aanmelden/aanmelden.html:113 app/templates/profile.html:90
 msgid "Enter a valid LinkedIn URL (https://www.linkedin.com/in/…)."
 msgstr "Enter a valid LinkedIn URL (https://www.linkedin.com/in/…)."
 
@@ -3932,17 +3928,17 @@ msgstr "New password"
 msgid "Repeat new password"
 msgstr "Repeat new password"
 
-#: app/templates/aanmelden/aanmelden.html:323 app/templates/profile.html:331
+#: app/templates/aanmelden/aanmelden.html:278 app/templates/profile.html:331
 #: app/templates/wachtwoord_reset.html:99
 msgid "Weak"
 msgstr "Weak"
 
-#: app/templates/aanmelden/aanmelden.html:323 app/templates/profile.html:331
+#: app/templates/aanmelden/aanmelden.html:278 app/templates/profile.html:331
 #: app/templates/wachtwoord_reset.html:99
 msgid "Fair"
 msgstr "Fair"
 
-#: app/templates/aanmelden/aanmelden.html:323 app/templates/profile.html:331
+#: app/templates/aanmelden/aanmelden.html:278 app/templates/profile.html:331
 #: app/templates/wachtwoord_reset.html:99
 msgid "Strong"
 msgstr "Strong"
@@ -4050,7 +4046,7 @@ msgstr "Request new link"
 msgid "Choose a new password."
 msgstr "Choose a new password."
 
-#: app/templates/aanmelden/aanmelden.html:59
+#: app/templates/aanmelden/aanmelden.html:44
 #: app/templates/wachtwoord_reset.html:40
 msgid "Min. 8 characters"
 msgstr "Min. 8 characters"
@@ -4059,7 +4055,9 @@ msgstr "Min. 8 characters"
 msgid "Confirm new password"
 msgstr "Confirm new password"
 
-#: app/templates/aanmelden/aanmelden.html:76
+#: app/templates/aanmelden/aanmelden.html:61
+#: app/templates/aanmelden/aanmelden.html:65
+#: app/templates/aanmelden/aanmelden.html:181
 #: app/templates/wachtwoord_reset.html:58
 msgid "Repeat your password"
 msgstr "Repeat your password"
@@ -4102,56 +4100,56 @@ msgstr "Join the conversation."
 msgid "Expert or layperson, 16 or 96, under a username and optionally under your own name with LinkedIn."
 msgstr "Expert or layperson, 16 or 96, under a username and optionally under your own name with LinkedIn."
 
-#: app/templates/aanmelden/aanmelden.html:49
+#: app/templates/aanmelden/aanmelden.html:34
 msgid "This email address is already in use."
 msgstr "This email address is already in use."
 
-#: app/templates/aanmelden/aanmelden.html:72
+#: app/templates/aanmelden/aanmelden.html:57
 msgid "Confirm password"
 msgstr "Confirm password"
 
 #. sign-up, the heading above first name, last name and LinkedIn.
-#: app/templates/aanmelden/aanmelden.html:85
+#: app/templates/aanmelden/aanmelden.html:72
 msgid "Take part under your own name (optional)"
 msgstr "Take part under your own name (optional)"
 
 #. sign-up, under the heading "Take part under your own name (optional)"; with
 #. a name the account starts under the real name, as the choice "Under my real
 #. name" in the profile.
-#: app/templates/aanmelden/aanmelden.html:89
+#: app/templates/aanmelden/aanmelden.html:76
 msgid "If you fill in your name, others will see it with your contributions instead of your username. You can always switch back in your profile."
 msgstr "If you fill in your name, others will see it with your contributions instead of your username. You can always switch back in your profile."
 
-#: app/templates/aanmelden/aanmelden.html:107
+#: app/templates/aanmelden/aanmelden.html:94
 msgid "Fill in both first and last name, or leave both empty."
 msgstr "Fill in both first and last name, or leave both empty."
 
-#: app/templates/aanmelden/aanmelden.html:112
+#: app/templates/aanmelden/aanmelden.html:99
 msgid "LinkedIn profile URL"
 msgstr "LinkedIn profile URL"
 
-#: app/templates/aanmelden/aanmelden.html:122
+#: app/templates/aanmelden/aanmelden.html:109
 msgid "Find my profile"
 msgstr "Find my profile"
 
-#: app/templates/aanmelden/aanmelden.html:129
+#: app/templates/aanmelden/aanmelden.html:116
 msgid "Find your profile, click on it and copy the URL from the address bar."
 msgstr "Find your profile, click on it and copy the URL from the address bar."
 
 #. button in the block "Take part": sign up.
-#: app/templates/aanmelden/aanmelden.html:140 app/templates/events/page.html:76
+#: app/templates/aanmelden/aanmelden.html:127 app/templates/events/page.html:76
 msgid "Create account"
 msgstr "Create account"
 
-#: app/templates/aanmelden/aanmelden.html:157
+#: app/templates/aanmelden/aanmelden.html:144
 msgid "Register with Google"
 msgstr "Register with Google"
 
-#: app/templates/aanmelden/aanmelden.html:161
+#: app/templates/aanmelden/aanmelden.html:148
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
-#: app/templates/aanmelden/aanmelden.html:162
+#: app/templates/aanmelden/aanmelden.html:149
 msgid "Log in here."
 msgstr "Log in here."
 

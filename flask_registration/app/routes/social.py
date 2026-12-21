@@ -271,7 +271,9 @@ def aanmelden():
         # Username: formaat, blacklist en uniciteit zijn drie losse, elk
         # apart te tonen problemen — vandaar losse vlaggen i.p.v. één
         # generieke 'username'-fout (zelfde principe als email/email_in_use).
-        if not is_username_valid_format(form_data["username"]):
+        if not form_data["username"]:
+            errors["username_empty"] = True   # artboard 20: its own message
+        elif not is_username_valid_format(form_data["username"]):
             errors["username_format"] = True
         elif is_username_blacklisted(form_data["username"]):
             errors["username_blacklisted"] = True
@@ -290,7 +292,9 @@ def aanmelden():
         # worden, niet alleen de eerst-gevonden.
         if not _password_strong(password):
             errors["password"] = True
-        if password != password_confirm:
+        if not password_confirm:
+            errors["password_confirm_empty"] = True   # "Repeat your password."
+        elif password != password_confirm:
             errors["password_mismatch"] = True
         if form_data["linkedin_url"] and not form_data["linkedin_url"].startswith("https://www.linkedin.com/"):
             errors["linkedin_url"] = True

@@ -339,7 +339,9 @@ def kies_gebruikersnaam():
         username = form.username.data.strip()
         accept_rules = request.form.get("accept_rules") == "1"
         confirm_age = request.form.get("confirm_age") == "1"
-        if not is_username_valid_format(username):
+        if not username:
+            errors = {"username_empty": True}   # artboard 20: its own message
+        elif not is_username_valid_format(username):
             errors = {"username_format": True}
         elif is_username_blacklisted(username):
             errors = {"username_blacklisted": True}
@@ -374,7 +376,11 @@ def kies_gebruikersnaam():
         )
         return redirect(pop_return() or url_for('main.index'))
     elif form.is_submitted():
-        _stash_form_state("kies_gebruikersnaam", {"username_format": True}, {})
+        # An empty name fails the form (DataRequired): its own message (artboard 20).
+        empty = not (request.form.get("username") or "").strip()
+        _stash_form_state("kies_gebruikersnaam", {"username_empty" if empty else "username_format": True},
+                          {"accept_rules": request.form.get("accept_rules") == "1",
+                           "confirm_age": request.form.get("confirm_age") == "1"})
         return redirect(url_for('auth.kies_gebruikersnaam'), code=303)
 
     errors, stashed_data = _pop_form_state("kies_gebruikersnaam")

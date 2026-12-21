@@ -23,22 +23,7 @@
         {# TRANSLATORS: sign-up, the line under the heading. #}{{ _('Expert or layperson, 16 or 96, under a username and optionally under your own name with LinkedIn.') }}
       </p>
 
-      <div class="gu-join__field gu-join__field--narrow">
-        <label for="username">{{ _('Username') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
-        <input id="username" name="username" type="text"
-               class="gu-input{% if errors.username_format or errors.username_blacklisted or errors.username_taken %} gu-input--error{% endif %}"
-               value="{{ form_data.username }}" placeholder="sara_dv" required{% if not (errors.rules or errors.age) %} autofocus{% endif %}
-               minlength="3" maxlength="20">
-        <p class="gu-join__hint" id="usernameHint">
-          {#- TRANSLATORS: the hint under the username on the sign-up form and after signing up with Google. #}
-          {{ _('Everyone can see this name. 3 to 20 characters: letters, numbers, - and _') }}
-        </p>
-        <p class="gu-join__formError" id="usernameError"{% if not (errors.username_format or errors.username_blacklisted or errors.username_taken) %} style="display:none;"{% endif %}>
-          {% if errors.username_taken %}{{ _('This username is already taken.') }}
-          {% elif errors.username_blacklisted %}{{ _('This username is not available.') }}
-          {% else %}{{ _('3-20 characters: letters, numbers, - and _') }}{% endif %}
-        </p>
-      </div>
+      {% with autofocus = not (errors.rules or errors.age) %}{% include '_username_field.html' %}{% endwith %}
 
       <div class="gu-join__field">
         <label for="email">{{ _('Email address') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
@@ -72,11 +57,13 @@
         <label for="password_confirm">{{ _('Confirm password') }}<span class="gu-join__req" aria-hidden="true">*</span></label>
         <div class="gu-pw-wrap">
           <input id="password_confirm" name="password_confirm" type="password"
-                 class="gu-input{% if errors.password_mismatch %} gu-input--error{% endif %}"
+                 class="gu-input{% if errors.password_mismatch or errors.password_confirm_empty %} gu-input--error{% endif %}"
                  placeholder="{{ _('Repeat your password') }}" required>
           {{ pw_toggle() }}
         </div>
-        <p class="gu-join__formError" id="pwMismatchError"{% if not errors.password_mismatch %} style="display:none;"{% endif %}>{{ _('Passwords do not match.') }}</p>
+        <p class="gu-join__formError" id="pwMismatchError"{% if not (errors.password_mismatch or errors.password_confirm_empty) %} style="display:none;"{% endif %}>
+          {%- if errors.password_confirm_empty %}{{ _('Repeat your password') }}.{% else %}{{ _('Passwords do not match.') }}{% endif -%}
+        </p>
       </div>
 
       <hr class="gu-join__divider">
@@ -190,6 +177,9 @@
       }
       return bad;
     }
+    // The placeholder of the field, as a sentence.
+    var REPEAT = {{ (_('Repeat your password') ~ '.') | tojson }};
+    var MISMATCH = {{ _('Passwords do not match.') | tojson }};
     function strong(pw) {
       return pw.length >= 8 && new TextEncoder().encode(pw).length <= 72 &&
              /[A-Z]/.test(pw) && /[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw);
@@ -198,14 +188,15 @@
       var u = el('username'), em = el('email'), pw = el('password'), pc = el('password_confirm');
       var first = el('first_name'), last = el('last_name'), rules = el('accept_rules');
       var problems = [];
-      if (mark(u, el('usernameError'), !/^[A-Za-z0-9_-]{3,20}$/.test(u.value.trim()),
-               {{ _('3-20 characters: letters, numbers, - and _') | tojson }})) problems.push(u);
+      if (!window.guUsername.check(u)) problems.push(u);
       if (mark(em, el('emailError'), !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()))) problems.push(em);
       var weak = !strong(pw.value);
       pw.classList.toggle('gu-input--error', weak);
       el('pwHint').className = weak ? 'gu-join__formError' : 'gu-pw-hint';
       if (weak) problems.push(pw);
-      if (mark(pc, el('pwMismatchError'), !pc.value || pc.value !== pw.value)) problems.push(pc);
+      // Empty: ask to repeat it; filled in and different: they do not match.
+      if (mark(pc, el('pwMismatchError'), !pc.value || pc.value !== pw.value,
+               pc.value ? MISMATCH : REPEAT)) problems.push(pc);
       var pairBad = Boolean(first.value.trim()) !== Boolean(last.value.trim());
       first.classList.toggle('gu-input--error', pairBad);
       if (mark(last, el('namePairError'), pairBad)) problems.push(first);
@@ -233,6 +224,7 @@
 
     function check() {
       var mismatch = confirmPw.value.length > 0 && confirmPw.value !== pw.value;
+      if (mismatch) errorEl.textContent = {{ _('Passwords do not match.') | tojson }};
       errorEl.style.display = mismatch ? '' : 'none';
       confirmPw.classList.toggle('gu-input--error', mismatch);
     }
@@ -266,43 +258,6 @@
     last.addEventListener('input', function () { if (errorEl.style.display !== 'none') check(); });
   })();
 
-  /* ── Blur-validatie username: formaat + blacklist + uniciteit ─────
-     Server-side (zie social.py aanmelden()/username_check()) blijft de
-     uiteindelijke autoriteit — dit is puur snellere terugkoppeling. */
-  (function () {
-    var messages = {
-      format: {{ _('3-20 characters: letters, numbers, - and _') | tojson }},
-      blacklisted: {{ _('This username is not available.') | tojson }},
-      taken: {{ _('This username is already taken.') | tojson }}
-    };
-    var input = document.getElementById('username');
-    var errorEl = document.getElementById('usernameError');
-    var checkUrl = '{{ url_for("social.username_check") }}';
-    if (!input || !errorEl) return;
-
-    input.addEventListener('blur', function () {
-      var value = input.value.trim();
-      if (!value) { errorEl.style.display = 'none'; input.classList.remove('gu-input--error'); return; }
-      var body = new URLSearchParams({ username: value });
-      fetch(checkUrl, { method: 'POST', body: body })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          if (data.ok) {
-            errorEl.style.display = 'none';
-            input.classList.remove('gu-input--error');
-          } else {
-            var msg = messages[data.reason] || messages.format;
-            errorEl.textContent = msg;
-            errorEl.style.display = '';
-            input.classList.add('gu-input--error');
-          }
-        })
-        .catch(function () { /* geen JS-fout tonen bij netwerkprobleem; server-side vangt bij submit */ });
-    });
-    input.addEventListener('input', function () {
-      if (errorEl.style.display !== 'none') { errorEl.style.display = 'none'; input.classList.remove('gu-input--error'); }
-    });
-  })();
 
   (function () {
     var btn = document.getElementById('guLinkedInSearch');

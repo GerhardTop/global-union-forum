@@ -163,3 +163,4 @@ Niet meer gebruiken: "Almost there!", "Email address confirmed!" (geen uitroepte
 | Take part under your own name (optional) | Onder je eigen naam meedoen (optioneel) | Participer sous votre propre nom (facultatif) | Kop boven voornaam, achternaam en LinkedIn bij het aanmelden; een ingevulde naam betekent meedoen onder die naam. |
 | I am 16 or older | Ik ben 16 jaar of ouder | J'ai 16 ans ou plus | Het verplichte vinkje onder de gedragsregels; ik-vorm zoals het vinkje voor de gedragsregels. |
 | Hide password | Wachtwoord verbergen | Masquer le mot de passe | Het label van het oogje als het wachtwoord zichtbaar is; tegenhanger van "Show password". |
+| Choose a username. | Kies een gebruikersnaam. | Choisissez un nom d'utilisateur. | De melding onder een leeg veld gebruikersnaam; een fout formaat houdt de bestaande melding. Een leeg veld Wachtwoord bevestigen krijgt de placeholder "Repeat your password" als zin. |
