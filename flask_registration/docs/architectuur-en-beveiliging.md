@@ -8,6 +8,7 @@ Dit document legt in gewone taal uit hoe het platform Global Union Forum (global
 - **Opbouw in onderdelen.** De code is verdeeld in Flask-blueprints, elk voor één deel van de site: de algemene pagina's, inloggen en registreren, het forum, de vraagstukken en voorstellen, events, het profiel en de meldingen, moderatie en beheer, en een beschermd intern deel voor de periodieke taak.
 - **Database.** De gegevens staan in een PostgreSQL-database. De code praat met de database via SQLAlchemy; de tests draaien op SQLite en op PostgreSQL.
 - **Webserver.** In productie draait de app onder gunicorn met gthread-workers: een paar processen met elk meerdere threads, zodat bezoekers niet op elkaar wachten terwijl een verzoek op de database wacht.
+- **Meer merken.** De code kan meer merken bedienen vanuit één installatie, elk met eigen domeinen, een eigen database en een eigen geheime sleutel. Eén module kent de merken; achtergrondtaken en beheercommando's werken altijd voor één merk. Deze mogelijkheid staat uit: de installatie bedient alleen Global Union Forum.
 - **Schakelaars.** Nieuwe onderdelen staan achter een schakelaar in de configuratie (een omgevingsvariabele), bijvoorbeeld voor events, de achtergrondcijfers en de uitlegvideo. Zo kan een onderdeel eerst gebouwd en getest worden en pas later aan.
 - **Lettertype.** De letter Inter staat op de eigen server, niet bij Google Fonts. Zo gaat het IP-adres van een bezoeker niet naar Google.
 - **Periodieke taak.** Elk uur roept een geplande taak een beschermd adres van de app aan. Die zet voorstellen door naar de volgende fase en verstuurt de dagelijkse samenvatting. De taak is zo gemaakt dat een extra of gemiste run geen kwaad kan.
@@ -45,7 +46,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 
 ## 5. Tests
 
-- **Omvang.** Ongeveer 2.300 tests (20 december 2026).
+- **Omvang.** Ongeveer 2.500 tests (21 december 2026).
 - **Willekeurige volgorde.** De tests draaien elke keer in een andere volgorde, zodat geen test stilletjes afhangt van wat een andere test achterliet. Bij een fout staat in de uitvoer hoe je precies die volgorde herhaalt.
 - **Parallel.** De tests draaien tegelijk op alle processorkernen, elk proces met een eigen database en een eigen testserver.
 - **Twee databases.** Op GitHub draait de volledige suite twee keer: op SQLite en op PostgreSQL 18, de database van productie. Beide moeten slagen voordat een nieuwe versie live gaat.
@@ -54,6 +55,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 - **Vaste aantallen databasevragen.** Voor drukke pagina's ligt vast hoeveel databasevragen ze mogen doen, zodat een pagina niet ongemerkt trager wordt naarmate er meer inhoud is.
 - **Toegankelijkheid en contrast.** Tests controleren de regels die automatisch te controleren zijn: kleurcontrast, labels, paginatitels, de sprong naar de inhoud.
 - **Vertalingen.** Tests controleren dat elke tekst in elke taal vertaald is, dat er geen tekst buiten het vertaalsysteem om in de pagina's staat en dat de bestanden voor nalezers actueel zijn.
+- **Scheiding van merken.** Tests draaien met een tweede testmerk, met een eigen database, en controleren dat niets van het ene merk in het andere terechtkomt: geen gebruikers, inhoud, meldingen, vertalingen of cijfers, niet in de database en niet op de pagina's; een sessie van het ene merk werkt niet bij het andere; een achtergrondtaak schrijft in het merk dat hem startte.
 - **Inloggen met Google.** Tests controleren dat de app alleen een bewijs van Google (id_token) accepteert dat met een sleutel van Google is ondertekend, met de juiste nonce. Een vervalst of ongetekend bewijs wordt geweigerd.
 
 ## 6. Beveiliging

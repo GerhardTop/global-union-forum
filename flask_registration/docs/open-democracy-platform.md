@@ -71,6 +71,8 @@ O8. De indicatoren voor rapportage: vastleggen zodra bekend is bij welk fonds wo
 
 ## Volgorde
 1. Gedaan (21 december): inventaris en technisch plan, AI-gebruik bijhouden, maandcijfers en /admin/cijfers.
-2. Beoordeling van het technisch plan met Gerhard; daarna de bouwstappen van de multi-tenant basis, elk achter een schakelaar, met globalunionforum.org steeds in de lucht.
-3. Eerste mijlpaal: Wikipolitics live op wikipolitics.nl als tweede merk op dezelfde installatie, met eigen database, naam, logo, kleuren en teksten.
-4. Daarna: super-admin met merken en admins, huisstijl per merk met voorbeeld, pagina's en uploads per merk (B13), AI-kosten en overzicht per merk, en het aanbod voor derden. Daarna I1 en I2.
+2. Gedaan (21 december): stap 1 van de bouw, het fundament (vaste domeinen, het merk overal bekend, een eigen geheim en een eigen database per merk, threads en commando's per merk, de isolatietest). MULTITENANT staat uit; globalunionforum.org is niet veranderd.
+3. Stap 2: de migraties uit de start, naar een apart commando vóór het uitrollen.
+4. Stap 3: de merklaag (pagina's, bestanden, kleuren, teksten en vertalingen per merk; de GU-inhoud onder eigen namen; neutrale gedeelde teksten).
+5. Stap 4, eerste mijlpaal: Wikipolitics live op wikipolitics.nl als tweede merk op dezelfde installatie, met eigen database, geheim, naam, logo, kleuren en teksten.
+6. Stap 5: de centrale database en de super-admin met merken en admins, huisstijl per merk met voorbeeld, pagina's en uploads per merk (B13), AI-kosten en overzicht per merk, en het aanbod voor derden. Daarna I1 en I2.

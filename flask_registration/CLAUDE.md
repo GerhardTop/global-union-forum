@@ -28,6 +28,14 @@
 
 `docs/open-democracy-platform.md` is leidend voor de besluiten over het Open Democracy Platform (één installatie voor meerdere merken, zoals Global Union Forum en Wikipolitics); `docs/multitenant-plan.md` en `docs/multitenant-inventaris.md` zijn leidend voor de techniek. Bij verschil gelden de besluiten. Spelregel B12 geldt voor alles wat in de tussentijd in GU wordt gebouwd: geen nieuwe vaste GU-teksten, -namen of losse schakelaars in de code; nieuwe instellingen via één centrale plek, zodat ze later per merk instelbaar worden.
 
+Stap 1 (het fundament) is gebouwd: `app/tenants.py` is de enige plek die merken kent (`gu` is het enige merk in productie; `MULTITENANT` staat uit). Regels voor elke bouwstap:
+
+- Een instelling die per merk kan verschillen (EVENTS, BACKGROUND_FIGURES, EUROSTAT_FIGURES, EXPLAINER_VIDEO, PARTICIPANT_PROFILE, NEW_MARKERS, AI_MONTHLY_TOKEN_LIMIT, ENABLED_LANGUAGES, DEMO_CONTENT, en elke nieuwe) lees je met `tenants.setting(...)`, nooit met `config.get` of `os.environ`; een nieuwe komt in `tenants.SETTINGS`.
+- Een thread start je met `tenants.spawn(...)`, nooit met `threading.Thread`; tekenen doe je met `tenants.secret()`; links in mails maak je met `tenants.external_url(...)`.
+- Geheugen van het proces met inhoud van een merk is per merk (`tenants.PerTenant`).
+- Code buiten een verzoek (een script, een test met twee merken) werkt binnen `tenants.activate(slug)`. Een commando krijgt `--tenant` vanzelf.
+- Tests met twee merken gebruiken de fixture `two_brands` (tests/conftest.py: het merk `test2` met een eigen database en geheim). tests/test_tenant_isolation.py bewaakt de scheiding en de regels hierboven.
+
 ## Toegankelijkheid
 
 `docs/toegankelijkheid.md` is leidend voor kleuren, focus en toegankelijkheid op de hele site (WCAG 2.2 AA: de tokens voor knoppen, links, secundaire tekst en veldranden, de focuslijn, onderstreepte links, paginatitels, de sprong naar de inhoud, meldingen) en geldt voor elk nieuw artboard en elke bouwstap met schermen. Artboards in `docs/design/` zijn leidend voor de indeling en de teksten; maten en kleuren komen altijd uit de klassen en tokens in `app/static/css/kit.css` en `app/static/css/colors_and_type.css`. tests/test_contrast.py en tests/test_accessibility.py bewaken de regels die automatisch te controleren zijn.

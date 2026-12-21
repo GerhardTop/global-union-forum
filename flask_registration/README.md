@@ -172,7 +172,13 @@ Het commando voegt alleen toe wat ontbreekt en mag opnieuw draaien. Paginaweerga
 
 ### Domeinen
 
-De app kent zijn eigen domeinen (`app/tenants.py`): het hoofddomein `globalunionforum.org`, en `www.globalunionforum.org`, het adres op onrender.com en `RENDER_EXTERNAL_HOSTNAME`, die doorsturen naar het hoofddomein (308, met pad en query; `/health` en `/intern/tik` werken daar zonder doorsturen). Een onbekend domein krijgt een kale 404; `/health` antwoordt op elk domein. Lokaal werken ook `localhost` en `127.0.0.1`. Links in mails gebruiken in productie altijd het hoofddomein. `HOST_CHECK=0` in Render zet de controle en het doorsturen uit, bijvoorbeeld als een nieuw domein nog niet in de lijst staat; de links in mails blijven dan op het hoofddomein.
+De app kent zijn eigen domeinen (`app/tenants.py`): het hoofddomein `globalunionforum.org`, en `www.globalunionforum.org`, het adres op onrender.com en `RENDER_EXTERNAL_HOSTNAME`, die doorsturen naar het hoofddomein (308, met pad en query; `/health` en `/intern/tik` werken daar zonder doorsturen). Een onbekend domein krijgt een kale 404; `/health` antwoordt op elk domein (op een onbekend domein alleen dat de app draait, zonder database). Lokaal werken ook `localhost` en `127.0.0.1`. Links in mails gebruiken in productie altijd het hoofddomein. `HOST_CHECK=0` in Render zet de controle en het doorsturen uit, bijvoorbeeld als een nieuw domein nog niet in de lijst staat; de links in mails blijven dan op het hoofddomein.
+
+### Meer merken (multi-tenant)
+
+Eén installatie kan meer merken bedienen, elk met eigen domeinen, een eigen database en een eigen geheim (`app/tenants.py`, docs/multitenant-plan.md). Zolang `MULTITENANT` uit staat, is het merk altijd Global Union Forum (`gu`), met `DATABASE_URL` en `SECRET_KEY`. Met `MULTITENANT=1` leest een ander merk zijn database en geheim uit de omgevingsvariabelen die het merk noemt; de app start niet als een merk geen geheim heeft of twee merken hetzelfde.
+
+Elk commando werkt op één merk: zet `--tenant <slug>` achter het commando (standaard `gu`), bijvoorbeeld `flask --app run maandcijfers-vullen --tenant gu`. `reset-content` en `reset-for-test` eisen `--tenant` en vragen vóór het verwijderen om de slug opnieuw te typen. `flask --app run tenants list` toont de merken, hun domeinen en of een database en een geheim zijn ingesteld (nooit hun waarden).
 
 ### Merken dat de site plat ligt
 

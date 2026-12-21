@@ -1,6 +1,6 @@
 # Open Democracy Platform: plan
 
-Stand van 21 december 2026. Dit plan bouwt voort op `docs/multitenant-inventaris.md` (de nummers in de vorm "inventaris 3.3" verwijzen daarnaar). Het beschrijft hoe de app van Global Union een platform wordt voor meer merken, in kleine stappen achter schakelaars, terwijl globalunionforum.org altijd in de lucht blijft. De eerste mijlpaal is Wikipolitics op wikipolitics.nl.
+Stand van 21 december 2026, bijgewerkt na stap 1 van de bouw (het fundament, zie 13). Dit plan bouwt voort op `docs/multitenant-inventaris.md` (de nummers in de vorm "inventaris 3.3" verwijzen daarnaar). Het beschrijft hoe de app van Global Union een platform wordt voor meer merken, in kleine stappen achter schakelaars, terwijl globalunionforum.org altijd in de lucht blijft. De eerste mijlpaal is Wikipolitics op wikipolitics.nl.
 
 ## 0. Uitgangspunten (besluiten van Gerhard, 21 december 2026)
 
@@ -19,27 +19,28 @@ In de code heet een merk een **tenant**: één woord voor het concept, gelijk aa
 
 Een nieuwe module `app/tenants.py` is de enige plek die merken kent.
 
-1. Een `before_request` (vóór alles wat de database raakt, ook vóór `load_user`) leest het domein van het verzoek (`request.host`, na `ProxyFix`) en zoekt het op in de lijst van domeinen van de centrale database. Die lijst staat ook in het geheugen, één minuut geldig, zodat een verzoek de centrale database bijna nooit raakt.
-2. Een onbekend domein krijgt 404, zonder sessie en zonder database. Dit sluit inventaris 2.3 (domein van de client) af. `www.` en het oude adres op onrender.com verwijzen door naar het hoofddomein van het merk.
-3. Het merk komt in `g.tenant` (een klein, onveranderlijk object: slug, namen, instellingen, de naam van de engine). Een functie `tenants.current()` geeft het terug, en weigert (een fout, geen stille terugval) als er geen merk is.
+1. Een WSGI-laag direct na `ProxyFix` (`tenants.HostCheck`, vóór Flask de sessie opent en vóór alles wat de database raakt) leest het domein van het verzoek (zonder poort, in kleine letters) en zoekt het op in het register van merken. Tot de centrale database (stap 5) staat dat register in de code, in `app/tenants.py`, met alleen `gu`; de bron is te vervangen (`tenants.set_source`).
+2. Een onbekend domein krijgt een kale 404, zonder sessie en zonder database. Dit sluit inventaris 2.3 (domein van de client) af. `www.` en het adres op onrender.com sturen met 308 door naar het hoofddomein van het merk, behalve `/health` en `/intern/tik`. `HOST_CHECK=0` is de noodrem.
+3. Het merk komt in de WSGI-omgeving van het verzoek; buiten een verzoek (een thread, een commando, de start, een test) zet `tenants.activate(slug)` het. Het merk is een klein, onveranderlijk object (`Tenant`: slug, domeinen, instellingen, de namen van de omgevingsvariabelen voor database en geheim). `tenants.current()` geeft het terug, en weigert met `MULTITENANT` aan (een fout, geen stille terugval) als er geen merk is.
 
-Zolang de schakelaar `MULTITENANT` uit staat, is `g.tenant` altijd `gu` en verandert er niets aan de site. Dat is de toestand van elke stap tot en met stap 7 voor globalunionforum.org.
+Zolang de schakelaar `MULTITENANT` uit staat, is het merk altijd `gu` en verandert er niets aan de site. Dat blijft zo tot Wikipolitics live gaat (stap 4).
 
 ### 1.2 Engine en sessie
 
 Flask-SQLAlchemy blijft. `db.session` en `Model.query` blijven werken, zodat de ongeveer 52 modellen en alle queries niet hoeven te veranderen:
 
-- Een register `tenants.engine(slug)` maakt per merk één engine (met de pool-opties van `config.engine_options`, een kleine pool per merk).
-- De sessie krijgt een eigen `get_bind`: elke tabel van een merk gaat naar de engine van `tenants.current()`, elke centrale tabel (`__bind_key__ = 'central'`) naar de centrale engine.
-- Na elk verzoek gaat de sessie dicht (`db.session.remove()`, zoals nu), zodat geen object van merk A in het volgende verzoek van merk B terechtkomt.
-- `gunicorn.conf.py` `post_fork` sluit alle engines van het register, niet één.
+- `tenants.TenantSQLAlchemy` (een subklasse van Flask-SQLAlchemy) geeft de engines van het huidige merk: `gu` houdt de engine en pool van de configuratie, ongewijzigd; een ander merk krijgt bij het eerste gebruik een engine met een kleine pool (`TENANT_POOL`: 2 plus 2). Een eigen `get_bind` alleen was niet genoeg: `db.engine`, `db.create_all` en de migraties gebruiken de engines rechtstreeks.
+- De sessie is per app context en per merk (`session_scope`), zodat een thread of test die in één context twee merken aanspreekt, geen objecten mengt. Na elk verzoek gaan de sessies van alle merken van die context dicht.
+- `gunicorn.conf.py` `post_fork` sluit alle engines, ook die van de rate limit.
+- De centrale tabellen (`__bind_key__ = 'central'`) komen in stap 5.
 
-De URL van een database staat niet in de centrale database maar in een omgevingsvariabele van Render (`DATABASE_URL_WP` enzovoort). De centrale database bewaart alleen de naam van die variabele. Zo blijven de geheimen waar ze nu zijn.
+De URL van een database staat in een omgevingsvariabele van Render; het merk noemt alleen de naam van die variabele (`database_env`). Zo blijven de geheimen waar ze nu zijn.
 
 ### 1.3 Sessies, cookies en tokens
 
-- **Sessie.** Elk merk tekent met een eigen sleutel, afgeleid van `SECRET_KEY` en de slug (HMAC), en het merk staat ook in de sessie. Een sessie met een ander merk wordt genegeerd: de bezoeker is dan gewoon bezoeker. Dit sluit inventaris 2.2 af. GU houdt bij de overgang een korte periode de oude sleutel als tweede mogelijkheid, zodat niemand bij de stap wordt uitgelogd.
-- **Tokens** (e-mailbevestiging, wachtwoordherstel, links in meldingen, het eventcookie) krijgen het merk in de salt. Ook hier accepteert GU een overgangsperiode de oude salt (een link in een mail is 24 uur tot enkele dagen geldig).
+- **Eigen geheim per merk** (besluit B13): niet afgeleid. `gu` houdt `SECRET_KEY`, dus niemand wordt uitgelogd en er is geen overgangsperiode; een ander merk leest zijn geheim uit de omgevingsvariabele die het noemt (`secret_env`). De configuratie (`tenants.TenantConfig`) geeft `SECRET_KEY` als het geheim van het huidige merk, zodat de sessie, CSRF, het onthoud-cookie van Flask-Login en het inloggen met Google het vanzelf volgen. Dit sluit inventaris 2.2 af.
+- **Tokens** (e-mailbevestiging, wachtwoordherstel, links in meldingen, het eventcookie) tekenen met `tenants.secret()`; de salts blijven gelijk.
+- **Start.** Met `MULTITENANT` aan start de app niet als een merk geen geheim heeft of twee merken hetzelfde.
 - **Cookies** blijven alleen voor het eigen domein (geen `SESSION_COOKIE_DOMAIN`). De namen hoeven niet te veranderen.
 
 ### 1.4 Achtergrondthreads
@@ -50,32 +51,32 @@ De listeners op `db.session` blijven werken, omdat alle merken één scoped-sess
 
 ### 1.5 Geheugen van het proces
 
-Alles wat nu per proces wordt bewaard en inhoud van een merk is, krijgt de slug als sleutel: `new_markers._SINCE`, de tellers en het slot van de achterstandsrun in `content_jobs`, de vlag `_QUALITY_STATUS_COLUMN_ADDED` (inventaris 3.6). De ontdubbeling van de foutmail mag gedeeld blijven, met het merk in de mail.
+Alles wat per proces wordt bewaard en inhoud van een merk is, is per merk (`tenants.PerTenant`, of de slug als sleutel): `new_markers._SINCE`, de tellers en de achterstandsrun in `content_jobs`, de vlag `_QUALITY_STATUS_COLUMN_ADDED` (inventaris 3.6) en de paginateller van `app/metrics.py` (ook het wegschrijven bij afsluiten). De foutmail noemt het merk en ontdubbelt per merk.
 
 ### 1.6 Rate limits
 
-De tellers gaan naar de centrale database en elke sleutel krijgt de slug ervoor (`wp:issue-vote-user-12`). Dat gebeurt op één plek: een `key_func`-wrapper in `app/utils.py`, die alle bestaande sleutels omhult. Het mailplafond (`mail-global`) wordt een plafond per merk.
+De tellers staan in de database van het merk zelf (`SQLStorage` heeft een engine per merk), dus de sleutels hoeven niet te veranderen en het mailplafond (`mail-global`) is vanzelf een plafond per merk.
 
 ## 2. De periodieke taak en de gezondheid
 
 - **Per domein.** De workflow `tik.yml` roept `/intern/tik` aan voor elk domein uit een lijst (een matrix in GitHub Actions, de repository-variabele `TICK_URLS`). Het merk volgt dan vanzelf uit het domein, net als bij een gewoon verzoek. Elk merk heeft zijn eigen 120 seconden, en een fout bij het ene merk raakt het andere niet. De links in de mails van de tik wijzen vanzelf naar het juiste domein.
 - **Centrale taken** (de Eurostat-catalogus, het opruimen van `ai_usage`) draaien één keer, bij de aanroep van het hoofdmerk, tegen de centrale database.
-- **Gezondheid.** `/health` controleert de database van het merk van het domein en de centrale database. `uptime.yml` krijgt dezelfde matrix van domeinen.
+- **Gezondheid.** `/health` controleert alleen de database van het merk van het domein (later ook de centrale database); op een onbekend domein zegt hij alleen dat de app draait, zonder database. Een merk dat bij de start faalde, antwoordt 503. `uptime.yml` krijgt dezelfde matrix van domeinen.
 - `TICK_SECRET` en `ORIGIN_VERIFY_SECRET` blijven gedeeld: het zijn geheimen van het platform, niet van een merk.
 
 ## 3. De CLI
 
-- `flask --app run --tenant wp <commando>`: een optie op groepsniveau die vóór elk commando het merk zet. Zonder `--tenant` gebruikt de CLI `gu`, zodat de bestaande commando's en het README blijven kloppen.
+- `flask --app run <commando> --tenant wp`: de optie staat ná het commando. Een optie vóór het commando (`flask --tenant wp ...`) kan niet: de groep `flask` is van Flask zelf en leest zijn opties voordat de app is geladen. Elk commando krijgt de optie op één plek (`tenants.add_tenant_option`). Zonder `--tenant` gebruikt de CLI `gu`, zodat de bestaande commando's en het README blijven kloppen.
 - De gevaarlijke commando's (`reset-content`, `reset-for-test`) eisen een expliciete `--tenant` en vragen om het overtypen van de slug, naast de huidige vraag om de naam van de database.
-- `flask --app run tenants list` toont de merken, hun domeinen en of hun database antwoordt.
+- `flask --app run tenants list` toont de merken, hun domeinen, hun eigen instellingen en of een database en een geheim zijn ingesteld, nooit hun waarden.
 - `flask --app run rechten beheerder <gebruiker> --tenant wp` maakt de eerste beheerder van Wikipolitics, zolang er nog geen superbeheerder is.
 
 ## 4. Migraties
 
-- **Per database.** De migraties bij de start (inventaris 3.2) lopen in een lus over de merken: per merk `create_all` met alleen de tabellen van een merk, dan `_migrate_columns`, dan de backfills. De centrale database krijgt zijn eigen `create_all` met alleen de centrale tabellen. Alle bestaande stappen zijn al idempotent; ze moeten alleen het merk kennen (de meeste gebruiken `db.engine` impliciet en werken via `get_bind` vanzelf).
+- **Per database** (gebouwd in stap 1). De migraties bij de start (inventaris 3.2) lopen in een lus over de merken (`_prepare_brands`): per merk `create_all`, dan `_migrate_columns`, dan de backfills, elk binnen `tenants.activate`. Alle stappen waren al idempotent; via de engines van het merk volgen ze het merk vanzelf. De centrale database krijgt later zijn eigen `create_all` met alleen de centrale tabellen.
 - **Een kapot merk blokkeert de rest niet.** Een fout bij één merk wordt gelogd, gemaild, en dat merk krijgt 503 tot de volgende start; de andere merken starten gewoon.
-- **Demo-inhoud** (`_seed_forum`, `seed_demo_awards`) draait alleen voor een merk met de instelling `demo_content`; GU heeft die, Wikipolitics niet.
-- **Later** (open vraag 6): de migraties uit de start halen en als apart commando vóór het uitrollen draaien (`flask migrate --all`), zodat de start niet trager wordt met elk merk.
+- **Demo-inhoud** (`_seed_forum`, `seed_demo_awards`) draait alleen voor een merk met de instelling `DEMO_CONTENT`; GU heeft die, Wikipolitics niet.
+- **Stap 2** (besluit B13): de migraties uit de start halen en als apart commando vóór het uitrollen draaien (`flask migrate --all`), zodat de start niet trager wordt met elk merk.
 
 ## 5. De centrale database
 
@@ -105,12 +106,12 @@ Geen gebruikers en geen inhoud van een merk in de centrale database.
 
 ### 6.2 Teksten en vertalingen
 
-- **Templates per merk.** Een Jinja-`ChoiceLoader` kijkt eerst in `app/brands/<slug>/templates/` en dan in de gewone templates. Zo krijgt een merk een eigen home, footer, menu, over ons en privacyverklaring, zonder `if merk ==` in de templates. De GU-pagina's (home, manifest, landenlijst, over ons, initiatiefnemer, motie) verhuizen naar `app/brands/gu/templates/`.
+- **Templates per merk.** Een Jinja-`ChoiceLoader` per merk kan niet: Jinja onthoudt een geladen pagina op haar naam in één omgeving voor de hele app, dus de eerste versie van `home.html` die een merk laadt, krijgt daarna ook het andere merk te zien. Daarom eigen paginanamen per merk: de pagina's van een merk staan onder hun eigen naam (`brands/<slug>/home.html`), en een kleine helper kiest de naam voor het huidige merk, met de gedeelde pagina als terugval. Zo krijgt een merk een eigen home, footer, menu, over ons en privacyverklaring, zonder `if merk ==` in de templates. De GU-pagina's (home, manifest, landenlijst, over ons, initiatiefnemer, motie) verhuizen naar `brands/gu/`.
 - **Routes alleen voor één merk** (manifest, landenlijst, `/gerhardtop`, `/motie_d66`, de voorbeeldpagina's van Wikipolitics) staan achter een instelling `features` van het merk; bij andere merken geven ze 404.
 - **De naam in gedeelde teksten.** De ongeveer 20 korte teksten met "Global Union" (mails, events, kleine regels boven titels) krijgen een placeholder `%(site)s` met de naam van het merk, in vijf talen (inventaris 1.5). De prompts voor de AI zeggen "een overlegplatform" en vullen de naam van het merk in bij de aanroep (inventaris 1.6); de regel over wat een vraagstuk is, blijft voor alle merken gelijk (één set regels).
 - **Vertalingen per merk.** Een merk kan een eigen catalogus hebben in `app/brands/<slug>/translations/`, die vóór de gedeelde catalogus wordt gelezen. Zo kan Wikipolitics een eigen woord voor iets kiezen zonder de gedeelde tekst te veranderen. De werkwijze van CLAUDE.md (extract, update, compile, de naleesbestanden) geldt voor elke catalogus; een test bewaakt dat elke catalogus van een merk alleen bestaande msgids overschrijft.
 - **FAQ.** `app/faq.py` krijgt thema's per merk: de thema's over het platform (hoe het werkt, account en privacy) zijn gedeeld, de thema's over GU en het manifest alleen voor GU.
-- **Talen per merk.** `ENABLED_LANGUAGES` wordt de standaard; een merk kan in `tenant_settings` een deel daarvan kiezen. De helpers in `app/i18n.py` vragen het merk.
+- **Talen per merk** (gebouwd in stap 1). `ENABLED_LANGUAGES` is de standaard; een merk kan een deel daarvan kiezen (`tenants.setting('ENABLED_LANGUAGES')`, later uit `tenant_settings`). De helpers in `app/i18n.py` vragen het merk.
 
 ### 6.3 Mail
 
@@ -136,34 +137,29 @@ De CSP blijft voor alle merken gelijk (`'self'` volgt het domein). Laadt een mer
 ## 8. Tests
 
 - **Eén merk voor bijna alles.** De bestaande suite draait op `gu`, zoals nu, en wordt dus niet trager.
-- **Een tweede merk per werker.** `tests/conftest.py` maakt per werker naast de huidige database een kleine database voor het merk `test2` (SQLite: een tweede bestand; PostgreSQL: een tweede database op dezelfde server) en een centrale database. Alleen de tests met de markering `tenants` gebruiken ze.
-- **De isolatietest.** Maakt op merk A een gebruiker, een vraagstuk, een voorstel, een event, een melding, een vertaling en een AI-regel, en controleert op merk B: niet in lijsten, zoekresultaten en meldingen; niet te openen op id (404); een sessie, een token uit een mail en een eventcookie van A werken niet op B; de tellers van de rate limit zijn apart; een achtergrondthread die op A start, schrijft in A.
+- **Een tweede merk per werker** (gebouwd in stap 1). `tests/conftest.py` maakt per werker naast de huidige database een kleine database voor het merk `test2` (SQLite: een tweede bestand; PostgreSQL: een tweede database op dezelfde server), met een eigen geheim. Alleen de tests met de fixture `two_brands` zetten `MULTITENANT` aan en gebruiken hem. De centrale database komt in stap 5.
+- **De isolatietest** (gebouwd in stap 1, `tests/test_tenant_isolation.py`). Maakt op merk A een gebruiker, een vraagstuk, een voorstel, een event, een melding, een vertaling en een AI-regel, en controleert op merk B: niet in lijsten, zoekresultaten en meldingen; niet te openen op id (404); een sessie, een token uit een mail en een eventcookie van A werken niet op B; de tellers van de rate limit zijn apart; een achtergrondthread die op A start, schrijft in A.
 - **De neutraliteitstest.** Rendert elke openbare pagina, elke mail en elke prompt voor Wikipolitics, in elke ingeschakelde taal, en controleert dat er geen "Global Union", "globalunionforum", "Freedom for all", "manifest", geen GU-bestand en geen GU-kleur in staat. Een lijst van toegestane uitzonderingen staat in de test, met reden.
 - **Bewakers.** Geen `threading.Thread` buiten `app/tenants.py`; geen `os.environ` voor instellingen van een merk buiten `app/tenants.py`; geen vaste domeinen of afzenders in de code; elke nieuwe tabel staat in de groep van een merk of in de centrale groep.
 - **Paginavergelijking.** `scripts/page_snapshot.py` moet voor GU na elke stap "gelijk" geven, tot de stap waarin iets voor GU zichtbaar verandert.
-- **GitHub.** De twee jobs (SQLite en PostgreSQL 18) blijven; de tests met de markering `tenants` draaien in beide.
+- **GitHub.** De twee jobs (SQLite en PostgreSQL 18) blijven; de tests van de merken draaien in beide.
 
 ## 9. Uitrol in kleine stappen
 
-Elke stap is een eigen commit via `scripts/check_and_push.sh`, achter een schakelaar waar dat kan, en globalunionforum.org blijft na elke stap hetzelfde (paginavergelijking gelijk).
+Elke stap is een of meer commits via `scripts/check_and_push.sh`, achter een schakelaar waar dat kan, en globalunionforum.org blijft na elke stap hetzelfde (paginavergelijking gelijk). De volgorde is na stap 1 herzien (besluit Gerhard, 21 december 2026): eerst Wikipolitics live, daarna de centrale database en de superbeheerder.
 
 | Stap | Wat | Schakelaar | Zichtbaar voor GU |
 |---|---|---|---|
 | 0 | AI-gebruik bijhouden (`ai_usage`, `/admin/ai-gebruik`, maandlimiet) | `AI_MONTHLY_TOKEN_LIMIT` | alleen de nieuwe beheerpagina (gedaan, 21 december 2026) |
-| 1 | `app/tenants.py` met alleen `gu`, `g.tenant`, `tenants.current()`; de geheugenproblemen (1.5) en de sleutels van de rate limit (1.6) met de slug | `MULTITENANT` uit | nee |
-| 2 | Sessie en tokens met het merk, met overgangsperiode (1.3) | geen | nee (niemand wordt uitgelogd) |
-| 3 | Het register van engines, `get_bind`, `tenants.spawn`, de CLI met `--tenant`, migraties in een lus (nog steeds één merk) | `MULTITENANT` uit | nee |
-| 4 | De centrale database met haar tabellen; de merken en domeinen daaruit, met `gu` als terugval; `ai_usage` en de tellers verhuizen | `CENTRAL_DATABASE_URL` | nee |
-| 5 | De laag per merk: templates, bestanden, tokens, catalogi, FAQ-thema's, `features`; de GU-inhoud naar `app/brands/gu/` | geen | nee (paginavergelijking gelijk) |
-| 6 | Neutraal maken: `%(site)s` in de gedeelde teksten, de prompts, de afzender en adressen uit de instellingen, Google per merk | geen | nee (de teksten voor GU blijven gelijk) |
-| 7 | Wikipolitics in voorbereiding: eigen database, eigen inhoud, op een testdomein met `noindex`, alleen voor Gerhard | status `voorbereiding` | nee |
-| 8 | Isolatie- en neutraliteitstest groen, `MULTITENANT` aan, wikipolitics.nl live | `MULTITENANT` aan | nee |
-| 9 | De superbeheerder (7) | `SUPER_ADMIN` | nee |
-| 10 | Derde partijen: een merk maken vanuit de pagina's van de superbeheerder | geen | nee |
+| 1 | Het fundament: vaste domeinen (1.1), het merk overal (instellingen, geheugen, foutmail), een eigen geheim per merk (1.3), een database per merk met migraties in een lus (1.2, 4), threads en commando's per merk (1.4, 3), de isolatietest (8) | `MULTITENANT` uit; `HOST_CHECK` | nee (gedaan, 21 december 2026; zie 13) |
+| 2 | Migraties uit de start, naar een apart commando vóór het uitrollen (4) | geen | nee |
+| 3 | De merklaag: templates onder eigen namen per merk, bestanden, kleuren, teksten en catalogi per merk, FAQ-thema's, `features`; de GU-inhoud naar `brands/gu/`; neutrale gedeelde teksten (`%(site)s`), prompts, afzender en Google per merk (6) | geen | nee (paginavergelijking gelijk) |
+| 4 | Wikipolitics live: eigen database, geheim en inhoud, eerst op een testdomein met `noindex`, dan isolatie- en neutraliteitstest groen, `MULTITENANT` aan, wikipolitics.nl live | `MULTITENANT` aan | nee |
+| 5 | De centrale database (5) met merken, domeinen, instellingen en huisstijl, `ai_usage` per merk; de superbeheerder (7); daarna merken van derden | `CENTRAL_DATABASE_URL`, `SUPER_ADMIN` | nee |
 
-**Mijlpaal 1** is stap 8: Wikipolitics op wikipolitics.nl, met een eigen beheerder (gemaakt met `flask rechten beheerder --tenant wp`), neutraal, zonder iets van GU. De superbeheerder (stap 9) is daarvoor niet nodig.
+**Mijlpaal 1** is stap 4: Wikipolitics op wikipolitics.nl, met een eigen beheerder (gemaakt met `flask --app run rechten beheerder <e-mail> --tenant wp`), neutraal, zonder iets van GU. Tot stap 5 staan de merken in het register in de code (`app/tenants.py`).
 
-Terug kan na elke stap: de schakelaar uit, of de vorige commit uitrollen. Stap 4 verhuist data (`ai_usage`, de tellers); die stap kopieert eerst en schakelt pas om als de kopie klopt.
+Terug kan na elke stap: de schakelaar uit, of de vorige commit uitrollen. Stap 5 verhuist data (`ai_usage`); die stap kopieert eerst en schakelt pas om als de kopie klopt.
 
 ## 10. Kosten per stap
 
@@ -172,24 +168,25 @@ De bedragen zijn een indicatie op 21 december 2026, gezocht op de prijspagina's 
 | Stap | Render | Neon | Resend | Anthropic |
 |---|---|---|---|---|
 | 0 tot en met 3 | geen extra | geen extra | geen extra | geen extra |
-| 4 | geen extra | een extra project (centraal); Neon rekent per gebruik, zonder minimum per maand, ongeveer $0,106 per CU-uur; een kleine database die vaak slaapt kost een paar dollar per maand | geen extra | geen extra |
-| 7 | waarschijnlijk een grotere instantie: meer pools en twee keer de start passen krap in 512 MB (Starter $7 per maand); 2 GB (Standard) is $25 per maand; eigen domeinen zitten in het abonnement, extra domeinen $0,25 per maand | een extra project (Wikipolitics), per gebruik | een tweede afzenderdomein; het gratis abonnement (3.000 mails per maand, 100 per dag) is voor twee merken samen snel te krap; Pro is $20 per maand (50.000 mails, 10 domeinen) | per gebruik van Wikipolitics; zichtbaar op `/admin/ai-gebruik` per merk |
-| 8 | als 7 | als 7 | als 7 | als 7 |
-| 9 en 10 | geen extra (een extra domein van het platform) | een project per nieuw merk | domeinen per merk (Pro: 10, daarna een uitbreiding) | per merk |
+| 4 | misschien een grotere instantie: een tweede merk kostte in de meting van stap 1 ongeveer 2 MB en 0,03 seconde start per proces (13), maar elke pool van een merk houdt verbindingen open; 512 MB (Starter $7 per maand), 2 GB (Standard) is $25 per maand; eigen domeinen zitten in het abonnement, extra domeinen $0,25 per maand | een extra project (Wikipolitics); Neon rekent per gebruik, zonder minimum per maand, ongeveer $0,106 per CU-uur | een tweede afzenderdomein; het gratis abonnement (3.000 mails per maand, 100 per dag) is voor twee merken samen snel te krap; Pro is $20 per maand (50.000 mails, 10 domeinen) | per gebruik van Wikipolitics; zichtbaar op `/admin/ai-gebruik` van het merk |
+| 5 | geen extra (een extra domein van het platform) | een extra project (centraal); een kleine database die vaak slaapt kost een paar dollar per maand; daarna een project per nieuw merk | domeinen per merk (Pro: 10, daarna een uitbreiding) | per merk |
 
 Bronnen: [Render](https://render.com/pricing), [Neon](https://neon.com/pricing), [Resend](https://resend.com/pricing). De Anthropic-prijzen staan met hun datum in `app/ai_usage.py` (`PRICES`).
 
 ## 11. Wat Gerhard zelf doet
 
-- **Domeinen en DNS.** wikipolitics.nl in Cloudflare zetten (proxy aan), met dezelfde regel voor de kop `X-GU-Origin-Verify` als bij globalunionforum.org (vóór stap 7). Later een domein voor het platform en de superbeheerder (vóór stap 9).
-- **Render.** wikipolitics.nl als eigen domein bij de bestaande service toevoegen (stap 7). Zo nodig de instantie vergroten (stap 7). De nieuwe omgevingsvariabelen zetten: `CENTRAL_DATABASE_URL` (stap 4), `DATABASE_URL_WP`, `GOOGLE_CLIENT_ID_WP`, `GOOGLE_CLIENT_SECRET_WP` (stap 7), `MULTITENANT=1` (stap 8).
-- **Neon.** Twee projecten maken in Frankfurt: het centrale (stap 4) en dat van Wikipolitics (stap 7), en hun verbindingsadres in Render zetten.
-- **Resend.** wikipolitics.nl als afzenderdomein toevoegen en de DNS-records (SPF, DKIM) in Cloudflare zetten (stap 7); zo nodig naar Pro.
-- **Google.** In Google Cloud een tweede OAuth-client met een toestemmingsscherm voor Wikipolitics, met `https://wikipolitics.nl/auth/google/callback` als terugkeeradres (stap 7).
-- **GitHub.** De repository-variabelen `TICK_URLS` en `HEALTH_URLS` met beide domeinen (stap 8).
-- **Inhoud.** Voor Wikipolitics: logo, favicon, kleuren, de tekst van de home, over ons, FAQ en privacyverklaring, en wie de verwerkingsverantwoordelijke is (vóór stap 7).
+- **Render, nu al.** Het pad van de health check van de service is `/health` of leeg. Op een adres dat bij geen merk hoort, zegt `/health` sinds stap 1 alleen dat de app draait.
+- **Domeinen en DNS.** wikipolitics.nl in Cloudflare zetten (proxy aan), met dezelfde regel voor de kop `X-GU-Origin-Verify` als bij globalunionforum.org (vóór stap 4). Later opendemocracyplatform.org voor het platform en de superbeheerder (vóór stap 5).
+- **Render.** wikipolitics.nl als eigen domein bij de bestaande service toevoegen (stap 4). Zo nodig de instantie vergroten (stap 4). De nieuwe omgevingsvariabelen zetten: de database en het eigen geheim van Wikipolitics (de namen die het merk noemt, bijvoorbeeld `DATABASE_URL_WP` en `SECRET_KEY_WP`), `GOOGLE_CLIENT_ID_WP`, `GOOGLE_CLIENT_SECRET_WP` en daarna `MULTITENANT=1` (stap 4); `CENTRAL_DATABASE_URL` (stap 5).
+- **Neon.** Twee projecten maken in Frankfurt: dat van Wikipolitics (stap 4) en het centrale (stap 5), en hun verbindingsadres in Render zetten.
+- **Resend.** wikipolitics.nl als afzenderdomein toevoegen en de DNS-records (SPF, DKIM) in Cloudflare zetten (stap 4); zo nodig naar Pro.
+- **Google.** In Google Cloud een tweede OAuth-client met een toestemmingsscherm voor Wikipolitics, met `https://wikipolitics.nl/auth/google/callback` als terugkeeradres (stap 4).
+- **GitHub.** De repository-variabelen `TICK_URLS` en `HEALTH_URLS` met beide domeinen (stap 4).
+- **Inhoud.** Voor Wikipolitics: logo, favicon, kleuren, de tekst van de home, over ons, FAQ en privacyverklaring, en wie de verwerkingsverantwoordelijke is (vóór stap 4).
 
 ## 12. Open vragen
+
+De antwoorden van Gerhard op deze vragen staan in `docs/open-democracy-platform.md` (B4 en B13); daar gelden ze. Vraag 3 (hetzelfde e-mailadres op twee merken: ja), 5 (een eigen geheim per merk) en 6 (migraties naar een apart commando, stap 2) zijn in stap 1 verwerkt.
 
 1. Welk domein krijgt het platform zelf, voor de superbeheerder (en later een eigen site van Open Democracy Platform)?
 2. Wie is de verwerkingsverantwoordelijke voor Wikipolitics, en is er een verwerkersovereenkomst tussen het platform en elk merk nodig? Dat bepaalt de privacyverklaring en de DPIA per merk.
@@ -203,3 +200,24 @@ Bronnen: [Render](https://render.com/pricing), [Neon](https://neon.com/pricing),
 10. Moeten de bestaande voorbeeldpagina's van Wikipolitics (`/wikipolitics/design` enzovoort) blijven, en zo ja, alleen op wikipolitics.nl?
 11. Welk woord gebruikt Wikipolitics voor de kernbegrippen (vraagstuk, voorstel, feit, event)? Gelijk aan GU, of een eigen woordenlijst (een catalogus per merk, 6.2)?
 12. Moet een gebruiker van GU zijn account kunnen meenemen naar een ander merk, of nooit?
+
+## 13. Stand na stap 1 (21 december 2026)
+
+Stap 1 (het fundament) staat live, met `MULTITENANT` uit: globalunionforum.org is niet zichtbaar veranderd (paginavergelijking na elk deel: 200 van 200 pagina's gelijk). Alleen de vaste domeinen (1.1) werken meteen.
+
+**Afwijkingen van dit plan, en waarom.**
+
+- **Het merk in een WSGI-laag, niet in een `before_request`.** Zo is het merk bekend voordat Flask de sessie opent, en krijgt een onbekend domein een 404 zonder sessie en database.
+- **Het register in de code.** Tot de centrale database (stap 5) staan de merken in `app/tenants.py`; `tenants.set_source` vervangt de bron later.
+- **Engines in plaats van alleen `get_bind`.** `db.engine`, `create_all` en de migraties gebruiken de engines rechtstreeks; daarom geeft `TenantSQLAlchemy.engines` die van het merk, en is de sessie per app context en merk.
+- **Een eigen geheim per merk, niet afgeleid** (besluit B13), zonder overgangsperiode: `gu` houdt `SECRET_KEY`. De configuratie geeft het geheim van het merk, zodat ook bibliotheken die `SECRET_KEY` zelf lezen (Flask-Login) het volgen.
+- **De tellers van de rate limit in de database van het merk**, niet centraal met een voorvoegsel: zo hoeft geen sleutel te veranderen, en de centrale database bestaat nog niet.
+- **De foutmail ontdubbelt per merk** (opdracht van stap 1, deel B), niet gedeeld.
+- **`--tenant` na het commando**: `flask --app run <commando> --tenant <slug>`. Een optie op het niveau van `flask` zelf kan niet (3).
+- **`/health` op een onbekend domein** antwoordt zonder database (alleen "de app draait"); een merk dat bij de start faalde, geeft 503 en de andere merken werken door.
+- **Templates**: geen `ChoiceLoader` per merk maar eigen paginanamen per merk (6.2).
+
+**Metingen** (lokaal, SQLite, de start na de eerste, drie keer, en een paar pagina's per merk): één merk start in 0,50 seconde met ten hoogste 105 MB geheugen; twee merken in 0,53 seconde met 107 MB. De eerste start op een lege database duurt 1,6 seconde (één merk) en 1,7 seconde (twee merken). Een merk kost dus vooral de migraties bij de start en de verbindingen van zijn pool, niet geheugen; stap 2 haalt de migraties uit de start.
+
+**Bewijs.** `tests/test_tenant_isolation.py` (en `test_tenant_context.py`, `test_tenant_secrets.py`, `test_tenant_database.py`, `test_tenant_commands.py`) draaien met `gu` en `test2`, elk met een eigen database, op SQLite en PostgreSQL. Een sabotagecontrole zette de sessie per merk, de engine per merk, het merk van een thread en de rate limit per merk één voor één uit: telkens werden tests rood, en na herstel weer groen.
+
