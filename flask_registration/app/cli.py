@@ -50,6 +50,23 @@ def register_cli(app):
     app.cli.add_command(check_translations)
     app.cli.add_command(redo_short_translations)
     app.cli.add_command(rights_group)
+    app.cli.add_command(fill_monthly_metrics)
+
+
+@click.command('maandcijfers-vullen')
+def fill_monthly_metrics():
+    """Fill the monthly figures (app/metrics.py) of every finished month since
+    the start, for each figure that can be derived from dates in the
+    database. Page views cannot: they stay empty for those months. Only adds
+    what is missing, so it can run again."""
+    from app import metrics
+    done = metrics.fill()
+    if not done:
+        click.echo('Geen afgeronde maanden om te vullen.')
+        return
+    for month, added in done.items():
+        click.echo(f'{month}: {added} cijfers toegevoegd')
+    click.echo(f'Klaar: {len(done)} maanden, {sum(done.values())} cijfers toegevoegd.')
 
 
 @click.command('seed-demo-issues')
@@ -293,8 +310,10 @@ def reset_content(execute, yes, list_users):
 # The settings of the platform: kept whole (thresholds and other settings, the
 # Eurostat catalogue and the remembered rejected charts as sources), and the
 # log of rights (role_changes), which outlives every account it names, and the
-# AI usage (ai_usage: no personal data, the costs of the platform).
-RESET_KEEP_TABLES = ('ai_usage', 'app_settings', 'eurostat_catalog', 'owid_rejected_slugs', 'role_changes')
+# AI usage (ai_usage: no personal data, the costs of the platform), and the
+# monthly figures and fixed costs (monthly_metrics, fixed_costs: no personal data).
+RESET_KEEP_TABLES = ('ai_usage', 'app_settings', 'eurostat_catalog', 'fixed_costs', 'monthly_metrics',
+                     'owid_rejected_slugs', 'role_changes')
 # Rows of an account: kept for a kept account, gone with every other account.
 RESET_USER_TABLES = {'participant_profiles': 'user_id', 'event_organiser_requests': 'user_id',
                      'quality_promotions': 'user_id'}

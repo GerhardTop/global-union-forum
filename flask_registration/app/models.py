@@ -1356,6 +1356,33 @@ class AiUsage(db.Model):
     tenant = db.Column(db.String(40), nullable=False, default='gu', server_default='gu')
 
 
+class MonthlyMetric(db.Model):
+    """One figure of one finished month (app/metrics.py): key and value, so
+    a new figure needs no migration. Page views of the current month are
+    added up here too. No personal data."""
+    __tablename__ = 'monthly_metrics'
+    id = db.Column(db.Integer, primary_key=True)
+    tenant = db.Column(db.String(40), nullable=False, default='gu', server_default='gu')
+    month = db.Column(db.String(7), nullable=False)          # YYYY-MM
+    key = db.Column(db.String(40), nullable=False)
+    value = db.Column(db.Float, nullable=False)
+    computed_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    __table_args__ = (db.UniqueConstraint('tenant', 'month', 'key', name='uq_monthly_metric'),)
+
+
+class FixedCost(db.Model):
+    """A fixed cost of one month in euro, entered by the admin on
+    /admin/cijfers (app/metrics.py, FIXED_COST_KINDS)."""
+    __tablename__ = 'fixed_costs'
+    id = db.Column(db.Integer, primary_key=True)
+    tenant = db.Column(db.String(40), nullable=False, default='gu', server_default='gu')
+    month = db.Column(db.String(7), nullable=False, index=True)   # YYYY-MM
+    kind = db.Column(db.String(20), nullable=False)
+    amount = db.Column(db.Numeric(10, 2), nullable=False)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+
 class ModerationAction(db.Model):
     """Delete rights step 1: audit log of hiding, unhiding and deleting issues
     and proposals. target_id is no foreign key: the target may be gone, so a

@@ -4,7 +4,8 @@ Interne endpoints voor periodieke taken (fase E, stap 5b).
 POST /intern/tik draait elk uur (GitHub Actions, .github/workflows/tik.yml):
 de faseovergangen van publieke voorstellen en de dagelijkse samenvatting, en
 het vangnet voor de vertalingen van vraagstukken, voorstellen en feiten
-(content_jobs.backfill; het aantal gedaan en mislukt staat in de uitvoer).
+(content_jobs.backfill; het aantal gedaan en mislukt staat in de uitvoer), en
+het vastleggen van de maandcijfers van de vorige maand (app/metrics.py).
 Alleen met het juiste geheim: de omgevingsvariabele TICK_SECRET, meegestuurd
 als "Authorization: Bearer <geheim>". Is TICK_SECRET niet gezet, dan staat
 het endpoint uit (403), zodat het nooit onbeschermd open staat.
@@ -76,6 +77,15 @@ def tik():
     result['charts'], result['charts_failed'] = background_figures.backfill()
     # Step 3a: the catalogue of Eurostat's main tables, once a week.
     result['eurostat_catalog'] = background_figures.refresh_eurostat_catalog()
+    # Monthly figures (app/metrics.py): the previous month is closed on the
+    # first tick of a new month; the page views of this process are written.
+    from app import metrics
+    try:
+        result['monthly_metrics'] = metrics.close_previous()
+        metrics.flush()
+    except Exception:   # never the tick itself
+        current_app.logger.warning('Monthly figures: closing failed', exc_info=True)
+        result['monthly_metrics'] = 0
     # AI usage (app/ai_usage.py): rows older than 24 months go.
     from app import ai_usage
     try:

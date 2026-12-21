@@ -822,6 +822,243 @@ def ai_usage_page():
                            keep_months=ai_usage.KEEP_MONTHS)
 
 
+# ── Monthly figures (app/metrics.py) ─────────────────────────────────────────
+
+_METRIC_BLOCK_LABELS = {
+    # TRANSLATORS: figures page (admin), the heading of a block: visitors, new accounts, active participants.
+    'reach': lambda: gettext('Reach'),
+    # TRANSLATORS: figures page, the heading of a block: issues, contributions, facts, proposals, votes and more.
+    'activity': lambda: gettext('Activity'),
+    # TRANSLATORS: figures page, the heading of a block: quality marks, reports and enforcement.
+    'quality': lambda: gettext('Quality'),
+    # TRANSLATORS: figures page, the heading of a block: AI costs and fixed costs.
+    'costs': lambda: gettext('Costs'),
+}
+
+_METRIC_LABELS = {
+    # TRANSLATORS: figures page: page views per month, counted on the server.
+    'page_views': lambda: gettext('Page views'),
+    # TRANSLATORS: figures page: accounts created in the month.
+    'new_accounts': lambda: gettext('New accounts'),
+    # TRANSLATORS: figures page: accounts that contributed, voted or supported something in the month.
+    'active_participants': lambda: gettext('Active participants'),
+    # TRANSLATORS: figures page: issues started in the month.
+    'new_issues': lambda: gettext('New issues'),
+    # TRANSLATORS: figures page: contributions to conversations in the month (facts not included).
+    'contributions': lambda: gettext('Contributions'),
+    # TRANSLATORS: figures page: facts added in the month.
+    'facts': lambda: gettext('Facts'),
+    # TRANSLATORS: figures page: proposals made in the month.
+    'proposals': lambda: gettext('Proposals'),
+    # TRANSLATORS: figures page: votes cast in the month.
+    'votes': lambda: gettext('Votes'),
+    # TRANSLATORS: figures page: events created in the month.
+    'events': lambda: gettext('Events'),
+    # TRANSLATORS: figures page: follow-up updates of issues (media, politics) in the month.
+    'followups': lambda: gettext('Follow-up updates'),
+    # TRANSLATORS: figures page: voters who answered the questions about who takes part (only the number).
+    'representativeness': lambda: gettext('Answered the questions about who takes part'),
+    # TRANSLATORS: figures page: the percentage of the contributions of the month with a quality mark.
+    'quality_share': lambda: gettext('Share of contributions with a quality mark'),
+    # TRANSLATORS: figures page: reports by people in the month.
+    'reports': lambda: gettext('Reports'),
+    # TRANSLATORS: figures page: contributions moved or hidden, issues and proposals hidden or deleted, warnings and suspensions.
+    'enforcements': lambda: gettext('Enforcement'),
+    # TRANSLATORS: figures page: the estimated price of the AI, in US dollars.
+    'ai_costs': lambda: gettext('AI costs (USD)'),
+    # TRANSLATORS: figures page: the fixed costs entered below, in euro.
+    'fixed_costs': lambda: gettext('Fixed costs (EUR)'),
+}
+
+_FIXED_COST_LABELS = {
+    # TRANSLATORS: figures page, a kind of fixed cost.
+    'hosting': lambda: gettext('Hosting'),
+    # TRANSLATORS: figures page, a kind of fixed cost.
+    'database': lambda: gettext('Database'),
+    # TRANSLATORS: figures page, a kind of fixed cost.
+    'email': lambda: gettext('Email'),
+    # TRANSLATORS: figures page, a kind of fixed cost.
+    'domains': lambda: gettext('Domains'),
+    # TRANSLATORS: figures page, a kind of fixed cost.
+    'other': lambda: gettext('Other'),
+}
+
+
+def _metric_text(metric, value, locale):
+    """A figure as text in the reader's language."""
+    from babel.numbers import format_currency, format_decimal
+    from app import metrics
+    if value is None:
+        return None
+    if metric.unit == metrics.USD:
+        return format_currency(value, 'USD', locale=locale)
+    if metric.unit == metrics.EUR:
+        return format_currency(value, 'EUR', locale=locale)
+    if metric.unit == metrics.PERCENT:
+        return format_decimal(value, format='#,##0.0', locale=locale) + '%'
+    return format_decimal(value, format='#,##0', locale=locale)
+
+
+def _metric_diff(metric, value, before, locale):
+    from babel.numbers import format_decimal
+    from app import metrics
+    if value is None or before is None:
+        return None
+    pattern = '+#,##0.00;-#,##0.00' if metric.unit in (metrics.USD, metrics.EUR) else (
+        '+#,##0.0;-#,##0.0' if metric.unit == metrics.PERCENT else '+#,##0;-#,##0')
+    return format_decimal(value - before, format=pattern, locale=locale)
+
+
+def _metrics_page(errors=None, form_values=None, status=200):
+    from datetime import date
+    from types import SimpleNamespace
+    from babel.dates import format_date
+    from app import charts, metrics
+    from app.models import FixedCost
+    locale = i18n.format_locale(i18n.current())
+    show_all = request.args.get('periode') == 'alle'
+    months = metrics.overview_months(all_months=show_all)
+    data = metrics.series(months)
+
+    def month_date(month):
+        return date(int(month[:4]), int(month[5:7]), 1)
+    short = [format_date(month_date(m), 'MMM yyyy', locale=locale) for m in months]
+    long = [format_date(month_date(m), 'LLLL yyyy', locale=locale) for m in months]
+    # The last finished month and the one before it, for the numbers under each chart.
+    now = metrics.current_month()
+    last_i = len(months) - 2 if months and months[-1] == now else len(months) - 1
+    blocks = []
+    for block in metrics.BLOCKS:
+        cards, columns = [], []
+        for metric in (m for m in metrics.METRICS if m.block == block):
+            name = _METRIC_LABELS[metric.key]()
+            values = data[metric.key]
+            view = charts.layout({'years': list(range(len(months))), 'series': {metric.key: values},
+                                  'names': {metric.key: name}}, [metric.key], size=charts.SMALL, locale=locale,
+                                 short_unit='%' if metric.unit == metrics.PERCENT else '')
+            for label in view.x_labels:
+                label.label = short[int(label.label)]
+            value = values[last_i] if last_i >= 0 else None
+            before = values[last_i - 1] if last_i >= 1 else None
+            cards.append(SimpleNamespace(
+                key=metric.key, name=name, view=view,
+                month=long[last_i] if last_i >= 0 else None,
+                previous=long[last_i - 1] if last_i >= 1 else None,
+                value=_metric_text(metric, value, locale), diff=_metric_diff(metric, value, before, locale)))
+            columns.append((metric, name))
+        table = SimpleNamespace(
+            table_columns=[(m.key, name) for m, name in columns], table_flags=[],
+            table_rows=[(long[i], [_metric_text(m, data[m.key][i], locale) for m, _name in columns])
+                        for i in range(len(months) - 1, -1, -1)])
+        blocks.append(SimpleNamespace(key=block, title=_METRIC_BLOCK_LABELS[block](), cards=cards, table=table))
+    costs = (FixedCost.query.filter_by(tenant=metrics.TENANT)
+             .order_by(FixedCost.month.desc(), FixedCost.id.desc()).all())
+    from babel.numbers import format_decimal
+    return render_template('admin/metrics.html', blocks=blocks, show_all=show_all, costs=costs,
+                           kinds=[(k, _FIXED_COST_LABELS[k]()) for k in metrics.FIXED_COST_KINDS],
+                           amount_text=lambda a: format_decimal(a, format='0.00', locale=locale),
+                           errors=errors or {}, form_values=form_values or {}, this_month=now,
+                           admin_action_form=AdminActionForm()), status
+
+
+def _fixed_cost_values():
+    """The month, kind and amount from the form, and the errors."""
+    from decimal import Decimal, InvalidOperation
+    from app import metrics
+    month = (request.form.get('month') or '').strip()
+    kind = (request.form.get('kind') or '').strip()
+    raw = (request.form.get('amount') or '').strip().replace(' ', '')
+    if ',' in raw:
+        raw = raw.replace('.', '').replace(',', '.')
+    errors = {}
+    if not metrics.MONTH_RE.match(month):
+        errors['month'] = True
+    if kind not in metrics.FIXED_COST_KINDS:
+        errors['kind'] = True
+    try:
+        amount = Decimal(raw).quantize(Decimal('0.01'))
+        if not (Decimal('0') <= amount <= Decimal('1000000')):
+            raise InvalidOperation
+    except (InvalidOperation, ValueError):
+        amount, errors['amount'] = None, True
+    return month, kind, amount, errors
+
+
+@admin_bp.route('/admin/cijfers')
+@login_required
+def metrics_page():
+    """Reach, activity, quality and costs per month, with the fixed costs
+    (app/metrics.py)."""
+    if not current_user.is_admin:
+        abort(403)
+    return _metrics_page()
+
+
+@admin_bp.route('/admin/cijfers/export')
+@login_required
+def metrics_export():
+    """Every month and every figure as CSV (a point as the decimal sign)."""
+    from flask import Response
+    from app import metrics
+    if not current_user.is_admin:
+        abort(403)
+    return Response(metrics.csv_text(), mimetype='text/csv',
+                    headers={'Content-Disposition': f'attachment; filename="cijfers-{metrics.current_month()}.csv"'})
+
+
+@admin_bp.route('/admin/cijfers/kosten', methods=['POST'])
+@admin_bp.route('/admin/cijfers/kosten/<int:cost_id>', methods=['POST'])
+@login_required
+def metrics_fixed_cost(cost_id=None):
+    """Add a fixed cost, or save a changed one."""
+    from app import metrics
+    from app.models import FixedCost
+    if not current_user.is_admin:
+        abort(403)
+    if not AdminActionForm().validate_on_submit():
+        abort(400)
+    cost = None
+    if cost_id is not None:
+        cost = FixedCost.query.filter_by(id=cost_id, tenant=metrics.TENANT).first_or_404()
+    month, kind, amount, errors = _fixed_cost_values()
+    if errors:
+        key = str(cost_id) if cost_id else 'new'
+        return _metrics_page(errors={key: errors}, form_values={key: request.form}, status=422)
+    months = {month}
+    if cost is None:
+        db.session.add(FixedCost(tenant=metrics.TENANT, month=month, kind=kind, amount=amount))
+    else:
+        months.add(cost.month)
+        cost.month, cost.kind, cost.amount = month, kind, amount
+    db.session.flush()
+    for changed in months:
+        metrics.refresh_fixed_costs(changed)
+    db.session.commit()
+    mark_saved(f'cost-{cost_id}' if cost_id else 'cost-new')
+    return redirect(url_for('admin.metrics_page', **({'periode': 'alle'} if request.args.get('periode') == 'alle' else {}))
+                    + '#vaste-kosten', code=303)
+
+
+@admin_bp.route('/admin/cijfers/kosten/<int:cost_id>/verwijderen', methods=['POST'])
+@login_required
+def metrics_fixed_cost_delete(cost_id):
+    from app import metrics
+    from app.models import FixedCost
+    if not current_user.is_admin:
+        abort(403)
+    if not AdminActionForm().validate_on_submit():
+        abort(400)
+    cost = FixedCost.query.filter_by(id=cost_id, tenant=metrics.TENANT).first_or_404()
+    month = cost.month
+    db.session.delete(cost)
+    db.session.flush()
+    metrics.refresh_fixed_costs(month)
+    db.session.commit()
+    # TRANSLATORS: figures page, after deleting a line of fixed costs (the line is gone, so a short message).
+    flash(gettext('Fixed cost deleted.'), 'success')
+    return redirect(url_for('admin.metrics_page') + '#vaste-kosten', code=303)
+
+
 # ── Multilingual phase 2: the translation backlog ─────────────────────────
 
 _BACKLOG_KIND_LABELS = {

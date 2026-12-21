@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{#
+  Monthly figures, for the admin (app/metrics.py; routes/admin.py
+  metrics_page). Four blocks (reach, activity, quality, costs), per figure a
+  small line chart per month in the style of the background figures
+  (app/charts.py, charts/_chart.html), under it the last finished month and
+  the difference with the month before; per block a table with the figures
+  for screen readers. Then the fixed costs: add, change, delete.
+#}
+{% block title %}{{ _('Figures') }} · Global Union{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ static_v('css/charts.css') }}">{% endblock %}
+
+{% block content_outer %}{% block content %}
+{% from 'charts/_chart.html' import chart_small, chart_table %}
+{% from '_saved.html' import saved_mark with context %}
+{% macro cost_fields(key, cost=none) -%}
+{%- set values = form_values.get(key) or {} -%}
+{%- set err = errors.get(key) or {} -%}
+<div class="gu-metrics__field">
+  {#- TRANSLATORS: figures page, fixed costs: the month a cost belongs to. #}
+  <label for="month-{{ key }}">{{ _('Month') }}</label>
+  <input type="month" id="month-{{ key }}" name="month" class="gu-input{% if err.month %} gu-input--error{% endif %}"
+         value="{{ values.get('month') or (cost.month if cost else this_month) }}"{% if err.month %} aria-invalid="true" aria-describedby="month-{{ key }}-error"{% endif %}>
+  {%- if err.month %}
+  {#- TRANSLATORS: figures page, fixed costs: the month field is not a month. #}
+  <p class="gu-join__formError" id="month-{{ key }}-error">{{ _('Choose a month.') }}</p>
+  {%- endif %}
+</div>
+<div class="gu-metrics__field">
+  {#- TRANSLATORS: figures page, fixed costs: the kind of cost (hosting, database, email, domains, other). #}
+  <label for="kind-{{ key }}">{{ _('Kind') }}</label>
+  <select id="kind-{{ key }}" name="kind" class="gu-input{% if err.kind %} gu-input--error{% endif %}">
+    {%- set chosen = values.get('kind') or (cost.kind if cost else 'hosting') %}
+    {%- for value, label in kinds %}
+    <option value="{{ value }}"{% if value == chosen %} selected{% endif %}>{{ label }}</option>
+    {%- endfor %}
+  </select>
+</div>
+<div class="gu-metrics__field">
+  {#- TRANSLATORS: figures page, fixed costs: the amount in euro. #}
+  <label for="amount-{{ key }}">{{ _('Amount (EUR)') }}</label>
+  <input type="text" inputmode="decimal" id="amount-{{ key }}" name="amount" class="gu-input gu-metrics__amount{% if err.amount %} gu-input--error{% endif %}"
+         value="{{ values.get('amount') or (amount_text(cost.amount) if cost else '') }}"{% if err.amount %} aria-invalid="true" aria-describedby="amount-{{ key }}-error"{% endif %}>
+  {%- if err.amount %}
+  {#- TRANSLATORS: figures page, fixed costs: the amount is not a number of euros. #}
+  <p class="gu-join__formError" id="amount-{{ key }}-error">{{ _('Enter an amount in euro, such as 12.50.') }}</p>
+  {%- endif %}
+</div>
+{%- endmacro %}
+<div class="gu-admin" lang="{{ lang }}">
+  <div class="gu-admin__inner">
+    <div class="gu-admin__head">
+      <p class="gu-eyebrow"><a href="{{ url_for('admin.admin_dashboard') }}" class="gu-admin-table__threadlink">{{ _('Admin') }}</a></p>
+      <h1 class="gu-admin__title">{{ _('Figures') }}</h1>
+      <div class="gu-metrics__bar">
+        <p class="gu-metrics__period">
+          {#- TRANSLATORS: figures page: show the last 12 months. #}
+          <a href="{{ url_for('admin.metrics_page') }}" class="gu-admin-table__threadlink"{% if not show_all %} aria-current="page"{% endif %}>{{ _('Last 12 months') }}</a>
+          ·
+          {#- TRANSLATORS: figures page: show every month since the start. #}
+          <a href="{{ url_for('admin.metrics_page', periode='alle') }}" class="gu-admin-table__threadlink"{% if show_all %} aria-current="page"{% endif %}>{{ _('Everything') }}</a>
+        </p>
+        {#- TRANSLATORS: figures page: download every month and every figure as a CSV file. #}
+        <a href="{{ url_for('admin.metrics_export') }}" class="gu-btn gu-btn--ghost" download>{{ _('Export') }}</a>
+      </div>
+    </div>
+
+    {% for block in blocks %}
+    <section class="gu-admin__section" aria-labelledby="block-{{ block.key }}" data-metrics-block="{{ block.key }}">
+      <h2 class="gu-eyebrow gu-eyebrow--section" id="block-{{ block.key }}">{{ block.title }}</h2>
+      <div class="gu-metrics__grid">
+        {% for card in block.cards %}
+        <div class="gu-metrics__card" data-metric="{{ card.key }}">
+          <h3 class="gu-metrics__name">{{ card.name }}</h3>
+          {% if card.view.empty %}
+          {#- TRANSLATORS: figures page: a figure without any month yet (T8). #}
+          <p class="gu-quality__meta">{{ _('No figures yet.') }}</p>
+          {% else %}
+          {#- TRANSLATORS: figures page: the label of a chart for screen readers; %(name)s is the figure. #}
+          {{ chart_small(card.view, _('%(name)s per month', name=card.name)) }}
+          {% endif %}
+          {% if card.month %}
+          <p class="gu-metrics__last" data-metric-last>
+            {%- if card.value is none -%}
+            {#- TRANSLATORS: figures page, under a chart: there is no figure for that month; %(month)s is a month and year. #}
+            {{ _('%(month)s: no figure', month=card.month) }}
+            {%- elif card.diff -%}
+            {#- TRANSLATORS: figures page, under a chart: the figure of the last finished month and the difference with the month before, e.g. "november 2026: 1,234 (+56 compared with october 2026)". #}
+            {{ _('%(month)s: %(value)s (%(diff)s compared with %(previous)s)', month=card.month, value=card.value, diff=card.diff, previous=card.previous) }}
+            {%- else -%}
+            {#- TRANSLATORS: figures page, under a chart: the figure of the last finished month; %(month)s is a month and year. #}
+            {{ _('%(month)s: %(value)s', month=card.month, value=card.value) }}
+            {%- endif -%}
+          </p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="gu-sr-only">
+        {#- TRANSLATORS: figures page: the caption of the table with the figures of a block, for screen readers; %(block)s is Reach, Activity, Quality or Costs. The second text is an empty cell of that table. #}
+        {{ chart_table(block.table, _('%(block)s per month', block=block.title), _('Month'), _('No figure')) }}
+      </div>
+    </section>
+    {% endfor %}
+
+    <section class="gu-admin__section" id="vaste-kosten" aria-labelledby="fixed-costs">
+      {#- TRANSLATORS: figures page: the heading above the form for fixed costs (hosting, database, email, domains). #}
+      <h2 class="gu-eyebrow gu-eyebrow--section" id="fixed-costs">{{ _('Fixed costs') }}</h2>
+      <form method="POST" action="{{ url_for('admin.metrics_fixed_cost') }}" class="gu-metrics__cost" novalidate data-cost="new">
+        {% if admin_action_form.meta.csrf %}{{ admin_action_form.csrf_token(id=False) }}{% endif %}
+        {{ cost_fields('new') }}
+        <div class="gu-metrics__actions">
+          {#- TRANSLATORS: figures page: add a line of fixed costs. #}
+          <button type="submit" class="gu-btn gu-btn--primary">{{ _('Add') }}</button>{{ saved_mark('cost-new') }}
+        </div>
+      </form>
+      {% if not costs %}
+      {#- TRANSLATORS: figures page: no fixed costs entered yet (T8). #}
+      <p class="gu-quality__meta">{{ _('No fixed costs yet.') }}</p>
+      {% endif %}
+      {% for cost in costs %}
+      <div class="gu-metrics__row" data-cost="{{ cost.id }}">
+        <form method="POST" action="{{ url_for('admin.metrics_fixed_cost', cost_id=cost.id) }}" class="gu-metrics__cost" novalidate>
+          {% if admin_action_form.meta.csrf %}{{ admin_action_form.csrf_token(id=False) }}{% endif %}
+          {{ cost_fields(cost.id | string, cost) }}
+          <div class="gu-metrics__actions">
+            <button type="submit" class="gu-btn gu-btn--ghost">{{ _('Save') }}</button>{{ saved_mark('cost-' ~ cost.id) }}
+          </div>
+        </form>
+        <form method="POST" action="{{ url_for('admin.metrics_fixed_cost_delete', cost_id=cost.id) }}" class="gu-metrics__delete">
+          {% if admin_action_form.meta.csrf %}{{ admin_action_form.csrf_token(id=False) }}{% endif %}
+          <button type="submit" class="gu-btn gu-btn--ghost gu-btn--danger">{{ _('Delete') }}</button>
+        </form>
+      </div>
+      {% endfor %}
+    </section>
+  </div>
+</div>
+{% if errors %}
+<script nonce="{{ csp_nonce() }}">document.querySelector('.gu-input--error').scrollIntoView({ block: 'center' });</script>
+{% endif %}
+{% endblock %}{% endblock %}

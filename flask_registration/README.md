@@ -158,6 +158,16 @@ flask --app run rechten logboek
 
 Elk commando toont de rechten nu en straks, vraagt om bevestiging (`--yes` slaat dat over) en toont de rechten erna. De laatste beheerder kan de rechten niet verliezen. Elke wijziging, ook via de beheerpagina, staat in de tabel `role_changes` (wie, welk account, oude en nieuwe rol, wanneer, via welke weg); `rechten logboek` toont de laatste 30.
 
+### Maandcijfers
+
+De pagina Cijfers (`/admin/cijfers`, alleen voor beheerders) toont per maand bereik, activiteit, kwaliteit en kosten; alle definities staan in `app/metrics.py`. De periodieke taak legt een maand vast bij de eerste run in de maand erna; de lopende maand wordt steeds opnieuw berekend. Eenmalig na de eerste uitrol, op de server (Render: Shell), de maanden sinds de start met terugwerkende kracht vullen:
+
+```
+flask --app run maandcijfers-vullen
+```
+
+Het commando voegt alleen toe wat ontbreekt en mag opnieuw draaien. Paginaweergaven zijn niet af te leiden en blijven voor die maanden leeg.
+
 ### Merken dat de site plat ligt
 
 `GET /health` geeft 200 (`{"status": "ok"}`) als de app draait en de database antwoordt, anders 503. De workflow `.github/workflows/uptime.yml` roept dat adres elke 15 minuten aan (en met de hand), met een paar nieuwe pogingen; faalt hij, dan wordt de run rood en mailt GitHub de eigenaar. Een ander adres: de repository-variabele `HEALTH_URL`. De workflow draait niet bij een push, zodat Render er nooit op wacht.

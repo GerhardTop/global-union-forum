@@ -172,7 +172,7 @@ def success():
 # The date of the last change in substance to the privacy statement. Update it
 # with every such change (CLAUDE.md, Vertalingen); the page shows it in the
 # reader's language.
-PRIVACY_UPDATED = date(2026, 12, 21)   # artboard 20: a name at sign-up means taking part under it; the age checkbox
+PRIVACY_UPDATED = date(2026, 12, 21)   # artboard 20 (a name at sign-up, the age checkbox); page views counted without personal data
 # Representativeness 1e: the date of the text about the voluntary questions,
 # which only shows with PARTICIPANT_PROFILE on. Then the page shows the later
 # of the two dates; with the switch off nothing changes.

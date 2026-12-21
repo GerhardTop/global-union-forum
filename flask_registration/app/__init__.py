@@ -1031,6 +1031,11 @@ def create_app():
     from app.cli import register_cli
     register_cli(app)
 
+    # Monthly figures (app/metrics.py): page views counted on the server, in
+    # memory, without cookies, IP addresses or users; written once an hour.
+    from app import metrics as _metrics
+    _metrics.init_app(app)
+
     from app.utils import linkify
     app.jinja_env.filters['linkify'] = linkify
 

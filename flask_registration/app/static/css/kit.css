@@ -846,8 +846,8 @@ select[size="0"]:not([multiple]) {
 /* Only the box is narrow; the hint, the strength bar and the error under it use the full width. */
 .gu-join__field--narrow > .gu-input,
 .gu-join__field--narrow > .gu-pw-wrap { max-width: 340px; }
-.gu-join__field > .gu-rules-group { margin-bottom: 12px; }
-.gu-join__field > .gu-join__check ~ .gu-join__check { margin-top: 6px; }
+.gu-join__field > .gu-rules-group { margin-bottom: 14px; }
+.gu-join__field > .gu-join__check ~ .gu-join__check { margin-top: 10px; }
 .gu-join__badge {
   font-size: 12px;
   font-weight: 400;
@@ -3205,6 +3205,21 @@ select[size="0"]:not([multiple]) {
 /* Fase C2: drempels, taal-monitor, statusbadge */
 .gu-admin__links { margin: 8px 0 0; font-size: 0.875rem; }
 .gu-thresholds { max-width: 520px; margin-top: 16px; }
+/* Monthly figures (/admin/cijfers, app/metrics.py): small charts per figure, the fixed costs. */
+.gu-metrics__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.gu-metrics__period { margin: 0; font-size: 0.875rem; }
+.gu-metrics__period [aria-current="page"] { font-weight: 600; }
+.gu-metrics__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.gu-metrics__card { border: 1px solid var(--gu-border); border-radius: var(--gu-radius-md); padding: 16px; background: var(--gu-paper); }
+.gu-metrics__name { font-size: 0.9375rem; font-weight: 600; color: var(--gu-fg-1); margin: 0 0 12px; }
+.gu-metrics__last { font-size: 0.875rem; color: var(--gu-fg-2); margin: 12px 0 0; }
+.gu-metrics__cost { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.gu-metrics__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 12px 0; border-top: 1px solid var(--gu-border); }
+.gu-metrics__cost + .gu-metrics__row, .gu-metrics__cost + .gu-quality__meta { margin-top: 20px; }
+.gu-metrics__field { display: flex; flex-direction: column; gap: 6px; }
+.gu-metrics__field label { font-size: 14px; font-weight: 500; color: var(--gu-fg-1); }
+.gu-metrics__amount { width: 140px; }
+.gu-metrics__actions { display: flex; align-items: center; gap: 12px; }
 .gu-monitor__periods { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
 .gu-monitor__diff { margin-top: 12px; font-size: 0.9375rem; color: var(--gu-fg-2); }
 .gu-status-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 500; border: 1px solid var(--gu-border); color: var(--gu-fg-2); background: var(--gu-paper); }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 14:06+0100\n"
+"POT-Creation-Date: 2026-12-21 18:00+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1189,16 +1189,16 @@ msgstr "Sénior: más de este número de contribuciones de calidad"
 msgid "Reader"
 msgstr "Lector"
 
-#: app/status.py:49 app/templates/admin/dashboard.html:77
+#: app/status.py:49 app/templates/admin/dashboard.html:79
 msgid "Contributor"
 msgstr "Participante"
 
-#: app/status.py:50 app/templates/admin/dashboard.html:77
+#: app/status.py:50 app/templates/admin/dashboard.html:79
 msgid "Voter"
 msgstr "Votante"
 
 #: app/status.py:51 app/templates/_header.html:81
-#: app/templates/admin/dashboard.html:77
+#: app/templates/admin/dashboard.html:79
 #: app/templates/moderator/dashboard.html:4
 #: app/templates/moderator/dashboard.html:53
 #: app/templates/moderator/events.html:3 app/templates/moderator/events.html:16
@@ -1368,15 +1368,65 @@ msgstr "Cifras de contexto"
 msgid "Area"
 msgstr "Ámbito"
 
-#. heading of the list of issues on the event page (the number follows).
-#: app/routes/admin.py:828 app/templates/events/form.html:106
-#: app/templates/events/manage.html:298 app/templates/events/page.html:94
-#: app/templates/issues/index.html:22 app/templates/moderator/events.html:32
-msgid "Issues"
-msgstr "Cuestiones"
+#. TRANSLATORS: figures page (admin), the heading of a block: visitors, new
+#. accounts, active participants.
+#: app/routes/admin.py:829
+msgid "Reach"
+msgstr "Alcance"
 
-#: app/routes/admin.py:829 app/templates/issues/proposal.html:58
-#: app/templates/issues/proposal.html:317
+#. TRANSLATORS: figures page, the heading of a block: issues, contributions,
+#. facts, proposals, votes and more.
+#: app/routes/admin.py:831 app/templates/landing.html:27
+msgid "Activity"
+msgstr "Actividad"
+
+#. TRANSLATORS: figures page, the heading of a block: quality marks, reports
+#. and enforcement.
+#: app/routes/admin.py:833
+msgid "Quality"
+msgstr "Calidad"
+
+#. TRANSLATORS: figures page, the heading of a block: AI costs and fixed costs.
+#: app/routes/admin.py:835
+msgid "Costs"
+msgstr "Costes"
+
+#. TRANSLATORS: figures page: page views per month, counted on the server.
+#: app/routes/admin.py:840
+msgid "Page views"
+msgstr "Páginas vistas"
+
+#. TRANSLATORS: figures page: accounts created in the month.
+#: app/routes/admin.py:842
+msgid "New accounts"
+msgstr "Cuentas nuevas"
+
+#. TRANSLATORS: figures page: accounts that contributed, voted or supported
+#. something in the month.
+#: app/routes/admin.py:844
+msgid "Active participants"
+msgstr "Participantes activos"
+
+#. TRANSLATORS: figures page: issues started in the month.
+#: app/routes/admin.py:846
+msgid "New issues"
+msgstr "Cuestiones nuevas"
+
+#. TRANSLATORS: figures page: contributions to conversations in the month
+#. (facts not included).
+#: app/routes/admin.py:848 app/templates/moderator/gebruiker.html:67
+msgid "Contributions"
+msgstr "Contribuciones"
+
+#. TRANSLATORS: figures page: facts added in the month.
+#: app/routes/admin.py:850 app/routes/admin.py:1069
+#: app/templates/forum/_facts.html:19 app/templates/moderator/gebruiker.html:68
+msgid "Facts"
+msgstr "Hechos"
+
+#. TRANSLATORS: figures page: proposals made in the month.
+#: app/routes/admin.py:852 app/routes/admin.py:1066
+#: app/templates/issues/proposal.html:58 app/templates/issues/proposal.html:317
 #: app/templates/issues/proposal.html:319 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
 #: app/templates/issues/show.html:164 app/templates/issues/show.html:206
@@ -1384,40 +1434,117 @@ msgstr "Cuestiones"
 msgid "Proposals"
 msgstr "Propuestas"
 
-#: app/routes/admin.py:830
-msgid "Versions of a proposal"
-msgstr "Versiones de una propuesta"
+#. TRANSLATORS: figures page: votes cast in the month.
+#: app/routes/admin.py:854
+msgid "Votes"
+msgstr "Votos"
 
-#: app/routes/admin.py:831
-msgid "Follow-up updates"
-msgstr "Actualizaciones de seguimiento"
-
-#: app/routes/admin.py:832 app/templates/forum/_facts.html:19
-#: app/templates/moderator/gebruiker.html:68
-msgid "Facts"
-msgstr "Hechos"
-
+#. TRANSLATORS: figures page: events created in the month.
 #. TRANSLATORS: a row on the translation backlog page: the names and
 #. explanations of events.
 #. the title of the page Events (/events): the event code and your events.
 #. heading in the moderator overview: the link to all events.
-#: app/routes/admin.py:834 app/templates/_header.html:19
-#: app/templates/_header.html:79 app/templates/events/form.html:33
-#: app/templates/events/index.html:3 app/templates/events/index.html:23
-#: app/templates/events/notice.html:20 app/templates/events/stop.html:14
-#: app/templates/moderator/dashboard.html:405
+#: app/routes/admin.py:856 app/routes/admin.py:1071
+#: app/templates/_header.html:19 app/templates/_header.html:79
+#: app/templates/events/form.html:33 app/templates/events/index.html:3
+#: app/templates/events/index.html:23 app/templates/events/notice.html:20
+#: app/templates/events/stop.html:14 app/templates/moderator/dashboard.html:405
 msgid "Events"
 msgstr "Eventos"
 
-#: app/routes/admin.py:871 app/templates/admin/translations.html:61
+#. TRANSLATORS: figures page: follow-up updates of issues (media, politics) in
+#. the month.
+#: app/routes/admin.py:858 app/routes/admin.py:1068
+msgid "Follow-up updates"
+msgstr "Actualizaciones de seguimiento"
+
+#. TRANSLATORS: figures page: voters who answered the questions about who takes
+#. part (only the number).
+#: app/routes/admin.py:860
+msgid "Answered the questions about who takes part"
+msgstr "Respondieron a las preguntas sobre quién participa"
+
+#. TRANSLATORS: figures page: the percentage of the contributions of the month
+#. with a quality mark.
+#: app/routes/admin.py:862
+msgid "Share of contributions with a quality mark"
+msgstr "Proporción de contribuciones con sello de calidad"
+
+#. TRANSLATORS: figures page: reports by people in the month.
+#: app/routes/admin.py:864 app/templates/events/manage.html:155
+#: app/templates/moderator/dashboard.html:58
+#: app/templates/moderator/dashboard.html:75
+msgid "Reports"
+msgstr "Reportes"
+
+#. TRANSLATORS: figures page: contributions moved or hidden, issues and
+#. proposals hidden or deleted, warnings and suspensions.
+#: app/routes/admin.py:866
+msgid "Enforcement"
+msgstr "Medidas aplicadas"
+
+#. TRANSLATORS: figures page: the estimated price of the AI, in US dollars.
+#: app/routes/admin.py:868
+msgid "AI costs (USD)"
+msgstr "Costes de IA (USD)"
+
+#. TRANSLATORS: figures page: the fixed costs entered below, in euro.
+#: app/routes/admin.py:870
+msgid "Fixed costs (EUR)"
+msgstr "Costes fijos (EUR)"
+
+#. TRANSLATORS: figures page, a kind of fixed cost.
+#: app/routes/admin.py:875
+msgid "Hosting"
+msgstr "Alojamiento"
+
+#. TRANSLATORS: figures page, a kind of fixed cost.
+#: app/routes/admin.py:877
+msgid "Database"
+msgstr "Base de datos"
+
+#. TRANSLATORS: figures page, a kind of fixed cost.
+#: app/routes/admin.py:879 app/templates/admin/dashboard.html:70
+#: app/templates/notificaties.html:29 app/templates/notificaties.html:46
+msgid "Email"
+msgstr "Correo electrónico"
+
+#. TRANSLATORS: figures page, a kind of fixed cost.
+#: app/routes/admin.py:881
+msgid "Domains"
+msgstr "Dominios"
+
+#. TRANSLATORS: figures page, a kind of fixed cost.
+#: app/routes/admin.py:883
+msgid "Other"
+msgstr "Otros"
+
+#. TRANSLATORS: figures page, after deleting a line of fixed costs (the line is
+#. gone, so a short message).
+#: app/routes/admin.py:1058
+msgid "Fixed cost deleted."
+msgstr "Coste fijo eliminado."
+
+#. heading of the list of issues on the event page (the number follows).
+#: app/routes/admin.py:1065 app/templates/events/form.html:106
+#: app/templates/events/manage.html:298 app/templates/events/page.html:94
+#: app/templates/issues/index.html:22 app/templates/moderator/events.html:32
+msgid "Issues"
+msgstr "Cuestiones"
+
+#: app/routes/admin.py:1067
+msgid "Versions of a proposal"
+msgstr "Versiones de una propuesta"
+
+#: app/routes/admin.py:1108 app/templates/admin/translations.html:61
 msgid "There is no AI key here, so nothing can be translated."
 msgstr "Aquí no hay clave de IA, así que no se puede traducir nada."
 
-#: app/routes/admin.py:873
+#: app/routes/admin.py:1110
 msgid "Started: the backlog is being translated in the background."
 msgstr "Iniciado: el retraso se está traduciendo en segundo plano."
 
-#: app/routes/admin.py:875
+#: app/routes/admin.py:1112
 msgid "A run is already busy."
 msgstr "Ya hay una ejecución en curso."
 
@@ -1978,7 +2105,8 @@ msgid "Profile"
 msgstr "Perfil"
 
 #: app/templates/_header.html:84 app/templates/admin/ai_usage.html:13
-#: app/templates/admin/dashboard.html:79 app/templates/admin/dashboard.html:124
+#: app/templates/admin/dashboard.html:81 app/templates/admin/dashboard.html:126
+#: app/templates/admin/metrics.html:54
 #: app/templates/admin/proposal_limits.html:11
 #: app/templates/admin/thresholds.html:10
 #: app/templates/admin/translations.html:16
@@ -2107,13 +2235,13 @@ msgstr "Nada de lenguaje grosero."
 
 #: app/templates/_rules_list.html:34
 msgid "Respond to the question of the conversation. Have a different topic? Then start a new conversation."
-msgstr "Responde a la pregunta de la conversación. ¿Tienes otro tema? Entonces inicia una nueva conversación."
+msgstr "Responde a la pregunta de la conversación. ¿Otro tema? Entonces inicia una nueva conversación."
 
 #. conduct rule 2, added after the sentences above (step 1q): what a new issue
 #. must be about.
 #: app/templates/_rules_list.html:36
 msgid "An issue is a political or societal question."
-msgstr "Una cuestión trata sobre una pregunta política o social."
+msgstr "Una cuestión es una pregunta política o social."
 
 #: app/templates/_rules_list.html:42
 msgid "One account per person"
@@ -2554,7 +2682,7 @@ msgid "Send invitation"
 msgstr "Enviar invitación"
 
 #. label of the name in the event form (T1: one or two words).
-#: app/templates/admin/dashboard.html:67 app/templates/events/form.html:55
+#: app/templates/admin/dashboard.html:69 app/templates/events/form.html:55
 #: app/templates/index.html:337 app/templates/moderator/events.html:25
 msgid "Name"
 msgstr "Nombre"
@@ -2608,19 +2736,19 @@ msgstr "Absurdamente ambicioso, pensará mucha gente. Yo creo que podemos desarr
 msgid "Choose your username"
 msgstr "Elige tu nombre de usuario"
 
-#: app/templates/kies_gebruikersnaam.html:13
+#: app/templates/kies_gebruikersnaam.html:8
 msgid "ALMOST THERE"
 msgstr "CASI LISTO"
 
-#: app/templates/kies_gebruikersnaam.html:15
+#: app/templates/kies_gebruikersnaam.html:10
 msgid "Choose your username."
 msgstr "Elige tu nombre de usuario."
 
-#: app/templates/kies_gebruikersnaam.html:18
+#: app/templates/kies_gebruikersnaam.html:13
 msgid "This is how other participants will see you in the conversation."
 msgstr "Así te verán los demás participantes en la conversación."
 
-#: app/templates/kies_gebruikersnaam.html:33
+#: app/templates/kies_gebruikersnaam.html:28
 msgid "Save and continue"
 msgstr "Guardar y continuar"
 
@@ -2695,10 +2823,6 @@ msgstr "Afiliación"
 #: app/templates/landing.html:35
 msgid "This is a placeholder for future content."
 msgstr "Este es un espacio reservado para contenido futuro."
-
-#: app/templates/landing.html:27
-msgid "Activity"
-msgstr "Actividad"
 
 #. profile, the eyebrow of the section with language, automatic translation and
 #. the summary by email.
@@ -3483,11 +3607,6 @@ msgstr "Sobre qué"
 msgid "In the app"
 msgstr "En la aplicación"
 
-#: app/templates/admin/dashboard.html:68 app/templates/notificaties.html:29
-#: app/templates/notificaties.html:46
-msgid "Email"
-msgstr "Correo electrónico"
-
 #: app/templates/notificaties.html:37
 msgid "Your participation"
 msgstr "Tu participación"
@@ -3528,6 +3647,7 @@ msgid "Weekly"
 msgstr "Semanal"
 
 #. the button under the form "New event" (Save in the settings).
+#: app/templates/admin/metrics.html:128
 #: app/templates/admin/proposal_limits.html:29
 #: app/templates/admin/proposal_limits.html:44
 #: app/templates/admin/thresholds.html:32 app/templates/events/form.html:257
@@ -3710,57 +3830,63 @@ msgstr "Cookies"
 msgid "We use only functional cookies, for example to keep you signed in and to remember your language choice. We do not use cookies to track you or for advertising."
 msgstr "Solo usamos cookies funcionales, por ejemplo para mantener tu sesión iniciada y recordar el idioma que elegiste. No usamos cookies para rastrearte ni para publicidad."
 
+#. privacy, alinea 14b (21 December 2026, monthly figures): page views are
+#. counted on the server, a number per month, nothing about the reader
+#: app/templates/privacy.html:81
+msgid "We count how often our pages are viewed: only a number per month, counted on our server. We do not use a cookie for this and do not store your IP address, your browser or who you are. Search engines and other bots are not counted."
+msgstr "Contamos cuántas veces se ven nuestras páginas: solo una cifra por mes, contada en nuestro servidor. Para ello no usamos ninguna cookie y no guardamos tu dirección IP, tu navegador ni quién eres. Los buscadores y otros bots no se cuentan."
+
 #. privacy, cookie list; "session" is the cookie's name and stays untranslated
-#: app/templates/privacy.html:82
+#: app/templates/privacy.html:83
 msgid "keeps you signed in and remembers your choices during your visit. Functional, no consent needed."
 msgstr "mantiene tu sesión iniciada y recuerda tus elecciones durante tu visita. Funcional, no requiere consentimiento."
 
 #. privacy, cookie list; "lang" is the cookie's name and stays untranslated
-#: app/templates/privacy.html:83
+#: app/templates/privacy.html:84
 msgid "remembers your language choice for one year, also when you are not signed in. Functional, no consent needed."
 msgstr "recuerda el idioma que elegiste durante un año, también si no has iniciado sesión. Funcional, no requiere consentimiento."
 
 #. privacy, cookie list (events step 1j); "guf_events" is the cookie's name and
 #. stays untranslated; "Your events" is the block on the page Events
-#: app/templates/privacy.html:85
+#: app/templates/privacy.html:86
 msgid "remembers for 90 days which events you opened via their link or event code in this browser, so they stay under Your events and you can open their issues. Nothing of this is stored on our server. Functional, no consent needed."
 msgstr "recuerda durante 90 días qué eventos abriste en este navegador mediante su enlace o código de evento, para que sigan en Tus eventos y puedas abrir sus cuestiones. Nada de esto se guarda en nuestro servidor. Funcional, no requiere consentimiento."
 
 #. privacy, cookie list (sessions, 17 December 2026): not a cookie but text
 #. kept in the reader's own browser (localStorage) while typing; "sign out" as
 #. on the menu item Log out
-#: app/templates/privacy.html:87
+#: app/templates/privacy.html:88
 msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
 msgstr "Borradores: lo que escribes en una contribución, reacción, cuestión, propuesta o hecho se guarda durante un tiempo en tu propio navegador, no en nuestro servidor, para que no se pierda si la página se vuelve a cargar o vuelves a iniciar sesión. Se borra cuando lo publicas, lo cancelas o cierras sesión."
 
 #. privacy, kop 15
-#: app/templates/privacy.html:92
+#: app/templates/privacy.html:93
 msgid "Security"
 msgstr "Seguridad"
 
 #. privacy, alinea 16
-#: app/templates/privacy.html:93
+#: app/templates/privacy.html:94
 msgid "We store passwords encrypted, use a secure connection (https) and limit the number of attempts to prevent abuse."
 msgstr "Guardamos las contraseñas cifradas, usamos una conexión segura (https) y limitamos el número de intentos para evitar abusos."
 
 #. privacy, kop 17
-#: app/templates/privacy.html:97
+#: app/templates/privacy.html:98
 msgid "Your rights"
 msgstr "Tus derechos"
 
 #. privacy, alinea 18
-#: app/templates/privacy.html:98
+#: app/templates/privacy.html:99
 #, python-format
 msgid "You may access, correct or delete your data, object to its use, and withdraw your consent. Email %(mail)s for this. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
 msgstr "Puedes consultar, corregir o eliminar tus datos, oponerte a su uso y retirar tu consentimiento. Para ello, escribe a %(mail)s. Si no estás de acuerdo con cómo tratamos tus datos, puedes presentar una reclamación ante la autoridad neerlandesa de protección de datos (Autoriteit Persoonsgegevens)."
 
 #. privacy, kop 19
-#: app/templates/privacy.html:102
+#: app/templates/privacy.html:103
 msgid "Changes"
 msgstr "Cambios"
 
 #. privacy, alinea 20
-#: app/templates/privacy.html:103
+#: app/templates/privacy.html:104
 msgid "We may update this statement. The date at the top shows when we last did so."
 msgstr "Podemos actualizar esta declaración. La fecha de arriba indica cuándo lo hicimos por última vez."
 
@@ -3851,7 +3977,7 @@ msgstr "Apellidos"
 msgid "Enter your last name."
 msgstr "Introduce tus apellidos."
 
-#: app/templates/admin/dashboard.html:89 app/templates/profile.html:85
+#: app/templates/admin/dashboard.html:91 app/templates/profile.html:85
 msgid "LinkedIn profile"
 msgstr "Perfil de LinkedIn"
 
@@ -3973,7 +4099,7 @@ msgstr "Fuerte"
 msgid "Danger zone"
 msgstr "Zona de peligro"
 
-#: app/templates/admin/dashboard.html:174
+#: app/templates/admin/dashboard.html:176
 #: app/templates/moderator/gebruiker.html:220
 #: app/templates/moderator/gebruiker.html:227
 #: app/templates/moderator/gebruiker_verwijderen.html:2
@@ -3991,8 +4117,8 @@ msgstr "Esto elimina tu cuenta y tus datos personales. Tus contribuciones se man
 msgid "Delete my account"
 msgstr "Eliminar mi cuenta"
 
-#: app/templates/admin/dashboard.html:173
-#: app/templates/admin/dashboard.html:182 app/templates/events/delete.html:80
+#: app/templates/admin/dashboard.html:175
+#: app/templates/admin/dashboard.html:184 app/templates/events/delete.html:80
 #: app/templates/events/form.html:254 app/templates/events/index.html:77
 #: app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:52 app/templates/events/stop.html:19
@@ -4299,94 +4425,101 @@ msgstr "Permisos"
 msgid "Translations"
 msgstr "Traducciones"
 
-#: app/templates/admin/dashboard.html:24
+#. link on the admin dashboard to the page with the figures per month (reach,
+#. activity, quality, costs).
+#: app/templates/admin/dashboard.html:20 app/templates/admin/metrics.html:10
+#: app/templates/admin/metrics.html:55
+msgid "Figures"
+msgstr "Cifras"
+
+#: app/templates/admin/dashboard.html:26
 msgid "Users"
 msgstr "Usuarios"
 
-#: app/templates/admin/dashboard.html:28
+#: app/templates/admin/dashboard.html:30
 msgid "Total users"
 msgstr "Total de usuarios"
 
-#: app/templates/admin/dashboard.html:32
+#: app/templates/admin/dashboard.html:34
 msgid "New this week"
 msgstr "Nuevos esta semana"
 
-#: app/templates/admin/dashboard.html:39 app/templates/forum/index.html:10
+#: app/templates/admin/dashboard.html:41 app/templates/forum/index.html:10
 msgid "Forum"
 msgstr "Foro"
 
-#: app/templates/admin/dashboard.html:43
+#: app/templates/admin/dashboard.html:45
 msgid "Active conversations"
 msgstr "Conversaciones activas"
 
-#: app/templates/admin/dashboard.html:47 app/templates/forum/closed.html:2
+#: app/templates/admin/dashboard.html:49 app/templates/forum/closed.html:2
 #: app/templates/forum/closed.html:12 app/templates/forum/index.html:29
 #: app/templates/moderator/dashboard.html:491
 msgid "Closed conversations"
 msgstr "Conversaciones cerradas"
 
-#: app/templates/admin/dashboard.html:51
+#: app/templates/admin/dashboard.html:53
 msgid "Total posts"
 msgstr "Total de mensajes"
 
-#: app/templates/admin/dashboard.html:55
+#: app/templates/admin/dashboard.html:57
 msgid "Demo posts"
 msgstr "Mensajes de demostración"
 
-#: app/templates/admin/dashboard.html:62
+#: app/templates/admin/dashboard.html:64
 msgid "User list"
 msgstr "Lista de usuarios"
 
-#: app/templates/admin/dashboard.html:69
+#: app/templates/admin/dashboard.html:71
 msgid "Role"
 msgstr "Rol"
 
-#: app/templates/admin/dashboard.html:70
+#: app/templates/admin/dashboard.html:72
 msgid "Signed up"
 msgstr "Registro"
 
-#: app/templates/admin/dashboard.html:71 app/templates/moderator/events.html:34
+#: app/templates/admin/dashboard.html:73 app/templates/moderator/events.html:34
 msgid "Actions"
 msgstr "Acciones"
 
-#: app/templates/admin/dashboard.html:77 app/templates/events/delete.html:35
+#: app/templates/admin/dashboard.html:79 app/templates/events/delete.html:35
 msgid "Senior moderator"
 msgstr "Moderador sénior"
 
-#: app/templates/admin/dashboard.html:79
+#: app/templates/admin/dashboard.html:81
 msgid "No conduct rules acceptance yet"
 msgstr "Aún no ha aceptado las normas de conducta"
 
-#: app/templates/admin/dashboard.html:109
+#: app/templates/admin/dashboard.html:111
 msgid "Change role"
 msgstr "Cambiar rol"
 
-#: app/templates/admin/dashboard.html:130
+#: app/templates/admin/dashboard.html:132
 msgid "Conduct rules not accepted yet"
 msgstr "Normas de conducta aún no aceptadas"
 
 #. accessible name of the delete button of an account on /admin; %(name)s is
 #. the member. fr: %(name)s brings its own "de" or "d'" (fr_of), so leave "de"
 #. out before it.
-#: app/templates/admin/dashboard.html:145
+#: app/templates/admin/dashboard.html:147
 #, python-format
 msgid "Delete the account of %(name)s"
 msgstr "Eliminar la cuenta de %(name)s"
 
-#: app/templates/admin/dashboard.html:146
-#: app/templates/admin/dashboard.html:183
+#: app/templates/admin/dashboard.html:148
+#: app/templates/admin/dashboard.html:185
 msgid "Delete this account"
 msgstr "Eliminar esta cuenta"
 
 #. confirmation before an account is deleted; %(name)s is the member. fr:
 #. %(name)s brings its own "de" or "d'" (added in the page), so leave "de" out
 #. before it.
-#: app/templates/admin/dashboard.html:177
+#: app/templates/admin/dashboard.html:179
 #, python-format
 msgid "Are you sure you want to delete the account of %(name)s? This cannot be undone."
 msgstr "¿Seguro que quieres eliminar la cuenta de %(name)s? Esto no se puede deshacer."
 
-#: app/templates/admin/dashboard.html:178
+#: app/templates/admin/dashboard.html:180
 msgid "Are you sure you want to delete this account? This cannot be undone."
 msgstr "¿Seguro que quieres eliminar esta cuenta? Esto no se puede deshacer."
 
@@ -4473,6 +4606,120 @@ msgstr "rechazado"
 #: app/templates/admin/language_monitor.html:91
 msgid "No judgements yet."
 msgstr "Aún no hay juicios."
+
+#. figures page, fixed costs: the month a cost belongs to.
+#: app/templates/admin/metrics.html:22 app/templates/admin/metrics.html:102
+msgid "Month"
+msgstr "Mes"
+
+#. figures page, fixed costs: the month field is not a month.
+#: app/templates/admin/metrics.html:27
+msgid "Choose a month."
+msgstr "Elige un mes."
+
+#. figures page, fixed costs: the kind of cost (hosting, database, email,
+#. domains, other).
+#: app/templates/admin/metrics.html:32 app/templates/forum/_fact_fields.html:38
+msgid "Kind"
+msgstr "Tipo"
+
+#. figures page, fixed costs: the amount in euro.
+#: app/templates/admin/metrics.html:42
+msgid "Amount (EUR)"
+msgstr "Importe (EUR)"
+
+#. figures page, fixed costs: the amount is not a number of euros.
+#: app/templates/admin/metrics.html:47
+msgid "Enter an amount in euro, such as 12.50."
+msgstr "Introduce un importe en euros, por ejemplo 12,50."
+
+#. figures page: show the last 12 months.
+#: app/templates/admin/metrics.html:59
+msgid "Last 12 months"
+msgstr "Últimos 12 meses"
+
+#. figures page: show every month since the start.
+#: app/templates/admin/metrics.html:62
+msgid "Everything"
+msgstr "Todo"
+
+#. figures page: download every month and every figure as a CSV file.
+#: app/templates/admin/metrics.html:65
+msgid "Export"
+msgstr "Exportar"
+
+#. figures page: a figure without any month yet (T8).
+#: app/templates/admin/metrics.html:78
+msgid "No figures yet."
+msgstr "Aún no hay cifras."
+
+#. figures page: the label of a chart for screen readers; %(name)s is the
+#. figure.
+#: app/templates/admin/metrics.html:81
+#, python-format
+msgid "%(name)s per month"
+msgstr "%(name)s por mes"
+
+#. figures page, under a chart: there is no figure for that month; %(month)s is
+#. a month and year.
+#: app/templates/admin/metrics.html:87
+#, python-format
+msgid "%(month)s: no figure"
+msgstr "%(month)s: sin cifra"
+
+#. figures page, under a chart: the figure of the last finished month and the
+#. difference with the month before, e.g. "november 2026: 1,234 (+56 compared
+#. with october 2026)".
+#: app/templates/admin/metrics.html:90
+#, python-format
+msgid "%(month)s: %(value)s (%(diff)s compared with %(previous)s)"
+msgstr "%(month)s: %(value)s (%(diff)s respecto a %(previous)s)"
+
+#. figures page, under a chart: the figure of the last finished month;
+#. %(month)s is a month and year.
+#: app/templates/admin/metrics.html:93
+#, python-format
+msgid "%(month)s: %(value)s"
+msgstr "%(month)s: %(value)s"
+
+#. figures page: the caption of the table with the figures of a block, for
+#. screen readers; %(block)s is Reach, Activity, Quality or Costs. The second
+#. text is an empty cell of that table.
+#: app/templates/admin/metrics.html:102
+#, python-format
+msgid "%(block)s per month"
+msgstr "%(block)s por mes"
+
+#: app/templates/admin/metrics.html:102
+msgid "No figure"
+msgstr "Sin cifra"
+
+#. figures page: the heading above the form for fixed costs (hosting, database,
+#. email, domains).
+#: app/templates/admin/metrics.html:109
+msgid "Fixed costs"
+msgstr "Costes fijos"
+
+#. figures page: add a line of fixed costs.
+#: app/templates/admin/metrics.html:115 app/templates/issues/_facts_big.html:40
+msgid "Add"
+msgstr "Añadir"
+
+#. figures page: no fixed costs entered yet (T8).
+#: app/templates/admin/metrics.html:120
+msgid "No fixed costs yet."
+msgstr "Aún no hay costes fijos."
+
+#: app/templates/admin/metrics.html:133 app/templates/events/delete.html:2
+#: app/templates/events/manage.html:192 app/templates/forum/_facts.html:68
+#: app/templates/forum/_post.html:165 app/templates/issues/_fact_card.html:72
+#: app/templates/issues/_fact_card.html:126
+#: app/templates/issues/_lifecycle.html:62 app/templates/issues/chart.html:123
+#: app/templates/issues/verwijderen.html:2
+#: app/templates/moderator/beheer.html:140
+#: app/templates/moderator/events.html:48
+msgid "Delete"
+msgstr "Eliminar"
 
 #: app/templates/admin/proposal_limits.html:16
 msgid "A public proposal has a fixed schedule. The starter chooses a duration per phase, up to these maximums. New maximums apply to new proposals; existing schedules stay as they are."
@@ -4649,17 +4896,6 @@ msgstr "Hora de %(city)s"
 #, python-format
 msgid "Time zone: %(city)s"
 msgstr "Zona horaria: %(city)s"
-
-#: app/templates/events/delete.html:2 app/templates/events/manage.html:192
-#: app/templates/forum/_facts.html:68 app/templates/forum/_post.html:165
-#: app/templates/issues/_fact_card.html:72
-#: app/templates/issues/_fact_card.html:126
-#: app/templates/issues/_lifecycle.html:62 app/templates/issues/chart.html:123
-#: app/templates/issues/verwijderen.html:2
-#: app/templates/moderator/beheer.html:140
-#: app/templates/moderator/events.html:48
-msgid "Delete"
-msgstr "Eliminar"
 
 #. label on the confirmation to delete an event: who deletes it ("Organiser",
 #. "Administrator" or "Senior moderator").
@@ -5166,12 +5402,6 @@ msgstr "Todas las cuestiones a %(phase)s"
 #, python-format
 msgid "Reports (%(num)d)"
 msgstr "Reportes (%(num)d)"
-
-#: app/templates/events/manage.html:155
-#: app/templates/moderator/dashboard.html:58
-#: app/templates/moderator/dashboard.html:75
-msgid "Reports"
-msgstr "Reportes"
 
 #: app/templates/events/manage.html:164
 #: app/templates/moderator/dashboard.html:32
@@ -5708,10 +5938,6 @@ msgstr "Dirección respecto a la afirmación"
 #: app/templates/forum/_fact_fields.html:31
 msgid "Choose a direction."
 msgstr "Elige una dirección."
-
-#: app/templates/forum/_fact_fields.html:38
-msgid "Kind"
-msgstr "Tipo"
 
 #: app/templates/forum/_fact_fields.html:39
 #: app/templates/forum/achtergrond.html:30
@@ -6873,10 +7099,6 @@ msgstr "Elige entre los hechos de esta cuestión"
 #: app/templates/issues/_facts_big.html:30
 msgid "Add to facts and background"
 msgstr "Añadir a hechos y contexto"
-
-#: app/templates/issues/_facts_big.html:40
-msgid "Add"
-msgstr "Añadir"
 
 #. a status filter in Have your say: the issues in the voting phase.
 #: app/templates/issues/_facts_big.html:47
@@ -8588,10 +8810,6 @@ msgid_plural "%(num)d suspensions"
 msgstr[0] "%(num)d suspensión"
 msgstr[1] "%(num)d suspensiones"
 
-#: app/templates/moderator/gebruiker.html:67
-msgid "Contributions"
-msgstr "Contribuciones"
-
 #: app/templates/moderator/gebruiker.html:69
 msgid "Quality marks"
 msgstr "Sellos de calidad"
@@ -9061,4 +9279,7 @@ msgstr "¿Cuál es tu género?"
 #: app/templates/participants/_questions.html:34
 msgid "What is the highest level of education you have completed or are following now?"
 msgstr "¿Cuál es el nivel de estudios más alto que has terminado o estás cursando?"
+
+#~ msgid "Contributions with a quality mark (%)"
+#~ msgstr "Contribuciones con sello de calidad (%)"
 

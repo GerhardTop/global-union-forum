@@ -406,8 +406,8 @@ class TestRulesInTwoGroups:
 
     @pytest.mark.parametrize('lang,texts', [
         ('nl', ('Ik ben 16 jaar of ouder',
-                'Wachtwoord: 8 tot 72 tekens, met minstens een hoofdletter, een cijfer en een speciaal teken.',
-                'Ik ga akkoord met de gedragsregels')),
+                'Wachtwoord: 8 tot 72 tekens, met minstens één hoofdletter, één cijfer en één speciaal teken.',
+                'Ik accepteer de gedragsregels')),
         ('en', ('I am 16 or older',
                 'Password: 8 to 72 characters, with at least one capital letter, one number and one special character.',
                 'I accept the conduct rules')),
@@ -427,7 +427,7 @@ class TestRulesInTwoGroups:
         client = _client(app)
         _req(client, 'POST', '/aanmelden', data=data)
         html = _req(client, 'GET', '/aanmelden').get_data(as_text=True)
-        assert 'Ga akkoord met de gedragsregels om verder te gaan.' in html
+        assert 'Accepteer de gedragsregels om verder te gaan.' in html
 
     def test_accept_button_and_accepted_note_on_rules_page(self, app, world, db):
         name = f'f_{uuid.uuid4().hex[:8]}'
@@ -438,7 +438,7 @@ class TestRulesInTwoGroups:
         try:
             html = _req(_client(app, fresh), 'GET', '/spelregels').get_data(as_text=True)
             assert 'Om mee te doen aan het gesprek ga je eerst akkoord met de gedragsregels.' in html
-            assert 'Ik ga akkoord met de gedragsregels' in html
+            assert 'Ik accepteer de gedragsregels' in html
             accepted = _req(_client(app, world['user']()), 'GET', '/spelregels').get_data(as_text=True)
             assert 'Je hebt de gedragsregels geaccepteerd op' in accepted
             anon = _req(_client(app, lang='en'), 'GET', '/spelregels').get_data(as_text=True)
@@ -451,7 +451,7 @@ class TestRulesInTwoGroups:
 # ── Wachtwoordhint en forummelding gelijkgetrokken ───────────────────────
 
 PW_HINT = {
-    'nl': 'Wachtwoord: 8 tot 72 tekens, met minstens een hoofdletter, een cijfer en een speciaal teken.',
+    'nl': 'Wachtwoord: 8 tot 72 tekens, met minstens één hoofdletter, één cijfer en één speciaal teken.',
     'en': 'Password: 8 to 72 characters, with at least one capital letter, one number and one special character.',
 }
 OLD_PW_HINT = ('Password must be between', 'Wachtwoord moet tussen')
