@@ -16,6 +16,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from app import tenants
+
 from app import background_figures as bf, quality
 from app.models import ChartSelectionRun, EurostatCatalog, OwidRejectedSlug, Post
 from app.sources import eurostat, owid
@@ -74,14 +76,14 @@ class Client:
         self.calls.append(kw)
         if kw['model'] == quality.JUDGE_MODEL:
             text = json.dumps({'terms': self.terms})
-        elif kw['system'] == bf._DIMENSION_SYSTEM:
+        elif kw['system'] == tenants.named(bf._DIMENSION_SYSTEM):
             text = json.dumps(self.dimensions)
         else:
             text = json.dumps(self.selections.pop(0))
         return SimpleNamespace(content=[SimpleNamespace(text=text)])
 
     def prompt(self, system):
-        return [c['messages'][0]['content'] for c in self.calls if c['system'] == system]
+        return [c['messages'][0]['content'] for c in self.calls if c['system'] == tenants.named(system)]
 
 
 @pytest.fixture

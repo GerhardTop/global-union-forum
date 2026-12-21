@@ -240,7 +240,9 @@ def _send_verify_email(user, lang, secret_key=None, next_path=None):
     from app import i18n
     # In the language of the request (lang), Dutch when unknown.
     with i18n.force(lang):
-        subject = gettext('Global Union Forum: confirm your email')
+        site = tenants.setting('SITE_NAME')
+        # TRANSLATORS: subject of the mail to confirm an email address; %(site)s is the name of the platform.
+        subject = gettext('%(site)s: confirm your email', site=site)
         # gettext outside the f-strings, so pybabel extract finds the msgids.
         lines = (gettext('Hi %(name)s,', name=user.first_name),
                  gettext('Please confirm your email address by clicking the link below:'),
@@ -252,7 +254,7 @@ def _send_verify_email(user, lang, secret_key=None, next_path=None):
             f"<p><a href='{verify_url}'>{verify_url}</a></p>"
             f"<p>{lines[2]}</p>"
             f"<p>{lines[3]}</p>"
-            f"<p>Global Union Forum</p>"
+            f"<p>{escape(site)}</p>"
         )
     send_email(user.email, subject, with_home_footer(html, lang))
 

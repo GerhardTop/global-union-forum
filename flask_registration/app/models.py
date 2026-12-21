@@ -483,9 +483,19 @@ def time_ago(moment):
 # Background figures: the author of what the platform publishes itself. The
 # username has a dot, which registration never allows (utils._USERNAME_RE),
 # so no member can ever have it; user_id stays None.
+# The name and username are those of the brand (SYSTEM_NAME, SYSTEM_USERNAME
+# in app/tenants.py); rows written before keep what they had.
 SYSTEM_ROLE = 'system'
-SYSTEM_USERNAME = 'global.union'
-SYSTEM_NAME = 'Global Union Forum'
+
+
+def system_username():
+    from app import tenants
+    return tenants.setting('SYSTEM_USERNAME')
+
+
+def system_name():
+    from app import tenants
+    return tenants.setting('SYSTEM_NAME')
 
 # Fase E: feiten bij een voorstel.
 FACT_KIND = 'feit'

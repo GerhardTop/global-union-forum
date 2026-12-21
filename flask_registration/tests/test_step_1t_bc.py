@@ -18,6 +18,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from app import tenants
+
 from app import background_figures as bf, facts, notifications, quality
 from app.models import ChartBlock, ChartSelectionRun, FactChart, FactDispute, Notification, Post
 from tests.test_background_figures import (SIPRI, FakeClient, FakeHttp, _answer, _chart, _charts, _issue,
@@ -34,7 +36,7 @@ class JudgingClient(FakeClient):
         self.score = score
 
     def create(self, **kw):
-        if kw.get('system') == bf._RELEVANCE_SYSTEM:
+        if kw.get('system') == tenants.named(bf._RELEVANCE_SYSTEM):
             self.calls.append(kw)
             text = json.dumps({'score': self.score, 'why': 'It is about defence spending.'})
             return SimpleNamespace(content=[SimpleNamespace(text=text)])
@@ -270,7 +272,7 @@ def test_relevance_check(app, db, make_user, made, started, watched, score, kept
     client = JudgingClient(_answer(_chart()), score=score)
     assert bf.run(run_row.id, client=client, http=FakeHttp()) == ('done' if kept else 'nothing')
     assert len(_charts(issue)) == (1 if kept else 0)
-    judged = [c for c in client.calls if c.get('system') == bf._RELEVANCE_SYSTEM]
+    judged = [c for c in client.calls if c.get('system') == tenants.named(bf._RELEVANCE_SYSTEM)]
     assert len(judged) == 1 and judged[0]['model'] == quality.JUDGE_MODEL
     prompt = judged[0]['messages'][0]['content']
     assert 'Chart title: Military spending as a share of GDP' in prompt and 'Candidates' not in prompt

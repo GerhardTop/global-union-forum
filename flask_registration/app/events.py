@@ -35,6 +35,11 @@ RULE_FIELDS = ('support_threshold', 'proposal_threshold_pct', 'show_interim', 'f
 AFTER_END = ('public', 'private', 'later')
 
 
+
+def _site_names():
+    """The short name of the platform for a text (short)."""
+    return {'short': tenants.setting('SITE_SHORT_NAME')}
+
 def enabled(app=None):
     return bool(tenants.setting('EVENTS', app))
 
@@ -1178,11 +1183,12 @@ def invitation_text(event, lang=None, link=None):
         lines += ['\n'.join(line.rstrip() for line in note.splitlines()), '']
     # Step 1r (K27): what happens after the event, one line (none for "Only for participants").
     if event.after_end == 'public' and event.shared_at is None:
-        # TRANSLATORS: line in the invitation text when the organiser chose "Make public" for after the event.
-        lines += [gettext('After the event the issues become public in the Global Union forum.'), '']
+        # TRANSLATORS: line in the invitation text when the organiser chose "Make public" for after the event. %(short)s is the short name of the platform; it may be followed by "forum" or "Forum".
+        lines += [gettext('After the event the issues become public in the %(short)s forum.', **_site_names()), '']
     elif event.after_end == 'later' and event.shared_at is None:
-        # TRANSLATORS: line in the invitation text when the organiser decides after the event.
-        lines += [gettext('After the event the organiser can make the issues public in the Global Union forum.'), '']
+        # TRANSLATORS: line in the invitation text when the organiser decides after the event. %(short)s is the short name of the platform; it may be followed by "forum" or "Forum".
+        lines += [gettext('After the event the organiser can make the issues public in the %(short)s forum.',
+                          **_site_names()), '']
     # TRANSLATORS: in the invitation text, followed on the next line by the full link to the event.
     lines += [gettext('Join via this link:'), link, '']
     # TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3: no reference to a page).

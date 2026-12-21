@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 23:45+0100\n"
+"POT-Creation-Date: 2026-12-21 23:58+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -23,7 +23,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Inicia sesión para ver esta página."
 
-#: app/__init__.py:997
+#: app/__init__.py:995
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Demasiados intentos. Vuelve a intentarlo dentro de un minuto."
 
@@ -100,43 +100,43 @@ msgstr "Tu resumen diario"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:606
+#: app/events.py:611
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "Esta cuestión pertenece a un evento. Abre el enlace del evento para participar."
 
 #. TRANSLATORS: small state on the event page after "Organiser: <name>": the
 #. issues become public after the event.
-#: app/events.py:766
+#: app/events.py:771
 msgid "Public after the event"
 msgstr "Pública al terminar"
 
 #. TRANSLATORS: small state on the event page, and a choice in the event form:
 #. the issues stay only for the participants.
-#: app/events.py:769 app/templates/events/form.html:194
+#: app/events.py:774 app/templates/events/form.html:194
 msgid "Only for participants"
 msgstr "Solo para participantes"
 
 #. TRANSLATORS: small state on the event page: the organiser decides after the
 #. event whether the issues become public.
-#: app/events.py:771
+#: app/events.py:776
 msgid "Possibly public after the event"
 msgstr "Quizá pública al terminar"
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:810
+#: app/events.py:815
 msgid "online"
 msgstr "en línea"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
 #. online", without a comma before "and" ("Forum, Groningen and online"; a
 #. comma inside the location stays).
-#: app/events.py:813
+#: app/events.py:818
 #, python-format
 msgid "%(place)s and online"
 msgstr "%(place)s y en línea"
 
-#: app/events.py:822 app/templates/events/form.html:74
+#: app/events.py:827 app/templates/events/form.html:74
 #: app/templates/issues/_kind.html:27 app/templates/issues/new.html:64
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/dashboard.html:457
@@ -144,14 +144,14 @@ msgid "Online"
 msgstr "En línea"
 
 #. TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
-#: app/events.py:871
+#: app/events.py:876
 #, python-format
 msgid "%(day)s, %(start)s to %(end)s"
 msgstr "%(day)s, de %(start)s a %(end)s"
 
 #. TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan
 #. 2027".
-#: app/events.py:880
+#: app/events.py:885
 #, python-format
 msgid "%(first)s to %(last)s"
 msgstr "del %(first)s al %(last)s"
@@ -159,51 +159,55 @@ msgstr "del %(first)s al %(last)s"
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its
 #. own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
-#: app/events.py:1118 app/templates/events/page.html:38
+#: app/events.py:1123 app/templates/events/page.html:38
 #, python-format
 msgid "time in %(city)s"
 msgstr "hora de %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1171
+#: app/events.py:1176
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Invitación: %(name)s"
 
 #. TRANSLATORS: line in the invitation text when the organiser chose "Make
-#. public" for after the event.
-#: app/events.py:1182
-msgid "After the event the issues become public in the Global Union forum."
-msgstr "Al terminar, las cuestiones serán públicas en el Global Union Forum."
+#. public" for after the event. %(short)s is the short name of the platform; it
+#. may be followed by "forum" or "Forum".
+#: app/events.py:1187
+#, python-format
+msgid "After the event the issues become public in the %(short)s forum."
+msgstr "Al terminar, las cuestiones serán públicas en el %(short)s Forum."
 
 #. TRANSLATORS: line in the invitation text when the organiser decides after
-#. the event.
-#: app/events.py:1185
-msgid "After the event the organiser can make the issues public in the Global Union forum."
-msgstr "Al terminar, la persona organizadora puede hacer públicas las cuestiones en el Global Union Forum."
+#. the event. %(short)s is the short name of the platform; it may be followed
+#. by "forum" or "Forum".
+#: app/events.py:1190
+#, python-format
+msgid "After the event the organiser can make the issues public in the %(short)s forum."
+msgstr "Al terminar, la persona organizadora puede hacer públicas las cuestiones en el %(short)s Forum."
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1187
+#: app/events.py:1193
 msgid "Join via this link:"
 msgstr "Participa con este enlace:"
 
 #. TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3:
 #. no reference to a page).
-#: app/events.py:1189
+#: app/events.py:1195
 #, python-format
 msgid "Event code: %(code)s"
 msgstr "Código del evento: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1191
+#: app/events.py:1197
 msgid "No account yet? You create one via the link."
 msgstr "¿Aún no tienes cuenta? La creas con el enlace."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1194 app/templates/events/page.html:46
+#: app/events.py:1200 app/templates/events/page.html:46
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Organiza: %(name)s"
@@ -211,20 +215,20 @@ msgstr "Organiza: %(name)s"
 #. TRANSLATORS: small, after the maker under the title of an issue before it
 #. opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon
 #. follows it).
-#: app/events.py:1353
+#: app/events.py:1359
 #, python-format
 msgid "Open from %(day)s at %(time)s"
 msgstr "Abierto desde el %(day)s a las %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. after its last day.
-#: app/events.py:1383
+#: app/events.py:1389
 msgid "The event has ended"
 msgstr "El evento ha terminado"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open; %(time)s the time it closes (a globe icon follows it).
-#: app/events.py:1390
+#: app/events.py:1396
 #, python-format
 msgid "Open until %(time)s"
 msgstr "Abierto hasta las %(time)s"
@@ -232,7 +236,7 @@ msgstr "Abierto hasta las %(time)s"
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open until another day; %(day)s a weekday (or a date), %(time)s
 #. a time (a globe icon follows it).
-#: app/events.py:1392
+#: app/events.py:1398
 #, python-format
 msgid "Open until %(day)s at %(time)s"
 msgstr "Abierto hasta el %(day)s a las %(time)s"
@@ -241,21 +245,21 @@ msgstr "Abierto hasta el %(day)s a las %(time)s"
 #. between two days; %(day)s a weekday such as "Saturday" (or a date such as
 #. "12 December" when it is more than six days away), %(time)s a time (a globe
 #. icon follows it).
-#: app/events.py:1396
+#: app/events.py:1402
 #, python-format
 msgid "Open again on %(day)s at %(time)s"
 msgstr "Abre de nuevo el %(day)s a las %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an archived issue or
 #. event.
-#: app/events.py:1409 app/templates/events/page.html:44
+#: app/events.py:1415 app/templates/events/page.html:44
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/events.html:33
 msgid "Archived"
 msgstr "Archivada"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1412 app/templates/events/_issue_list.html:16
+#: app/events.py:1418 app/templates/events/_issue_list.html:16
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
@@ -268,31 +272,31 @@ msgstr "Cerrado"
 
 #. TRANSLATORS: on the event page before the first day; participants can only
 #. read until then.
-#: app/events.py:1435
+#: app/events.py:1441
 msgid "You can take part from the start of the event."
 msgstr "Puedes participar desde el inicio del evento."
 
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1438
+#: app/events.py:1444
 msgid "This event is over."
 msgstr "Este evento ha terminado."
 
 #. TRANSLATORS: on the event page during a day of the event.
-#: app/events.py:1441
+#: app/events.py:1447
 msgid "The event is running."
 msgstr "El evento está en curso."
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time. A globe icon for the time
 #. zone and a full stop follow.
-#: app/events.py:1445
+#: app/events.py:1451
 #, python-format
 msgid "The event continues on %(day)s at %(time)s"
 msgstr "El evento continúa el %(day)s a las %(time)s"
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1448
+#: app/events.py:1454
 msgid "Until then you can continue online."
 msgstr "Hasta entonces puedes seguir en línea."
 
@@ -351,244 +355,247 @@ msgstr "Para ello necesitas el permiso de un moderador. Con él, creas un evento
 msgid "It cannot be prevented completely. A new account starts at zero and has to earn the right to vote first, with quality contributions. One account per person is a rule, and moderation steps in when there is abuse. This makes mass fake voting a lot of work for little gain."
 msgstr "No se puede evitar del todo. Una cuenta nueva empieza de cero y primero tiene que ganarse el derecho a voto con contribuciones de calidad. Una cuenta por persona es una norma, y la moderación interviene cuando hay abuso. Así, votar en masa con cuentas falsas da mucho trabajo y sirve de poco."
 
+#. TRANSLATORS: faq, vraag 4.5b en antwoord 4.5b (artboard 20: the checkbox "I
+#. am 16 or older" at sign-up); %(site)s is the name of the platform.
+#: app/faq.py:63
+#, python-format
+msgid "In the Netherlands and much of Europe you can give consent for the use of your personal data yourself from the age of 16. If you are younger, you need permission from a parent. That is why %(site)s is open from 16."
+msgstr "En los Países Bajos y en gran parte de Europa puedes dar tu propio consentimiento para el uso de tus datos personales a partir de los 16 años. Si tienes menos, necesitas el permiso de tu padre o tu madre. Por eso %(site)s está abierto a partir de los 16 años."
+
 #. TRANSLATORS: faq, thema 1
 #. TRANSLATORS: faq, vraag 1.1 en antwoord 1.1
-#: app/faq.py:65
+#: app/faq.py:74
 msgid "What is Global Union?"
 msgstr "¿Qué es Global Union?"
 
-#: app/faq.py:66
+#: app/faq.py:75
 msgid "Global Union is the idea of a partnership of functioning democracies worldwide. It is built on attraction instead of force, following the example of the European Union. It is open to countries that respect the rule of law, human rights, the fight against corruption, sustainability and the international legal order."
 msgstr "Global Union es la idea de una alianza de democracias que funcionan, en todo el mundo. Se basa en la atracción y no en la imposición, siguiendo el ejemplo de la Unión Europea. Está abierta a los países que respetan el Estado de derecho, los derechos humanos, la lucha contra la corrupción, la sostenibilidad y el orden jurídico internacional."
 
 #. TRANSLATORS: faq, vraag 1.2 en antwoord 1.2
-#: app/faq.py:71
+#: app/faq.py:80
 msgid "What is the difference between Global Union and the Global Union Forum?"
 msgstr "¿Qué diferencia hay entre Global Union y el Global Union Forum?"
 
-#: app/faq.py:72
+#: app/faq.py:81
 msgid "Global Union is the idea and the movement. The Global Union Forum is the place where that idea is developed and discussed. Here you think along, bring in facts and vote. Experts and beginners do this side by side."
 msgstr "Global Union es la idea y el movimiento. El Global Union Forum es el lugar donde esa idea se desarrolla y se debate. Aquí piensas con los demás, aportas hechos y votas. Personas expertas y principiantes lo hacen codo con codo."
 
 #. TRANSLATORS: faq, vraag 1.3 en antwoord 1.3
-#: app/faq.py:76
+#: app/faq.py:85
 msgid "Who is behind the platform?"
 msgstr "¿Quién está detrás de la plataforma?"
 
-#: app/faq.py:77
+#: app/faq.py:86
 msgid "It is an independent initiative, set up by founder Gerhard Top. With enough momentum, this initiative will be placed in a foundation. The idea is to involve co-initiators first, and then a growing group of participants and experts, to develop it further together."
 msgstr "Es una iniciativa independiente, creada por su fundador, Gerhard Top. Cuando tenga suficiente impulso, la iniciativa pasará a una fundación. La idea es sumar primero a otros promotores y después a un grupo creciente de participantes y personas expertas, para seguir desarrollándola juntos."
 
 #. TRANSLATORS: faq, vraag 1.4 en antwoord 1.4
-#: app/faq.py:81
+#: app/faq.py:90
 msgid "Is this linked to a political party or a government?"
 msgstr "¿Está vinculado a un partido político o a un gobierno?"
 
-#: app/faq.py:82
+#: app/faq.py:91
 msgid "No. The forum is independent and not linked to a party, a government or a company. It is reformist and it is not tied to a political colour."
 msgstr "No. El foro es independiente y no está vinculado a ningún partido, gobierno ni empresa. Es reformista y no está atado a ningún color político."
 
 #. TRANSLATORS: faq, vraag 1.5 en antwoord 1.5
-#: app/faq.py:85
+#: app/faq.py:94
 msgid "How can I take part or contribute?"
 msgstr "¿Cómo puedo participar o contribuir?"
 
-#: app/faq.py:86
+#: app/faq.py:95
 msgid "Create an account and read the ground rules. Then you can start: add facts, give your opinion or start an issue yourself. What this becomes is decided by the people who take part."
 msgstr "Crea una cuenta y lee las reglas del juego. Después ya puedes empezar: añade hechos, da tu opinión o inicia tú una cuestión. Lo que llegue a ser esto lo deciden las personas que participan."
 
 #. TRANSLATORS: faq, thema 2
-#: app/faq.py:90 app/templates/_header.html:27
+#: app/faq.py:99 app/templates/_header.html:27
 #: app/templates/brands/gu/_footer.html:12
 msgid "Manifesto"
 msgstr "Manifiesto"
 
 #. TRANSLATORS: faq, vraag 2.1 en antwoord 2.1
-#: app/faq.py:92
+#: app/faq.py:101
 msgid "What is in the manifesto?"
 msgstr "¿Qué dice el manifiesto?"
 
-#: app/faq.py:93
+#: app/faq.py:102
 msgid "The manifesto from March 2026 is a personal essay by the founder. In it he sets out the idea of a global union of functioning democracies: why it is needed, how it could work and why it is worth trying. See it as the start of the discussion."
 msgstr "El manifiesto de marzo de 2026 es un ensayo personal del fundador. En él expone la idea de una unión global de democracias que funcionan: por qué hace falta, cómo podría funcionar y por qué vale la pena intentarlo. Tómalo como el comienzo del debate."
 
 #. TRANSLATORS: faq, vraag 2.2 en antwoord 2.2
-#: app/faq.py:97
+#: app/faq.py:106
 msgid "What does \"a union of functioning democracies\" mean?"
 msgstr "¿Qué significa \"una unión de democracias que funcionan\"?"
 
-#: app/faq.py:98
+#: app/faq.py:107
 msgid "A partnership of countries that truly uphold democracy and the rule of law. Countries from all over the world can join. What counts is whether a country meets those values."
 msgstr "Una alianza de países que de verdad respetan la democracia y el Estado de derecho. Pueden sumarse países de todo el mundo. Lo que cuenta es si un país cumple esos valores."
 
 #. TRANSLATORS: faq, vraag 2.3 en antwoord 2.3
-#: app/faq.py:101
+#: app/faq.py:110
 msgid "Why the example of the European Union?"
 msgstr "¿Por qué el ejemplo de la Unión Europea?"
 
-#: app/faq.py:102
+#: app/faq.py:111
 msgid "The EU shows that countries can work together voluntarily, based on shared rules. They attract each other instead of forcing each other. We want to apply that principle on a world scale."
 msgstr "La UE demuestra que los países pueden colaborar de forma voluntaria, con reglas comunes. Se atraen en lugar de imponerse unos a otros. Queremos aplicar ese principio a escala mundial."
 
 #. TRANSLATORS: faq, vraag 2.4 en antwoord 2.4
-#: app/faq.py:105
+#: app/faq.py:114
 msgid "Which countries could join, and on what basis?"
 msgstr "¿Qué países podrían sumarse, y con qué criterio?"
 
-#: app/faq.py:106
+#: app/faq.py:115
 msgid "Countries that meet standards such as the rule of law, human rights, the fight against corruption and the international legal order. Membership is based on democratic performance. Not only wealthy Western countries, but also, and especially, model countries from Africa and South America."
 msgstr "Los países que cumplen criterios como el Estado de derecho, los derechos humanos, la lucha contra la corrupción y el orden jurídico internacional. La adhesión depende del desempeño democrático. No solo los países ricos de Occidente, sino también, y sobre todo, países modelo de África y Sudamérica."
 
 #. TRANSLATORS: faq, vraag 2.5 en antwoord 2.5
-#: app/faq.py:111
+#: app/faq.py:120
 msgid "Is this not too grand or too idealistic?"
 msgstr "¿No es demasiado ambicioso o demasiado idealista?"
 
-#: app/faq.py:112
+#: app/faq.py:121
 msgid "It is a grand idea. Perhaps hard to achieve, but worth it. You start small and build it up together, step by step."
 msgstr "Es una idea ambiciosa. Quizá difícil de lograr, pero vale la pena. Se empieza en pequeño y se construye entre todos, paso a paso."
 
 #. TRANSLATORS: faq, thema 3
-#: app/faq.py:116
+#: app/faq.py:125
 msgid "How it works"
 msgstr "Cómo funciona"
 
 #. TRANSLATORS: faq, vraag 3.1 en antwoord 3.1
-#: app/faq.py:118
+#: app/faq.py:127
 msgid "How does an issue go, from discussion to vote?"
 msgstr "¿Cómo avanza una cuestión, del debate a la votación?"
 
-#: app/faq.py:119
+#: app/faq.py:128
 msgid "Someone starts an issue with a question or problem. In the first phase, facts and discussion, you bring in facts, research and media and discuss it together. Proposals come out of that. After that, the proposer can revise a proposal. Then there is a vote. If the initiator chose so, a summary proposal follows, with a new vote. Finally there is the follow-up phase: what happens with it, such as lobbying, media or implementation."
 msgstr "Alguien inicia una cuestión con una pregunta o un problema. En la primera fase, Hechos y debate, aportas hechos, estudios y medios, y se debate entre todos. De ahí salen propuestas. Después, quien presentó una propuesta puede revisarla. Luego se vota. Si el promotor así lo eligió, sigue una propuesta de síntesis, con una nueva votación. Por último llega la fase de Seguimiento: qué se hace con el resultado, por ejemplo cabildeo, medios o puesta en práctica."
 
 #. TRANSLATORS: faq, vraag 3.2 en antwoord 3.2
-#: app/faq.py:125
+#: app/faq.py:134
 msgid "What are facts, research and media, and how do they count?"
 msgstr "¿Qué son los hechos, los estudios y los medios, y cómo cuentan?"
 
-#: app/faq.py:126
+#: app/faq.py:135
 msgid "Facts, research and media are well-founded contributions with a source. Media are news items, podcasts or videos. Each fact has a direction: argues for, argues against or neutral. A fact gets a green quality mark when the AI finds a source, a findable link, where in the source it is, that it is on the topic and that it is new. The mark does not judge how reliable the source is."
 msgstr "Los hechos, los estudios y los medios son contribuciones fundamentadas con una fuente. Los medios son noticias, pódcasts o vídeos. Cada hecho tiene una dirección: a favor, en contra o neutral. Un hecho recibe un sello de calidad verde cuando la IA encuentra una fuente, un enlace que se puede abrir, el lugar de la fuente donde aparece, que trata del tema y que es nuevo. El sello no dice nada sobre lo fiable que es la fuente."
 
 #. TRANSLATORS: faq, vraag 3.3 en antwoord 3.3
-#: app/faq.py:132
+#: app/faq.py:141
 msgid "How do proposals come about, and how is the vote held?"
 msgstr "¿Cómo surgen las propuestas y cómo se vota?"
 
-#: app/faq.py:133
+#: app/faq.py:142
 msgid "Proposals come out of the discussion. A proposal goes on the voting list as soon as enough people support it. Each proposal is voted on with for, against or abstain. Based on all proposals and the discussion, the initiator can adjust the issue and make a summary proposal. The participants can then vote on that again."
 msgstr "Las propuestas surgen del debate. Una propuesta entra en la lista de votación en cuanto suficientes personas la apoyan. Cada propuesta se vota a favor, en contra o con abstención. A partir de todas las propuestas y del debate, el promotor puede ajustar la cuestión y hacer una propuesta de síntesis. Quienes participan pueden volver a votar sobre ella."
 
 #. TRANSLATORS: faq, vraag 3.4 en antwoord 3.4
-#: app/faq.py:138
+#: app/faq.py:147
 msgid "What is the quality mark?"
 msgstr "¿Qué es el sello de calidad?"
 
-#: app/faq.py:139
+#: app/faq.py:148
 msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
 msgstr "Una medalla que se da automáticamente a una contribución que hace avanzar el debate. Puede ser un argumento nuevo o un respaldo con una fuente. No tener sello de calidad no es un castigo. El estilo y el dominio del idioma no cuentan."
 
 #. TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
-#: app/faq.py:143
+#: app/faq.py:152
 msgid "How do I earn the right to vote?"
 msgstr "¿Cómo consigo el derecho a voto?"
 
 #. TRANSLATORS: faq, vraag 3.6 en antwoord 3.6
-#: app/faq.py:146
+#: app/faq.py:155
 msgid "Which ground rules apply, and what happens when they are broken?"
 msgstr "¿Qué reglas del juego se aplican y qué pasa si alguien las incumple?"
 
-#: app/faq.py:147
+#: app/faq.py:156
 msgid "There are conduct rules: stay respectful, stay on topic and one account per person. These are enforced. There are also quality guidelines, such as well-founded and concrete. These are rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public background page with an explanation. You can object to that there. Nothing is removed for good. Only pure spam and gross abuse are hidden completely."
 msgstr "Hay normas de conducta: mantener el respeto, no salirse del tema y una cuenta por persona. Estas se hacen cumplir. También hay pautas de calidad, como estar fundamentado y ser concreto. Estas se premian, pero no se imponen. Cuando una norma se incumple claramente, la contribución pasa a una página de contexto pública con una explicación. Allí puedes presentar una objeción. Nada se elimina para siempre. Solo el spam puro y el abuso grave se ocultan por completo."
 
 #. TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
-#: app/faq.py:153
+#: app/faq.py:162
 msgid "How do you prevent double voting or fake accounts?"
 msgstr "¿Cómo evitan los votos dobles o las cuentas falsas?"
 
 #. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
 #. in a discussion.
-#: app/faq.py:156
+#: app/faq.py:165
 msgid "How does the order Best work in a discussion?"
 msgstr "¿Cómo funciona el orden Mejores en un debate?"
 
-#: app/faq.py:157
+#: app/faq.py:166
 msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
 msgstr "Con Mejores ves primero las aportaciones con sello de calidad y después el resto. En ambos grupos arriba está la aportación con más «de acuerdo» menos «en desacuerdo». En caso de empate, la más reciente primero. Las respuestas quedan bajo su comentario. Con Tiempo ves el orden de publicación. La IA evalúa cada aportación para el sello de calidad. Un moderador puede cambiarlo y tú puedes denunciarlo."
 
 #. TRANSLATORS: faq, thema 4
-#: app/faq.py:165
+#: app/faq.py:174
 msgid "Account and privacy"
 msgstr "Cuenta y privacidad"
 
 #. TRANSLATORS: faq, vraag 4.1 en antwoord 4.1
-#: app/faq.py:167
+#: app/faq.py:176
 msgid "How do I create an account?"
 msgstr "¿Cómo creo una cuenta?"
 
-#: app/faq.py:168
+#: app/faq.py:177
 msgid "Choose a name and enter an email address. That email address is only for recovery and is never shown. Accept the ground rules and you can start. You do not have to pay and you do not need to show any ID."
 msgstr "Elige un nombre y escribe un correo electrónico. Ese correo solo sirve para recuperar la cuenta y nunca se muestra. Acepta las reglas del juego y ya puedes empezar. No tienes que pagar ni mostrar ningún documento de identidad."
 
 #. TRANSLATORS: faq, vraag 4.2 en antwoord 4.2
-#: app/faq.py:172
+#: app/faq.py:181
 msgid "Why can I take part under a username?"
 msgstr "¿Por qué puedo participar con un nombre de usuario?"
 
-#: app/faq.py:173
+#: app/faq.py:182
 msgid "We want you to be able to join the discussion freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
 msgstr "Queremos que puedas participar en el debate con libertad, sin tener que rendir cuentas aquí ante nadie. Un nombre de usuario lo hace posible. En muchos países, participar en política puede traer riesgos. Exigir la identidad dejaría fuera justo a las personas que queremos alcanzar."
 
 #. TRANSLATORS: faq, vraag 4.3 en antwoord 4.3
-#: app/faq.py:177
+#: app/faq.py:186
 msgid "Which data do you keep, and what for?"
 msgstr "¿Qué datos guardan y para qué?"
 
 #. TRANSLATORS: faq, vraag 4.4 en antwoord 4.4
-#: app/faq.py:181
+#: app/faq.py:190
 msgid "Who can see what I write?"
 msgstr "¿Quién puede ver lo que escribo?"
 
-#: app/faq.py:182
+#: app/faq.py:191
 msgid "Your contributions are public and visible under your username. Anyone can read them. Your email address and any private details stay private."
 msgstr "Tus contribuciones son públicas y se ven con tu nombre de usuario. Cualquiera puede leerlas. Tu correo electrónico y tus datos privados siguen siendo privados."
 
 #. TRANSLATORS: faq, vraag 4.5 en antwoord 4.5
-#: app/faq.py:185
+#: app/faq.py:194
 msgid "What is the minimum age?"
 msgstr "¿Cuál es la edad mínima?"
 
-#: app/faq.py:186
+#: app/faq.py:195
 msgid "Sixteen."
 msgstr "Dieciséis años."
 
-#. TRANSLATORS: faq, vraag 4.5b en antwoord 4.5b (artboard 20: the checkbox "I
-#. am 16 or older" at sign-up)
-#: app/faq.py:188
+#. TRANSLATORS: faq, vraag 4.5b (artboard 20: the checkbox "I am 16 or older"
+#. at sign-up)
+#: app/faq.py:197
 msgid "Why do I have to be 16 or older?"
 msgstr "¿Por qué tengo que tener 16 años o más?"
 
-#: app/faq.py:189
-msgid "In the Netherlands and much of Europe you can give consent for the use of your personal data yourself from the age of 16. If you are younger, you need permission from a parent. That is why Global Union Forum is open from 16."
-msgstr "En los Países Bajos y en gran parte de Europa puedes dar tu propio consentimiento para el uso de tus datos personales a partir de los 16 años. Si tienes menos, necesitas el permiso de tu padre o tu madre. Por eso Global Union Forum está abierto a partir de los 16 años."
-
 #. TRANSLATORS: faq, vraag 4.6 en antwoord 4.6
-#: app/faq.py:193
+#: app/faq.py:199
 msgid "How do I delete my account or my data?"
 msgstr "¿Cómo elimino mi cuenta o mis datos?"
 
-#: app/faq.py:194
+#: app/faq.py:200
 msgid "You can do that in your account settings or on request. Your personal data, such as your email address and profile, is then erased."
 msgstr "Puedes hacerlo en la configuración de tu cuenta o pedirlo. Entonces se borran tus datos personales, como tu correo electrónico y tu perfil."
 
 #. TRANSLATORS: faq, vraag 4.7 en antwoord 4.7
-#: app/faq.py:197
+#: app/faq.py:203
 msgid "What happens to my contributions after I delete my account?"
 msgstr "¿Qué pasa con mis contribuciones cuando elimino mi cuenta?"
 
-#: app/faq.py:198
+#: app/faq.py:204
 msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
 msgstr "Tus contribuciones se quedan, pero ya no están vinculadas a tu nombre. Así, los debates y las votaciones en los que participaron otras personas siguen teniendo sentido. Solo desaparece el vínculo contigo."
 
@@ -1214,24 +1221,27 @@ msgstr "Moderador"
 msgid "Senior"
 msgstr "Sénior"
 
-#: app/utils.py:243
-msgid "Global Union Forum: confirm your email"
-msgstr "Global Union Forum: confirma tu correo electrónico"
+#. TRANSLATORS: subject of the mail to confirm an email address; %(site)s is
+#. the name of the platform.
+#: app/utils.py:245
+#, python-format
+msgid "%(site)s: confirm your email"
+msgstr "%(site)s: confirma tu correo electrónico"
 
-#: app/routes/auth.py:52 app/utils.py:245
+#: app/routes/auth.py:55 app/utils.py:247
 #, python-format
 msgid "Hi %(name)s,"
 msgstr "Hola, %(name)s:"
 
-#: app/utils.py:246
+#: app/utils.py:248
 msgid "Please confirm your email address by clicking the link below:"
 msgstr "Confirma tu dirección de correo electrónico con el siguiente enlace:"
 
-#: app/utils.py:247
+#: app/utils.py:249
 msgid "This link expires in 24 hours."
 msgstr "Este enlace caduca en 24 horas."
 
-#: app/utils.py:248
+#: app/utils.py:250
 msgid "If you did not create an account, you can ignore this email."
 msgstr "Si no has creado una cuenta, puedes ignorar este correo."
 
@@ -1549,87 +1559,90 @@ msgstr "Iniciado: el retraso se está traduciendo en segundo plano."
 msgid "A run is already busy."
 msgstr "Ya hay una ejecución en curso."
 
-#: app/routes/auth.py:50
-msgid "Global Union Forum: reset your password"
-msgstr "Global Union Forum: restablece tu contraseña"
-
+#. TRANSLATORS: subject of the mail to reset a password; %(site)s is the name
+#. of the platform.
 #: app/routes/auth.py:53
+#, python-format
+msgid "%(site)s: reset your password"
+msgstr "%(site)s: restablece tu contraseña"
+
+#: app/routes/auth.py:56
 msgid "You requested a password reset. Click the link below to choose a new password:"
 msgstr "Has pedido restablecer tu contraseña. Haz clic en el enlace de abajo para elegir una nueva:"
 
-#: app/routes/auth.py:54
+#: app/routes/auth.py:57
 msgid "This link expires in 1 hour."
 msgstr "Este enlace caduca en 1 hora."
 
-#: app/routes/auth.py:55
+#: app/routes/auth.py:58
 msgid "If you did not request this, you can safely ignore this email."
 msgstr "Si no lo has pedido tú, puedes ignorar este correo sin problema."
 
-#: app/routes/auth.py:133
+#: app/routes/auth.py:136
 msgid "Failed to send email. Please try again later."
 msgstr "No se ha podido enviar el correo. Vuelve a intentarlo más tarde."
 
-#: app/routes/auth.py:191
+#: app/routes/auth.py:194
 msgid "Password changed. You are now logged in."
 msgstr "Contraseña cambiada. Ya has iniciado sesión."
 
-#: app/routes/auth.py:230
+#: app/routes/auth.py:267
 msgid "Google sign-in cancelled."
 msgstr "Inicio de sesión con Google cancelado."
 
-#: app/routes/auth.py:241
+#: app/routes/auth.py:278
 msgid "Google sign-in failed. Please try again."
 msgstr "No se ha podido iniciar sesión con Google. Vuelve a intentarlo."
 
-#: app/routes/auth.py:249
+#: app/routes/auth.py:286
 msgid "No user information received from Google."
 msgstr "No se han recibido datos de usuario de Google."
 
-#: app/routes/auth.py:261
+#: app/routes/auth.py:298
 msgid "No email address received from Google."
 msgstr "No se ha recibido ninguna dirección de correo de Google."
 
-#: app/routes/auth.py:271
+#: app/routes/auth.py:308
 msgid "Your Google email address is not verified. Please verify it with Google first."
 msgstr "Tu dirección de correo de Google aún no está verificada. Verifícala primero en Google."
 
-#: app/routes/auth.py:375
+#: app/routes/auth.py:412
 msgid "Username set."
 msgstr "Nombre de usuario guardado."
 
-#: app/routes/auth.py:419
+#: app/routes/auth.py:456
 msgid "This verification link has expired. Request a new one."
 msgstr "Este enlace de verificación ha caducado. Pide uno nuevo."
 
-#: app/routes/auth.py:425
+#: app/routes/auth.py:462
 msgid "Invalid verification link."
 msgstr "Enlace de verificación no válido."
 
 #. TRANSLATORS: message at the top of the page after clicking the confirmation
 #. link in the email.
-#: app/routes/auth.py:444
+#: app/routes/auth.py:481
 msgid "Email address confirmed. You are now logged in."
 msgstr "Correo electrónico confirmado. Ya has iniciado sesión."
 
-#: app/routes/auth.py:463
+#: app/routes/auth.py:500
 msgid "Verification email resent: check your inbox."
 msgstr "Correo de verificación reenviado: revisa tu bandeja de entrada."
 
 #. TRANSLATORS: message at the top of the login page after the confirmation
 #. email was sent again.
-#: app/routes/auth.py:502 app/templates/login.html:31
+#: app/routes/auth.py:539 app/templates/login.html:31
 msgid "Confirmation email resent."
 msgstr "Correo de confirmación reenviado."
 
-#: app/routes/auth.py:515
+#: app/routes/auth.py:552
 msgid "Admin accounts cannot be deleted."
 msgstr "Las cuentas de administración no se pueden eliminar."
 
-#: app/routes/auth.py:531
+#: app/routes/auth.py:568
 msgid "An error occurred. Please try again."
 msgstr "Se ha producido un error. Vuelve a intentarlo."
 
-#: app/routes/auth.py:541
+#: app/routes/auth.py:578
 msgid "Your account has been deleted."
 msgstr "Tu cuenta se ha eliminado."
 
@@ -1847,48 +1860,60 @@ msgstr "Tu resumen diario."
 msgid "Please enter a valid email address."
 msgstr "Introduce una dirección de correo electrónico válida."
 
-#: app/routes/social.py:109 app/routes/social.py:139
+#: app/routes/social.py:109 app/routes/social.py:144
 msgid "Invitation sent."
 msgstr "Invitación enviada."
 
-#: app/routes/social.py:124
-msgid "Invitation: join the Global Union Forum conversation"
-msgstr "Invitación: únete a la conversación de Global Union Forum"
-
+#. TRANSLATORS: subject of the invitation mail; %(site)s is the name of the
+#. platform.
 #: app/routes/social.py:126
+#, python-format
+msgid "Invitation: join the %(site)s conversation"
+msgstr "Invitación: únete a la conversación de %(site)s"
+
+#. TRANSLATORS: in the invitation mail; %(site)s is the name of the platform (a
+#. think tank).
+#: app/routes/social.py:129
+#, python-format
+msgid "%(sender)s invites you to join %(site)s, a think tank exploring whether the success of the European Union can be replicated worldwide."
+msgstr "%(sender)s te invita a participar en %(site)s, un laboratorio de ideas que estudia si el éxito de la Unión Europea se puede repetir en todo el mundo."
+
+#. TRANSLATORS: in the invitation mail of a platform without a pitch of its
+#. own; %(site)s is its name.
+#: app/routes/social.py:133
+#, python-format
+msgid "%(sender)s invites you to join the conversation on %(site)s."
+msgstr "%(sender)s te invita a participar en la conversación en %(site)s."
+
+#: app/routes/social.py:134
 msgid "Hi,"
 msgstr "Hola:"
-
-#: app/routes/social.py:127
-#, python-format
-msgid "%(sender)s invites you to join Global Union Forum, a think tank exploring whether the success of the European Union can be replicated worldwide."
-msgstr "%(sender)s te invita a participar en Global Union Forum, un laboratorio de ideas que estudia si el éxito de la Unión Europea se puede repetir en todo el mundo."
 
 #. TRANSLATORS: in the invitation mail, above the message of the sender;
 #. %(sender)s is their name. fr: %(sender)s brings its own "de" or "d'"
 #. (fr_of), so leave "de" out before it.
-#: app/routes/social.py:132
+#: app/routes/social.py:137
 #, python-format
 msgid "Personal message from %(sender)s:"
 msgstr "Mensaje personal de %(sender)s:"
 
-#: app/routes/social.py:133
+#: app/routes/social.py:138
 msgid "Create a free account here:"
 msgstr "Crea una cuenta gratis aquí:"
 
-#: app/routes/social.py:144 app/routes/social.py:204
+#: app/routes/social.py:149 app/routes/social.py:209
 msgid "Something went wrong. Please try again later."
 msgstr "Algo ha salido mal. Vuelve a intentarlo más tarde."
 
-#: app/routes/social.py:172 app/routes/social.py:199
+#: app/routes/social.py:177 app/routes/social.py:204
 msgid "Thanks for your feedback."
 msgstr "Gracias por tu opinión."
 
-#: app/routes/social.py:185
+#: app/routes/social.py:190
 msgid "Please fill in all fields."
 msgstr "Rellena todos los campos."
 
-#: app/routes/social.py:257 app/routes/social.py:350
+#: app/routes/social.py:262 app/routes/social.py:355
 msgid "Check your inbox for a confirmation link."
 msgstr "Revisa tu bandeja de entrada: te enviamos un enlace de confirmación."
 
@@ -4900,10 +4925,12 @@ msgstr "Global Union Forum está gestionado por la Stichting Global Union Forum 
 msgid "What you write in an event becomes public in the Global Union forum after the event only if its organiser chooses so; the invitation says beforehand what the organiser chose."
 msgstr "Lo que escribes en un evento solo se hace público en el Global Union Forum al terminar si la persona organizadora lo elige; la invitación dice de antemano qué eligió."
 
-#. the last line of every email: a link to the home page of the site.
+#. the last line of every email: a link to the home page of the site; %(site)s
+#. is its name.
 #: app/templates/email/_home_link.html:2
-msgid "Go to Global Union Forum"
-msgstr "Ir a Global Union Forum"
+#, python-format
+msgid "Go to %(site)s"
+msgstr "Ir a %(site)s"
 
 #: app/templates/email/digest.html:4
 msgid "What changed in the proposals you follow:"
@@ -5238,11 +5265,15 @@ msgstr "Terminar con una propuesta de síntesis"
 msgid "After the event"
 msgstr "Al terminar"
 
-#. in the event settings after "Make public".
+#. in the event settings after "Make public". %(short)s is the short name of
+#. the platform; it may be followed by "forum" or "Forum".
 #. in the organiser's strip and the event settings after "Make public".
+#. %(short)s is the short name of the platform; it may be followed by "forum"
+#. or "Forum".
 #: app/templates/events/form.html:180 app/templates/events/manage.html:89
-msgid "The issues of this event are publicly accessible in the Global Union forum."
-msgstr "Las cuestiones de este evento son de acceso público en el Global Union Forum."
+#, python-format
+msgid "The issues of this event are publicly accessible in the %(short)s forum."
+msgstr "Las cuestiones de este evento son de acceso público en el %(short)s Forum."
 
 #. button in the event settings: the event is visible only to its participants
 #. again.
@@ -9381,10 +9412,4 @@ msgstr "¿Cuál es tu género?"
 #: app/templates/participants/_questions.html:34
 msgid "What is the highest level of education you have completed or are following now?"
 msgstr "¿Cuál es el nivel de estudios más alto que has terminado o estás cursando?"
-
-#~ msgid "Contributions with a quality mark (%)"
-#~ msgstr "Contribuciones con sello de calidad (%)"
-
-#~ msgid "Answered the questions about who takes part"
-#~ msgstr "Respondieron a las preguntas sobre quién participa"
 

@@ -129,7 +129,7 @@
         </button>
       </div>
 
-      <div class="gu-auth__or">
+      {% if google_enabled() %}<div class="gu-auth__or">
         <span>{{ _('or') }}</span>
       </div>
 
@@ -142,7 +142,7 @@
           <path fill="none" d="M0 0h48v48H0z"/>
         </svg>
         {{ _('Register with Google') }}
-      </a>
+      </a>{% endif %}
 
       <p class="gu-auth__footer">
         {{ _('Already have an account?') }}

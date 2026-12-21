@@ -545,7 +545,9 @@ def _gu_settings():
         'DEMO_CONTENT': True,
         'SITE_NAME': 'Global Union Forum',
         'SITE_SHORT_NAME': 'Global Union',
-        'FEATURES': ('manifest', 'founder', 'motion'),
+        # manifest: /manifest and the country list; founder: /gerhardtop; motion: /motie_d66;
+        # think_tank: the invitation mail presents the platform as a think tank.
+        'FEATURES': ('manifest', 'founder', 'motion', 'think_tank'),
         'STATUS': STATUS_LIVE,
         'COLORS': None,
         # The arrows in the colours of the continents (tokens of colors_and_type.css).
@@ -576,7 +578,7 @@ def _brand_default(tenant, name):
         'CONTACT_ADDRESS': f'info@{host}',
         'PRIVACY_ADDRESS': f'privacy@{host}',
         'SYSTEM_NAME': None,              # the site name
-        'SYSTEM_USERNAME': tenant.slug,
+        'SYSTEM_USERNAME': f'{tenant.slug}.system',   # a dot: registration never allows it
         'GOOGLE_ENV': (f'GOOGLE_CLIENT_ID_{tenant.slug.upper()}', f'GOOGLE_CLIENT_SECRET_{tenant.slug.upper()}'),
     }.get(name, _MISSING)
 
@@ -609,6 +611,12 @@ def setting(name, app=None, default=_MISSING):
             return setting('SITE_NAME')
         return value
     return (app or current_app).config.get(name)
+
+
+def named(text):
+    """`text` with the name of the current brand for {site} and {site_short}:
+    the prompts and other fixed texts in code that name the platform."""
+    return text.replace('{site_short}', setting('SITE_SHORT_NAME')).replace('{site}', setting('SITE_NAME'))
 
 
 def has_feature(name):

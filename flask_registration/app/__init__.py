@@ -819,12 +819,9 @@ def _backfill_usernames():
     from app.models import User
     from app.utils import is_username_blacklisted
 
-    DEMO_USERNAMES = {
-        'jan.hofman.demo@globalunionforum.org':       'jan_h',
-        'fatima.elidrissi.demo@globalunionforum.org': 'fatima_e',
-        'sarah.chen.demo@globalunionforum.org':       'sarah_c',
-        'marcus.osei.demo@globalunionforum.org':      'marcus_o',
-    }
+    from app.routes.forum import DEMO_USER_EMAILS
+    DEMO_USERNAMES = {DEMO_USER_EMAILS[key]: name for key, name in
+                      (('jan', 'jan_h'), ('fatima', 'fatima_e'), ('sarah', 'sarah_c'), ('marcus', 'marcus_o'))}
 
     taken = {u.username.lower() for u in User.query.filter(User.username.isnot(None)).all()}
     rows = User.query.filter(User.username.is_(None)).order_by(User.id).all()
@@ -951,7 +948,7 @@ def create_app():
         name='google',
         client_id=app.config['GOOGLE_CLIENT_ID'],
         client_secret=app.config['GOOGLE_CLIENT_SECRET'],
-        server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
+        server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',   # gu's client
         client_kwargs={'scope': 'openid email profile'},
     )
 
@@ -1109,6 +1106,8 @@ def create_app():
     app.jinja_env.globals['has_feature'] = tenants.has_feature
     app.jinja_env.globals['theme_css'] = tenants.theme_css
     app.jinja_env.globals['brand_style_element'] = lambda: tenants.setting('STYLE_ELEMENT')
+    from app.routes.auth import google_enabled
+    app.jinja_env.globals['google_enabled'] = google_enabled
 
     @app.context_processor
     def inject_brand():

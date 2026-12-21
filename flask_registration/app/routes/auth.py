@@ -3,6 +3,7 @@ import secrets
 from datetime import datetime, timezone
 
 from flask import Blueprint, render_template, redirect, url_for, flash, request, session, jsonify, current_app, abort
+from markupsafe import escape
 from flask_babel import gettext
 from flask_login import logout_user, login_required, current_user
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
@@ -47,7 +48,9 @@ def _verify_reset_token(token):
 def _send_reset_email(user, reset_url, lang):
     # In the language of the request (lang), Dutch when unknown.
     with i18n.force(lang):
-        subject = gettext('Global Union Forum: reset your password')
+        site = tenants.setting('SITE_NAME')
+        # TRANSLATORS: subject of the mail to reset a password; %(site)s is the name of the platform.
+        subject = gettext('%(site)s: reset your password', site=site)
         # gettext outside the f-strings, so pybabel extract finds the msgids.
         lines = (gettext('Hi %(name)s,', name=user.first_name),
                  gettext('You requested a password reset. Click the link below to choose a new password:'),
@@ -59,7 +62,7 @@ def _send_reset_email(user, reset_url, lang):
             f"<p><a href='{reset_url}'>{reset_url}</a></p>"
             f"<p>{lines[2]}</p>"
             f"<p>{lines[3]}</p>"
-            f"<p>Global Union Forum</p>"
+            f"<p>{escape(site)}</p>"
         )
     ok = send_email(user.email, subject, with_home_footer(html, lang))
     if not ok:
@@ -212,16 +215,50 @@ def wachtwoord_reset(token):
                            password_mismatch=errors.get("password_mismatch", False))
 
 
+GOOGLE_METADATA_URL = 'https://accounts.google.com/.well-known/openid-configuration'
+
+
+def _google_credentials():
+    """The client id and secret of the current brand (GOOGLE_ENV names their
+    variables; gu's are in the configuration), or None without both."""
+    import os
+    id_name, secret_name = tenants.setting('GOOGLE_ENV')
+    values = [current_app.config.get(name) or os.environ.get(name, '') for name in (id_name, secret_name)]
+    return tuple(values) if all(v.strip() for v in values) else None
+
+
+def google_enabled():
+    """Whether the brand signs in with Google: the button and the routes."""
+    return _google_credentials() is not None
+
+
+def google_client():
+    """The Google client of the current brand: gu's is oauth.google (its
+    configuration), another brand gets one of its own; 404 without credentials."""
+    credentials = _google_credentials()
+    if credentials is None:
+        abort(404)
+    if tenants.setting('GOOGLE_ENV') == ('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'):
+        return oauth.google
+    name = f'google_{tenants.slug()}'
+    if name not in oauth._registry:
+        oauth.register(name=name, client_id=credentials[0], client_secret=credentials[1],
+                       server_metadata_url=GOOGLE_METADATA_URL, client_kwargs={'scope': 'openid email profile'})
+    return oauth.create_client(name)
+
+
 @auth.route('/auth/google')
 @limiter.limit("20 per minute", key_func=real_client_ip)
 def auth_google():
+    client = google_client()
     redirect_uri = url_for('auth.auth_google_callback', _external=True)
-    return oauth.google.authorize_redirect(redirect_uri)
+    return client.authorize_redirect(redirect_uri)
 
 
 @auth.route('/auth/google/callback')
 @limiter.limit("20 per minute", key_func=real_client_ip)
 def auth_google_callback():
+    client = google_client()
     lang = i18n.current()
     oauth_error = request.args.get('error')
     if oauth_error:
@@ -232,7 +269,7 @@ def auth_google_callback():
         )
         return redirect(url_for('auth.login'))
     try:
-        token = oauth.google.authorize_access_token()
+        token = client.authorize_access_token()
     except Exception as exc:
         current_app.logger.error(
             f"Google OAuth token-uitwisseling mislukt: {type(exc).__name__}: {exc}"

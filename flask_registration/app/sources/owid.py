@@ -33,7 +33,8 @@ import requests
 from app.sources import SourceError
 
 BASE = 'https://ourworldindata.org/grapher/'
-USER_AGENT = 'GlobalUnionForum/1.0 (+https://globalunionforum.org)'
+# The same for every brand: the name of the platform (multi-tenant step 3).
+USER_AGENT = 'OpenDemocracyPlatform/1.0'
 TIMEOUT = 20
 SLUG_RE = re.compile(r'^[a-z0-9-]{1,200}$')
 DEFAULT_LICENSE = 'CC BY 4.0'

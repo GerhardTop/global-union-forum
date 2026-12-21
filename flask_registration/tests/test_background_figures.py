@@ -16,7 +16,7 @@ import requests
 
 from app import background_figures as bf, content_jobs, issue_proposals as ip, issues, quality
 from app.models import (ChartBlock, ChartSelectionRun, ChartSnapshot, FactChart, Issue, IssueProposalFact,
-                        Post, SYSTEM_USERNAME)
+                        Post, system_username)
 from app.sources import SourceError, owid
 from app.utils import is_username_valid_format
 from tests.test_delete_issue import _cleanup, _clean_session  # noqa: F401  (autouse fixture)
@@ -163,9 +163,12 @@ def test_with_the_switch_off_nothing_starts(app, db, make_user, made, monkeypatc
     assert db.session.get(ChartSelectionRun, old.id).attempts == 1
 
 
-def test_the_system_author_can_never_be_a_member():
-    assert not is_username_valid_format(SYSTEM_USERNAME)
-    assert len(SYSTEM_USERNAME) <= 30
+def test_the_system_author_can_never_be_a_member(app, two_brands):
+    from app import tenants
+    for brand in ('gu', 'test2'):
+        with tenants.activate(brand):
+            assert not is_username_valid_format(system_username()), brand
+            assert len(system_username()) <= 30
 
 
 # ── A round ──────────────────────────────────────────────────────────────
@@ -185,7 +188,8 @@ def test_a_round_publishes_a_chart_fact_and_links_it(app, db, make_user, made, s
     (chart,) = _charts(issue)
     post = db.session.get(Post, chart.post_id)
     assert (post.author_username, post.author_name, post.author_role, post.user_id) == (
-        SYSTEM_USERNAME, 'Global Union Forum', 'system', None)
+        'global.union', 'Global Union Forum', 'system', None)
+    assert system_username() == 'global.union'
     assert post.public_author_name() == 'Global Union Forum'
     assert (post.kind, post.fact_type, post.fact_direction, post.source_lang) == ('feit', 'cijfer', 'neutraal', 'en')
     assert post.fact_kind == 'cijfer' and post.is_system

@@ -85,8 +85,8 @@
             </div>
             <p class="gu-sr-only" id="copyStatus" aria-live="polite"></p>
             {% if event.shared_at %}
-            {# TRANSLATORS: in the organiser's strip and the event settings after "Make public". #}
-            <p class="gu-composer__hint">{{ _('The issues of this event are publicly accessible in the Global Union forum.') }}</p>
+            {# TRANSLATORS: in the organiser's strip and the event settings after "Make public". %(short)s is the short name of the platform; it may be followed by "forum" or "Forum". #}
+            <p class="gu-composer__hint">{{ _('The issues of this event are publicly accessible in the %(short)s forum.', short=site_short) }}</p>
             {% else %}
             {# TRANSLATORS: in the organiser's strip on the event page; participants are those who have the link; "your invitation" is the one the organiser sends. #}
             <p class="gu-composer__hint">{{ _('Share the link or the QR code with the participants.') }}</p>

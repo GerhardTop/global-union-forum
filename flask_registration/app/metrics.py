@@ -94,11 +94,11 @@ MONTH_RE = re.compile(r'^\d{4}-(0[1-9]|1[0-2])$')
 def _excluded_user_ids():
     """The demo characters and the system account: their content is not
     activity of the platform."""
-    from app.models import SYSTEM_USERNAME, User
+    from app.models import User, system_username
     from app.routes.forum import DEMO_USER_EMAILS
     emails = [e.lower() for e in DEMO_USER_EMAILS.values()]
     rows = db.session.query(User.id).filter(
-        db.or_(db.func.lower(User.email).in_(emails), User.username == SYSTEM_USERNAME)).all()
+        db.or_(db.func.lower(User.email).in_(emails), User.username == system_username())).all()
     return {uid for (uid,) in rows}
 
 

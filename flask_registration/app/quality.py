@@ -64,7 +64,7 @@ _VULGAR_RULE = (
 )
 
 _JUDGE_SYSTEM = (
-    "You help the moderators of Global Union Forum, a deliberation forum, spot quality "
+    "You help the moderators of {site}, a deliberation forum, spot quality "
     "contributions. You only suggest: a human moderator confirms or rejects every suggestion.\n\n"
     "Criteria:\n"
     "K1 New argument: the contribution makes an argument that has not been made before in this "
@@ -393,7 +393,7 @@ def judge_post(post_id):
             'in the text the verdict is based on.\n\n'
             f'{language_rule(lang)}'
         )
-        system = _with_language_rule(_JUDGE_SYSTEM, lang)
+        system = _with_language_rule(tenants.named(_JUDGE_SYSTEM), lang)
         from app import ai_usage
         response = ai_usage.create(
             client, ai_usage.QUALITY,
@@ -499,7 +499,7 @@ def schedule_judgement(post_id):
 # the explanation, in the tab "By the AI" of /moderator.
 
 _ITEM_JUDGE_SYSTEM = (
-    "You help the moderators of Global Union Forum, a deliberation forum on political and "
+    "You help the moderators of {site}, a deliberation forum on political and "
     "societal questions. Give a conduct verdict on a new {what}, against only these two conduct "
     "rules:\n"
     "respect (About the idea, not the person): criticise arguments, not people. No personal "
@@ -514,7 +514,7 @@ _ITEM_JUDGE_SYSTEM = (
 )
 
 _ITEM_ON_TOPIC = {
-    'issue': ("an issue fits Global Union when it is a political or societal question. If it is "
+    'issue': ("an issue fits {site_short} when it is a political or societal question. If it is "
               "not (for example \"Does Santa Claus really exist?\"), choose doubt."),
     'proposal': ("a proposal answers the question of its issue. A proposal that has nothing to do "
                  "with the question is at least doubt; a loosely related proposal stays allowed."),
@@ -560,7 +560,7 @@ def judge_item(kind, item_id, client=None):
         what, text, source_lang = _item_texts(kind, item)
         lang = source_lang if i18n.is_enabled(source_lang) else JUDGE_LANG
         system = _with_language_rule(
-            _ITEM_JUDGE_SYSTEM.format(what=what, on_topic=_ITEM_ON_TOPIC[kind]), lang)
+            tenants.named(_ITEM_JUDGE_SYSTEM.replace('{on_topic}', _ITEM_ON_TOPIC[kind]).replace('{what}', what)), lang)
         user_msg = (
             f'New {what} to assess, as the author wrote it:\n<{what}>\n{text[:4 * _MAX_CHARS]}\n</{what}>\n\n'
             'Give the conduct verdict (conduct_verdict, and conduct_rule: respect or on_topic, or none '

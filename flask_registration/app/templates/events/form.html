@@ -176,8 +176,8 @@
         {# TRANSLATORS: section head in the event form: what happens to the issues of the event after it. #}
         <p class="gu-newissue__sectionhead">{{ _('After the event') }}</p>
         {% if event and event.shared_at %}
-        {# TRANSLATORS: in the event settings after "Make public". #}
-        <p>{{ _('The issues of this event are publicly accessible in the Global Union forum.') }}</p>
+        {# TRANSLATORS: in the event settings after "Make public". %(short)s is the short name of the platform; it may be followed by "forum" or "Forum". #}
+        <p>{{ _('The issues of this event are publicly accessible in the %(short)s forum.', short=site_short) }}</p>
         {% if can_share %}
         {# TRANSLATORS: button in the event settings: the event is visible only to its participants again. #}
         <p><button type="submit" form="shareForm" name="action" value="unshare" class="gu-btn gu-btn--ghost gu-btn--sm">{{ _('No longer public') }}</button></p>

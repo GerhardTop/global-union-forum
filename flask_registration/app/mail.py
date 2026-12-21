@@ -5,7 +5,16 @@ import resend as _resend
 from flask import has_request_context
 from app import tenants
 
-FROM_ADDRESS = "Global Union Forum <noreply@globalunionforum.org>"
+
+
+def sender():
+    """The sender of a mail of the current brand (MAIL_FROM)."""
+    return tenants.setting('MAIL_FROM')
+
+
+def central_sender():
+    """The sender of the error mail: central, that of the first brand in the register."""
+    return tenants.get(tenants.DEFAULT).settings['MAIL_FROM']
 
 
 def _client_ip() -> str:
@@ -46,12 +55,11 @@ def send_email(to: str, subject: str, html: str) -> bool:
         return False
     _resend.api_key = api_key
     try:
-        _resend.Emails.send({
-            "from": FROM_ADDRESS,
-            "to": [to],
-            "subject": subject,
-            "html": html,
-        })
+        message = {"from": sender(), "to": [to], "subject": subject, "html": html}
+        reply_to = tenants.setting('MAIL_REPLY_TO')
+        if reply_to:
+            message["reply_to"] = reply_to
+        _resend.Emails.send(message)
         print(f"[MAIL] OK → {to} (IP: {_client_ip()})", flush=True)
         return True
     except Exception as e:
@@ -68,8 +76,17 @@ def send_email(to: str, subject: str, html: str) -> bool:
 # mail: the path, the method, the type of error, a user id and the traceback,
 # never form contents, cookies, query strings or email addresses.
 
-ERROR_SUBJECT = "Global Union Forum: 500 error"
-TASK_ERROR_SUBJECT = "Global Union Forum: error in a background task"
+# The subjects name the brand where the error happened (its SITE_NAME).
+ERROR_SUBJECT = "{site}: 500 error"
+TASK_ERROR_SUBJECT = "{site}: error in a background task"
+
+
+def error_subject(task=None):
+    template = TASK_ERROR_SUBJECT if task else ERROR_SUBJECT
+    try:
+        return tenants.named(template)
+    except Exception:  # noqa: BLE001  the error mail must work without a brand too
+        return template.replace('{site}', 'Open Democracy Platform')
 
 _EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 # SQLAlchemy puts the bound values of a failed statement in its message.
@@ -122,16 +139,16 @@ def send_error_email(exc, task=None) -> bool:
     rows = "".join(f"<tr><th align='left'>{_html.escape(k)}</th><td>{_html.escape(v)}</td></tr>"
                    for k, v in _error_details(exc, task))
     body = (
-        f"<h2>{_html.escape(TASK_ERROR_SUBJECT if task else ERROR_SUBJECT)}</h2>"
+        f"<h2>{_html.escape(error_subject(task))}</h2>"
         f"<table>{rows}</table>"
         f"<p><strong>Message:</strong> {_html.escape(scrub(str(exc)))}</p>"
         f"<pre style='background:#f5f5f5;padding:16px;font-size:12px;'>{_html.escape(trace)}</pre>"
     )
     try:
         _resend.Emails.send({
-            "from": FROM_ADDRESS,
+            "from": central_sender(),
             "to": [to],
-            "subject": TASK_ERROR_SUBJECT if task else ERROR_SUBJECT,
+            "subject": error_subject(task),
             "html": body,
         })
         current_app.logger.info("Error mail sent: %s", kind)

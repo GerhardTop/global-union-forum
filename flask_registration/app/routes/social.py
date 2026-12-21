@@ -121,16 +121,21 @@ def uitnodiging():
 
     # In the inviter's language at the moment of sending (form or session).
     with i18n.force(lang):
-        subject = gettext('Invitation: join the Global Union Forum conversation')
-        body = (
-            gettext('Hi,') + "\n\n"
-            + gettext('%(sender)s invites you to join Global Union Forum, a think tank exploring whether the '
-                      'success of the European Union can be replicated worldwide.', sender=sender_name) + "\n\n"
-        )
+        site = tenants.setting('SITE_NAME')
+        # TRANSLATORS: subject of the invitation mail; %(site)s is the name of the platform.
+        subject = gettext('Invitation: join the %(site)s conversation', site=site)
+        if tenants.has_feature('think_tank'):
+            # TRANSLATORS: in the invitation mail; %(site)s is the name of the platform (a think tank).
+            pitch = gettext('%(sender)s invites you to join %(site)s, a think tank exploring whether the '
+                            'success of the European Union can be replicated worldwide.', sender=sender_name, site=site)
+        else:
+            # TRANSLATORS: in the invitation mail of a platform without a pitch of its own; %(site)s is its name.
+            pitch = gettext('%(sender)s invites you to join the conversation on %(site)s.', sender=sender_name, site=site)
+        body = gettext('Hi,') + "\n\n" + pitch + "\n\n"
         if invite_message:
 # TRANSLATORS: in the invitation mail, above the message of the sender; %(sender)s is their name. fr: %(sender)s brings its own "de" or "d'" (fr_of), so leave "de" out before it.
             body += gettext('Personal message from %(sender)s:', sender=i18n.fr_of(sender_name)) + f'\n"{invite_message}"\n\n'
-        body += gettext('Create a free account here:') + f"\n{register_url}\n\nGlobal Union Forum"
+        body += gettext('Create a free account here:') + f"\n{register_url}\n\n{site}"
 
     html = body.replace("\n", "<br>")
     ok = send_email(invite_email, subject, with_home_footer(html, lang))
@@ -187,13 +192,13 @@ def feedback():
         )
         return redirect(url_for("main.index"))
 
-    subject = f"Feedback van {name} via Global Union Forum"
+    subject = f"Feedback van {name} via {tenants.setting('SITE_NAME')}"
     html = (
         f"<p><strong>Naam:</strong> {name}</p>"
         f"<p><strong>E-mail:</strong> {email}</p>"
         f"<p><strong>Bericht:</strong><br>{message.replace(chr(10), '<br>')}</p>"
     )
-    ok = send_email("feedback@globalunionforum.org", subject, with_home_footer(html))
+    ok = send_email(tenants.setting('FEEDBACK_ADDRESS'), subject, with_home_footer(html))
     if ok:
         flash(
             gettext('Thanks for your feedback.'),

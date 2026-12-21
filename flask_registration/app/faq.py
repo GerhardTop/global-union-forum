@@ -5,8 +5,8 @@ catalog (multilingual phase 0, step 3). One list of themes, each with
 in app/translations. Every msgid has a translator comment (faq, thema N /
 vraag N.M / antwoord N.M) so the catalog stays readable.
 
-"Global Union", "Global Union Forum" and "Freedom for all" stay
-untranslated. The answer with a link has an %(url)s placeholder and is
+Brand names stay untranslated. The first two themes are those of gu (its
+FAQ_THEMES setting): a brand without them gets the shared themes only. The answer with a link has an %(url)s placeholder and is
 rendered as Markup; the rest is plain text that the template escapes.
 
 Extract with: pybabel extract -F babel.cfg -k lazy_gettext -c TRANSLATORS: -o messages.pot app
@@ -57,6 +57,15 @@ _DOUBLE_VOTING = lazy_gettext('It cannot be prevented completely. A new account 
                               'right to vote first, with quality contributions. One account per person is a rule, and '
                               'moderation steps in when there is abuse. This makes mass fake voting a lot of work for '
                               'little gain.')
+
+# The age answer names the platform (%(site)s).
+# TRANSLATORS: faq, vraag 4.5b en antwoord 4.5b (artboard 20: the checkbox "I am 16 or older" at sign-up); %(site)s is the name of the platform.
+_AGE = lazy_gettext('In the Netherlands and much of Europe you can give consent for the use of your personal data '
+                    'yourself from the age of 16. If you are younger, you need permission from a parent. That is '
+                    'why %(site)s is open from 16.')
+
+# The themes of one brand: (key in FAQ_THEMES, theme). The rest is shared.
+BRAND_THEMES = {}
 
 FAQ = [
     # TRANSLATORS: faq, thema 1
@@ -184,11 +193,8 @@ FAQ = [
         # TRANSLATORS: faq, vraag 4.5 en antwoord 4.5
         (lazy_gettext('What is the minimum age?'),
          lazy_gettext('Sixteen.')),
-        # TRANSLATORS: faq, vraag 4.5b en antwoord 4.5b (artboard 20: the checkbox "I am 16 or older" at sign-up)
-        (lazy_gettext('Why do I have to be 16 or older?'),
-         lazy_gettext('In the Netherlands and much of Europe you can give consent for the use of your personal data '
-                       'yourself from the age of 16. If you are younger, you need permission from a parent. That is '
-                       'why Global Union Forum is open from 16.')),
+        # TRANSLATORS: faq, vraag 4.5b (artboard 20: the checkbox "I am 16 or older" at sign-up)
+        (lazy_gettext('Why do I have to be 16 or older?'), _AGE),
         # TRANSLATORS: faq, vraag 4.6 en antwoord 4.6
         (lazy_gettext('How do I delete my account or my data?'),
          lazy_gettext('You can do that in your account settings or on request. Your personal data, such as your email '
@@ -223,8 +229,12 @@ def themes(participants=False, events=False):
     question about the voluntary questions only with participants (the switch
     PARTICIPANT_PROFILE). With events (the switch EVENTS) one sentence more
     in the answers about the right to vote and about double voting."""
+    from app import tenants
+    own = tenants.setting('FAQ_THEMES') or ()
     out = []
-    for theme, questions in FAQ:
+    for index, (theme, questions) in enumerate(FAQ):
+        if BRAND_THEMES.get(index, None) not in (None, *own):
+            continue
         rows = []
         for question, answer in questions:
             if answer is _PARTICIPANTS and not participants:
@@ -244,6 +254,8 @@ def themes(participants=False, events=False):
             elif answer is _EVENT_ORGANISE:
                 from flask import url_for
                 answer = Markup(str(answer) % {'url': url_for('events.lookup')})
+            elif answer is _AGE:
+                answer = str(answer) % {'site': tenants.setting('SITE_NAME')}
             elif answer is _DOUBLE_VOTING and events:
                 answer = str(answer) + ' ' + str(_EVENT_DOUBLE_VOTING)
             else:
@@ -251,3 +263,7 @@ def themes(participants=False, events=False):
             rows.append((str(question), answer))
         out.append((str(theme), rows))
     return out
+
+
+# The first two themes (the platform and its manifesto) are those of gu.
+BRAND_THEMES.update({0: 'gu', 1: 'gu'})

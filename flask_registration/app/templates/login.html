@@ -114,7 +114,7 @@
       </button>
     </form>
 
-    <div class="gu-auth__or">
+    {% if google_enabled() %}<div class="gu-auth__or">
       <span>{{ _('or') }}</span>
     </div>
 
@@ -127,7 +127,7 @@
         <path fill="none" d="M0 0h48v48H0z"/>
       </svg>
       {{ _('Sign in with Google') }}
-    </a>
+    </a>{% endif %}
 
     <hr class="gu-auth__divider">
 

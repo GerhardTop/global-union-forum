@@ -243,7 +243,7 @@ def detach_proposal(proposal_id):
 # ── The prompts (English, fixed in code) ─────────────────────────────────
 
 _TERMS_SYSTEM = (
-    "You help Global Union Forum, a deliberation platform, find background figures for an issue that "
+    "You help {site}, a deliberation platform, find background figures for an issue that "
     "people discuss and vote on. The figures come from Our World in Data (OWID). Give at most "
     f"{MAX_TERMS} short English search terms (one to four words each) for OWID charts that would help "
     "people think well about this issue and about the different sides of it. Prefer measurable "
@@ -255,7 +255,7 @@ _TERMS_SYSTEM = (
 )
 
 _SELECTION_SYSTEM = (
-    "You choose background figures for an issue on Global Union Forum, a deliberation platform where "
+    "You choose background figures for an issue on {site}, a deliberation platform where "
     "people discuss proposals and vote on them. You only choose; the figures come straight from Our "
     "World in Data (OWID) and the platform draws the charts itself. You never write a number.\n\n"
     "Rules:\n"
@@ -324,8 +324,8 @@ _SELECTION_SYSTEM_BOTH = (_SELECTION_SYSTEM
 
 # Step 3b: the choice per dimension of the Eurostat tables of a round.
 _DIMENSION_SYSTEM = (
-    "You choose, for tables of Eurostat that were chosen as background figures for an issue on Global Union "
-    "Forum, one value for each dimension that has several. For each dimension choose exactly one code from the "
+    "You choose, for tables of Eurostat that were chosen as background figures for an issue on {site}, "
+    "one value for each dimension that has several. For each dimension choose exactly one code from the "
     "list. For breakdown dimensions you must choose the total; if there is no total, answer null for that "
     "table. For the unit choose a relative measure "
     "(percentage, rate, per capita, share) over an absolute number, and for an index the most recent base year. "
@@ -336,7 +336,7 @@ _DIMENSION_SYSTEM = (
 # Step 1t (C1): one question per chosen chart, to a second model that sees
 # only the issue (and a request) and that chart.
 _RELEVANCE_SYSTEM = (
-    "You check one background chart for an issue on Global Union Forum, a deliberation platform where people "
+    "You check one background chart for an issue on {site}, a deliberation platform where people "
     "discuss proposals and vote on them. Question: Would a participant see at once why this chart belongs to "
     "this issue? Score from 1 to 5: 5 the link is obvious and direct, 4 clear, 3 only after some thought, 2 "
     "loose, 1 none. Judge only the fit with the issue, not the quality of the data. Answer with JSON only: "
@@ -357,7 +357,9 @@ def _parse_json(text):
 
 
 def _ask(client, model, system, user_msg, max_tokens):
+    """Ask the model; the prompt names the brand ({site}, tenants.named)."""
     from app import ai_usage
+    system = tenants.named(system)
     response = ai_usage.create(client, ai_usage.BACKGROUND_FIGURES, model=model, max_tokens=max_tokens,
                                system=system, messages=[{'role': 'user', 'content': user_msg}])
     from app import quality
@@ -792,7 +794,7 @@ def prepare_eurostat(items, ctx, candidates, client, http, out, now=None):
     if not needing:
         return result
     user_msg = dimension_prompt(needing, candidates)
-    out.prompts.append((_DIMENSION_SYSTEM, user_msg))
+    out.prompts.append((tenants.named(_DIMENSION_SYSTEM), user_msg))
     text = _ask(client, SELECTION_MODEL, _DIMENSION_SYSTEM, user_msg, 1500)
     out.responses.append(text)
     answer = _parse_json(text)
@@ -1331,7 +1333,7 @@ def select(ctx, client, http=None):
     terms_system = _TERMS_SYSTEM_BOTH if both else _TERMS_SYSTEM
     selection_system = _SELECTION_SYSTEM_BOTH if both else _SELECTION_SYSTEM
     user_msg = terms_prompt(ctx)
-    out.prompts.append((terms_system, user_msg))
+    out.prompts.append((tenants.named(terms_system), user_msg))
     text = _ask(client, quality.JUDGE_MODEL, terms_system, user_msg, 300)
     out.responses.append(text)
     terms = [t.strip() for t in _parse_json(text).get('terms') or [] if isinstance(t, str) and t.strip()]
@@ -1372,7 +1374,7 @@ def select(ctx, client, http=None):
         return out
 
     user_msg = selection_prompt(ctx, out.candidates, both)
-    out.prompts.append((selection_system, user_msg))
+    out.prompts.append((tenants.named(selection_system), user_msg))
     text = _ask(client, SELECTION_MODEL, selection_system, user_msg, 2000)
     out.responses.append(text)
     out.answer = _parse_json(text)
@@ -1395,7 +1397,7 @@ def select(ctx, client, http=None):
         user_msg = selection_prompt(ctx, remaining, both) + (
             '\n\nThese charts could not be used because they show several measures: '
             + ', '.join(tried) + '. Choose again, or choose none.')
-        out.prompts.append((selection_system, user_msg))
+        out.prompts.append((tenants.named(selection_system), user_msg))
         text = _ask(client, SELECTION_MODEL, selection_system, user_msg, 2000)
         out.responses.append(text)
         out.retried = True
@@ -1436,7 +1438,7 @@ def check_relevance(ctx, out, client):
     kept = []
     for item in out.accepted:
         user_msg = relevance_prompt(ctx, item)
-        out.prompts.append((_RELEVANCE_SYSTEM, user_msg))
+        out.prompts.append((tenants.named(_RELEVANCE_SYSTEM), user_msg))
         text = _ask(client, quality.JUDGE_MODEL, _RELEVANCE_SYSTEM, user_msg, 200)
         out.responses.append(text)
         try:
@@ -1471,7 +1473,7 @@ def _check_items(items, ctx, candidates, http, out, room, reasons, prepared=None
 def publish(ctx, outcome):
     """The facts, charts, snapshots and links of a round. Does not commit."""
     from app import content_jobs
-    from app.models import (FACT_KIND, SYSTEM_NAME, SYSTEM_ROLE, SYSTEM_USERNAME, FactChart, IssueProposalFact,
+    from app.models import (FACT_KIND, SYSTEM_ROLE, FactChart, system_name, system_username, IssueProposalFact,
                             Post)
     from app.sources import countries, eurostat, owid
     for item in outcome.accepted:
@@ -1480,8 +1482,8 @@ def publish(ctx, outcome):
             title = title[:99].rstrip() + '…'
         default_url = (f'https://ourworldindata.org/grapher/{item.slug}' if item.source == 'owid'
                        else eurostat.BROWSER_URL.format(code=item.slug))
-        post = Post(thread_id=ctx.issue.thread_id, user_id=None, author_name=SYSTEM_NAME,
-                    author_username=SYSTEM_USERNAME, author_role=SYSTEM_ROLE, body=item.reason, source_lang='en',
+        post = Post(thread_id=ctx.issue.thread_id, user_id=None, author_name=system_name(),
+                    author_username=system_username(), author_role=SYSTEM_ROLE, body=item.reason, source_lang='en',
                     kind=FACT_KIND, fact_type='cijfer', fact_direction='neutraal', fact_title=title,
                     fact_source=(item.parsed.source_url or default_url)[:500])
         db.session.add(post)

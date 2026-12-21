@@ -132,7 +132,7 @@ def test_fetch_gets_csv_and_metadata_with_our_user_agent(metadata):
     urls = [c[0] for c in http.calls]
     assert urls == [f'https://ourworldindata.org/grapher/{SLUG}.csv?csvType=full&useColumnShortNames=true',
                     f'https://ourworldindata.org/grapher/{SLUG}.metadata.json']
-    assert all(c[1]['User-Agent'] == 'GlobalUnionForum/1.0 (+https://globalunionforum.org)' and c[2] == 20
+    assert all(c[1]['User-Agent'] == 'OpenDemocracyPlatform/1.0' and c[2] == 20
                for c in http.calls)
 
 
