@@ -36,7 +36,7 @@ AFTER_END = ('public', 'private', 'later')
 
 
 def enabled(app=None):
-    return bool((app or current_app).config.get('EVENTS'))
+    return bool(tenants.setting('EVENTS', app))
 
 
 # Step 1i (K2): the event page is /<code>, read by this converter: exactly 8

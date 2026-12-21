@@ -5,6 +5,7 @@ from flask_babel import gettext, get_locale
 from sqlalchemy import or_
 from flask_login import login_required, current_user
 
+from app import tenants
 from app import db, i18n
 from app.forms import AdminActionForm
 from app.models import ROLES, User, Thread, Post, PostLike, QualityAward, QualityReport
@@ -954,7 +955,7 @@ def _metrics_page(errors=None, form_values=None, status=200):
             table_rows=[(long[i], [_metric_text(m, data[m.key][i], locale) for m, _name in columns])
                         for i in range(len(months) - 1, -1, -1)])
         blocks.append(SimpleNamespace(key=block, title=_METRIC_BLOCK_LABELS[block](), cards=cards, table=table))
-    costs = (FixedCost.query.filter_by(tenant=metrics.TENANT)
+    costs = (FixedCost.query.filter_by(tenant=tenants.slug())
              .order_by(FixedCost.month.desc(), FixedCost.id.desc()).all())
     from babel.numbers import format_decimal
     return render_template('admin/metrics.html', blocks=blocks, show_all=show_all, costs=costs,
@@ -1022,14 +1023,14 @@ def metrics_fixed_cost(cost_id=None):
         abort(400)
     cost = None
     if cost_id is not None:
-        cost = FixedCost.query.filter_by(id=cost_id, tenant=metrics.TENANT).first_or_404()
+        cost = FixedCost.query.filter_by(id=cost_id, tenant=tenants.slug()).first_or_404()
     month, kind, amount, errors = _fixed_cost_values()
     if errors:
         key = str(cost_id) if cost_id else 'new'
         return _metrics_page(errors={key: errors}, form_values={key: request.form}, status=422)
     months = {month}
     if cost is None:
-        db.session.add(FixedCost(tenant=metrics.TENANT, month=month, kind=kind, amount=amount))
+        db.session.add(FixedCost(tenant=tenants.slug(), month=month, kind=kind, amount=amount))
     else:
         months.add(cost.month)
         cost.month, cost.kind, cost.amount = month, kind, amount
@@ -1051,7 +1052,7 @@ def metrics_fixed_cost_delete(cost_id):
         abort(403)
     if not AdminActionForm().validate_on_submit():
         abort(400)
-    cost = FixedCost.query.filter_by(id=cost_id, tenant=metrics.TENANT).first_or_404()
+    cost = FixedCost.query.filter_by(id=cost_id, tenant=tenants.slug()).first_or_404()
     month = cost.month
     db.session.delete(cost)
     db.session.flush()

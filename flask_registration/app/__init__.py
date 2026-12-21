@@ -18,6 +18,7 @@ from config import Config, engine_options, ratelimit_storage_uri
 # limiter.init_app(app) hieronder draait — zie app/rate_limit_storage.py.
 from . import rate_limit_storage  # noqa: F401  (side effect on import: registers the SQL storage backend)
 from .utils import real_client_ip
+from . import tenants
 
 db = SQLAlchemy()
 bcrypt = Bcrypt()
@@ -665,11 +666,11 @@ def _migrate_quality_status(existing):
         conn.commit()
     # Eenmalig, alleen nu de kolom nieuw is: bestaande toekenningen meetellen
     # (zie _initial_status_backfill, na het seeden in create_app).
-    global _QUALITY_STATUS_COLUMN_ADDED
-    _QUALITY_STATUS_COLUMN_ADDED = True
+    _QUALITY_STATUS_COLUMN_ADDED.add(tenants.slug())
 
 
-_QUALITY_STATUS_COLUMN_ADDED = False
+# The brands (slugs) whose users table got the column at this start.
+_QUALITY_STATUS_COLUMN_ADDED = set()
 
 
 def _initial_status_backfill():
@@ -1076,6 +1077,7 @@ def create_app():
     app.jinja_env.globals['new_item'] = lambda created_at, author_id, previous: (
         'new' if _nm.is_new_item(created_at, author_id, previous, _cu) else '')
     app.jinja_env.globals['new_menu_dot'] = lambda: _nm.menu_dot(_cu)
+    app.jinja_env.globals['new_markers_on'] = lambda: _nm.enabled()
 
     @app.before_request
     def _new_markers_since():
@@ -1156,7 +1158,7 @@ def create_app():
         _seed_forum()
         from app.quality import seed_demo_awards
         seed_demo_awards()
-        if _QUALITY_STATUS_COLUMN_ADDED:
+        if tenants.slug() in _QUALITY_STATUS_COLUMN_ADDED:
             _initial_status_backfill()
 
     from werkzeug.middleware.proxy_fix import ProxyFix
@@ -1166,7 +1168,6 @@ def create_app():
     # Brands (app/tenants.py): the brand follows from the domain, in a layer
     # right after ProxyFix (so with the forwarded host), before Flask opens
     # the session. An unknown domain gets a bare 404.
-    from app import tenants
     app.wsgi_app = ProxyFix(tenants.HostCheck(app.wsgi_app, production=_production,
                                               enabled=app.config.get('HOST_CHECK', True)),
                             x_for=0, x_proto=1, x_host=1)

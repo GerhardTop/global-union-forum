@@ -307,7 +307,7 @@ def test_fixed_costs_add_change_delete(app, clean):
 def test_the_overview_starts_at_the_first_month_with_figures(app, clean, monkeypatch):
     now = metrics.current_month()
     start = metrics.previous(metrics.previous(now))
-    monkeypatch.setattr(metrics, 'start_month', lambda tenant=metrics.TENANT: start)
+    monkeypatch.setattr(metrics, 'start_month', lambda tenant=None: start)
     assert metrics.overview_months() == [start, metrics.previous(now), now]        # not 12 months
     assert metrics.overview_months(all_months=True) == [start, metrics.previous(now), now]
     # A difference of 0 reads "equal to <month>", not "+0".

@@ -7,6 +7,7 @@ DEFAULT_LANGUAGE, SOURCE_LANGUAGE). The values are read on every call, so a
 test can switch a language on by patching config.ENABLED_LANGUAGES.
 """
 import config
+from app import tenants
 
 
 def _register():
@@ -50,7 +51,7 @@ def remember(code):
 
 def enabled_codes():
     """The codes of the enabled languages, in register order of ENABLED_LANGUAGES."""
-    return list(config.ENABLED_LANGUAGES)
+    return list(tenants.setting('ENABLED_LANGUAGES', default=config.ENABLED_LANGUAGES))
 
 
 def enabled_languages():
@@ -60,7 +61,7 @@ def enabled_languages():
 
 
 def is_enabled(code):
-    return code in config.ENABLED_LANGUAGES
+    return code in tenants.setting('ENABLED_LANGUAGES', default=config.ENABLED_LANGUAGES)
 
 
 def language_name(code):

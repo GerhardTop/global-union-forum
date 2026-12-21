@@ -34,11 +34,11 @@ from typing import Callable, Optional
 from flask import request
 from sqlalchemy import select as sa_select
 
+from app import tenants
 from app import db
 
 log = logging.getLogger(__name__)
 
-TENANT = 'gu'
 
 REACH, ACTIVITY, QUALITY, COSTS = 'reach', 'activity', 'quality', 'costs'
 BLOCKS = (REACH, ACTIVITY, QUALITY, COSTS)
@@ -257,11 +257,11 @@ def _ai_costs(start, end, excluded):
     months before the AI usage was recorded."""
     from app import ai_usage
     from app.models import AiUsage
-    first = db.session.query(db.func.min(AiUsage.created_at)).filter(AiUsage.tenant == TENANT).scalar()
+    first = db.session.query(db.func.min(AiUsage.created_at)).filter(AiUsage.tenant == tenants.slug()).scalar()
     if first is None or end <= datetime(first.year, first.month, 1):
         return None
     rows = (db.session.query(AiUsage.model, db.func.sum(AiUsage.input_tokens), db.func.sum(AiUsage.output_tokens))
-            .filter(_in(AiUsage.created_at, start, end), AiUsage.tenant == TENANT)
+            .filter(_in(AiUsage.created_at, start, end), AiUsage.tenant == tenants.slug())
             .group_by(AiUsage.model).all())
     return round(sum(ai_usage.price(model, tin or 0, tout or 0) for model, tin, tout in rows), 2)
 
@@ -270,7 +270,7 @@ def _fixed_costs(start, end, excluded):
     from app.models import FixedCost
     month = month_of(start)
     total = (db.session.query(db.func.sum(FixedCost.amount))
-             .filter(FixedCost.tenant == TENANT, FixedCost.month == month).scalar())
+             .filter(FixedCost.tenant == tenants.slug(), FixedCost.month == month).scalar())
     return round(float(total), 2) if total is not None else 0.0
 
 
@@ -314,8 +314,9 @@ def _table():
     return MonthlyMetric.__table__
 
 
-def stored(months=None, tenant=TENANT):
+def stored(months=None, tenant=None):
     """{month: {key: value}} of the stored rows."""
+    tenant = tenant or tenants.slug()
     t = _table()
     query = db.select(t.c.month, t.c.key, t.c.value).where(t.c.tenant == tenant)
     if months is not None:
@@ -326,7 +327,8 @@ def stored(months=None, tenant=TENANT):
     return out
 
 
-def is_closed(month, tenant=TENANT):
+def is_closed(month, tenant=None):
+    tenant = tenant or tenants.slug()
     t = _table()
     return db.session.execute(db.select(t.c.id).where(t.c.tenant == tenant, t.c.month == month,
                                                       t.c.key == CLOSED_KEY)).first() is not None
@@ -339,9 +341,10 @@ def compute(month, excluded=None):
     return {m.key: m.compute(start, end, excluded) for m in METRICS if m.compute}
 
 
-def _store_missing(month, values, tenant=TENANT):
+def _store_missing(month, values, tenant=None):
     """Insert the figures of the month that have no row yet. A figure
     without a value (None) gets no row: empty, not 0."""
+    tenant = tenant or tenants.slug()
     t = _table()
     have = set(stored([month], tenant).get(month, {}))
     now = datetime.utcnow()
@@ -360,10 +363,11 @@ def _store_missing(month, values, tenant=TENANT):
 REDEFINED = {'representativeness': datetime(2026, 12, 21, 20, 0)}   # UTC: only voters count
 
 
-def recompute_redefined(tenant=TENANT):
+def recompute_redefined(tenant=None):
     """Compute again the stored rows of a figure whose definition changed
     (REDEFINED); idempotent, as a recomputed row is newer than the change.
     Returns the number of rows changed."""
+    tenant = tenant or tenants.slug()
     t = _table()
     excluded = None
     changed = 0
@@ -389,9 +393,10 @@ def recompute_redefined(tenant=TENANT):
     return changed
 
 
-def close_month(month, tenant=TENANT):
+def close_month(month, tenant=None):
     """Store the figures of a finished month, once: a second call adds
     nothing. Returns the number of rows added."""
+    tenant = tenant or tenants.slug()
     if month >= current_month():
         raise ValueError('only a finished month can be closed')
     added = _store_missing(month, compute(month), tenant)
@@ -432,8 +437,9 @@ def fill():
     return out
 
 
-def refresh_fixed_costs(month, tenant=TENANT):
+def refresh_fixed_costs(month, tenant=None):
     """After a change in the fixed costs: the stored figure of a closed month follows."""
+    tenant = tenant or tenants.slug()
     if not is_closed(month, tenant):
         return
     t = _table()
@@ -451,8 +457,10 @@ _BOT = re.compile(r'bot|crawl|spider|slurp|scrap|curl|wget|python|httpx|requests
 _SKIP_PREFIXES = ('/admin', '/intern', '/static')
 
 _lock = threading.Lock()
-_pending = {}               # {month: views not yet written}
-_last_flush = [time.monotonic()]
+# Per brand (multi-tenant step 1): the views not yet written and when they
+# were last written, {slug: {month: views}} and {slug: monotonic time}.
+_pending = {}
+_last_flush = {}
 _app = [None]
 
 
@@ -471,32 +479,36 @@ def counts(response):
 
 
 def count_view(response):
-    """after_request: count the view in memory; at most once an hour the
-    count goes to the database. Never breaks the answer."""
+    """after_request: count the view in memory, per brand; at most once an
+    hour the count of the brand goes to its database. Never breaks the answer."""
     try:
+        brand = tenants.slug()
         if counts(response):
             with _lock:
                 month = current_month()
-                _pending[month] = _pending.get(month, 0) + 1
-        if time.monotonic() - _last_flush[0] >= FLUSH_SECONDS:
-            flush()
+                views = _pending.setdefault(brand, {})
+                views[month] = views.get(month, 0) + 1
+        if time.monotonic() - _last_flush.setdefault(brand, time.monotonic()) >= FLUSH_SECONDS:
+            flush(brand)
     except Exception:
         log.warning('Page views: counting failed', exc_info=True)
     return response
 
 
-def pending(month):
+def pending(month, tenant=None):
+    tenant = tenant or tenants.slug()
     with _lock:
-        return _pending.get(month, 0)
+        return _pending.get(tenant, {}).get(month, 0)
 
 
-def flush(tenant=TENANT):
-    """Add the counts of this process to the rows of their months, over a
-    connection of its own (apart from the request's session)."""
+def flush(tenant=None):
+    """Add the counts of this process for the brand to the rows of their
+    months, in the database of the brand, over a connection of its own
+    (apart from the request's session)."""
+    tenant = tenant or tenants.slug()
     with _lock:
-        todo = dict(_pending)
-        _pending.clear()
-        _last_flush[0] = time.monotonic()
+        todo = dict(_pending.pop(tenant, {}))
+        _last_flush[tenant] = time.monotonic()
     if not todo:
         return 0
     t = _table()
@@ -511,22 +523,27 @@ def flush(tenant=TENANT):
                                                    value=float(views), computed_at=datetime.utcnow()))
     except Exception:
         with _lock:                 # keep them for the next try
-            for month, views in todo.items():
-                _pending[month] = _pending.get(month, 0) + views
+            views = _pending.setdefault(tenant, {})
+            for month, count in todo.items():
+                views[month] = views.get(month, 0) + count
         log.warning('Page views: writing failed', exc_info=True)
         return 0
     return sum(todo.values())
 
 
 def _flush_at_exit():
+    """Write what is left of every brand, each in its own database."""
     app = _app[0]
     if app is None:
         return
-    try:
-        with app.app_context():
-            flush()
-    except Exception:
-        pass
+    with _lock:
+        brands = [brand for brand, views in _pending.items() if views]
+    for brand in brands:
+        try:
+            with tenants.activate(brand), app.app_context():
+                flush(brand)
+        except Exception:
+            pass
 
 
 def init_app(app):
@@ -542,10 +559,11 @@ def init_app(app):
 
 # ── The overview ─────────────────────────────────────────────────────────
 
-def series(months, tenant=TENANT):
+def series(months, tenant=None):
     """{key: [value or None per month]} for these months: the stored rows of
     closed months, the live figures of the current month (page views: what
     is written plus what this process still holds)."""
+    tenant = tenant or tenants.slug()
     rows = stored(months, tenant)
     now = current_month()
     live = compute(now) if now in months else {}
@@ -567,9 +585,10 @@ def series(months, tenant=TENANT):
     return out
 
 
-def start_month(tenant=TENANT):
+def start_month(tenant=None):
     """The first month with figures: the first account, issue or
     contribution, or an earlier stored row (such as a fixed cost)."""
+    tenant = tenant or tenants.slug()
     start = first_month()
     t = _table()
     stored_first = db.session.query(db.func.min(t.c.month)).filter(t.c.tenant == tenant).scalar()
@@ -594,9 +613,10 @@ def overview_months(all_months=False):
     return out
 
 
-def csv_text(tenant=TENANT):
+def csv_text(tenant=None):
     """Every month since the start and every figure: a column per figure, a
     point as the decimal sign, an empty cell where there is no figure."""
+    tenant = tenant or tenants.slug()
     import csv
     import io
     months = overview_months(all_months=True)

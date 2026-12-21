@@ -60,7 +60,7 @@ def send_email(to: str, subject: str, html: str) -> bool:
 
 
 # ── Error mail ───────────────────────────────────────────────────────────────
-# One mail per kind of error (the exception's type name) per cooldown window
+# One mail per kind of error (the exception's type name) per brand per cooldown window
 # (_should_send_error_mail in app/__init__.py), for a crash in a request (the
 # 500 handler) and for a failure in a background task (translations after
 # saving, the hourly tick, the daily digest). The address comes from
@@ -85,7 +85,7 @@ def scrub(text: str) -> str:
 
 def _error_details(exc, task=None):
     """The rows of the mail: (label, value), without personal data."""
-    rows = []
+    rows = [("Brand", _brand())]
     if task:
         rows.append(("Task", task))
     if has_request_context():
@@ -141,12 +141,21 @@ def send_error_email(exc, task=None) -> bool:
         return False
 
 
+def _brand():
+    """The slug of the brand where the error happened ("-" when none is known)."""
+    try:
+        return tenants.slug()
+    except Exception:  # noqa: BLE001  the error mail must work without a brand too
+        return "-"
+
+
 def report_error(exc, task=None) -> bool:
-    """Mail `exc` (at most one mail per kind of error per cooldown window).
-    `task` names the background task; leave it out in a request. Never raises."""
+    """Mail `exc` (at most one mail per kind of error per brand per cooldown
+    window). `task` names the background task; leave it out in a request.
+    Never raises."""
     try:
         from app import _should_send_error_mail
-        if not _should_send_error_mail(type(exc).__name__):
+        if not _should_send_error_mail(f"{_brand()}:{type(exc).__name__}"):
             return False
         return send_error_email(exc, task=task)
     except Exception as e:  # noqa: BLE001

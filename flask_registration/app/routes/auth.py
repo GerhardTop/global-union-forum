@@ -430,7 +430,7 @@ def verify_email(token):
     user = User.query.filter_by(email=email).first_or_404()
     was_unverified = not user.verified
     back = pop_return()
-    if current_app.config.get('EVENTS'):
+    if tenants.setting('EVENTS'):
         back = safe_next(request.args.get('next'), back)
     if was_unverified:
         user.verified = True

@@ -15,6 +15,7 @@ from datetime import date, datetime
 from flask import abort, current_app
 from flask_babel import gettext, pgettext
 
+from app import tenants
 from app import db
 from app.models import IssueParticipationStats, ParticipantProfile
 from app.sources import countries
@@ -44,7 +45,7 @@ FIELDS = ('birth_year', 'gender', 'education', 'country')
 
 
 def enabled(app=None):
-    return bool((app or current_app).config.get('PARTICIPANT_PROFILE'))
+    return bool(tenants.setting('PARTICIPANT_PROFILE', app))
 
 
 def get(user):

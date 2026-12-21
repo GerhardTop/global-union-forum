@@ -23,8 +23,11 @@ in on.
 """
 from __future__ import annotations
 
+import contextlib
+import contextvars
 import os
 from dataclasses import dataclass, field
+from collections.abc import MutableMapping
 from types import MappingProxyType
 from typing import Callable, Mapping, Optional
 from urllib.parse import quote, urlunsplit
@@ -62,7 +65,8 @@ def _code_source():
     render_host = normalize_host(os.environ.get('RENDER_EXTERNAL_HOSTNAME', ''))
     if render_host and render_host not in others and render_host != 'globalunionforum.org':
         others.append(render_host)
-    return (Tenant(slug=DEFAULT, primary_domain='globalunionforum.org', other_domains=tuple(others)),)
+    return (Tenant(slug=DEFAULT, primary_domain='globalunionforum.org', other_domains=tuple(others),
+                   settings=MappingProxyType({'DEMO_CONTENT': True})),)
 
 
 _source: Callable[[], tuple] = _code_source
@@ -117,13 +121,109 @@ def by_domain(host, production=True):
     return None, False
 
 
-# ── The brand of a request ───────────────────────────────────────────────
+# ── The brand of a request, a thread or a command ────────────────────────
+
+# The brand outside a request: a thread (spawn), a command (--tenant), the
+# start of the app (the migrations per brand) or a test.
+_active = contextvars.ContextVar('guf_tenant', default=None)
+
+
+class NoTenant(RuntimeError):
+    """With MULTITENANT on, something asked for the brand where there is none."""
+
+
+def multitenant():
+    from flask import current_app, has_app_context
+    return bool(has_app_context() and current_app.config.get('MULTITENANT'))
+
+
+def _requested_slug():
+    from flask import has_request_context, request
+    if has_request_context() and ENVIRON_KEY in request.environ:
+        return request.environ[ENVIRON_KEY]
+    return _active.get()
+
 
 def current():
-    """The brand of the request (or of the thread or command)."""
-    from flask import has_request_context, request
-    slug = request.environ.get(ENVIRON_KEY) if has_request_context() else None
-    return get(slug) or get(DEFAULT)
+    """The brand of the request, the thread or the command. With MULTITENANT
+    off always gu; with it on a brand must be known, never silently gu."""
+    if not multitenant():
+        return get(DEFAULT)
+    slug = _requested_slug()
+    tenant = get(slug) if slug else None
+    if tenant is None:
+        raise NoTenant('no brand for this request, thread or command')
+    return tenant
+
+
+def slug():
+    return current().slug
+
+
+@contextlib.contextmanager
+def activate(slug_):
+    """Work as brand `slug_` outside a request (a thread, a command, the
+    start, a test)."""
+    if get(slug_) is None:
+        raise NoTenant(f'unknown brand {slug_!r}')
+    token = _active.set(slug_)
+    try:
+        yield get(slug_)
+    finally:
+        _active.reset(token)
+
+
+# ── Memory of the process per brand ──────────────────────────────────────
+
+class PerTenant(MutableMapping):
+    """A dict in the memory of the process with its own contents per brand:
+    every read and write goes to the dict of the current brand."""
+
+    def __init__(self, initial=None):
+        self._initial = dict(initial or {})
+        self._by_brand = {}
+
+    def _data(self):
+        return self._by_brand.setdefault(slug(), dict(self._initial))
+
+    def __getitem__(self, key):
+        return self._data()[key]
+
+    def __setitem__(self, key, value):
+        self._data()[key] = value
+
+    def __delitem__(self, key):
+        del self._data()[key]
+
+    def __iter__(self):
+        return iter(list(self._data()))
+
+    def __len__(self):
+        return len(self._data())
+
+
+# ── Settings per brand ────────────────────────────────────────────────────
+
+# The settings a brand can have (B12): a brand without its own value uses the
+# configuration of the installation (config.py, the environment).
+SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO', 'PARTICIPANT_PROFILE',
+            'NEW_MARKERS', 'AI_MONTHLY_TOKEN_LIMIT', 'ENABLED_LANGUAGES', 'DEMO_CONTENT')
+
+_MISSING = object()
+
+
+def setting(name, app=None, default=_MISSING):
+    """The value of a setting for the current brand: its own value, else
+    `default`, else the configuration of the app."""
+    if name not in SETTINGS:
+        raise KeyError(name)
+    value = current().settings.get(name, _MISSING)
+    if value is not _MISSING:
+        return value
+    if default is not _MISSING:
+        return default
+    from flask import current_app
+    return (app or current_app).config.get(name)
 
 
 def external_url(endpoint, **values):

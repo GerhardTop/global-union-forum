@@ -269,7 +269,7 @@ def remember_return(target, always=False):
     Only with EVENTS on, unless `always` (the page to come back to after the
     session ran out, app/sessions.py, also for signing in with Google)."""
     from flask import current_app, session
-    if not always and not current_app.config.get('EVENTS'):
+    if not always and not tenants.setting('EVENTS'):
         return
     path = safe_next(target, None)
     if path:

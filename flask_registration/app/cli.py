@@ -33,6 +33,7 @@ niet in de database; het commando telt ze alleen.
 import click
 from sqlalchemy import false, func, or_
 from sqlalchemy import select as sa_select
+from app import tenants
 
 
 def register_cli(app):
@@ -592,7 +593,7 @@ def background_figures_example(issue_id):
     from app import background_figures, db
     from app.models import Issue, IssueProposal
     from app.sources import owid
-    if not current_app.config.get('BACKGROUND_FIGURES'):
+    if not tenants.setting('BACKGROUND_FIGURES'):
         raise click.ClickException('Set BACKGROUND_FIGURES=1 first.')
     issue = db.session.get(Issue, issue_id)
     if issue is None or issue.thread_id is None:

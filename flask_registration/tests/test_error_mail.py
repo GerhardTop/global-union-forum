@@ -121,7 +121,7 @@ class TestServerErrorHandlerIntegration:
 
         # Cooldown handmatig laten verlopen door de opgeslagen timestamp
         # terug te zetten (geen echte 15 minuten wachten in de testsuite).
-        app_module._error_mail_last_sent["ValueError"] -= (
+        app_module._error_mail_last_sent["gu:ValueError"] -= (
             app_module._ERROR_MAIL_COOLDOWN_SECONDS + 1
         )
 

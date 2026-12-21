@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 from flask import current_app, has_app_context, has_request_context, request
 from sqlalchemy import event as sa_event
 
+from app import tenants
 from app import db
 
 SINCE_KEY = 'new_markers.since'
@@ -31,7 +32,7 @@ CONTRIBUTIONS = 'contrib'  # new contributions since your last visit
 def enabled(app=None):
     if app is None and not has_app_context():
         return False
-    return bool((app or current_app).config.get('NEW_MARKERS'))
+    return bool(tenants.setting('NEW_MARKERS', app))
 
 
 def _signed_in(user):
@@ -46,7 +47,7 @@ def on_for(user):
 # ── The moment the switch first went on (app_settings, once) ───────────────
 
 # The moment, once known, for the whole process (it never changes once kept).
-_SINCE = {}
+_SINCE = tenants.PerTenant()   # per brand (multi-tenant step 1)
 
 
 def since_known():

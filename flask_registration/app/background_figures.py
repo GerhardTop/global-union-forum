@@ -33,6 +33,7 @@ from datetime import datetime, timedelta
 from flask import current_app
 from sqlalchemy import event
 
+from app import tenants
 from app import db
 
 log = logging.getLogger(__name__)
@@ -113,13 +114,13 @@ _PENDING = 'background_figures_pending'
 
 
 def enabled(app=None):
-    return bool((app or current_app).config.get('BACKGROUND_FIGURES'))
+    return bool(tenants.setting('BACKGROUND_FIGURES', app))
 
 
 def eurostat_enabled(app=None):
     """Step 3b: Eurostat as a second source (EUROSTAT_FIGURES, off by default
     until the display of step 3c), only with BACKGROUND_FIGURES on."""
-    return enabled(app) and bool((app or current_app).config.get('EUROSTAT_FIGURES'))
+    return enabled(app) and bool(tenants.setting('EUROSTAT_FIGURES', app))
 
 
 def memory_key(source, slug):

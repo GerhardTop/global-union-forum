@@ -12,6 +12,7 @@ import os
 
 from flask import current_app
 
+from app import tenants
 from app import i18n
 
 FOLDER = os.path.join('video', 'uitleg')
@@ -19,7 +20,7 @@ _cache = {}   # path -> (mtime, data)
 
 
 def enabled(app=None):
-    return bool((app or current_app).config.get('EXPLAINER_VIDEO'))
+    return bool(tenants.setting('EXPLAINER_VIDEO', app))
 
 
 def _static(name):

@@ -431,12 +431,12 @@ class TestMigration:
         db.engine.dispose()  # SQLite: verse verbindingen na DROP COLUMN
         try:
             app_module._migrate_columns()
-            assert app_module._QUALITY_STATUS_COLUMN_ADDED is True
+            assert app_module._QUALITY_STATUS_COLUMN_ADDED == {'gu'}
             app_module._initial_status_backfill()
             assert _status(u.id) == 'voter'
             # Een volgende start voegt niets toe en zet de vlag niet opnieuw.
-            app_module._QUALITY_STATUS_COLUMN_ADDED = False
+            app_module._QUALITY_STATUS_COLUMN_ADDED.clear()
             app_module._migrate_columns()
-            assert app_module._QUALITY_STATUS_COLUMN_ADDED is False
+            assert app_module._QUALITY_STATUS_COLUMN_ADDED == set()
         finally:
-            app_module._QUALITY_STATUS_COLUMN_ADDED = False
+            app_module._QUALITY_STATUS_COLUMN_ADDED.clear()

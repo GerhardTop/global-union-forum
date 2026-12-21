@@ -18,11 +18,11 @@ from datetime import datetime, timedelta
 
 from flask import current_app
 
+from app import tenants
 from app import db
 
 log = logging.getLogger(__name__)
 
-TENANT = 'gu'
 
 TRANSLATION = 'translation'
 QUALITY = 'quality'
@@ -63,11 +63,12 @@ def month_start(now=None):
 
 
 def limit():
-    value = current_app.config.get('AI_MONTHLY_TOKEN_LIMIT')
+    value = tenants.setting('AI_MONTHLY_TOKEN_LIMIT')
     return int(value) if value else None
 
 
-def tokens_this_month(now=None, tenant=TENANT):
+def tokens_this_month(now=None, tenant=None):
+    tenant = tenant or tenants.slug()
     t = _table()
     query = (db.select(db.func.coalesce(db.func.sum(t.c.input_tokens + t.c.output_tokens), 0))
              .where(t.c.created_at >= month_start(now), t.c.tenant == tenant))
@@ -89,8 +90,9 @@ def over_limit(now=None):
         return False
 
 
-def record(purpose, model, response, tenant=TENANT):
+def record(purpose, model, response, tenant=None):
     """One row for one call. Never raises."""
+    tenant = tenant or tenants.slug()
     try:
         usage = getattr(response, 'usage', None)
         row = {'created_at': datetime.utcnow(), 'purpose': purpose, 'model': (model or '')[:80],
@@ -138,9 +140,10 @@ def price(model, input_tokens, output_tokens):
     return (input_tokens * per_in + output_tokens * per_out) / 1_000_000
 
 
-def summary(months=12, now=None, tenant=TENANT):
+def summary(months=12, now=None, tenant=None):
     """Per month (newest first) and purpose: calls, input and output tokens
     and the estimated price, plus the month totals."""
+    tenant = tenant or tenants.slug()
     t = _table()
     now = now or datetime.utcnow()
     start = month_start(now)

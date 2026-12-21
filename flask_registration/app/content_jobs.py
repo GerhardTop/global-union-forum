@@ -44,6 +44,7 @@ from datetime import datetime
 from flask import current_app
 from sqlalchemy import event
 
+from app import tenants
 from app import content_i18n, db, i18n
 
 log = logging.getLogger(__name__)
@@ -170,9 +171,11 @@ class Tally:
 
 _LOCK = threading.Lock()
 # Since the process started: failed attempts and the last error.
-_STATS = {'failed': 0, 'last_error': None}
+# Per brand (multi-tenant step 1): every brand has its own tallies and backlog run.
+_STATS = tenants.PerTenant({'failed': 0, 'last_error': None})
 # The backlog run of the admin page (one at a time).
-_RUN = {'running': False, 'done': 0, 'failed': 0, 'limit': 0, 'started': None, 'finished': None}
+_RUN = tenants.PerTenant({'running': False, 'done': 0, 'failed': 0, 'limit': 0, 'started': None,
+                          'finished': None})
 
 
 def stats():
