@@ -361,6 +361,7 @@ def two_brands(app, test2_database, monkeypatch):
     _use_two_brands()
     monkeypatch.setitem(app.config, "MULTITENANT", True)
     yield _test2_brand()
+    _use_two_brands()      # a test may have changed the register
     for brand in ("gu", "test2"):
         with tenants.activate(brand):
             _db.session.rollback()

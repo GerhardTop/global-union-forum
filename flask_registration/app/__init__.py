@@ -890,7 +890,9 @@ def create_app():
     app = tenants.TenantFlask(__name__)
     app.session_interface = _SessionInterface()
     app.config.from_object(Config)
-    # Every brand its own secret, none shared (app/tenants.py).
+    # Every brand its own secret and its own database, none shared, and no
+    # other brand on gu's names (app/tenants.py).
+    tenants.check_databases(app)
     tenants.check_secrets(app)
     # Links in mails on the primary domain of the brand (app/tenants.py,
     # external_url): in production; elsewhere they follow the request.

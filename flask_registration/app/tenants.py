@@ -46,17 +46,25 @@ DEV_HOSTS = ('localhost', '127.0.0.1')
 # Paths that work on every domain of a brand without being sent on.
 NO_REDIRECT_PATHS = ('/health', '/intern/tik')
 
+# The environment variables of gu's database and secret: no other brand may
+# name them.
+GU_DATABASE_ENV = 'DATABASE_URL'
+GU_SECRET_ENV = 'SECRET_KEY'
+
 # Where the WSGI layer puts the slug of the request's brand.
 ENVIRON_KEY = 'guf.tenant'
 
 
 @dataclass(frozen=True)
 class Tenant:
+    """A brand. database_env and secret_env name the environment variables
+    of its database and secret; they have no default, and only gu may name
+    DATABASE_URL and SECRET_KEY (check_databases)."""
     slug: str
     primary_domain: str
+    database_env: str
+    secret_env: str
     other_domains: tuple = ()
-    database_env: str = 'DATABASE_URL'
-    secret_env: str = 'SECRET_KEY'
     settings: Mapping = field(default_factory=lambda: MappingProxyType({}))
 
     @property
@@ -71,6 +79,7 @@ def _code_source():
     if render_host and render_host not in others and render_host != 'globalunionforum.org':
         others.append(render_host)
     return (Tenant(slug=DEFAULT, primary_domain='globalunionforum.org', other_domains=tuple(others),
+                   database_env=GU_DATABASE_ENV, secret_env=GU_SECRET_ENV,
                    settings=MappingProxyType({'DEMO_CONTENT': True})),)
 
 
@@ -296,6 +305,42 @@ def check_secrets(app):
             if value in seen:
                 raise NoSecret(f'Brands {seen[value]} and {tenant.slug} have the same secret')
             seen[value] = tenant.slug
+
+
+class BadBrand(RuntimeError):
+    """A brand that would share gu's database or secret, or two brands with
+    the same database."""
+
+
+def _database_identity(url):
+    """Host, port and database name of a database address (no password)."""
+    from sqlalchemy.engine import make_url
+    parsed = make_url(url)
+    name = parsed.database or ''
+    if parsed.drivername.startswith('sqlite') and name not in ('', ':memory:'):
+        name = os.path.realpath(name)
+    return (parsed.get_backend_name(), (parsed.host or '').lower(), parsed.port, name)
+
+
+def check_databases(app):
+    """At start, with MULTITENANT on: only gu names DATABASE_URL and
+    SECRET_KEY, and no two brands have the same database (host, port and
+    name). Raises BadBrand; the app does not start."""
+    if not app.config.get('MULTITENANT'):
+        return
+    seen = {}
+    for tenant in all_tenants():
+        if tenant.slug != DEFAULT and (tenant.database_env == GU_DATABASE_ENV
+                                       or tenant.secret_env == GU_SECRET_ENV):
+            raise BadBrand(f'Brand {tenant.slug} names the database or secret of {DEFAULT}')
+        if tenant.slug == DEFAULT:
+            url = dict.get(app.config, 'SQLALCHEMY_DATABASE_URI') or ''
+        else:
+            url = database_url(tenant)
+        identity = _database_identity(url)
+        if identity in seen:
+            raise BadBrand(f'Brands {seen[identity]} and {tenant.slug} have the same database')
+        seen[identity] = tenant.slug
 
 
 class TenantConfig(Config):
