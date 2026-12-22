@@ -81,12 +81,13 @@ def test2_world(app, two_brands, db):
 
 
 def _public_paths(app, world):
-    """Every GET page without arguments, and the pages of an issue, a proposal and a conversation."""
+    """Every GET page without arguments, and the pages of an issue, a proposal and a conversation.
+    Not the routes another test adds to the shared app (endpoint test_..., such as a crash on purpose)."""
     skip = {'static', 'auth.auth_google', 'auth.auth_google_callback', 'auth.logout', 'intern.tick'}
     paths = set()
     for rule in app.url_map.iter_rules():
         if 'GET' in rule.methods and not rule.arguments and rule.endpoint not in skip \
-                and not rule.endpoint.startswith(('admin.', 'moderator.')):
+                and not rule.endpoint.startswith(('admin.', 'moderator.', 'test_')):
             paths.add(rule.rule)
     paths |= {f'/vraagstuk/{world.issue}', f'/vraagstuk/{world.issue}?vergroot=voorstellen',
               f'/vraagstuk/{world.issue}?vergroot=feiten', f'/vraagstuk/{world.issue}/voorstel/{world.proposal}',
