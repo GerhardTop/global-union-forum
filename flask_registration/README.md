@@ -179,7 +179,7 @@ De app kent zijn eigen domeinen (`app/tenants.py`): het hoofddomein `globalunion
 
 `flask --app run migreren --alle` werkt de database van elk merk bij (tabellen, kolommen, het overzetten van oude gegevens, de demo-inhoud bij merken die die hebben, de tabel van de rate limit); `--tenant <slug>` doet één merk. Het commando mag vaker en tegelijk draaien (op PostgreSQL wacht het op een slot per merk) en eindigt met een foutcode als een merk mislukt.
 
-In Render staat het als Pre-Deploy Command, zodat elke uitrol eerst migreert en bij een fout niet live gaat. Volgorde bij het invoeren: eerst het Pre-Deploy Command `flask --app run migreren --alle` zetten, één uitrol laten slagen, en pas daarna `MIGRATE_AT_START=0`. Zolang `MIGRATE_AT_START` aan staat (standaard), migreert ook de start zelf, zoals vroeger.
+In Render staat het als Pre-Deploy Command, zodat elke uitrol eerst migreert en bij een fout niet live gaat. Volgorde bij het invoeren: eerst het Pre-Deploy Command `cd flask_registration && flask --app run migreren --alle` zetten, één uitrol laten slagen, en pas daarna `MIGRATE_AT_START=0`. Zolang `MIGRATE_AT_START` aan staat (standaard), migreert ook de start zelf, zoals vroeger.
 
 ### Meer merken (multi-tenant)
 

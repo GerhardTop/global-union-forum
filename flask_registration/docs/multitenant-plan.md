@@ -176,7 +176,7 @@ Bronnen: [Render](https://render.com/pricing), [Neon](https://neon.com/pricing),
 ## 11. Wat Gerhard zelf doet
 
 - **Render, nu al.** Het pad van de health check van de service is `/health` of leeg. Op een adres dat bij geen merk hoort, zegt `/health` sinds stap 1 alleen dat de app draait.
-- **Render, na stap 2.** Het Pre-Deploy Command `flask --app run migreren --alle` (de service begint in `flask_registration/`); na één geslaagde uitrol daarmee `MIGRATE_AT_START=0` (zie 14).
+- **Render, na stap 2.** Het Pre-Deploy Command `cd flask_registration && flask --app run migreren --alle`; na één geslaagde uitrol daarmee `MIGRATE_AT_START=0` (zie 14).
 - **Domeinen en DNS.** wikipolitics.nl in Cloudflare zetten (proxy aan), met dezelfde regel voor de kop `X-GU-Origin-Verify` als bij globalunionforum.org (vóór stap 4). Later opendemocracyplatform.org voor het platform en de superbeheerder (vóór stap 5).
 - **Render.** wikipolitics.nl als eigen domein bij de bestaande service toevoegen (stap 4). Zo nodig de instantie vergroten (stap 4). De nieuwe omgevingsvariabelen zetten: de database en het eigen geheim van Wikipolitics (de namen die het merk noemt, bijvoorbeeld `DATABASE_URL_WP` en `SECRET_KEY_WP`), `GOOGLE_CLIENT_ID_WP`, `GOOGLE_CLIENT_SECRET_WP` en daarna `MULTITENANT=1` (stap 4); `CENTRAL_DATABASE_URL` (stap 5).
 - **Neon.** Twee projecten maken in Frankfurt: dat van Wikipolitics (stap 4) en het centrale (stap 5), en hun verbindingsadres in Render zetten.
@@ -228,7 +228,7 @@ Stap 2 en 3 staan live, met `MULTITENANT` uit: globalunionforum.org is niet zich
 
 **Stap 2, de migraties.** `flask --app run migreren --alle` (of `--tenant <slug>`) doet per merk `create_all`, `_migrate_columns`, de backfills, de demo-inhoud bij een merk met `DEMO_CONTENT`, en maakt de tabel van de rate limit; de afsluitcode is 0 of niet 0. Een PostgreSQL advisory lock per merk (en een lock in het proces) maakt twee gelijktijdige runs veilig. De overstap bij Render, in deze volgorde:
 
-1. Het Pre-Deploy Command van de service: `flask --app run migreren --alle` (de service begint in `flask_registration/`).
+1. Het Pre-Deploy Command van de service: `cd flask_registration && flask --app run migreren --alle`.
 2. Eén uitrol die daarmee slaagt.
 3. Pas dan `MIGRATE_AT_START=0`: de start controleert dan alleen het schema.
 
@@ -236,7 +236,7 @@ Stap 2 en 3 staan live, met `MULTITENANT` uit: globalunionforum.org is niet zich
 
 - **Instellingen**: `app/tenants.py`, het register (`_gu_settings` voor gu) en `SETTINGS`. Namen (`SITE_NAME`, `SITE_SHORT_NAME`), functies (`FEATURES`: manifest, founder, motion, think_tank), `STATUS` (`live` of `voorbereiding`: noindex en een robots.txt die alles weigert), kleuren (`COLORS`: hoofdkleur, accent, tweede accent), het stijlelement (`STYLE_ELEMENT`: pijlen, stippen, lijnen of niets, tot vijf kleuren), mail (`MAIL_FROM`, `MAIL_REPLY_TO`, `FEEDBACK_ADDRESS`, `CONTACT_ADDRESS`, `PRIVACY_ADDRESS`), de systeemauteur (`SYSTEM_NAME`, `SYSTEM_USERNAME`), Google (`GOOGLE_ENV`: de namen van de omgevingsvariabelen), `FAQ_THEMES` en de schakelaars van stap 1. Wat een merk niet zet, komt uit `BRAND_DEFAULTS` en `_brand_default`: een neutraal merk met zijn eigen naam en domein.
 - **Pagina's**: `app/templates/brands/<slug>/` (home, over ons, footer, privacy, en voor gu het manifest, de landenlijst, de initiatiefnemer en de motie). `tenants.page()` (in de templates `brand_page`) kiest de pagina van het merk, met de gedeelde pagina als terugval; de gedeelde home, over ons, footer en privacy zijn neutraal.
-- **Bestanden**: `app/static/brands/<slug>/` (logo's, favicons, de iconen van het webmanifest, de downloads, de uitlegvideo); `brand_asset()` geeft het bestand van het merk, anders dat in `app/static/brands/default/`. Het webmanifest is een route per merk.
+- **Bestanden**: `app/static/brands/<slug>/` (logo's, favicons, de iconen van het webmanifest, de downloads, de uitlegvideo); `brand_asset()` geeft het bestand van het merk, anders dat in `app/static/brands/default/`. Het webmanifest is een route per merk. De oude adressen van de bestanden van gu onder `/static/` (van vóór stap 3) sturen met 301 door naar `/static/brands/gu/` (`OLD_FILE_PATHS`, alleen bij gu; een ander merk krijgt daar 404), en `/favicon.ico` stuurt elk merk naar zijn eigen favicon.
 - **Kleuren**: de tokens van `colors_and_type.css` zijn die van gu; een merk met eigen kleuren krijgt een `<style>` met de tokens die de app uit drie kleuren berekent (`tenants.palette_tokens`). Een palet onder WCAG AA stopt de start; `tests/test_contrast.py` draait voor het palet van elk merk.
 
 **Afwijkingen van dit plan, en waarom.**

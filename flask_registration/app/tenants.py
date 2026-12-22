@@ -519,7 +519,7 @@ SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO
             'NEW_MARKERS', 'AI_MONTHLY_TOKEN_LIMIT', 'ENABLED_LANGUAGES', 'DEMO_CONTENT',
             'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
             'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
-            'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES')
+            'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS')
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
@@ -535,6 +535,7 @@ BRAND_DEFAULTS = MappingProxyType({
     'MAIL_REPLY_TO': None,
     'PLACE': None,
     'FAQ_THEMES': None,                 # None: the shared themes only
+    'OLD_FILE_PATHS': (),               # addresses under /static/ from before static/brands/
 })
 
 
@@ -562,6 +563,10 @@ def _gu_settings():
         'SYSTEM_USERNAME': 'global.union',
         'GOOGLE_ENV': ('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'),
         'FAQ_THEMES': ('gu',),
+        # Its files were under /static/ until step 3: those addresses send on (301) to static/brands/gu/.
+        'OLD_FILE_PATHS': ('assets/', 'downloads/', 'video/', 'favicon.ico', 'favicon.svg', 'favicon-96x96.png',
+                           'apple-touch-icon.png', 'web-app-manifest-192x192.png', 'web-app-manifest-512x512.png',
+                           'site.webmanifest'),
     })
 
 
@@ -816,6 +821,21 @@ def asset_path(name):
 def asset(name):
     """The address of a file of the current brand (brand_asset in the templates)."""
     return url_for('static', filename=asset_path(name))
+
+
+def old_file(filename):
+    """Where an old address /static/<filename> of the brand's own files is now
+    (OLD_FILE_PATHS: a file, or a folder ending in /), or None. Only a file the
+    brand has itself under static/brands/<slug>/; site.webmanifest is a route."""
+    from werkzeug.security import safe_join
+    if not any(filename == old or (old.endswith('/') and filename.startswith(old))
+               for old in setting('OLD_FILE_PATHS')):
+        return None
+    if filename == 'site.webmanifest':
+        return url_for('main.webmanifest')
+    own = f'{BRAND_TEMPLATES}/{current().slug}/{filename}'
+    found = safe_join(current_app.static_folder, own)
+    return url_for('static', filename=own) if found and os.path.isfile(found) else None
 
 
 def external_url(endpoint, **values):

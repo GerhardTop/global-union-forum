@@ -184,6 +184,12 @@ def webmanifest():
     return Response(json.dumps(data, indent=2), mimetype='application/manifest+json')
 
 
+@main.route("/favicon.ico")
+def favicon():
+    """The favicon of the brand, for browsers that ask the root (302: a brand may get its own later)."""
+    return redirect(tenants.asset('favicon.ico'), 302)
+
+
 @main.route("/robots.txt")
 def robots():
     """A brand in preparation refuses every robot; a live brand allows all."""

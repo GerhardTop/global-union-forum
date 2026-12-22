@@ -1176,6 +1176,18 @@ def create_app():
         from app.utils import saved_form
         return {'saved_form': saved_form}
 
+    _serve_static = app.view_functions['static']
+
+    def static_or_old_address(filename):
+        """An old address of a brand's own file (before static/brands/<slug>/)
+        sends on to the new one (tenants.old_file); everything else as before."""
+        new = tenants.old_file(filename)
+        if new:
+            return redirect(new, 301)
+        return _serve_static(filename=filename)
+
+    app.view_functions['static'] = static_or_old_address
+
     @app.context_processor
     def inject_asset_version():
         """Versie-parameter op statische bestanden, zodat een CSS-wijziging na
