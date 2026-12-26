@@ -61,22 +61,30 @@ def test_the_local_register():
     assert wp.database_env == 'DATABASE_URL_WP' and wp.secret_env == 'SECRET_KEY_WP'
 
 
-def test_the_examples_have_a_theme_and_an_area(app, wikipolitics):
+def test_the_local_view_has_the_demo_of_wikipolitics(app, wikipolitics):
+    """Step 4 (H): the same demo issues as wikipolitics.nl (made by the
+    migration), and only the local moderator and member besides."""
     from tests.conftest import remove_users
     with app.app_context(), tenants.activate('wp'):
         try:
-            assert lokaal.seed(_db) == len(lokaal.EXAMPLES)
+            assert lokaal.seed(_db) == 2
             assert lokaal.seed(_db) == 0   # once
-            found = Issue.query.filter(Issue.title.in_([e[0] for e in lokaal.EXAMPLES])).all()
-            assert len(found) == len(lokaal.EXAMPLES)
-            assert all(issue.theme for issue in found)
-            assert {issue.area_scope for issue in found} == {'local', 'district', 'country', 'world'}
-            names = {_db.session.get(District, i.area_district_id).name for i in found if i.area_district_id}
-            assert names == {'Waddenzee', 'Twente'}
+            demo = Issue.query.filter(Issue.title.like('%(demo)')).all()
+            assert len(demo) == 6
+            assert all(issue.theme for issue in demo)
+            assert {issue.area_scope for issue in demo} == {'local', 'district', 'country', 'world'}
+            assert {issue.phase for issue in demo} == {'feiten', 'bijstellen', 'stemmen'}
+            assert all(_db.session.get(District, i.area_district_id) for i in demo if i.area_scope == 'district')
         finally:
             _db.session.rollback()
-            ids = [u.id for u in User.query.filter(User.username.in_([lokaal.MODERATOR, 'lokaal_lid']))]
+            ids = [u.id for u in User.query.filter(User.username.in_([lokaal.MODERATOR, lokaal.MEMBER]))]
             remove_users(ids)
+
+
+def test_the_local_view_has_no_google_for_wikipolitics():
+    environ = lokaal.local_environment('gu.sqlite3', 'wp.sqlite3',
+                                       {'GOOGLE_CLIENT_ID_WP': 'x', 'GOOGLE_CLIENT_SECRET_WP': 'y'})
+    assert 'GOOGLE_CLIENT_ID_WP' not in environ and 'GOOGLE_CLIENT_SECRET_WP' not in environ
 
 
 # ── accessibility and contrast with Wikipolitics ──────────────────────────
@@ -99,10 +107,13 @@ def test_the_pages_of_wikipolitics_by_the_rules(app, wikipolitics, lang):
         _db.session.commit()
         ids = {'member': member.id, 'moderator': moderator.id, 'issue': issue.id, 'proposal': proposal.id,
                'district': district.id}
+        # Step 4 (H): the demo issues too, in their phases.
+        demo = [i.id for i in Issue.query.filter(Issue.title.like('%(demo)')).order_by(Issue.id)]
+        assert len(demo) == 6
     try:
         common = ['/', '/gesprekken', f'/gesprekken?gebied=district&regio={ids["district"]}',
                   f'/vraagstuk/{ids["issue"]}', f'/vraagstuk/{ids["issue"]}/voorstel/{ids["proposal"]}',
-                  '/faq', '/about']
+                  '/faq', '/about', '/privacy', *[f'/vraagstuk/{i}' for i in demo]]
         found = {}
         for who, paths in ((None, common), (ids['member'], common + ['/gesprekken/nieuw']),
                            (ids['moderator'], ['/moderator', '/moderator/regios'])):
@@ -135,8 +146,10 @@ def test_the_palette_of_wikipolitics_has_enough_contrast(app, wikipolitics):
 
 # ── narrow screens: the local view in the browser ─────────────────────────
 
+# Step 4 (H): every demo issue (three phases), the about and privacy pages.
 WP_PAGES = ['/', '/gesprekken', '/gesprekken?gebied=district', '/gesprekken/nieuw', '/_eerste_vraagstuk',
-            '/moderator', '/moderator/regios', '/faq', '/about']
+            *[f'/_vraagstuk/{n}' for n in range(1, 7)],
+            '/moderator', '/moderator/regios', '/faq', '/about', '/privacy']
 
 
 def _ready(base, token, proc):

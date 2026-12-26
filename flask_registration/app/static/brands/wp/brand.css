@@ -240,9 +240,12 @@ body { color: var(--gu-fg-1); }
 .gu-cockpit__proposal a { font-size: 17px; font-weight: 600; }
 .gu-cockpit__tabs { background: var(--gu-paper); border-radius: 16px; padding: 4px; gap: 4px; border: 0; }
 .gu-cockpit__tab {
-  flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 6px 8px; border-radius: var(--gu-radius-md); border: 0;
-  font-size: 14px; font-weight: 600; line-height: 1.2; white-space: normal; color: var(--gu-fg-1);
+  /* Part H: never narrower than its longest word ("Recommendations"); a label of more words wraps. */
+  flex: 1 1 auto; min-width: min-content; min-height: 48px; padding: 6px 8px; border-radius: var(--gu-radius-md);
+  border: 0; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: normal; color: var(--gu-fg-1);
 }
+/* Under 360px the three labels do not fit on one line: the last goes to a second row. */
+@media (max-width: 359px) { .gu-cockpit__tabs { flex-wrap: wrap; } }
 .gu-cockpit__tab[aria-selected="true"] { background: var(--gu-ink); color: var(--gu-paper); }
 
 /* ── The other pages (part D): Issues, a new issue, the events, the profile,

@@ -79,6 +79,12 @@ In de repo heten deze tokens --gu-* (colors_and_type.css); ze komen grotendeels 
 - Kruimelpad (Moderator / vraagstuk / Gemelde bijdrage), eyebrow "Melding beoordelen", H1 "Bijdrage in <vraagstuk>", context-pills.
 - Twee kolommen (1fr 420px). Links: card "De bijdrage in het gesprek" met vraagstuk-contextbalk, het bovenliggende bericht gedimd, de gemelde bijdrage uitgelicht (linkerrand in africa-kleur, lichte achtergrond), de reactie eronder gedimd; daaronder card "Meldingen bij deze bijdrage" met per melding de melder, diens cijfers en de reden. Rechts (aside): card "Beslissing" met drie knoppen (Niets doen / Verplaatsen naar achtergrond / Verbergen), een toelichtingsveld voor het logboek en uitleg; daaronder een tip-card.
 
-## Wikipolitics (bewaard ontwerp)
+## Wikipolitics (ontwerp 2, stap 4)
 
-`docs/design/wikipolitics/` bewaart de drie voorbeeldpagina's van Wikipolitics (ontwerp, overwegingen, voorbeeld van de home) als ontwerp (besluit B13); ze zijn geen pagina's van de site meer. Open ze los in een browser.
+`docs/design/wikipolitics/` is het ontwerp van Wikipolitics (besluit B15), leidend voor het merk `wp`:
+
+- `homepage.html`: de home (`app/templates/brands/wp/index.html`);
+- `vraagstuk-fase1.html` tot en met `vraagstuk-fase5.html`: de pagina van een vraagstuk in elke fase, met de fasebalk en het blok "Nu, Wat kun jij doen?, Daarna" (`issues/_phase_guide.html`, instelling `PHASE_GUIDE`);
+- `schermen/`: schermafdrukken van elk ontwerp op 1280 en 390 pixels.
+
+Open de pagina's los in een browser; ze laden Inter van Google, de site doet dat niet. Maten en kleuren komen uit `kit.css`, de tokens van het merk (`COLORS` in `app/tenants.py`) en `app/static/brands/wp/brand.css`. Waar de site afwijkt en waarom, staat in `docs/multitenant-plan.md` (16). De drie voorbeeldpagina's van stap 3 (B13) zijn vervangen.

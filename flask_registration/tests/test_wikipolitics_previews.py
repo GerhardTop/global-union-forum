@@ -1,7 +1,8 @@
 """The three Wikipolitics previews (design, considerations, example) are no
-longer part of the site (decision B13, step 3): they are kept as designs in
-docs/design/wikipolitics/, their routes give 404 and the wider CSP that
-existed only for them is gone."""
+longer part of the site (decision B13, step 3): their routes give 404 and the
+wider CSP that existed only for them is gone. Since step 4 (part H)
+docs/design/wikipolitics/ holds design 2 (the home and the page of an issue
+in each phase, with screenshots at 1280 and 390) instead of them."""
 from pathlib import Path
 
 import pytest
@@ -14,9 +15,14 @@ def test_routes_are_gone(client, path):
     assert client.get(path).status_code == 404
 
 
-def test_kept_as_design():
-    kept = {p.name for p in (ROOT / 'docs' / 'design' / 'wikipolitics').glob('*.html')}
-    assert kept == {'wikipolitics-wireframes.html', 'wikipolitics-rationale.html', 'wikipolitics-homepage.html'}
+def test_design_2_is_kept():
+    folder = ROOT / 'docs' / 'design' / 'wikipolitics'
+    pages = ['homepage'] + [f'vraagstuk-fase{n}' for n in range(1, 6)]
+    assert {p.name for p in folder.glob('*.html')} == {f'{name}.html' for name in pages}
+    assert {p.name for p in (folder / 'schermen').glob('*.png')} == {
+        f'{name}-{width}.png' for name in pages for width in (1280, 390)}
+    # The photo of the home is the one the site serves.
+    assert '../../../app/static/brands/wp/assets/gesprek.jpg' in (folder / 'homepage.html').read_text(encoding='utf-8')
     assert not (ROOT / 'app' / 'wikipolitics').exists()
 
 

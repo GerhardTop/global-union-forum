@@ -44,7 +44,20 @@ Stap 2 en 3 zijn gebouwd: de migraties draaien als eigen commando (`flask --app 
 - **Teksten**: geen merknaam in gedeelde code, templates of msgids: gebruik `site_name` en `site_short` in templates, `%(site)s` of `%(short)s` in msgids en `{site}` in prompts (`tenants.named`). tests/test_brand_guard.py weigert elke nieuwe "Global Union" buiten `brands/gu/`; tests/test_brand_neutrality.py controleert pagina's, mails en prompts van test2.
 - **Kleuren**: alleen tokens (`colors_and_type.css`), nooit een vaste merkkleur in `kit.css`, `charts.css` of een mail (in een mail `brand_ink`); een merk met eigen kleuren krijgt de tokens van `tenants.palette_tokens`.
 
-De lokale weergave van Wikipolitics (stap 3b, deel F): `.venv/bin/python scripts/wikipolitics_lokaal.py` (http://localhost:5050; `--opnieuw` begint met een nieuwe database, `--poort` kiest een andere poort, inloggen als voorbeeldmoderator via `/_lokaal_inloggen`). Het script draait Wikipolitics op localhost met eigen SQLite-bestanden in `instance/` en neutrale voorbeeldvraagstukken met thema en gebied; het stopt op Render, gebruikt nooit een database uit de omgeving, en de app importeert het niet (tests/test_wikipolitics_lokaal.py bewaakt dat, en draait dezelfde weergave in de browser voor de smalle schermen).
+Stap 4 is gebouwd: Wikipolitics (`wp`, wikipolitics.nl) staat in het register met de status `voorbereiding`, maar is pas aan met `MULTITENANT`. Dat zet Gerhard aan met het draaiboek `docs/wikipolitics-livegang.md`; werk dat bij als het aanzetten verandert. Het ontwerp is `docs/design/wikipolitics/` (ontwerp 2, besluit B15). Van wp:
+
+- de huisstijl in `app/static/brands/wp/brand.css` (alleen tokens);
+- het blok "Nu, Wat kun jij doen?, Daarna" op de pagina van een vraagstuk (instelling `PHASE_GUIDE`, `app/phase_guide.py`);
+- de voorbeeldvraagstukken in `app/brands/wp/demo.json` en `demo.en.json`. `app/brand_demo.py` maakt ze eenmalig bij het migreren; een verwijderd vraagstuk komt niet terug. De voorbeeldaccounts (`@demo.invalid`) kunnen niet inloggen, krijgen geen mail, tellen niet mee, modereren niet en stemmen niet.
+
+Een test die het overzicht van wp leest, ziet die vraagstukken ook: filter op je eigen unieke titel.
+
+De lokale weergave van Wikipolitics (stap 3b, deel F; stap 4, deel H): `.venv/bin/python scripts/wikipolitics_lokaal.py` (http://localhost:5050).
+
+- **Opties**: `--opnieuw` begint met een nieuwe database, `--poort` kiest een andere poort.
+- **Inloggen**: als moderator via `/_lokaal_inloggen`, als lid via `/_lokaal_lid`; `/_vraagstuk/<n>` opent het n-de vraagstuk.
+- **Inhoud**: Wikipolitics op localhost met eigen SQLite-bestanden in `instance/`, met dezelfde voorbeeldvraagstukken als wikipolitics.nl en zonder Google.
+- **Veiligheid**: het script stopt op Render, gebruikt nooit een database uit de omgeving, en de app importeert het niet. tests/test_wikipolitics_lokaal.py bewaakt dat, en draait dezelfde weergave in de browser voor de smalle schermen.
 
 Een merk toevoegen: (1) een `Tenant` in het register met slug, hoofddomein, andere domeinen, eigen `database_env` en `secret_env` (nooit `DATABASE_URL` of `SECRET_KEY`) en zijn instellingen, met `STATUS` `voorbereiding`; (2) zijn pagina's in `app/templates/brands/<slug>/` en bestanden in `app/static/brands/<slug>/` (of de neutrale houden); (3) zijn database, geheim en eventueel Google-client in de omgeving onder de namen die het merk noemt; (4) `flask --app run migreren --tenant <slug>`; (5) de neutraliteitstest draaien met het merk in plaats van test2 als controle; (6) pas live: `STATUS` `live` en `MULTITENANT` aan.
 

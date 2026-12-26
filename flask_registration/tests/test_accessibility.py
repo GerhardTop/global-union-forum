@@ -169,7 +169,10 @@ def problems(page):
                 found.append(f'{n.tag} without label: name={n.attrs.get("name")!r} id={n.attrs.get("id")!r}')
         elif n.tag == 'img' and 'alt' not in n.attrs:
             found.append(f'img without alt: {n.attrs.get("src")!r}')
-        elif n.tag == 'button' or (n.tag == 'a' and 'href' in n.attrs):
+        elif (n.tag == 'button' or (n.tag == 'a' and 'href' in n.attrs)) \
+                and not (n.attrs.get('aria-hidden') == 'true' and n.attrs.get('tabindex') == '-1'):
+            # A control hidden from assistive technology and out of the tab order (the line
+            # beside the replies of a thread, next to its named toggle) needs no name.
             name = (n.attrs.get('aria-label') or '').strip() or n.attrs.get('aria-labelledby') \
                 or (n.attrs.get('title') or '').strip() or n.text()
             if not name:
@@ -470,6 +473,14 @@ GOOD = ('<!DOCTYPE html><html lang="nl"><head><title>X · Global Union</title></
 
 def test_a_good_page_has_no_problems():
     assert problems(GOOD) == []
+
+
+def test_a_hidden_control_out_of_the_tab_order_needs_no_name():
+    hidden = '<button type="button" class="line" tabindex="-1" aria-hidden="true"></button>'
+    assert problems(GOOD.replace('</main>', hidden + '</main>')) == []
+    # Hidden but still in the tab order, or out of it but not hidden: a name is needed.
+    for half in ('<button type="button" aria-hidden="true"></button>', '<button type="button" tabindex="-1"></button>'):
+        assert any('button without a name' in p for p in problems(GOOD.replace('</main>', half + '</main>')))
 
 
 @pytest.mark.parametrize('change, problem', [

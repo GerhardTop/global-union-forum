@@ -54,6 +54,12 @@ B14. Eigen woorden, thema's, gebied en fasen per merk (Gerhard, 25 en 26 decembe
 - Per merk instelbaar: het aantal fasen, welke fasen en hun namen, en de namen van de kolommen.
 - Vóór Wikipolitics live gaat: thema's, regio's en stad of gemeente als gebied.
 - Een regio kan van alles zijn (een provincie, een gebied, een natuurgebied, ook over een grens), dus een vrije naam.
+B15. Wikipolitics bouwen en klaarzetten om live te gaan (Gerhard, 26 december 2026):
+- Ontwerp 2 is leidend (`docs/design/wikipolitics/`: de homepage en de pagina van een vraagstuk in elke fase): wit voor de kop, lichtblauw vanaf de fasebalk, witte panelen met grote hoeken, geel alleen voor de huidige fase.
+- De teksten (homepage, over ons, het FAQ-thema "Over Wikipolitics", drie stukken van de privacyverklaring) zijn goedgekeurd en letterlijk overgenomen. Geen manifest; de rest van de privacyverklaring is die van het platform.
+- Eén mailadres voor alles: info@wikipolitics.nl. Mail gaat uit van noreply@wikipolitics.nl.
+- Zes voorbeeldvraagstukken met "(demo)" achter de titel, eenmalig bij het migreren, met acht voorbeeldaccounts die niet kunnen inloggen, geen mail krijgen, niet meetellen, niet modereren en niet stemmen.
+- Na de bouw gaat Wikipolitics direct naar wikipolitics.nl, met de status voorbereiding (niet in zoekmachines) en een eigen AI-limiet voor ongeveer 20 testers. Gerhard zet het aan met `docs/wikipolitics-livegang.md`.
 
 ## Opbouw
 - Eén Render-dienst voor alle merken. De app herkent het merk aan het domein, via een vaste lijst domeinen in de centrale database (niet op het domein uit de browser vertrouwen).
@@ -68,7 +74,6 @@ I1. Huisstijl voorstellen vanaf een website. De admin vult het adres van de eige
 I2. Soort bij een vervolgbericht: media, politiek of overig, zodat de rapportage kan tellen hoe vaak media of politiek een uitkomst oppakten.
 
 ## Nog open
-O3. Startpagina en inhoud van Wikipolitics (manifest of niet): komt later.
 O5. Eerste klant buiten de twee merken: wanneer, en welke eisen (eigen database, eigen hosting)?
 O6. Naam en stichting: opendemocracyplatform.org registreren, statuten, verhouding tot de stichting Wikipolitics.
 O7. De rol van de overkoepelende stichting: verwerker voor de merken, zoals voorgesteld in B5? Nog te bevestigen.
@@ -80,5 +85,5 @@ O8. De indicatoren voor rapportage: vastleggen zodra bekend is bij welk fonds wo
 3. Gedaan (22 december): stap 2, de migraties uit de start, naar een apart commando vóór het uitrollen (`flask --app run migreren --alle`; de schakelaar MIGRATE_AT_START).
 4. Gedaan (22 december): stap 3, de merklaag. De pagina's en bestanden van GU staan onder eigen namen (`brands/gu/`), andere merken krijgen neutrale pagina's met hun eigen naam; kleuren, stijlelement, afzender, adressen, Google, talen, FAQ-thema's en functies per merk; gedeelde teksten en prompts noemen het merk. De voorbeeldpagina's van Wikipolitics staan als ontwerp in `docs/design/wikipolitics/` (B13). Een neutraliteitstest bewaakt dat een ander merk niets van GU toont. MULTITENANT staat uit; globalunionforum.org is niet veranderd. Wat Gerhard voor Wikipolitics moet aanleveren, staat in docs/multitenant-plan.md (14).
 5. Gedaan (26 december): stap 3b, eigen woorden, thema's, gebied en fasen per merk (B14). Een catalogus per merk met de eigen woorden van Wikipolitics (aanbeveling, dialoog); thema's (`THEMES`); de soorten gebied per merk met regio's als vrije naam, beheer van regio's door moderators en plaatsen als suggestie (`AREA_SCOPES`, `PLACE_SUGGESTIONS`); de fasen per merk (`PHASES`), bewaard per vraagstuk en event. Wikipolitics staat nog niet in het register van productie; een lokale weergave toont het op deze computer (`scripts/wikipolitics_lokaal.py`). MULTITENANT staat uit; globalunionforum.org is niet veranderd.
-6. Stap 4, eerste mijlpaal: Wikipolitics live op wikipolitics.nl als tweede merk op dezelfde installatie, met eigen database, geheim, naam, logo, kleuren en teksten.
+6. Gebouwd (26 december): stap 4, Wikipolitics naar ontwerp 2 (B15): huisstijl, homepage, de pagina van een vraagstuk met het blok "Nu, Wat kun jij doen?, Daarna", de andere pagina's, de teksten, de voorbeeldvraagstukken en het draaiboek `docs/wikipolitics-livegang.md`. De overgang (uit, aan met een lege database, weer uit) is op PostgreSQL nagespeeld: globalunionforum.org bleef in elke toestand gelijk. MULTITENANT staat uit tot Gerhard het draaiboek volgt; dan is de eerste mijlpaal bereikt: Wikipolitics live op wikipolitics.nl als tweede merk op dezelfde installatie, met eigen database, geheim, naam, logo, kleuren en teksten.
 7. Stap 5: de centrale database en de super-admin met merken en admins, huisstijl per merk met voorbeeld, pagina's en uploads per merk (B13), AI-kosten en overzicht per merk, en het aanbod voor derden. Daarna I1 en I2.

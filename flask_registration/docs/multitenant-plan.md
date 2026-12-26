@@ -385,3 +385,39 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
 - **Cloudflare ook voor wikipolitics.nl.** De app vertrouwt het IP-adres van de bezoeker alleen met het kenmerk dat Cloudflare meestuurt (`X-GU-Origin-Verify`, één geheim voor de hele service). Zonder Cloudflare voor wp zou de app voor elke bezoeker van wp hetzelfde adres zien, en zouden de limieten per adres voor alle testers samen gelden. De kleinste oplossing is geen code: wp krijgt dezelfde Cloudflare-instellingen als gu (de DNS gaat van TransIP naar Cloudflare, het domein blijft bij TransIP). Dat stond al in 11.
 - **Google**: geen eigen client voor wp in deze stap; het draaiboek noemt Google dus niet.
 - **De overgang nagespeeld op PostgreSQL 18** (een lokale server, met het adres van productie: de app draait dan als productie): uit, dan aan met een lege database voor wp, dan weer uit en weer aan, telkens met `migreren --alle` zoals het Pre-Deploy Command. De 200 pagina's van gu waren in elke toestand gelijk aan die van vóór de overgang. Met `MULTITENANT` uit gaf wikipolitics.nl 404 en noemde `/health/all` alleen gu. Aan gaf wp de homepage, zes voorbeeldvraagstukken, acht voorbeeldaccounts en een robots.txt die alles weigert. Weer aan maakte niets dubbel.
+
+**Deel H, nakijken en vastleggen.** Elk scherm van wp is op 1280 en 390 pixels naast ontwerp 2 gelegd, in het Nederlands en Engels, als bezoeker, lid en moderator. Hersteld: op een smal scherm werd het tabblad "Recommendations" (en op 320 pixels "Aanbevelingen") afgekapt. Een tabblad is nu nooit smaller dan zijn langste woord; onder 360 pixels gaat het derde naar een tweede rij. Verder:
+
+- **De lokale weergave** (`scripts/wikipolitics_lokaal.py`) toont dezelfde voorbeeldvraagstukken als wikipolitics.nl (uit de migratie) en geen Google, zoals in productie. Hij heeft een lokaal lid (`/_lokaal_lid`) naast de moderator, en `/_vraagstuk/<n>` opent het n-de vraagstuk.
+- **De tests met de echte huisstijl**: de toegankelijkheidstest van wp loopt nu ook over elk voorbeeldvraagstuk (drie fasen, met antwoorden in de dialoog) en de privacyverklaring. De smalle-schermtest in de browser loopt over elk voorbeeldvraagstuk, over ons en privacy. De contrast-, woorden- en neutraliteitstests liepen al met het palet, de catalogus en de pagina's van wp.
+- **De toegankelijkheidscontrole** vond zo een knop zonder naam: de lijn naast de antwoorden in een dialoog. Die lijn is met opzet verborgen voor schermlezers en buiten de tabvolgorde (`aria-hidden`, `tabindex="-1"`); de knop ernaast met een naam doet hetzelfde. De controle slaat zo'n element nu over, met een eigen test. gu verandert niet.
+- **Het ontwerp** staat in `docs/design/wikipolitics/` (de zes pagina's en hun schermafdrukken). De drie voorbeeldpagina's van stap 3 zijn weg; niets gebruikte ze nog.
+- **Afwijkingen die blijven**, bovenop die van deel D:
+  - het menu heeft FAQ, de taalkeuze, de bel en het profiel in plaats van Events en Profiel;
+  - geen video op de home, en geen link "Hoe werkt het?" bij de fasebalk: er is nog geen uitlegvideo;
+  - een feit toont zijn titel met "meer", niet de hele tekst met de bron;
+  - de dialoog heeft geen aantal in de kop;
+  - een aanbeveling in de lijst toont geen versienummer;
+  - stemrecht na drie keurmerken, zoals bij gu. Een beheerder kan een tester de rol Stemmer geven (draaiboek, stap 12).
+
+## 17. Stand na stap 4 (26 december 2026)
+
+Wikipolitics is gebouwd en staat klaar; `MULTITENANT` staat uit, dus globalunionforum.org is het enige merk dat aan staat. De paginavergelijking gaf na elk deel 200 van 200 pagina's gelijk. De volledige suite was groen op SQLite en PostgreSQL, lokaal en op GitHub. De overgang is op PostgreSQL nagespeeld (deel G).
+
+Waar alles van Wikipolitics staat:
+
+- **Register en instellingen**: `app/tenants.py` (`wikipolitics()`, `_wp_settings`), met `STATUS` `voorbereiding`, `AI_MONTHLY_TOKEN_LIMIT` 3 miljoen en `PHASE_GUIDE` aan.
+- **Huisstijl**: `app/static/brands/wp/brand.css`, met de logo's, iconen en de foto in `app/static/brands/wp/`.
+- **Pagina's**: `app/templates/brands/wp/` (home, over ons, footer, de drie stukken van de privacyverklaring).
+- **Woorden**: `app/brands/wp/translations/`.
+- **Voorbeeldinhoud**: `app/brands/wp/demo.json` en `demo.en.json`, met `app/brand_demo.py`.
+
+Nieuw voor elk merk:
+
+- `PHASE_GUIDE`;
+- `PRIVACY_UPDATED`;
+- de drie stukken van de privacyverklaring;
+- eigen FAQ-thema's eerst;
+- de voorbeeldinhoud per merk uit een bestand.
+
+Wat Gerhard doet: `docs/wikipolitics-livegang.md`, van boven naar beneden. Volgende stap: 5 (de centrale database en de superbeheerder).

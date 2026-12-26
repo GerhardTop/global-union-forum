@@ -201,6 +201,8 @@ Het geldt alleen voor Wikipolitics; je rechten op globalunionforum.org verandere
 
 Wikipolitics blijft op "voorbereiding": niet in zoekmachines, wel open voor iedereen met de link.
 
+Stemrecht krijgt een tester, net als bij Global Union Forum, na drie keurmerken voor goede bijdragen. Wil je dat testers meteen in een stemfase kunnen stemmen (het voorbeeldvraagstuk over de Wadden staat in de stemfase), geef ze op de pagina Admin de rol Stemmer.
+
 Kosten van de AI: Wikipolitics heeft een eigen maandlimiet van 3 miljoen tokens. Dat is ruim genoeg voor ongeveer 20 testers; volgens de prijslijst is het hooguit enkele tientallen dollars per maand. Op /admin/ai-gebruik zie je het gebruik per maand.
 
 Boven de limiet stopt alleen wat kan wachten:
