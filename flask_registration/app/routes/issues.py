@@ -31,6 +31,7 @@ from app import conduct, content_i18n, db, events, i18n, issues, limiter, notifi
 from app import facts as fact_signals
 from app import issue_lifecycle as lifecycle
 from app import issue_proposals as ip
+from app import phase_guide
 from app.models import FACT_DIRECTIONS, FACT_KIND, Issue, IssueFollowup, IssueProposal, Post
 from sqlalchemy.orm import joinedload
 from app.routes.forum import (_auto_translate, _fact_form, _fact_phase_open, _new_fact, _require_csrf,
@@ -260,17 +261,26 @@ def show(issue_id):
     stats = participants.stats_for(issue.id)
     participation = participants.stats_view(stats, i18n.current()) if stats is not None else None
     final = ip.final_proposal(issue)
+    voting_right = issues.voting_right(current_user, issue)
+    can_add_fact = _can_add_fact(issue)
+    can_propose = ip.can_propose(issue, current_user)
+    can_make_final = ip.can_make_final(issue, current_user)
+    following = lifecycle.is_following(issue, current_user)
+    # Step 4 (D): the block under the phase bar and the support bars, for a brand with PHASE_GUIDE.
+    guide = phase_guide.guide(issue, current_user, fact=can_add_fact, talk=_can_talk(issue), propose=can_propose,
+                              final=can_make_final, following=following, voting_right=voting_right)
     return render_template('issues/show.html', issue=issue, has_discussion=bool(discussion),
+                           phase_guide=guide, support_bars=phase_guide.support_bars(issue, proposal_rows),
                            participation=participation,
                            vote_tallies=_vote_tallies([p for p, _c in proposal_rows] + ([final] if final else [])),
                            big_facts=_enlarged_facts(visible),
                            top_facts=top, facts_shown=FACTS_SHOWN, fact_total=len(visible),
-                           remaining=issues.remaining(issue), voting_right=issues.voting_right(current_user, issue),
+                           remaining=issues.remaining(issue), voting_right=voting_right,
                            proposal_rows=proposal_rows, proposals_shown=COCKPIT_PROPOSALS,
                            reaction_counts=reaction_counts, new_discussion=new_discussion, big=big,
                            proposal_total=ip.regular_query(issue).count(),
-                           final=final, can_make_final=ip.can_make_final(issue, current_user),
-                           can_propose=ip.can_propose(issue, current_user),
+                           final=final, can_make_final=can_make_final,
+                           can_propose=can_propose,
                            # P7: "Fasen beheren" in de cockpit alleen voor de initiatiefnemer.
                            can_step=lifecycle.can_step(issue, current_user) and lifecycle.is_initiator(issue, current_user),
                            next_phase=lifecycle.next_phase(issue),
@@ -278,8 +288,8 @@ def show(issue_id):
                            can_reopen=(lifecycle.can_reopen(issue, current_user) and lifecycle.is_initiator(issue, current_user)
                                        and not lifecycle.in_event(issue)),
                            can_add_followup=lifecycle.can_add_followup(issue, current_user),
-                           following=lifecycle.is_following(issue, current_user),
-                           can_add_fact=_can_add_fact(issue), open_now=issues.is_open_now(issue),
+                           following=following,
+                           can_add_fact=can_add_fact, open_now=issues.is_open_now(issue),
                            # Step 1o5 (T13): the state of the event, small after the maker under the title.
                            cockpit_state=events.cockpit_state(issue),
                            return_to=issue.id, chart_views=chart_views, new_previous=new_previous,
@@ -778,6 +788,13 @@ def proposal_revise(issue_id, proposal_id):
 
 
 # ── Stap 5: feiten koppelen aan een voorstel ─────────────────────────────
+
+def _can_talk(issue):
+    """May the reader write in the discussion of the issue now (the rule of forum/_discussion.html)?"""
+    from app.routes.forum import _contrib_open
+    return (current_user.is_authenticated and current_user.can_contribute() and issue.thread is not None
+            and not issue.thread.is_closed and bool(_contrib_open(issue)))
+
 
 def _can_add_fact(issue):
     """Een nieuw feit toevoegen volgt de bestaande feitregel (de feitenfase)."""

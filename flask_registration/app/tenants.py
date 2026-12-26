@@ -564,7 +564,7 @@ SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO
             'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
             'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
             'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS',
-            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'PHASES')
+            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'PHASES', 'PHASE_GUIDE')
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
@@ -587,6 +587,9 @@ BRAND_DEFAULTS = MappingProxyType({
     'PLACE_SUGGESTIONS': False,         # step 3b (C): suggest places used before for a local issue
     # Step 3b (E): the phases of the brand, from the blocks in app/phases.py, in their order.
     'PHASES': ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg'),
+    # Step 4 (D, app/phase_guide.py): the block "Now", "What can you do?" and "Next" under the
+    # phase bar of an issue, and the support bar of a proposal.
+    'PHASE_GUIDE': False,
 })
 
 
@@ -635,6 +638,7 @@ def _wp_settings():
         'EVENTS': True,
         # Step 4: no explainer video yet (docs/uitlegvideo.md: a brand without its files has none).
         'EXPLAINER_VIDEO': False,
+        'PHASE_GUIDE': True,
         # Step 4, design 2: blue, red and yellow, with dark blue text on a light blue page. The
         # yellow (1.45 to 1 on white) is only a surface or decoration, never text (highlight).
         'COLORS': MappingProxyType({'primary': '#1b45d6', 'accent': '#1b45d6', 'accent2': '#e5322d',

@@ -426,3 +426,56 @@ msgstr "Stad of gemeente"
 
 msgid "Have your say"
 msgstr "Vraagstukken"
+
+#, python-format
+msgid "Bring in facts, take part in the discussion and make a proposal. If %(num)d person supports your proposal, it goes on the voting list."
+msgid_plural "Bring in facts, take part in the discussion and make a proposal. If %(num)d people support your proposal, it goes on the voting list."
+msgstr[0] "Breng feiten in, praat mee en doe een aanbeveling. Steunt %(num)d mens je aanbeveling, dan komt die op de stemlijst."
+msgstr[1] "Breng feiten in, praat mee en doe een aanbeveling. Steunen %(num)d mensen je aanbeveling, dan komt die op de stemlijst."
+
+msgid "Bring in facts, take part in the discussion and make a proposal."
+msgstr "Breng feiten in, praat mee en doe een aanbeveling."
+
+msgid "Whoever made a proposal can now improve it. Every change becomes a new version, so you can see what changed."
+msgstr "Wie een aanbeveling deed, kan die nu verbeteren. Elke aanpassing wordt een nieuwe versie, zodat je ziet wat er is veranderd."
+
+#, python-format
+msgid "Vote on every proposal on the voting list. A proposal is adopted with more than %(pct)s%% in favour."
+msgstr "Stem over elke aanbeveling op de stemlijst. Een aanbeveling is aangenomen bij meer dan %(pct)s%% voor."
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Then you vote on it once more."
+msgstr "De initiatiefnemer maakt één aanbeveling op basis van alle aanbevelingen en de dialoog. Daarna stem je daar nog één keer over."
+
+msgid "Whoever made a proposal improves it with what they heard."
+msgstr "Inbrengers verbeteren hun aanbeveling met wat ze hebben gehoord."
+
+msgid "The proposals on the voting list are voted on."
+msgstr "Over de aanbevelingen op de stemlijst wordt gestemd."
+
+msgid "Read the facts and the discussion"
+msgstr "Lees de feiten en de dialoog"
+
+msgid "Take part in the discussion"
+msgstr "Praat mee in de dialoog"
+
+msgid "Make a proposal or support one"
+msgstr "Doe een aanbeveling of steun er een"
+
+msgid "Make a proposal"
+msgstr "Doe een aanbeveling"
+
+msgid "Respond to a proposal"
+msgstr "Reageer op een aanbeveling"
+
+msgid "Adjust your own proposal"
+msgstr "Pas je eigen aanbeveling aan"
+
+msgid "Read the proposals and the facts"
+msgstr "Lees de aanbevelingen en de feiten"
+
+msgid "See the result per proposal"
+msgstr "Bekijk de uitslag per aanbeveling"
+
+msgid "Vote on the summary proposal later"
+msgstr "Stem straks over de samenvattende aanbeveling"
+

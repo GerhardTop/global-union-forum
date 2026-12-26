@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-26 16:52+0100\n"
+"POT-Creation-Date: 2026-12-26 17:01+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -663,8 +663,8 @@ msgstr[1] "voorstellen"
 msgid "Discussion"
 msgstr "Discussie"
 
-#: app/issue_lifecycle.py:52 app/templates/issues/_steps.html:13
-#: app/templates/issues/new.html:112
+#: app/issue_lifecycle.py:52 app/phase_guide.py:23
+#: app/templates/issues/_steps.html:13 app/templates/issues/new.html:112
 msgid "Making proposals"
 msgstr "Voorstellen maken"
 
@@ -672,7 +672,7 @@ msgstr "Voorstellen maken"
 msgid "Adjust the proposals"
 msgstr "Voorstellen aanpassen"
 
-#: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62
+#: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62 app/phase_guide.py:28
 #: app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:12
 #: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
@@ -681,8 +681,8 @@ msgid "Voting"
 msgstr "Stemmen"
 
 # Herontwerp stap 6: stemmen, uitslag en het samenvattende voorstel
-#: app/issue_lifecycle.py:55 app/templates/issues/_ip_final.html:8
-#: app/templates/issues/_ip_final.html:15
+#: app/issue_lifecycle.py:55 app/phase_guide.py:30
+#: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
 #: app/templates/issues/_ip_final.html:25
 #: app/templates/issues/_proposals_big.html:43
 #: app/templates/issues/_steps.html:16 app/templates/issues/proposal.html:45
@@ -690,7 +690,7 @@ msgstr "Stemmen"
 msgid "Summary proposal"
 msgstr "Samenvattend voorstel"
 
-#: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63
+#: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63 app/phase_guide.py:31
 #: app/templates/forum/_proposal_steps.html:13
 #: app/templates/forum/thread.html:122 app/templates/issues/_steps.html:17
 #: app/templates/issues/new.html:113
@@ -1173,6 +1173,173 @@ msgstr "Kleinere groepen samen"
 msgid "Other countries combined"
 msgstr "Andere landen samen"
 
+#: app/phase_guide.py:26 app/templates/issues/_steps.html:14
+msgid "Adjust the proposal"
+msgid_plural "Adjust the proposals"
+msgstr[0] "Voorstel aanpassen"
+msgstr[1] "Voorstellen aanpassen"
+
+#. TRANSLATORS: the block "Now" of an issue in its first phase; %(num)d is the
+#. support threshold.
+#: app/phase_guide.py:38
+#, python-format
+msgid "Bring in facts, take part in the discussion and make a proposal. If %(num)d person supports your proposal, it goes on the voting list."
+msgid_plural "Bring in facts, take part in the discussion and make a proposal. If %(num)d people support your proposal, it goes on the voting list."
+msgstr[0] "Breng feiten in, praat mee in de discussie en doe een voorstel. Steunt %(num)d mens je voorstel, dan komt het op de stemlijst."
+msgstr[1] "Breng feiten in, praat mee in de discussie en doe een voorstel. Steunen %(num)d mensen je voorstel, dan komt het op de stemlijst."
+
+#. TRANSLATORS: the block "Now" of an issue in its first phase, for an issue
+#. without voting.
+#: app/phase_guide.py:43
+msgid "Bring in facts, take part in the discussion and make a proposal."
+msgstr "Breng feiten in, praat mee in de discussie en doe een voorstel."
+
+#. TRANSLATORS: the block "Now" of an issue in the phase in which proposals are
+#. adjusted.
+#: app/phase_guide.py:46
+msgid "Whoever made a proposal can now improve it. Every change becomes a new version, so you can see what changed."
+msgstr "Wie een voorstel deed, kan het nu verbeteren. Elke aanpassing wordt een nieuwe versie, zodat je ziet wat er is veranderd."
+
+#. TRANSLATORS: the block "Now" in the voting phase; %(pct)s is a percentage
+#. such as 50.
+#: app/phase_guide.py:50
+#, python-format
+msgid "Vote on every proposal on the voting list. A proposal is adopted with more than %(pct)s%% in favour."
+msgstr "Stem over elk voorstel op de stemlijst. Een voorstel is aangenomen bij meer dan %(pct)s%% voor."
+
+#. TRANSLATORS: the block "Now" in the phase of the summary proposal.
+#: app/phase_guide.py:54
+msgid "The initiator makes one proposal based on all proposals and the discussion. Then you vote on it once more."
+msgstr "De initiatiefnemer maakt één voorstel op basis van alle voorstellen en de discussie. Daarna stem je daar nog één keer over."
+
+#. TRANSLATORS: the block "Now" in the follow-up phase.
+#: app/phase_guide.py:57
+msgid "Here you read what happens with the outcome: conversations, media and implementation."
+msgstr "Hier lees je wat er met de uitslag gebeurt: gesprekken, media en uitvoering."
+
+#. TRANSLATORS: the block "Next" of an issue: what the phase of adjusting is.
+#: app/phase_guide.py:63
+msgid "Whoever made a proposal improves it with what they heard."
+msgstr "Wie een voorstel deed, verbetert het met wat er is gezegd."
+
+#. TRANSLATORS: the block "Next" of an issue: what the voting phase is.
+#: app/phase_guide.py:66
+msgid "The proposals on the voting list are voted on."
+msgstr "Over de voorstellen op de stemlijst wordt gestemd."
+
+#. TRANSLATORS: the block "Next" of an issue: what the phase of the summary
+#. proposal is.
+#: app/phase_guide.py:69
+msgid "The initiator combines the best ideas."
+msgstr "De initiatiefnemer voegt de beste ideeën samen."
+
+#. TRANSLATORS: the block "Next" of an issue: what the follow-up phase is.
+#: app/phase_guide.py:71
+msgid "You follow what happens with the outcome."
+msgstr "Je volgt wat er met de uitslag gebeurt."
+
+#. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor.
+#: app/phase_guide.py:83
+msgid "Read the facts and the discussion"
+msgstr "Lees de feiten en de discussie"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor: a
+#. link to signing up.
+#: app/phase_guide.py:85
+msgid "Sign up to take part"
+msgstr "Meld je aan om mee te doen"
+
+#. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
+#: app/phase_guide.py:87 app/phase_guide.py:132
+msgid "Read the latest update"
+msgstr "Lees de laatste stand"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue.
+#: app/phase_guide.py:92
+msgid "Add a fact with a source"
+msgstr "Voeg een feit met bron toe"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue.
+#: app/phase_guide.py:95
+msgid "Take part in the discussion"
+msgstr "Praat mee in de discussie"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue.
+#: app/phase_guide.py:98
+msgid "Make a proposal or support one"
+msgstr "Doe een voorstel of steun er een"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue without voting.
+#: app/phase_guide.py:101
+msgid "Make a proposal"
+msgstr "Doe een voorstel"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
+#. adjusting.
+#: app/phase_guide.py:104
+msgid "Read the new versions"
+msgstr "Lees de nieuwe versies"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
+#. adjusting.
+#: app/phase_guide.py:107
+msgid "Respond to a proposal"
+msgstr "Reageer op een voorstel"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
+#. adjusting.
+#: app/phase_guide.py:110
+msgid "Adjust your own proposal"
+msgstr "Pas je eigen voorstel aan"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the voting
+#. phase.
+#: app/phase_guide.py:113
+msgid "Read the proposals and the facts"
+msgstr "Lees de voorstellen en de feiten"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the voting
+#. phase.
+#: app/phase_guide.py:116
+msgid "Vote for, against or abstain"
+msgstr "Stem voor, tegen of onthouding"
+
+#. TRANSLATORS: in the block "What can you do?" for the initiator, in the phase
+#. of the summary proposal.
+#: app/phase_guide.py:120 app/templates/issues/_ip_final.html:32
+#: app/templates/issues/final_new.html:2 app/templates/issues/final_new.html:22
+msgid "Make the summary proposal"
+msgstr "Samenvattend voorstel doen"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal.
+#: app/phase_guide.py:122
+msgid "See the result per proposal"
+msgstr "Bekijk de uitslag per voorstel"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal.
+#: app/phase_guide.py:125
+msgid "Discuss what should go into it"
+msgstr "Praat mee over wat erin moet"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal.
+#: app/phase_guide.py:128
+msgid "Vote on the summary proposal later"
+msgstr "Stem straks over het samenvattende voorstel"
+
+#. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
+#: app/phase_guide.py:135
+msgid "Follow the issue for news"
+msgstr "Volg het vraagstuk voor nieuws"
+
+#. TRANSLATORS: in the block "What can you do?" in the follow-up phase: a link
+#. to a new issue.
+#: app/phase_guide.py:138
+msgid "Start a new issue yourself"
+msgstr "Start zelf een nieuw vraagstuk"
+
 #: app/quality.py:54 app/templates/forum/quality.html:102
 msgid "New argument"
 msgstr "Nieuw argument"
@@ -1258,39 +1425,39 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:645
+#: app/tenants.py:649
 msgctxt "theme"
 msgid "Housing"
 msgstr "Wonen"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:647
+#: app/tenants.py:651
 msgctxt "theme"
 msgid "Education"
 msgstr "Onderwijs"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care.
-#: app/tenants.py:649
+#: app/tenants.py:653
 msgctxt "theme"
 msgid "Care"
 msgstr "Zorg"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
-#: app/tenants.py:651
+#: app/tenants.py:655
 msgctxt "theme"
 msgid "Climate"
 msgstr "Klimaat"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:653
+#: app/tenants.py:657
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "Internationale samenwerking"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:655
+#: app/tenants.py:659
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Iets heel anders ..."
@@ -1786,13 +1953,13 @@ msgid "edited %(when)s"
 msgstr "bewerkt %(when)s"
 
 # Polijststap P7: volledige pagina vanuit de grote weergave
-#: app/routes/forum.py:1762 app/routes/issues.py:457 app/routes/issues.py:485
+#: app/routes/forum.py:1762 app/routes/issues.py:467 app/routes/issues.py:495
 msgid "Give a reason for your report."
 msgstr "Geef een reden voor je melding."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1775 app/routes/issues.py:466 app/routes/issues.py:494
+#: app/routes/forum.py:1775 app/routes/issues.py:476 app/routes/issues.py:504
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Bedankt. Een moderator kijkt ernaar en haalt het weg als dat nodig is."
@@ -1811,47 +1978,47 @@ msgstr "Dank je. Een moderator kijkt naar je bezwaar; het feit blijft zolang zic
 
 #. TRANSLATORS: message on the event page after trying to add an issue to an
 #. event that has ended.
-#: app/routes/issues.py:177
+#: app/routes/issues.py:178
 msgid "This event has ended. You can no longer add new issues."
 msgstr "Dit event is afgelopen. Je kunt geen nieuwe vraagstukken meer toevoegen."
 
-#: app/routes/issues.py:747
+#: app/routes/issues.py:757
 msgid "You already support this proposal."
 msgstr "Je steunt dit voorstel al."
 
-#: app/routes/issues.py:810
+#: app/routes/issues.py:827
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Kies minstens één feit dat nog niet gekoppeld is."
 
-#: app/routes/issues.py:967 app/routes/issues.py:987
+#: app/routes/issues.py:984 app/routes/issues.py:1004
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "De tekst kan hooguit %(n)s tekens zijn."
 
-#: app/routes/issues.py:1019
+#: app/routes/issues.py:1036
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Vink het vakje aan om te bevestigen dat je het vraagstuk opnieuw wilt openstellen."
 
 #. TRANSLATORS: error under the field "Which chart do you want?" (Other chart,
 #. Ask for a chart).
-#: app/routes/issues.py:1107
+#: app/routes/issues.py:1124
 #, python-format
 msgid "Write which chart you want, in at most %(num)d characters."
 msgstr "Schrijf welke grafiek je wilt, in hoogstens %(num)d tekens."
 
-#: app/routes/issues.py:1187
+#: app/routes/issues.py:1204
 msgid "Type the exact title to confirm."
 msgstr "Typ de titel precies over om te bevestigen."
 
-#: app/routes/issues.py:1200
+#: app/routes/issues.py:1217
 msgid "The issue has been deleted."
 msgstr "Het vraagstuk is verwijderd."
 
-#: app/routes/issues.py:1229
+#: app/routes/issues.py:1246
 msgid "Type the exact text to confirm."
 msgstr "Typ de tekst precies over om te bevestigen."
 
-#: app/routes/issues.py:1236
+#: app/routes/issues.py:1253
 msgid "The proposal has been deleted."
 msgstr "Het voorstel is verwijderd."
 
@@ -7446,11 +7613,6 @@ msgstr "Als initiatiefnemer kun je nu op basis van alle voorstellen en de discus
 msgid "You can now make a summary proposal based on all proposals and the discussion."
 msgstr "Je kunt nu op basis van alle voorstellen en de discussie een samenvattend voorstel maken."
 
-#: app/templates/issues/_ip_final.html:32 app/templates/issues/final_new.html:2
-#: app/templates/issues/final_new.html:22
-msgid "Make the summary proposal"
-msgstr "Samenvattend voorstel doen"
-
 #: app/templates/issues/_ip_status.html:14
 msgid "Rejected, no valid votes"
 msgstr "Verworpen, geen geldige stemmen"
@@ -7709,6 +7871,22 @@ msgstr "Zelf opgegeven en vrijwillig. Percentages van alle stemmers, afgerond. L
 msgid "Frozen on %(date)s, at the end of the voting phase."
 msgstr "Bevroren op %(date)s, aan het eind van de stemfase."
 
+#: app/templates/issues/_phase_guide.html:12
+#, python-format
+msgid "Now, step %(num)d of %(total)d"
+msgstr "Nu, stap %(num)d van %(total)d"
+
+#: app/templates/issues/_phase_guide.html:18
+msgid "What can you do?"
+msgstr "Wat kun jij doen?"
+
+#. the block under the phase bar of an issue: the phase that comes after this
+#. one.
+#: app/templates/issues/_phase_guide.html:28
+msgctxt "phase guide"
+msgid "Next"
+msgstr "Daarna"
+
 #: app/templates/issues/_proposals_big.html:19
 msgid "Collecting support"
 msgstr "Verzamelt steun"
@@ -7773,12 +7951,6 @@ msgstr "Alleen over voorstellen met genoeg steun wordt gestemd. Aangenomen bij m
 #: app/templates/issues/_rules_card.html:17
 msgid "At the end, the initiator can make a summary proposal, which is voted on again."
 msgstr "Aan het eind kan de initiatiefnemer een samenvattend voorstel doen, waarover opnieuw wordt gestemd."
-
-#: app/templates/issues/_steps.html:14
-msgid "Adjust the proposal"
-msgid_plural "Adjust the proposals"
-msgstr[0] "Voorstel aanpassen"
-msgstr[1] "Voorstellen aanpassen"
 
 #: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:47
 msgid "Phases of the issue"

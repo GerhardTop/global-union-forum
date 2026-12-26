@@ -5508,3 +5508,37 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .gu-issuefilter--wrap { display: flex; flex-wrap: wrap; }
 .gu-issuefilter--wrap .gu-issuefilter__field { flex: 1 1 9.5rem; }
 .gu-issuefilter--wrap .gu-issuefilter__field--search { flex: 1.5 1 11rem; }
+
+/* ── Step 4 (part D): the block under the phase bar (issues/_phase_guide.html) ──
+   "Now", "What can you do?" and "Next": one white card in three columns,
+   a pointer under the current phase. On for a brand with PHASE_GUIDE; the
+   support bar of a proposal with it. Tokens only. */
+.gu-guide {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 22px; background: var(--gu-paper); border-radius: var(--gu-radius-lg);
+}
+.gu-guide__pointer {
+  position: absolute; top: -12px; left: var(--at); width: 0; height: 0; margin-left: -14px;
+  border: 14px solid transparent; border-top: 0; border-bottom-color: var(--gu-highlight);
+}
+[dir="rtl"] .gu-guide__pointer { left: auto; right: var(--at); margin-left: 0; margin-right: -14px; }
+.gu-guide__part { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 22px 26px 26px; }
+.gu-guide__part + .gu-guide__part { border-inline-start: 1px solid var(--gu-border); }
+.gu-guide__label { margin: 0; font-size: 0.875rem; font-weight: 500; line-height: 1.3; color: var(--gu-fg-2); }
+.gu-guide__title { margin: 0; font-size: 1.625rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.015em; color: var(--gu-fg-1); }
+.gu-guide__nexttitle { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; color: var(--gu-fg-1); }
+.gu-guide__text { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--gu-fg-1); }
+.gu-guide__list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.gu-guide__list li { display: flex; align-items: flex-start; gap: 12px; font-size: 1rem; line-height: 1.45; color: var(--gu-fg-1); }
+.gu-guide__list svg { flex: none; margin-top: 2px; color: var(--gu-action); }
+[dir="rtl"] .gu-guide__list svg { transform: scaleX(-1); }
+@media (max-width: 860px) {
+  .gu-guide { grid-template-columns: minmax(0, 1fr); }
+  .gu-guide__pointer { display: none; }
+  .gu-guide__part + .gu-guide__part { border-inline-start: 0; border-top: 1px solid var(--gu-border); }
+}
+
+/* The support bar of a proposal that collects support: one segment per supporter needed. */
+.gu-supportbar { display: flex; gap: 4px; width: 100%; margin-top: 6px; }
+.gu-supportbar span { flex: 1; height: 8px; border-radius: 4px; background: var(--gu-border); }
+.gu-supportbar span.is-on { background: var(--gu-action); }

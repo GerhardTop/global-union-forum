@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 16:52+0100\n"
+"POT-Creation-Date: 2026-12-26 17:01+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -663,8 +663,8 @@ msgstr[1] "propositions"
 msgid "Discussion"
 msgstr "Débat"
 
-#: app/issue_lifecycle.py:52 app/templates/issues/_steps.html:13
-#: app/templates/issues/new.html:112
+#: app/issue_lifecycle.py:52 app/phase_guide.py:23
+#: app/templates/issues/_steps.html:13 app/templates/issues/new.html:112
 msgid "Making proposals"
 msgstr "Faire des propositions"
 
@@ -672,7 +672,7 @@ msgstr "Faire des propositions"
 msgid "Adjust the proposals"
 msgstr "Ajuster les propositions"
 
-#: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62
+#: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62 app/phase_guide.py:28
 #: app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:12
 #: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
@@ -680,8 +680,8 @@ msgstr "Ajuster les propositions"
 msgid "Voting"
 msgstr "Vote"
 
-#: app/issue_lifecycle.py:55 app/templates/issues/_ip_final.html:8
-#: app/templates/issues/_ip_final.html:15
+#: app/issue_lifecycle.py:55 app/phase_guide.py:30
+#: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
 #: app/templates/issues/_ip_final.html:25
 #: app/templates/issues/_proposals_big.html:43
 #: app/templates/issues/_steps.html:16 app/templates/issues/proposal.html:45
@@ -689,7 +689,7 @@ msgstr "Vote"
 msgid "Summary proposal"
 msgstr "Proposition de synthèse"
 
-#: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63
+#: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63 app/phase_guide.py:31
 #: app/templates/forum/_proposal_steps.html:13
 #: app/templates/forum/thread.html:122 app/templates/issues/_steps.html:17
 #: app/templates/issues/new.html:113
@@ -1171,6 +1171,173 @@ msgstr "Petits groupes regroupés"
 msgid "Other countries combined"
 msgstr "Autres pays regroupés"
 
+#: app/phase_guide.py:26 app/templates/issues/_steps.html:14
+msgid "Adjust the proposal"
+msgid_plural "Adjust the proposals"
+msgstr[0] "Réviser la proposition"
+msgstr[1] "Réviser les propositions"
+
+#. TRANSLATORS: the block "Now" of an issue in its first phase; %(num)d is the
+#. support threshold.
+#: app/phase_guide.py:38
+#, python-format
+msgid "Bring in facts, take part in the discussion and make a proposal. If %(num)d person supports your proposal, it goes on the voting list."
+msgid_plural "Bring in facts, take part in the discussion and make a proposal. If %(num)d people support your proposal, it goes on the voting list."
+msgstr[0] "Apportez des faits, participez au débat et faites une proposition. Si %(num)d personne soutient votre proposition, elle passe sur la liste de vote."
+msgstr[1] "Apportez des faits, participez au débat et faites une proposition. Si %(num)d personnes soutiennent votre proposition, elle passe sur la liste de vote."
+
+#. TRANSLATORS: the block "Now" of an issue in its first phase, for an issue
+#. without voting.
+#: app/phase_guide.py:43
+msgid "Bring in facts, take part in the discussion and make a proposal."
+msgstr "Apportez des faits, participez au débat et faites une proposition."
+
+#. TRANSLATORS: the block "Now" of an issue in the phase in which proposals are
+#. adjusted.
+#: app/phase_guide.py:46
+msgid "Whoever made a proposal can now improve it. Every change becomes a new version, so you can see what changed."
+msgstr "Qui a fait une proposition peut maintenant l’améliorer. Chaque modification devient une nouvelle version, pour que vous voyiez ce qui a changé."
+
+#. TRANSLATORS: the block "Now" in the voting phase; %(pct)s is a percentage
+#. such as 50.
+#: app/phase_guide.py:50
+#, python-format
+msgid "Vote on every proposal on the voting list. A proposal is adopted with more than %(pct)s%% in favour."
+msgstr "Votez sur chaque proposition de la liste de vote. Une proposition est adoptée avec plus de %(pct)s %% de voix pour."
+
+#. TRANSLATORS: the block "Now" in the phase of the summary proposal.
+#: app/phase_guide.py:54
+msgid "The initiator makes one proposal based on all proposals and the discussion. Then you vote on it once more."
+msgstr "L’initiateur fait une proposition à partir de toutes les propositions et du débat. Ensuite, vous votez encore une fois sur celle-ci."
+
+#. TRANSLATORS: the block "Now" in the follow-up phase.
+#: app/phase_guide.py:57
+msgid "Here you read what happens with the outcome: conversations, media and implementation."
+msgstr "Ici, vous lisez ce qu’il advient du résultat : échanges, médias et mise en œuvre."
+
+#. TRANSLATORS: the block "Next" of an issue: what the phase of adjusting is.
+#: app/phase_guide.py:63
+msgid "Whoever made a proposal improves it with what they heard."
+msgstr "Qui a fait une proposition l’améliore avec ce qui a été dit."
+
+#. TRANSLATORS: the block "Next" of an issue: what the voting phase is.
+#: app/phase_guide.py:66
+msgid "The proposals on the voting list are voted on."
+msgstr "Les propositions de la liste de vote sont soumises au vote."
+
+#. TRANSLATORS: the block "Next" of an issue: what the phase of the summary
+#. proposal is.
+#: app/phase_guide.py:69
+msgid "The initiator combines the best ideas."
+msgstr "L’initiateur rassemble les meilleures idées."
+
+#. TRANSLATORS: the block "Next" of an issue: what the follow-up phase is.
+#: app/phase_guide.py:71
+msgid "You follow what happens with the outcome."
+msgstr "Vous suivez ce qu’il advient du résultat."
+
+#. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor.
+#: app/phase_guide.py:83
+msgid "Read the facts and the discussion"
+msgstr "Lisez les faits et le débat"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor: a
+#. link to signing up.
+#: app/phase_guide.py:85
+msgid "Sign up to take part"
+msgstr "Inscrivez-vous pour participer"
+
+#. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
+#: app/phase_guide.py:87 app/phase_guide.py:132
+msgid "Read the latest update"
+msgstr "Lisez la dernière mise à jour"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue.
+#: app/phase_guide.py:92
+msgid "Add a fact with a source"
+msgstr "Ajoutez un fait avec une source"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue.
+#: app/phase_guide.py:95
+msgid "Take part in the discussion"
+msgstr "Participez au débat"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue.
+#: app/phase_guide.py:98
+msgid "Make a proposal or support one"
+msgstr "Faites une proposition ou soutenez-en une"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue without voting.
+#: app/phase_guide.py:101
+msgid "Make a proposal"
+msgstr "Faites une proposition"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
+#. adjusting.
+#: app/phase_guide.py:104
+msgid "Read the new versions"
+msgstr "Lisez les nouvelles versions"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
+#. adjusting.
+#: app/phase_guide.py:107
+msgid "Respond to a proposal"
+msgstr "Réagissez à une proposition"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
+#. adjusting.
+#: app/phase_guide.py:110
+msgid "Adjust your own proposal"
+msgstr "Ajustez votre propre proposition"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the voting
+#. phase.
+#: app/phase_guide.py:113
+msgid "Read the proposals and the facts"
+msgstr "Lisez les propositions et les faits"
+
+#. TRANSLATORS: in the block "What can you do?" of an issue in the voting
+#. phase.
+#: app/phase_guide.py:116
+msgid "Vote for, against or abstain"
+msgstr "Votez pour, contre ou abstenez-vous"
+
+#. TRANSLATORS: in the block "What can you do?" for the initiator, in the phase
+#. of the summary proposal.
+#: app/phase_guide.py:120 app/templates/issues/_ip_final.html:32
+#: app/templates/issues/final_new.html:2 app/templates/issues/final_new.html:22
+msgid "Make the summary proposal"
+msgstr "Faire la proposition de synthèse"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal.
+#: app/phase_guide.py:122
+msgid "See the result per proposal"
+msgstr "Consultez le résultat de chaque proposition"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal.
+#: app/phase_guide.py:125
+msgid "Discuss what should go into it"
+msgstr "Discutez de ce qu’elle doit contenir"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal.
+#: app/phase_guide.py:128
+msgid "Vote on the summary proposal later"
+msgstr "Votez ensuite sur la proposition de synthèse"
+
+#. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
+#: app/phase_guide.py:135
+msgid "Follow the issue for news"
+msgstr "Suivez le dossier pour être informé"
+
+#. TRANSLATORS: in the block "What can you do?" in the follow-up phase: a link
+#. to a new issue.
+#: app/phase_guide.py:138
+msgid "Start a new issue yourself"
+msgstr "Lancez vous-même un nouveau dossier"
+
 #: app/quality.py:54 app/templates/forum/quality.html:102
 msgid "New argument"
 msgstr "Nouvel argument"
@@ -1256,39 +1423,39 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:645
+#: app/tenants.py:649
 msgctxt "theme"
 msgid "Housing"
 msgstr "Logement"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:647
+#: app/tenants.py:651
 msgctxt "theme"
 msgid "Education"
 msgstr "Enseignement"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care.
-#: app/tenants.py:649
+#: app/tenants.py:653
 msgctxt "theme"
 msgid "Care"
 msgstr "Santé"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
-#: app/tenants.py:651
+#: app/tenants.py:655
 msgctxt "theme"
 msgid "Climate"
 msgstr "Climat"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:653
+#: app/tenants.py:657
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "Coopération internationale"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:655
+#: app/tenants.py:659
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Tout autre chose ..."
@@ -1783,13 +1950,13 @@ msgstr "Un message déplacé ou masqué ne peut pas être modifié. Vous pouvez 
 msgid "edited %(when)s"
 msgstr "modifié %(when)s"
 
-#: app/routes/forum.py:1762 app/routes/issues.py:457 app/routes/issues.py:485
+#: app/routes/forum.py:1762 app/routes/issues.py:467 app/routes/issues.py:495
 msgid "Give a reason for your report."
 msgstr "Indiquez un motif pour votre signalement."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1775 app/routes/issues.py:466 app/routes/issues.py:494
+#: app/routes/forum.py:1775 app/routes/issues.py:476 app/routes/issues.py:504
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Merci. Une personne de la modération va l’examiner et le retirer si nécessaire."
@@ -1808,47 +1975,47 @@ msgstr "Merci. Un modérateur va examiner votre recours ; le fait reste visible
 
 #. TRANSLATORS: message on the event page after trying to add an issue to an
 #. event that has ended.
-#: app/routes/issues.py:177
+#: app/routes/issues.py:178
 msgid "This event has ended. You can no longer add new issues."
 msgstr "Cet événement est terminé. Vous ne pouvez plus ajouter de nouveaux dossiers."
 
-#: app/routes/issues.py:747
+#: app/routes/issues.py:757
 msgid "You already support this proposal."
 msgstr "Vous soutenez déjà cette proposition."
 
-#: app/routes/issues.py:810
+#: app/routes/issues.py:827
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Choisissez au moins un fait qui n'est pas encore lié."
 
-#: app/routes/issues.py:967 app/routes/issues.py:987
+#: app/routes/issues.py:984 app/routes/issues.py:1004
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "Le texte peut compter au maximum %(n)s caractères."
 
-#: app/routes/issues.py:1019
+#: app/routes/issues.py:1036
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Cochez la case pour confirmer que vous voulez rouvrir le dossier."
 
 #. TRANSLATORS: error under the field "Which chart do you want?" (Other chart,
 #. Ask for a chart).
-#: app/routes/issues.py:1107
+#: app/routes/issues.py:1124
 #, python-format
 msgid "Write which chart you want, in at most %(num)d characters."
 msgstr "Écrivez quel graphique vous voulez, en %(num)d caractères au plus."
 
-#: app/routes/issues.py:1187
+#: app/routes/issues.py:1204
 msgid "Type the exact title to confirm."
 msgstr "Saisissez le titre exact pour confirmer."
 
-#: app/routes/issues.py:1200
+#: app/routes/issues.py:1217
 msgid "The issue has been deleted."
 msgstr "Le dossier a été supprimé."
 
-#: app/routes/issues.py:1229
+#: app/routes/issues.py:1246
 msgid "Type the exact text to confirm."
 msgstr "Saisissez le texte exact pour confirmer."
 
-#: app/routes/issues.py:1236
+#: app/routes/issues.py:1253
 msgid "The proposal has been deleted."
 msgstr "La proposition a été supprimée."
 
@@ -7440,11 +7607,6 @@ msgstr "En tant qu'Initiateur, vous pouvez maintenant faire une proposition de s
 msgid "You can now make a summary proposal based on all proposals and the discussion."
 msgstr "Vous pouvez maintenant rédiger une proposition de synthèse à partir de toutes les propositions et du débat."
 
-#: app/templates/issues/_ip_final.html:32 app/templates/issues/final_new.html:2
-#: app/templates/issues/final_new.html:22
-msgid "Make the summary proposal"
-msgstr "Faire la proposition de synthèse"
-
 #: app/templates/issues/_ip_status.html:14
 msgid "Rejected, no valid votes"
 msgstr "Rejetée, aucun vote valable"
@@ -7701,6 +7863,22 @@ msgstr "Données déclarées et facultatives. Pourcentages de tous les votants, 
 msgid "Frozen on %(date)s, at the end of the voting phase."
 msgstr "Arrêté le %(date)s, à la fin du vote."
 
+#: app/templates/issues/_phase_guide.html:12
+#, python-format
+msgid "Now, step %(num)d of %(total)d"
+msgstr "Maintenant, étape %(num)d sur %(total)d"
+
+#: app/templates/issues/_phase_guide.html:18
+msgid "What can you do?"
+msgstr "Que pouvez-vous faire ?"
+
+#. the block under the phase bar of an issue: the phase that comes after this
+#. one.
+#: app/templates/issues/_phase_guide.html:28
+msgctxt "phase guide"
+msgid "Next"
+msgstr "Ensuite"
+
 #: app/templates/issues/_proposals_big.html:19
 msgid "Collecting support"
 msgstr "Recueille des soutiens"
@@ -7765,12 +7943,6 @@ msgstr "Seules les propositions qui ont assez de soutiens sont soumises au vote.
 #: app/templates/issues/_rules_card.html:17
 msgid "At the end, the initiator can make a summary proposal, which is voted on again."
 msgstr "À la fin, l'Initiateur peut faire une proposition de synthèse, qui est de nouveau soumise au vote."
-
-#: app/templates/issues/_steps.html:14
-msgid "Adjust the proposal"
-msgid_plural "Adjust the proposals"
-msgstr[0] "Réviser la proposition"
-msgstr[1] "Réviser les propositions"
 
 #: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:47
 msgid "Phases of the issue"

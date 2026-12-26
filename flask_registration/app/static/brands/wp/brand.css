@@ -172,3 +172,75 @@ body { color: var(--gu-fg-1); }
   .wp-home__photo { padding-block-end: 64px; }
   .wp-home__photo img { border-radius: var(--gu-radius-lg); }
 }
+
+/* ── The page of an issue (part D, design 2: vraagstuk-fase1 to fase5) ──────
+   The head on white, from the phase bar down light blue, white panels with
+   large corners. The block under the phase bar is shared (kit.css, .gu-guide). */
+.gu-cockpit {
+  /* The space above the title (var(--gu-title-top), kit.css) white like the head, the rest light blue. */
+  background: linear-gradient(var(--gu-paper) 0 0) top / 100% var(--gu-title-top) no-repeat, var(--gu-surface);
+}
+.gu-cockpit__inner { max-width: none; padding-inline: max(var(--wp-gutter), calc((100% - var(--wp-wide)) / 2)); padding-top: 0; }
+/* The head white over the full width; the phase bar and what follows it light blue. */
+.gu-cockpit__head {
+  margin-bottom: 20px;
+  border-image: linear-gradient(var(--gu-paper) 0 0) fill 0 / 0 / 0 100vmax;
+}
+.gu-cockpit__titlerow .gu-forum__title {
+  font-size: clamp(34px, 5vw, 60px); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em;
+}
+.gu-cockpit__by { font-size: 15px; }
+.gu-cockpit__intro { font-size: 19px; line-height: 1.5; max-width: 36em; }
+.gu-cockpit__follow { min-height: 48px; padding-inline: 24px; border-radius: 999px; font-size: 17px; }
+.gu-cockpit__phase {
+  margin-top: 32px; padding-top: 36px;
+  border-image: linear-gradient(var(--gu-surface) 0 0) fill 0 / 0 / 0 100vmax 100vh;
+}
+
+/* The phase bar: numbered, white circles, the current one yellow with a ring. */
+.gu-phasebar { counter-reset: wp-phase; }
+.gu-phasebar__step { counter-increment: wp-phase; gap: 12px; }
+.gu-phasebar__step .gu-proposal-steps__title::before { content: counter(wp-phase) ". "; }
+.gu-phasebar__icon { width: 54px; height: 54px; border: 0; background: var(--gu-paper); color: var(--gu-fg-2); }
+.gu-phasebar__icon svg { width: 20px; height: 20px; }
+.gu-phasebar__step.is-done .gu-phasebar__icon { background: var(--gu-action); color: var(--gu-paper); }
+.gu-phasebar__step.is-current .gu-phasebar__icon {
+  background: var(--gu-highlight); color: var(--gu-ink);
+  box-shadow: 0 0 0 5px var(--gu-paper), 0 0 0 8px var(--gu-highlight);
+}
+.gu-phasebar__step:not(:last-child)::after {
+  top: 25px; height: 4px; inset-inline-start: calc(50% + 27px); inset-inline-end: calc(-50% + 27px);
+  background: color-mix(in srgb, var(--gu-action) 30%, var(--gu-paper));
+}
+.gu-phasebar__step .gu-proposal-steps__title { font-size: 16px; font-weight: 500; color: var(--gu-fg-1); }
+.gu-phasebar__step.is-current .gu-proposal-steps__title { font-weight: 600; }
+.gu-phasebar__step .gu-proposal-steps__when,
+.gu-phasebar__step .gu-proposal-steps__text,
+.gu-phasebar__step .gu-proposal-steps__left { font-size: 14px; color: var(--gu-fg-2); }
+.gu-phasebar__step.is-current .gu-proposal-steps__left { color: var(--gu-fg-1); }
+@media (max-width: 760px) {
+  .gu-phasebar__icon { width: 46px; height: 46px; }
+  .gu-phasebar__step:not(:last-child)::after { top: 46px; inset-inline-start: 21px; width: 4px; }
+  .gu-phasebar__toggle { margin-inline: 62px 0; }
+}
+
+/* The panels: white, large corners, no line; the titles in sentence case. */
+.gu-cockpit__grid { gap: 20px; }
+.gu-cockpit__panel { border: 0; border-radius: var(--gu-radius-lg); }
+.gu-cockpit__panelhead { padding: 22px 22px 8px; border-bottom: 0; gap: 8px; }
+.gu-cockpit__title {
+  font-size: 19px; font-weight: 600; letter-spacing: -0.015em; text-transform: none; color: var(--gu-fg-1); line-height: 1.2;
+}
+.gu-cockpit__title .gu-facts__count { font-weight: 400; color: var(--gu-fg-2); }
+.gu-cockpit__panelhead .gu-iconbtn { width: 44px; height: 44px; border-radius: var(--gu-radius-md); }
+.gu-cockpit__box { padding: 8px 22px 22px; }
+.gu-cockpit__discussion > .gu-thread { padding: 8px 22px; }
+.gu-cockpit__discussion > .gu-composer { padding: 16px 22px 22px; border-top: 0; }
+.gu-cockpit__proposal { padding-block: 14px; }
+.gu-cockpit__proposal a { font-size: 17px; font-weight: 600; }
+.gu-cockpit__tabs { background: var(--gu-paper); border-radius: 16px; padding: 4px; gap: 4px; border: 0; }
+.gu-cockpit__tab {
+  flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 6px 8px; border-radius: var(--gu-radius-md); border: 0;
+  font-size: 14px; font-weight: 600; line-height: 1.2; white-space: normal; color: var(--gu-fg-1);
+}
+.gu-cockpit__tab[aria-selected="true"] { background: var(--gu-ink); color: var(--gu-paper); }

@@ -426,3 +426,56 @@ msgstr "City or municipality"
 
 msgid "Have your say"
 msgstr "Issues"
+
+#, python-format
+msgid "Bring in facts, take part in the discussion and make a proposal. If %(num)d person supports your proposal, it goes on the voting list."
+msgid_plural "Bring in facts, take part in the discussion and make a proposal. If %(num)d people support your proposal, it goes on the voting list."
+msgstr[0] "Bring in facts, join the dialogue and make a recommendation. If %(num)d person supports your recommendation, it goes on the voting list."
+msgstr[1] "Bring in facts, join the dialogue and make a recommendation. If %(num)d people support your recommendation, it goes on the voting list."
+
+msgid "Bring in facts, take part in the discussion and make a proposal."
+msgstr "Bring in facts, join the dialogue and make a recommendation."
+
+msgid "Whoever made a proposal can now improve it. Every change becomes a new version, so you can see what changed."
+msgstr "Whoever made a recommendation can now improve it. Every change becomes a new version, so you can see what changed."
+
+#, python-format
+msgid "Vote on every proposal on the voting list. A proposal is adopted with more than %(pct)s%% in favour."
+msgstr "Vote on every recommendation on the voting list. A recommendation is adopted with more than %(pct)s%% in favour."
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Then you vote on it once more."
+msgstr "The initiator makes one recommendation based on all recommendations and the dialogue. Then you vote on it once more."
+
+msgid "Whoever made a proposal improves it with what they heard."
+msgstr "Whoever made a recommendation improves it with what they heard."
+
+msgid "The proposals on the voting list are voted on."
+msgstr "The recommendations on the voting list are voted on."
+
+msgid "Read the facts and the discussion"
+msgstr "Read the facts and the dialogue"
+
+msgid "Take part in the discussion"
+msgstr "Join the dialogue"
+
+msgid "Make a proposal or support one"
+msgstr "Make a recommendation or support one"
+
+msgid "Make a proposal"
+msgstr "Make a recommendation"
+
+msgid "Respond to a proposal"
+msgstr "Respond to a recommendation"
+
+msgid "Adjust your own proposal"
+msgstr "Adjust your own recommendation"
+
+msgid "Read the proposals and the facts"
+msgstr "Read the recommendations and the facts"
+
+msgid "See the result per proposal"
+msgstr "See the result per recommendation"
+
+msgid "Vote on the summary proposal later"
+msgstr "Vote on the summary recommendation later"
+

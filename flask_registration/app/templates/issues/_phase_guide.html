@@ -1,0 +1,33 @@
+{#
+  Partial: issues/_phase_guide.html (step 4, part D; docs/design/wikipolitics/vraagstuk-fase1.html to fase5.html)
+  Under the phase bar: "Now" (the phase and what happens in it), "What can
+  you do?" (only what this reader may do now) and "Next" (the following
+  phase of this issue). A setting per brand (PHASE_GUIDE); the content comes
+  from app/phase_guide.py. Context: phase_guide.
+#}
+{% set g = phase_guide %}
+<div class="gu-guide" style="--at: {{ g.at }}%">
+  <span class="gu-guide__pointer" aria-hidden="true"></span>
+  <div class="gu-guide__part gu-guide__now">
+    <p class="gu-guide__label">{{ _('Now, step %(num)d of %(total)d', num=g.step, total=g.total) }}</p>
+    <h2 class="gu-guide__title">{{ g.title }}</h2>
+    <p class="gu-guide__text">{{ g.text }}</p>
+  </div>
+  {% if g.actions %}
+  <div class="gu-guide__part gu-guide__do">
+    <h3 class="gu-guide__label">{{ _('What can you do?') }}</h3>
+    <ul class="gu-guide__list">
+      {% for text, url in g.actions %}
+      <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{% if url %}<a href="{{ url }}">{{ text }}</a>{% else %}<span>{{ text }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  {% if g.next %}
+  <div class="gu-guide__part gu-guide__next">
+    <h3 class="gu-guide__label">{#- TRANSLATORS: the block under the phase bar of an issue: the phase that comes after this one. #}{{ pgettext('phase guide', 'Next') }}</h3>
+    <p class="gu-guide__nexttitle">{{ g.next[0] }}</p>
+    <p class="gu-guide__text">{{ g.next[1] }}</p>
+  </div>
+  {% endif %}
+</div>
