@@ -82,10 +82,15 @@ De vraag, de toelichting, de keuze online of event, en de stemregels in de gewon
 - Het ingevulde formulier blijft bewaard in de browser (localStorage), met een waarschuwing bij wegklikken met niet-opgeslagen invoer; na het versturen gaat het weg.
 - Vraagstukken van vóór deze planning (zonder momenten of eventdagen) houden de oude planning in dagen en zijn altijd open.
 
+### Thema en gebied per merk (stap 3b)
+- **Thema**: een merk kan een lijst thema's hebben (instelling `THEMES`, `app/themes.py`: een vaste code en een naam). Dan kiest de initiatiefnemer er verplicht een in Nieuw vraagstuk (ook in een event); het thema staat onder de titel en in de lijst, Denk mee filtert erop (`?thema=<code>`), en het wordt aangepast op de beheerpagina, met dezelfde rechten als het gebied. gu heeft geen thema's.
+- **Gebied**: de soorten gebied van een merk staan in `AREA_SCOPES`, in zijn volgorde (gu: wereld, werelddeel, land, lokaal; Wikipolitics: stad of gemeente, regio, land, wereld). Een regio (`district`) is een vrije naam in de tabel `districts`, niet aan een land gebonden: typen met de bestaande regio's als suggestie, dezelfde genormaliseerde naam geeft dezelfde regio. Moderators wijzigen de naam en voegen regio's samen op `/moderator/regios`. Met `PLACE_SUGGESTIONS` krijgt stad of gemeente de eerder gebruikte plaatsen als suggestie. Denk mee filtert op de soorten van het merk (`?gebied=local|district|country|world`) en op één regio (`?regio=<id>`); het zoeken vindt ook de naam van een regio.
+
 ### Event of online
 Elke pagina toont bovenaan duidelijk of het online is (met datum) of een event (met datum en locatie), met een eigen label en kleur.
 
 ## Fasen en levenscyclus
+- Fasen per merk (stap 3b, `PHASES`, `app/phases.py`): een merk kiest uit de bouwstenen feiten, bijstellen, stemmen, samenvatten en vervolg, in die vaste volgorde; feiten en vervolg altijd, samenvatten alleen met stemmen. Een vraagstuk en een event bewaren de fasen van hun merk bij het aanmaken (`phase_set`; leeg: alle vijf, zoals hieronder). Zonder bijstellen gaat een vraagstuk na feiten meteen door; zonder stemmen zijn er geen steun, stemlijst, stemregels, stemrecht of uitslag, en het formulier toont alleen de instellingen van fasen die er zijn. gu en Wikipolitics hebben alle vijf.
 - Volgorde: feiten, bijstellen, stemmen, vervolg. Als "Afsluiten met een samenvattend voorstel" (final_vote) aanstaat, komt er een eigen fase "Samenvattend voorstel" (waarde 'samenvatten') tussen stemmen en vervolg: vier fasen standaard, vijf als het aanstaat (polijstronde P6, Issue.phases). De fase-indicator toont vier of vijf stappen.
 - Bij elke overgang krijgen phase, phase_started_at en phase_deadline een nieuwe waarde: uit de planning in momenten (polijstronde P4), anders uit days_facts, days_adjust en days_vote. Uit de vervolgfase gaat niets automatisch verder.
 - Online: de uurtaak (/intern/tik) zet een vraagstuk door zodra de deadline van de huidige fase verstreken is. Een overgang op de deadline begint op die deadline, zodat de planning blijft kloppen; een gemiste tik wordt ingehaald, zo nodig over meerdere fasen.

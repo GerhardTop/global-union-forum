@@ -199,7 +199,7 @@ De antwoorden van Gerhard op deze vragen staan in `docs/open-democracy-platform.
 8. Mag Wikipolitics de uitlegvideo hebben (een eigen video), of staat die daar uit?
 9. Krijgt een merk een eigen lettertype, of blijft Inter voor alle merken?
 10. Moeten de bestaande voorbeeldpagina's van Wikipolitics (`/wikipolitics/design` enzovoort) blijven, en zo ja, alleen op wikipolitics.nl?
-11. Welk woord gebruikt Wikipolitics voor de kernbegrippen (vraagstuk, voorstel, feit, event)? Gelijk aan GU, of een eigen woordenlijst (een catalogus per merk, 6.2)?
+11. Welk woord gebruikt Wikipolitics voor de kernbegrippen (vraagstuk, voorstel, feit, event)? Gelijk aan GU, of een eigen woordenlijst (een catalogus per merk, 6.2)? Beantwoord in B14: een eigen woordenlijst via de catalogus per merk (aanbeveling en dialoog; vraagstuk, feit en event blijven), gebouwd in stap 3b (15).
 12. Moet een gebruiker van GU zijn account kunnen meenemen naar een ander merk, of nooit?
 
 ## 13. Stand na stap 1 (21 december 2026)
@@ -311,3 +311,17 @@ Stap 3b (besluit B14) maakt eigen woorden, thema's, gebieden en fases per merk m
 - **Zonder stemmen** zijn er geen steun, geen stemlijst, geen stemregels, geen kaart stemrecht, geen stemdatum in de regel onder de titel, geen filter "Stemmen open" en geen uitslag; voorstellen en reacties blijven. Steun weigert de server ook bij een nagemaakte POST. Het formulier van een vraagstuk en van een event toont dan geen stemregels en geen "Iedereen mag stemmen"; zonder samenvatten geen "Afsluiten met een samenvattend voorstel".
 - **Niet per merk aangepast**: de FAQ en de uitlegvideo spreken over alle vijf de fases. Een merk met minder fases heeft eigen teksten nodig in zijn catalogus of eigen FAQ-pagina; gu en Wikipolitics hebben alle vijf, dus dat is nu niet nodig.
 - **De tests** (tests/test_phases.py) lopen voor alle zes geldige keuzes een vraagstuk door, online en in een event, en controleren dat zonder stemmen geen pagina het stemmen noemt; een oud vraagstuk (leeg) blijft gelijk.
+
+**Deel F, lokale weergave en documenten.** `.venv/bin/python scripts/wikipolitics_lokaal.py` toont Wikipolitics op http://localhost:5050, met een eigen lokale database en neutrale voorbeeldvraagstukken (elk met een thema en een gebied, ook regio's). Keuzes:
+
+- **Een script, geen commando van de app**: de app importeert het niet, dus in productie bestaat het niet. Het stopt op Render, gebruikt altijd eigen SQLite-bestanden in `instance/` (nooit een database uit de omgeving of `.env`) en zet de AI en de mail uit. Wikipolitics krijgt hier localhost als domein, alleen in het register van dit script. tests/test_wikipolitics_lokaal.py bewaakt dat, en gebruikt dezelfde weergave voor de controle op smalle schermen.
+- **Privacy**: een deelnemer kan nu een regio toevoegen. Dat is een deel van een openbaar vraagstuk, zoals de plaats al was; bij het verwijderen van een account vervalt de koppeling met de maker (`quality.detach_user`). Geen inhoudelijke wijziging van de privacyverklaring, dus `PRIVACY_UPDATED` blijft.
+
+**Afwijkingen van de opdracht.** Geen. Waar het kleiner kon, staat het hierboven per deel.
+
+**Open voor stap 4.**
+
+- Wikipolitics in het register van productie (`_code_source`), met zijn domein, database, geheim en Google-client in Render; daarna `MULTITENANT` aan (stap 6 in "Een merk toevoegen").
+- De startpagina, over ons, de FAQ en het ontwerp van Wikipolitics (O3); de FAQ en een eigen uitlegvideo spreken nu nog over alle vijf de fasen en de woorden van gu waar de catalogus van Wikipolitics ze niet vervangt.
+- De thema's van Wikipolitics zijn een eerste lijst (wonen, onderwijs, zorg, klimaat, internationale samenwerking, iets heel anders); Gerhard kan ze vóór de start aanpassen in `_wp_settings`.
+- Wikipolitics staat op nl en en; een andere taal vraagt eerst zijn eigen woorden in de catalogus van het merk.

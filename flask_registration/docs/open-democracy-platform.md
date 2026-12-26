@@ -48,7 +48,12 @@ B13. Antwoorden op de open vragen uit docs/multitenant-plan.md (Gerhard, 21 dece
 - Migraties: uit de start halen, naar een apart commando vóór het uitrollen.
 - Uitlegvideo Wikipolitics: later, samen met de startpagina (O3); kan met dezelfde opbouw als die van GU, of door de admin geüpload.
 - Voorbeeldpagina's van Wikipolitics (/wikipolitics op globalunionforum.org): weg van de site, bewaard als ontwerpdocument in de repo.
-- Woorden: Wikipolitics gebruikt dezelfde woorden als GU (vraagstuk, voorstel, feit, event). Woorden per merk aanpassen kan later.
+- Woorden: Wikipolitics gebruikt dezelfde woorden als GU (vraagstuk, voorstel, feit, event). Woorden per merk aanpassen kan later. (Voor Wikipolitics vervangen door B14.)
+B14. Eigen woorden, thema's, gebied en fasen per merk (Gerhard, 25 en 26 december 2026):
+- Wikipolitics zegt "Aanbevelingen" in plaats van "Voorstellen" en "Dialoog" in plaats van "Discussie" (in het Engels "Recommendations" en "Dialogue"). Dit vervangt het punt over woorden in B13 voor Wikipolitics. Het loopt via een kleine eigen catalogus per merk met alleen de teksten die anders zijn.
+- Per merk instelbaar: het aantal fasen, welke fasen en hun namen, en de namen van de kolommen.
+- Vóór Wikipolitics live gaat: thema's, regio's en stad of gemeente als gebied.
+- Een regio kan van alles zijn (een provincie, een gebied, een natuurgebied, ook over een grens), dus een vrije naam.
 
 ## Opbouw
 - Eén Render-dienst voor alle merken. De app herkent het merk aan het domein, via een vaste lijst domeinen in de centrale database (niet op het domein uit de browser vertrouwen).
@@ -74,5 +79,6 @@ O8. De indicatoren voor rapportage: vastleggen zodra bekend is bij welk fonds wo
 2. Gedaan (21 december): stap 1 van de bouw, het fundament (vaste domeinen, het merk overal bekend, een eigen geheim en een eigen database per merk, threads en commando's per merk, de isolatietest). MULTITENANT staat uit; globalunionforum.org is niet veranderd.
 3. Gedaan (22 december): stap 2, de migraties uit de start, naar een apart commando vóór het uitrollen (`flask --app run migreren --alle`; de schakelaar MIGRATE_AT_START).
 4. Gedaan (22 december): stap 3, de merklaag. De pagina's en bestanden van GU staan onder eigen namen (`brands/gu/`), andere merken krijgen neutrale pagina's met hun eigen naam; kleuren, stijlelement, afzender, adressen, Google, talen, FAQ-thema's en functies per merk; gedeelde teksten en prompts noemen het merk. De voorbeeldpagina's van Wikipolitics staan als ontwerp in `docs/design/wikipolitics/` (B13). Een neutraliteitstest bewaakt dat een ander merk niets van GU toont. MULTITENANT staat uit; globalunionforum.org is niet veranderd. Wat Gerhard voor Wikipolitics moet aanleveren, staat in docs/multitenant-plan.md (14).
-5. Stap 4, eerste mijlpaal: Wikipolitics live op wikipolitics.nl als tweede merk op dezelfde installatie, met eigen database, geheim, naam, logo, kleuren en teksten.
-6. Stap 5: de centrale database en de super-admin met merken en admins, huisstijl per merk met voorbeeld, pagina's en uploads per merk (B13), AI-kosten en overzicht per merk, en het aanbod voor derden. Daarna I1 en I2.
+5. Gedaan (26 december): stap 3b, eigen woorden, thema's, gebied en fasen per merk (B14). Een catalogus per merk met de eigen woorden van Wikipolitics (aanbeveling, dialoog); thema's (`THEMES`); de soorten gebied per merk met regio's als vrije naam, beheer van regio's door moderators en plaatsen als suggestie (`AREA_SCOPES`, `PLACE_SUGGESTIONS`); de fasen per merk (`PHASES`), bewaard per vraagstuk en event. Wikipolitics staat nog niet in het register van productie; een lokale weergave toont het op deze computer (`scripts/wikipolitics_lokaal.py`). MULTITENANT staat uit; globalunionforum.org is niet veranderd.
+6. Stap 4, eerste mijlpaal: Wikipolitics live op wikipolitics.nl als tweede merk op dezelfde installatie, met eigen database, geheim, naam, logo, kleuren en teksten.
+7. Stap 5: de centrale database en de super-admin met merken en admins, huisstijl per merk met voorbeeld, pagina's en uploads per merk (B13), AI-kosten en overzicht per merk, en het aanbod voor derden. Daarna I1 en I2.
