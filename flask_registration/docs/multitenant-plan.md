@@ -378,3 +378,10 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
   - `set_role` weigert ze een rol als moderator;
   - `can_vote` geeft ze geen stemrecht; hun steun aan aanbevelingen staat er al.
 - **Verwijderen**: een moderator verwijdert een voorbeeldvraagstuk als elk ander; testers reageren gewoon.
+
+**Deel G, klaarzetten.** `STATUS` blijft `voorbereiding`. Gerhard volgt `docs/wikipolitics-livegang.md` (tests/test_wikipolitics_livegang.py bewaakt dat het draaiboek elke stap noemt, met wat je ziet en hoe je teruggaat, en geen geheimen bevat). Keuzes:
+
+- **De AI-limiet**: 3 miljoen tokens per maand, in de instellingen van wp; gu houdt zijn limiet uit de omgeving. Boven de limiet stopt alleen wat kan wachten (achtergrondcijfers, het gebied bepalen); vertalen, kwaliteit en spelregels gaan door, zoals bij gu.
+- **Cloudflare ook voor wikipolitics.nl.** De app vertrouwt het IP-adres van de bezoeker alleen met het kenmerk dat Cloudflare meestuurt (`X-GU-Origin-Verify`, één geheim voor de hele service). Zonder Cloudflare voor wp zou de app voor elke bezoeker van wp hetzelfde adres zien, en zouden de limieten per adres voor alle testers samen gelden. De kleinste oplossing is geen code: wp krijgt dezelfde Cloudflare-instellingen als gu (de DNS gaat van TransIP naar Cloudflare, het domein blijft bij TransIP). Dat stond al in 11.
+- **Google**: geen eigen client voor wp in deze stap; het draaiboek noemt Google dus niet.
+- **De overgang nagespeeld op PostgreSQL 18** (een lokale server, met het adres van productie: de app draait dan als productie): uit, dan aan met een lege database voor wp, dan weer uit en weer aan, telkens met `migreren --alle` zoals het Pre-Deploy Command. De 200 pagina's van gu waren in elke toestand gelijk aan die van vóór de overgang. Met `MULTITENANT` uit gaf wikipolitics.nl 404 en noemde `/health/all` alleen gu. Aan gaf wp de homepage, zes voorbeeldvraagstukken, acht voorbeeldaccounts en een robots.txt die alles weigert. Weer aan maakte niets dubbel.

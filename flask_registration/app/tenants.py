@@ -642,6 +642,10 @@ def _wp_settings():
         # Step 4: no explainer video yet (docs/uitlegvideo.md: a brand without its files has none).
         'EXPLAINER_VIDEO': False,
         'PHASE_GUIDE': True,
+        # Step 4 (G): its own monthly AI limit, for about 20 testers. Above it only the tasks that can
+        # wait stop (background figures, the area of an issue); translation, the quality assessment
+        # and the conduct check go on (app/ai_usage.py, docs/wikipolitics-livegang.md, step 12).
+        'AI_MONTHLY_TOKEN_LIMIT': 3_000_000,
         # Step 4 (E): one address for everything.
         'MAIL_FROM': 'Wikipolitics <noreply@wikipolitics.nl>',
         'MAIL_REPLY_TO': 'info@wikipolitics.nl',
