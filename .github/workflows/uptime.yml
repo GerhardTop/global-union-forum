@@ -1,17 +1,24 @@
 # Uptime check of the platform: every 15 minutes, and by hand.
-# Calls GET /health/all on the main domain: 200 when the app runs and the
-# database of every brand that is on answers, else 503 (step 4). Then GET
-# /health on the domain of every other brand that is on, so its domain, DNS
-# and certificate are checked too. A few attempts with a pause in between, so
-# a database that is waking up (Neon scales to zero) gives no false alarm.
-# When a check keeps failing the run goes red and GitHub mails the owner (the
-# notification settings for failed workflow runs, on by default). With
-# MULTITENANT off only gu is on.
+#
+# Only whether the app runs and the domain, DNS and certificate of every
+# brand are right: GET /livez on globalunionforum.org and on the domain of
+# every other brand that is on (the list from GET /intern/domeinen, with the
+# secret of the tick). Both are answered before the database, so this check
+# never wakes a database at Neon (the free plan gives 100 CU-hours per
+# project per month). The databases are checked once an hour, as the last
+# step of the tick (tik.yml), in the same run, so each database wakes once
+# an hour.
+#
+# A few attempts with a pause in between, so a restart of the app gives no
+# false alarm. When a check keeps failing, or the list of brands cannot be
+# had (globalunionforum.org/livez is then still checked), the run goes red
+# and GitHub mails the owner (the notification settings for failed workflow
+# runs, on by default). The script: flask_registration/scripts/ci/uptime_check.sh.
 #
 # Not on push or pull_request: Render deploys main only after the checks of a
 # commit are green, and must never wait for this workflow.
 #
-# The address can be changed with the repository variable HEALTH_URL
+# The main site can be changed with the repository variable MAIN_URL
 # (Settings > Secrets and variables > Actions > Variables).
 name: Uptime
 
@@ -20,44 +27,17 @@ on:
     - cron: '*/15 * * * *'
   workflow_dispatch: {}
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
-  health:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Call /health/all, then /health of every other brand
+      - uses: actions/checkout@v4
+      - name: Call /livez on every domain (no database)
         env:
-          HEALTH_URL: ${{ vars.HEALTH_URL || 'https://globalunionforum.org/health' }}
-        run: |
-          check() {
-            for attempt in 1 2 3 4; do
-              if BODY=$(curl --fail --silent --show-error --max-time 30 \
-                   --user-agent 'Open Democracy Platform uptime check' "$1"); then
-                echo "$BODY"
-                echo "Healthy: $1 (attempt $attempt)"
-                return 0
-              fi
-              echo "Attempt $attempt failed: $1"
-              [ "$attempt" -lt 4 ] && sleep 30
-            done
-            echo "::error::$1 did not answer 200 after 4 attempts"
-            return 1
-          }
-          ALL="$HEALTH_URL/all"
-          CODE=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 "$ALL" || true)
-          if [ "$CODE" = "404" ]; then
-            # The app before step 4: only the main domain.
-            check "$HEALTH_URL"
-            exit $?
-          fi
-          failed=0
-          check "$ALL" || failed=1
-          MAIN=$(printf '%s' "$HEALTH_URL" | sed -E 's#^https?://([^/]+).*#\1#')
-          BODY=$(curl --silent --max-time 30 "$ALL" || true)
-          for domain in $(printf '%s' "$BODY" | jq -r '.brands[]?.domain' 2>/dev/null); do
-            [ "$domain" = "$MAIN" ] && continue
-            check "https://$domain/health" || failed=1
-          done
-          [ "$failed" = 0 ] || exit 1
+          MAIN_URL: ${{ vars.MAIN_URL || 'https://globalunionforum.org' }}
+          TICK_SECRET: ${{ secrets.TICK_SECRET }}
+        run: flask_registration/scripts/ci/uptime_check.sh

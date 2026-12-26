@@ -28,7 +28,7 @@
 
 `docs/open-democracy-platform.md` is leidend voor de besluiten over het Open Democracy Platform (één installatie voor meerdere merken, zoals Global Union Forum en Wikipolitics); `docs/multitenant-plan.md` en `docs/multitenant-inventaris.md` zijn leidend voor de techniek. Bij verschil gelden de besluiten. Spelregel B12 geldt voor alles wat in de tussentijd in GU wordt gebouwd: geen nieuwe vaste GU-teksten, -namen of losse schakelaars in de code; nieuwe instellingen via één centrale plek, zodat ze later per merk instelbaar worden.
 
-Stap 1 (het fundament) is gebouwd: `app/tenants.py` is de enige plek die merken kent (`gu` is het enige merk in productie; `MULTITENANT` staat uit). Regels voor elke bouwstap:
+Stap 1 (het fundament) is gebouwd: `app/tenants.py` is de enige plek die merken kent (sinds 26 december 2026 staat `MULTITENANT` in productie aan, met de merken `gu` en `wp`). Regels voor elke bouwstap:
 
 - Een instelling die per merk kan verschillen (EVENTS, BACKGROUND_FIGURES, EUROSTAT_FIGURES, EXPLAINER_VIDEO, PARTICIPANT_PROFILE, NEW_MARKERS, AI_MONTHLY_TOKEN_LIMIT, ENABLED_LANGUAGES, DEMO_CONTENT, en elke nieuwe) lees je met `tenants.setting(...)`, nooit met `config.get` of `os.environ`; een nieuwe komt in `tenants.SETTINGS`.
 - Een thread start je met `tenants.spawn(...)`, nooit met `threading.Thread`; tekenen doe je met `tenants.secret()`; links in mails maak je met `tenants.external_url(...)`.
@@ -44,7 +44,7 @@ Stap 2 en 3 zijn gebouwd: de migraties draaien als eigen commando (`flask --app 
 - **Teksten**: geen merknaam in gedeelde code, templates of msgids: gebruik `site_name` en `site_short` in templates, `%(site)s` of `%(short)s` in msgids en `{site}` in prompts (`tenants.named`). tests/test_brand_guard.py weigert elke nieuwe "Global Union" buiten `brands/gu/`; tests/test_brand_neutrality.py controleert pagina's, mails en prompts van test2.
 - **Kleuren**: alleen tokens (`colors_and_type.css`), nooit een vaste merkkleur in `kit.css`, `charts.css` of een mail (in een mail `brand_ink`); een merk met eigen kleuren krijgt de tokens van `tenants.palette_tokens`.
 
-Stap 4 is gebouwd: Wikipolitics (`wp`, wikipolitics.nl) staat in het register met de status `voorbereiding`, maar is pas aan met `MULTITENANT`. Dat zet Gerhard aan met het draaiboek `docs/wikipolitics-livegang.md`; werk dat bij als het aanzetten verandert. Het ontwerp is `docs/design/wikipolitics/` (ontwerp 2, besluit B15). Van wp:
+Stap 4 is gebouwd en live: Wikipolitics (`wp`, wikipolitics.nl) staat in het register met de status `voorbereiding` (niet in zoekmachines) en is aan sinds Gerhard `MULTITENANT` op 26 december 2026 aanzette met het draaiboek `docs/wikipolitics-livegang.md`. Het ontwerp is `docs/design/wikipolitics/` (ontwerp 2, besluit B15). Van wp:
 
 - de huisstijl in `app/static/brands/wp/brand.css` (alleen tokens);
 - het blok "Nu, Wat kun jij doen?, Daarna" op de pagina van een vraagstuk (instelling `PHASE_GUIDE`, `app/phase_guide.py`);

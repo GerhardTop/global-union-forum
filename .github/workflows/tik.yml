@@ -8,8 +8,19 @@
 # welke merken aan staan (GET /intern/merken) en roept dan de tik per merk
 # aan (POST /intern/tik?merk=<slug>), elk met zijn eigen tijd. Een fout bij
 # het ene merk houdt het andere niet tegen; de run wordt rood als er een
-# mislukte. Zolang MULTITENANT uit staat, is dat alleen gu. Een merk dat bij
-# de start faalde, slaat de tik over (de uptimecontrole meldt het).
+# mislukte. Sinds 26 december 2026 staat MULTITENANT aan: gu en wp. Een merk
+# dat bij de start faalde, slaat de tik over (de controle met database
+# hieronder meldt het).
+#
+# De laatste stap is de controle met database (sinds 27 december 2026): GET
+# /health/all op globalunionforum.org en GET /health op het domein van elk
+# ander merk (flask_registration/scripts/ci/health_check.sh). In dezelfde run
+# als de tik, ook als de tik mislukte, zodat elke database bij Neon één keer
+# per uur wakker wordt (een aparte planning start GitHub vaak te laat, en dan
+# zou de database twee keer gewekt worden). De uptimecontrole (uptime.yml,
+# elk kwartier) gebruikt de database niet. Elke controle heeft vier pogingen
+# met een pauze, zodat een database die wakker wordt geen vals alarm geeft;
+# alle controles lopen tegelijk, dus de stap duurt even lang met meer merken.
 #
 # Nodig (zie flask_registration/README.md):
 # - GitHub-secret TICK_SECRET, met dezelfde waarde als de Render-variabele TICK_SECRET.
@@ -22,14 +33,17 @@ on:
     - cron: '7 * * * *'   # elk uur, zeven minuten na het hele uur
   workflow_dispatch: {}    # ook met de hand te starten
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   tik:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
       - name: Roep /intern/tik aan, per merk
+        timeout-minutes: 15
         env:
           TICK_SECRET: ${{ secrets.TICK_SECRET }}
           TICK_URL: ${{ vars.TICK_URL || 'https://globalunionforum.org/intern/tik' }}
@@ -67,3 +81,10 @@ jobs:
             echo
           done
           [ -z "$failed" ] || exit 1
+      - name: Controle met database (/health/all en /health per merk)
+        if: always()
+        timeout-minutes: 8
+        env:
+          MAIN_URL: ${{ vars.MAIN_URL || 'https://globalunionforum.org' }}
+          TICK_SECRET: ${{ secrets.TICK_SECRET }}
+        run: flask_registration/scripts/ci/health_check.sh

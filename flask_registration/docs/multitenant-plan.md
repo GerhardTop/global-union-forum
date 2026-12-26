@@ -23,7 +23,7 @@ Een nieuwe module `app/tenants.py` is de enige plek die merken kent.
 2. Een onbekend domein krijgt een kale 404, zonder sessie en zonder database. Dit sluit inventaris 2.3 (domein van de client) af. `www.` en het adres op onrender.com sturen met 308 door naar het hoofddomein van het merk, behalve `/health` en `/intern/tik`. `HOST_CHECK=0` is de noodrem.
 3. Het merk komt in de WSGI-omgeving van het verzoek; buiten een verzoek (een thread, een commando, de start, een test) zet `tenants.activate(slug)` het. Het merk is een klein, onveranderlijk object (`Tenant`: slug, domeinen, instellingen, de namen van de omgevingsvariabelen voor database en geheim). `tenants.current()` geeft het terug, en weigert met `MULTITENANT` aan (een fout, geen stille terugval) als er geen merk is.
 
-Zolang de schakelaar `MULTITENANT` uit staat, is het merk altijd `gu` en verandert er niets aan de site. Dat blijft zo tot Wikipolitics live gaat (stap 4).
+Zolang de schakelaar `MULTITENANT` uit staat, is het merk altijd `gu` en verandert er niets aan de site. Sinds 26 december 2026, 19.27 uur, staat hij in productie aan: gu en wp zijn allebei live.
 
 ### 1.2 Engine en sessie
 
@@ -65,7 +65,11 @@ De tellers staan in de database van het merk zelf (`SQLStorage` heeft een engine
 - `TICK_SECRET` en `ORIGIN_VERIFY_SECRET` blijven gedeeld: het zijn geheimen van het platform, niet van een merk.
 - **Levend of gezond** (26 december 2026). Er zijn twee adressen met elk een eigen taak.
   - `/livez` is voor de health check van Render (niet `/live`: dat is het achtergrondverzoek van de bel en de eventpagina). Hij zegt alleen dat het proces draait. `HostCheck` beantwoordt hem als eerste (alleen GET en HEAD op precies `/livez`): op elk adres, met en zonder `MULTITENANT`, met `HOST_CHECK=0` en ook als een merk bij de start faalde, zonder merk, sessie, rate limit of database.
-  - `/health` en `/health/all` controleren de database en blijven voor de uptimecontrole (`uptime.yml`, elk kwartier).
+  - `/health` en `/health/all` controleren de database.
+- **Wat controleert wat, en hoe vaak** (27 december 2026). Doel: zonder bezoekers wordt elke database hoogstens één keer per uur gewekt.
+  - `uptime.yml`, elk kwartier (`scripts/ci/uptime_check.sh`): GET `/livez` op globalunionforum.org en op het domein van elk ander merk dat aan staat. De domeinen komen van GET `/intern/domeinen` (hoofddomein, geheim van de tik). Dat pad wordt net als `/livez` in `HostCheck` beantwoord, uit het geheugen van het proces, dus 0 queries. Lukt de lijst niet, dan wordt de run rood; globalunionforum.org/livez is dan al gecontroleerd.
+  - `tik.yml`, elk uur om :07: eerst de tik per merk, dan als laatste stap (ook als de tik mislukte) de controle met database (`scripts/ci/health_check.sh`): `/health/all` op het hoofddomein en `/health` op elk ander domein. Elk adres krijgt vier pogingen met 30 seconden pauze. De controles lopen tegelijk, dus de stap (hoogstens 8 minuten) duurt met meer merken niet langer. Er is geen aparte planning, omdat GitHub geplande runs vaak te laat start en de database dan twee keer gewekt zou worden.
+  - Render: `/livez`, steeds (zie hierboven).
   - Waarom: Render roept zijn health check steeds aan. Op `/health` hield dat de database van gu bij Neon dag en nacht wakker, en het gratis plan van Neon geeft per project maar 100 CU-uur per maand.
 
 ## 3. De CLI
@@ -406,7 +410,7 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
 
 ## 17. Stand na stap 4 (26 december 2026)
 
-Wikipolitics is gebouwd en staat klaar; `MULTITENANT` staat uit, dus globalunionforum.org is het enige merk dat aan staat. De paginavergelijking gaf na elk deel 200 van 200 pagina's gelijk. De volledige suite was groen op SQLite en PostgreSQL, lokaal en op GitHub. De overgang is op PostgreSQL nagespeeld (deel G).
+Wikipolitics is gebouwd en staat klaar; bij het afronden van stap 4 stond `MULTITENANT` nog uit. Gerhard zette hem op 26 december 2026 om 19.27 uur aan met het draaiboek: gu en wp zijn allebei live. De paginavergelijking gaf na elk deel 200 van 200 pagina's gelijk. De volledige suite was groen op SQLite en PostgreSQL, lokaal en op GitHub. De overgang is op PostgreSQL nagespeeld (deel G).
 
 Waar alles van Wikipolitics staat:
 

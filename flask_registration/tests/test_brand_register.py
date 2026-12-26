@@ -204,7 +204,14 @@ def test_the_workflows_ask_the_app_for_the_brands():
     assert '/intern/merken' in tick and '?merk=$brand' in tick and 'globalunionforum.org' in tick
     assert 'wikipolitics' not in tick
     uptime = (root / 'uptime.yml').read_text()
-    assert '/all' in uptime and 'wikipolitics' not in uptime
+    assert 'wikipolitics' not in uptime
+    # Since 27 December 2026 the scripts ask the app for the domains (/intern/domeinen, no database).
+    scripts = root.parents[1] / 'flask_registration' / 'scripts' / 'ci'
+    shared = (scripts / 'checks.sh').read_text()
+    assert '/intern/domeinen' in shared and 'globalunionforum.org' in shared
+    for name in ('checks.sh', 'uptime_check.sh', 'health_check.sh'):
+        assert 'wikipolitics' not in (scripts / name).read_text(), name
+    assert '/health/all' in (scripts / 'health_check.sh').read_text()
 
 
 def test_a_brand_without_its_database_in_the_environment_answers_503(app, wikipolitics, monkeypatch):

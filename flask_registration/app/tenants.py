@@ -18,7 +18,10 @@ ProxyFix (`HostCheck`), before Flask opens the session:
 - GET or HEAD /livez answers first of all, on every address, with nothing but
   "the process runs": no brand, session, rate limit or database. It is the
   health check of Render, which calls it all the time; /health (with the
-  database) is for the uptime check, so Neon can sleep between its calls;
+  database) is for the hourly check after the tick, so Neon can sleep;
+- GET /intern/domeinen (main domain, secret of the tick) gives the brands
+  that are on with their domains, also from memory: the uptime check calls
+  /livez on each, without any database query;
 - HOST_CHECK=0 switches the check and the redirect off (emergency brake).
 
 Links in mails use the primary domain of the brand in production
@@ -31,6 +34,8 @@ from flask_babel import lazy_pgettext
 import contextlib
 from datetime import date
 import contextvars
+import hmac
+import json
 import os
 import threading
 from weakref import WeakKeyDictionary
@@ -53,6 +58,8 @@ DEV_HOSTS = ('localhost', '127.0.0.1')
 NO_REDIRECT_PATHS = ('/health', '/intern/tik')
 # Render's health check: "the process runs", without the database (HostCheck).
 LIVE_PATH = '/livez'   # not /live: that is the bell's background request (routes/profile.py)
+# The domains of the brands that are on, for the uptime check (HostCheck._domains).
+DOMAINS_PATH = '/intern/domeinen'
 
 # The environment variables of gu's database and secret: no other brand may
 # name them.
@@ -1033,12 +1040,15 @@ class HostCheck:
     """Determines the brand from the domain, after ProxyFix and before Flask
     opens the session. See the module docstring."""
 
-    def __init__(self, wsgi_app, production, enabled=True, multitenant=lambda: False):
+    def __init__(self, wsgi_app, production, enabled=True, multitenant=lambda: False, brands=lambda: ()):
         self.wsgi_app = wsgi_app
         self.production = production
         self.enabled = enabled
         # Whether MULTITENANT is on (read per request: a test switches it).
         self.multitenant = multitenant
+        # (slug, primary domain, broken) of every brand that is on, from the memory of the
+        # process (for /intern/domeinen).
+        self.brands = brands
 
     def __call__(self, environ, start_response):
         if environ.get('PATH_INFO') == LIVE_PATH and environ.get('REQUEST_METHOD') in ('GET', 'HEAD'):
@@ -1051,6 +1061,8 @@ class HostCheck:
         host = environ.get('HTTP_HOST') or environ.get('SERVER_NAME', '')
         tenant, primary = by_domain(host, self.production)
         path = environ.get('PATH_INFO') or '/'
+        if path == DOMAINS_PATH and environ.get('REQUEST_METHOD') in ('GET', 'HEAD'):
+            return self._domains(environ, start_response, tenant, primary)
         if tenant is not None and tenant.slug != DEFAULT and not self.multitenant():
             # A brand that is not on (MULTITENANT off) is an unknown domain,
             # also with the emergency brake: never gu's site on its domain.
@@ -1080,3 +1092,20 @@ class HostCheck:
                                                       ('Cache-Control', 'no-store')])
             return [b'']
         return self.wsgi_app(environ, start_response)
+
+    def _domains(self, environ, start_response, tenant, primary):
+        """GET /intern/domeinen: the brands that are on with their primary
+        domain, for the uptime check (.github/workflows/uptime.yml), which
+        then calls /livez on each domain. Only on the main domain and with the
+        secret of the tick; from the memory of the process, never the
+        database, so the uptime check lets every database sleep."""
+        if tenant is None or tenant.slug != DEFAULT or not primary:
+            return _bare_404(start_response)
+        secret = os.environ.get('TICK_SECRET', '')
+        given = environ.get('HTTP_AUTHORIZATION', '')
+        if not secret or not hmac.compare_digest(given.encode('utf-8'), f'Bearer {secret}'.encode('utf-8')):
+            return _plain(start_response, '403 Forbidden', b'Forbidden')
+        body = json.dumps({'brands': [{'slug': slug_, 'domain': domain, 'broken': bool(broken)}
+                                      for slug_, domain, broken in self.brands()]}).encode('utf-8')
+        answer = _plain(start_response, '200 OK', body, 'application/json')
+        return [b''] if environ['REQUEST_METHOD'] == 'HEAD' else answer

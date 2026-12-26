@@ -1232,7 +1232,9 @@ def create_app():
     # the session. An unknown domain gets a bare 404.
     app.wsgi_app = ProxyFix(tenants.HostCheck(app.wsgi_app, production=_production,
                                               enabled=app.config.get('HOST_CHECK', True),
-                                              multitenant=lambda: bool(app.config.get('MULTITENANT'))),
+                                              multitenant=lambda: bool(app.config.get('MULTITENANT')),
+                                              brands=lambda: [(t.slug, t.primary_domain, tenants.is_broken(t.slug))
+                                                              for t in tenants.started(app)]),
                             x_for=0, x_proto=1, x_host=1)
 
     return app

@@ -66,6 +66,7 @@ def test_the_uptime_workflow_runs_every_15_minutes_and_by_hand_only():
     triggers = re.findall(r'^  (\w+):', on, re.M)
     assert triggers == ['schedule', 'workflow_dispatch']   # never on push: Render must not wait for it
     assert "- cron: '*/15 * * * *'" in on
-    assert re.search(r'^permissions: \{\}$', wf, re.M)
-    assert "HEALTH_URL: ${{ vars.HEALTH_URL || 'https://globalunionforum.org/health' }}" in wf
-    assert '--max-time' in wf and 'sleep' in wf and 'exit 1' in wf
+    assert re.search(r'^permissions:\n  contents: read$', wf, re.M)
+    # Since 27 December 2026 only /livez (no database); the script does the attempts.
+    assert 'run: flask_registration/scripts/ci/uptime_check.sh' in wf
+    assert '/health' not in wf.split('name: Uptime', 1)[1]
