@@ -158,8 +158,11 @@ def test_an_issue_runs_through_its_phases_online(app, people, monkeypatch, combo
         proposal = issue_proposals.create(issue, _db.session.get(User, people['member']), 'Een aanbeveling.')
         _db.session.commit()
         issue_id, proposal_id = issue.id, proposal.id
-    paths = [f'/vraagstuk/{issue_id}', f'/vraagstuk/{issue_id}/voorstel/{proposal_id}', '/gesprekken']
+    # The overview filtered on this issue: wp's demo issues (step 4, part F)
+    # are on the overview too, one of them in its vote.
+    paths = [f'/vraagstuk/{issue_id}', f'/vraagstuk/{issue_id}/voorstel/{proposal_id}', f'/gesprekken?q={tag}']
     other = _client(app, people['other'])
+    assert f'Online {tag}' in _get(other, f'/gesprekken?q={tag}')
     if 'stemmen' not in combo:
         _pages_say_nothing_of_voting(other, paths + ['/gesprekken/nieuw'])
         # No support without voting, also not with a forged POST.
