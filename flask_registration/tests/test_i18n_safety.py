@@ -329,6 +329,7 @@ SAME_IN_FRENCH = {
     '%(citation)s, via Our World in Data': 'mention de la source, via est aussi français',
     'Freedom for all': 'slogan, non traduit',
     'Spam': 'emprunt', 'Cookies': 'emprunt', 'Podcast': 'emprunt',
+    'Photos': 'identique en français (étape 4, déclaration de confidentialité de Wikipolitics)',
     'Respect': 'identique en français', 'Forum · conversation': 'identique en français',
     'Senior': 'identique en français', 'Contact': 'identique en français', 'Navigation': 'identique en français',
     'Menu': 'identique en français', 'Experts': 'identique en français', 'Message': 'identique en français',

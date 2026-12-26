@@ -274,3 +274,10 @@ body { color: var(--gu-fg-1); }
 /* The profile stays white (one column of settings with lines between them). */
 /* Eyebrows in sentence case, as in the design. */
 .gu-eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
+
+/* ── About (part E): one column of text, the title as large as on the home page. ── */
+.wp-about__title { font-size: clamp(40px, 6vw, 72px); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
+.wp-about__lead { margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: var(--gu-fg-1); }
+.wp-about__part { margin-block-start: 40px; }
+.wp-about__part h2 { margin: 0 0 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.015em; color: var(--gu-fg-1); }
+.wp-about__part p { margin: 0 0 12px; font-size: 18px; line-height: 1.6; color: var(--gu-fg-1); }

@@ -65,7 +65,56 @@ _AGE = lazy_gettext('In the Netherlands and much of Europe you can give consent 
                     'why %(site)s is open from 16.')
 
 # The themes of one brand: (key in FAQ_THEMES, theme). The rest is shared.
+# A brand's own themes come first on its page; their texts may name the
+# platform (%(site)s) and its address (%(mail)s).
 BRAND_THEMES = {}
+
+# Step 4 (E, teksten.md): the theme of Wikipolitics, About Wikipolitics.
+# TRANSLATORS: the title of a FAQ theme and of the page About; %(site)s is the name of the platform.
+_ABOUT_SITE = lazy_gettext('About %(site)s')
+_WP_THEME = (_ABOUT_SITE, [
+    # TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
+    (lazy_gettext('What is %(site)s?'),
+     # TRANSLATORS: faq of Wikipolitics; "recommendations" is its word for proposals.
+     lazy_gettext('A place where, together with others, you make recommendations on issues in your neighbourhood, '
+                  'your region and the world. With respect and based on facts.')),
+    # TRANSLATORS: faq of Wikipolitics.
+    (lazy_gettext('I have no opinion yet. Can I take part?'),
+     # TRANSLATORS: faq of Wikipolitics.
+     lazy_gettext('All the more so. You can read, ask a question or bring in a fact. An opinion is not needed.')),
+    # TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
+    (lazy_gettext('Does %(site)s belong to a party or a government?'),
+     # TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
+     lazy_gettext('No. %(site)s is independent and takes no side. We want all points of view to get a fair chance.')),
+    # TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
+    (lazy_gettext('Does %(site)s belong to Wikipedia?'),
+     # TRANSLATORS: faq of Wikipolitics.
+     lazy_gettext('No. Wikipedia is an example to us, but we are not affiliated with it.')),
+    # TRANSLATORS: faq of Wikipolitics; "recommendation" is its word for a proposal.
+    (lazy_gettext('What happens with a recommendation?'),
+     # TRANSLATORS: faq of Wikipolitics.
+     lazy_gettext('In the last phase, the follow-up, we keep track of what happens with it. We cannot promise that a '
+                  'government adopts a recommendation. That is our ambition, though.')),
+    # TRANSLATORS: faq of Wikipolitics.
+    (lazy_gettext('Do the participants represent the whole of the Netherlands?'),
+     # TRANSLATORS: faq of Wikipolitics.
+     lazy_gettext('No. Anyone can sign up, so the group is not a reflection of the country. A result shows what the '
+                  'participants think, not what the Netherlands thinks.')),
+    # TRANSLATORS: faq of Wikipolitics; "(demo)" stands after the title of an example issue.
+    (lazy_gettext('What does (demo) after an issue mean?'),
+     # TRANSLATORS: faq of Wikipolitics.
+     lazy_gettext('That it is an example. The contributions are made up, the facts have a real source. That way you '
+                  'see how it works.')),
+    # TRANSLATORS: faq of Wikipolitics.
+    (lazy_gettext('Who is behind it?'),
+     # TRANSLATORS: faq of Wikipolitics.
+     lazy_gettext('Gerhard Top took the initiative. We are setting up a non-profit foundation and are looking for '
+                  'people who want to help build it.')),
+    # TRANSLATORS: faq of Wikipolitics.
+    (lazy_gettext('How can I help?'),
+     # TRANSLATORS: faq of Wikipolitics; %(mail)s is an email address.
+     lazy_gettext('Take part in an issue, invite someone who thinks differently about it, or email %(mail)s.')),
+])
 
 FAQ = [
     # TRANSLATORS: faq, thema 1
@@ -231,11 +280,16 @@ def themes(participants=False, events=False):
     in the answers about the right to vote and about double voting."""
     from app import tenants
     own = tenants.setting('FAQ_THEMES') or ()
-    out = []
+    names = {'site': tenants.setting('SITE_NAME'), 'mail': tenants.setting('CONTACT_ADDRESS')}
+    out, first = [], []
     for index, (theme, questions) in enumerate(FAQ):
         if BRAND_THEMES.get(index, None) not in (None, *own):
             continue
         rows = []
+        if index in BRAND_THEMES:
+            # A brand's own theme: first, its texts with the name and address of the platform.
+            first.append((_named(theme, names), [(_named(q, names), _named(a, names)) for q, a in questions]))
+            continue
         for question, answer in questions:
             if answer is _PARTICIPANTS and not participants:
                 continue
@@ -262,8 +316,15 @@ def themes(participants=False, events=False):
                 answer = str(answer)
             rows.append((str(question), answer))
         out.append((str(theme), rows))
-    return out
+    return first + out
 
 
-# The first two themes (the platform and its manifesto) are those of gu.
-BRAND_THEMES.update({0: 'gu', 1: 'gu'})
+def _named(text, names):
+    # A text of a brand's own theme, with the name and address of the platform where it names them.
+    text = str(text)
+    return text % names if '%(' in text else text
+
+
+# The first two themes (the platform and its manifesto) are those of gu; the last that of Wikipolitics.
+FAQ.append(_WP_THEME)
+BRAND_THEMES.update({0: 'gu', 1: 'gu', len(FAQ) - 1: 'wp'})

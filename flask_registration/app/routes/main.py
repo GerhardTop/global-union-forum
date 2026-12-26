@@ -224,8 +224,9 @@ EVENTS_PRIVACY_UPDATED = date(2026, 12, 9)   # step 1r: after the event public o
 def privacy():
     from app import events, participants
     shown = participants.enabled()
+    own = tenants.setting('PRIVACY_UPDATED')   # step 4 (E): the brand's own pieces
     dates = [PRIVACY_UPDATED] + ([PARTICIPANT_PRIVACY_UPDATED] if shown else []) + \
-        ([EVENTS_PRIVACY_UPDATED] if events.enabled() else [])
+        ([EVENTS_PRIVACY_UPDATED] if events.enabled() else []) + ([own] if own else [])
     return render_template(tenants.page("privacy.html"), privacy_updated=format_date(max(dates), format='long'),
                            participant_profile=shown)
 

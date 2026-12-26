@@ -23,13 +23,15 @@
 
     <section id="wie-zijn-wij">
       <h2>{# TRANSLATORS: privacy, kop 1 #}{% trans %}Who we are{% endtrans %}</h2>
-      <p>{# TRANSLATORS: privacy, alinea 2 of a platform without a statement of its own; {{ site }} is its name, {{ mail }} an email address. #}{% trans mail=mail, site=site_name %}{{ site }} is responsible for your data on this site. If you have a question about your data, email {{ mail }}.{% endtrans %}</p>
+{% include brand_page('_privacy_who.html') %}
     </section>
 
     <section id="gegevens">
       <h2>{# TRANSLATORS: privacy, kop 3 #}{% trans %}What data we collect{% endtrans %}</h2>
       <p>{# TRANSLATORS: privacy, alinea 4 (21 December 2026: a name filled in at sign-up means taking part under it; the age checkbox) #}{% trans %}Your username, which is public. Your email address, which is private and not visible to other users. Your password, which we store encrypted. If you fill them in yourself, when you sign up or in your profile: your first and last name and your LinkedIn address. You then take part under your own name, and others see them with your contributions; you can switch back to your username in your profile. That you confirmed you are 16 or older, and when. What you write on the forum, your replies, and your agree and disagree votes; your contributions are public. And your IP address and technical log data, which we use to prevent abuse.{% endtrans %}</p>
+      {%- if google_enabled() %}
       <p>{# TRANSLATORS: privacy, alinea 4g (20 December 2026): signing in with Google; "a fixed code" is the permanent account identifier Google sends, say it in plain words #}{% trans %}If you choose to sign in with Google, Google gives us your email address, your name and a fixed code of your Google account, and Google knows that you sign in with us. It is a choice; you can also sign in with email and password.{% endtrans %}</p>
+      {%- endif %}
       <p>{# TRANSLATORS: privacy, alinea 4e (notifications step M1: read per notification, no tracking of opened emails) #}{% trans %}Whether you have read a notification: when you open it on the site or click the link in its email. We do not track whether you open an email.{% endtrans %}
         {# TRANSLATORS: privacy, alinea 4e, added in step 1q (issue_reads and issue_proposal_reads): what we keep to show what is new. #}
         {% trans %}When you last opened an issue or a proposal, so that we can show you what is new since then.{% endtrans %}</p>
@@ -43,6 +45,7 @@
       {%- endif %}
     </section>
 
+{% include brand_page('_privacy_after_data.html') %}
     <section id="gebruik">
       <h2>{# TRANSLATORS: privacy, kop 5 #}{% trans %}What we use it for{% endtrans %}</h2>
       <p>{# TRANSLATORS: privacy, alinea 6 #}{% trans %}To make your account work and sign you in, to run the forum, to prevent abuse and overload, to translate your contributions and give them a quality assessment, and to send you emails that relate to your account.{% endtrans %}</p>
@@ -95,6 +98,7 @@
       <p>{# TRANSLATORS: privacy, alinea 16 #}{% trans %}We store passwords encrypted, use a secure connection (https) and limit the number of attempts to prevent abuse.{% endtrans %}</p>
     </section>
 
+{% include brand_page('_privacy_before_rights.html') %}
     <section id="rechten">
       <h2>{# TRANSLATORS: privacy, kop 17 #}{% trans %}Your rights{% endtrans %}</h2>
       <p>{# TRANSLATORS: privacy, alinea 18 #}{% trans mail=mail %}You may access, correct or delete your data, object to its use, and withdraw your consent. Email {{ mail }} for this. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).{% endtrans %}</p>

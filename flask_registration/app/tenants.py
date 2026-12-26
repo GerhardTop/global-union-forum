@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from flask_babel import lazy_pgettext
 import contextlib
+from datetime import date
 import contextvars
 import os
 import threading
@@ -564,7 +565,7 @@ SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO
             'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
             'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
             'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS',
-            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'PHASES', 'PHASE_GUIDE')
+            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'PHASES', 'PHASE_GUIDE', 'PRIVACY_UPDATED')
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
@@ -590,6 +591,8 @@ BRAND_DEFAULTS = MappingProxyType({
     # Step 4 (D, app/phase_guide.py): the block "Now", "What can you do?" and "Next" under the
     # phase bar of an issue, and the support bar of a proposal.
     'PHASE_GUIDE': False,
+    # Step 4 (E): the date of the last change to the brand's own pieces of the privacy statement.
+    'PRIVACY_UPDATED': None,
 })
 
 
@@ -639,6 +642,14 @@ def _wp_settings():
         # Step 4: no explainer video yet (docs/uitlegvideo.md: a brand without its files has none).
         'EXPLAINER_VIDEO': False,
         'PHASE_GUIDE': True,
+        # Step 4 (E): one address for everything.
+        'MAIL_FROM': 'Wikipolitics <noreply@wikipolitics.nl>',
+        'MAIL_REPLY_TO': 'info@wikipolitics.nl',
+        'FEEDBACK_ADDRESS': 'info@wikipolitics.nl',
+        'CONTACT_ADDRESS': 'info@wikipolitics.nl',
+        'PRIVACY_ADDRESS': 'info@wikipolitics.nl',
+        'FAQ_THEMES': ('wp',),
+        'PRIVACY_UPDATED': date(2026, 12, 26),
         # Step 4, design 2: blue, red and yellow, with dark blue text on a light blue page. The
         # yellow (1.45 to 1 on white) is only a surface or decoration, never text (highlight).
         'COLORS': MappingProxyType({'primary': '#1b45d6', 'accent': '#1b45d6', 'accent2': '#e5322d',

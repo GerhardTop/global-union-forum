@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{#- The page About of Wikipolitics (step 4, part E; the texts of teksten.md, approved by Gerhard 26 December 2026). #}
+{% block title %}{{ _('About') }} · {{ site_short }}{% endblock %}
+
+{% block content %}
+{% set mail %}<a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a>{% endset %}
+<div class="gu-profile wp-about">
+  <div class="gu-profile__head">
+    <h1 class="gu-profile__title wp-about__title">{{ _('Shaping policy together') }}</h1>
+    <p class="wp-about__lead">{# TRANSLATORS: About (Wikipolitics), the introduction; %(site)s is the name of the platform. #}{{ _('%(site)s is a place where you work out what works, in good consultation with all kinds of people. On issues in your neighbourhood, your region and the world.', site=site_name) }}</p>
+  </div>
+  <section class="wp-about__part">
+    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Why') }}</h2>
+    <p>{# TRANSLATORS: About (Wikipolitics). #}{{ _('Many conversations about politics get stuck. Everyone is in their own bubble and wants to be proven right. We believe it can be different: first understand, then be understood. No polarisation, but a growing understanding of each other.') }}</p>
+  </section>
+  <section class="wp-about__part">
+    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'How') }}</h2>
+    <p>{# TRANSLATORS: About (Wikipolitics); "recommendations" is the word of Wikipolitics for proposals. #}{{ _('You bring in facts with a source, listen to others and think critically yourself. Together we make recommendations and vote on them. No opinion yet? Then you are just as welcome. A good question helps everyone further.') }}</p>
+  </section>
+  <section class="wp-about__part">
+    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'What it achieves') }}</h2>
+    <p>{# TRANSLATORS: About (Wikipolitics). #}{{ _('The more people think along critically, the better the recommendations. Our ambition is that they find their way into policy.') }}</p>
+  </section>
+  <section class="wp-about__part">
+    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Neutral and independent') }}</h2>
+    <p>{# TRANSLATORS: About (Wikipolitics); %(site)s is the name of the platform. #}{{ _('%(site)s takes no side. We do not belong to a party, a government or a company. Everyone keeps to the same ground rules.', site=site_name) }}</p>
+  </section>
+  <section class="wp-about__part">
+    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Who we are') }}</h2>
+    <p>{# TRANSLATORS: About (Wikipolitics); %(site)s is the name of the platform. #}{{ _('%(site)s is an initiative of Gerhard Top. We are setting up a non-profit foundation and are looking for people who want to help build it. We are inspired by Wikipedia, but not affiliated with it.', site=site_name) }}</p>
+  </section>
+  <section class="wp-about__part">
+    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Contact') }}</h2>
+    <p>{# TRANSLATORS: About (Wikipolitics); {{ mail }} is an email address. #}{% trans mail=mail %}Questions, ideas or want to help build? Email {{ mail }}.{% endtrans %}</p>
+    <p>{# TRANSLATORS: About (Wikipolitics): someone in one of the photos on the site. #}{{ _('Are you in a photo and do not want to be? Email us and we will replace the photo.') }}</p>
+  </section>
+</div>
+{% endblock %}
