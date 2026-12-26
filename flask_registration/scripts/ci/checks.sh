@@ -46,7 +46,10 @@ check() {
 
 # domains: the primary domains of the brands that are on, from GET
 # /intern/domeinen on the main domain (from the memory of the app, no
-# database). Prints one per line; fails when the list cannot be had.
+# database). Prints one per line. Exit 2 on 404: an app from before
+# 27 December 2026 without the path, which happens once, while the new
+# workflow runs before Render has deployed the new app (a red scheduled run
+# on the newest commit would stop that deploy). Exit 1 on anything else.
 domains() {
   local answer code body
   if [ -z "${TICK_SECRET:-}" ]; then
@@ -57,6 +60,10 @@ domains() {
              --write-out '\n%{http_code}' || printf '\n000')
   code=$(printf '%s' "$answer" | tail -n1)
   body=$(printf '%s' "$answer" | sed '$d')
+  if [ "$code" = "404" ]; then
+    echo "::warning::$MAIN_DOMAIN/intern/domeinen answered 404: an app from before this check" >&2
+    return 2
+  fi
   if [ "$code" != "200" ]; then
     echo "::error::$MAIN_DOMAIN/intern/domeinen answered $code" >&2
     return 1

@@ -98,3 +98,80 @@ def test_the_scripts_are_valid_bash():
         assert subprocess.run(['bash', '-n', path]).returncode == 0, name
         if name != 'checks.sh':
             assert os.access(path, os.X_OK), name
+
+
+# ── the scripts against a small fake site ─────────────────────────────────
+
+class _Site:
+    """A fake platform on 127.0.0.1: /livez, /health(/all) and the list of
+    domains answer with the codes in `codes` (path -> code)."""
+
+    def __init__(self, codes):
+        import http.server
+        import threading
+        codes_ = codes
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                host = self.headers.get('Host', '')
+                code = codes_.get(f'{host}{self.path}', codes_.get(self.path, 404))
+                body = b'{"brands":[{"slug":"gu","domain":"globalunionforum.org","broken":false},' \
+                       b'{"slug":"wp","domain":"wikipolitics.nl","broken":false}]}' if code == 200 else b'x'
+                self.send_response(code)
+                self.send_header('Content-Length', str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                Handler.seen.append(f'{host}{self.path}')
+
+            def log_message(self, *args):
+                pass
+        Handler.seen = []
+        self.handler = Handler
+        self.server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addr = f'127.0.0.1:{self.server.server_address[1]}'
+
+    def run(self, script, secret='s'):
+        env = {**os.environ, 'LOCAL_ADDR': self.addr, 'ATTEMPTS': '2', 'PAUSE': '0', 'MAX_TIME': '5',
+               'TICK_SECRET': secret}
+        done = subprocess.run([os.path.join(SCRIPTS, script)], env=env, capture_output=True, text=True, timeout=60)
+        self.server.shutdown()
+        return done.returncode, self.handler.seen
+
+
+OK = {'/livez': 200, '/intern/domeinen': 200, '/health/all': 200, '/health': 200}
+
+
+def test_the_uptime_script_checks_every_domain():
+    code, seen = _Site(OK).run('uptime_check.sh')
+    assert code == 0
+    assert 'globalunionforum.org/livez' in seen and 'wikipolitics.nl/livez' in seen
+    assert not any('/health' in s for s in seen)
+
+
+def test_the_uptime_script_is_red_without_the_list_but_checks_the_main_domain():
+    code, seen = _Site({**OK, '/intern/domeinen': 403}).run('uptime_check.sh')
+    assert code == 1 and 'globalunionforum.org/livez' in seen and 'wikipolitics.nl/livez' not in seen
+    code, seen = _Site(OK).run('uptime_check.sh', secret='')
+    assert code == 1 and 'globalunionforum.org/livez' in seen
+
+
+def test_the_uptime_script_is_red_when_a_domain_does_not_answer():
+    code, _seen = _Site({**OK, 'wikipolitics.nl/livez': 503}).run('uptime_check.sh')
+    assert code == 1
+
+
+def test_an_app_from_before_the_list_is_no_alarm():
+    """404 on the list: the app from before 27 December 2026, while Render has
+    not yet deployed the new one (a red run would stop that deploy)."""
+    code, seen = _Site({**OK, '/intern/domeinen': 404}).run('uptime_check.sh')
+    assert code == 0 and 'globalunionforum.org/livez' in seen
+
+
+def test_the_health_script_checks_every_database():
+    code, seen = _Site(OK).run('health_check.sh')
+    assert code == 0 and 'globalunionforum.org/health/all' in seen and 'wikipolitics.nl/health' in seen
+    code, _seen = _Site({**OK, 'wikipolitics.nl/health': 503}).run('health_check.sh')
+    assert code == 1
+    code, seen = _Site({**OK, '/intern/domeinen': 403}).run('health_check.sh')
+    assert code == 1 and 'globalunionforum.org/health/all' in seen

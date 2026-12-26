@@ -12,9 +12,12 @@ set -u
 
 failed=0
 check "$MAIN_DOMAIN" /livez || failed=1
-if ! LIST=$(domains); then
-  exit 1
-fi
+LIST=$(domains)
+case $? in
+  0) ;;
+  2) exit "$failed" ;;   # an app from before the list: the main domain only
+  *) exit 1 ;;
+esac
 for domain in $LIST; do
   [ "$domain" = "$MAIN_DOMAIN" ] && continue
   check "$domain" /livez || failed=1

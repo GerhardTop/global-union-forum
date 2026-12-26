@@ -15,7 +15,13 @@ set -u
 . "$(dirname "$0")/checks.sh"
 
 failed=0
-LIST=$(domains) || { LIST=""; failed=1; }
+LIST=$(domains)
+case $? in
+  0) ;;
+  2) # An app from before the list: the domains from /health/all, as before.
+     LIST=$(curl_domain "$MAIN_DOMAIN" /health/all | jq -r '.brands[]?.domain' 2>/dev/null) ;;
+  *) LIST=""; failed=1 ;;
+esac
 pids=""
 check "$MAIN_DOMAIN" /health/all &
 pids="$pids $!"
