@@ -1,8 +1,15 @@
-# Fase E, stap 5b: de periodieke taak van Global Union Forum.
+# Fase E, stap 5b: de periodieke taak van het platform.
 # Roept elk uur het beschermde endpoint POST /intern/tik aan: de
 # faseovergangen van publieke voorstellen en de dagelijkse samenvatting
 # (hoogstens een per kalenderdag per gebruiker). Idempotent, dus een extra of
 # gemiste run is geen probleem.
+#
+# Stap 4 (meer merken): de workflow vraagt eerst aan globalunionforum.org
+# welke merken aan staan (GET /intern/merken) en roept dan de tik per merk
+# aan (POST /intern/tik?merk=<slug>), elk met zijn eigen tijd. Een fout bij
+# het ene merk houdt het andere niet tegen; de run wordt rood als er een
+# mislukte. Zolang MULTITENANT uit staat, is dat alleen gu. Een merk dat bij
+# de start faalde, slaat de tik over (de uptimecontrole meldt het).
 #
 # Nodig (zie flask_registration/README.md):
 # - GitHub-secret TICK_SECRET, met dezelfde waarde als de Render-variabele TICK_SECRET.
@@ -20,9 +27,9 @@ permissions: {}
 jobs:
   tik:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: Roep /intern/tik aan
+      - name: Roep /intern/tik aan, per merk
         env:
           TICK_SECRET: ${{ secrets.TICK_SECRET }}
           TICK_URL: ${{ vars.TICK_URL || 'https://globalunionforum.org/intern/tik' }}
@@ -31,5 +38,32 @@ jobs:
             echo "Het GitHub-secret TICK_SECRET ontbreekt." >&2
             exit 1
           fi
-          curl --fail-with-body --silent --show-error --max-time 120 \
-            -X POST -H "Authorization: Bearer $TICK_SECRET" "$TICK_URL"
+          BASE="${TICK_URL%/intern/tik}"
+          LIST=$(curl --silent --show-error --max-time 60 --write-out '\n%{http_code}' \
+                   -H "Authorization: Bearer $TICK_SECRET" "$BASE/intern/merken") || LIST=$'\n000'
+          CODE=$(printf '%s' "$LIST" | tail -n1)
+          BODY=$(printf '%s' "$LIST" | sed '$d')
+          if [ "$CODE" = "404" ]; then
+            # The app before step 4: one tick for the brand of the domain.
+            curl --fail-with-body --silent --show-error --max-time 120 \
+              -X POST -H "Authorization: Bearer $TICK_SECRET" "$TICK_URL"
+            exit 0
+          fi
+          if [ "$CODE" != "200" ]; then
+            echo "::error::/intern/merken answered $CODE"
+            exit 1
+          fi
+          for broken in $(printf '%s' "$BODY" | jq -r '.broken[]'); do
+            echo "::warning::Brand $broken failed at the start; no tick"
+          done
+          failed=""
+          for brand in $(printf '%s' "$BODY" | jq -r '.brands[]'); do
+            echo "Tick $brand"
+            if ! curl --fail-with-body --silent --show-error --max-time 120 \
+                 -X POST -H "Authorization: Bearer $TICK_SECRET" "$TICK_URL?merk=$brand"; then
+              echo "::error::The tick of $brand failed"
+              failed="$failed $brand"
+            fi
+            echo
+          done
+          [ -z "$failed" ] || exit 1

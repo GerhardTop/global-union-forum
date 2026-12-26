@@ -66,13 +66,16 @@ def register_cli(app):
 
 
 @click.command('migreren')
-@click.option('--alle', 'all_brands', is_flag=True, help='Every brand in the register (else the one of --tenant).')
+@click.option('--alle', 'all_brands', is_flag=True, help='Every brand that is on (else the one of --tenant).')
 def migrate_command(all_brands):
     """Migrate the database of a brand (or of all): tables, columns,
     backfills, demo content where the brand has it, the rate limit table.
     Exits with a code other than 0 when a brand fails."""
     from app import migrations
-    slugs = [t.slug for t in tenants.all_tenants()] if all_brands else [tenants.slug()]
+    # --alle: the brands that are on (with MULTITENANT off only gu, so a brand
+    # without its database in the environment never stops the deploy).
+    from flask import current_app
+    slugs = [t.slug for t in tenants.started(current_app)] if all_brands else [tenants.slug()]
     failed = migrations.run(slugs, echo=click.echo)
     if failed:
         raise click.ClickException(f'Migrating failed for: {", ".join(failed)}')

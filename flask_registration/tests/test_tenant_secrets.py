@@ -125,11 +125,24 @@ def test_the_remember_cookie_follows_the_brand(app, two_brands):
 
 # ── the start ──────────────────────────────────────────────────────────────
 
-def test_no_start_without_a_secret_for_every_brand(app, two_brands, monkeypatch):
+def test_a_brand_without_a_secret_answers_503_and_gu_starts(app, two_brands, monkeypatch):
+    """Step 4: a missing secret of another brand never stops gu; that brand
+    is never served (503). gu without a secret still stops the start."""
+    monkeypatch.setattr('app.mail.report_error', lambda *a, **k: None)
     tenants.check_secrets(app)
+    assert not tenants.is_broken('test2')
     monkeypatch.delenv('TEST2_SECRET_KEY')
-    with pytest.raises(tenants.NoSecret):
-        tenants.check_secrets(app)
+    tenants.check_secrets(app)
+    assert tenants.is_broken('test2') and not tenants.is_broken('gu')
+    assert app.test_client().get('/', base_url='https://test2.example').status_code == 503
+    assert app.test_client().get('/faq', base_url='https://globalunionforum.org').status_code == 200
+    gu_secret = dict.get(app.config, 'SECRET_KEY')
+    dict.__setitem__(app.config, 'SECRET_KEY', '')
+    try:
+        with pytest.raises(tenants.NoSecret):
+            tenants.check_secrets(app)
+    finally:
+        dict.__setitem__(app.config, 'SECRET_KEY', gu_secret)
 
 
 def test_no_start_when_two_brands_share_a_secret(app, two_brands, monkeypatch):

@@ -109,6 +109,8 @@ def start(app):
     if not migrate and command_running():
         return
     for brand in tenants.started(app):
+        if tenants.is_broken(brand.slug):
+            continue        # no database or secret in the environment: already reported
         with tenants.activate(brand.slug):
             try:
                 if migrate:

@@ -1,9 +1,12 @@
-# Uptime check of Global Union Forum: every 15 minutes, and by hand.
-# Calls GET /health (200 when the app runs and the database answers, else
-# 503). A few attempts with a pause in between, so a database that is waking
-# up (Neon scales to zero) gives no false alarm. When every attempt fails the
-# run goes red and GitHub mails the owner (the notification settings for
-# failed workflow runs, on by default).
+# Uptime check of the platform: every 15 minutes, and by hand.
+# Calls GET /health/all on the main domain: 200 when the app runs and the
+# database of every brand that is on answers, else 503 (step 4). Then GET
+# /health on the domain of every other brand that is on, so its domain, DNS
+# and certificate are checked too. A few attempts with a pause in between, so
+# a database that is waking up (Neon scales to zero) gives no false alarm.
+# When a check keeps failing the run goes red and GitHub mails the owner (the
+# notification settings for failed workflow runs, on by default). With
+# MULTITENANT off only gu is on.
 #
 # Not on push or pull_request: Render deploys main only after the checks of a
 # commit are green, and must never wait for this workflow.
@@ -22,21 +25,39 @@ permissions: {}
 jobs:
   health:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Call /health
+      - name: Call /health/all, then /health of every other brand
         env:
           HEALTH_URL: ${{ vars.HEALTH_URL || 'https://globalunionforum.org/health' }}
         run: |
-          for attempt in 1 2 3 4; do
-            if curl --fail --silent --show-error --max-time 30 \
-                 --user-agent 'Global Union Forum uptime check' "$HEALTH_URL"; then
-              echo
-              echo "Healthy (attempt $attempt)"
-              exit 0
-            fi
-            echo "Attempt $attempt failed"
-            [ "$attempt" -lt 4 ] && sleep 30
+          check() {
+            for attempt in 1 2 3 4; do
+              if BODY=$(curl --fail --silent --show-error --max-time 30 \
+                   --user-agent 'Open Democracy Platform uptime check' "$1"); then
+                echo "$BODY"
+                echo "Healthy: $1 (attempt $attempt)"
+                return 0
+              fi
+              echo "Attempt $attempt failed: $1"
+              [ "$attempt" -lt 4 ] && sleep 30
+            done
+            echo "::error::$1 did not answer 200 after 4 attempts"
+            return 1
+          }
+          ALL="$HEALTH_URL/all"
+          CODE=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 30 "$ALL" || true)
+          if [ "$CODE" = "404" ]; then
+            # The app before step 4: only the main domain.
+            check "$HEALTH_URL"
+            exit $?
+          fi
+          failed=0
+          check "$ALL" || failed=1
+          MAIN=$(printf '%s' "$HEALTH_URL" | sed -E 's#^https?://([^/]+).*#\1#')
+          BODY=$(curl --silent --max-time 30 "$ALL" || true)
+          for domain in $(printf '%s' "$BODY" | jq -r '.brands[]?.domain' 2>/dev/null); do
+            [ "$domain" = "$MAIN" ] && continue
+            check "https://$domain/health" || failed=1
           done
-          echo "::error::$HEALTH_URL did not answer 200 after 4 attempts"
-          exit 1
+          [ "$failed" = 0 ] || exit 1

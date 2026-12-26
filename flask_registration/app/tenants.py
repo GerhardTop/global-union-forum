@@ -74,14 +74,17 @@ class Tenant:
 
 
 def _code_source():
-    """The register in the code: only Global Union Forum."""
+    """The register in the code: Global Union Forum and (step 4) Wikipolitics.
+    With MULTITENANT off only gu is on (`started`): another brand gets no
+    page, no migration and no command."""
     others = ['www.globalunionforum.org', 'global-union-forum-1.onrender.com']
     render_host = normalize_host(os.environ.get('RENDER_EXTERNAL_HOSTNAME', ''))
     if render_host and render_host not in others and render_host != 'globalunionforum.org':
         others.append(render_host)
     return (Tenant(slug=DEFAULT, primary_domain='globalunionforum.org', other_domains=tuple(others),
                    database_env=GU_DATABASE_ENV, secret_env=GU_SECRET_ENV,
-                   settings=_gu_settings()),)
+                   settings=_gu_settings()),
+            wikipolitics())
 
 
 _source: Callable[[], tuple] = _code_source
@@ -155,6 +158,23 @@ def _requested_slug():
     if has_request_context() and ENVIRON_KEY in request.environ:
         return request.environ[ENVIRON_KEY]
     return _active.get()
+
+
+@contextlib.contextmanager
+def as_brand_in_request(slug_):
+    """Inside a request: work as brand slug_ in a fresh app context (its own
+    session, its own g), then go back to the brand of the domain. Only for
+    the platform's own tasks over every brand (the hourly tick)."""
+    if get(slug_) is None:
+        raise NoTenant(f'unknown brand {slug_!r}')
+    environ = request.environ
+    before = environ.get(ENVIRON_KEY)
+    environ[ENVIRON_KEY] = slug_
+    try:
+        with current_app.app_context():
+            yield get(slug_)
+    finally:
+        environ[ENVIRON_KEY] = before
 
 
 def current():
@@ -239,6 +259,9 @@ def _with_tenant(command, required):
     def run(*args, tenant_slug, **kwargs):
         if get(tenant_slug) is None:
             raise click.BadParameter(f'unknown brand {tenant_slug!r}', param_hint='--tenant')
+        if not is_on(tenant_slug):
+            # With MULTITENANT off the command would work on gu's database.
+            raise click.ClickException(f'Brand {tenant_slug} is not on here (MULTITENANT is off); nothing done.')
         with activate(tenant_slug):
             return callback(*args, **kwargs)
 
@@ -296,13 +319,21 @@ def secret(tenant=None):
 
 def check_secrets(app):
     """At start, with MULTITENANT on: every brand has a secret and no two
-    brands share one. Raises NoSecret; the app does not start."""
+    brands share one. Raises NoSecret; the app does not start. Step 4: a
+    brand other than gu without a secret in the environment does not stop
+    gu: it answers 503 (mark_broken)."""
     if not app.config.get('MULTITENANT'):
         return
     seen = {}
     with app.app_context():
         for tenant in all_tenants():
-            value = secret(tenant)
+            try:
+                value = secret(tenant)
+            except NoSecret as exc:
+                if tenant.slug == DEFAULT:
+                    raise
+                mark_broken(tenant.slug, exc)
+                continue
             if value in seen:
                 raise NoSecret(f'Brands {seen[value]} and {tenant.slug} have the same secret')
             seen[value] = tenant.slug
@@ -326,7 +357,9 @@ def _database_identity(url):
 def check_databases(app):
     """At start, with MULTITENANT on: only gu names DATABASE_URL and
     SECRET_KEY, and no two brands have the same database (host, port and
-    name). Raises BadBrand; the app does not start."""
+    name). Raises BadBrand; the app does not start. Step 4: a brand other
+    than gu without a database in the environment does not stop gu: it
+    answers 503 (mark_broken)."""
     if not app.config.get('MULTITENANT'):
         return
     seen = {}
@@ -337,7 +370,11 @@ def check_databases(app):
         if tenant.slug == DEFAULT:
             url = dict.get(app.config, 'SQLALCHEMY_DATABASE_URI') or ''
         else:
-            url = database_url(tenant)
+            try:
+                url = database_url(tenant)
+            except NoTenant as exc:
+                mark_broken(tenant.slug, exc)
+                continue
         identity = _database_identity(url)
         if identity in seen:
             raise BadBrand(f'Brands {seen[identity]} and {tenant.slug} have the same database')
@@ -450,11 +487,17 @@ class TenantSQLAlchemy(SQLAlchemy):
 
 
 def started(app):
-    """The brands whose database the start prepares: gu alone with
-    MULTITENANT off, else every brand in the register."""
+    """The brands that are on: gu alone with MULTITENANT off, else every
+    brand in the register. Only these get a page, a migration, a command,
+    the hourly tick and the uptime check."""
     if not app.config.get('MULTITENANT'):
         return (get(DEFAULT),)
     return all_tenants()
+
+
+def is_on(slug_, app=None):
+    """Whether brand slug_ is on (started)."""
+    return any(t.slug == slug_ for t in started(app or current_app))
 
 
 # ── A brand whose database failed at the start ──────────────────────────────
@@ -578,9 +621,8 @@ def _gu_settings():
     })
 
 
-# Wikipolitics (step 3b): its entry and settings, for the tests and the local
-# view (`flask --app run wikipolitics`). Not in the register of production
-# (_code_source): that is step 4.
+# Wikipolitics: in the register since step 4 (_code_source), on only with
+# MULTITENANT (docs/wikipolitics-livegang.md).
 WIKIPOLITICS = 'wp'
 
 
@@ -927,15 +969,23 @@ class HostCheck:
     """Determines the brand from the domain, after ProxyFix and before Flask
     opens the session. See the module docstring."""
 
-    def __init__(self, wsgi_app, production, enabled=True):
+    def __init__(self, wsgi_app, production, enabled=True, multitenant=lambda: False):
         self.wsgi_app = wsgi_app
         self.production = production
         self.enabled = enabled
+        # Whether MULTITENANT is on (read per request: a test switches it).
+        self.multitenant = multitenant
 
     def __call__(self, environ, start_response):
         host = environ.get('HTTP_HOST') or environ.get('SERVER_NAME', '')
         tenant, primary = by_domain(host, self.production)
         path = environ.get('PATH_INFO') or '/'
+        if tenant is not None and tenant.slug != DEFAULT and not self.multitenant():
+            # A brand that is not on (MULTITENANT off) is an unknown domain,
+            # also with the emergency brake: never gu's site on its domain.
+            if path == '/health':
+                return _plain(start_response, '200 OK', b'{"status":"ok"}', 'application/json')
+            return _bare_404(start_response)
         if not self.enabled:
             # Emergency brake: no check and no redirect; the brand of a known
             # domain, else the default brand.

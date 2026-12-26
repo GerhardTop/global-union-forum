@@ -137,7 +137,7 @@ Vereiste environment variabelen in Render dashboard:
 
 ### Periodieke taak: voorstellen en dagelijkse samenvatting
 
-Elk uur roept de GitHub Actions-workflow `.github/workflows/tik.yml` het beschermde endpoint `POST /intern/tik` aan. Dat schuift publieke voorstellen door naar hun volgende fase en verstuurt de dagelijkse samenvatting (hoogstens één per kalenderdag per gebruiker, in het forum en per e-mail). Het endpoint werkt alleen met het juiste geheim in de header `Authorization: Bearer <geheim>`; zonder `TICK_SECRET` staat het uit (403).
+Elk uur roept de GitHub Actions-workflow `.github/workflows/tik.yml` het beschermde endpoint `POST /intern/tik` aan. Dat schuift publieke voorstellen door naar hun volgende fase en verstuurt de dagelijkse samenvatting (hoogstens één per kalenderdag per gebruiker, in het forum en per e-mail). Het endpoint werkt alleen met het juiste geheim in de header `Authorization: Bearer <geheim>`; zonder `TICK_SECRET` staat het uit (403). Sinds stap 4 vraagt de workflow eerst welke merken aan staan (`GET /intern/merken`, met hetzelfde geheim) en roept hij de tik per merk aan (`POST /intern/tik?merk=<slug>`); een fout bij het ene merk houdt het andere niet tegen. Met `MULTITENANT` uit is dat alleen gu.
 
 Instellen:
 
@@ -191,7 +191,7 @@ Elk commando werkt op één merk: zet `--tenant <slug>` achter het commando (sta
 
 ### Merken dat de site plat ligt
 
-`GET /health` geeft 200 (`{"status": "ok"}`) als de app draait en de database antwoordt, anders 503. De workflow `.github/workflows/uptime.yml` roept dat adres elke 15 minuten aan (en met de hand), met een paar nieuwe pogingen; faalt hij, dan wordt de run rood en mailt GitHub de eigenaar. Een ander adres: de repository-variabele `HEALTH_URL`. De workflow draait niet bij een push, zodat Render er nooit op wacht.
+`GET /health` geeft 200 (`{"status": "ok"}`) als de app draait en de database antwoordt, anders 503. `GET /health/all` doet dat op het hoofddomein voor elk merk dat aan staat (503 als er een niet antwoordt). De workflow `.github/workflows/uptime.yml` roept `/health/all` elke 15 minuten aan (en met de hand), en daarna `/health` op het domein van elk ander merk dat aan staat, met een paar nieuwe pogingen; faalt hij, dan wordt de run rood en mailt GitHub de eigenaar. Een ander adres: de repository-variabele `HEALTH_URL`. De workflow draait niet bij een push, zodat Render er nooit op wacht.
 
 ### Echt client-IP achter Cloudflare
 

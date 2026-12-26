@@ -58,7 +58,7 @@ def test_a_request_gets_the_brand_of_its_domain(app, two_brands):
         start_response('200 OK', [('Content-Type', 'text/plain')])
         return [b'ok']
 
-    check = tenants.HostCheck(inner, production=True)
+    check = tenants.HostCheck(inner, production=True, multitenant=lambda: True)
     for host in ('test2.example', 'globalunionforum.org'):
         list(check(create_environ('/', base_url=f'https://{host}'), lambda *a: None))
     assert seen == ['test2', 'gu']

@@ -325,3 +325,15 @@ Stap 3b (besluit B14) maakt eigen woorden, thema's, gebieden en fases per merk m
 - De startpagina, over ons, de FAQ en het ontwerp van Wikipolitics (O3); de FAQ en een eigen uitlegvideo spreken nu nog over alle vijf de fasen en de woorden van gu waar de catalogus van Wikipolitics ze niet vervangt.
 - De thema's van Wikipolitics zijn een eerste lijst (wonen, onderwijs, zorg, klimaat, internationale samenwerking, iets heel anders); Gerhard kan ze vóór de start aanpassen in `_wp_settings`.
 - Wikipolitics staat op nl en en; een andere taal vraagt eerst zijn eigen woorden in de catalogus van het merk.
+
+## 16. Stap 4: Wikipolitics bouwen en klaarzetten (26 december 2026)
+
+Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live te gaan. `MULTITENANT` blijft uit tot Gerhard `docs/wikipolitics-livegang.md` volgt; gu is na elk deel gelijk (paginavergelijking).
+
+**Deel A, het merk veilig in het register.** Wikipolitics staat nu in het register van de code (`_code_source`). Aan staat een merk alleen als het in `tenants.started` staat: met `MULTITENANT` uit is dat alleen gu (`tenants.is_on`). Keuzes:
+
+- **`migreren --alle`** doet de merken die aan staan, met `MULTITENANT` uit dus alleen gu; een ontbrekende `DATABASE_URL_WP` houdt het Pre-Deploy Command dan niet tegen. Een commando met `--tenant wp` weigert met `MULTITENANT` uit, want het zou anders in de database van gu werken.
+- **wikipolitics.nl met `MULTITENANT` uit** is een onbekend domein: een kale 404, ook met de noodrem `HOST_CHECK=0`; `/health` zegt alleen dat de app draait.
+- **De tik per merk, niet per domein.** In plaats van de matrix van domeinen uit 2 (met een variabele `TICK_URLS` die Gerhard zou moeten bijhouden) vraagt `tik.yml` op globalunionforum.org welke merken aan staan (`GET /intern/merken`, met het geheim) en roept de tik per merk aan (`POST /intern/tik?merk=<slug>`). Elk merk heeft zo zijn eigen 120 seconden, een fout bij het ene merk houdt het andere niet tegen, en de lijst volgt vanzelf `MULTITENANT`. De tik van een ander merk draait in een eigen app-context met de sessie en de database van dat merk (`tenants.as_brand_in_request`). Een merk dat bij de start faalde, slaat de tik over (een waarschuwing in de run).
+- **De uptimecontrole**: `uptime.yml` roept `/health/all` aan op globalunionforum.org (elke database van elk merk dat aan staat; 503 als er een niet antwoordt) en daarna `/health` op het domein van elk ander merk, zodat ook domein, DNS en certificaat gecontroleerd zijn. `/health/all` en `/intern/merken` bestaan alleen op het hoofddomein; een ander merk noemt de merken niet.
+- **Een kapot merk houdt gu niet tegen.** Faalt de database van wp bij de start, dan antwoordt alleen wp 503 (stap 2). Nieuw: ook een ontbrekend geheim of database-adres van een ander merk dan gu stopt de start niet meer, maar maakt alleen dat merk onbereikbaar (503, gelogd en gemaild). Twee merken met één geheim of één database blijven de start stoppen, en gu zonder geheim ook.

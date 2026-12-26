@@ -46,13 +46,12 @@ def test_it_never_uses_a_database_from_the_environment(tmp_path):
     assert environ['SECRET_KEY'] != 'real' and environ['ANTHROPIC_API_KEY'] == '' and environ['MULTITENANT'] == '1'
 
 
-def test_the_app_never_imports_it_and_production_has_no_wikipolitics():
+def test_the_app_never_imports_it():
     for folder, _dirs, files in os.walk(os.path.join(PROJECT, 'app')):
         for name in files:
             if name.endswith(('.py', '.html')):
                 with open(os.path.join(folder, name), encoding='utf-8') as f:
                     assert 'wikipolitics_lokaal' not in f.read(), name
-    assert [t.slug for t in tenants._code_source()] == ['gu']
 
 
 def test_the_local_register():

@@ -41,7 +41,7 @@ talisman = Talisman()
 # ── Requests without a session cookie ────────────────────────────────────────
 # The health check (GET /health, for the uptime check) never sets or refreshes
 # the session cookie, also not for a signed-in browser.
-NO_SESSION_ENDPOINTS = frozenset({'intern.health'})
+NO_SESSION_ENDPOINTS = frozenset({'intern.health', 'intern.health_all'})
 
 
 class _SessionInterface(SecureCookieSessionInterface):
@@ -1230,7 +1230,8 @@ def create_app():
     # right after ProxyFix (so with the forwarded host), before Flask opens
     # the session. An unknown domain gets a bare 404.
     app.wsgi_app = ProxyFix(tenants.HostCheck(app.wsgi_app, production=_production,
-                                              enabled=app.config.get('HOST_CHECK', True)),
+                                              enabled=app.config.get('HOST_CHECK', True),
+                                              multitenant=lambda: bool(app.config.get('MULTITENANT'))),
                             x_for=0, x_proto=1, x_host=1)
 
     return app

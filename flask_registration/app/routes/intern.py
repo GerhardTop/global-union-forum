@@ -11,7 +11,10 @@ als "Authorization: Bearer <geheim>". Is TICK_SECRET niet gezet, dan staat
 het endpoint uit (403), zodat het nooit onbeschermd open staat.
 
 GET /health is open: 200 when the app runs and the database answers, else
-503, for the uptime check (.github/workflows/uptime.yml). No user data,
+503, for the uptime check (.github/workflows/uptime.yml). GET /health/all
+does the same for every brand that is on (step 4); GET /intern/merken (with
+the secret) lists them for the tick, which then calls POST /intern/tik?merk=<slug>
+once per brand. No user data,
 versions or secrets in the answer; no rate limit, no activity for the session
 (app/sessions.py) and no session cookie (NO_SESSION_ENDPOINTS in app/__init__.py).
 """
@@ -38,11 +41,7 @@ def _authorized():
 @intern.route('/health')
 @limiter.exempt
 def health():
-    try:
-        db.session.execute(text('SELECT 1'))
-    except Exception as exc:  # noqa: BLE001  any failure means: not healthy
-        db.session.rollback()
-        current_app.logger.error('Health check: database did not answer: %s', type(exc).__name__)
+    if not _database_answers():
         return _no_store(jsonify(status='unavailable'), 503)
     return _no_store(jsonify(status='ok'), 200)
 
@@ -53,10 +52,78 @@ def _no_store(response, status):
     return response
 
 
-@intern.route('/intern/tik', methods=['POST'])
-def tik():
+def _brands_on():
+    """(slug, primary domain, broken) of every brand that is on."""
+    from app import tenants
+    return [(t.slug, t.primary_domain, tenants.is_broken(t.slug)) for t in tenants.started(current_app)]
+
+
+def _database_answers():
+    try:
+        db.session.execute(text('SELECT 1'))
+        return True
+    except Exception as exc:  # noqa: BLE001  any failure means: not healthy
+        db.session.rollback()
+        current_app.logger.error('Health check: database did not answer: %s', type(exc).__name__)
+        return False
+
+
+@intern.route('/health/all')
+@limiter.exempt
+def health_all():
+    """Step 4: every brand that is on, each with its own database, for the
+    uptime check (.github/workflows/uptime.yml calls this on the main domain,
+    then /health on the domain of every other brand). 200 when all answer,
+    else 503; a brand that failed at the start counts as unavailable."""
+    from app import tenants
+    if tenants.slug() != tenants.DEFAULT:
+        abort(404)          # only the main domain names the other brands
+    brands = []
+    for slug, domain, broken in _brands_on():
+        ok = False
+        if not broken:
+            with tenants.as_brand_in_request(slug):
+                ok = _database_answers()
+        brands.append({'slug': slug, 'domain': domain, 'status': 'ok' if ok else 'unavailable'})
+    healthy = all(b['status'] == 'ok' for b in brands)
+    return _no_store(jsonify(status='ok' if healthy else 'unavailable', brands=brands), 200 if healthy else 503)
+
+
+@intern.route('/intern/merken')
+def brands_list():
+    """Step 4: the brands the hourly tick has to do (.github/workflows/tik.yml):
+    those that are on; a brand that failed at the start is listed apart."""
+    from app import tenants
     if not _authorized():
         abort(403)
+    if tenants.slug() != tenants.DEFAULT:
+        abort(404)
+    on = _brands_on()
+    return jsonify(brands=[slug for slug, _d, broken in on if not broken],
+                   broken=[slug for slug, _d, broken in on if broken])
+
+
+@intern.route('/intern/tik', methods=['POST'])
+def tik():
+    """The tick of the brand of the domain, or (step 4) of the brand in
+    ?merk=<slug>, when it is on: the workflow calls it once per brand, so a
+    failure of one brand never stops another."""
+    if not _authorized():
+        abort(403)
+    from app import tenants
+    wanted = request.args.get('merk')
+    if not wanted:
+        return _tick()
+    found = {slug: broken for slug, _d, broken in _brands_on()}
+    if wanted not in found:
+        abort(404)
+    if found[wanted]:
+        return _no_store(jsonify(status='unavailable'), 503)
+    with tenants.as_brand_in_request(wanted):
+        return _tick()
+
+
+def _tick():
     from app import content_jobs, digest
     result = digest.tick()
     # Multilingual phase 2: the safety net for the content translated right
