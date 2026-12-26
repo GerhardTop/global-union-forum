@@ -5507,7 +5507,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 /* Step 3b (D): the filter of a brand with themes or its own kinds of area: the fields wrap, none cut off. */
 .gu-issuefilter--wrap { display: flex; flex-wrap: wrap; }
 .gu-issuefilter--wrap .gu-issuefilter__field { flex: 1 1 9.5rem; }
-.gu-issuefilter--wrap .gu-issuefilter__field--search { flex: 1.5 1 11rem; }
+/* Step 4 (D): the search on a row of its own, the choices share the next row (Sort never alone on a row). */
+.gu-issuefilter--wrap .gu-issuefilter__field--search { flex: 1 1 100%; }
 
 /* ── Step 4 (part D): the block under the phase bar (issues/_phase_guide.html) ──
    "Now", "What can you do?" and "Next": one white card in three columns,

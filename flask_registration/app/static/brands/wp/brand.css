@@ -244,3 +244,33 @@ body { color: var(--gu-fg-1); }
   font-size: 14px; font-weight: 600; line-height: 1.2; white-space: normal; color: var(--gu-fg-1);
 }
 .gu-cockpit__tab[aria-selected="true"] { background: var(--gu-ink); color: var(--gu-paper); }
+
+/* ── The other pages (part D): Issues, a new issue, the events, the profile,
+   logging in and signing up. Light blue with white cards and large corners,
+   headings in sentence case, as on the page of an issue. ──────────────────── */
+.gu-forum--soft, .gu-auth-page, .gu-join-page, .gu-profile-page { background: var(--gu-surface); }
+.gu-forum--soft .gu-forum__title, .gu-forum__threadhead .gu-forum__title {
+  font-size: clamp(32px, 4.4vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.025em;
+}
+.gu-forum--soft .gu-issuelist .gu-threadlist__link {
+  border: 0; border-radius: var(--gu-radius-lg); padding: 20px 24px;
+}
+.gu-forum--soft .gu-issuelist .gu-threadlist__link:hover {
+  border-color: transparent; box-shadow: 0 0 0 2px var(--gu-action);
+}
+.gu-forum--soft .gu-issuelist .gu-threadlist__title { font-size: 19px; font-weight: 600; }
+.gu-issuefilter__field label { font-size: 14px; color: var(--gu-fg-1); }
+.gu-newissue__section { border: 0; border-radius: var(--gu-radius-lg); padding: 24px 26px; }
+.gu-newissue__sectionhead {
+  font-size: 19px; font-weight: 600; letter-spacing: -0.015em; text-transform: none; color: var(--gu-fg-1);
+}
+.gu-auth-panel, .gu-join__panel { border: 0; border-radius: var(--gu-radius-lg); }
+.gu-auth-panel .gu-eyebrow, .gu-join__panel .gu-eyebrow {
+  text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; color: var(--gu-fg-2);
+}
+/* A short page: the light blue down to the footer. */
+.main-content:has(> .gu-forum--soft, > .gu-cockpit, > .gu-auth-page, > .gu-join-page) { background: var(--gu-surface); }
+.gu-events__card, .gu-yourevents__list { border: 0; border-radius: var(--gu-radius-lg); box-shadow: none; }
+/* The profile stays white (one column of settings with lines between them). */
+/* Eyebrows in sentence case, as in the design. */
+.gu-eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
