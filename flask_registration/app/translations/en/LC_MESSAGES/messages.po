@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-26 16:47+0100\n"
+"POT-Creation-Date: 2026-12-26 16:52+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -1258,39 +1258,39 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:643
+#: app/tenants.py:645
 msgctxt "theme"
 msgid "Housing"
 msgstr "Housing"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:645
+#: app/tenants.py:647
 msgctxt "theme"
 msgid "Education"
 msgstr "Education"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care.
-#: app/tenants.py:647
+#: app/tenants.py:649
 msgctxt "theme"
 msgid "Care"
 msgstr "Care"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
-#: app/tenants.py:649
+#: app/tenants.py:651
 msgctxt "theme"
 msgid "Climate"
 msgstr "Climate"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:651
+#: app/tenants.py:653
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "International cooperation"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:653
+#: app/tenants.py:655
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Something else entirely ..."
@@ -5015,6 +5015,65 @@ msgstr "What you write in an event becomes public in the Global Union forum afte
 #, python-format
 msgid "%(site)s will become a non-profit foundation. Not affiliated with Wikipedia."
 msgstr "%(site)s will become a non-profit foundation. Not affiliated with Wikipedia."
+
+#. the title of the home page of Wikipolitics.
+#: app/templates/brands/wp/index.html:25
+msgid "Shaping policy together"
+msgstr "Shaping policy together"
+
+#. the line under the title of the home page of Wikipolitics.
+#: app/templates/brands/wp/index.html:27
+msgid "On issues in your neighbourhood, your region and the world."
+msgstr "On issues in your neighbourhood, your region and the world."
+
+#. button on the home page of Wikipolitics: to the overview of all issues.
+#: app/templates/brands/wp/index.html:30
+msgid "See the issues"
+msgstr "See the issues"
+
+#. button on the home page of Wikipolitics: sign up, or (signed in) start an
+#. issue.
+#: app/templates/brands/wp/index.html:33
+msgid "Join in"
+msgstr "Join in"
+
+#. the description of the photo on the home page of Wikipolitics, for screen
+#. readers.
+#: app/templates/brands/wp/index.html:40
+msgid "Young people standing outside, talking and laughing together"
+msgstr "Young people standing outside, talking and laughing together"
+
+#. heading above the themes on the home page of Wikipolitics.
+#: app/templates/brands/wp/index.html:46
+msgid "What would you like to think about?"
+msgstr "What would you like to think about?"
+
+#. heading before the kinds of area on the home page of Wikipolitics (city,
+#. region, country, world).
+#: app/templates/brands/wp/index.html:56
+msgid "Where is it happening?"
+msgstr "Where is it happening?"
+
+#. a statement on the home page of Wikipolitics.
+#: app/templates/brands/wp/index.html:71
+msgid "Respectful conversations based on facts."
+msgstr "Respectful conversations based on facts."
+
+#. a statement on the home page of Wikipolitics; "recommendations" are what
+#. participants make and vote on.
+#: app/templates/brands/wp/index.html:83
+msgid "The more people think along critically, the better the recommendations."
+msgstr "The more people think along critically, the better the recommendations."
+
+#. under the statement above, on the home page of Wikipolitics.
+#: app/templates/brands/wp/index.html:85
+msgid "Our ambition: that they carry through into policy."
+msgstr "Our ambition: that they carry through into policy."
+
+#. the closing line of the home page of Wikipolitics.
+#: app/templates/brands/wp/index.html:93
+msgid "No polarisation, but a growing understanding of each other."
+msgstr "No polarisation, but a growing understanding of each other."
 
 #. the last line of every email: a link to the home page of the site; %(site)s
 #. is its name.

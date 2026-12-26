@@ -346,3 +346,10 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
 - **Het menu** heet bij Wikipolitics "Vraagstukken" (de catalogus van het merk vertaalt "Have your say"); FAQ, de taalkeuze, de bel en het profielmenu blijven, zoals de opdracht vraagt. De kleine regel boven de titel van het overzicht vervalt als hij gelijk is aan de titel (T10); bij gu verschillen ze, dus daar blijft hij.
 - **De footer** heeft de regel uit het ontwerp en daaronder klein de spelregels, de privacyverklaring en het mailadres: de privacyverklaring moet op elke pagina te vinden zijn.
 - **Inter** is het lettertype dat het platform zelf host, met gewichten 300 tot 600. Het ontwerp gebruikt 800 voor de grote koppen; die tonen als 600, met dezelfde krappe spatiëring. Er komt niets van Google.
+
+**Deel C, homepage.** `app/templates/brands/wp/index.html` naar `ontwerp/homepage.html`, met de teksten uit `teksten.md` (Nederlands letterlijk, Engels eigen werk; ook de, es en fr, omdat de gedeelde catalogus geen lege vertalingen toestaat). Keuzes:
+
+- **De themablokken en de soorten gebied** komen uit de instellingen van het merk (`themes.choices()`, `areas.scope_choices()`), dus een gewijzigde lijst thema's verschijnt vanzelf; alleen de iconen staan per code in de pagina. Elk blok linkt naar zijn filter op het overzicht (`?thema=<code>`, `?gebied=<soort>`), ook "Iets heel anders ...".
+- **"Doe mee"** gaat voor een bezoeker naar aanmelden en voor een lid naar een nieuw vraagstuk.
+- **Geen video**: de foto `gesprek.jpg` zonder afspeelknop en zonder "Hier komt de video"; `EXPLAINER_VIDEO` staat uit voor wp.
+- **De tekeningen** (spraakwolken, stippen, schakels) zijn inline SVG met kleuren via klassen van `brand.css`, dus via tokens.

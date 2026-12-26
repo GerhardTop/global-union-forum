@@ -633,6 +633,8 @@ def _wp_settings():
         'STATUS': STATUS_PREPARATION,
         'ENABLED_LANGUAGES': ('nl', 'en'),
         'EVENTS': True,
+        # Step 4: no explainer video yet (docs/uitlegvideo.md: a brand without its files has none).
+        'EXPLAINER_VIDEO': False,
         # Step 4, design 2: blue, red and yellow, with dark blue text on a light blue page. The
         # yellow (1.45 to 1 on white) is only a surface or decoration, never text (highlight).
         'COLORS': MappingProxyType({'primary': '#1b45d6', 'accent': '#1b45d6', 'accent2': '#e5322d',
