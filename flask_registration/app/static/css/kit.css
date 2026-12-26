@@ -5503,4 +5503,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .gu-districts__rename { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .gu-districts__rename .gu-input { flex: 1 1 12rem; min-width: 0; }
 .gu-districts__rename .gu-join__formError { flex-basis: 100%; margin: 0; }
-.gu-districts__merge { display: grid; gap: 12px; }
+.gu-districts__merge { display: grid; gap: 12px; max-inline-size: 30rem; }
+/* Step 3b (D): the filter of a brand with themes or its own kinds of area: the fields wrap, none cut off. */
+.gu-issuefilter--wrap { display: flex; flex-wrap: wrap; }
+.gu-issuefilter--wrap .gu-issuefilter__field { flex: 1 1 9.5rem; }
+.gu-issuefilter--wrap .gu-issuefilter__field--search { flex: 1.5 1 11rem; }

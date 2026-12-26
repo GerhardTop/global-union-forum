@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-26 13:06+0100\n"
+"POT-Creation-Date: 2026-12-26 13:25+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -87,7 +87,7 @@ msgstr "Lokaal"
 #. name themselves (a province, an area, a nature reserve), not one of the five
 #. regions of the world.
 #: app/areas.py:106 app/templates/issues/_area_fields.html:63
-#: app/templates/issues/index.html:84
+#: app/templates/issues/index.html:84 app/templates/moderator/regios.html:63
 msgctxt "district"
 msgid "Region"
 msgstr "Regio"
@@ -8484,7 +8484,7 @@ msgstr "Zichtbaar"
 #: app/templates/moderator/beheer.html:131
 #: app/templates/moderator/beheer.html:215
 #: app/templates/moderator/events.html:67
-#: app/templates/moderator/regios.html:96
+#: app/templates/moderator/regios.html:95
 msgid "deleted account"
 msgstr "verwijderd account"
 
@@ -8564,13 +8564,13 @@ msgstr "Senior moderator mag alle voorstellen verwijderen. Admin mag alles. Een 
 #. heading of the log of deleted events on the moderator page with all events.
 #: app/templates/moderator/beheer.html:201
 #: app/templates/moderator/events.html:63
-#: app/templates/moderator/regios.html:92
+#: app/templates/moderator/regios.html:91
 msgid "Log"
 msgstr "Logboek"
 
 #: app/templates/moderator/beheer.html:215
 #: app/templates/moderator/events.html:67
-#: app/templates/moderator/regios.html:96
+#: app/templates/moderator/regios.html:95
 msgid "You"
 msgstr "Jij"
 
@@ -9539,52 +9539,50 @@ msgid "Enter a name."
 msgstr "Vul een naam in."
 
 #. heading on the moderator page of regions: merge two regions into one.
-#. label on the moderator page of regions: the region that goes into another.
 #: app/templates/moderator/regios.html:59
-#: app/templates/moderator/regios.html:64
-#: app/templates/moderator/regios.html:82
+#: app/templates/moderator/regios.html:81
 msgid "Merge"
 msgstr "Samenvoegen"
 
-#: app/templates/moderator/regios.html:66
-#: app/templates/moderator/regios.html:74
+#: app/templates/moderator/regios.html:65
+#: app/templates/moderator/regios.html:73
 msgid "Choose"
 msgstr "Kies"
 
 #. label on the moderator page of regions: the region that stays.
-#: app/templates/moderator/regios.html:72
+#: app/templates/moderator/regios.html:71
 msgid "Into"
 msgstr "Met"
 
 #. error on the moderator page of regions: the same region chosen twice.
-#: app/templates/moderator/regios.html:78
+#: app/templates/moderator/regios.html:77
 msgid "Choose two different regions."
 msgstr "Kies twee verschillende regio's."
 
 #. error on the moderator page of regions: not both regions chosen.
-#: app/templates/moderator/regios.html:79
+#: app/templates/moderator/regios.html:78
 msgid "Choose both regions."
 msgstr "Kies beide regio's."
 
 #. warning on the moderator page of regions, above the button that merges two
 #. regions.
-#: app/templates/moderator/regios.html:81
+#: app/templates/moderator/regios.html:80
 msgid "This cannot be undone. Its issues go along."
 msgstr "Dit kan niet terug. De vraagstukken gaan mee."
 
 #. the moderator page of regions, when participants named none yet.
-#: app/templates/moderator/regios.html:88
+#: app/templates/moderator/regios.html:87
 msgid "No regions yet."
 msgstr "Nog geen regio's."
 
 #. a line in the log of regions; %(old)s is the region that went into %(new)s.
-#: app/templates/moderator/regios.html:99
+#: app/templates/moderator/regios.html:98
 #, python-format
 msgid "merged %(old)s into %(new)s"
 msgstr "voegde %(old)s samen met %(new)s"
 
 #. a line in the log of regions; %(old)s is the old name, %(new)s the new one.
-#: app/templates/moderator/regios.html:100
+#: app/templates/moderator/regios.html:99
 #, python-format
 msgid "renamed %(old)s to %(new)s"
 msgstr "gaf %(old)s de naam %(new)s"
@@ -9623,3 +9621,4 @@ msgstr "Wat is je geslacht?"
 #: app/templates/participants/_questions.html:34
 msgid "What is the highest level of education you have completed or are following now?"
 msgstr "Wat is de hoogste opleiding die je hebt afgerond of nu volgt?"
+

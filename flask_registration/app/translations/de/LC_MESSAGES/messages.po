@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 13:06+0100\n"
+"POT-Creation-Date: 2026-12-26 13:25+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -88,7 +88,7 @@ msgstr "Lokal"
 #. name themselves (a province, an area, a nature reserve), not one of the five
 #. regions of the world.
 #: app/areas.py:106 app/templates/issues/_area_fields.html:63
-#: app/templates/issues/index.html:84
+#: app/templates/issues/index.html:84 app/templates/moderator/regios.html:63
 msgctxt "district"
 msgid "Region"
 msgstr "Region"
@@ -8471,7 +8471,7 @@ msgstr "Sichtbar"
 #: app/templates/moderator/beheer.html:131
 #: app/templates/moderator/beheer.html:215
 #: app/templates/moderator/events.html:67
-#: app/templates/moderator/regios.html:96
+#: app/templates/moderator/regios.html:95
 msgid "deleted account"
 msgstr "gelöschtes Konto"
 
@@ -8551,13 +8551,13 @@ msgstr "Ein Senior-Moderator darf alle Vorschläge löschen. Ein Admin darf alle
 #. heading of the log of deleted events on the moderator page with all events.
 #: app/templates/moderator/beheer.html:201
 #: app/templates/moderator/events.html:63
-#: app/templates/moderator/regios.html:92
+#: app/templates/moderator/regios.html:91
 msgid "Log"
 msgstr "Protokoll"
 
 #: app/templates/moderator/beheer.html:215
 #: app/templates/moderator/events.html:67
-#: app/templates/moderator/regios.html:96
+#: app/templates/moderator/regios.html:95
 msgid "You"
 msgstr "Du"
 
@@ -9526,52 +9526,50 @@ msgid "Enter a name."
 msgstr "Gib einen Namen ein."
 
 #. heading on the moderator page of regions: merge two regions into one.
-#. label on the moderator page of regions: the region that goes into another.
 #: app/templates/moderator/regios.html:59
-#: app/templates/moderator/regios.html:64
-#: app/templates/moderator/regios.html:82
+#: app/templates/moderator/regios.html:81
 msgid "Merge"
 msgstr "Zusammenführen"
 
-#: app/templates/moderator/regios.html:66
-#: app/templates/moderator/regios.html:74
+#: app/templates/moderator/regios.html:65
+#: app/templates/moderator/regios.html:73
 msgid "Choose"
 msgstr "Wählen"
 
 #. label on the moderator page of regions: the region that stays.
-#: app/templates/moderator/regios.html:72
+#: app/templates/moderator/regios.html:71
 msgid "Into"
 msgstr "Mit"
 
 #. error on the moderator page of regions: the same region chosen twice.
-#: app/templates/moderator/regios.html:78
+#: app/templates/moderator/regios.html:77
 msgid "Choose two different regions."
 msgstr "Wähle zwei verschiedene Regionen."
 
 #. error on the moderator page of regions: not both regions chosen.
-#: app/templates/moderator/regios.html:79
+#: app/templates/moderator/regios.html:78
 msgid "Choose both regions."
 msgstr "Wähle beide Regionen."
 
 #. warning on the moderator page of regions, above the button that merges two
 #. regions.
-#: app/templates/moderator/regios.html:81
+#: app/templates/moderator/regios.html:80
 msgid "This cannot be undone. Its issues go along."
 msgstr "Das lässt sich nicht rückgängig machen. Die Fragestellungen gehen mit."
 
 #. the moderator page of regions, when participants named none yet.
-#: app/templates/moderator/regios.html:88
+#: app/templates/moderator/regios.html:87
 msgid "No regions yet."
 msgstr "Noch keine Regionen."
 
 #. a line in the log of regions; %(old)s is the region that went into %(new)s.
-#: app/templates/moderator/regios.html:99
+#: app/templates/moderator/regios.html:98
 #, python-format
 msgid "merged %(old)s into %(new)s"
 msgstr "hat %(old)s mit %(new)s zusammengeführt"
 
 #. a line in the log of regions; %(old)s is the old name, %(new)s the new one.
-#: app/templates/moderator/regios.html:100
+#: app/templates/moderator/regios.html:99
 #, python-format
 msgid "renamed %(old)s to %(new)s"
 msgstr "hat %(old)s in %(new)s umbenannt"
@@ -9610,3 +9608,4 @@ msgstr "Was ist dein Geschlecht?"
 #: app/templates/participants/_questions.html:34
 msgid "What is the highest level of education you have completed or are following now?"
 msgstr "Was ist die höchste Ausbildung, die du abgeschlossen hast oder gerade machst?"
+

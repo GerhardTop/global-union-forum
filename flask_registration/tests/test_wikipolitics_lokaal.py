@@ -1,0 +1,191 @@
+"""Step 3b, parts D and F: the local view of Wikipolitics
+(scripts/wikipolitics_lokaal.py), and the pages of Wikipolitics on the rules
+of accessibility, contrast and narrow screens.
+
+The local view runs only outside production: it stops on Render, always uses
+its own SQLite files (never a database from the environment), and the app
+never imports it. Its example issues each have a theme and an area, also a
+region. In the browser no page of Wikipolitics is wider than 320px."""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+
+import pytest
+
+from app import db as _db, tenants
+from app.models import District, Issue, User
+from tests.test_accessibility import _report, problems
+from tests.test_mobile_overflow import HERE, PROJECT, _free_port, _playwright_node_path
+from tests.test_themes import _client, _fresh_g
+
+SCRIPT = os.path.join(PROJECT, 'scripts', 'wikipolitics_lokaal.py')
+sys.path.insert(0, os.path.join(PROJECT, 'scripts'))
+import wikipolitics_lokaal as lokaal  # noqa: E402
+
+WP = 'http://wikipolitics.nl'
+
+
+# ── only outside production ───────────────────────────────────────────────
+
+@pytest.mark.parametrize('name', ['RENDER', 'RENDER_SERVICE_ID'])
+def test_it_stops_on_render(name):
+    with pytest.raises(SystemExit):
+        lokaal.check_environment({name: 'true'})
+    lokaal.check_environment({})   # on your own computer it runs
+
+
+def test_it_never_uses_a_database_from_the_environment(tmp_path):
+    environ = {'DATABASE_URL': 'postgresql://user:pw@db.example/prod', 'DATABASE_URL_WP': 'postgresql://x/wp',
+               'SECRET_KEY': 'real', 'ANTHROPIC_API_KEY': 'real', 'MULTITENANT': ''}
+    lokaal.local_environment(tmp_path / 'gu.sqlite3', tmp_path / 'wp.sqlite3', environ)
+    assert environ['DATABASE_URL'] == f'sqlite:///{tmp_path / "gu.sqlite3"}'
+    assert environ['DATABASE_URL_WP'] == f'sqlite:///{tmp_path / "wp.sqlite3"}'
+    assert environ['SECRET_KEY'] != 'real' and environ['ANTHROPIC_API_KEY'] == '' and environ['MULTITENANT'] == '1'
+
+
+def test_the_app_never_imports_it_and_production_has_no_wikipolitics():
+    for folder, _dirs, files in os.walk(os.path.join(PROJECT, 'app')):
+        for name in files:
+            if name.endswith(('.py', '.html')):
+                with open(os.path.join(folder, name), encoding='utf-8') as f:
+                    assert 'wikipolitics_lokaal' not in f.read(), name
+    assert [t.slug for t in tenants._code_source()] == ['gu']
+
+
+def test_the_local_register():
+    gu, wp = lokaal.local_register()
+    assert gu == tenants._code_source()[0]
+    assert wp.slug == 'wp' and wp.primary_domain == 'localhost' and wp.other_domains == ('127.0.0.1',)
+    assert wp.database_env == 'DATABASE_URL_WP' and wp.secret_env == 'SECRET_KEY_WP'
+
+
+def test_the_examples_have_a_theme_and_an_area(app, wikipolitics):
+    from tests.conftest import remove_users
+    with app.app_context(), tenants.activate('wp'):
+        try:
+            assert lokaal.seed(_db) == len(lokaal.EXAMPLES)
+            assert lokaal.seed(_db) == 0   # once
+            found = Issue.query.filter(Issue.title.in_([e[0] for e in lokaal.EXAMPLES])).all()
+            assert len(found) == len(lokaal.EXAMPLES)
+            assert all(issue.theme for issue in found)
+            assert {issue.area_scope for issue in found} == {'local', 'district', 'country', 'world'}
+            names = {_db.session.get(District, i.area_district_id).name for i in found if i.area_district_id}
+            assert names == {'Waddenzee', 'Twente'}
+        finally:
+            _db.session.rollback()
+            ids = [u.id for u in User.query.filter(User.username.in_([lokaal.MODERATOR, 'lokaal_lid']))]
+            remove_users(ids)
+
+
+# ── accessibility and contrast with Wikipolitics ──────────────────────────
+
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_pages_of_wikipolitics_by_the_rules(app, wikipolitics, lang):
+    from app import districts, issue_proposals, issues
+    from tests.conftest import remove_users
+    from tests.test_tenant_isolation import _user
+    with tenants.activate('wp'):
+        member = _user(_db)
+        moderator = _user(_db)
+        moderator.role = 'moderator'
+        _db.session.commit()
+        district = districts.get_or_create('Toegankelijk Twente')
+        issue = issues.create({'title': 'Toegankelijke regio', 'intro': 'Uitleg.', 'kind': 'online',
+                               'area_scope': 'district', 'area_district_id': district.id, 'theme': 'zorg'}, member)
+        _db.session.flush()
+        proposal = issue_proposals.create(issue, member, 'Een aanbeveling.')
+        _db.session.commit()
+        ids = {'member': member.id, 'moderator': moderator.id, 'issue': issue.id, 'proposal': proposal.id,
+               'district': district.id}
+    try:
+        common = ['/', '/gesprekken', f'/gesprekken?gebied=district&regio={ids["district"]}',
+                  f'/vraagstuk/{ids["issue"]}', f'/vraagstuk/{ids["issue"]}/voorstel/{ids["proposal"]}',
+                  '/faq', '/about']
+        found = {}
+        for who, paths in ((None, common), (ids['member'], common + ['/gesprekken/nieuw']),
+                           (ids['moderator'], ['/moderator', '/moderator/regios'])):
+            client = _client(app, who, lang=lang)
+            for path in paths:
+                _fresh_g()
+                response = client.get(path, base_url=WP)
+                assert response.status_code == 200, (path, response.status_code)
+                for problem in problems(response.get_data(as_text=True)):
+                    found.setdefault(f'{who} {path}', []).append(problem)
+        assert found == {}, _report(found)
+    finally:
+        with tenants.activate('wp'):
+            _db.session.rollback()
+            remove_users([ids['member'], ids['moderator']])
+
+
+def test_the_palette_of_wikipolitics_has_enough_contrast(app, wikipolitics):
+    from tests.test_contrast import contrast
+    tenants.check_palettes(app)   # stops the start under WCAG AA
+    tokens = tenants.palette_tokens(tenants.wikipolitics().settings['COLORS'])
+    for name in ('--gu-action', '--gu-link', '--gu-link-hover', '--gu-accent-ink'):
+        assert contrast(tokens[name], '#ffffff') >= 4.5, name
+    assert tokens['--gu-action'] == '#7a3b69'   # the recognisable test palette (plum, ochre, green)
+
+
+# ── narrow screens: the local view in the browser ─────────────────────────
+
+WP_PAGES = ['/', '/gesprekken', '/gesprekken?gebied=district', '/gesprekken/nieuw', '/_eerste_vraagstuk',
+            '/moderator', '/moderator/regios', '/faq', '/about']
+
+
+def _ready(base, token, proc):
+    for _ in range(120):
+        if proc.poll() is not None:
+            return False
+        try:
+            request = urllib.request.Request(base.replace('localhost', '127.0.0.1') + '/_ready',
+                                             headers={'Host': base.split('//', 1)[1]})
+            with urllib.request.urlopen(request, timeout=2) as resp:
+                if resp.read().decode() == token:
+                    return True
+        except OSError:
+            pass
+        time.sleep(0.5)
+    return False
+
+
+@pytest.fixture(scope='module')
+def local_view(tmp_path_factory):
+    node_path = _playwright_node_path()
+    if node_path is None:
+        if os.environ.get('GUF_REQUIRE_BROWSER') == '1':
+            pytest.fail('node with the playwright package is not available (GUF_REQUIRE_BROWSER=1)')
+        pytest.skip('node with the playwright package is not available')
+    env = {k: v for k, v in os.environ.items() if k not in ('RENDER', 'RENDER_SERVICE_ID', 'GUF_ENV')}
+    proc = None
+    for _attempt in range(3):
+        port, folder = _free_port(), tmp_path_factory.mktemp('wplocal')
+        proc = subprocess.Popen([sys.executable, SCRIPT, '--poort', str(port), '--map', str(folder)], cwd=PROJECT,
+                                env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        base = f'http://localhost:{port}'
+        if _ready(base, str(folder / 'lokaal_wp.sqlite3'), proc):
+            break
+        proc.terminate()
+        proc.wait(timeout=10)
+    else:
+        pytest.fail('the local view of Wikipolitics did not start')
+    try:
+        yield base, node_path
+    finally:
+        proc.terminate()
+        proc.wait(timeout=10)
+
+
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_no_page_of_wikipolitics_is_wider_than_320px(local_view, lang):
+    base, node_path = local_view
+    run = subprocess.run(['node', os.path.join(HERE, 'browser', 'overflow.js'), base, lang, *WP_PAGES],
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
+    assert run.returncode == 0, run.stderr
+    result = json.loads(run.stdout)
+    assert {path: r['status'] for path, r in result.items()} == {path: 200 for path in WP_PAGES}
+    too_wide = {path: r for path, r in result.items() if r['html'] > 320 or r['body'] > 320}
+    assert too_wide == {}

@@ -60,8 +60,7 @@
       <form method="POST" action="{{ url_for('admin.district_merge') }}" class="gu-districts__merge" novalidate>
         {{ admin_action_form.hidden_tag() }}
         <div class="gu-forum__newfield">
-          {# TRANSLATORS: label on the moderator page of regions: the region that goes into another. #}
-          <label for="mergeSource">{{ _('Merge') }}</label>
+          <label for="mergeSource">{{ pgettext('district', 'Region') }}</label>
           <select name="source" id="mergeSource" class="gu-input{% if errors.get('merge') %} gu-input--error{% endif %}">
             <option value="">{{ _('Choose') }}</option>
             {% for district in rows %}<option value="{{ district.id }}"{% if data.get('source') == district.id|string %} selected{% endif %}>{{ district.name }}</option>{% endfor %}
@@ -79,7 +78,7 @@
         {% elif errors.get('merge') %}<p class="gu-join__formError">{# TRANSLATORS: error on the moderator page of regions: not both regions chosen. #}{{ _('Choose both regions.') }}</p>{% endif %}
         {# TRANSLATORS: warning on the moderator page of regions, above the button that merges two regions. #}
         <p class="gu-events__text">{{ _('This cannot be undone. Its issues go along.') }}</p>
-        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Merge') }}</button>{{ saved_mark('district-merge') }}
+        <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Merge') }}</button>{{ saved_mark('district-merge') }}</div>
       </form>
     </section>
     {% endif %}

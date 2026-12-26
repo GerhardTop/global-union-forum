@@ -40,7 +40,7 @@
       </div>
     </div>
 
-    <form class="gu-issuefilter" role="search" action="{{ url_for('issues.index') }}" method="get" data-issue-filter>
+    <form class="gu-issuefilter{% if themes.enabled() or not areas.has_world_regions() %} gu-issuefilter--wrap{% endif %}" role="search" action="{{ url_for('issues.index') }}" method="get" data-issue-filter>
       {% if choices.stand != 'alle' %}<input type="hidden" name="stand" value="{{ choices.stand }}">{% endif %}
       <div class="gu-issuefilter__field gu-issuefilter__field--search">
         <label for="issueSearch">{{ _('Search') }}</label>
