@@ -19,8 +19,10 @@
 
     <div class="gu-forum__topbar">
       <header class="gu-forum__indexhead">
-        <p class="gu-eyebrow">{{ _('Issues') }}</p>
-        <h1 class="gu-forum__title">{{ _('Have your say') }}</h1>
+        {#- T10: the line above the title only when it says something else (a brand may call the page Issues). #}
+        {%- set index_title = _('Have your say') %}{% if _('Issues') != index_title %}
+        <p class="gu-eyebrow">{{ _('Issues') }}</p>{% endif %}
+        <h1 class="gu-forum__title">{{ index_title }}</h1>
       </header>
       <div class="gu-forum__topactions">
         {% if current_user.is_authenticated %}

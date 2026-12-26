@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 13:36+0100\n"
+"POT-Creation-Date: 2026-12-26 16:47+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -74,7 +74,7 @@ msgstr "Région"
 #. the country where you live).
 #: app/areas.py:101 app/participants.py:363
 #: app/templates/brands/gu/landenlijst.html:64
-#: app/templates/issues/_area_fields.html:40 app/templates/issues/index.html:96
+#: app/templates/issues/_area_fields.html:40 app/templates/issues/index.html:98
 #: app/templates/participants/_questions.html:43
 msgid "Country"
 msgstr "Pays"
@@ -88,7 +88,7 @@ msgstr "Local"
 #. name themselves (a province, an area, a nature reserve), not one of the five
 #. regions of the world.
 #: app/areas.py:106 app/templates/issues/_area_fields.html:63
-#: app/templates/issues/index.html:84 app/templates/moderator/regios.html:63
+#: app/templates/issues/index.html:86 app/templates/moderator/regios.html:63
 msgctxt "district"
 msgid "Region"
 msgstr "Région"
@@ -293,7 +293,7 @@ msgstr "Archivé"
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
-#: app/templates/forum/thread.html:54 app/templates/issues/index.html:145
+#: app/templates/forum/thread.html:54 app/templates/issues/index.html:147
 #: app/templates/moderator/beheer.html:29
 #: app/templates/moderator/dashboard.html:430
 #: app/templates/moderator/dashboard.html:461
@@ -1256,39 +1256,39 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:599
+#: app/tenants.py:643
 msgctxt "theme"
 msgid "Housing"
 msgstr "Logement"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:601
+#: app/tenants.py:645
 msgctxt "theme"
 msgid "Education"
 msgstr "Enseignement"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care.
-#: app/tenants.py:603
+#: app/tenants.py:647
 msgctxt "theme"
 msgid "Care"
 msgstr "Santé"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
-#: app/tenants.py:605
+#: app/tenants.py:649
 msgctxt "theme"
 msgid "Climate"
 msgstr "Climat"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:607
+#: app/tenants.py:651
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "Coopération internationale"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:609
+#: app/tenants.py:653
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Tout autre chose ..."
@@ -1447,7 +1447,7 @@ msgstr "Chiffres de contexte"
 #. legend of the choice of the area of an issue: World, Region, Country or
 #. Local (T1: one word).
 #: app/routes/admin.py:802 app/templates/issues/_area_fields.html:16
-#: app/templates/issues/index.html:65 app/templates/moderator/beheer.html:79
+#: app/templates/issues/index.html:67 app/templates/moderator/beheer.html:79
 msgid "Area"
 msgstr "Zone"
 
@@ -1611,7 +1611,8 @@ msgstr "Coût fixe supprimé."
 #. heading of the list of issues on the event page (the number follows).
 #: app/routes/admin.py:1074 app/templates/events/form.html:106
 #: app/templates/events/manage.html:298 app/templates/events/page.html:94
-#: app/templates/issues/index.html:22 app/templates/moderator/events.html:32
+#: app/templates/issues/index.html:23 app/templates/issues/index.html:24
+#: app/templates/moderator/events.html:32
 #: app/templates/moderator/regios.html:25
 msgid "Issues"
 msgstr "Dossiers"
@@ -2095,8 +2096,8 @@ msgstr "Comment ça marche ? (%(min)s min)"
 msgid "Explainer video"
 msgstr "Vidéo explicative"
 
-#: app/templates/_explainer.html:29 app/templates/base.html:53
-#: app/templates/base.html:94 app/templates/brands/gu/index.html:261
+#: app/templates/_explainer.html:29 app/templates/base.html:54
+#: app/templates/base.html:95 app/templates/brands/gu/index.html:261
 #: app/templates/brands/gu/index.html:317
 #: app/templates/issues/_facts_big.html:31 app/templates/login.html:22
 msgid "Close"
@@ -2120,11 +2121,13 @@ msgid "Join the thinking"
 msgstr "Réfléchissez avec nous"
 
 #: app/templates/_footer.html:13 app/templates/brands/gu/_footer.html:19
-#: app/templates/spelregels.html:2 app/templates/spelregels.html:9
+#: app/templates/brands/wp/_footer.html:6 app/templates/spelregels.html:2
+#: app/templates/spelregels.html:9
 msgid "Ground rules"
 msgstr "Règles du jeu"
 
 #: app/templates/_footer.html:14 app/templates/brands/gu/_footer.html:20
+#: app/templates/brands/wp/_footer.html:7
 msgid "Privacy"
 msgstr "Confidentialité"
 
@@ -2141,6 +2144,7 @@ msgstr "Contact"
 #. footer note, only shown in a language whose translation has not been
 #. reviewed by a native speaker yet.
 #: app/templates/_footer.html:29 app/templates/brands/gu/_footer.html:36
+#: app/templates/brands/wp/_footer.html:11
 msgid "This page was translated by machine."
 msgstr "Cette page a été traduite automatiquement."
 
@@ -2410,33 +2414,33 @@ msgstr "Des questions ou des idées ? Écrivez à %(mail)s."
 
 #. the first link on every page, visible on keyboard focus: jumps past the menu
 #. to the main content.
-#: app/templates/base.html:23
+#: app/templates/base.html:24
 msgid "Skip to the content"
 msgstr "Aller au contenu"
 
-#: app/templates/base.html:61
+#: app/templates/base.html:62
 msgid "Confirm your email address (check your inbox)."
 msgstr "Confirmez votre adresse e-mail (consultez votre boîte de réception)."
 
-#: app/templates/base.html:64
+#: app/templates/base.html:65
 msgid "Resend"
 msgstr "Renvoyer"
 
-#: app/templates/base.html:75
+#: app/templates/base.html:76
 msgid "You are suspended until"
 msgstr "Votre compte est suspendu jusqu'au"
 
-#: app/templates/base.html:76
+#: app/templates/base.html:77
 msgid "You can read, but not contribute or vote."
 msgstr "Vous pouvez lire, mais pas contribuer ni voter."
 
 #. message at the top after a promotion; followed by the name of the status
 #. (Voter, Moderator...) and a period. No exclamation mark (house style).
-#: app/templates/base.html:88
+#: app/templates/base.html:89
 msgid "Congratulations. Based on your quality contributions you now have the status"
 msgstr "Félicitations. Grâce à vos contributions de qualité, vous avez maintenant le statut"
 
-#: app/templates/base.html:89
+#: app/templates/base.html:90
 msgid ", with the right to vote"
 msgstr ", avec droit de vote"
 
@@ -2916,7 +2920,7 @@ msgstr "Compte"
 
 #. accessible name of the status buttons above the list of issues (All,
 #. Ongoing, Voting open, Finished).
-#: app/templates/issues/index.html:121 app/templates/profile.html:34
+#: app/templates/issues/index.html:123 app/templates/profile.html:34
 msgid "Status"
 msgstr "Statut"
 
@@ -5001,6 +5005,13 @@ msgstr "Global Union Forum est géré par la Stichting Global Union Forum (fonda
 msgid "What you write in an event becomes public in the Global Union forum after the event only if its organiser chooses so; the invitation says beforehand what the organiser chose."
 msgstr "Ce que vous écrivez dans un événement ne devient public sur le Global Union Forum après la fin que si l’organisation le choisit ; l’invitation indique à l’avance ce qui a été choisi."
 
+#. the line at the bottom of every page of Wikipolitics; "Wikipedia" stays as
+#. it is.
+#: app/templates/brands/wp/_footer.html:4
+#, python-format
+msgid "%(site)s will become a non-profit foundation. Not affiliated with Wikipedia."
+msgstr "%(site)s deviendra une fondation à but non lucratif. Sans lien avec Wikipédia."
+
 #. the last line of every email: a link to the home page of the site; %(site)s
 #. is its name.
 #: app/templates/email/_home_link.html:2
@@ -5045,7 +5056,7 @@ msgid "submitted by"
 msgstr "proposé par"
 
 #: app/templates/events/_issue_list.html:22
-#: app/templates/events/manage.html:305 app/templates/issues/index.html:150
+#: app/templates/events/manage.html:305 app/templates/issues/index.html:152
 #: app/templates/moderator/beheer.html:48
 #, python-format
 msgid "%(num)d proposal"
@@ -5053,7 +5064,7 @@ msgid_plural "%(num)d proposals"
 msgstr[0] "%(num)d proposition"
 msgstr[1] "%(num)d propositions"
 
-#: app/templates/events/_issue_list.html:23 app/templates/issues/index.html:151
+#: app/templates/events/_issue_list.html:23 app/templates/issues/index.html:153
 #, python-format
 msgid "%(num)d participant"
 msgid_plural "%(num)d participants"
@@ -5423,11 +5434,11 @@ msgstr "L'événement disparaît avec tous ses dossiers, propositions et votes."
 msgid "Planned"
 msgstr "Prévu"
 
-#: app/templates/events/index.html:38 app/templates/issues/index.html:123
+#: app/templates/events/index.html:38 app/templates/issues/index.html:125
 msgid "Ongoing"
 msgstr "En cours"
 
-#: app/templates/events/index.html:38 app/templates/issues/index.html:123
+#: app/templates/events/index.html:38 app/templates/issues/index.html:125
 msgid "Finished"
 msgstr "Terminés"
 
@@ -5437,7 +5448,7 @@ msgstr "Terminés"
 msgid "Your events"
 msgstr "Vos événements"
 
-#: app/templates/events/index.html:55 app/templates/issues/index.html:129
+#: app/templates/events/index.html:55 app/templates/issues/index.html:131
 #, python-format
 msgid "%(num)d issue"
 msgid_plural "%(num)d issues"
@@ -5806,7 +5817,7 @@ msgstr "Participez"
 msgid "To take part you need an account."
 msgstr "Pour participer, vous avez besoin d'un compte."
 
-#: app/templates/events/page.html:98 app/templates/issues/index.html:30
+#: app/templates/events/page.html:98 app/templates/issues/index.html:32
 #: app/templates/issues/new.html:2
 msgid "New issue"
 msgstr "Nouveau dossier"
@@ -6023,7 +6034,7 @@ msgstr "Nouveaux faits : %(n)s"
 #: app/templates/forum/_discsort.html:11 app/templates/forum/_discsort.html:18
 #: app/templates/issues/_facts_big.html:58
 #: app/templates/issues/_proposals_big.html:29
-#: app/templates/issues/index.html:107
+#: app/templates/issues/index.html:109
 #: app/templates/moderator/dashboard.html:95
 msgid "Sort"
 msgstr "Trier"
@@ -6069,12 +6080,12 @@ msgstr "Publier"
 
 #: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
-#: app/templates/issues/index.html:33
+#: app/templates/issues/index.html:35
 msgid "You are suspended and cannot contribute right now"
 msgstr "Votre compte est suspendu, vous ne pouvez pas contribuer pour le moment"
 
 #: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
-#: app/templates/forum/index.html:24 app/templates/issues/index.html:36
+#: app/templates/forum/index.html:24 app/templates/issues/index.html:38
 msgid "Accept the conduct rules to join in"
 msgstr "Acceptez les règles de conduite pour participer"
 
@@ -6314,7 +6325,7 @@ msgid "Voting open until %(date)s"
 msgstr "Vote ouvert jusqu'au %(date)s"
 
 #: app/templates/forum/_proposal_status.html:12
-#: app/templates/issues/index.html:123
+#: app/templates/issues/index.html:125
 msgid "Voting open"
 msgstr "Vote ouvert"
 
@@ -7073,8 +7084,8 @@ msgid "Which chart do you want?"
 msgstr "Quel graphique voulez-vous ?"
 
 #. visible label of the search field in /moderator (one word).
-#: app/templates/issues/_chart_ask.html:23 app/templates/issues/index.html:46
-#: app/templates/issues/index.html:116
+#: app/templates/issues/_chart_ask.html:23 app/templates/issues/index.html:48
+#: app/templates/issues/index.html:118
 #: app/templates/moderator/dashboard.html:90
 msgid "Search"
 msgstr "Rechercher"
@@ -7306,7 +7317,7 @@ msgstr "Ajouter aux faits et au contexte"
 #. a status filter in Have your say: the issues in the voting phase.
 #: app/templates/issues/_facts_big.html:47
 #: app/templates/issues/_proposals_big.html:22
-#: app/templates/issues/index.html:123 app/templates/issues/proposal.html:77
+#: app/templates/issues/index.html:125 app/templates/issues/proposal.html:77
 #: app/templates/moderator/dashboard.html:74
 msgid "All"
 msgstr "Tous"
@@ -7321,7 +7332,7 @@ msgstr "Qualité d'abord"
 
 #: app/templates/issues/_facts_big.html:61
 #: app/templates/issues/_proposals_big.html:33
-#: app/templates/issues/index.html:111
+#: app/templates/issues/index.html:113
 msgid "Newest"
 msgstr "Plus récents"
 
@@ -7731,7 +7742,7 @@ msgid "'Less'"
 msgstr "'Moins'"
 
 #. label of the theme of an issue (housing, education ...), T1: one word.
-#: app/templates/issues/_theme_field.html:11 app/templates/issues/index.html:54
+#: app/templates/issues/_theme_field.html:11 app/templates/issues/index.html:56
 #: app/templates/moderator/beheer.html:93
 msgid "Theme"
 msgstr "Thème"
@@ -7898,39 +7909,39 @@ msgstr "Soumettre la proposition de synthèse"
 
 #. the first choice of the theme filter in Have your say: every issue, whatever
 #. its theme.
-#: app/templates/issues/index.html:57
+#: app/templates/issues/index.html:59
 msgid "All themes"
 msgstr "Tous les thèmes"
 
 #. the first choice of the area filter in Have your say: every issue, whatever
 #. its area.
-#: app/templates/issues/index.html:68
+#: app/templates/issues/index.html:70
 msgid "All areas"
 msgstr "Toutes les zones"
 
 #. the empty choice of the filter of regions (that participants named) in Have
 #. your say.
-#: app/templates/issues/index.html:87
+#: app/templates/issues/index.html:89
 msgid "All regions"
 msgstr "Toutes les régions"
 
 #. the empty choice of the country filter in Have your say: every country.
-#: app/templates/issues/index.html:99
+#: app/templates/issues/index.html:101
 msgid "All countries"
 msgstr "Tous les pays"
 
 #. an order of the list of issues: the issues with the latest activity first.
-#: app/templates/issues/index.html:110
+#: app/templates/issues/index.html:112
 msgid "Most active"
 msgstr "Les plus actifs"
 
 #. an order of the list of issues: the issue whose current phase ends first
 #. comes first.
-#: app/templates/issues/index.html:113
+#: app/templates/issues/index.html:115
 msgid "Closing soon"
 msgstr "Fin proche"
 
-#: app/templates/issues/index.html:159 app/templates/issues/proposal.html:99
+#: app/templates/issues/index.html:161 app/templates/issues/proposal.html:99
 #: app/templates/issues/proposal.html:133
 #: app/templates/issues/proposal.html:335 app/templates/issues/show.html:125
 #: app/templates/issues/show.html:126 app/templates/issues/show.html:206
@@ -7939,16 +7950,16 @@ msgid "Show more"
 msgstr "Afficher plus"
 
 #. under the list of issues: how many are shown of how many match ("25 of 64").
-#: app/templates/issues/index.html:161
+#: app/templates/issues/index.html:163
 #, python-format
 msgid "%(shown)d of %(total)d"
 msgstr "%(shown)d sur %(total)d"
 
-#: app/templates/issues/index.html:165
+#: app/templates/issues/index.html:167
 msgid "No issues match this filter."
 msgstr "Aucun dossier ne correspond à ce filtre."
 
-#: app/templates/issues/index.html:167
+#: app/templates/issues/index.html:169
 msgid "No issues yet. Start the first one."
 msgstr "Pas encore de dossiers. Lancez le premier."
 

@@ -1,0 +1,13 @@
+{#- The footer of Wikipolitics (design 2): one quiet line, the ground rules, the privacy statement and the address. #}
+<footer class="wp-footer">
+  {# TRANSLATORS: the line at the bottom of every page of Wikipolitics; "Wikipedia" stays as it is. #}
+  <p>{{ _('%(site)s will become a non-profit foundation. Not affiliated with Wikipedia.', site=site_name) }}</p>
+  <p class="wp-footer__links">
+    <a href="{{ url_for('main.spelregels') }}">{{ _('Ground rules') }}</a>
+    <a href="{{ url_for('main.privacy') }}">{{ _('Privacy') }}</a>
+    <a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a>
+  </p>
+  {% if machine_translated %}
+  <p class="wp-footer__machine">{{ _('This page was translated by machine.') }}</p>
+  {% endif %}
+</footer>

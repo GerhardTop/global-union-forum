@@ -126,7 +126,11 @@ def test_the_palette_of_wikipolitics_has_enough_contrast(app, wikipolitics):
     tokens = tenants.palette_tokens(tenants.wikipolitics().settings['COLORS'])
     for name in ('--gu-action', '--gu-link', '--gu-link-hover', '--gu-accent-ink'):
         assert contrast(tokens[name], '#ffffff') >= 4.5, name
-    assert tokens['--gu-action'] == '#7a3b69'   # the recognisable test palette (plum, ochre, green)
+    assert tokens['--gu-action'] == '#1b45d6' and tokens['--gu-highlight'] == '#ffd21f'
+    # The yellow is never text: on white it has too little contrast, dark text on it enough.
+    assert contrast(tokens['--gu-highlight'], '#ffffff') < 3 <= 4.5 <= contrast('#14203a', tokens['--gu-highlight'])
+    for name in ('--gu-ink', '--gu-link'):
+        assert contrast(tokens[name], tokens['--gu-surface']) >= 4.5, name
 
 
 # ── narrow screens: the local view in the browser ─────────────────────────

@@ -423,3 +423,6 @@ msgstr "When this is off, a moderator can only hide those recommendations, not d
 msgctxt "area"
 msgid "Local"
 msgstr "City or municipality"
+
+msgid "Have your say"
+msgstr "Issues"

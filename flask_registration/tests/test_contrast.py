@@ -89,7 +89,7 @@ def _brand_palettes():
     from app import tenants
     from tests.conftest import _test2_brand
     yield 'gu', _tokens()
-    for brand in (_test2_brand(),):
+    for brand in (_test2_brand(), tenants.wikipolitics()):
         colours = dict(tenants.DEFAULT_COLORS, **brand.settings['COLORS'])
         tokens = _tokens()
         tokens.update(tenants.palette_tokens(colours))
@@ -102,6 +102,9 @@ BRAND_PAIRS = [
     ('--gu-link', '--gu-bg-invite', 4.5), ('--gu-accent-ink', WHITE, 4.5),
     ('--gu-accent-ink-strong', '--gu-bg-invite', 4.5), ('--gu-accent-ink-strong', '--gu-bg-tint-3', 4.5),
     ('--gu-action', WHITE, 3),
+    # Step 4: text, links and buttons on the light page of a brand (--gu-surface), and text on its highlight.
+    ('--gu-fg-1', '--gu-surface', 4.5), ('--gu-fg-2', '--gu-surface', 4.5), ('--gu-fg-3', '--gu-surface', 4.5),
+    ('--gu-link', '--gu-surface', 4.5), ('--gu-action', '--gu-surface', 3), ('--gu-fg-1', '--gu-highlight', 4.5),
 ]
 
 

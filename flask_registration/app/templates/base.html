@@ -13,7 +13,8 @@
     <link rel="manifest" href="{{ url_for('main.webmanifest') }}">
     <link rel="stylesheet" href="{{ static_v('css/colors_and_type.css') }}">
     <link rel="stylesheet" href="{{ static_v('css/kit.css') }}">
-    <link rel="stylesheet" href="{{ static_v('css/style.css') }}">{% set brand_theme = theme_css() %}{% if brand_theme %}
+    <link rel="stylesheet" href="{{ static_v('css/style.css') }}">{% set brand_css = brand_stylesheet() %}{% if brand_css %}
+    <link rel="stylesheet" href="{{ static_v(brand_css) }}">{% endif %}{% set brand_theme = theme_css() %}{% if brand_theme %}
     <style>{{ brand_theme }}</style>{% endif %}{% block extra_css %}{% endblock %}
 </head>
 {#- Sessions (app/sessions.py, static/js/drafts.js): whose drafts this page may show, and whether a visitor

@@ -1118,6 +1118,7 @@ def create_app():
     app.jinja_env.globals['brand_asset'] = tenants.asset
     app.jinja_env.globals['has_feature'] = tenants.has_feature
     app.jinja_env.globals['theme_css'] = tenants.theme_css
+    app.jinja_env.globals['brand_stylesheet'] = tenants.stylesheet
     app.jinja_env.globals['brand_style_element'] = lambda: tenants.setting('STYLE_ELEMENT')
     from app.routes.auth import google_enabled
     app.jinja_env.globals['google_enabled'] = google_enabled

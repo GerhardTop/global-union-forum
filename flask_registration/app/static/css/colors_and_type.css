@@ -110,6 +110,11 @@
   --gu-danger:       #ee1c25;   /* the red of the Americas, as its own token */
   --gu-quality:      #0F6B46;               /* kwaliteitsbijdrage (gevuld ruitje) */
   --gu-info:         var(--gu-globe);
+  /* Step 4: optional per brand (tenants.OPTIONAL_COLORS), here with what gu has:
+     a light background behind white panels, and a colour only for surfaces and
+     decoration (never text, never the only carrier of meaning). */
+  --gu-surface:      var(--gu-bg-soft);
+  --gu-highlight:    #ffd60a;          /* the yellow of Africa */
 
   /* ---------- TYPE -------------------------------------------------------- */
   --gu-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;

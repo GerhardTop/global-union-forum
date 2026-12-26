@@ -1,0 +1,85 @@
+/* ============================================================
+   Wikipolitics: the house style of design 2 (step 4, docs/design/wikipolitics/).
+   Loaded after kit.css only for this brand (tenants.stylesheet). Tokens
+   only: the colours come from the palette of the brand (tenants.theme_css:
+   --gu-action, --gu-ink, --gu-surface, --gu-highlight, --gu-globe-deep for
+   the red), never a fixed colour here (tests/test_brand_style.py).
+   The yellow (--gu-highlight) is only a surface or a decoration.
+   ============================================================ */
+
+:root {
+  --gu-radius-md: 12px;
+  --gu-radius-lg: 24px;
+  --wp-gutter: clamp(20px, 5vw, 64px);
+  --wp-wide: 1280px;
+  /* Tints of the three colours, for the squares behind icons. */
+  --wp-tint-highlight: color-mix(in srgb, var(--gu-highlight) 25%, var(--gu-paper));
+  --wp-tint-primary: var(--gu-surface);
+  --wp-tint-red: color-mix(in srgb, var(--gu-globe-deep) 13%, var(--gu-paper));
+  --wp-chip-border: color-mix(in srgb, var(--gu-action) 30%, var(--gu-paper));
+}
+
+body { color: var(--gu-fg-1); }
+
+/* ── Header: the logo left, the menu right, no line under it ────────────── */
+.gu-header {
+  border-bottom: 0;
+  min-height: 80px;
+  padding-block: 16px;
+  padding-inline: max(var(--wp-gutter), calc((100% - var(--wp-wide)) / 2));
+  gap: 12px 28px;
+}
+.gu-header__brand { display: flex; align-items: center; min-height: 48px; }
+.gu-header__brand img { block-size: 40px; inline-size: auto; }
+.gu-header__nav { font-size: 16px; font-weight: 500; gap: 4px 28px; }
+.gu-header__nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gu-fg-1); }
+.gu-header__nav a:hover { color: var(--gu-action); }
+.gu-header__nav a.is-active { border-bottom: 0; padding-bottom: 0; text-decoration: underline;
+  text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--gu-action); }
+.gu-lang-dd__trigger { color: var(--gu-fg-1); font-weight: 500; }
+.gu-lang-dd__trigger:hover { color: var(--gu-action); }
+/* "Log in" is a menu item, as in the design. */
+.gu-header__cta, .gu-header__cta:hover {
+  background: transparent; color: var(--gu-fg-1) !important; padding: 0 4px; min-height: 44px;
+  font-size: 16px; font-weight: 500; border-radius: var(--gu-radius-sm);
+}
+.gu-header__cta:hover { color: var(--gu-action) !important; }
+.gu-header__avatar:hover { background: var(--gu-action-hover); }
+
+/* Narrow: no burger; the menu items wrap under the logo, as in the design. */
+@media (max-width: 960px) {
+  .gu-header__burger { display: none; }
+  .gu-lang-dd { display: block; }
+  .gu-header__nav-lang { display: none; }
+  .gu-header__nav {
+    display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 28px;
+    order: 3; inline-size: 100%; margin-top: 4px; padding: 0; border-top: 0; font-size: 16px;
+  }
+  .gu-header__nav a, .gu-header__nav a:last-child { padding: 0; border-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .gu-header { padding: 16px 20px 8px; }
+  .gu-header__brand img { block-size: 36px; }
+}
+
+/* ── Buttons: round, as in the design ─────────────────────────────────── */
+.gu-btn { border-radius: var(--gu-radius-pill); font-weight: 600; }
+.gu-btn--ghost { border: 2px solid var(--gu-fg-1); background: var(--gu-paper); color: var(--gu-fg-1); }
+.gu-btn--ghost:hover { border-color: var(--gu-action); color: var(--gu-action); }
+
+/* ── Footer: one quiet line, centred ──────────────────────────────────── */
+.wp-footer {
+  margin-block-start: auto;
+  padding-block: 32px 40px;
+  padding-inline: var(--wp-gutter);
+  background: var(--gu-paper);
+  color: var(--gu-fg-1);
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+.wp-footer p { margin: 0; }
+.wp-footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-block-start: 12px; font-size: 14px; }
+.wp-footer__links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--gu-fg-2); }
+.wp-footer__links a:hover { color: var(--gu-action); }
+.wp-footer__machine { margin-block-start: 8px; font-size: 13px; color: var(--gu-fg-3); }

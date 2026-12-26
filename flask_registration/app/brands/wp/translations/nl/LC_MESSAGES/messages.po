@@ -423,3 +423,6 @@ msgstr "Staat dit uit, dan kan een moderator die aanbevelingen alleen verbergen,
 msgctxt "area"
 msgid "Local"
 msgstr "Stad of gemeente"
+
+msgid "Have your say"
+msgstr "Vraagstukken"

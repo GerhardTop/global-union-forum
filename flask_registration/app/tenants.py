@@ -633,9 +633,11 @@ def _wp_settings():
         'STATUS': STATUS_PREPARATION,
         'ENABLED_LANGUAGES': ('nl', 'en'),
         'EVENTS': True,
-        # A recognisable palette for the tests; the real one follows in step 4.
-        'COLORS': MappingProxyType({'primary': '#7a3b69', 'accent': '#b8641f', 'accent2': '#3d7f5a'}),
-        'STYLE_ELEMENT': MappingProxyType({'shape': 'dots', 'colors': ('#7a3b69', '#b8641f', '#3d7f5a')}),
+        # Step 4, design 2: blue, red and yellow, with dark blue text on a light blue page. The
+        # yellow (1.45 to 1 on white) is only a surface or decoration, never text (highlight).
+        'COLORS': MappingProxyType({'primary': '#1b45d6', 'accent': '#1b45d6', 'accent2': '#e5322d',
+                                    'ink': '#14203a', 'surface': '#e4eafc', 'highlight': '#ffd21f'}),
+        'STYLE_ELEMENT': MappingProxyType({'shape': 'dots', 'colors': ('#1b45d6', '#e5322d', '#ffd21f')}),
         'PLACE': 'Amsterdam',
         # TRANSLATORS: a theme of an issue (Wikipolitics): housing.
         'THEMES': (('wonen', lazy_pgettext('theme', 'Housing')),
@@ -793,10 +795,20 @@ def contrast(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
+# Step 4: optional colours a brand may add to its three (docs/toegankelijkheid.md):
+# the text colour (--gu-ink), a light page background for blocks of white
+# panels (--gu-surface) and a colour only for surfaces and decoration, never
+# text or the only carrier of meaning (--gu-highlight). Without them a brand
+# keeps the values of colors_and_type.css (gu).
+OPTIONAL_COLORS = ('ink', 'surface', 'highlight')
+
+
 def palette():
-    """The three colours of the current brand."""
+    """The colours of the current brand: the three, and the optional ones it sets."""
     colours = setting('COLORS') or {}
-    return {key: colours.get(key, DEFAULT_COLORS[key]) for key in DEFAULT_COLORS}
+    found = {key: colours.get(key, DEFAULT_COLORS[key]) for key in DEFAULT_COLORS}
+    found.update({key: colours[key] for key in OPTIONAL_COLORS if colours.get(key)})
+    return found
 
 
 def _rgba(colour, alpha):
@@ -841,6 +853,9 @@ def palette_tokens(colours):
         '--gu-depth-2': accent2,
         '--gu-depth-3': accent,
         '--gu-depth-4': mix(primary, '#000000', 0.4),
+        **({'--gu-ink': colours['ink']} if colours.get('ink') else {}),
+        **({'--gu-surface': colours['surface']} if colours.get('surface') else {}),
+        **({'--gu-highlight': colours['highlight']} if colours.get('highlight') else {}),
     }
 
 
@@ -858,6 +873,17 @@ def theme_css():
     return ':root{' + ''.join(f'{k}:{v};' for k, v in palette_tokens(colours).items()) + '}'
 
 
+BRAND_STYLESHEET = 'brand.css'
+
+
+def stylesheet():
+    """The path under static/ of the stylesheet of the current brand
+    (static/brands/<slug>/brand.css: its header, footer, buttons and corners,
+    in tokens only), or '' for a brand without one (gu)."""
+    own = f'{BRAND_TEMPLATES}/{current().slug}/{BRAND_STYLESHEET}'
+    return own if os.path.exists(os.path.join(current_app.static_folder, own)) else ''
+
+
 def palette_problems(colours):
     """What in three colours does not meet WCAG AA: white text on a button
     and a link on white (4.5 to 1), the accents as a graphic on white (3 to 1)."""
@@ -867,6 +893,16 @@ def palette_problems(colours):
               ('link on the invite background', tokens['--gu-link'], tokens['--gu-bg-invite'], 4.5),
               ('accent', colours['accent'], WHITE, 3.0) if colours['accent'] != DEFAULT_COLORS['accent'] else None,
               ('second accent', colours['accent2'], WHITE, 3.0)]
+    ink, surface, highlight = (colours.get(key) for key in OPTIONAL_COLORS)
+    text = ink or '#1a1a1a'
+    if ink:
+        checks.append(('text', ink, WHITE, 4.5))
+    if surface:
+        checks += [('text on the surface', text, surface, 4.5), ('link on the surface', tokens['--gu-link'], surface, 4.5),
+                   ('button on the surface', colours['primary'], surface, 3.0)]
+    if highlight:
+        # Never text on white; text and icons on it must be readable.
+        checks.append(('text on the highlight', text, highlight, 4.5))
     return [f'{name}: {contrast(fg, bg):.2f} to 1 (needs {need})'
             for item in checks if item for name, fg, bg, need in [item] if contrast(fg, bg) < need]
 
@@ -879,6 +915,7 @@ def check_palettes(app):
         if not colours:
             continue
         full = {key: colours.get(key, DEFAULT_COLORS[key]) for key in DEFAULT_COLORS}
+        full.update({key: colours[key] for key in OPTIONAL_COLORS if colours.get(key)})
         problems = palette_problems(full)
         if problems:
             raise BadPalette(f'Brand {tenant.slug}: colours under WCAG AA ({"; ".join(problems)})')
