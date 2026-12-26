@@ -15,7 +15,7 @@
 -#}
 {% set here_args = dict(request.view_args or {}) %}
 <div class="gu-cockpit__big">
-  {% if big.total > big.filter_min %}
+  {% if big.total > big.filter_min and issue.has_voting %}
   {% set rest_label = _('Collecting support') if issue.phase == 'feiten' and not issue.is_closed else _('Not on the voting list') %}
   <div class="gu-bigp__bar">
     <nav class="gu-bigp__seg" aria-label="{{ _('Filter proposals') }}">

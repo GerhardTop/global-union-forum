@@ -8,7 +8,8 @@
 #}
 {% from 'events/_tz.html' import tz_icon, tz_after with context %}
 {% set st = ip_status(proposal, count, vote_tallies | default(none)) %}
-{% if st[0] in ('aangenomen', 'verworpen') %}
+{% if st[0] == 'zonder' %}{#- step 3b (E): an issue without voting has no status #}
+{% elif st[0] in ('aangenomen', 'verworpen') %}
 <span class="gu-ip-status gu-ip-status--{{ st[0] }}">
   {%- if st[1].pct_for is none -%}{{ _('Rejected, no valid votes') }}
   {%- elif st[0] == 'aangenomen' -%}{{ _('Adopted with %(pct)s%% in favour', pct=st[1].pct_for | decimalformat('0.#')) }}

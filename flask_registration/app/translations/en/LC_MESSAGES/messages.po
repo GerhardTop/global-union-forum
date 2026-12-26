@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-26 13:25+0100\n"
+"POT-Creation-Date: 2026-12-26 13:36+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Please log in to access this page."
 
-#: app/__init__.py:1002
+#: app/__init__.py:1008
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Too many attempts. Please try again in a minute."
 
@@ -130,43 +130,43 @@ msgstr "Your daily summary"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:611
+#: app/events.py:616
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "This issue belongs to an event. Open the link of the event to take part."
 
 #. TRANSLATORS: small state on the event page after "Organiser: <name>": the
 #. issues become public after the event.
-#: app/events.py:771
+#: app/events.py:776
 msgid "Public after the event"
 msgstr "Public after the event"
 
 #. TRANSLATORS: small state on the event page, and a choice in the event form:
 #. the issues stay only for the participants.
-#: app/events.py:774 app/templates/events/form.html:194
+#: app/events.py:779 app/templates/events/form.html:194
 msgid "Only for participants"
 msgstr "Only for participants"
 
 #. TRANSLATORS: small state on the event page: the organiser decides after the
 #. event whether the issues become public.
-#: app/events.py:776
+#: app/events.py:781
 msgid "Possibly public after the event"
 msgstr "Possibly public after the event"
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:815
+#: app/events.py:820
 msgid "online"
 msgstr "online"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
 #. online", without a comma before "and" ("Forum, Groningen and online"; a
 #. comma inside the location stays).
-#: app/events.py:818
+#: app/events.py:823
 #, python-format
 msgid "%(place)s and online"
 msgstr "%(place)s and online"
 
-#: app/events.py:827 app/templates/events/form.html:74
+#: app/events.py:832 app/templates/events/form.html:74
 #: app/templates/issues/_kind.html:27 app/templates/issues/new.html:64
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/dashboard.html:462
@@ -174,14 +174,14 @@ msgid "Online"
 msgstr "Online"
 
 #. TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
-#: app/events.py:876
+#: app/events.py:881
 #, python-format
 msgid "%(day)s, %(start)s to %(end)s"
 msgstr "%(day)s, %(start)s to %(end)s"
 
 #. TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan
 #. 2027".
-#: app/events.py:885
+#: app/events.py:890
 #, python-format
 msgid "%(first)s to %(last)s"
 msgstr "%(first)s to %(last)s"
@@ -189,14 +189,14 @@ msgstr "%(first)s to %(last)s"
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its
 #. own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
-#: app/events.py:1123 app/templates/events/page.html:38
+#: app/events.py:1128 app/templates/events/page.html:38
 #, python-format
 msgid "time in %(city)s"
 msgstr "time in %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1176
+#: app/events.py:1181
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Invitation: %(name)s"
@@ -204,7 +204,7 @@ msgstr "Invitation: %(name)s"
 #. TRANSLATORS: line in the invitation text when the organiser chose "Make
 #. public" for after the event. %(short)s is the short name of the platform; it
 #. may be followed by "forum" or "Forum".
-#: app/events.py:1187
+#: app/events.py:1192
 #, python-format
 msgid "After the event the issues become public in the %(short)s forum."
 msgstr "After the event the issues become public in the %(short)s forum."
@@ -212,32 +212,32 @@ msgstr "After the event the issues become public in the %(short)s forum."
 #. TRANSLATORS: line in the invitation text when the organiser decides after
 #. the event. %(short)s is the short name of the platform; it may be followed
 #. by "forum" or "Forum".
-#: app/events.py:1190
+#: app/events.py:1195
 #, python-format
 msgid "After the event the organiser can make the issues public in the %(short)s forum."
 msgstr "After the event the organiser can make the issues public in the %(short)s forum."
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1193
+#: app/events.py:1198
 msgid "Join via this link:"
 msgstr "Join via this link:"
 
 #. TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3:
 #. no reference to a page).
-#: app/events.py:1195
+#: app/events.py:1200
 #, python-format
 msgid "Event code: %(code)s"
 msgstr "Event code: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1197
+#: app/events.py:1202
 msgid "No account yet? You create one via the link."
 msgstr "No account yet? You create one via the link."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1200 app/templates/events/page.html:46
+#: app/events.py:1205 app/templates/events/page.html:46
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Organiser: %(name)s"
@@ -245,20 +245,20 @@ msgstr "Organiser: %(name)s"
 #. TRANSLATORS: small, after the maker under the title of an issue before it
 #. opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon
 #. follows it).
-#: app/events.py:1359
+#: app/events.py:1366
 #, python-format
 msgid "Open from %(day)s at %(time)s"
 msgstr "Open from %(day)s at %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. after its last day.
-#: app/events.py:1389
+#: app/events.py:1396
 msgid "The event has ended"
 msgstr "The event has ended"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open; %(time)s the time it closes (a globe icon follows it).
-#: app/events.py:1396
+#: app/events.py:1403
 #, python-format
 msgid "Open until %(time)s"
 msgstr "Open until %(time)s"
@@ -266,7 +266,7 @@ msgstr "Open until %(time)s"
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open until another day; %(day)s a weekday (or a date), %(time)s
 #. a time (a globe icon follows it).
-#: app/events.py:1398
+#: app/events.py:1405
 #, python-format
 msgid "Open until %(day)s at %(time)s"
 msgstr "Open until %(day)s at %(time)s"
@@ -275,21 +275,21 @@ msgstr "Open until %(day)s at %(time)s"
 #. between two days; %(day)s a weekday such as "Saturday" (or a date such as
 #. "12 December" when it is more than six days away), %(time)s a time (a globe
 #. icon follows it).
-#: app/events.py:1402
+#: app/events.py:1409
 #, python-format
 msgid "Open again on %(day)s at %(time)s"
 msgstr "Open again on %(day)s at %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an archived issue or
 #. event.
-#: app/events.py:1415 app/templates/events/page.html:44
+#: app/events.py:1422 app/templates/events/page.html:44
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/events.html:33
 msgid "Archived"
 msgstr "Archived"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1418 app/templates/events/_issue_list.html:16
+#: app/events.py:1425 app/templates/events/_issue_list.html:16
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
@@ -302,31 +302,31 @@ msgstr "Closed"
 
 #. TRANSLATORS: on the event page before the first day; participants can only
 #. read until then.
-#: app/events.py:1441
+#: app/events.py:1448
 msgid "You can take part from the start of the event."
 msgstr "You can take part from the start of the event."
 
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1444
+#: app/events.py:1451
 msgid "This event is over."
 msgstr "This event is over."
 
 #. TRANSLATORS: on the event page during a day of the event.
-#: app/events.py:1447
+#: app/events.py:1454
 msgid "The event is running."
 msgstr "The event is running."
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time. A globe icon for the time
 #. zone and a full stop follow.
-#: app/events.py:1451
+#: app/events.py:1458
 #, python-format
 msgid "The event continues on %(day)s at %(time)s"
 msgstr "The event continues on %(day)s at %(time)s"
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1454
+#: app/events.py:1461
 msgid "Until then you can continue online."
 msgstr "Until then you can continue online."
 
@@ -693,6 +693,7 @@ msgstr "Summary proposal"
 #: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63
 #: app/templates/forum/_proposal_steps.html:13
 #: app/templates/forum/thread.html:122 app/templates/issues/_steps.html:17
+#: app/templates/issues/new.html:113
 msgid "Follow-up"
 msgstr "Follow-up"
 
@@ -1257,39 +1258,39 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:597
+#: app/tenants.py:599
 msgctxt "theme"
 msgid "Housing"
 msgstr "Housing"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:599
+#: app/tenants.py:601
 msgctxt "theme"
 msgid "Education"
 msgstr "Education"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care.
-#: app/tenants.py:601
+#: app/tenants.py:603
 msgctxt "theme"
 msgid "Care"
 msgstr "Care"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
-#: app/tenants.py:603
+#: app/tenants.py:605
 msgctxt "theme"
 msgid "Climate"
 msgstr "Climate"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:605
+#: app/tenants.py:607
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "International cooperation"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:607
+#: app/tenants.py:609
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Something else entirely ..."
@@ -1813,43 +1814,43 @@ msgstr "Thank you. A moderator will look at your objection; the fact stays visib
 msgid "This event has ended. You can no longer add new issues."
 msgstr "This event has ended. You can no longer add new issues."
 
-#: app/routes/issues.py:745
+#: app/routes/issues.py:747
 msgid "You already support this proposal."
 msgstr "You already support this proposal."
 
-#: app/routes/issues.py:808
+#: app/routes/issues.py:810
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Choose at least one fact that is not linked yet."
 
-#: app/routes/issues.py:965 app/routes/issues.py:985
+#: app/routes/issues.py:967 app/routes/issues.py:987
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "The text can be at most %(n)s characters."
 
-#: app/routes/issues.py:1017
+#: app/routes/issues.py:1019
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Tick the box to confirm that you want to reopen the issue."
 
 #. TRANSLATORS: error under the field "Which chart do you want?" (Other chart,
 #. Ask for a chart).
-#: app/routes/issues.py:1105
+#: app/routes/issues.py:1107
 #, python-format
 msgid "Write which chart you want, in at most %(num)d characters."
 msgstr "Write which chart you want, in at most %(num)d characters."
 
-#: app/routes/issues.py:1185
+#: app/routes/issues.py:1187
 msgid "Type the exact title to confirm."
 msgstr "Type the exact title to confirm."
 
-#: app/routes/issues.py:1198
+#: app/routes/issues.py:1200
 msgid "The issue has been deleted."
 msgstr "The issue has been deleted."
 
-#: app/routes/issues.py:1227
+#: app/routes/issues.py:1229
 msgid "Type the exact text to confirm."
 msgstr "Type the exact text to confirm."
 
-#: app/routes/issues.py:1234
+#: app/routes/issues.py:1236
 msgid "The proposal has been deleted."
 msgstr "The proposal has been deleted."
 
@@ -6310,7 +6311,7 @@ msgstr "Contribution moved because of the conduct rules"
 
 #: app/templates/forum/_proposal_status.html:11
 #: app/templates/forum/_proposal_vote.html:41
-#: app/templates/issues/_ip_status.html:18
+#: app/templates/issues/_ip_status.html:19
 #: app/templates/issues/_ip_vote.html:57
 #, python-format
 msgid "Voting open until %(date)s"
@@ -7380,32 +7381,32 @@ msgstr "You can now make a summary proposal based on all proposals and the discu
 msgid "Make the summary proposal"
 msgstr "Make the summary proposal"
 
-#: app/templates/issues/_ip_status.html:13
+#: app/templates/issues/_ip_status.html:14
 msgid "Rejected, no valid votes"
 msgstr "Rejected, no valid votes"
 
-#: app/templates/issues/_ip_status.html:14
+#: app/templates/issues/_ip_status.html:15
 #, python-format
 msgid "Adopted with %(pct)s%% in favour"
 msgstr "Adopted with %(pct)s%% in favour"
 
-#: app/templates/issues/_ip_status.html:15
+#: app/templates/issues/_ip_status.html:16
 #, python-format
 msgid "Rejected with %(pct)s%% in favour"
 msgstr "Rejected with %(pct)s%% in favour"
 
-#: app/templates/issues/_ip_status.html:20
+#: app/templates/issues/_ip_status.html:21
 #: app/templates/issues/_proposals_big.html:22
 #: app/templates/moderator/beheer.html:134
 msgid "On the voting list"
 msgstr "On the voting list"
 
-#: app/templates/issues/_ip_status.html:22
+#: app/templates/issues/_ip_status.html:23
 #, python-format
 msgid "Not on the voting list (%(count)s of %(needed)s)"
 msgstr "Not on the voting list (%(count)s of %(needed)s)"
 
-#: app/templates/issues/_ip_status.html:24
+#: app/templates/issues/_ip_status.html:25
 #, python-format
 msgid "Collecting support (%(count)s of %(needed)s)"
 msgstr "Collecting support (%(count)s of %(needed)s)"
@@ -8037,6 +8038,10 @@ msgstr "This moment has to come after the previous one."
 #: app/templates/issues/new.html:123
 msgid "Voting has to close in the future."
 msgstr "Voting has to close in the future."
+
+#: app/templates/issues/new.html:123
+msgid "This moment has to be in the future."
+msgstr "This moment has to be in the future."
 
 #: app/templates/issues/new.html:124
 msgid "Enter a valid date and time."

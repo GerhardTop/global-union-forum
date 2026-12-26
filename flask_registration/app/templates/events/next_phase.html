@@ -32,7 +32,7 @@
           <p>{{ _('The proposals go to the vote. The voting rules are fixed.') }}{% if event.everyone_votes %} {{ _('Everyone may vote.') }}{% endif %} {{ _('You cannot undo this.') }}</p>
         </div>
         {% else %}
-        {% if upcoming == 'bijstellen' %}
+        {% if upcoming == 'bijstellen' or (current == 'feiten' and upcoming == 'vervolg') %}
         {# TRANSLATORS: the confirmation before all issues of an event go to the phase "Adjust the proposals". #}
         {% set change = _('Participants can then no longer add new proposals or facts.') %}
         {% elif current == 'stemmen' %}

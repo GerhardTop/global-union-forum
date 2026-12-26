@@ -313,7 +313,7 @@
       </section>
 
       {# ── Right: the voting rules (collapsed), then the issue's proposals ── #}
-      {% include 'issues/_rules_card.html' %}
+      {% if issue.has_voting %}{% include 'issues/_rules_card.html' %}{% endif %}
 
       <section class="gu-cockpit__panel gu-cockpit__proposals gu-pv__proposalscol{% if big.expanded == 'proposals' %} is-expanded{% endif %}" id="panel-proposals" data-panel="proposals" role="tabpanel" aria-labelledby="proposalsTitle">
         <div class="gu-cockpit__panelhead">

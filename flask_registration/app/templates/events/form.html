@@ -113,7 +113,7 @@
         </label>
       </div>
 
-      <div class="gu-newissue__section">
+      {% set ev_phases = event.phases if event else phase_rules.of_brand() %}{% if 'stemmen' in ev_phases %}<div class="gu-newissue__section">
         {# TRANSLATORS: section head in the event form. #}
         <p class="gu-newissue__sectionhead">{{ _('Right to vote') }}</p>
         <label class="gu-join__check gu-eventform__check">
@@ -160,14 +160,14 @@
           <input type="checkbox" name="show_interim" value="1"{% if fresh or fd.get('show_interim') == '1' %} checked{% endif %}{{ rl }}>
           <span>{{ _('Show the interim result during voting') }}</span>
         </label>
-        <label class="gu-join__check">
+        {% if 'samenvatten' in phase_rules.of_brand() or (event and event.final_vote) %}<label class="gu-join__check">
           <input type="checkbox" name="final_vote" value="1"{% if fd.get('final_vote') == '1' %} checked{% endif %}{{ rl }}>
           <span>{{ _('End with a summary proposal') }}</span>
-        </label>
+        </label>{% endif %}
         {% if locked %}
         <p class="gu-eventform__locked" id="rulesLocked">{{ _('Fixed since voting began.') }}</p>
         {% endif %}
-      </div>
+      </div>{% endif %}
 
       {#- Step 1r (K27, docs/design/familietest-2.html F1): what happens to the issues after the event, chosen
           beforehand. Every choice until the first day begins; after it only "Only for participants" (the server

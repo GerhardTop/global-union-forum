@@ -1036,6 +1036,8 @@ class Issue(db.Model):
     # Step 3b (C, app/districts.py): the district (a free region of the brand) of an issue
     # with the area kind 'district'.
     area_district_id       = db.Column(db.Integer, db.ForeignKey('districts.id'), nullable=True, index=True)
+    # Step 3b (E, app/phases.py): the phases of the brand when the issue was made; empty: all five.
+    phase_set              = db.Column(db.String(60), nullable=True)
 
     @property
     def is_archived(self):
@@ -1069,14 +1071,27 @@ class Issue(db.Model):
     @property
     def phases(self):
         """De fasen van dit vraagstuk: vier, of vijf met het samenvattende
-        voorstel als eigen fase (polijstronde P6)."""
-        return ISSUE_PHASES if self.final_vote else PROPOSAL_PHASES
+        voorstel als eigen fase (polijstronde P6). Step 3b (E): the phases of
+        its brand when it was made (phase_set; empty: all five)."""
+        from app import phases
+        return phases.for_object(self.phase_set, self.final_vote)
+
+    @property
+    def has_voting(self):
+        """Step 3b (E): whether this issue has the voting phase (support, voting list, result)."""
+        return 'stemmen' in self.phases
+
+    @property
+    def has_adjusting(self):
+        """Step 3b (E): whether this issue has the phase in which proposals are adjusted."""
+        return 'bijstellen' in self.phases
 
     @property
     def voting_over(self):
         """The voting phase is behind this issue (summarising or follow-up)."""
         phases = self.phases
-        return self.phase in phases and phases.index(self.phase) > phases.index('stemmen')
+        return ('stemmen' in phases and self.phase in phases
+                and phases.index(self.phase) > phases.index('stemmen'))
 
     @property
     def phase_index(self):
@@ -1143,6 +1158,8 @@ class Event(db.Model):
     show_interim             = db.Column(db.Boolean, nullable=False, default=True, server_default=db.true())
     final_vote               = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
     phase                    = db.Column(db.String(20), nullable=True, default='feiten')
+    # Step 3b (E, app/phases.py): the phases of the brand when the event was made; empty: all five.
+    phase_set                = db.Column(db.String(60), nullable=True)
 
     created_by = db.relationship('User', foreign_keys=[created_by_id])
     days       = db.relationship('EventDay', lazy=True, order_by='EventDay.starts_at',
@@ -1152,8 +1169,14 @@ class Event(db.Model):
 
     @property
     def phases(self):
-        """Step 1j (K19): the phases of the event, those of an issue with its final_vote."""
-        return ISSUE_PHASES if self.final_vote else PROPOSAL_PHASES
+        """Step 1j (K19): the phases of the event, those of an issue with its final_vote.
+        Step 3b (E): of its brand when it was made (phase_set; empty: all five)."""
+        from app import phases
+        return phases.for_object(self.phase_set, self.final_vote)
+
+    @property
+    def has_voting(self):
+        return 'stemmen' in self.phases
 
     @property
     def phase_index(self):

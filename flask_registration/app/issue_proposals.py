@@ -138,6 +138,8 @@ def my_supports(proposal_ids, user):
 
 def on_list(proposal, count):
     """Op de stemlijst: genoeg steun. Het samenvattende voorstel staat er altijd op."""
+    if not proposal.issue.has_voting:
+        return False   # step 3b (E): without voting there is no voting list
     return bool(proposal.is_final) or count >= proposal.issue.support_threshold
 
 
@@ -146,7 +148,10 @@ def status(proposal, count, tallies=None):
     Gewoon voorstel: 'steun' (aantal, drempel) in de feitenfase, daarna
     'niet_op_lijst' (aantal, drempel) of 'stemlijst'; na het stemmen de
     uitslag 'aangenomen' of 'verworpen' (met de uitslag). Samenvattend voorstel:
-    'ultiem_stemmen' (einddatum) tijdens de stemming, daarna de uitslag."""
+    'ultiem_stemmen' (einddatum) tijdens de stemming, daarna de uitslag.
+    Step 3b (E): 'zonder' for an issue without voting (no status at all)."""
+    if not proposal.issue.has_voting:
+        return 'zonder', None
     if on_list(proposal, count):
         if voting_over(proposal):
             # tallies: the counts of every proposal on the page, from one query.
@@ -162,7 +167,7 @@ def status(proposal, count, tallies=None):
 
 def can_support(proposal, user, count, supported=False):
     return (not proposal.is_final and _is_contributor(user) and proposal.created_by_id != user.id and not supported
-            and _open(proposal.issue) and not on_list(proposal, count))
+            and proposal.issue.has_voting and _open(proposal.issue) and not on_list(proposal, count))
 
 
 def support(proposal, user):
@@ -376,6 +381,8 @@ def voting_open(proposal, count=None, now=None):
 def voting_over(proposal, now=None):
     """Is de stemming voorbij (dan staat de uitslag vast)?"""
     issue = proposal.issue
+    if not issue.has_voting:
+        return False   # step 3b (E)
     if proposal.is_final:
         return (issue.is_closed or issue.phase == 'vervolg'
                 or (now or datetime.utcnow()) >= final_voting_end(proposal))

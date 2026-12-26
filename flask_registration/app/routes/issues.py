@@ -222,7 +222,7 @@ def new():
     return render_template('issues/new.html', errors=errors, form_data=data, form_event=form_event,
                            can_create_event=events.enabled() and events.can_create(current_user),
                            event_choices=event_choices, preselected=preselected,
-                           schedule=issues.default_schedule(), schedule_fields=issues.SCHEDULE_FIELDS,
+                           schedule=issues.default_schedule(), schedule_fields=issues.schedule_fields(),
                            new_facts_max=issues.NEW_FACTS_MAX, event_days_max=issues.EVENT_DAYS_MAX,
                            area_countries=participants.country_choices(i18n.current()))
 
@@ -602,7 +602,9 @@ def proposal(issue_id, proposal_id):
     _preload_translations(issue, proposal)  # after the last commit (a commit empties the cache)
     from app import background_figures
     chart_views = background_figures.chart_cards(issue_facts, i18n.current())
-    return render_template('issues/proposal.html', issue=issue, proposal=proposal, count=count,
+    # Step 3b (E): without voting no number of supporters.
+    return render_template('issues/proposal.html', issue=issue, proposal=proposal,
+                           count=count if issue.has_voting else None,
                            chart_views=chart_views,
                            auto_translate=_auto_translate(),
                            supported=supported, can_support=ip.can_support(proposal, current_user, count, supported),
@@ -1263,6 +1265,8 @@ def _enlarged_proposals(issue, versions):
     # (voting list first), so enlarging does not reshuffle; the options and
     # their results are the same as /voorstellen had.
     order = order if order in ip.ORDERS else ENLARGED_DEFAULT_ORDER
+    if not issue.has_voting:
+        which, order = 'alle', 'nieuwste'   # step 3b (E): no voting list and no support
     everything = ip.listing(issue)
     on_list = sum(1 for p, c in everything if ip.on_list(p, c))
     rows = ip.listing(issue, which, order)

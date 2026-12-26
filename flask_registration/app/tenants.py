@@ -521,7 +521,7 @@ SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO
             'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
             'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
             'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS',
-            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS')
+            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'PHASES')
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
@@ -542,6 +542,8 @@ BRAND_DEFAULTS = MappingProxyType({
     # Step 3b (C, app/areas.py): the kinds of area, in this order (what gu has had since step 1t).
     'AREA_SCOPES': ('world', 'region', 'country', 'local'),
     'PLACE_SUGGESTIONS': False,         # step 3b (C): suggest places used before for a local issue
+    # Step 3b (E): the phases of the brand, from the blocks in app/phases.py, in their order.
+    'PHASES': ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg'),
 })
 
 

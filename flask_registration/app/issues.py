@@ -177,6 +177,17 @@ NAME_MAX = 200
 # (veld, standaardtijd) per moment van de online planning.
 SCHEDULE_FIELDS = (('starts_at', '00:00'), ('adjust_starts_at', '00:00'), ('vote_starts_at', '00:00'),
                    ('vote_ends_at', '23:59'))
+# Step 3b (E): the moment that starts a phase; vote_ends_at ends the last timed phase.
+_FIELD_PHASE = {'adjust_starts_at': 'bijstellen', 'vote_starts_at': 'stemmen'}
+
+
+def schedule_fields(phase_list=None):
+    """The moments of the form for the phases of the brand (step 3b, E): the
+    start of each timed phase it has, and the end (of voting, or without
+    voting the start of the follow-up)."""
+    from app import phases as _phases
+    own = _phases.of_brand() if phase_list is None else phase_list
+    return tuple((name, t) for name, t in SCHEDULE_FIELDS if name not in _FIELD_PHASE or _FIELD_PHASE[name] in own)
 
 
 def to_utc(local, tz=None):
@@ -307,20 +318,26 @@ def parse_form(form, user=None):
     elif kind == 'online':
         values['event_location'] = None
         moments = []
-        for name, default_time in SCHEDULE_FIELDS:
+        shown = schedule_fields()
+        for name, default_time in shown:
             local = _moment(form.get(f'{name}_date'), form.get(f'{name}_time'), default_time)
             if local is None:
                 errors[name] = 'invalid'
             moments.append(local)
         if 'starts_at' not in errors:
             # Elke fase begint na de vorige; het stemmen sluit na zijn begin.
-            for (name, _t), prev, cur in zip(SCHEDULE_FIELDS[1:], moments, moments[1:]):
+            for (name, _t), prev, cur in zip(shown[1:], moments, moments[1:]):
                 if prev is not None and cur is not None and cur <= prev:
                     errors[name] = 'order'
         if not errors.keys() & {n for n, _t in SCHEDULE_FIELDS}:
-            utc = [to_utc(m) for m in moments]
-            if utc[-1] <= datetime.utcnow():
+            found = dict(zip((n for n, _t in shown), (to_utc(m) for m in moments)))
+            if found['vote_ends_at'] <= datetime.utcnow():
                 errors['vote_ends_at'] = 'past'
+            # Step 3b (E): a phase the brand does not have takes no time: it
+            # starts where the next one starts.
+            found.setdefault('vote_starts_at', found['vote_ends_at'])
+            found.setdefault('adjust_starts_at', found['vote_starts_at'])
+            utc = [found[name] for name, _t in SCHEDULE_FIELDS]
             for (name, _t), moment in zip(SCHEDULE_FIELDS, utc):
                 values[name] = moment
             days = {'days_facts': _days_between(utc[0], utc[1]), 'days_adjust': _days_between(utc[1], utc[2]),
@@ -333,7 +350,9 @@ def parse_form(form, user=None):
     if values['proposal_threshold_pct'] is None:
         errors['proposal_threshold_pct'] = 'invalid'
     values['show_interim'] = form.get('show_interim') == '1'
-    values['final_vote'] = form.get('final_vote') == '1'
+    # Step 3b (E): the summary proposal only for a brand that has that phase.
+    from app import phases as _phases
+    values['final_vote'] = form.get('final_vote') == '1' and _phases.brand_has('samenvatten')
     # Step 1t (A1.3): the area, required.
     from app import areas
     area, area_errors = areas.parse(form, user, create=False)
@@ -358,6 +377,10 @@ def create(values, user, lang=None, now=None):
     from app.models import IssueEventDay
     now = now or datetime.utcnow()
     values = {**dict(DAY_FIELDS), **values}  # de planning is nodig vóór de flush
+    if 'phase_set' not in values:
+        # Step 3b (E): the phases of the brand now; an issue of an event takes those of the event.
+        from app import phases as _phases
+        values['phase_set'] = _phases.encode(_phases.of_brand())
     event_days = values.pop('event_days', None) or []
     issue = Issue(created_by_id=user.id, created_at=now, lang=lang, phase='feiten', **values)
     if issue.event_id is not None:

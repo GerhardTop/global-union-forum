@@ -154,7 +154,7 @@
       </section>
 
       {# The voting rules: their own collapsed card at the top of the right column. #}
-      {% include 'issues/_rules_card.html' %}
+      {% if issue.has_voting %}{% include 'issues/_rules_card.html' %}{% endif %}
 
       <section class="gu-cockpit__panel gu-cockpit__proposals{% if big.expanded == 'proposals' %} is-expanded{% endif %}" id="panel-proposals" data-panel="proposals" role="tabpanel" aria-labelledby="proposalsTitle">
         <div class="gu-cockpit__panelhead">
@@ -214,7 +214,7 @@
       {# Right column under the proposals: your right to vote (P7: only for whoever
          has none yet). The voting rules are their own card above the proposals. #}
       <div class="gu-cockpit__side">
-      {% if not (voting_right and voting_right.can_vote) %}
+      {% if issue.has_voting and not (voting_right and voting_right.can_vote) %}
       <section class="gu-cockpit__panel gu-cockpit__rights" data-panel="proposals" aria-labelledby="rightsTitle">
         <div class="gu-cockpit__panelhead"><h2 class="gu-cockpit__title" id="rightsTitle">{{ _('Your right to vote') }}</h2></div>
         <div class="gu-cockpit__box">

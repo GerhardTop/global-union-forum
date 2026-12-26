@@ -120,7 +120,7 @@
       {# TRANSLATORS: accessible name of the status buttons above the list of issues (All, Ongoing, Voting open, Finished). #}
       <nav class="gu-factspage__filter gu-issuelist__filter" aria-label="{{ _('Status') }}">
         {# TRANSLATORS: a status filter in Have your say: the issues in the voting phase. #}
-        {% for key, label in [('alle', _('All')), ('lopend', _('Ongoing')), ('stemmen', _('Voting open')), ('afgerond', _('Finished'))] %}
+        {% for key, label in [('alle', _('All')), ('lopend', _('Ongoing')), ('stemmen', _('Voting open')), ('afgerond', _('Finished'))] if key != 'stemmen' or 'stemmen' in phase_rules.of_brand() %}
         {% set args = dict(keep, stand=None if key == 'alle' else key) %}
         <a href="{{ url_for('issues.index', **args) }}"
            class="gu-factspage__chip{% if choices.stand == key %} is-active{% endif %}"{% if choices.stand == key %} aria-current="true"{% endif %}>{{ label }}</a>

@@ -380,7 +380,9 @@ _POLISH_COLUMNS = {
                ('final_vote', 'BOOLEAN NOT NULL DEFAULT FALSE'),
                ('phase', 'VARCHAR(20) NULL'),
                # Step 1r (K27): the choice "After the event" (filled by _backfill_after_end).
-               ('after_end', 'VARCHAR(10) NULL')),
+               ('after_end', 'VARCHAR(10) NULL'),
+               # Step 3b (E): the phases of its brand when it was made (app/phases.py); empty: all five.
+               ('phase_set', 'VARCHAR(60) NULL')),
     # User moderation step 1: suspension end and the anonymising fields (the
     # tables user_warnings and user_suspensions come from db.create_all()).
     'users': (('suspended_until', 'TIMESTAMP NULL'), ('deleted_at', 'TIMESTAMP NULL'),
@@ -435,7 +437,9 @@ _POLISH_COLUMNS = {
                # Step 3b (B): the theme of an issue (app/themes.py).
                ('theme', 'VARCHAR(20) NULL'),
                # Step 3b (C): the district of an issue (the table districts comes from db.create_all()).
-               ('area_district_id', 'INTEGER NULL REFERENCES districts(id)')),
+               ('area_district_id', 'INTEGER NULL REFERENCES districts(id)'),
+               # Step 3b (E): the phases of its brand when it was made (app/phases.py); empty: all five.
+               ('phase_set', 'VARCHAR(60) NULL')),
     # Delete rights step 1: a proposal can be soft-hidden (the table
     # moderation_actions comes from db.create_all()).
     'issue_proposals': (('hidden_at', 'TIMESTAMP NULL'),
@@ -886,6 +890,8 @@ def create_app():
     tenants.check_palettes(app)
     from app import areas as _area_kinds
     _area_kinds.check_scopes(app)
+    from app import phases as _phases
+    _phases.check(app)
     # Links in mails on the primary domain of the brand (app/tenants.py,
     # external_url): in production; elsewhere they follow the request.
     app.config["TENANT_URLS"] = _production
@@ -1135,6 +1141,7 @@ def create_app():
 
     from app import areas as _areas
     from app import themes as _themes
+    from app import phases as _phase_rules
     from app import explainer as _explainer
 
     @app.context_processor
@@ -1145,7 +1152,8 @@ def create_app():
         return dict(
             fr_of=i18n.fr_of,   # step 1o8 (C): "de" or "d'" before a name in French
             areas=_areas,       # step 1t (A): the area of an issue (labels, regions)
-            themes=_themes,     # step 3b (B): the themes of the brand
+            themes=_themes,
+            phase_rules=_phase_rules,   # step 3b (E): the phases of the brand     # step 3b (B): the themes of the brand
             _=gettext,
             # The same language gettext picks (session, else Accept-Language).
             lang=lang,

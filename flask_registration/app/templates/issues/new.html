@@ -110,7 +110,7 @@
         <fieldset class="gu-schedule">
         {#- Step 1o4: the start of each phase under the name of the phase bar (T1). #}
         {% set schedule_labels = {'starts_at': _('Making proposals'), 'adjust_starts_at': _('Adjust the proposals'),
-                                  'vote_starts_at': _('Voting'), 'vote_ends_at': _('Voting closes')} %}
+                                  'vote_starts_at': _('Voting'), 'vote_ends_at': _('Voting closes') if 'stemmen' in phase_rules.of_brand() else _('Follow-up')} %}
         {% for name, default_time in schedule_fields %}
         {% set err = errs.get(name) %}
         <div class="gu-schedule__row">
@@ -120,7 +120,7 @@
           <input type="time" id="{{ name }}_time" name="{{ name }}_time" class="gu-input" aria-label="{{ schedule_labels[name] }}: {{ _('time') }}"
                  value="{{ fd.get(name ~ '_time') if fd else schedule[name][1] }}" placeholder="{{ default_time }}">
           {% if err == 'order' %}<p class="gu-join__formError">{{ _('This moment has to come after the previous one.') }}</p>
-          {% elif err == 'past' %}<p class="gu-join__formError">{{ _('Voting has to close in the future.') }}</p>
+          {% elif err == 'past' %}<p class="gu-join__formError">{{ _('Voting has to close in the future.') if 'stemmen' in phase_rules.of_brand() else _('This moment has to be in the future.') }}</p>
           {% elif err %}<p class="gu-join__formError">{{ _('Enter a valid date and time.') }}</p>{% endif %}
         </div>
         {% endfor %}
@@ -179,7 +179,7 @@
       {% endif %}
 
       {# Stemregels in een eigen sectie. #}
-      <div class="gu-newissue__section" id="rulesFields">
+      {% if 'stemmen' in phase_rules.of_brand() %}<div class="gu-newissue__section" id="rulesFields">
         <p class="gu-newissue__sectionhead">{{ _('Voting rules') }}</p>
       <div class="gu-forum__newfield gu-threshold">
         <label for="support_threshold">{{ _('Support needed for a proposal') }}</label>
@@ -208,12 +208,12 @@
         <input type="checkbox" name="show_interim" value="1"{% if fresh or fd.get('show_interim') == '1' %} checked{% endif %}>
         <span>{{ _('Show the interim result during voting') }}</span>
       </label>
-      <label class="gu-join__check">
+      {% if 'samenvatten' in phase_rules.of_brand() %}<label class="gu-join__check">
         <input type="checkbox" name="final_vote" value="1"{% if fd.get('final_vote') == '1' %} checked{% endif %}>
         <span>{{ _('End with a summary proposal') }}</span>
-      </label>
+      </label>{% endif %}
 
-      </div>
+      </div>{% endif %}
       {% endif %}
 
       {# Feiten al bij het aanmaken (optioneel), in een eigen sectie. #}

@@ -138,6 +138,7 @@ def attach_legacy(issue, now=None):
         created_by_id=issue.created_by_id,
         created_at=issue.created_at or now,
         lang=issue.lang,
+        phase_set=issue.phase_set,   # step 3b (E)
         # Step 1j (K19): the event has the rules and the phase of its issue.
         phase=issue.phase if issue.phase in _PHASES_ALL else 'feiten',
         **{field: getattr(issue, field) for field in RULE_FIELDS if getattr(issue, field) is not None},
@@ -384,7 +385,9 @@ def parse_form(form):
     values['days'] = issues.parse_event_days(form, errors, tz=ZoneInfo(tz))
     values['online_between'] = form.get('online_between') == '1' and len(values['days']) >= 2
     values['open_for_issues'] = form.get('open_for_issues') == '1'
-    values['everyone_votes'] = form.get('everyone_votes') == '1'
+    from app import phases as _phases
+    # Step 3b (E): without voting there is nothing to allow everyone; the summary only with its phase.
+    values['everyone_votes'] = form.get('everyone_votes') == '1' and _phases.brand_has('stemmen')
     # Step 1j (K19): the voting rules of the event, with the bounds of the issue form.
     values['support_threshold'] = issues._int(form.get('support_threshold'), issues.SUPPORT_MIN,
                                               issues.SUPPORT_MAX, 5)
@@ -395,7 +398,7 @@ def parse_form(form):
     if values['proposal_threshold_pct'] is None:
         errors['proposal_threshold_pct'] = 'invalid'
     values['show_interim'] = form.get('show_interim') == '1'
-    values['final_vote'] = form.get('final_vote') == '1'
+    values['final_vote'] = form.get('final_vote') == '1' and _phases.brand_has('samenvatten')
     # Step 1r (K27): a form without the choice (an old page) leaves it as it is.
     after = form.get('after_end')
     if after in AFTER_END:
@@ -416,6 +419,8 @@ def create(values, user, lang=None):
     values = dict(values)
     days = values.pop('days', None) or []
     values['after_end'] = values.get('after_end') or 'later'
+    from app import phases as _phases
+    values.setdefault('phase_set', _phases.encode(_phases.of_brand()))   # step 3b (E)
     event = Event(code=new_code(), lang=lang or i18n.current(), created_by_id=user.id,
                   created_at=datetime.utcnow(), **values)
     _set_days(event, days)
@@ -1211,6 +1216,8 @@ def copy_rules(event, issue):
     """The voting rules of the event on one issue (the rest of the code reads them from the issue)."""
     for field in RULE_FIELDS:
         setattr(issue, field, getattr(event, field))
+    if event.phase_set:
+        issue.phase_set = event.phase_set   # step 3b (E): the phases of the event
 
 
 def sync_rules(event):
