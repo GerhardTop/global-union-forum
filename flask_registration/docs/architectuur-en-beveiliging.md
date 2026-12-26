@@ -37,7 +37,12 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 
 ## 4. In de gaten houden
 
-- **Gezondheidsadres.** Het adres `/health` zegt alleen of de app draait en de database van het merk antwoordt; op een adres dat bij geen merk hoort, alleen dat de app draait. Op het hoofddomein zegt `/health/all` hetzelfde voor elk merk dat aan staat. Ze geven geen gegevens van gebruikers, geen versies en geen geheimen.
+- **Gezondheidsadressen.** Er zijn er twee, met elk een eigen taak.
+  - `/livez` is de health check van Render (niet `/live`: dat is het achtergrondverzoek van de bel), die hem steeds aanroept. Hij zegt alleen dat het proces draait. Hij antwoordt als eerste, op elk adres, zonder merk, sessie of rate limit, en zonder de database. Zo kan de database tussen bezoeken door slapen.
+  - `/health` is voor de uptimecontrole (elk kwartier). Hij zegt of de app draait en de database van het merk antwoordt; op een adres dat bij geen merk hoort, alleen dat de app draait.
+  - Op het hoofddomein zegt `/health/all` hetzelfde als `/health` voor elk merk dat aan staat.
+
+  Geen van de drie geeft gegevens van gebruikers, versies of geheimen.
 - **Periodieke taak per merk.** De taak van elk uur loopt per merk dat aan staat, elk apart, zodat een fout bij het ene merk het andere niet tegenhoudt.
 - **Controle of de site in de lucht is.** Elke 15 minuten roept GitHub Actions dat adres aan, met een paar nieuwe pogingen, zodat een database die net wakker wordt geen vals alarm geeft. Antwoordt de site niet, dan krijgt de beheerder een mail van GitHub.
 - **Gebruik van de AI.** Elke aanroep van de AI loopt via één plek in de code en laat één regel achter: het moment, waarvoor (vertalen, kwaliteitsoordeel, toets aan de gedragsregels, achtergrondcijfers, het gebied van een vraagstuk), het model en het aantal tokens; geen gebruiker en geen tekst. De beheerder ziet op een eigen pagina per maand en per doel het aantal aanroepen, de tokens en een geschatte prijs. Er kan een maandlimiet in tokens worden ingesteld: daarboven wachten alleen de taken die kunnen wachten (achtergrondcijfers en het gebied); vertalen, het kwaliteitsoordeel en de toets aan de gedragsregels gaan altijd door. Lukt het bijhouden niet, dan gaat de aanroep gewoon door. De regels blijven 24 maanden bewaard; de periodieke taak haalt oudere weg.

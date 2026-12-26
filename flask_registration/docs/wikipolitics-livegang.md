@@ -136,6 +136,7 @@ Dezelfde sleutel (`RESEND_API_KEY`) werkt voor beide domeinen; je zet niets nieu
 - [ ] Resend: wikipolitics.nl is Verified.
 - [ ] info@wikipolitics.nl ontvangt mail.
 - [ ] Render, Settings: het Pre-Deploy Command is `cd flask_registration && flask --app run migreren --alle` (staat er sinds stap 2).
+- [ ] Render, Settings: de Health Check Path is `/livez`, niet `/health`. `/livez` gebruikt de database niet, zodat die bij Neon tussendoor kan slapen.
 
 ## 9. Wikipolitics aanzetten
 

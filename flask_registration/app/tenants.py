@@ -15,6 +15,10 @@ ProxyFix (`HostCheck`), before Flask opens the session:
 - another domain of a brand is sent on to its primary domain (308, with path
   and query), except /health and /intern/tik;
 - /health answers on every domain, also an unknown one;
+- GET or HEAD /livez answers first of all, on every address, with nothing but
+  "the process runs": no brand, session, rate limit or database. It is the
+  health check of Render, which calls it all the time; /health (with the
+  database) is for the uptime check, so Neon can sleep between its calls;
 - HOST_CHECK=0 switches the check and the redirect off (emergency brake).
 
 Links in mails use the primary domain of the brand in production
@@ -47,6 +51,8 @@ DEV_HOSTS = ('localhost', '127.0.0.1')
 
 # Paths that work on every domain of a brand without being sent on.
 NO_REDIRECT_PATHS = ('/health', '/intern/tik')
+# Render's health check: "the process runs", without the database (HostCheck).
+LIVE_PATH = '/livez'   # not /live: that is the bell's background request (routes/profile.py)
 
 # The environment variables of gu's database and secret: no other brand may
 # name them.
@@ -1035,6 +1041,13 @@ class HostCheck:
         self.multitenant = multitenant
 
     def __call__(self, environ, start_response):
+        if environ.get('PATH_INFO') == LIVE_PATH and environ.get('REQUEST_METHOD') in ('GET', 'HEAD'):
+            # Render's health check: before the brand, the session, the rate limit and any
+            # database connection, on every address, also with a brand that failed at the start.
+            body = b'{"status":"ok"}'
+            start_response('200 OK', [('Content-Type', 'application/json'), ('Content-Length', str(len(body))),
+                                      ('Cache-Control', 'no-store')])
+            return [b''] if environ['REQUEST_METHOD'] == 'HEAD' else [body]
         host = environ.get('HTTP_HOST') or environ.get('SERVER_NAME', '')
         tenant, primary = by_domain(host, self.production)
         path = environ.get('PATH_INFO') or '/'

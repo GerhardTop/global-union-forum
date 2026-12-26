@@ -63,6 +63,10 @@ De tellers staan in de database van het merk zelf (`SQLStorage` heeft een engine
 - **Centrale taken** (de Eurostat-catalogus, het opruimen van `ai_usage`) draaien één keer, bij de aanroep van het hoofdmerk, tegen de centrale database.
 - **Gezondheid.** `/health` controleert alleen de database van het merk van het domein (later ook de centrale database); op een onbekend domein zegt hij alleen dat de app draait, zonder database. Een merk dat bij de start faalde, antwoordt 503. `uptime.yml` krijgt dezelfde matrix van domeinen.
 - `TICK_SECRET` en `ORIGIN_VERIFY_SECRET` blijven gedeeld: het zijn geheimen van het platform, niet van een merk.
+- **Levend of gezond** (26 december 2026). Er zijn twee adressen met elk een eigen taak.
+  - `/livez` is voor de health check van Render (niet `/live`: dat is het achtergrondverzoek van de bel en de eventpagina). Hij zegt alleen dat het proces draait. `HostCheck` beantwoordt hem als eerste (alleen GET en HEAD op precies `/livez`): op elk adres, met en zonder `MULTITENANT`, met `HOST_CHECK=0` en ook als een merk bij de start faalde, zonder merk, sessie, rate limit of database.
+  - `/health` en `/health/all` controleren de database en blijven voor de uptimecontrole (`uptime.yml`, elk kwartier).
+  - Waarom: Render roept zijn health check steeds aan. Op `/health` hield dat de database van gu bij Neon dag en nacht wakker, en het gratis plan van Neon geeft per project maar 100 CU-uur per maand.
 
 ## 3. De CLI
 
