@@ -9,7 +9,7 @@ from app import tenants
 from app import db, i18n
 from app.forms import AdminActionForm
 from app.models import ROLES, User, Thread, Post, PostLike, QualityAward, QualityReport
-from app.utils import mark_saved
+from app.utils import mark_saved, _pop_form_state, _stash_form_state
 
 admin_bp = Blueprint("admin", __name__)
 
@@ -351,8 +351,8 @@ def issue_manage_page(issue, back_url=None, after_delete=None):
     from app.utils import _pop_form_state_if
     theme_errors, theme_data = _pop_form_state_if('issue_theme')
     area_errors, area_data = _pop_form_state('issue_area')
-    area_values = area_data or {k: getattr(issue, k) or '' for k in
-                                ('area_scope', 'area_region', 'area_country', 'area_place')}
+    from app import areas
+    area_values = area_data or areas.form_values(issue)
     area_countries = participants.country_choices(i18n.current()) if issues.can_edit_area(current_user, issue) else []
     theme_values = theme_data or {'theme': issue.theme or ''}
     return render_template('moderator/beheer.html', issue=issue, rows=rows, shown=shown, tally=tally,
@@ -1150,6 +1150,82 @@ def moderator_events():
     people = {u.id: u for u in User.query.filter(User.id.in_(ids))} if ids else {}
     return render_template('moderator/events.html', rows=rows, deletable=deletable, log=log, people=people,
                            ago=time_ago)
+
+
+def _districts_moderator():
+    """Step 3b (C7): only for a brand with the area kind 'district' (404
+    otherwise), only for moderators and admins."""
+    from app import areas
+    if 'district' not in areas.scopes():
+        abort(404)
+    if not current_user.can_moderate():
+        abort(403)
+
+
+@admin_bp.route('/moderator/regios')
+@login_required
+def moderator_districts():
+    """Step 3b (C7): the districts with their number of issues, to rename
+    or merge, and the log of both."""
+    _districts_moderator()
+    from app import districts
+    from app.models import time_ago
+    errors, data = _pop_form_state('districts')
+    log = districts.recent_actions()
+    ids = {a.actor_id for a in log if a.actor_id}
+    people = {u.id: u for u in User.query.filter(User.id.in_(ids))} if ids else {}
+    return render_template('moderator/regios.html', rows=districts.choices(), counts=districts.issue_counts(),
+                           errors=errors, data=data, log=log, people=people, ago=time_ago,
+                           admin_action_form=AdminActionForm())
+
+
+@admin_bp.route('/moderator/regios/<int:district_id>/naam', methods=['POST'])
+@login_required
+def district_rename(district_id):
+    """Step 3b (C7): a new name for a district (R1: back on the list)."""
+    _districts_moderator()
+    from app import districts
+    from app.models import District
+    if not AdminActionForm().validate_on_submit():
+        abort(400)
+    district = db.session.get(District, district_id)
+    if district is None or district.merged_into_id is not None:
+        abort(404)
+    error = districts.rename(district, request.form.get('name'), current_user)
+    if error:
+        db.session.rollback()
+        _stash_form_state('districts', {'rename': error, 'id': district_id}, {'name': request.form.get('name', '')})
+        return redirect(url_for('admin.moderator_districts') + f'#regio-{district_id}', code=303)
+    db.session.commit()
+    mark_saved(f'district-{district_id}')
+    return redirect(url_for('admin.moderator_districts') + f'#regio-{district_id}', code=303)
+
+
+@admin_bp.route('/moderator/regios/samenvoegen', methods=['POST'])
+@login_required
+def district_merge():
+    """Step 3b (C7): merge one district into another; cannot be undone."""
+    _districts_moderator()
+    from app import districts
+    from app.models import District
+    if not AdminActionForm().validate_on_submit():
+        abort(400)
+
+    def pick(field):
+        try:
+            found = db.session.get(District, int(request.form.get(field) or 0))
+        except ValueError:
+            return None
+        return found if found is not None and found.merged_into_id is None else None
+    source, target = pick('source'), pick('target')
+    if source is None or target is None or source.id == target.id:
+        _stash_form_state('districts', {'merge': 'same' if source is not None and source is target else 'choose'},
+                          {'source': request.form.get('source', ''), 'target': request.form.get('target', '')})
+        return redirect(url_for('admin.moderator_districts') + '#samenvoegen', code=303)
+    districts.merge(source, target, current_user)
+    db.session.commit()
+    mark_saved('district-merge')
+    return redirect(url_for('admin.moderator_districts') + '#samenvoegen', code=303)
 
 
 @admin_bp.route('/moderator/gebruiker/<int:user_id>/organiseren', methods=['POST'])

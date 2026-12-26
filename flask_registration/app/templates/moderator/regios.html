@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{# TRANSLATORS: title of the moderator page with the regions that participants named (rename, merge). #}
+{% block title %}{{ pgettext('districts', 'Regions') }} · {{ _('Moderator') }} · {{ site_short }}{% endblock %}
+{#
+  Step 3b (C7): the districts of a brand with the area kind 'district', for
+  moderators: name, number of issues, a new name per district; merging two
+  (cannot be undone); the log of both. Context: rows, counts, errors, data,
+  log, people.
+#}
+{% block content_outer %}{% block content %}
+{% from '_saved.html' import saved_mark with context %}
+<div class="gu-mod" lang="{{ lang }}">
+  <div class="gu-mod__wrap gu-events">
+    {% from '_back.html' import back with context %}
+    {{ back(_('Moderator'), url_for('admin.moderator_dashboard')) }}
+    <h1 class="gu-forum__title">{{ pgettext('districts', 'Regions') }}</h1>
+    {% if rows %}
+    <div class="gu-events__card gu-events__tablewrap">
+      <table class="gu-events__table">
+        {# TRANSLATORS: caption of the table of regions for moderators. #}
+        <caption>{{ ngettext('%(num)d region, by name', '%(num)d regions, by name', rows|length) }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ _('Name') }}</th>
+            <th scope="col">{{ _('Issues') }}</th>
+            {# TRANSLATORS: column in the table of regions for moderators: a field to give the region another name. #}
+            <th scope="col">{{ _('New name') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for district in rows %}
+          {% set wrong = errors.get('id') == district.id %}
+          <tr id="regio-{{ district.id }}">
+            <td><a href="{{ url_for('issues.index', gebied='district', regio=district.id) }}">{{ district.name }}</a></td>
+            <td>{{ counts.get(district.id, 0) }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin.district_rename', district_id=district.id) }}" class="gu-districts__rename" novalidate>
+                {{ admin_action_form.hidden_tag() }}
+                {# TRANSLATORS: hidden label of the field with a new name for a region; %(name)s is its present name. #}
+                <label for="name-{{ district.id }}" class="gu-sr-only">{{ _('New name for %(name)s', name=district.name) }}</label>
+                <input type="text" name="name" id="name-{{ district.id }}" maxlength="120" class="gu-input{% if wrong %} gu-input--error{% endif %}"
+                       value="{{ data.get('name') if wrong else district.name }}">
+                <button type="submit" class="gu-btn gu-btn--secondary gu-btn--sm">{{ _('Save') }}</button>{{ saved_mark('district-' ~ district.id) }}
+                {% if wrong %}<p class="gu-join__formError">
+                  {%- if errors.rename == 'exists' %}{# TRANSLATORS: error on the moderator page of regions: another region already has this name. #}{{ _('Another region has this name. Merge them instead.') }}
+                  {%- elif errors.rename == 'long' %}{{ _('Use at most 120 characters.') }}
+                  {%- elif errors.rename == 'invalid' %}{{ _('Enter a name without a link.') }}
+                  {%- else %}{{ _('Enter a name.') }}{% endif %}</p>{% endif %}
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if rows|length > 1 %}
+    <section class="gu-events__card" id="samenvoegen" aria-labelledby="mergeHead">
+      {# TRANSLATORS: heading on the moderator page of regions: merge two regions into one. #}
+      <h2 class="gu-eyebrow" id="mergeHead">{{ _('Merge') }}</h2>
+      <form method="POST" action="{{ url_for('admin.district_merge') }}" class="gu-districts__merge" novalidate>
+        {{ admin_action_form.hidden_tag() }}
+        <div class="gu-forum__newfield">
+          {# TRANSLATORS: label on the moderator page of regions: the region that goes into another. #}
+          <label for="mergeSource">{{ _('Merge') }}</label>
+          <select name="source" id="mergeSource" class="gu-input{% if errors.get('merge') %} gu-input--error{% endif %}">
+            <option value="">{{ _('Choose') }}</option>
+            {% for district in rows %}<option value="{{ district.id }}"{% if data.get('source') == district.id|string %} selected{% endif %}>{{ district.name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="gu-forum__newfield">
+          {# TRANSLATORS: label on the moderator page of regions: the region that stays. #}
+          <label for="mergeTarget">{{ _('Into') }}</label>
+          <select name="target" id="mergeTarget" class="gu-input{% if errors.get('merge') %} gu-input--error{% endif %}">
+            <option value="">{{ _('Choose') }}</option>
+            {% for district in rows %}<option value="{{ district.id }}"{% if data.get('target') == district.id|string %} selected{% endif %}>{{ district.name }}</option>{% endfor %}
+          </select>
+        </div>
+        {% if errors.get('merge') == 'same' %}<p class="gu-join__formError">{# TRANSLATORS: error on the moderator page of regions: the same region chosen twice. #}{{ _('Choose two different regions.') }}</p>
+        {% elif errors.get('merge') %}<p class="gu-join__formError">{# TRANSLATORS: error on the moderator page of regions: not both regions chosen. #}{{ _('Choose both regions.') }}</p>{% endif %}
+        {# TRANSLATORS: warning on the moderator page of regions, above the button that merges two regions. #}
+        <p class="gu-events__text">{{ _('This cannot be undone. Its issues go along.') }}</p>
+        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Merge') }}</button>{{ saved_mark('district-merge') }}
+      </form>
+    </section>
+    {% endif %}
+    {% else %}
+    {# TRANSLATORS: the moderator page of regions, when participants named none yet. #}
+    <p class="gu-events__text">{{ _('No regions yet.') }}</p>
+    {% endif %}
+    {% if log %}
+    <section class="gu-events__card gu-events__log" aria-labelledby="districtsLogHead">
+      <h2 class="gu-eyebrow" id="districtsLogHead">{{ _('Log') }}</h2>
+      <ul class="gu-events__loglist">
+        {% for a in log %}
+        {% set actor = people.get(a.actor_id) %}
+        {% set who = _('You') if a.actor_id == current_user.id else (actor.public_name if actor and not actor.is_deleted else _('deleted account')) %}
+        {% set names = (a.snapshot or '\n').split('\n', 1) %}
+        <li><b>{{ who }}</b>
+          {% if a.action == 'merge_district' %}{# TRANSLATORS: a line in the log of regions; %(old)s is the region that went into %(new)s. #}{{ _('merged %(old)s into %(new)s', old=quoted(names[0]), new=quoted(names[1] if names|length > 1 else '')) }}
+          {%- else %}{# TRANSLATORS: a line in the log of regions; %(old)s is the old name, %(new)s the new one. #}{{ _('renamed %(old)s to %(new)s', old=quoted(names[0]), new=quoted(names[1] if names|length > 1 else '')) }}{% endif %}
+          <span class="gu-events__logtime">{{ ago(a.created_at) }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}{% endblock %}

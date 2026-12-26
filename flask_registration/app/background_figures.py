@@ -505,7 +505,8 @@ def apply_area(ctx, issue):
     and the sources follow it; without one region_for stays."""
     from app import areas
     scope = getattr(issue, 'area_scope', None)
-    if scope not in areas.SCOPES:
+    # Step 3b (C9): a district is not tied to a country, so it acts like no area.
+    if scope not in areas.SCOPES or scope == 'district':
         return
     if scope == 'world':
         region = None

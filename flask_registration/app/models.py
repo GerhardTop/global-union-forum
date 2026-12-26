@@ -1033,12 +1033,16 @@ class Issue(db.Model):
     area_place             = db.Column(db.String(120), nullable=True)
     # Step 3b (B, app/themes.py): the code of the theme of the brand; empty without themes.
     theme                  = db.Column(db.String(20), nullable=True)
+    # Step 3b (C, app/districts.py): the district (a free region of the brand) of an issue
+    # with the area kind 'district'.
+    area_district_id       = db.Column(db.Integer, db.ForeignKey('districts.id'), nullable=True, index=True)
 
     @property
     def is_archived(self):
         return self.archived_at is not None
 
     created_by = db.relationship('User', foreign_keys=[created_by_id])
+    area_district = db.relationship('District', foreign_keys=[area_district_id])
     # Met de backref zet ook een ORM-delete van het gesprek thread_id op NULL
     # (de bulkpaden lopen via proposals.delete_for_threads en issues.detach_threads).
     thread     = db.relationship('Thread', foreign_keys=[thread_id], backref=db.backref('issues', lazy=True))
@@ -1336,7 +1340,9 @@ MODERATION_ACTIONS = ('hide', 'unhide', 'delete_proposal', 'delete_issue', 'dele
                       'grant_organise', 'revoke_organise', 'allow_request', 'reject_request',
                       # Step 1q (F, K26): content actions on an issue (also by the organiser of its event).
                       'archive_issue', 'unarchive_issue', 'reopen_issue', 'close_issue',
-                      'move_post', 'hide_post', 'restore_post', 'resolve_dispute')
+                      'move_post', 'hide_post', 'restore_post', 'resolve_dispute',
+                      # Step 3b (C): a district renamed or merged into another (target_type 'district').
+                      'rename_district', 'merge_district')
 
 
 class RoleChange(db.Model):
@@ -1399,6 +1405,22 @@ class FixedCost(db.Model):
     kind = db.Column(db.String(20), nullable=False)
     amount = db.Column(db.Numeric(10, 2), nullable=False)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+
+class District(db.Model):
+    """Step 3b (C, app/districts.py): a region of the brand that participants
+    name themselves (a province, an area, a nature reserve); not tied to a
+    country. key is the name normalised (lower case, spaces and hyphens the
+    same, no accents): one district per key. merged_into: after a merge the
+    old district points at the one that stays, so its name still leads there."""
+    __tablename__ = "districts"
+
+    id             = db.Column(db.Integer, primary_key=True)
+    name           = db.Column(db.String(120), nullable=False)
+    key            = db.Column(db.String(120), nullable=False, unique=True)
+    created_by_id  = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
+    created_at     = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    merged_into_id = db.Column(db.Integer, db.ForeignKey('districts.id'), nullable=True)
 
 
 class ModerationAction(db.Model):

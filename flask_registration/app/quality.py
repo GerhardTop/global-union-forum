@@ -632,6 +632,9 @@ def detach_user(user_id):
     Proposal.query.filter_by(host_id=user_id).update({Proposal.host_id: None}, synchronize_session=False)
     from app.models import Issue
     Issue.query.filter_by(created_by_id=user_id).update({Issue.created_by_id: None}, synchronize_session=False)
+    from app.models import District   # step 3b (C): a district stays, without who made it
+    District.query.filter_by(created_by_id=user_id).update({District.created_by_id: None},
+                                                           synchronize_session=False)
     from app import facts
     facts.detach_user(user_id)
     from app import issue_proposals

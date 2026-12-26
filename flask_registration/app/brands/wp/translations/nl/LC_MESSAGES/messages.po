@@ -420,3 +420,6 @@ msgstr "Moderator mag aanbevelingen onder het eigen vraagstuk verwijderen"
 msgid "When this is off, a moderator can only hide those proposals, not delete them."
 msgstr "Staat dit uit, dan kan een moderator die aanbevelingen alleen verbergen, niet verwijderen."
 
+msgctxt "area"
+msgid "Local"
+msgstr "Stad of gemeente"

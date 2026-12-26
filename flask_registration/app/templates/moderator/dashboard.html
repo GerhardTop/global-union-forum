@@ -405,6 +405,11 @@
           <div class="gu-mod__blockhead"><h2 id="eventsTitle">{{ _('Events') }}</h2></div>
           {# TRANSLATORS: link in the moderator overview to the list of all events. #}
           <a class="gu-mgmt-entry__all" href="{{ url_for('admin.moderator_events') }}">{{ _('All events') }} &rsaquo;</a>
+        </section>{% endif %}{% if 'district' in areas.scopes() %}{# Step 3b (C7): the districts, only for a brand that has them. #}
+        <section class="gu-mod__block" id="regios" aria-labelledby="districtsTitle">
+          <div class="gu-mod__blockhead"><h2 id="districtsTitle">{{ pgettext('districts', 'Regions') }}</h2></div>
+          {# TRANSLATORS: link in the moderator overview to the page where regions are renamed or merged. #}
+          <a class="gu-mgmt-entry__all" href="{{ url_for('admin.moderator_districts') }}">{{ _('Rename or merge') }} &rsaquo;</a>
         </section>{% endif %}
         {# Delete rights step 2 (docs/design/main.html): the issues this viewer may
            manage, each with a link to the manage screen. A moderator sees their own

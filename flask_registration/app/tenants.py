@@ -521,7 +521,7 @@ SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO
             'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
             'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
             'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS',
-            'THEMES')
+            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS')
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
@@ -539,6 +539,9 @@ BRAND_DEFAULTS = MappingProxyType({
     'FAQ_THEMES': None,                 # None: the shared themes only
     'OLD_FILE_PATHS': (),               # addresses under /static/ from before static/brands/
     'THEMES': (),                       # step 3b (B, app/themes.py): (code, name); empty: no themes
+    # Step 3b (C, app/areas.py): the kinds of area, in this order (what gu has had since step 1t).
+    'AREA_SCOPES': ('world', 'region', 'country', 'local'),
+    'PLACE_SUGGESTIONS': False,         # step 3b (C): suggest places used before for a local issue
 })
 
 
@@ -602,6 +605,9 @@ def _wp_settings():
                    ('internationaal', lazy_pgettext('theme', 'International cooperation')),
                    # TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else; keep the three dots.
                    ('anders', lazy_pgettext('theme', 'Something else entirely ...'))),
+        # Step 3b (C): a city or municipality, a free region (district), a country, the world.
+        'AREA_SCOPES': ('local', 'district', 'country', 'world'),
+        'PLACE_SUGGESTIONS': True,
     })
 
 

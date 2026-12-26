@@ -365,7 +365,7 @@ RESET_USER_TABLES = {'participant_profiles': 'user_id', 'event_organiser_request
 # or deleted by accident).
 RESET_DELETE_TABLES = (
     'chart_blocks', 'chart_selection_runs', 'chart_snapshots', 'conduct_cases', 'conduct_objections',
-    'content_translations', 'digests', 'event_days', 'event_follows', 'event_participants', 'events',
+    'content_translations', 'digests', 'districts', 'event_days', 'event_follows', 'event_participants', 'events',
     'fact_charts', 'fact_disputes', 'fact_useful_votes', 'issue_event_days', 'issue_follows',
     'issue_followups', 'issue_participation_stats', 'issue_proposal_facts', 'issue_proposal_reads',
     'issue_proposal_supports', 'issue_proposal_versions', 'issue_proposal_votes', 'issue_proposals',

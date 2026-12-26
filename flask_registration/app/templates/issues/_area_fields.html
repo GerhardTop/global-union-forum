@@ -16,7 +16,7 @@
   <legend>{{ _('Area') }}</legend>
   <div class="gu-newtype__grid gu-newtype__grid--four">
     {# TRANSLATORS: a choice of the area of an issue: about one region of the world (Europe, Asia...). #}
-    {% for value, label in [('world', areas.world_label()), ('region', _('Region')), ('country', _('Country')), ('local', pgettext('area', 'Local'))] %}
+    {% for value, label in areas.scope_choices() %}
     <label class="gu-newtype__option">
       <input type="radio" name="area_scope" value="{{ value }}"{% if scope == value %} checked{% endif %}>
       <span><strong>{{ label }}</strong></span>
@@ -50,9 +50,27 @@
       {# TRANSLATORS: label of the place (a town or city) of a local issue (T1: one word). #}
       <label for="area_place">{{ _('Place') }}</label>
       <input type="text" name="area_place" id="area_place" maxlength="120" autocomplete="off"
-             class="gu-input{% if errs.get('area_place') %} gu-input--error{% endif %}" value="{{ fd.get('area_place') or '' }}">
+             class="gu-input{% if errs.get('area_place') %} gu-input--error{% endif %}" value="{{ fd.get('area_place') or '' }}"
+             {%- set places = areas.place_suggestions() %}{% if places %} list="placeList">
+      <datalist id="placeList">
+        {%- for place in places %}<option value="{{ place }}">{% endfor -%}
+      </datalist>{% else %}>{% endif %}
       {% if errs.get('area_place') %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: a local issue without a place. #}{{ _('Enter a place.') }}</p>{% endif %}
     </div>
+    {%- if 'district' in areas.scopes() %}
+    {#- Step 3b (C): a district (a free region): typing, with the districts there are as suggestions. #}
+    <div class="gu-forum__newfield gu-newissue__areadistrict">
+      <label for="area_district">{{ pgettext('district', 'Region') }}</label>
+      <input type="text" name="area_district" id="area_district" maxlength="120" autocomplete="off" list="districtList"
+             class="gu-input{% if errs.get('area_district') %} gu-input--error{% endif %}" value="{{ fd.get('area_district') or '' }}">
+      <datalist id="districtList">
+        {%- for name in areas.district_names() %}<option value="{{ name }}">{% endfor -%}
+      </datalist>
+      {% if errs.get('area_district') == 'long' %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: the name of a region is too long. #}{{ _('Use at most 120 characters.') }}</p>
+      {% elif errs.get('area_district') == 'invalid' %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: the name of a region has a line break or a link. #}{{ _('Enter a name without a link.') }}</p>
+      {% elif errs.get('area_district') %}<p class="gu-join__formError">{# TRANSLATORS: error in the issue form: the area is a region that participants name themselves, but no name entered. #}{{ _('Enter a region.') }}</p>{% endif %}
+    </div>
+    {%- endif %}
   </div>
 </fieldset>
 <script src="{{ static_v('js/combo.js') }}" nonce="{{ csp_nonce() }}" defer></script>

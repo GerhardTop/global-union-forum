@@ -336,7 +336,7 @@ def parse_form(form, user=None):
     values['final_vote'] = form.get('final_vote') == '1'
     # Step 1t (A1.3): the area, required.
     from app import areas
-    area, area_errors = areas.parse(form)
+    area, area_errors = areas.parse(form, user, create=False)
     values.update(area)
     errors.update(area_errors)
     # Step 3b (B): the theme, required when the brand has themes.
@@ -344,6 +344,9 @@ def parse_form(form, user=None):
     theme, theme_errors = themes.parse(form)
     values.update(theme)
     errors.update(theme_errors)
+    # Step 3b (C): a new district only for a form without errors.
+    if not errors and values.get('area_scope') == 'district':
+        values['area_district_id'] = areas.district_id(form, user)
     return values, errors
 
 
@@ -483,7 +486,12 @@ def overview_args(args):
     from app.sources import countries
     q = ' '.join((args.get('q') or '').split())[:200]
     area = args.get('gebied') or ''
-    area = area if area == 'world' or area in areas.REGIONS else ''
+    area = area if area in areas.filter_values() else ''
+    from app import districts
+    try:
+        district = int(args.get('regio') or 0) if 'district' in areas.scopes() else 0
+    except ValueError:
+        district = 0
     country = (args.get('land') or '').strip().upper()
     country = country if country in countries.all_codes() else ''
     state = args.get('stand') or ''
@@ -499,8 +507,12 @@ def overview_args(args):
     shown = max(OVERVIEW_PAGE, min(shown, 10000))
     shown -= shown % OVERVIEW_PAGE
     from app import themes
+    if district:
+        from app.models import District
+        found = districts.resolve(db.session.get(District, district))
+        district = found.id if found is not None else 0
     return {'q': q, 'gebied': area, 'land': country, 'thema': themes.from_args(args.get('thema')),
-            'stand': state, 'sorteer': order, 'aantal': shown}
+            'regio': district or '', 'stand': state, 'sorteer': order, 'aantal': shown}
 
 
 def _like(word):
@@ -527,16 +539,25 @@ def overview(choices, lang):
             ContentTranslation.object_type == 'issues', ContentTranslation.lang == lang,
             ContentTranslation.field.in_(('title', 'intro')),
             ContentTranslation.text.ilike(pattern, escape='\\'))
+        # Step 3b (C): the name of a district too.
+        from app.models import District
+        named = db.session.query(District.id).filter(District.name.ilike(pattern, escape='\\'))
         query = query.filter(db.or_(Issue.title.ilike(pattern, escape='\\'),
                                     Issue.intro.ilike(pattern, escape='\\'),
                                     Issue.area_place.ilike(pattern, escape='\\'),
+                                    Issue.area_district_id.in_(named),
                                     Issue.id.in_(translated)))
     if choices.get('thema'):
         query = query.filter(Issue.theme == choices['thema'])
+    if choices.get('regio'):
+        query = query.filter(Issue.area_scope == 'district', Issue.area_district_id == choices['regio'])
     if choices['land']:
         query = query.filter(Issue.area_scope.in_(('country', 'local')), Issue.area_country == choices['land'])
     elif choices['gebied'] == 'world':
         query = query.filter(Issue.area_scope == 'world')
+    elif choices['gebied'] in ('country', 'local', 'district'):
+        # Step 3b (C): a brand without the regions of the world filters on the kind itself.
+        query = query.filter(Issue.area_scope == choices['gebied'])
     elif choices['gebied']:
         query = query.filter(Issue.area_scope.in_(('region', 'country', 'local')),
                              Issue.area_region == choices['gebied'])
@@ -557,7 +578,8 @@ def overview(choices, lang):
     else:
         order = (Issue.last_activity_at.is_(None), Issue.last_activity_at.desc(), Issue.created_at.desc(),
                  Issue.id.desc())
-    found = query.options(selectinload(Issue.created_by)).order_by(*order).limit(choices['aantal']).all()
+    found = query.options(selectinload(Issue.created_by), selectinload(Issue.area_district)) \
+        .order_by(*order).limit(choices['aantal']).all()
     return with_counts(found), total
 
 

@@ -4198,7 +4198,8 @@ select[size="0"]:not([multiple]) {
 .gu-newissue__area:has(input[value="region"]:checked) .gu-newissue__arearegion,
 .gu-newissue__area:has(input[value="country"]:checked) .gu-newissue__areacountry,
 .gu-newissue__area:has(input[value="local"]:checked) .gu-newissue__areacountry,
-.gu-newissue__area:has(input[value="local"]:checked) .gu-newissue__areaplace { display: block; }
+.gu-newissue__area:has(input[value="local"]:checked) .gu-newissue__areaplace,
+.gu-newissue__area:has(input[value="district"]:checked) .gu-newissue__areadistrict { display: block; }
 .gu-newissue__areadetail .gu-input { inline-size: 100%; box-sizing: border-box; }
 @media (max-width: 600px) {
   .gu-newtype__grid--four { grid-template-columns: 1fr 1fr; }
@@ -5497,3 +5498,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .gu-chartask__status { margin: 8px 0 0; font-size: 0.8125rem; color: var(--gu-fg-3); }
 .gu-chartask__ask { margin: 12px 0 0; }
 .gu-chartpage__request { font-style: italic; }
+
+/* Step 3b (C7): the moderator page of districts. */
+.gu-districts__rename { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gu-districts__rename .gu-input { flex: 1 1 12rem; min-width: 0; }
+.gu-districts__rename .gu-join__formError { flex-basis: 100%; margin: 0; }
+.gu-districts__merge { display: grid; gap: 12px; }

@@ -74,7 +74,7 @@ def _end_day(local):
 
 _FORM_FIELDS = ('title', 'intro', 'kind', 'event_id', 'event_name', 'event_note', 'event_location', 'event_online_between',
                 'support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote',
-                'area_scope', 'area_region', 'area_country', 'area_place', 'theme') + tuple(
+                'area_scope', 'area_region', 'area_country', 'area_place', 'area_district', 'theme') + tuple(
                 f'{name}_{part}' for name, _t in issues.SCHEDULE_FIELDS for part in ('date', 'time'))
 _FORM_LISTS = ('event_day', 'event_from', 'event_to')
 _NEW_FACT_KEYS = ('text', 'direction', 'source', 'type')
@@ -147,14 +147,16 @@ def index():
     # Step 1q (D): the dot before what is new, in one query (behind NEW_MARKERS).
     from app import new_markers
     new_states = new_markers.states([row[0] for row in rows], current_user)
-    filtered = bool(choices['q'] or choices['gebied'] or choices['land'] or choices['thema']
+    filtered = bool(choices['q'] or choices['gebied'] or choices['land'] or choices['thema'] or choices['regio']
                     or choices['stand'] != 'alle')
     # The address of the list without the count, for the links (status, Show more).
     keep = {k: v for k, v in choices.items() if v and k != 'aantal' and
             not (k == 'stand' and v == 'alle') and not (k == 'sorteer' and v == 'actief')}
+    from app import areas, districts
     return render_template('issues/index.html', rows=rows, total=total, choices=choices, keep=keep,
                            filtered=filtered, loaded_events=loaded, new_states=new_states,
-                           countries=participants.country_choices(lang))
+                           countries=participants.country_choices(lang) if areas.has_world_regions() else [],
+                           districts_list=districts.choices() if 'district' in areas.scopes() else [])
 
 
 @issues_bp.route('/gesprekken/nieuw', methods=['GET', 'POST'])
@@ -1035,10 +1037,9 @@ def set_area(issue_id):
         abort(403)
     _require_csrf()
     back = safe_next(request.form.get('next'), url_for('admin.issue_manage', issue_id=issue.id))
-    values, errors = areas.parse(request.form)
+    values, errors = areas.parse(request.form, current_user)
     if errors:
-        _stash_form_state('issue_area', errors, {k: request.form.get(k, '') for k in
-                                                 ('area_scope', 'area_region', 'area_country', 'area_place')})
+        _stash_form_state('issue_area', errors, {k: request.form.get(k, '') for k in areas.FIELDS})
         return redirect(back + '#gebied', code=303)
     for key, value in values.items():
         setattr(issue, key, value)

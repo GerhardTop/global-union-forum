@@ -420,3 +420,6 @@ msgstr "Moderators may delete recommendations under their own issue"
 msgid "When this is off, a moderator can only hide those proposals, not delete them."
 msgstr "When this is off, a moderator can only hide those recommendations, not delete them."
 
+msgctxt "area"
+msgid "Local"
+msgstr "City or municipality"

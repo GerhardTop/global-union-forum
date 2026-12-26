@@ -433,7 +433,9 @@ _POLISH_COLUMNS = {
                ('area_scope', 'VARCHAR(10) NULL'), ('area_region', 'VARCHAR(10) NULL'),
                ('area_country', 'VARCHAR(2) NULL'), ('area_place', 'VARCHAR(120) NULL'),
                # Step 3b (B): the theme of an issue (app/themes.py).
-               ('theme', 'VARCHAR(20) NULL')),
+               ('theme', 'VARCHAR(20) NULL'),
+               # Step 3b (C): the district of an issue (the table districts comes from db.create_all()).
+               ('area_district_id', 'INTEGER NULL REFERENCES districts(id)')),
     # Delete rights step 1: a proposal can be soft-hidden (the table
     # moderation_actions comes from db.create_all()).
     'issue_proposals': (('hidden_at', 'TIMESTAMP NULL'),
@@ -882,6 +884,8 @@ def create_app():
     tenants.check_databases(app)
     tenants.check_secrets(app)
     tenants.check_palettes(app)
+    from app import areas as _area_kinds
+    _area_kinds.check_scopes(app)
     # Links in mails on the primary domain of the brand (app/tenants.py,
     # external_url): in production; elsewhere they follow the request.
     app.config["TENANT_URLS"] = _production
