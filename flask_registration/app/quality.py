@@ -516,8 +516,8 @@ _ITEM_JUDGE_SYSTEM = (
 _ITEM_ON_TOPIC = {
     'issue': ("an issue fits {site_short} when it is a political or societal question. If it is "
               "not (for example \"Does Santa Claus really exist?\"), choose doubt."),
-    'proposal': ("a proposal answers the question of its issue. A proposal that has nothing to do "
-                 "with the question is at least doubt; a loosely related proposal stays allowed."),
+    'proposal': ("a {proposal} answers the question of its issue. A {proposal} that has nothing to do "
+                 "with the question is at least doubt; a loosely related {proposal} stays allowed."),
 }
 
 _ITEM_JUDGE_SCHEMA = {
@@ -539,8 +539,8 @@ def _item_texts(kind, item):
         return 'issue', text, item.lang
     issue = item.issue
     text = (f'Question of the issue: {issue.title if issue else ""}\n\n'
-            f'Statement of the proposal: {item.statement}\n\nExplanation:\n{item.explanation or ""}')
-    return 'proposal', text, item.lang
+            + tenants.named('Statement of the {proposal}: ') + f'{item.statement}\n\nExplanation:\n{item.explanation or ""}')
+    return tenants.named('{proposal}'), text, item.lang
 
 
 def judge_item(kind, item_id, client=None):

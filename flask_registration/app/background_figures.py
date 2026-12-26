@@ -256,7 +256,7 @@ _TERMS_SYSTEM = (
 
 _SELECTION_SYSTEM = (
     "You choose background figures for an issue on {site}, a deliberation platform where "
-    "people discuss proposals and vote on them. You only choose; the figures come straight from Our "
+    "people discuss {proposals} and vote on them. You only choose; the figures come straight from Our "
     "World in Data (OWID) and the platform draws the charts itself. You never write a number.\n\n"
     "Rules:\n"
     "1. Prefer one strong chart over several weak ones; at most four in total (the existing ones count). "
@@ -275,9 +275,9 @@ _SELECTION_SYSTEM = (
     "average. For questions about responsibility or contribution, one chart of each kind can both be useful, "
     "as two different aspects.\n"
     "3. Balance: among charts that each clearly belong to the issue, prefer a set that is relevant to "
-    "several proposals or sides of the issue, not only to one. Never add a loosely related chart for the "
-    "sake of balance. For each chart, say for which proposals it is relevant.\n"
-    "4. Countries: a) first the countries named in the issue or the proposals; b) otherwise a fixed set "
+    "several {proposals} or sides of the issue, not only to one. Never add a loosely related chart for the "
+    "sake of balance. For each chart, say for which {proposals} it is relevant.\n"
+    "4. Countries: a) first the countries named in the issue or the {proposals}; b) otherwise a fixed set "
     "per region: Europe: Germany, France, Netherlands, Poland; world: United States, China, India, "
     "European Union (27); c) never choose countries to support a position, and never look for "
     f"outliers. At most {MAX_COUNTRIES} countries, written exactly as in the candidate's entities. "
@@ -291,7 +291,7 @@ _SELECTION_SYSTEM = (
     "explain a longer period in the reason.\n"
     "7. Reason: one or two sentences in plain English that say what the chart shows and which question "
     "about the issue it helps to answer. Do not repeat or paraphrase the positions or wording of any "
-    "proposal, and do not suggest which proposal is better. Each reason must stand on its own. Do not refer "
+    "{proposal}, and do not suggest which {proposal} is better. Each reason must stand on its own. Do not refer "
     "to other charts, since some may be dropped by the checks.\n\n"
     "Answer with JSON only, in this form:\n"
     '{"charts": [{"slug": "...", "compare": "countries" or "blocks", "countries": ["..."], '
@@ -606,17 +606,17 @@ def _candidate_lines(ctx, hit, both):
 def selection_prompt(ctx, candidates, both=False):
     lines = _issue_block(ctx)
     if ctx.proposals:
-        lines.append('Proposals:')
+        lines.append(tenants.named('{Proposals}:'))
         lines.extend(f'- id {p.id}: {p.statement}' for p in ctx.proposals)
     else:
-        lines.append('There are no proposals yet: balance the charts over the sides of the issue '
-                     '(relevant_for stays empty).')
+        lines.append(tenants.named('There are no {proposals} yet: balance the charts over the sides of the issue '
+                     '(relevant_for stays empty).'))
     if ctx.trigger == 'request':
         lines.extend(_request_lines(ctx))
         lines.append('Choose at most one chart, and no link_existing. If no candidate fits the request and the '
                      'issue, choose none and say why in none_reason.')
     if ctx.trigger == 'proposal' and ctx.proposal is not None:
-        lines.append(f'A new proposal was just made (id {ctx.proposal.id}). Mainly say which existing charts '
+        lines.append(tenants.named('A new {proposal} was just made') + f' (id {ctx.proposal.id}). Mainly say which existing charts '
                      'belong to it (link_existing); add a new chart only when it really adds something.')
     # Rule 4, decided by the app: only these countries may be chosen.
     named = [owid_name(c) for c in ctx.named]
@@ -624,11 +624,11 @@ def selection_prompt(ctx, candidates, both=False):
     if ctx.area_countries is not None:
         # Step 1t2: the area of the issue decides the countries and the average.
         if named:
-            lines.append('Countries you may choose (named in the issue or the proposals): ' + ', '.join(named))
+            lines.append(tenants.named('Countries you may choose (named in the issue or the {proposals}): ') + ', '.join(named))
         lines.append(f'Countries of the area of the issue ({ctx.area_name}) you may choose: ' + ', '.join(fill))
         lines.append(f'The average may be {ctx.average_hint} if the source has it.')
     elif named:
-        lines.append('Countries you may choose (named in the issue or the proposals): ' + ', '.join(named))
+        lines.append(tenants.named('Countries you may choose (named in the issue or the {proposals}): ') + ', '.join(named))
         if fill:
             lines.append(f'Only to fill up to {MAX_COUNTRIES} countries, from the fixed set of the region '
                          f'({ctx.region}): ' + ', '.join(fill))
@@ -649,7 +649,7 @@ def selection_prompt(ctx, candidates, both=False):
             countries = ', '.join(names.get(k, k) for k in chart.entity_keys)
             lines.append(f'- fact_post_id {chart.post_id}: {memory_key(chart.source, chart.slug)} "{title}" '
                          f'({countries}); '
-                         f'linked to proposals {_links_of(chart)}')
+                         + tenants.named('linked to {proposals} ') + str(_links_of(chart)))
     lines.append('Candidates:')
     for hit in candidates:
         lines.append(_candidate_lines(ctx, hit, both))

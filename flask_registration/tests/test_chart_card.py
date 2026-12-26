@@ -168,8 +168,12 @@ def test_recent_enough_data_stays(app, db, make_user, made, started, watched):
     assert chart.year_to == 2025
 
 
-def test_the_prompt_has_the_sharper_rules():
+def test_the_prompt_has_the_sharper_rules(app):
     # Step 1t (C2): one strong chart; a second only when it clearly belongs too.
-    assert 'Add a second chart only if it clearly belongs to the issue as well' in bf._SELECTION_SYSTEM
-    assert 'Do not repeat or paraphrase the positions or wording of any proposal' in bf._SELECTION_SYSTEM
+    # Step 3b: the prompt as it is sent (with the words of the brand, here gu).
+    from app import tenants
+    with app.app_context():
+        prompt = tenants.named(bf._SELECTION_SYSTEM)
+    assert 'Add a second chart only if it clearly belongs to the issue as well' in prompt
+    assert 'Do not repeat or paraphrase the positions or wording of any proposal' in prompt
     assert bf.MAX_DATA_AGE_YEARS == 5

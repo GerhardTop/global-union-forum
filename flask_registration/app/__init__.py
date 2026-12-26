@@ -944,6 +944,7 @@ def create_app():
         return response
 
     babel.init_app(app, locale_selector=get_locale)
+    i18n.install_brand_catalogues(babel, app)
     oauth.register(
         name='google',
         client_id=app.config['GOOGLE_CLIENT_ID'],

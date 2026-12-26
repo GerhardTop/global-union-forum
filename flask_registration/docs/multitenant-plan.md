@@ -269,3 +269,16 @@ Stap 2 en 3 staan live, met `MULTITENANT` uit: globalunionforum.org is niet zich
 | Adressen | afzender (bijvoorbeeld `Wikipolitics <noreply@wikipolitics.nl>`), eventueel een antwoordadres, en de adressen voor feedback, contact en privacy |
 | Talen | welke van de vijf talen aan staan |
 
+
+## 15. Stand na stap 3b (december 2026)
+
+Stap 3b (besluit B14) maakt eigen woorden, thema's, gebieden en fases per merk mogelijk. Wikipolitics is het eerste merk dat ze gebruikt; het staat nog niet in het register van productie (`tenants.wikipolitics()`, voor de tests en de lokale weergave; in het register zetten is stap 4). `MULTITENANT` staat uit; gu is niet veranderd (paginavergelijking na elk deel).
+
+**Deel A, eigen woorden.** De catalogus per merk uit 6.2: `app/brands/<slug>/translations/`, gelezen vóór de gedeelde (`i18n.install_brand_catalogues`). Wikipolitics heeft er een in nl en en (125 teksten). Keuzes:
+
+- **De slug van Wikipolitics is `wp`**, zoals de namen in 11 al aannamen (`DATABASE_URL_WP`, `SECRET_KEY_WP`, `GOOGLE_CLIENT_ID_WP`).
+- **Wikipolitics staat voorlopig op nl en en** (`ENABLED_LANGUAGES`): alleen in die talen heeft het eigen woorden. Een andere taal aanzetten vraagt eerst de catalogus in die taal.
+- **Geen extract of update voor de catalogus van een merk**: hij heeft alleen msgids van de gedeelde catalogus; een test bewaakt dat, en dat elke gedeelde tekst met de woorden een eigen versie heeft.
+- **Prompts**: de keuze van de achtergrondcijfers (de reden bij een grafiek) en het oordeel over een voorstel (de uitleg die de auteur leest) noemen de woorden van het merk (`{proposal}` in `tenants.named`); de andere prompts oordelen intern en blijven gelijk. De sleutels van het antwoord (`proposal_ids`) blijven, want de code leest ze.
+- **"the proposer"** in de Engelse uitleg van de FAQ wordt bij Wikipolitics "the author".
+- Open vraag 11 is daarmee beantwoord: een eigen woordenlijst per merk, via de catalogus (B14).

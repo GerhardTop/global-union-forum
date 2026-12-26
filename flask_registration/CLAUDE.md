@@ -153,6 +153,15 @@ Een taal aanzetten (voorbeeld de), vanuit `flask_registration/`:
 
 Een machinevertaling staat in het register met `"reviewed": False`; de footer zegt dan in die taal dat de pagina automatisch vertaald is. Geef de AI-taalregel voor de kwaliteitsprompt zo nodig een eigen regel in `_OWN_LANGUAGE_RULES` (app/quality.py), zoals voor nl, de, es en fr (je/jij, du, tú, vous). Naleesbestand: `python i18n_review.py export de` schrijft `docs/i18n/review_de.csv` (bron, translator-comment, EN, NL, vertaling; manifest en spelregels bovenaan); na correcties door een moedertaalspreker zet `python i18n_review.py apply de` ze terug in de .po en .mo (met controle op placeholders en streepjes). Exporteer opnieuw na elke wijziging in de catalogus (tests/test_i18n_review.py bewaakt dat het bestand actueel is); zet `reviewed` op `True` als de taal helemaal is nagelezen.
 
+### Een catalogus per merk
+
+Een merk kan per taal een kleine eigen catalogus hebben met alleen de teksten die anders zijn: `app/brands/<slug>/translations/<taal>/LC_MESSAGES/messages.po` (en de .mo). De app leest eerst die van het merk, dan de gedeelde (`i18n.install_brand_catalogues`: het geheugen van Flask-Babel heeft het merk in de sleutel), ook voor meervoud, context, lazy teksten, mails, meldingen en threads. Wikipolitics (`wp`) zegt zo "aanbeveling" en "dialoog" (en "recommendation" en "dialogue") in plaats van "voorstel" en "discussie".
+
+- De msgid is die van de gedeelde catalogus; de catalogus van een merk heeft geen eigen msgids (geen extract of update). Schrijf altijd de hele zin opnieuw, met lidwoord en verwijzing ("het voorstel ... het" wordt "de aanbeveling ... die"), nooit zoeken en vervangen. Placeholders gelijk aan de msgid, geen lege of fuzzy items, geen streepjes.
+- Na een wijziging: `pybabel compile -d app/brands/<slug>/translations` en commit de .po en .mo.
+- Een nieuwe gedeelde tekst met "voorstel" of "discussie" (nl) of "proposal" of "discussion" (en) krijgt in dezelfde stap een versie in `app/brands/wp/translations/nl` en `en`; tests/test_brand_words.py faalt anders (een tekst die alleen bij gu hoort, staat daar op `NOT_FOR_WP` met reden). Dezelfde test rendert de pagina's, mails en meldingen van Wikipolitics in nl en en.
+- Een prompt waarvan een deelnemer de uitkomst leest, noemt de woorden als `{proposal}`, `{proposals}`, `{Proposal}`, `{Proposals}` of `{discussion}` (`tenants.named`, uit de catalogus van het merk); een prompt die alleen intern oordeelt, blijft gelijk. Adressen, namen in de code en de database veranderen niet.
+
 ### Inhoud in meerdere talen
 
 De opzet van de machinevertaling (besluiten, label, stemblok, lijsten, achtergrondtaak en vangnet) staat in `docs/i18n/machinevertaling.md`; lees die bij elke bouwstap die inhoud toont of vertaalt.

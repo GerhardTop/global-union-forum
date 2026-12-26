@@ -1,0 +1,422 @@
+# The texts of Wikipolitics that differ from the shared catalogue (step 3b).
+# Only whole sentences; the msgid is the shared one. See CLAUDE.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wikipolitics\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "How does an issue go, from discussion to vote?"
+msgstr "How does an issue go, from dialogue to vote?"
+
+msgid "Someone starts an issue with a question or problem. In the first phase, facts and discussion, you bring in facts, research and media and discuss it together. Proposals come out of that. After that, the proposer can revise a proposal. Then there is a vote. If the initiator chose so, a summary proposal follows, with a new vote. Finally there is the follow-up phase: what happens with it, such as lobbying, media or implementation."
+msgstr "Someone starts an issue with a question or problem. In the first phase, facts and dialogue, you bring in facts, research and media and discuss it together. Recommendations come out of that. After that, the author can revise a recommendation. Then there is a vote. If the initiator chose so, a summary recommendation follows, with a new vote. Finally there is the follow-up phase: what happens with it, such as lobbying, media or implementation."
+
+msgid "How do proposals come about, and how is the vote held?"
+msgstr "How do recommendations come about, and how is the vote held?"
+
+msgid "Proposals come out of the discussion. A proposal goes on the voting list as soon as enough people support it. Each proposal is voted on with for, against or abstain. Based on all proposals and the discussion, the initiator can adjust the issue and make a summary proposal. The participants can then vote on that again."
+msgstr "Recommendations come out of the dialogue. A recommendation goes on the voting list as soon as enough people support it. Each recommendation is voted on with for, against or abstain. Based on all recommendations and the dialogue, the initiator can adjust the issue and make a summary recommendation. The participants can then vote on that again."
+
+msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
+msgstr "A medal that is given automatically to a contribution that moves the dialogue forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
+
+msgid "How does the order Best work in a discussion?"
+msgstr "How does the order Best work in a dialogue?"
+
+msgid "We want you to be able to join the discussion freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
+msgstr "We want you to be able to join the dialogue freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
+
+msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
+msgstr "Your contributions stay, but are no longer linked to your name. That way, the dialogues and votes others took part in keep their coherence. Only the link to you disappears."
+
+msgid "Making proposals"
+msgstr "Making recommendations"
+
+msgid "Adjust the proposals"
+msgstr "Adjusting the recommendations"
+
+msgid "Summary proposal"
+msgstr "Summary recommendation"
+
+msgid "Facts and discussion"
+msgstr "Facts and dialogue"
+
+msgid "Revise the proposal"
+msgstr "Revise the recommendation"
+
+msgid "Forum · proposal"
+msgstr "Forum · recommendation"
+
+msgid "Your proposal reaches the threshold or moves a phase on"
+msgstr "Your recommendation reaches the threshold or moves a phase on"
+
+msgctxt "notification subject"
+msgid "a proposal"
+msgstr "a recommendation"
+
+#, python-format
+msgid "Your proposal on %(title)s has enough support and is on the voting list."
+msgstr "Your recommendation on %(title)s has enough support and is on the voting list."
+
+#, python-format
+msgid "A new voting round on your proposal %(title)s has opened."
+msgstr "A new voting round on your recommendation %(title)s has opened."
+
+#, python-format
+msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
+msgstr "Your recommendation %(title)s moves on to the next phase: %(phase)s."
+
+msgid "News about your proposal"
+msgstr "News about your recommendation"
+
+msgid "Proposals"
+msgstr "Recommendations"
+
+msgid "Versions of a proposal"
+msgstr "Versions of a recommendation"
+
+msgid "The statement of a proposal can only be changed in the revision phase."
+msgstr "The statement of a recommendation can only be changed in the revision phase."
+
+msgid "You already support this proposal."
+msgstr "You already support this recommendation."
+
+msgid "The proposal has been deleted."
+msgstr "The recommendation has been deleted."
+
+msgid "Make your point as specific as possible: an example, a figure, a proposal. One clear argument beats ten vague ones."
+msgstr "Make your point as specific as possible: an example, a figure, a recommendation. One clear argument beats ten vague ones."
+
+msgid "When you last opened an issue or a proposal, so that we can show you what is new since then."
+msgstr "When you last opened an issue or a recommendation, so that we can show you what is new since then."
+
+msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
+msgstr "Drafts: what you type in a contribution, reaction, issue, recommendation or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
+
+msgid "Proposals: maximum duration per phase"
+msgstr "Recommendations: maximum duration per phase"
+
+msgid "A public proposal has a fixed schedule. The starter chooses a duration per phase, up to these maximums. New maximums apply to new proposals; existing schedules stay as they are."
+msgstr "A public recommendation has a fixed schedule. The starter chooses a duration per phase, up to these maximums. New maximums apply to new recommendations; existing schedules stay as they are."
+
+#, python-format
+msgid "Issues, proposals, their versions, the follow-up updates and facts are translated into every language right after saving. Below: the fields that still have no current translation. The hourly tick translates at most %(num)d of them; the button translates the backlog now, in the background."
+msgstr "Issues, recommendations, their versions, the follow-up updates and facts are translated into every language right after saving. Below: the fields that still have no current translation. The hourly tick translates at most %(num)d of them; the button translates the backlog now, in the background."
+
+msgid "What changed in the proposals you follow:"
+msgstr "What changed in the recommendations you follow:"
+
+msgid "You receive this because you follow these proposals. You can turn off the email in your profile:"
+msgstr "You receive this because you follow these recommendations. You can turn off the email in your profile:"
+
+#, python-format
+msgid "%(num)d proposal"
+msgid_plural "%(num)d proposals"
+msgstr[0] "%(num)d recommendation"
+msgstr[1] "%(num)d recommendations"
+
+msgctxt "delete count"
+msgid "proposal"
+msgid_plural "proposals"
+msgstr[0] "recommendation"
+msgstr[1] "recommendations"
+
+msgctxt "delete count"
+msgid "message in the discussion"
+msgid_plural "messages in the discussion"
+msgstr[0] "message in the dialogue"
+msgstr[1] "messages in the dialogue"
+
+msgid "Support needed for a proposal"
+msgstr "Support needed for a recommendation"
+
+msgid "With 0 a proposal goes to the vote straight away."
+msgstr "With 0 a recommendation goes to the vote straight away."
+
+msgid "End with a summary proposal"
+msgstr "End with a summary recommendation"
+
+msgid "The event disappears with all its issues, proposals and votes."
+msgstr "The event disappears with all its issues, recommendations and votes."
+
+msgid "The proposals go to the vote. The voting rules are fixed."
+msgstr "The recommendations go to the vote. The voting rules are fixed."
+
+msgid "Participants can then no longer add new proposals or facts."
+msgstr "Participants can then no longer add new recommendations or facts."
+
+msgid "Voting on the summary proposal closes and the result is fixed."
+msgstr "Voting on the summary recommendation closes and the result is fixed."
+
+msgid "The issue has been reopened for discussion"
+msgstr "The issue has been reopened for dialogue"
+
+msgid "no proposals were on the voting list."
+msgstr "no recommendations were on the voting list."
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open until %(date)s"
+msgstr "Summary recommendation %(statement)s: voting open until %(date)s"
+
+#, python-format
+msgid "Summary proposal %(statement)s: rejected, no valid votes"
+msgstr "Summary recommendation %(statement)s: rejected, no valid votes"
+
+#, python-format
+msgid "Summary proposal %(statement)s: adopted with %(pct)s%% in favour"
+msgstr "Summary recommendation %(statement)s: adopted with %(pct)s%% in favour"
+
+#, python-format
+msgid "Summary proposal %(statement)s: rejected with %(pct)s%% in favour"
+msgstr "Summary recommendation %(statement)s: rejected with %(pct)s%% in favour"
+
+msgid "In discussion"
+msgstr "In dialogue"
+
+msgid "Bring in facts and arguments and discuss the proposal."
+msgstr "Bring in facts and arguments and discuss the recommendation."
+
+msgid "The proposer revises the proposal based on the discussion."
+msgstr "The author revises the recommendation based on the dialogue."
+
+msgid "Phases of the proposal"
+msgstr "Phases of the recommendation"
+
+msgid "Lay the proposal before the public again: a new voting period on the same statement. Facts and discussion stay."
+msgstr "Lay the recommendation before the public again: a new voting period on the same statement. Facts and dialogue stay."
+
+msgid "A proposal"
+msgstr "A recommendation"
+
+msgid "Kind of proposal"
+msgstr "Kind of recommendation"
+
+msgid "Public proposal"
+msgstr "Public recommendation"
+
+msgid "Choose a kind of proposal."
+msgstr "Choose a kind of recommendation."
+
+msgid "Start proposal"
+msgstr "Start recommendation"
+
+msgid "Proposal"
+msgstr "Recommendation"
+
+msgid "You follow this proposal. You get at most one summary a day."
+msgstr "You follow this recommendation. You get at most one summary a day."
+
+msgid "Follow this proposal"
+msgstr "Follow this recommendation"
+
+msgid "Reopening takes the issue back to the facts phase with a new schedule. Proposals, support and votes are kept, and the results are no longer final."
+msgstr "Reopening takes the issue back to the facts phase with a new schedule. Recommendations, support and votes are kept, and the results are no longer final."
+
+msgid "Yes, reopen this issue for discussion"
+msgstr "Yes, reopen this issue for dialogue"
+
+msgid "Why this proposal? Refer to the discussion and the facts."
+msgstr "Why this recommendation? Refer to the dialogue and the facts."
+
+msgid "A summary proposal is now being made based on all proposals and the discussion. The participants then vote on it again."
+msgstr "A summary recommendation is now being made based on all recommendations and the dialogue. The participants then vote on it again."
+
+msgid "The initiator is now making a summary proposal based on all proposals and the discussion. The participants then vote on it again."
+msgstr "The initiator is now making a summary recommendation based on all recommendations and the dialogue. The participants then vote on it again."
+
+msgid "As the initiator, you can now make a summary proposal based on all proposals and the discussion."
+msgstr "As the initiator, you can now make a summary recommendation based on all recommendations and the dialogue."
+
+msgid "You can now make a summary proposal based on all proposals and the discussion."
+msgstr "You can now make a summary recommendation based on all recommendations and the dialogue."
+
+msgid "Make the summary proposal"
+msgstr "Make the summary recommendation"
+
+msgid "You support this proposal"
+msgstr "You support this recommendation"
+
+msgid "This proposal is not on the voting list. Only proposals with enough support are voted on."
+msgstr "This recommendation is not on the voting list. Only recommendations with enough support are voted on."
+
+msgid "Voting on proposals on the voting list opens in the voting phase."
+msgstr "Voting on recommendations on the voting list opens in the voting phase."
+
+#, python-format
+msgid "%(num)d participant voted on at least one proposal."
+msgid_plural "%(num)d participants voted on at least one proposal."
+msgstr[0] "%(num)d participant voted on at least one recommendation."
+msgstr[1] "%(num)d participants voted on at least one recommendation."
+
+msgid "Filter proposals"
+msgstr "Filter recommendations"
+
+msgid "No proposals with this status."
+msgstr "No recommendations with this status."
+
+msgid "No proposals yet."
+msgstr "No recommendations yet."
+
+#, python-format
+msgid "<a href=\"%(url)s\">Log in</a> to make a proposal."
+msgstr "<a href=\"%(url)s\">Log in</a> to make a recommendation."
+
+#, python-format
+msgid "<a href=\"%(url)s\">Accept the conduct rules</a> to make a proposal."
+msgstr "<a href=\"%(url)s\">Accept the conduct rules</a> to make a recommendation."
+
+#, python-format
+msgid "Only proposals with enough support are voted on. Adopted with more than %(pct)s%% in favour of the valid votes."
+msgstr "Only recommendations with enough support are voted on. Adopted with more than %(pct)s%% in favour of the valid votes."
+
+msgid "At the end, the initiator can make a summary proposal, which is voted on again."
+msgstr "At the end, the initiator can make a summary recommendation, which is voted on again."
+
+msgid "Adjust the proposal"
+msgid_plural "Adjust the proposals"
+msgstr[0] "Adjusting the recommendation"
+msgstr[1] "Adjusting the recommendations"
+
+msgid "Link to a proposal"
+msgstr "Link to a recommendation"
+
+#, python-format
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it again, for %(days)s days, with the same threshold."
+msgstr "Based on all recommendations and the dialogue, you make one summary recommendation. The participants vote on it again, for %(days)s days, with the same threshold."
+
+msgid "The proposals and their results"
+msgstr "The recommendations and their results"
+
+msgid "Submit the summary proposal"
+msgstr "Submit the summary recommendation"
+
+msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
+msgstr "A recommendation goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
+
+msgid "With this proposal"
+msgstr "With this recommendation"
+
+msgid "Anyone can link facts, also facts that argue against the proposal. The direction stays visible."
+msgstr "Anyone can link facts, also facts that argue against the recommendation. The direction stays visible."
+
+msgid "This proposal is hidden. Only moderators can still see it."
+msgstr "This recommendation is hidden. Only moderators can still see it."
+
+msgid "Adjust proposal"
+msgstr "Adjust recommendation"
+
+msgid "Withdraw proposal"
+msgstr "Withdraw recommendation"
+
+msgid "You can withdraw your own proposal as long as nobody has reacted yet."
+msgstr "You can withdraw your own recommendation as long as nobody has reacted yet."
+
+msgid "New proposal"
+msgstr "New recommendation"
+
+msgid "Make a new proposal"
+msgstr "Make a new recommendation"
+
+msgid "The fact goes into the shared list of this issue and is linked to your proposal."
+msgstr "The fact goes into the shared list of this issue and is linked to your recommendation."
+
+msgid "Post proposal"
+msgstr "Post recommendation"
+
+msgid "Others can support your proposal."
+msgstr "Others can support your recommendation."
+
+msgid "Discussion"
+msgstr "Dialogue"
+
+msgid "This issue has no discussion yet."
+msgstr "This issue has no dialogue yet."
+
+msgid "You earn a quality mark with a well argued contribution to a discussion."
+msgstr "You earn a quality mark with a well argued contribution to a dialogue."
+
+msgid "Permanently delete proposal"
+msgstr "Permanently delete recommendation"
+
+msgctxt "delete count"
+msgid "proposal version"
+msgid_plural "proposal versions"
+msgstr[0] "recommendation version"
+msgstr[1] "recommendation versions"
+
+msgctxt "delete count"
+msgid "reaction to the proposal"
+msgid_plural "reactions to the proposal"
+msgstr[0] "reaction to the recommendation"
+msgstr[1] "reactions to the recommendation"
+
+msgid "Which proposals"
+msgstr "Which recommendations"
+
+msgid "No hidden proposals."
+msgstr "No hidden recommendations."
+
+msgid "No visible proposals."
+msgstr "No visible recommendations."
+
+msgid "Hide proposals here and make them visible again"
+msgstr "Hide recommendations here and make them visible again"
+
+msgid "Delete proposals under this issue"
+msgstr "Delete recommendations under this issue"
+
+msgid "Deleting proposals is turned off for moderators"
+msgstr "Deleting recommendations is turned off for moderators"
+
+#, python-format
+msgid "A senior moderator may delete all proposals. An admin may do everything. You set these rights under %(rights_word)s."
+msgstr "A senior moderator may delete all recommendations. An admin may do everything. You set these rights under %(rights_word)s."
+
+#, python-format
+msgid "A senior moderator may delete all proposals. An admin may do everything. An admin sets these rights under %(rights_word)s."
+msgstr "A senior moderator may delete all recommendations. An admin may do everything. An admin sets these rights under %(rights_word)s."
+
+msgid "Proposal · reason"
+msgstr "Recommendation · reason"
+
+msgid "Click <strong>Manage</strong> next to an issue to hide or delete proposals and to manage the issue. The issue label on a report leads to the same page."
+msgstr "Click <strong>Manage</strong> next to an issue to hide or delete recommendations and to manage the issue. The issue label on a report leads to the same page."
+
+msgid "Reported proposal"
+msgstr "Reported recommendation"
+
+msgid "The proposal in the conversation"
+msgstr "The recommendation in the conversation"
+
+msgid "Reports on this proposal"
+msgstr "Reports on this recommendation"
+
+msgid "This is your own proposal: another moderator decides."
+msgstr "This is your own recommendation: another moderator decides."
+
+msgid "Choose what happens to the proposal. The author is notified and can object."
+msgstr "Choose what happens to the recommendation. The author is notified and can object."
+
+msgid "Do nothing, the proposal stays"
+msgstr "Do nothing, the recommendation stays"
+
+msgid "on a proposal"
+msgstr "on a recommendation"
+
+msgid "A proposal is not moved or hidden on its own. Deleting a whole proposal comes in a later step."
+msgstr "A recommendation is not moved or hidden on its own. Deleting a whole recommendation comes in a later step."
+
+msgid "By default a senior moderator only deletes proposals; deleting issues then stays with the admin."
+msgstr "By default a senior moderator only deletes recommendations; deleting issues then stays with the admin."
+
+msgid "Moderators may delete proposals under their own issue"
+msgstr "Moderators may delete recommendations under their own issue"
+
+msgid "When this is off, a moderator can only hide those proposals, not delete them."
+msgstr "When this is off, a moderator can only hide those recommendations, not delete them."
+

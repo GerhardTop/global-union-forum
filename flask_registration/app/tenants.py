@@ -570,6 +570,32 @@ def _gu_settings():
     })
 
 
+# Wikipolitics (step 3b): its entry and settings, for the tests and the local
+# view (`flask --app run wikipolitics`). Not in the register of production
+# (_code_source): that is step 4.
+WIKIPOLITICS = 'wp'
+
+
+def _wp_settings():
+    return MappingProxyType({
+        'SITE_NAME': 'Wikipolitics',
+        'SITE_SHORT_NAME': 'Wikipolitics',
+        'STATUS': STATUS_PREPARATION,
+        'ENABLED_LANGUAGES': ('nl', 'en'),
+        'EVENTS': True,
+        # A recognisable palette for the tests; the real one follows in step 4.
+        'COLORS': MappingProxyType({'primary': '#7a3b69', 'accent': '#b8641f', 'accent2': '#3d7f5a'}),
+        'STYLE_ELEMENT': MappingProxyType({'shape': 'dots', 'colors': ('#7a3b69', '#b8641f', '#3d7f5a')}),
+        'PLACE': 'Amsterdam',
+    })
+
+
+def wikipolitics():
+    """The entry of Wikipolitics (slug wp), with its own database and secret."""
+    return Tenant(slug=WIKIPOLITICS, primary_domain='wikipolitics.nl', other_domains=('www.wikipolitics.nl',),
+                  database_env='DATABASE_URL_WP', secret_env='SECRET_KEY_WP', settings=_wp_settings())
+
+
 def _brand_default(tenant, name):
     """The neutral value of an identity setting a brand did not set."""
     if name in BRAND_DEFAULTS:
@@ -620,8 +646,16 @@ def setting(name, app=None, default=_MISSING):
 
 def named(text):
     """`text` with the name of the current brand for {site} and {site_short}:
-    the prompts and other fixed texts in code that name the platform."""
-    return text.replace('{site_short}', setting('SITE_SHORT_NAME')).replace('{site}', setting('SITE_NAME'))
+    the prompts and other fixed texts in code that name the platform; and the
+    words of the brand, in English, for {proposal}, {proposals}, {Proposal},
+    {Proposals} and {discussion} (i18n.prompt_words)."""
+    text = text.replace('{site_short}', setting('SITE_SHORT_NAME')).replace('{site}', setting('SITE_NAME'))
+    if '{proposal' in text or '{Proposal' in text or '{discussion}' in text:
+        # Step 3b: a prompt whose outcome a participant reads gets the words of the brand.
+        from app import i18n
+        for key, word in i18n.prompt_words().items():
+            text = text.replace(key, word)
+    return text
 
 
 def has_feature(name):

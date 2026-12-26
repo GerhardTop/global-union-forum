@@ -1,0 +1,422 @@
+# The texts of Wikipolitics that differ from the shared catalogue (step 3b).
+# Only whole sentences; the msgid is the shared one. See CLAUDE.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wikipolitics\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "How does an issue go, from discussion to vote?"
+msgstr "Hoe verloopt een vraagstuk, van dialoog tot stemming?"
+
+msgid "Someone starts an issue with a question or problem. In the first phase, facts and discussion, you bring in facts, research and media and discuss it together. Proposals come out of that. After that, the proposer can revise a proposal. Then there is a vote. If the initiator chose so, a summary proposal follows, with a new vote. Finally there is the follow-up phase: what happens with it, such as lobbying, media or implementation."
+msgstr "Iemand start een vraagstuk met een vraag of probleem. In de eerste fase, feiten en dialoog, breng je feiten, onderzoek en media in en bespreek je het samen. Daar komen aanbevelingen uit voort. Daarna kan de inbrenger een aanbeveling bijstellen. Vervolgens wordt er gestemd. Als de initiatiefnemer dat koos, volgt een samenvattende aanbeveling met een nieuwe stemming. Tot slot volgt de vervolgfase: wat gebeurt ermee, zoals lobby, media of uitvoering."
+
+msgid "How do proposals come about, and how is the vote held?"
+msgstr "Hoe ontstaan aanbevelingen en hoe wordt erover gestemd?"
+
+msgid "Proposals come out of the discussion. A proposal goes on the voting list as soon as enough people support it. Each proposal is voted on with for, against or abstain. Based on all proposals and the discussion, the initiator can adjust the issue and make a summary proposal. The participants can then vote on that again."
+msgstr "Aanbevelingen komen voort uit de dialoog. Een aanbeveling komt op de stemlijst zodra genoeg mensen haar steunen. Er wordt per aanbeveling gestemd met voor, tegen of onthouding. Op basis van alle aanbevelingen en de dialoog kan de initiatiefnemer het vraagstuk aanpassen en een samenvattende aanbeveling doen. Daarover kunnen de deelnemers dan opnieuw stemmen."
+
+msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
+msgstr "Een medaille die automatisch wordt toegekend aan een bijdrage die de dialoog verder brengt. Dat kan met een nieuw argument of met een onderbouwing met een bron. Geen keurmerk is geen straf. Stijl en taalvaardigheid tellen niet mee."
+
+msgid "How does the order Best work in a discussion?"
+msgstr "Hoe werkt de volgorde Beste in een dialoog?"
+
+msgid "We want you to be able to join the discussion freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
+msgstr "We willen dat je vrijuit mee kunt doen aan de dialoog, zonder dat je hier aan wie dan ook verantwoording moet afleggen. Een gebruikersnaam maakt dat mogelijk. Politieke deelname kan in veel landen risico's meebrengen. Een identiteitsdrempel sluit juist mensen uit die we willen bereiken."
+
+msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
+msgstr "Je bijdragen blijven staan, maar losgekoppeld van je naam. Zo houden de dialogen en stemmingen waaraan anderen hebben meegedaan hun samenhang. Alleen de koppeling met jou verdwijnt."
+
+msgid "Making proposals"
+msgstr "Aanbevelingen maken"
+
+msgid "Adjust the proposals"
+msgstr "Aanbevelingen aanpassen"
+
+msgid "Summary proposal"
+msgstr "Samenvattende aanbeveling"
+
+msgid "Facts and discussion"
+msgstr "Feiten en dialoog"
+
+msgid "Revise the proposal"
+msgstr "Aanbeveling bijstellen"
+
+msgid "Forum · proposal"
+msgstr "Forum · aanbeveling"
+
+msgid "Your proposal reaches the threshold or moves a phase on"
+msgstr "Je aanbeveling haalt de drempel of gaat een fase verder"
+
+msgctxt "notification subject"
+msgid "a proposal"
+msgstr "een aanbeveling"
+
+#, python-format
+msgid "Your proposal on %(title)s has enough support and is on the voting list."
+msgstr "Je aanbeveling bij %(title)s heeft genoeg steun en staat op de stemlijst."
+
+#, python-format
+msgid "A new voting round on your proposal %(title)s has opened."
+msgstr "Er is een nieuwe stemronde over je aanbeveling %(title)s."
+
+#, python-format
+msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
+msgstr "Je aanbeveling %(title)s gaat een fase verder: %(phase)s."
+
+msgid "News about your proposal"
+msgstr "Nieuws over je aanbeveling"
+
+msgid "Proposals"
+msgstr "Aanbevelingen"
+
+msgid "Versions of a proposal"
+msgstr "Versies van een aanbeveling"
+
+msgid "The statement of a proposal can only be changed in the revision phase."
+msgstr "De stelling van een aanbeveling kan alleen in de bijstelfase worden aangepast."
+
+msgid "You already support this proposal."
+msgstr "Je steunt deze aanbeveling al."
+
+msgid "The proposal has been deleted."
+msgstr "De aanbeveling is verwijderd."
+
+msgid "Make your point as specific as possible: an example, a figure, a proposal. One clear argument beats ten vague ones."
+msgstr "Maak je punt zo specifiek mogelijk: een voorbeeld, een cijfer, een aanbeveling. Liever één helder argument dan tien vage."
+
+msgid "When you last opened an issue or a proposal, so that we can show you what is new since then."
+msgstr "Wanneer je een vraagstuk of een aanbeveling voor het laatst opende, zodat we je kunnen laten zien wat er sindsdien nieuw is."
+
+msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
+msgstr "Concepten: wat je typt in een bijdrage, reactie, vraagstuk, aanbeveling of feit, wordt tijdelijk in je eigen browser bewaard, niet op onze server, zodat het niet verloren gaat als de pagina opnieuw laadt of je opnieuw inlogt. Het verdwijnt als je het plaatst, annuleert of uitlogt."
+
+msgid "Proposals: maximum duration per phase"
+msgstr "Aanbevelingen: maximale doorlooptijd per fase"
+
+msgid "A public proposal has a fixed schedule. The starter chooses a duration per phase, up to these maximums. New maximums apply to new proposals; existing schedules stay as they are."
+msgstr "Een publieke aanbeveling heeft een vaste planning. De starter kiest per fase een doorlooptijd, tot deze maxima. Nieuwe maxima gelden voor nieuwe aanbevelingen; bestaande planningen blijven zoals ze zijn."
+
+#, python-format
+msgid "Issues, proposals, their versions, the follow-up updates and facts are translated into every language right after saving. Below: the fields that still have no current translation. The hourly tick translates at most %(num)d of them; the button translates the backlog now, in the background."
+msgstr "Vraagstukken, aanbevelingen, hun versies, de vervolgupdates en feiten worden direct na het opslaan in elke taal vertaald. Hieronder: de velden die nog geen actuele vertaling hebben. De uurtik vertaalt er maximaal %(num)d; de knop vertaalt de achterstand nu, op de achtergrond."
+
+msgid "What changed in the proposals you follow:"
+msgstr "Wat er veranderde in de aanbevelingen die je volgt:"
+
+msgid "You receive this because you follow these proposals. You can turn off the email in your profile:"
+msgstr "Je krijgt dit omdat je deze aanbevelingen volgt. Je kunt de e-mail uitzetten in je profiel:"
+
+#, python-format
+msgid "%(num)d proposal"
+msgid_plural "%(num)d proposals"
+msgstr[0] "%(num)d aanbeveling"
+msgstr[1] "%(num)d aanbevelingen"
+
+msgctxt "delete count"
+msgid "proposal"
+msgid_plural "proposals"
+msgstr[0] "aanbeveling"
+msgstr[1] "aanbevelingen"
+
+msgctxt "delete count"
+msgid "message in the discussion"
+msgid_plural "messages in the discussion"
+msgstr[0] "bericht in de dialoog"
+msgstr[1] "berichten in de dialoog"
+
+msgid "Support needed for a proposal"
+msgstr "Steun nodig voor een aanbeveling"
+
+msgid "With 0 a proposal goes to the vote straight away."
+msgstr "Bij 0 gaat een aanbeveling meteen naar de stemming."
+
+msgid "End with a summary proposal"
+msgstr "Afsluiten met een samenvattende aanbeveling"
+
+msgid "The event disappears with all its issues, proposals and votes."
+msgstr "Het event verdwijnt met alle vraagstukken, aanbevelingen en stemmen."
+
+msgid "The proposals go to the vote. The voting rules are fixed."
+msgstr "De aanbevelingen gaan naar de stemming. De stemregels liggen vast."
+
+msgid "Participants can then no longer add new proposals or facts."
+msgstr "Deelnemers kunnen dan geen nieuwe aanbevelingen of feiten meer toevoegen."
+
+msgid "Voting on the summary proposal closes and the result is fixed."
+msgstr "Het stemmen over de samenvattende aanbeveling sluit en de uitslag ligt vast."
+
+msgid "The issue has been reopened for discussion"
+msgstr "Het vraagstuk is opnieuw opengesteld voor dialoog"
+
+msgid "no proposals were on the voting list."
+msgstr "er stonden geen aanbevelingen op de stemlijst."
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open until %(date)s"
+msgstr "Samenvattende aanbeveling %(statement)s: stemmen open tot %(date)s"
+
+#, python-format
+msgid "Summary proposal %(statement)s: rejected, no valid votes"
+msgstr "Samenvattende aanbeveling %(statement)s: verworpen, geen geldige stemmen"
+
+#, python-format
+msgid "Summary proposal %(statement)s: adopted with %(pct)s%% in favour"
+msgstr "Samenvattende aanbeveling %(statement)s: aangenomen met %(pct)s%% voor"
+
+#, python-format
+msgid "Summary proposal %(statement)s: rejected with %(pct)s%% in favour"
+msgstr "Samenvattende aanbeveling %(statement)s: verworpen met %(pct)s%% voor"
+
+msgid "In discussion"
+msgstr "In dialoog"
+
+msgid "Bring in facts and arguments and discuss the proposal."
+msgstr "Breng feiten en argumenten in en bespreek de aanbeveling."
+
+msgid "The proposer revises the proposal based on the discussion."
+msgstr "De indiener stelt de aanbeveling bij op basis van de dialoog."
+
+msgid "Phases of the proposal"
+msgstr "Fasen van de aanbeveling"
+
+msgid "Lay the proposal before the public again: a new voting period on the same statement. Facts and discussion stay."
+msgstr "Leg de aanbeveling opnieuw aan het publiek voor: een nieuwe stemperiode op dezelfde stelling. Feiten en dialoog blijven staan."
+
+msgid "A proposal"
+msgstr "Een aanbeveling"
+
+msgid "Kind of proposal"
+msgstr "Soort aanbeveling"
+
+msgid "Public proposal"
+msgstr "Publieke aanbeveling"
+
+msgid "Choose a kind of proposal."
+msgstr "Kies een soort aanbeveling."
+
+msgid "Start proposal"
+msgstr "Aanbeveling starten"
+
+msgid "Proposal"
+msgstr "Aanbeveling"
+
+msgid "You follow this proposal. You get at most one summary a day."
+msgstr "Je volgt deze aanbeveling. Je krijgt hoogstens één samenvatting per dag."
+
+msgid "Follow this proposal"
+msgstr "Volg deze aanbeveling"
+
+msgid "Reopening takes the issue back to the facts phase with a new schedule. Proposals, support and votes are kept, and the results are no longer final."
+msgstr "Opnieuw openstellen zet het vraagstuk terug naar de feitenfase, met een nieuwe planning. Aanbevelingen, steun en stemmen blijven bewaard, en de uitslagen liggen niet meer vast."
+
+msgid "Yes, reopen this issue for discussion"
+msgstr "Ja, stel dit vraagstuk opnieuw open voor dialoog"
+
+msgid "Why this proposal? Refer to the discussion and the facts."
+msgstr "Waarom deze aanbeveling? Verwijs naar de dialoog en de feiten."
+
+msgid "A summary proposal is now being made based on all proposals and the discussion. The participants then vote on it again."
+msgstr "Er wordt nu op basis van alle aanbevelingen en de dialoog een samenvattende aanbeveling gemaakt. Daarna stemmen de deelnemers er opnieuw over."
+
+msgid "The initiator is now making a summary proposal based on all proposals and the discussion. The participants then vote on it again."
+msgstr "De initiatiefnemer maakt nu op basis van alle aanbevelingen en de dialoog een samenvattende aanbeveling. Daarna stemmen de deelnemers er opnieuw over."
+
+msgid "As the initiator, you can now make a summary proposal based on all proposals and the discussion."
+msgstr "Als initiatiefnemer kun je nu op basis van alle aanbevelingen en de dialoog een samenvattende aanbeveling doen."
+
+msgid "You can now make a summary proposal based on all proposals and the discussion."
+msgstr "Je kunt nu op basis van alle aanbevelingen en de dialoog een samenvattende aanbeveling maken."
+
+msgid "Make the summary proposal"
+msgstr "Samenvattende aanbeveling doen"
+
+msgid "You support this proposal"
+msgstr "Je steunt deze aanbeveling"
+
+msgid "This proposal is not on the voting list. Only proposals with enough support are voted on."
+msgstr "Deze aanbeveling staat niet op de stemlijst. Alleen over aanbevelingen met genoeg steun wordt gestemd."
+
+msgid "Voting on proposals on the voting list opens in the voting phase."
+msgstr "Het stemmen over aanbevelingen op de stemlijst gaat open in de stemfase."
+
+#, python-format
+msgid "%(num)d participant voted on at least one proposal."
+msgid_plural "%(num)d participants voted on at least one proposal."
+msgstr[0] "%(num)d deelnemer stemde op minstens één aanbeveling."
+msgstr[1] "%(num)d deelnemers stemden op minstens één aanbeveling."
+
+msgid "Filter proposals"
+msgstr "Aanbevelingen filteren"
+
+msgid "No proposals with this status."
+msgstr "Geen aanbevelingen met deze status."
+
+msgid "No proposals yet."
+msgstr "Nog geen aanbevelingen."
+
+#, python-format
+msgid "<a href=\"%(url)s\">Log in</a> to make a proposal."
+msgstr "<a href=\"%(url)s\">Log in</a> om een aanbeveling te doen."
+
+#, python-format
+msgid "<a href=\"%(url)s\">Accept the conduct rules</a> to make a proposal."
+msgstr "<a href=\"%(url)s\">Accepteer de gedragsregels</a> om een aanbeveling te doen."
+
+#, python-format
+msgid "Only proposals with enough support are voted on. Adopted with more than %(pct)s%% in favour of the valid votes."
+msgstr "Alleen over aanbevelingen met genoeg steun wordt gestemd. Aangenomen bij meer dan %(pct)s%% voor van de geldige stemmen."
+
+msgid "At the end, the initiator can make a summary proposal, which is voted on again."
+msgstr "Aan het eind kan de initiatiefnemer een samenvattende aanbeveling doen, waarover opnieuw wordt gestemd."
+
+msgid "Adjust the proposal"
+msgid_plural "Adjust the proposals"
+msgstr[0] "Aanbeveling aanpassen"
+msgstr[1] "Aanbevelingen aanpassen"
+
+msgid "Link to a proposal"
+msgstr "Koppelen aan een aanbeveling"
+
+#, python-format
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it again, for %(days)s days, with the same threshold."
+msgstr "Op basis van alle aanbevelingen en de dialoog doe je één samenvattende aanbeveling. De deelnemers stemmen er opnieuw over, %(days)s dagen lang, met dezelfde drempel."
+
+msgid "The proposals and their results"
+msgstr "De aanbevelingen en hun uitslag"
+
+msgid "Submit the summary proposal"
+msgstr "Samenvattende aanbeveling indienen"
+
+msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
+msgstr "Een aanbeveling gaat naar de stemming zodra ze zoveel steunbetuigingen heeft. Bij 0 gaat ze meteen naar de stemming."
+
+msgid "With this proposal"
+msgstr "Bij deze aanbeveling"
+
+msgid "Anyone can link facts, also facts that argue against the proposal. The direction stays visible."
+msgstr "Iedereen kan feiten koppelen, ook feiten die tegen de aanbeveling pleiten. De richting blijft zichtbaar."
+
+msgid "This proposal is hidden. Only moderators can still see it."
+msgstr "Deze aanbeveling is verborgen. Alleen moderators zien haar nog."
+
+msgid "Adjust proposal"
+msgstr "Aanbeveling aanpassen"
+
+msgid "Withdraw proposal"
+msgstr "Aanbeveling intrekken"
+
+msgid "You can withdraw your own proposal as long as nobody has reacted yet."
+msgstr "Je kunt je eigen aanbeveling intrekken zolang er nog geen reacties zijn."
+
+msgid "New proposal"
+msgstr "Nieuwe aanbeveling"
+
+msgid "Make a new proposal"
+msgstr "Nieuwe aanbeveling doen"
+
+msgid "The fact goes into the shared list of this issue and is linked to your proposal."
+msgstr "Het feit komt in de gedeelde lijst van dit vraagstuk en wordt aan je aanbeveling gekoppeld."
+
+msgid "Post proposal"
+msgstr "Aanbeveling posten"
+
+msgid "Others can support your proposal."
+msgstr "Anderen kunnen je aanbeveling steunen."
+
+msgid "Discussion"
+msgstr "Dialoog"
+
+msgid "This issue has no discussion yet."
+msgstr "Dit vraagstuk heeft nog geen dialoog."
+
+msgid "You earn a quality mark with a well argued contribution to a discussion."
+msgstr "Een keurmerk verdien je met een goed onderbouwde bijdrage aan een dialoog."
+
+msgid "Permanently delete proposal"
+msgstr "Aanbeveling definitief verwijderen"
+
+msgctxt "delete count"
+msgid "proposal version"
+msgid_plural "proposal versions"
+msgstr[0] "versie van een aanbeveling"
+msgstr[1] "versies van aanbevelingen"
+
+msgctxt "delete count"
+msgid "reaction to the proposal"
+msgid_plural "reactions to the proposal"
+msgstr[0] "reactie op de aanbeveling"
+msgstr[1] "reacties op de aanbeveling"
+
+msgid "Which proposals"
+msgstr "Welke aanbevelingen"
+
+msgid "No hidden proposals."
+msgstr "Geen verborgen aanbevelingen."
+
+msgid "No visible proposals."
+msgstr "Geen zichtbare aanbevelingen."
+
+msgid "Hide proposals here and make them visible again"
+msgstr "Aanbevelingen hier verbergen en weer zichtbaar maken"
+
+msgid "Delete proposals under this issue"
+msgstr "Aanbevelingen onder dit vraagstuk verwijderen"
+
+msgid "Deleting proposals is turned off for moderators"
+msgstr "Aanbevelingen verwijderen staat voor moderators uit"
+
+#, python-format
+msgid "A senior moderator may delete all proposals. An admin may do everything. You set these rights under %(rights_word)s."
+msgstr "Senior moderator mag alle aanbevelingen verwijderen. Admin mag alles. Jij stelt deze rechten in bij %(rights_word)s."
+
+#, python-format
+msgid "A senior moderator may delete all proposals. An admin may do everything. An admin sets these rights under %(rights_word)s."
+msgstr "Senior moderator mag alle aanbevelingen verwijderen. Admin mag alles. Een admin stelt deze rechten in bij %(rights_word)s."
+
+msgid "Proposal · reason"
+msgstr "Aanbeveling · reden"
+
+msgid "Click <strong>Manage</strong> next to an issue to hide or delete proposals and to manage the issue. The issue label on a report leads to the same page."
+msgstr "Klik bij een vraagstuk op <strong>Beheer</strong> om aanbevelingen te verbergen of te verwijderen en het vraagstuk te beheren. De vraagstuk-label bij een melding leidt naar dezelfde pagina."
+
+msgid "Reported proposal"
+msgstr "Gemelde aanbeveling"
+
+msgid "The proposal in the conversation"
+msgstr "De aanbeveling in het gesprek"
+
+msgid "Reports on this proposal"
+msgstr "Meldingen bij deze aanbeveling"
+
+msgid "This is your own proposal: another moderator decides."
+msgstr "Dit is je eigen aanbeveling: een andere moderator beslist."
+
+msgid "Choose what happens to the proposal. The author is notified and can object."
+msgstr "Kies wat er met de aanbeveling gebeurt. De auteur krijgt bericht en kan bezwaar maken."
+
+msgid "Do nothing, the proposal stays"
+msgstr "Niets doen, de aanbeveling blijft staan"
+
+msgid "on a proposal"
+msgstr "bij een aanbeveling"
+
+msgid "A proposal is not moved or hidden on its own. Deleting a whole proposal comes in a later step."
+msgstr "Een aanbeveling verplaats of verberg je niet los. Een hele aanbeveling verwijderen komt in een latere stap."
+
+msgid "By default a senior moderator only deletes proposals; deleting issues then stays with the admin."
+msgstr "Standaard verwijdert een senior moderator alleen aanbevelingen; vraagstukken verwijderen blijft dan bij de admin."
+
+msgid "Moderators may delete proposals under their own issue"
+msgstr "Moderator mag aanbevelingen onder het eigen vraagstuk verwijderen"
+
+msgid "When this is off, a moderator can only hide those proposals, not delete them."
+msgstr "Staat dit uit, dan kan een moderator die aanbevelingen alleen verbergen, niet verwijderen."
+

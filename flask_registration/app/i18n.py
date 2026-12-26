@@ -164,3 +164,69 @@ def quoted(text):
     if isinstance(text, Markup):
         return Markup(escape(before)) + text + Markup(escape(after))
     return f'{before}{text}{after}'
+
+
+# ── A catalogue of its own per brand (step 3b) ─────────────────────────────
+# A brand can have, per language, a small catalogue with only the texts that
+# differ: app/brands/<slug>/translations/<lang>/LC_MESSAGES/messages.mo. The
+# app reads the brand's first, then the shared one. Flask-Babel keeps the
+# translations of a language in memory (Domain.cache, by locale): the key
+# here also holds the brand, so one brand never gets the words of the other.
+BRAND_CATALOGUES = 'brands'   # app/brands/<slug>/translations/
+
+
+def brand_catalogue_dir(slug, app=None):
+    import os
+    from flask import current_app
+    return os.path.join((app or current_app).root_path, BRAND_CATALOGUES, slug, 'translations')
+
+
+def _brand_domain_class():
+    from babel import support
+    from flask_babel import Domain, _get_current_context, get_locale
+
+    class BrandDomain(Domain):
+        """The messages domain, with the catalogue of the brand on top of the shared one."""
+
+        def get_translations(self):
+            if _get_current_context() is None:
+                return support.NullTranslations()
+            locale = get_locale()
+            slug = tenants.current().slug
+            key = (slug, str(locale), self.domain[0])
+            try:
+                return self.cache[key]
+            except KeyError:
+                pass
+            shared = super().get_translations()
+            import os
+            folder = brand_catalogue_dir(slug)
+            if not os.path.isdir(folder):
+                self.cache[key] = shared
+                return shared
+            own = support.Translations.load(folder, [locale], self.domain[0])
+            merged = support.Translations()
+            merged.merge(shared)
+            merged.merge(own)
+            merged.plural = shared.plural if hasattr(shared, 'plural') else merged.plural
+            self.cache[key] = merged
+            return merged
+
+    return BrandDomain
+
+
+def install_brand_catalogues(babel, app):
+    """Make Flask-Babel use the brand-aware domain (create_app, after init_app)."""
+    babel.domain_instance = _brand_domain_class()(domain=app.extensions['babel'].default_domain)
+
+
+def prompt_words():
+    """The words of the brand in the source language (English), for the prompts
+    whose outcome a participant reads (tenants.named): from its catalogue."""
+    from flask_babel import gettext, npgettext
+    with force(source_language()):
+        one = str(npgettext('delete count', 'proposal', 'proposals', 1))
+        many = str(npgettext('delete count', 'proposal', 'proposals', 2))
+        discussion = str(gettext('Discussion')).lower()
+    return {'{proposals}': many, '{proposal}': one, '{Proposals}': many[:1].upper() + many[1:],
+            '{Proposal}': one[:1].upper() + one[1:], '{discussion}': discussion}
