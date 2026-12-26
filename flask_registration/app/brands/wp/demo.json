@@ -1,0 +1,450 @@
+{
+ "uitleg": "Demo-inhoud van Wikipolitics (nl). Alle accounts zijn verzonnen.",
+ "gebruikers": [
+  "dijkwandelaar",
+  "nachtuil_23",
+  "koffie_met_koek",
+  "regenlaars",
+  "fietsbel72",
+  "stille_denker",
+  "wolkenkijker",
+  "zeebonk_op_land"
+ ],
+ "vraagstukken": [
+  {
+   "titel": "Hoe blijft het plein fijn voor iedereen? (demo)",
+   "inleiding": "Kinderen en jongeren gebruiken het plein om te voetballen. Buurtbewoners willen 's avonds rust. Hoe houden we het plein fijn voor iedereen? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
+   "thema": "wonen",
+   "gebied": {
+    "area_scope": "local",
+    "area_country": "NL",
+    "area_place": "Voorbeeldstad"
+   },
+   "fase": "feiten",
+   "door": "dijkwandelaar",
+   "feiten": [
+    {
+     "door": "koffie_met_koek",
+     "titel": "Kinderen spelen minder buiten",
+     "tekst": "Kinderen van 6 tot en met 12 jaar speelden in 2024 ruim 7 uur per week buiten. In 2022 was dat 9,5 uur, maar toen is in een ander seizoen gemeten.",
+     "richting": "neutraal",
+     "bron": "NOS, 3 april 2024, over onderzoek van Verian voor Jantje Beton",
+     "link": "https://nos.nl/l/2515314"
+    },
+    {
+     "door": "stille_denker",
+     "titel": "Te weinig andere kinderen",
+     "tekst": "38% van de kinderen noemt te weinig andere kinderen als reden om niet buiten te spelen.",
+     "richting": "neutraal",
+     "bron": "NOS, 3 april 2024",
+     "link": "https://nos.nl/l/2515314"
+    }
+   ],
+   "dialoog": [
+    {
+     "door": "nachtuil_23",
+     "tekst": "Wanneer heb je er eigenlijk last van? Overdag of vooral laat op de avond?",
+     "antwoorden": [
+      {
+       "door": "regenlaars",
+       "tekst": "Bij mij vooral na tienen. Overdag vind ik het juist gezellig."
+      }
+     ]
+    },
+    {
+     "door": "fietsbel72",
+     "tekst": "Mijn kinderen hebben geen andere plek om te voetballen. Het volgende veld is een kwartier fietsen.",
+     "antwoorden": [
+      {
+       "door": "dijkwandelaar",
+       "tekst": "Dat wist ik niet. Dan is weghalen dus geen oplossing."
+      }
+     ]
+    },
+    {
+     "door": "wolkenkijker",
+     "tekst": "Heeft iemand het al eens aan de jongeren zelf gevraagd?",
+     "antwoorden": []
+    }
+   ],
+   "aanbevelingen": [
+    {
+     "door": "regenlaars",
+     "stelling": "Voetballen kan tot 22.00 uur, daarna is het plein stil.",
+     "toelichting": "Zo houden de kinderen hun plek en kan de buurt slapen.",
+     "steun": [
+      "dijkwandelaar",
+      "nachtuil_23",
+      "fietsbel72"
+     ]
+    },
+    {
+     "door": "wolkenkijker",
+     "stelling": "Maak een rustige hoek met bankjes en groen, verder van het speelveld.",
+     "toelichting": "Dan is er voor iedereen een plek op hetzelfde plein.",
+     "steun": [
+      "koffie_met_koek"
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Moet de telefoon de hele schooldag weg? (demo)",
+   "inleiding": "In de klas is de telefoon op middelbare scholen meestal al weg. Moet dat ook in de pauze en op het schoolplein? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
+   "thema": "onderwijs",
+   "gebied": {
+    "area_scope": "country",
+    "area_country": "NL"
+   },
+   "fase": "bijstellen",
+   "door": "fietsbel72",
+   "feiten": [
+    {
+     "door": "nachtuil_23",
+     "titel": "Minder online pesten, meer op school",
+     "tekst": "Op twee scholen bij Nijmegen zagen leerlingen na het verbod minder online pesten, maar meer pesten op school zelf.",
+     "richting": "neutraal",
+     "bron": "NOS, 23 mei 2024, over onderzoek van de Radboud Universiteit",
+     "link": "https://nos.nl/l/2521561"
+    },
+    {
+     "door": "wolkenkijker",
+     "titel": "Leerlingen zijn verdeeld over de pauze",
+     "tekst": "In hetzelfde onderzoek vond 40% de pauze zonder telefoon leuker en 37% juist met telefoon.",
+     "richting": "neutraal",
+     "bron": "NOS, 23 mei 2024",
+     "link": "https://nos.nl/l/2521561"
+    }
+   ],
+   "dialoog": [
+    {
+     "door": "stille_denker",
+     "tekst": "Wat zouden leerlingen zelf kiezen als ze mogen meebeslissen?",
+     "antwoorden": [
+      {
+       "door": "fietsbel72",
+       "tekst": "Goede vraag. Ik ga het thuis aan tafel vragen."
+      }
+     ]
+    },
+    {
+     "door": "koffie_met_koek",
+     "tekst": "Zonder telefoon praten ze weer met elkaar. Dat zie ik op onze school echt.",
+     "antwoorden": [
+      {
+       "door": "nachtuil_23",
+       "tekst": "Maar voor wie niet zo makkelijk praat, is de pauze dan juist lastig."
+      }
+     ]
+    },
+    {
+     "door": "zeebonk_op_land",
+     "tekst": "Hoe doe je dat met roosterwijzigingen? Die staan nu alleen in de app.",
+     "antwoorden": []
+    }
+   ],
+   "aanbevelingen": [
+    {
+     "door": "stille_denker",
+     "stelling": "Laat elke school de regels voor de pauze samen met leerlingen maken.",
+     "toelichting": "Regels werken beter als je er zelf over mee mocht denken.",
+     "steun": [
+      "fietsbel72",
+      "nachtuil_23",
+      "wolkenkijker"
+     ]
+    },
+    {
+     "door": "koffie_met_koek",
+     "stelling": "Houd de telefoon de hele dag weg, met een uitzondering voor wie hem echt nodig heeft.",
+     "toelichting": "Eén duidelijke regel is eerlijk en geeft rust.",
+     "steun": [
+      "regenlaars",
+      "dijkwandelaar",
+      "zeebonk_op_land"
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Hoe blijft de huisarts dichtbij in de Achterhoek? (demo)",
+   "inleiding": "Huisartsen stoppen en een opvolger vinden is niet overal makkelijk. Hoe zorgen we dat iedereen een huisarts in de buurt houdt? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
+   "thema": "zorg",
+   "gebied": {
+    "area_scope": "district",
+    "area_district": "Achterhoek"
+   },
+   "fase": "feiten",
+   "door": "koffie_met_koek",
+   "feiten": [
+    {
+     "door": "stille_denker",
+     "titel": "Waarnemers zijn moeilijk te vinden",
+     "tekst": "In 2020 had 62% van de ondervraagde praktijken in de Achterhoek grote problemen om een waarnemer te vinden. Het gaat om 16 praktijken, dus het cijfer is onzeker.",
+     "richting": "neutraal",
+     "bron": "Nivel, factsheet arbeidsmarkt huisartsenzorg Achterhoek 2020",
+     "link": "https://nivel.nl/sites/default/files/bestanden/1004195.pdf"
+    },
+    {
+     "door": "dijkwandelaar",
+     "titel": "Een kwart zoekt moeizaam een opvolger",
+     "tekst": "Een kwart van diezelfde praktijken had grote problemen om een opvolger te vinden.",
+     "richting": "neutraal",
+     "bron": "Nivel, factsheet arbeidsmarkt huisartsenzorg Achterhoek 2020",
+     "link": "https://nivel.nl/sites/default/files/bestanden/1004195.pdf"
+    }
+   ],
+   "dialoog": [
+    {
+     "door": "regenlaars",
+     "tekst": "Wat is voor jou belangrijker: een vaste huisarts, of een praktijk om de hoek?",
+     "antwoorden": [
+      {
+       "door": "koffie_met_koek",
+       "tekst": "Een vaste. Dan hoef ik mijn verhaal niet elke keer opnieuw te doen."
+      },
+      {
+       "door": "fietsbel72",
+       "tekst": "Mijn vader kan niet meer rijden. Voor hem telt vooral de afstand."
+      }
+     ]
+    },
+    {
+     "door": "wolkenkijker",
+     "tekst": "Waarom willen jonge artsen liever niet hier werken? Weet iemand dat?",
+     "antwoorden": []
+    }
+   ],
+   "aanbevelingen": [
+    {
+     "door": "fietsbel72",
+     "stelling": "Laat gemeenten helpen met een betaalbaar praktijkgebouw voor nieuwe huisartsen.",
+     "toelichting": "Dan is beginnen minder duur.",
+     "steun": [
+      "koffie_met_koek",
+      "dijkwandelaar"
+     ]
+    },
+    {
+     "door": "nachtuil_23",
+     "stelling": "Doe eenvoudige afspraken vaker via beeldbellen, zodat er tijd overblijft voor bezoek.",
+     "toelichting": "Niet voor iedereen, wel als keuze.",
+     "steun": [
+      "stille_denker"
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Hoe beschermen we de Wadden, en het werk dat ervan afhangt? (demo)",
+   "inleiding": "Het Waddengebied ligt in Nederland, Duitsland en Denemarken. Er leven bijzondere dieren, en mensen verdienen er hun brood. Hoe gaat dat samen? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
+   "thema": "klimaat",
+   "gebied": {
+    "area_scope": "district",
+    "area_district": "Waddengebied"
+   },
+   "fase": "stemmen",
+   "door": "zeebonk_op_land",
+   "feiten": [
+    {
+     "door": "wolkenkijker",
+     "titel": "Het water is twee graden warmer",
+     "tekst": "De Waddenzee en de Noordzee zijn in een eeuw ongeveer twee graden warmer geworden.",
+     "richting": "neutraal",
+     "bron": "NOS, 28 oktober 2021",
+     "link": "https://nos.nl/artikel/2403424-waddengebied-bedreigd-door-zeespiegelstijging"
+    },
+    {
+     "door": "dijkwandelaar",
+     "titel": "Groeien de wadplaten mee?",
+     "tekst": "Wadplaten kunnen meegroeien met de zeespiegel. Of ze de verwachte stijging bijhouden, is onzeker.",
+     "richting": "neutraal",
+     "bron": "NOS, 28 oktober 2021, met de directeur van de Waddenacademie",
+     "link": "https://nos.nl/artikel/2403424-waddengebied-bedreigd-door-zeespiegelstijging"
+    }
+   ],
+   "dialoog": [
+    {
+     "door": "dijkwandelaar",
+     "tekst": "Welke maatregel helpt de natuur het meest en raakt vissers het minst?",
+     "antwoorden": [
+      {
+       "door": "zeebonk_op_land",
+       "tekst": "Vraag het de vissers zelf. Die weten vaak precies waar het goed en slecht gaat."
+      }
+     ]
+    },
+    {
+     "door": "stille_denker",
+     "tekst": "Ik kende dit onderwerp niet. Meten de drie landen eigenlijk op dezelfde manier?",
+     "antwoorden": []
+    }
+   ],
+   "aanbevelingen": [
+    {
+     "door": "dijkwandelaar",
+     "stelling": "Laat de drie landen samen meten en de cijfers op één plek openbaar maken.",
+     "toelichting": "Dan praat iedereen over dezelfde cijfers.",
+     "steun": [
+      "zeebonk_op_land",
+      "stille_denker",
+      "wolkenkijker",
+      "regenlaars",
+      "koffie_met_koek"
+     ]
+    },
+    {
+     "door": "zeebonk_op_land",
+     "stelling": "Betaal vissers die overstappen op een manier van vissen die de bodem spaart.",
+     "toelichting": "Zo helpt het de natuur en blijft er werk.",
+     "steun": [
+      "dijkwandelaar",
+      "fietsbel72",
+      "nachtuil_23",
+      "wolkenkijker",
+      "stille_denker"
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Hoe komen landen tot minder plastic in zee? (demo)",
+   "inleiding": "Landen onderhandelen sinds 2022 over een verdrag tegen plasticvervuiling. Een akkoord is er nog niet. Wat kan helpen? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
+   "thema": "internationaal",
+   "gebied": {
+    "area_scope": "world"
+   },
+   "fase": "feiten",
+   "door": "wolkenkijker",
+   "feiten": [
+    {
+     "door": "fietsbel72",
+     "titel": "400 miljoen ton plastic afval",
+     "tekst": "De Verenigde Naties verwachtten voor 2024 een gebruik van ruim 500 miljoen ton plastic en ongeveer 400 miljoen ton plastic afval.",
+     "richting": "neutraal",
+     "bron": "UNEP",
+     "link": "https://www.unep.org/about-un-environment/inc-plastic-pollution"
+    },
+    {
+     "door": "wolkenkijker",
+     "titel": "Volgende ronde in maart 2027",
+     "tekst": "De volgende onderhandelingsronde staat gepland van 14 tot en met 23 maart 2027 in Nairobi.",
+     "richting": "neutraal",
+     "bron": "UNEP",
+     "link": "https://www.unep.org/about-un-environment/inc-plastic-pollution"
+    }
+   ],
+   "dialoog": [
+    {
+     "door": "regenlaars",
+     "tekst": "Moeten alle landen meedoen, of kan een groep landen alvast beginnen?",
+     "antwoorden": [
+      {
+       "door": "wolkenkijker",
+       "tekst": "Beginnen met een groep gaat sneller, maar dan doen de grootste producenten misschien niet mee."
+      }
+     ]
+    },
+    {
+     "door": "nachtuil_23",
+     "tekst": "Wat kan ik er zelf aan doen? Of heeft dat op deze schaal geen zin?",
+     "antwoorden": [
+      {
+       "door": "koffie_met_koek",
+       "tekst": "Ik denk allebei: zelf minder gebruiken en van politici afspraken vragen."
+      }
+     ]
+    }
+   ],
+   "aanbevelingen": [
+    {
+     "door": "regenlaars",
+     "stelling": "Begin met een groep landen die een grens stelt aan nieuw plastic.",
+     "toelichting": "Andere landen kunnen later aansluiten.",
+     "steun": [
+      "wolkenkijker",
+      "fietsbel72"
+     ]
+    },
+    {
+     "door": "stille_denker",
+     "stelling": "Spreek eerst af hoe rijke landen betalen voor het ophalen van afval in arme landen.",
+     "toelichting": "Zonder geld blijft een verdrag papier.",
+     "steun": [
+      "koffie_met_koek"
+     ]
+    }
+   ]
+  },
+  {
+   "titel": "Moet de klok nog twee keer per jaar verzet worden? (demo)",
+   "inleiding": "Twee keer per jaar gaat de klok een uur vooruit of achteruit. Moeten we daarmee stoppen, en welke tijd houden we dan? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
+   "thema": "anders",
+   "gebied": {
+    "area_scope": "district",
+    "area_district": "Europese Unie"
+   },
+   "fase": "feiten",
+   "door": "nachtuil_23",
+   "feiten": [
+    {
+     "door": "dijkwandelaar",
+     "titel": "Het Europees Parlement wilde stoppen",
+     "tekst": "Het Europees Parlement koos in maart 2019 voor stoppen vanaf 2021.",
+     "richting": "neutraal",
+     "bron": "Raad van de Europese Unie",
+     "link": "https://www.consilium.europa.eu/nl/policies/seasonal-time-changes/"
+    },
+    {
+     "door": "zeebonk_op_land",
+     "titel": "De lidstaten zijn er niet uit",
+     "tekst": "De lidstaten hebben nog geen gezamenlijk standpunt, dus het verzetten gaat door.",
+     "richting": "neutraal",
+     "bron": "Raad van de Europese Unie",
+     "link": "https://www.consilium.europa.eu/nl/policies/seasonal-time-changes/"
+    }
+   ],
+   "dialoog": [
+    {
+     "door": "koffie_met_koek",
+     "tekst": "Wat vind jij belangrijker: licht in de ochtend of licht in de avond?",
+     "antwoorden": [
+      {
+       "door": "nachtuil_23",
+       "tekst": "Avond, zonder twijfel."
+      },
+      {
+       "door": "dijkwandelaar",
+       "tekst": "Ochtend. Mijn kinderen fietsen anders in het donker naar school."
+      }
+     ]
+    },
+    {
+     "door": "fietsbel72",
+     "tekst": "Als buurlanden een andere tijd kiezen, wordt reizen dan niet onhandig?",
+     "antwoorden": []
+    }
+   ],
+   "aanbevelingen": [
+    {
+     "door": "dijkwandelaar",
+     "stelling": "Stop met verzetten en houd het hele jaar wintertijd aan.",
+     "toelichting": "Dan is het in de winter eerder licht.",
+     "steun": [
+      "zeebonk_op_land",
+      "stille_denker"
+     ]
+    },
+    {
+     "door": "fietsbel72",
+     "stelling": "Verander pas iets als buurlanden dezelfde tijd kiezen.",
+     "toelichting": "Anders verschuift het probleem naar de grens.",
+     "steun": [
+      "regenlaars",
+      "wolkenkijker"
+     ]
+    }
+   ]
+  }
+ ]
+}

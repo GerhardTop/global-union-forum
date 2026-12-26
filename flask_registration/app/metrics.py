@@ -97,8 +97,10 @@ def _excluded_user_ids():
     from app.models import User, system_username
     from app.routes.forum import DEMO_USER_EMAILS
     emails = [e.lower() for e in DEMO_USER_EMAILS.values()]
+    from app.brand_demo import DEMO_DOMAIN
     rows = db.session.query(User.id).filter(
-        db.or_(db.func.lower(User.email).in_(emails), User.username == system_username())).all()
+        db.or_(db.func.lower(User.email).in_(emails), User.username == system_username(),
+               db.func.lower(User.email).like('%@' + DEMO_DOMAIN))).all()
     return {uid for (uid,) in rows}
 
 

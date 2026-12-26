@@ -241,6 +241,9 @@ class User(UserMixin, db.Model):
         """Zet de contentrol en houd het oude is_moderator-vlag synchroon."""
         if role not in ROLES:
             raise ValueError(f'onbekende rol: {role}')
+        from app import brand_demo
+        if role in _MODERATING_ROLES and brand_demo.is_demo_account(self):
+            raise ValueError('an account of the demo cannot moderate')   # step 4 (F)
         self.role = role
         self.is_moderator = role in _MODERATING_ROLES
 

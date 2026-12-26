@@ -394,9 +394,9 @@ def voting_over(proposal, now=None):
 def can_vote(proposal, user, count=None):
     """Events step 1f: the right to vote comes from events.has_vote_right
     (with EVENTS off exactly user.can_vote())."""
-    from app import events
-    return (getattr(user, 'is_authenticated', False) and events.has_vote_right(proposal.issue, user)
-            and voting_open(proposal, count))
+    from app import brand_demo, events
+    return (getattr(user, 'is_authenticated', False) and not brand_demo.is_demo_account(user)
+            and events.has_vote_right(proposal.issue, user) and voting_open(proposal, count))
 
 
 def cast_vote(proposal, user, choice):

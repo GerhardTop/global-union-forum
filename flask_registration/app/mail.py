@@ -49,6 +49,9 @@ def with_home_footer(html: str, lang=None) -> str:
 
 
 def send_email(to: str, subject: str, html: str) -> bool:
+    from app import brand_demo
+    if brand_demo.is_demo_address(to):
+        return False    # step 4 (F): an account of the demo gets no mail
     api_key = os.environ.get("RESEND_API_KEY", "")
     if not api_key:
         print("[MAIL] RESEND_API_KEY niet ingesteld — e-mail niet verstuurd", flush=True)

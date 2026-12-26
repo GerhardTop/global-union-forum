@@ -76,6 +76,9 @@ def migrate_current():
         app_module._prepare_database()
         db.session.commit()
         rate_limit_storage.create_table(db.engine)
+        # Step 4 (F): the demo of a brand with app/brands/<slug>/demo.json, once.
+        from app import brand_demo
+        brand_demo.seed_once()
 
 
 def schema_problems():

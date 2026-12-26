@@ -368,3 +368,13 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
 - **FAQ**: het thema "Over Wikipolitics" staat in `app/faq.py` als thema van wp (`BRAND_THEMES`, `FAQ_THEMES` van wp). De eigen thema's van een merk staan voortaan eerst; bij gu stonden ze al eerst, dus daar verandert niets. Een eigen thema mag `%(site)s` en `%(mail)s` gebruiken.
 - **Privacy**: geen kopie. De gedeelde verklaring heeft drie plekken die een merk zelf invult via `brand_page`: `_privacy_who.html` (wie zijn wij; de gedeelde zin is de terugval), `_privacy_after_data.html` (na Welke gegevens) en `_privacy_before_rights.html` (vóór Jouw rechten); de gedeelde versies van de laatste twee zijn leeg. De alinea over inloggen met Google staat er alleen als het merk Google heeft (`google_enabled()`); wp heeft geen Google-client, dus geen alinea. De lijst van dienstverleners noemt Google nog wel; dat is een vaste alinea, die ik niet heb aangepast. De datum: de nieuwe instelling `PRIVACY_UPDATED` (26 december 2026 voor wp); de pagina toont de laatste datum, voor gu blijft het de oude.
 - **Adressen**: `MAIL_FROM` "Wikipolitics <noreply@wikipolitics.nl>"; antwoorden, contact, feedback en privacy allemaal info@wikipolitics.nl.
+
+**Deel F, voorbeeldinhoud.** `app/brand_demo.py` maakt voor een merk met `app/brands/<slug>/demo.json` (alleen wp) eenmalig de voorbeeldvraagstukken, als laatste stap van `migreren`. Er is geen apart commando. Een rij `brand_demo_seeded` in de instellingen onthoudt dat het gebeurd is; een verwijderd vraagstuk komt dus niet terug. Het Engels staat in `demo.en.json` en gaat zonder AI de vertaalcache in. De Nederlandse titels hebben "(demo)" erachter.
+
+- **De fasen**: gerekend vanaf het aanmaken. De lopende fase duurt nog 21 dagen; de fasen erna elk 7 dagen.
+- **De acht voorbeeldaccounts**: e-mail `<naam>@demo.invalid` (een domein dat niet bestaat) met een willekeurig wachtwoord, dus inloggen kan niet. Verder:
+  - de mailfunctie stuurt naar dat domein niets;
+  - de maandcijfers tellen ze niet;
+  - `set_role` weigert ze een rol als moderator;
+  - `can_vote` geeft ze geen stemrecht; hun steun aan aanbevelingen staat er al.
+- **Verwijderen**: een moderator verwijdert een voorbeeldvraagstuk als elk ander; testers reageren gewoon.
