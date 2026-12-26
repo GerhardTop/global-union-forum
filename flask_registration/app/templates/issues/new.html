@@ -92,6 +92,9 @@
           {% if errs.get('intro') %}<p class="gu-join__formError">{{ _('Write an introduction.') }}</p>{% endif %}
         </div>
 
+        {#- Step 3b (B): the theme, required for a brand with themes. #}
+        {% from 'issues/_theme_field.html' import theme_field with context %}
+        {{ theme_field(fd, errs) }}
         {#- Step 1t (A1.3): the area, required, under the introduction. #}
         {% from 'issues/_area_fields.html' import area_fields with context %}
         {{ area_fields(fd, errs, area_countries) }}

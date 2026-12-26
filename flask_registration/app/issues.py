@@ -339,6 +339,11 @@ def parse_form(form, user=None):
     area, area_errors = areas.parse(form)
     values.update(area)
     errors.update(area_errors)
+    # Step 3b (B): the theme, required when the brand has themes.
+    from app import themes
+    theme, theme_errors = themes.parse(form)
+    values.update(theme)
+    errors.update(theme_errors)
     return values, errors
 
 
@@ -493,7 +498,9 @@ def overview_args(args):
         shown = OVERVIEW_PAGE
     shown = max(OVERVIEW_PAGE, min(shown, 10000))
     shown -= shown % OVERVIEW_PAGE
-    return {'q': q, 'gebied': area, 'land': country, 'stand': state, 'sorteer': order, 'aantal': shown}
+    from app import themes
+    return {'q': q, 'gebied': area, 'land': country, 'thema': themes.from_args(args.get('thema')),
+            'stand': state, 'sorteer': order, 'aantal': shown}
 
 
 def _like(word):
@@ -524,6 +531,8 @@ def overview(choices, lang):
                                     Issue.intro.ilike(pattern, escape='\\'),
                                     Issue.area_place.ilike(pattern, escape='\\'),
                                     Issue.id.in_(translated)))
+    if choices.get('thema'):
+        query = query.filter(Issue.theme == choices['thema'])
     if choices['land']:
         query = query.filter(Issue.area_scope.in_(('country', 'local')), Issue.area_country == choices['land'])
     elif choices['gebied'] == 'world':

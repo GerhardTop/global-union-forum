@@ -1,0 +1,22 @@
+{#
+  Partial: issues/_theme_field.html (step 3b, B). The theme of an issue, a
+  required choice from the themes of the brand (THEMES); nothing for a brand
+  without themes. Used by the form New issue (also inside an event) and the
+  manage page of an issue. theme_field(fd, errs): fd the values, errs the errors.
+#}
+{% macro theme_field(fd, errs) %}
+{% if themes.enabled() %}
+<div class="gu-forum__newfield">
+  {# TRANSLATORS: label of the theme of an issue (housing, education ...), T1: one word. #}
+  <label for="theme">{{ _('Theme') }}</label>
+  <select name="theme" id="theme" class="gu-input{% if errs.get('theme') %} gu-input--error{% endif %}"{% if errs.get('theme') %} aria-invalid="true" aria-describedby="themeError"{% endif %}>
+    {# TRANSLATORS: the empty choice of the list of themes in the issue form. #}
+    <option value="">{{ _('Choose a theme') }}</option>
+    {% for code, name in themes.choices() %}
+    <option value="{{ code }}"{% if fd.get('theme') == code %} selected{% endif %}>{{ name }}</option>
+    {% endfor %}
+  </select>
+  {% if errs.get('theme') %}<p class="gu-join__formError" id="themeError">{# TRANSLATORS: error in the issue form: no theme chosen. #}{{ _('Choose a theme.') }}</p>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}

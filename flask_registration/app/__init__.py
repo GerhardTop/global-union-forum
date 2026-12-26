@@ -431,7 +431,9 @@ _POLISH_COLUMNS = {
                ('last_activity_at', 'TIMESTAMP NULL'),
                # Step 1t (A1): the area of an issue (app/areas.py).
                ('area_scope', 'VARCHAR(10) NULL'), ('area_region', 'VARCHAR(10) NULL'),
-               ('area_country', 'VARCHAR(2) NULL'), ('area_place', 'VARCHAR(120) NULL')),
+               ('area_country', 'VARCHAR(2) NULL'), ('area_place', 'VARCHAR(120) NULL'),
+               # Step 3b (B): the theme of an issue (app/themes.py).
+               ('theme', 'VARCHAR(20) NULL')),
     # Delete rights step 1: a proposal can be soft-hidden (the table
     # moderation_actions comes from db.create_all()).
     'issue_proposals': (('hidden_at', 'TIMESTAMP NULL'),
@@ -1128,6 +1130,7 @@ def create_app():
     from app import events as _events
 
     from app import areas as _areas
+    from app import themes as _themes
     from app import explainer as _explainer
 
     @app.context_processor
@@ -1138,6 +1141,7 @@ def create_app():
         return dict(
             fr_of=i18n.fr_of,   # step 1o8 (C): "de" or "d'" before a name in French
             areas=_areas,       # step 1t (A): the area of an issue (labels, regions)
+            themes=_themes,     # step 3b (B): the themes of the brand
             _=gettext,
             # The same language gettext picks (session, else Accept-Language).
             lang=lang,

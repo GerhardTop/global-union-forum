@@ -347,12 +347,17 @@ def issue_manage_page(issue, back_url=None, after_delete=None):
     # Step 1t (A1.4): the area, with the values and errors of a failed save.
     from app import participants
     from app.utils import _pop_form_state
+    # Step 3b (B): the theme first; the area takes whatever else is kept.
+    from app.utils import _pop_form_state_if
+    theme_errors, theme_data = _pop_form_state_if('issue_theme')
     area_errors, area_data = _pop_form_state('issue_area')
     area_values = area_data or {k: getattr(issue, k) or '' for k in
                                 ('area_scope', 'area_region', 'area_country', 'area_place')}
     area_countries = participants.country_choices(i18n.current()) if issues.can_edit_area(current_user, issue) else []
+    theme_values = theme_data or {'theme': issue.theme or ''}
     return render_template('moderator/beheer.html', issue=issue, rows=rows, shown=shown, tally=tally,
                            area_values=area_values, area_errors=area_errors or {}, area_countries=area_countries,
+                           theme_values=theme_values, theme_errors=theme_errors or {},
                            discussion_count=discussion, rights=issues.rights_on(current_user, issue),
                            open_count=reports.open_counts_by_issue().get(issue.id, 0),
                            phase_labels_all=_phase_labels(), log=log, people=people,

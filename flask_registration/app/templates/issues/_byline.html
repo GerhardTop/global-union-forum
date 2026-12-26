@@ -21,11 +21,14 @@
 {%- endif -%}
 {%- endmacro %}
 
-{% macro issue_byline(issue, submitted=true, tag='span', cls='gu-issuelist__by', state=none, in_link=false) -%}
+{% macro issue_byline(issue, submitted=true, tag='span', cls='gu-issuelist__by', state=none, in_link=false, theme=false) -%}
 {%- set maker = issue.created_by.public_name if issue.created_by else '' -%}
 {%- set show_kind = not event_inside(issue) -%}
+{#- Step 3b (B): on the page of the issue its theme (a list shows it with the area). #}
+{%- set theme_name = themes.label(issue.theme) if theme else '' -%}
 {%- call by_line(maker, submitted, tag, cls) -%}
   {%- if show_kind -%}{% with issue=issue, in_link=in_link %}{% include 'issues/_kind.html' %}{% endwith %}{%- endif -%}
-  {%- if state -%}{% if show_kind %} <span aria-hidden="true">·</span> {% endif %}<span class="gu-cockpit__state">{{ state.text }}{% if state.zone %} {{ tz_after(state.zone) }}{% endif %}</span>{%- endif -%}
+  {%- if theme_name -%}{% if show_kind %} <span aria-hidden="true">·</span> {% endif %}<span>{{ theme_name }}</span>{%- endif -%}
+  {%- if state -%}{% if show_kind or theme_name %} <span aria-hidden="true">·</span> {% endif %}<span class="gu-cockpit__state">{{ state.text }}{% if state.zone %} {{ tz_after(state.zone) }}{% endif %}</span>{%- endif -%}
 {%- endcall -%}
 {%- endmacro %}

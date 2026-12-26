@@ -282,3 +282,9 @@ Stap 3b (besluit B14) maakt eigen woorden, thema's, gebieden en fases per merk m
 - **Prompts**: de keuze van de achtergrondcijfers (de reden bij een grafiek) en het oordeel over een voorstel (de uitleg die de auteur leest) noemen de woorden van het merk (`{proposal}` in `tenants.named`); de andere prompts oordelen intern en blijven gelijk. De sleutels van het antwoord (`proposal_ids`) blijven, want de code leest ze.
 - **"the proposer"** in de Engelse uitleg van de FAQ wordt bij Wikipolitics "the author".
 - Open vraag 11 is daarmee beantwoord: een eigen woordenlijst per merk, via de catalogus (B14).
+
+**Deel B, thema's.** De instelling `THEMES` (`app/themes.py`): een lijst met een vaste code en een naam (gettext, met de context `theme`, want "Education" is elders al "Opleiding"). Standaard leeg; gu toont nergens iets van thema's. Wikipolitics heeft wonen, onderwijs, zorg, klimaat, internationaal en anders. Een vraagstuk heeft een kolom `theme` (de code, mag leeg). Keuzes:
+
+- **Het thema staat bij het vraagstuk in de regel onder de titel** (na de soort, zoals een toestand, T13), in de lijst van Denk mee in de regel met de fase en het gebied. Het gebied zelf staat zoals voorheen alleen in de lijst.
+- **Aanpassen in een eigen kaart "Thema"** op de beheerpagina van het vraagstuk, naast de kaart "Gebied", met dezelfde rechten (`can_edit_area`), en een eigen route (`/vraagstuk/<id>/thema`, 404 bij een merk zonder thema's).
+- **Het filter Thema** staat vóór Gebied; `?thema=<code>` werkt samen met de andere filters; een onbekende code telt als geen filter.

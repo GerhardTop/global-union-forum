@@ -74,7 +74,7 @@ def _end_day(local):
 
 _FORM_FIELDS = ('title', 'intro', 'kind', 'event_id', 'event_name', 'event_note', 'event_location', 'event_online_between',
                 'support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote',
-                'area_scope', 'area_region', 'area_country', 'area_place') + tuple(
+                'area_scope', 'area_region', 'area_country', 'area_place', 'theme') + tuple(
                 f'{name}_{part}' for name, _t in issues.SCHEDULE_FIELDS for part in ('date', 'time'))
 _FORM_LISTS = ('event_day', 'event_from', 'event_to')
 _NEW_FACT_KEYS = ('text', 'direction', 'source', 'type')
@@ -147,7 +147,8 @@ def index():
     # Step 1q (D): the dot before what is new, in one query (behind NEW_MARKERS).
     from app import new_markers
     new_states = new_markers.states([row[0] for row in rows], current_user)
-    filtered = bool(choices['q'] or choices['gebied'] or choices['land'] or choices['stand'] != 'alle')
+    filtered = bool(choices['q'] or choices['gebied'] or choices['land'] or choices['thema']
+                    or choices['stand'] != 'alle')
     # The address of the list without the count, for the links (status, Show more).
     keep = {k: v for k, v in choices.items() if v and k != 'aantal' and
             not (k == 'stand' and v == 'alle') and not (k == 'sorteer' and v == 'actief')}
@@ -1041,6 +1042,28 @@ def set_area(issue_id):
         return redirect(back + '#gebied', code=303)
     for key, value in values.items():
         setattr(issue, key, value)
+    db.session.commit()
+    return redirect(back, code=303)
+
+
+@issues_bp.route('/vraagstuk/<int:issue_id>/thema', methods=['POST'])
+@login_required
+def set_theme(issue_id):
+    """Step 3b (B): the theme, changed where the area is changed, with the
+    same rights; only for a brand with themes. R1: back to that page."""
+    from app import themes
+    issue = _issue_or_404(issue_id)
+    if not themes.enabled():
+        abort(404)
+    if not issues.can_edit_area(current_user, issue):
+        abort(403)
+    _require_csrf()
+    back = safe_next(request.form.get('next'), url_for('admin.issue_manage', issue_id=issue.id))
+    values, errors = themes.parse(request.form)
+    if errors:
+        _stash_form_state('issue_theme', errors, {'theme': request.form.get('theme', '')})
+        return redirect(back + '#thema', code=303)
+    issue.theme = values['theme']
     db.session.commit()
     return redirect(back, code=303)
 

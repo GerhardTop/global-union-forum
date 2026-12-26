@@ -23,6 +23,7 @@ in on.
 """
 from __future__ import annotations
 
+from flask_babel import lazy_pgettext
 import contextlib
 import contextvars
 import os
@@ -519,7 +520,8 @@ SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO
             'NEW_MARKERS', 'AI_MONTHLY_TOKEN_LIMIT', 'ENABLED_LANGUAGES', 'DEMO_CONTENT',
             'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
             'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
-            'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS')
+            'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS',
+            'THEMES')
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
@@ -536,6 +538,7 @@ BRAND_DEFAULTS = MappingProxyType({
     'PLACE': None,
     'FAQ_THEMES': None,                 # None: the shared themes only
     'OLD_FILE_PATHS': (),               # addresses under /static/ from before static/brands/
+    'THEMES': (),                       # step 3b (B, app/themes.py): (code, name); empty: no themes
 })
 
 
@@ -587,6 +590,18 @@ def _wp_settings():
         'COLORS': MappingProxyType({'primary': '#7a3b69', 'accent': '#b8641f', 'accent2': '#3d7f5a'}),
         'STYLE_ELEMENT': MappingProxyType({'shape': 'dots', 'colors': ('#7a3b69', '#b8641f', '#3d7f5a')}),
         'PLACE': 'Amsterdam',
+        # TRANSLATORS: a theme of an issue (Wikipolitics): housing.
+        'THEMES': (('wonen', lazy_pgettext('theme', 'Housing')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): education.
+                   ('onderwijs', lazy_pgettext('theme', 'Education')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): health care.
+                   ('zorg', lazy_pgettext('theme', 'Care')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
+                   ('klimaat', lazy_pgettext('theme', 'Climate')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between countries.
+                   ('internationaal', lazy_pgettext('theme', 'International cooperation')),
+                   # TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else; keep the three dots.
+                   ('anders', lazy_pgettext('theme', 'Something else entirely ...'))),
     })
 
 

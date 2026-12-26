@@ -86,6 +86,20 @@
         </section>
         {% endif %}
 
+        {# ── Step 3b (B): the theme, for a brand with themes, with the rights of the area. ── #}
+        {% if rights.edit_area and themes.enabled() %}
+        {% from 'issues/_theme_field.html' import theme_field with context %}
+        <section class="gu-mgmt__card" id="thema" aria-labelledby="mgmtTheme">
+          <h2 class="gu-eyebrow gu-mgmt__accent" id="mgmtTheme">{{ _('Theme') }}</h2>
+          <form method="POST" action="{{ url_for('issues.set_theme', issue_id=issue.id) }}" class="gu-newissue" novalidate>
+            {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+            <input type="hidden" name="next" value="{{ here }}">
+            {{ theme_field(theme_values, theme_errors) }}
+            <button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }}</button>
+          </form>
+        </section>
+        {% endif %}
+
         {# ── Proposals ──────────────────────────────────────────── #}
         <section class="gu-mgmt__card gu-mgmt__props" id="voorstellen" aria-labelledby="mgmtProps">
           <div class="gu-mgmt__propshead">

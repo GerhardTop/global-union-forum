@@ -1031,6 +1031,8 @@ class Issue(db.Model):
     area_region            = db.Column(db.String(10), nullable=True, index=True)
     area_country           = db.Column(db.String(2), nullable=True, index=True)
     area_place             = db.Column(db.String(120), nullable=True)
+    # Step 3b (B, app/themes.py): the code of the theme of the brand; empty without themes.
+    theme                  = db.Column(db.String(20), nullable=True)
 
     @property
     def is_archived(self):

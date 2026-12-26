@@ -50,7 +50,7 @@
       {#- Step 1q (C): the kind and its date after the maker, before the state; not inside an event that
           is not public (T10). #}
       {% from 'issues/_byline.html' import issue_byline with context %}
-      {{ issue_byline(issue, submitted=false, tag='p', cls='gu-cockpit__by', state=cockpit_state) }}
+      {{ issue_byline(issue, submitted=false, tag='p', cls='gu-cockpit__by', state=cockpit_state, theme=true) }}
       {# P7: alleen een klein pijltje vóór de tekst om in en uit te klappen (zonder JavaScript staat alles open). #}
       <div class="gu-cockpit__about" id="toelichting" data-issue="{{ issue.id }}">
         <button type="button" class="gu-disclosure gu-cockpit__abouttoggle" aria-expanded="true" aria-controls="aboutBody"

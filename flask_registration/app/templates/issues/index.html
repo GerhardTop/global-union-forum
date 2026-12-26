@@ -49,6 +49,18 @@
           <input type="search" name="q" id="issueSearch" class="gu-input" value="{{ choices.q }}">
         </div>
       </div>
+      {%- if themes.enabled() %}
+      <div class="gu-issuefilter__field">
+        <label for="issueTheme">{{ _('Theme') }}</label>
+        <select name="thema" id="issueTheme" class="gu-input">
+          {# TRANSLATORS: the first choice of the theme filter in Have your say: every issue, whatever its theme. #}
+          <option value="">{{ _('All themes') }}</option>
+          {% for code, name in themes.choices() %}
+          <option value="{{ code }}"{% if choices.thema == code %} selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {%- endif %}
       <div class="gu-issuefilter__field">
         <label for="issueArea">{{ _('Area') }}</label>
         <select name="gebied" id="issueArea" class="gu-input">
@@ -111,6 +123,7 @@
             <span class="gu-issuelist__phase{% if issue.is_closed %} is-closed{% endif %}">
               {%- if issue.is_closed -%}{{ _('Closed') }}{%- else -%}{{ phase_labels.get(issue.phase, issue.phase) }}{%- endif -%}
             </span>
+            {%- set theme = themes.label(issue.theme) %}{% if theme %}<span>{{ theme }}</span>{% endif %}
             {%- set area = areas.label(issue, lang) %}
             {% if area %}<span>{{ area }}</span>{% endif %}
             <span>{{ ngettext('%(num)d proposal', '%(num)d proposals', n_proposals) }}</span>
