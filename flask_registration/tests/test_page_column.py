@@ -1,7 +1,7 @@
 """
 Step 1o7 (5 December 2026): every page in the middle. The content is in one
 column with a fixed maximum width and margin-inline auto, from one class in
-kit.css (or charts.css); narrow pages use the column of 720px of the forum
+kit.css (or charts.css, or for a page of one brand its brand.css); narrow pages use the column of 720px of the forum
 pages; no inline max-width in a template.
 
 These checks read the templates and the stylesheets; the measurement in a
@@ -13,7 +13,9 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATES = os.path.join(ROOT, 'app', 'templates')
-CSS = [os.path.join(ROOT, 'app', 'static', 'css', name) for name in ('kit.css', 'charts.css')]
+# Step 4 (part C): a page of one brand may take its column from the brand's own stylesheet.
+CSS = ([os.path.join(ROOT, 'app', 'static', 'css', name) for name in ('kit.css', 'charts.css')]
+       + sorted(glob.glob(os.path.join(ROOT, 'app', 'static', 'brands', '*', 'brand.css'))))
 
 # A column centred by flexbox instead of margin-inline (the login, password and username pages).
 FLEX_CENTRED = {'gu-auth-page'}
