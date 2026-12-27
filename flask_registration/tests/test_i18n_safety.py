@@ -250,6 +250,7 @@ def test_every_extracted_msgid_is_in_the_catalog(lang):
 # NL translations identical to their msgid, on purpose. Anything else that
 # stays identical is a Dutch msgid or an untranslated English text.
 SAME_IN_DUTCH = {
+    'in %(name)s': 'het gebied van een filter na "een vraagstuk": "in" is ook Nederlands (27 december 2026)',
     '%(min)s min': 'afkorting van minuten is gelijk (stap 1u, uitlegvideo)',
     '‘%(text)s’': 'de aanhalingstekens rond een naam of titel zijn in het Nederlands dezelfde als in het Engels (T11)',
     'https://… p. 12': 'voorbeeld in het bronveld: een link en p. voor pagina, zoals in het Nederlands',
@@ -280,6 +281,7 @@ SAME_IN_DUTCH = {
 # German translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_de.md).
 SAME_IN_GERMAN = {
+    'in %(name)s': 'das Gebiet eines Filters nach "eine Fragestellung": "in" ist auch Deutsch',
     'Definition': 'gleich im Deutschen',
     'Freedom for all': 'Slogan, nicht übersetzen',
     'Initiator · Global Union Forum': 'Rollenname und Markenname',

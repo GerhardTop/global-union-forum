@@ -578,7 +578,8 @@ SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO
             'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
             'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
             'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS',
-            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'PHASES', 'PHASE_GUIDE', 'PRIVACY_UPDATED')
+            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'HOME_COUNTRY', 'PHASES', 'PHASE_GUIDE',
+            'PRIVACY_UPDATED')
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
@@ -599,6 +600,9 @@ BRAND_DEFAULTS = MappingProxyType({
     # Step 3b (C, app/areas.py): the kinds of area, in this order (what gu has had since step 1t).
     'AREA_SCOPES': ('world', 'region', 'country', 'local'),
     'PLACE_SUGGESTIONS': False,         # step 3b (C): suggest places used before for a local issue
+    # The country (ISO code) the area filter Country starts with in Have your say, for a brand
+    # without the regions of the world; None: all countries.
+    'HOME_COUNTRY': None,
     # Step 3b (E): the phases of the brand, from the blocks in app/phases.py, in their order.
     'PHASES': ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg'),
     # Step 4 (D, app/phase_guide.py): the block "Now", "What can you do?" and "Next" under the
@@ -673,21 +677,52 @@ def _wp_settings():
                                     'ink': '#14203a', 'surface': '#e4eafc', 'highlight': '#ffd21f'}),
         'STYLE_ELEMENT': MappingProxyType({'shape': 'dots', 'colors': ('#1b45d6', '#e5322d', '#ffd21f')}),
         'PLACE': 'Amsterdam',
+        # Twenty themes (27 December 2026), in the order of the home page and every list; the codes of
+        # the first six stay, so existing issues keep their theme. 'anders' is always the last.
         # TRANSLATORS: a theme of an issue (Wikipolitics): housing.
         'THEMES': (('wonen', lazy_pgettext('theme', 'Housing')),
                    # TRANSLATORS: a theme of an issue (Wikipolitics): education.
                    ('onderwijs', lazy_pgettext('theme', 'Education')),
-                   # TRANSLATORS: a theme of an issue (Wikipolitics): health care.
-                   ('zorg', lazy_pgettext('theme', 'Care')),
-                   # TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
-                   ('klimaat', lazy_pgettext('theme', 'Climate')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): health care and wellbeing.
+                   ('zorg', lazy_pgettext('theme', 'Care and wellbeing')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): the climate and energy.
+                   ('klimaat', lazy_pgettext('theme', 'Climate and energy')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): work and income.
+                   ('werk', lazy_pgettext('theme', 'Work and income')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): traffic and transport.
+                   ('verkeer', lazy_pgettext('theme', 'Transport')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): safety and security.
+                   ('veiligheid', lazy_pgettext('theme', 'Safety')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): nature, farming and food.
+                   ('natuur', lazy_pgettext('theme', 'Nature, farming and food')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): the economy and money.
+                   ('economie', lazy_pgettext('theme', 'Economy and money')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): migration and living together in society.
+                   ('migratie', lazy_pgettext('theme', 'Migration and living together')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): digital matters and privacy.
+                   ('digitaal', lazy_pgettext('theme', 'Digital and privacy')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): democracy and government.
+                   ('democratie', lazy_pgettext('theme', 'Democracy and government')),
                    # TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between countries.
                    ('internationaal', lazy_pgettext('theme', 'International cooperation')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): public space (streets, squares, parks).
+                   ('openbare-ruimte', lazy_pgettext('theme', 'Public space')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): youth and family.
+                   ('jeugd', lazy_pgettext('theme', 'Youth and family')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): culture and sport.
+                   ('cultuur', lazy_pgettext('theme', 'Culture and sport')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): law and justice.
+                   ('recht', lazy_pgettext('theme', 'Law and justice')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): defence.
+                   ('defensie', lazy_pgettext('theme', 'Defence')),
+                   # TRANSLATORS: a theme of an issue (Wikipolitics): spatial planning and water management.
+                   ('ruimte-water', lazy_pgettext('theme', 'Land use and water')),
                    # TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else; keep the three dots.
                    ('anders', lazy_pgettext('theme', 'Something else entirely ...'))),
-        # Step 3b (C): a city or municipality, a free region (district), a country, the world.
+        # Step 3b (C): a place, a free region (district), a country, the world.
         'AREA_SCOPES': ('local', 'district', 'country', 'world'),
         'PLACE_SUGGESTIONS': True,
+        'HOME_COUNTRY': 'NL',
     })
 
 

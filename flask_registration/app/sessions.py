@@ -13,11 +13,13 @@ Requests the page makes by itself (BACKGROUND_ENDPOINTS, and any request with
 the header X-GU-Background) are not activity: otherwise an open tab would stay
 signed in for ever.
 
-After the limit: a page that is open to visitors is shown as a visitor with a
-small message at the top of the content; a page that needs signing in, and
-every POST, goes to the login page with the page to come back to (next, and
-remember_return for signing in with Google). A POST is not carried out later:
-for a POST the page to come back to is the page the form was on.
+After the limit (27 December 2026, both brands): a page that is open to
+visitors is shown as a visitor, quietly, without a message; so is the page
+after a background request found the session run out. A page that needs
+signing in, and every POST, goes to the login page with the page to come back
+to (next, and remember_return for signing in with Google), and only there one
+short line says why. A POST is not carried out later: for a POST the page to
+come back to is the page the form was on.
 """
 from datetime import datetime, timedelta
 
@@ -29,7 +31,7 @@ LAST_ACTIVE = '_last_active'
 # The page in which the session ran out: the drafts in the browser stay there
 # (and on the login page), so the same member gets them back after signing in.
 EXPIRED_NOW = 'guf.session_expired'
-# A background request found the session run out: the next page tells it.
+# A background request found the session run out: the next page is the page in which it ran out.
 EXPIRED_PENDING = '_expired_pending'
 
 # The requests the page makes by itself: the bell and the event page
@@ -92,9 +94,17 @@ def _return_path():
     return None
 
 
-def _tell_expired():
+def _mark_expired():
+    """The session ran out in this request: the drafts stay on this page (no message here)."""
     request.environ[EXPIRED_NOW] = True
-    flash(gettext('Your session has expired. Please log in again.'), 'error')
+
+
+def _tell_expired():
+    """The line on the login page, only when someone is sent there after the session ran out."""
+    from app import login_manager
+    # TRANSLATORS: on the login page, after being signed out for not being active for a while and then sending a form or opening a page for members.
+    flash(gettext('You were logged out because you were not active for a while. Log in again to continue.'),
+          login_manager.login_message_category)
 
 
 def enforce():
@@ -108,7 +118,7 @@ def enforce():
     if not current_user.is_authenticated:
         if session.get(EXPIRED_PENDING) and not is_background():
             session.pop(EXPIRED_PENDING)
-            _tell_expired()
+            _mark_expired()
         return None
     now = _now()
     if session.get(LOGIN_AT) is None:
@@ -125,15 +135,16 @@ def enforce():
     session.clear()
     session['lang'] = lang
     if is_background():
-        # A background request has nothing to show: the next page tells it.
+        # A background request has nothing to show: the next page is where it ran out.
         session[EXPIRED_PENDING] = True
         return None
-    _tell_expired()
+    _mark_expired()
     if request.method in ('GET', 'HEAD'):
-        # The request goes on as a visitor: a page for visitors shows the
-        # message at the top, a page that needs signing in goes to the login
-        # page with next (unauthorized below).
+        # The request goes on as a visitor, without a message: a page for
+        # visitors simply shows, a page that needs signing in goes to the login
+        # page with next and the line (unauthorized below).
         return None
+    _tell_expired()
     back = _return_path()
     remember_return(back, always=True)
     return redirect(url_for('auth.login', next=back) if back else url_for('auth.login'))
@@ -141,11 +152,13 @@ def enforce():
 
 def unauthorized():
     """Flask-Login's unauthorized handler: to the login page with next (a
-    path of this site), and remember_return for signing in with Google. Its
-    message only when the session did not just run out (that one says it)."""
+    path of this site), and remember_return for signing in with Google. When
+    the session just ran out, the line that says so instead of its message."""
     from app import login_manager
     from app.utils import remember_return
-    if not request.environ.get(EXPIRED_NOW):
+    if request.environ.get(EXPIRED_NOW):
+        _tell_expired()
+    else:
         flash(str(login_manager.login_message), login_manager.login_message_category)
     back = _return_path()
     remember_return(back, always=True)

@@ -11,7 +11,8 @@
   --gu-radius-md: 12px;
   --gu-radius-lg: 24px;
   --wp-gutter: clamp(20px, 5vw, 64px);
-  --wp-wide: 1280px;
+  /* The width of the content, as the shared hero (.gu-hero: 1280px with 64px padding). */
+  --wp-wide: 1152px;
   /* Tints of the three colours, for the squares behind icons. */
   --wp-tint-highlight: color-mix(in srgb, var(--gu-highlight) 25%, var(--gu-paper));
   --wp-tint-primary: var(--gu-surface);
@@ -92,49 +93,70 @@ body { color: var(--gu-fg-1); }
 .wp-fill-paper { fill: var(--gu-paper); }
 .wp-stroke-ink { stroke: var(--gu-fg-1); }
 .wp-stroke-paper { stroke: var(--gu-paper); }
+.wp-stroke-yellow { stroke: var(--gu-highlight); }
+.wp-stroke-blue { stroke: var(--gu-action); }
 
-/* ── Home page (design 2) ─────────────────────────────────────────────── */
+/* ── Home page (design 2, compact: 27 December 2026) ─────────────────────
+   Everything within --wp-wide; the themes on a rounded light blue surface,
+   no band over the full width. At 1440x900 the hero, the themes, "Where?"
+   and the start of the statements fit without scrolling. */
 .wp-btn--lg { min-height: 56px; padding: 0 28px; font-size: 18px; justify-content: center; }
 .wp-home__inner { max-width: var(--wp-wide); margin-inline: auto; padding-inline: var(--wp-gutter); box-sizing: content-box; }
 .wp-home__hero {
-  display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center;
-  padding-block: clamp(64px, 9vw, 128px) 72px; padding-inline: var(--wp-gutter);
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 32px 56px;
+  padding-block: 40px 48px;
 }
+.wp-home__herotext { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .wp-home__title {
-  margin: 0; max-width: 9em; font-size: clamp(46px, 7.6vw, 100px); font-weight: 600; line-height: 1;
+  margin: 0; font-size: clamp(42px, 5vw, 64px); font-weight: 600; line-height: 1;
   letter-spacing: -0.045em; text-wrap: balance;
 }
-.wp-home__intro { margin: 0; font-size: clamp(19px, 1.9vw, 24px); line-height: 1.45; text-wrap: balance; }
-.wp-home__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 12px 0 0; }
-.wp-home__photo { padding-block-end: 96px; padding-inline: var(--wp-gutter); }
-.wp-home__photo img {
-  display: block; inline-size: 100%; max-inline-size: 960px; block-size: auto; aspect-ratio: 16 / 9;
-  margin-inline: auto; border-radius: 28px; object-fit: cover; object-position: 50% 30%;
-  background: var(--gu-highlight);
+.wp-home__intro { margin: 0; font-size: 20px; line-height: 1.45; text-wrap: balance; }
+.wp-home__actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 0; }
+.wp-home__photo {
+  display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; border-radius: var(--gu-radius-lg);
+  object-fit: cover; object-position: 50% 30%; background: var(--gu-highlight);
 }
-.wp-home__band { background: var(--gu-surface); }
-.wp-home__band > .wp-home__inner { display: flex; flex-direction: column; gap: 36px; padding-block: clamp(72px, 8vw, 112px); }
+.wp-home__themesblock {
+  display: flex; flex-direction: column; gap: 20px; padding: 36px 40px; border-radius: 24px;
+  background: var(--gu-surface);
+}
 .wp-home__h2 {
-  margin: 0; font-size: clamp(30px, 3.4vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em;
+  margin: 0; font-size: 32px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em;
   text-align: center; text-wrap: balance;
 }
-.wp-home__themes { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.wp-home__themes > li { flex: 1 1 300px; min-inline-size: 0; }
-.wp-home__theme {
-  display: flex; align-items: center; gap: 18px; block-size: 100%; padding: 16px; border-radius: var(--gu-radius-lg);
-  background: var(--gu-paper); color: var(--gu-fg-1); font-size: 20px; font-weight: 600; text-decoration: none;
+.wp-home__themes {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none;
 }
+.wp-home__themes > li { min-inline-size: 0; }
+.wp-home__themes > li[hidden] { display: none; }
+.wp-home__theme {
+  display: flex; align-items: center; gap: 12px; inline-size: 100%; block-size: 100%; box-sizing: border-box;
+  padding: 8px 12px 8px 8px; border: 0; border-radius: 14px; background: var(--gu-paper); color: var(--gu-fg-1);
+  font: inherit; font-size: 16px; font-weight: 600; line-height: 1.25; text-align: start; text-decoration: none;
+  cursor: pointer;
+}
+/* Words are never broken (hyphens: manual); a word longer than the tile may still wrap at the edge. */
+.wp-home__theme > span:last-child { min-inline-size: 0; hyphens: manual; overflow-wrap: break-word; }
 .wp-home__theme:hover { color: var(--gu-action); text-decoration: underline; text-underline-offset: 4px; }
 .wp-home__themeicon {
-  flex: none; display: flex; align-items: center; justify-content: center; inline-size: 72px; block-size: 72px;
-  border-radius: 18px;
+  flex: none; display: flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px;
+  border-radius: 12px;
 }
+.wp-home__themeicon svg { inline-size: 30px; block-size: 30px; }
 .wp-home__themeicon--highlight { background: var(--wp-tint-highlight); }
 .wp-home__themeicon--blue { background: var(--wp-tint-primary); }
 .wp-home__themeicon--red { background: var(--wp-tint-red); }
-.wp-home__areas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
-.wp-home__areas ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.wp-home__h3 { margin: 0 10px 0 0; font-size: 20px; font-weight: 600; }
+.wp-home__less { margin: -8px 0 0; text-align: center; }
+.wp-home__less[hidden] { display: none; }
+.wp-home__lessbtn {
+  min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--gu-link); font: inherit;
+  font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+.wp-home__lessbtn:hover { color: var(--gu-action); }
+.wp-home__areas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; }
+.wp-home__areas ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.wp-home__h3 { margin: 0; font-size: 20px; font-weight: 700; }
 .wp-home__area {
   display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--wp-chip-border);
   border-radius: var(--gu-radius-pill); background: var(--gu-paper); color: var(--gu-fg-1); font-size: 17px;
@@ -142,35 +164,63 @@ body { color: var(--gu-fg-1); }
 }
 .wp-home__area svg { flex: none; stroke: var(--gu-action); }
 .wp-home__area:hover { border-color: var(--gu-action); color: var(--gu-action); }
+.wp-home__points {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-block: 20px 40px;
+}
 .wp-home__point {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 40px 96px; max-width: 1000px;
-  padding-block: clamp(72px, 8vw, 112px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: center;
+  align-items: center; gap: 12px 28px; padding: 28px 32px; border: 1px solid color-mix(in srgb, var(--gu-action) 12%, var(--gu-surface));
+  border-radius: 24px;
 }
-.wp-home__band > .wp-home__point { flex-direction: row; gap: 40px 96px; max-width: 1000px; }
-.wp-home__art { flex: 0 1 330px; min-inline-size: 0; }
-.wp-home__art svg { max-inline-size: 100%; block-size: auto; }
-.wp-home__text { flex: 1 1 320px; min-inline-size: 0; display: flex; flex-direction: column; gap: 16px; }
-.wp-home__point > .wp-home__statement { flex: 1 1 320px; min-inline-size: 0; }
+.wp-home__art { grid-row: 1 / span 2; min-inline-size: 0; }
+.wp-home__art svg { display: block; inline-size: 100%; block-size: auto; }
+.wp-home__art--talk { inline-size: 150px; }
+.wp-home__art--crowd { inline-size: 170px; }
+.wp-home__point > .wp-home__statement { grid-column: 2; }
+.wp-home__point > .wp-home__statement:last-child { grid-row: 1 / span 2; }
 .wp-home__statement {
-  margin: 0; font-size: clamp(26px, 2.7vw, 36px); font-weight: 600; line-height: 1.28; letter-spacing: -0.025em;
-  text-wrap: balance;
+  margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance;
 }
-.wp-home__small { margin: 0; font-size: 20px; line-height: 1.5; }
+.wp-home__small { grid-column: 2; margin: 0; font-size: 17px; line-height: 1.5; }
 .wp-home__closing {
-  display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center;
-  padding-block: clamp(72px, 8vw, 112px);
+  display: flex; align-items: center; justify-content: center; gap: 24px; padding-block: 24px 64px;
 }
-.wp-home__closing img { inline-size: 240px; block-size: auto; max-inline-size: 100%; }
+.wp-home__closing img { flex: none; inline-size: 72px; block-size: 72px; }
 .wp-home__slogan {
-  margin: 0; max-width: 15em; font-size: clamp(34px, 5vw, 64px); font-weight: 600; line-height: 1.06;
-  letter-spacing: -0.04em; text-wrap: balance;
+  margin: 0; font-size: 32px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance;
+}
+@media (max-width: 900px) {
+  .wp-home__hero { grid-template-columns: minmax(0, 1fr); padding-block: 32px 40px; }
+  .wp-home__points { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .wp-home__themesblock { padding: 28px 12px; }
+  .wp-home__h2 { font-size: 26px; }
+  .wp-home__themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wp-home__theme { gap: 8px; padding: 8px 6px; font-size: 14px; }
+  .wp-home__themeicon { inline-size: 36px; block-size: 36px; border-radius: 10px; }
+  .wp-home__themeicon svg { inline-size: 24px; block-size: 24px; }
+  /* "Where?" left, the four kinds in two by two next to it (Local above Country, Region above World). */
+  .wp-home__areas { flex-wrap: nowrap; justify-content: flex-start; }
+  .wp-home__areas ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1 1 auto; min-inline-size: 0; gap: 8px; }
+  .wp-home__area { justify-content: center; gap: 8px; padding: 0 10px; font-size: 15px; }
+  .wp-home__point { grid-template-columns: auto minmax(0, 1fr); gap: 14px 18px; padding: 22px 20px; }
+  .wp-home__art { grid-row: 1; }
+  .wp-home__art--talk { inline-size: 76px; }
+  .wp-home__art--crowd { inline-size: 84px; }
+  .wp-home__point > .wp-home__statement, .wp-home__point > .wp-home__statement:last-child { grid-column: 2; grid-row: 1; }
+  .wp-home__statement { font-size: 20px; }
+  .wp-home__small { grid-column: 1 / -1; grid-row: 2; }
+  .wp-home__closing { flex-direction: column; gap: 16px; text-align: center; }
+  .wp-home__closing img { inline-size: 56px; block-size: 56px; }
+  .wp-home__slogan { font-size: 26px; }
+}
+/* Very narrow (360): the longest word ("Internationale") does not fit next to the icon; the icon above it. */
+@media (max-width: 379px) {
+  .wp-home__theme { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px; }
 }
 @media (max-width: 600px) {
-  .wp-home__actions { flex-direction: column; align-items: center; }
-  .wp-home__areas { flex-direction: column; }
-  .wp-home__h3 { margin: 0; }
-  .wp-home__photo { padding-block-end: 64px; }
-  .wp-home__photo img { border-radius: var(--gu-radius-lg); }
+  .wp-home__actions { flex-direction: column; align-items: stretch; align-self: stretch; }
 }
 
 /* ── The page of an issue (part D, design 2: vraagstuk-fase1 to fase5) ──────
@@ -263,6 +313,10 @@ body { color: var(--gu-fg-1); }
 }
 .gu-forum--soft .gu-issuelist .gu-threadlist__title { font-size: 19px; font-weight: 600; }
 .gu-issuefilter__field label { font-size: 14px; color: var(--gu-fg-1); }
+/* The empty result: no line, large corners, as the cards of the list. */
+.gu-forum--soft .gu-issueempty { border: 0; border-radius: var(--gu-radius-lg); }
+/* The overview as wide as the header and the home page (--wp-wide, inside the 24px of .gu-forum__inner). */
+.gu-forum__inner--wide { max-width: calc(var(--wp-wide) + 48px); }
 .gu-newissue__section { border: 0; border-radius: var(--gu-radius-lg); padding: 24px 26px; }
 .gu-newissue__sectionhead {
   font-size: 19px; font-weight: 600; letter-spacing: -0.015em; text-transform: none; color: var(--gu-fg-1);

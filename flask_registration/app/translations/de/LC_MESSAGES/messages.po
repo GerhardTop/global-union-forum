@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 17:16+0100\n"
+"POT-Creation-Date: 2026-12-27 12:59+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -70,11 +70,14 @@ msgstr "Region"
 #. TRANSLATORS: a heading in the block "Who voted" (the country where the
 #. voters live).
 #. landenlijst, tekst 11
+#. label of the country filter in Have your say, shown once the area Country is
+#. chosen (Wikipolitics).
 #. representativeness, the label of the country field (step 1r2, T1: one word,
 #. the country where you live).
 #: app/areas.py:101 app/participants.py:363
 #: app/templates/brands/gu/landenlijst.html:64
-#: app/templates/issues/_area_fields.html:40 app/templates/issues/index.html:98
+#: app/templates/issues/_area_fields.html:40
+#: app/templates/issues/index.html:108
 #: app/templates/participants/_questions.html:43
 msgid "Country"
 msgstr "Land"
@@ -88,7 +91,7 @@ msgstr "Lokal"
 #. name themselves (a province, an area, a nature reserve), not one of the five
 #. regions of the world.
 #: app/areas.py:106 app/templates/issues/_area_fields.html:63
-#: app/templates/issues/index.html:86 app/templates/moderator/regios.html:63
+#: app/templates/issues/index.html:94 app/templates/moderator/regios.html:63
 msgctxt "district"
 msgid "Region"
 msgstr "Region"
@@ -293,7 +296,7 @@ msgstr "Archiviert"
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
-#: app/templates/forum/thread.html:54 app/templates/issues/index.html:147
+#: app/templates/forum/thread.html:54 app/templates/issues/index.html:157
 #: app/templates/moderator/beheer.html:29
 #: app/templates/moderator/dashboard.html:430
 #: app/templates/moderator/dashboard.html:461
@@ -814,6 +817,50 @@ msgstr "Fakten und Diskussion"
 msgid "Revise the proposal"
 msgstr "Vorschlag überarbeiten"
 
+#. TRANSLATORS: the area of a filter after "an issue" ("an issue about Defence
+#. in Netherlands"): a country, a region of the world or a region that
+#. participants named.
+#: app/issues.py:572 app/issues.py:601
+#, python-format
+msgid "in %(name)s"
+msgstr "in %(name)s"
+
+#. TRANSLATORS: the area World of a filter after "an issue" ("an issue about
+#. Defence worldwide").
+#: app/issues.py:576 app/issues.py:606
+msgid "worldwide"
+msgstr "weltweit"
+
+#. TRANSLATORS: the area Country of a filter, without a chosen country, after
+#. "an issue".
+#: app/issues.py:579
+msgid "in a country"
+msgstr "in einem Land"
+
+#. TRANSLATORS: the area Region (a region that participants name) of a filter,
+#. without a chosen region, after "an issue".
+#: app/issues.py:582
+msgid "in a region"
+msgstr "in einer Region"
+
+#. TRANSLATORS: the area Local of a filter after "an issue" ("an issue about
+#. Housing in a town or city").
+#: app/issues.py:585
+msgid "in a town or city"
+msgstr "in einer Stadt oder Gemeinde"
+
+#. TRANSLATORS: a link under an empty result in Have your say: the same theme,
+#. with the area Country and every country.
+#: app/issues.py:604
+msgid "in all countries"
+msgstr "in allen Ländern"
+
+#. TRANSLATORS: a link under an empty result in Have your say: the same theme,
+#. whatever the area.
+#: app/issues.py:609
+msgid "in all areas"
+msgstr "in allen Gebieten"
+
 #. TRANSLATORS: shown instead of the author's name when the account no longer
 #. exists (deleted by the person or by moderation). Neutral: it does not say
 #. who deleted it.
@@ -821,15 +868,15 @@ msgstr "Vorschlag überarbeiten"
 msgid "Former account"
 msgstr "Ehemaliges Konto"
 
-#: app/models.py:294 app/templates/forum/thread.html:34
+#: app/models.py:297 app/templates/forum/thread.html:34
 msgid "Forum · conversation"
 msgstr "Forum · Gespräch"
 
-#: app/models.py:295
+#: app/models.py:298
 msgid "Forum · proposal"
 msgstr "Forum · Vorschlag"
 
-#: app/models.py:296 app/templates/forum/thread.html:34
+#: app/models.py:299 app/templates/forum/thread.html:34
 #: app/templates/issues/proposal_new.html:15 app/templates/issues/show.html:97
 #: app/templates/moderator/melding_beoordelen.html:19
 #: app/templates/moderator/melding_beoordelen.html:72
@@ -838,30 +885,30 @@ msgstr "Fragestellung"
 
 #. TRANSLATORS: shown, between square brackets, instead of the text of a post
 #. its author deleted.
-#: app/models.py:429
+#: app/models.py:432
 msgid "Message deleted"
 msgstr "Beitrag gelöscht"
 
-#: app/models.py:473
+#: app/models.py:476
 #, python-format
 msgid "%(num)d day ago"
 msgid_plural "%(num)d days ago"
 msgstr[0] "vor %(num)d Tag"
 msgstr[1] "vor %(num)d Tagen"
 
-#: app/models.py:476
+#: app/models.py:479
 #, python-format
 msgid "%(num)d hour ago"
 msgid_plural "%(num)d hours ago"
 msgstr[0] "vor %(num)d Stunde"
 msgstr[1] "vor %(num)d Stunden"
 
-#: app/models.py:479
+#: app/models.py:482
 #, python-format
 msgid "%(num)d min ago"
 msgstr "vor %(num)d Min."
 
-#: app/models.py:480
+#: app/models.py:483
 msgid "just now"
 msgstr "gerade eben"
 
@@ -1479,9 +1526,11 @@ msgid_plural "%(num)d min"
 msgstr[0] "%(num)d Min."
 msgstr[1] "%(num)d Min."
 
-#: app/sessions.py:97
-msgid "Your session has expired. Please log in again."
-msgstr "Deine Sitzung ist abgelaufen. Bitte melde dich neu an."
+#. TRANSLATORS: on the login page, after being signed out for not being active
+#. for a while and then sending a form or opening a page for members.
+#: app/sessions.py:106
+msgid "You were logged out because you were not active for a while. Log in again to continue."
+msgstr "Du wurdest abgemeldet, weil du eine Weile nicht aktiv warst. Melde dich erneut an, um weiterzumachen."
 
 #: app/status.py:41
 msgid "Voter: minimum number of quality contributions"
@@ -1529,39 +1578,127 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:660
+#: app/tenants.py:683
 msgctxt "theme"
 msgid "Housing"
 msgstr "Wohnen"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:662
+#: app/tenants.py:685
 msgctxt "theme"
 msgid "Education"
 msgstr "Bildung"
 
-#. TRANSLATORS: a theme of an issue (Wikipolitics): health care.
-#: app/tenants.py:664
+#. TRANSLATORS: a theme of an issue (Wikipolitics): health care and wellbeing.
+#: app/tenants.py:687
 msgctxt "theme"
-msgid "Care"
-msgstr "Gesundheit"
+msgid "Care and wellbeing"
+msgstr "Pflege und Wohlbefinden"
 
-#. TRANSLATORS: a theme of an issue (Wikipolitics): the climate.
-#: app/tenants.py:666
+#. TRANSLATORS: a theme of an issue (Wikipolitics): the climate and energy.
+#: app/tenants.py:689
 msgctxt "theme"
-msgid "Climate"
-msgstr "Klima"
+msgid "Climate and energy"
+msgstr "Klima und Energie"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): work and income.
+#: app/tenants.py:691
+msgctxt "theme"
+msgid "Work and income"
+msgstr "Arbeit und Einkommen"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): traffic and transport.
+#: app/tenants.py:693
+msgctxt "theme"
+msgid "Transport"
+msgstr "Verkehr"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): safety and security.
+#: app/tenants.py:695
+msgctxt "theme"
+msgid "Safety"
+msgstr "Sicherheit"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): nature, farming and food.
+#: app/tenants.py:697
+msgctxt "theme"
+msgid "Nature, farming and food"
+msgstr "Natur, Landwirtschaft und Ernährung"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): the economy and money.
+#: app/tenants.py:699
+msgctxt "theme"
+msgid "Economy and money"
+msgstr "Wirtschaft und Geld"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): migration and living
+#. together in society.
+#: app/tenants.py:701
+msgctxt "theme"
+msgid "Migration and living together"
+msgstr "Migration und Zusammenleben"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): digital matters and
+#. privacy.
+#: app/tenants.py:703
+msgctxt "theme"
+msgid "Digital and privacy"
+msgstr "Digitales und Datenschutz"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): democracy and government.
+#: app/tenants.py:705
+msgctxt "theme"
+msgid "Democracy and government"
+msgstr "Demokratie und Verwaltung"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:668
+#: app/tenants.py:707
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "Internationale Zusammenarbeit"
 
+#. TRANSLATORS: a theme of an issue (Wikipolitics): public space (streets,
+#. squares, parks).
+#: app/tenants.py:709
+msgctxt "theme"
+msgid "Public space"
+msgstr "Öffentlicher Raum"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): youth and family.
+#: app/tenants.py:711
+msgctxt "theme"
+msgid "Youth and family"
+msgstr "Jugend und Familie"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): culture and sport.
+#: app/tenants.py:713
+msgctxt "theme"
+msgid "Culture and sport"
+msgstr "Kultur und Sport"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): law and justice.
+#: app/tenants.py:715
+msgctxt "theme"
+msgid "Law and justice"
+msgstr "Recht und Justiz"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): defence.
+#: app/tenants.py:717
+msgctxt "theme"
+msgid "Defence"
+msgstr "Verteidigung"
+
+#. TRANSLATORS: a theme of an issue (Wikipolitics): spatial planning and water
+#. management.
+#: app/tenants.py:719
+msgctxt "theme"
+msgid "Land use and water"
+msgstr "Raumordnung und Wasser"
+
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:670
+#: app/tenants.py:721
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Etwas ganz anderes ..."
@@ -1720,7 +1857,7 @@ msgstr "Hintergrundzahlen"
 #. legend of the choice of the area of an issue: World, Region, Country or
 #. Local (T1: one word).
 #: app/routes/admin.py:802 app/templates/issues/_area_fields.html:16
-#: app/templates/issues/index.html:67 app/templates/moderator/beheer.html:79
+#: app/templates/issues/index.html:75 app/templates/moderator/beheer.html:79
 msgid "Area"
 msgstr "Gebiet"
 
@@ -1884,7 +2021,7 @@ msgstr "Fixkosten gelöscht."
 #. heading of the list of issues on the event page (the number follows).
 #: app/routes/admin.py:1074 app/templates/events/form.html:106
 #: app/templates/events/manage.html:298 app/templates/events/page.html:94
-#: app/templates/issues/index.html:23 app/templates/issues/index.html:24
+#: app/templates/issues/index.html:31 app/templates/issues/index.html:32
 #: app/templates/moderator/events.html:32
 #: app/templates/moderator/regios.html:25
 msgid "Issues"
@@ -2056,13 +2193,13 @@ msgstr "Einen verschobenen oder verborgenen Beitrag kannst du nicht bearbeiten. 
 msgid "edited %(when)s"
 msgstr "bearbeitet %(when)s"
 
-#: app/routes/forum.py:1762 app/routes/issues.py:467 app/routes/issues.py:495
+#: app/routes/forum.py:1762 app/routes/issues.py:475 app/routes/issues.py:503
 msgid "Give a reason for your report."
 msgstr "Gib einen Grund für deine Meldung an."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1775 app/routes/issues.py:476 app/routes/issues.py:504
+#: app/routes/forum.py:1775 app/routes/issues.py:484 app/routes/issues.py:512
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Danke. Eine Moderatorin oder ein Moderator sieht es sich an und entfernt es, wenn nötig."
@@ -2081,47 +2218,47 @@ msgstr "Danke. Ein Moderator schaut sich deinen Einspruch an; der Fakt bleibt so
 
 #. TRANSLATORS: message on the event page after trying to add an issue to an
 #. event that has ended.
-#: app/routes/issues.py:178
+#: app/routes/issues.py:183
 msgid "This event has ended. You can no longer add new issues."
 msgstr "Diese Veranstaltung ist vorbei. Du kannst keine neuen Fragestellungen mehr hinzufügen."
 
-#: app/routes/issues.py:757
+#: app/routes/issues.py:765
 msgid "You already support this proposal."
 msgstr "Du unterstützt diesen Vorschlag schon."
 
-#: app/routes/issues.py:827
+#: app/routes/issues.py:835
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Wähle mindestens einen Fakt, der noch nicht verknüpft ist."
 
-#: app/routes/issues.py:984 app/routes/issues.py:1004
+#: app/routes/issues.py:992 app/routes/issues.py:1012
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "Der Text darf höchstens %(n)s Zeichen lang sein."
 
-#: app/routes/issues.py:1036
+#: app/routes/issues.py:1044
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Setz das Häkchen, um zu bestätigen, dass du die Fragestellung wieder öffnen willst."
 
 #. TRANSLATORS: error under the field "Which chart do you want?" (Other chart,
 #. Ask for a chart).
-#: app/routes/issues.py:1124
+#: app/routes/issues.py:1132
 #, python-format
 msgid "Write which chart you want, in at most %(num)d characters."
 msgstr "Schreib, welches Diagramm du möchtest, in höchstens %(num)d Zeichen."
 
-#: app/routes/issues.py:1204
+#: app/routes/issues.py:1212
 msgid "Type the exact title to confirm."
 msgstr "Gib den Titel genau ein, um zu bestätigen."
 
-#: app/routes/issues.py:1217
+#: app/routes/issues.py:1225
 msgid "The issue has been deleted."
 msgstr "Die Fragestellung wurde gelöscht."
 
-#: app/routes/issues.py:1246
+#: app/routes/issues.py:1254
 msgid "Type the exact text to confirm."
 msgstr "Gib den Text genau ein, um zu bestätigen."
 
-#: app/routes/issues.py:1253
+#: app/routes/issues.py:1261
 msgid "The proposal has been deleted."
 msgstr "Der Vorschlag wurde gelöscht."
 
@@ -2427,7 +2564,7 @@ msgstr "Navigation"
 
 #: app/templates/_header.html:16 app/templates/events/notice.html:23
 #: app/templates/index.html:11 app/templates/issues/index.html:2
-#: app/templates/issues/index.html:23 app/templates/issues/new.html:32
+#: app/templates/issues/index.html:31 app/templates/issues/new.html:32
 #: app/templates/issues/show.html:29
 msgid "Have your say"
 msgstr "Denk mit"
@@ -3187,7 +3324,7 @@ msgstr "Konto"
 
 #. accessible name of the status buttons above the list of issues (All,
 #. Ongoing, Voting open, Finished).
-#: app/templates/issues/index.html:123 app/templates/profile.html:34
+#: app/templates/issues/index.html:133 app/templates/profile.html:34
 msgid "Status"
 msgstr "Status"
 
@@ -5308,7 +5445,7 @@ msgid "%(site)s is an initiative of Gerhard Top. Until the foundation exists, he
 msgstr "%(site)s ist eine Initiative von Gerhard Top. Bis es die Stiftung gibt, ist er für deine Daten auf dieser Website verantwortlich. Danach übernimmt das die Stiftung. Wir passen diese Erklärung dann an und sagen dir Bescheid. Hast du eine Frage zu deinen Daten, schreib an %(mail)s."
 
 #. the title of the home page of Wikipolitics.
-#: app/templates/brands/wp/about.html:9 app/templates/brands/wp/index.html:25
+#: app/templates/brands/wp/about.html:9 app/templates/brands/wp/index.html:22
 msgid "Shaping policy together"
 msgstr "Gemeinsam Politik gestalten"
 
@@ -5395,56 +5532,74 @@ msgid "Are you in a photo and do not want to be? Email us and we will replace th
 msgstr "Bist du auf einem Foto und möchtest das nicht? Schreib uns, dann ersetzen wir das Foto."
 
 #. the line under the title of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:27
+#: app/templates/brands/wp/index.html:24
 msgid "On issues in your neighbourhood, your region and the world."
 msgstr "Zu Fragen in deiner Nachbarschaft, deiner Region und der Welt."
 
 #. button on the home page of Wikipolitics: to the overview of all issues.
-#: app/templates/brands/wp/index.html:30
+#: app/templates/brands/wp/index.html:27
 msgid "See the issues"
 msgstr "Fragen ansehen"
 
 #. button on the home page of Wikipolitics: sign up, or (signed in) start an
 #. issue.
-#: app/templates/brands/wp/index.html:33
+#: app/templates/brands/wp/index.html:30
 msgid "Join in"
 msgstr "Mitmachen"
 
 #. the description of the photo on the home page of Wikipolitics, for screen
 #. readers.
-#: app/templates/brands/wp/index.html:40
+#: app/templates/brands/wp/index.html:35
 msgid "Young people standing outside, talking and laughing together"
 msgstr "Junge Menschen stehen draußen, unterhalten sich und lachen"
 
 #. heading above the themes on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:46
+#: app/templates/brands/wp/index.html:41
 msgid "What would you like to think about?"
 msgstr "Worüber möchtest du mitdenken?"
 
-#. heading before the kinds of area on the home page of Wikipolitics (city,
-#. region, country, world).
-#: app/templates/brands/wp/index.html:56
-msgid "Where is it happening?"
-msgstr "Wo spielt es?"
+#. a tile after the first themes on the home page of Wikipolitics: shows the
+#. other themes; keep the three dots.
+#: app/templates/brands/wp/index.html:52
+msgid "Other theme ..."
+msgstr "Anderes Thema ..."
+
+#. a text button under all themes on the home page of Wikipolitics: shows only
+#. the first themes again.
+#: app/templates/brands/wp/index.html:58
+msgid "Fewer themes"
+msgstr "Weniger Themen"
+
+#. the short heading before the kinds of area on the home page of Wikipolitics
+#. (local, region, country, world).
+#: app/templates/brands/wp/index.html:62
+msgid "Where?"
+msgstr "Wo?"
+
+#. for screen readers: the name of the list of kinds of area on the home page
+#. of Wikipolitics.
+#: app/templates/brands/wp/index.html:64
+msgid "Where is the issue happening?"
+msgstr "Wo spielt die Fragestellung?"
 
 #. a statement on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:71
+#: app/templates/brands/wp/index.html:79
 msgid "Respectful conversations based on facts."
 msgstr "Respektvolle Gespräche auf der Grundlage von Fakten."
 
 #. a statement on the home page of Wikipolitics; "recommendations" are what
 #. participants make and vote on.
-#: app/templates/brands/wp/index.html:83
+#: app/templates/brands/wp/index.html:88
 msgid "The more people think along critically, the better the recommendations."
 msgstr "Je mehr Menschen kritisch mitdenken, desto besser die Empfehlungen."
 
 #. under the statement above, on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:85
-msgid "Our ambition: that they carry through into policy."
-msgstr "Unser Ziel: dass sie in die Politik einfließen."
+#: app/templates/brands/wp/index.html:90
+msgid "Our ambition: strong recommendations that carry through into policy."
+msgstr "Unser Ziel: starke Empfehlungen, die in die Politik einfließen."
 
 #. the closing line of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:93
+#: app/templates/brands/wp/index.html:97
 msgid "No polarisation, but a growing understanding of each other."
 msgstr "Keine Polarisierung, sondern wachsendes Verständnis füreinander."
 
@@ -5492,7 +5647,7 @@ msgid "submitted by"
 msgstr "eingebracht von"
 
 #: app/templates/events/_issue_list.html:22
-#: app/templates/events/manage.html:305 app/templates/issues/index.html:152
+#: app/templates/events/manage.html:305 app/templates/issues/index.html:162
 #: app/templates/moderator/beheer.html:48
 #, python-format
 msgid "%(num)d proposal"
@@ -5500,7 +5655,7 @@ msgid_plural "%(num)d proposals"
 msgstr[0] "%(num)d Vorschlag"
 msgstr[1] "%(num)d Vorschläge"
 
-#: app/templates/events/_issue_list.html:23 app/templates/issues/index.html:153
+#: app/templates/events/_issue_list.html:23 app/templates/issues/index.html:163
 #, python-format
 msgid "%(num)d participant"
 msgid_plural "%(num)d participants"
@@ -5870,11 +6025,11 @@ msgstr "Die Veranstaltung verschwindet mit allen Fragestellungen, Vorschlägen u
 msgid "Planned"
 msgstr "Geplant"
 
-#: app/templates/events/index.html:38 app/templates/issues/index.html:125
+#: app/templates/events/index.html:38 app/templates/issues/index.html:135
 msgid "Ongoing"
 msgstr "Laufend"
 
-#: app/templates/events/index.html:38 app/templates/issues/index.html:125
+#: app/templates/events/index.html:38 app/templates/issues/index.html:135
 msgid "Finished"
 msgstr "Abgeschlossen"
 
@@ -5884,7 +6039,7 @@ msgstr "Abgeschlossen"
 msgid "Your events"
 msgstr "Deine Veranstaltungen"
 
-#: app/templates/events/index.html:55 app/templates/issues/index.html:131
+#: app/templates/events/index.html:55 app/templates/issues/index.html:141
 #, python-format
 msgid "%(num)d issue"
 msgid_plural "%(num)d issues"
@@ -6253,7 +6408,7 @@ msgstr "Mach mit"
 msgid "To take part you need an account."
 msgstr "Zum Mitmachen brauchst du ein Konto."
 
-#: app/templates/events/page.html:98 app/templates/issues/index.html:32
+#: app/templates/events/page.html:98 app/templates/issues/index.html:40
 #: app/templates/issues/new.html:2
 msgid "New issue"
 msgstr "Neue Fragestellung"
@@ -6470,7 +6625,7 @@ msgstr "Neue Fakten: %(n)s"
 #: app/templates/forum/_discsort.html:11 app/templates/forum/_discsort.html:18
 #: app/templates/issues/_facts_big.html:58
 #: app/templates/issues/_proposals_big.html:29
-#: app/templates/issues/index.html:109
+#: app/templates/issues/index.html:119
 #: app/templates/moderator/dashboard.html:95
 msgid "Sort"
 msgstr "Sortieren"
@@ -6516,12 +6671,12 @@ msgstr "Senden"
 
 #: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
-#: app/templates/issues/index.html:35
+#: app/templates/issues/index.html:43
 msgid "You are suspended and cannot contribute right now"
 msgstr "Du bist gesperrt und kannst gerade nichts beitragen"
 
 #: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
-#: app/templates/forum/index.html:24 app/templates/issues/index.html:38
+#: app/templates/forum/index.html:24 app/templates/issues/index.html:46
 msgid "Accept the conduct rules to join in"
 msgstr "Akzeptiere die Verhaltensregeln, um mitzumachen"
 
@@ -6761,7 +6916,7 @@ msgid "Voting open until %(date)s"
 msgstr "Abstimmung offen bis %(date)s"
 
 #: app/templates/forum/_proposal_status.html:12
-#: app/templates/issues/index.html:125
+#: app/templates/issues/index.html:135
 msgid "Voting open"
 msgstr "Abstimmung offen"
 
@@ -7520,8 +7675,8 @@ msgid "Which chart do you want?"
 msgstr "Welches Diagramm möchtest du?"
 
 #. visible label of the search field in /moderator (one word).
-#: app/templates/issues/_chart_ask.html:23 app/templates/issues/index.html:48
-#: app/templates/issues/index.html:118
+#: app/templates/issues/_chart_ask.html:23 app/templates/issues/index.html:56
+#: app/templates/issues/index.html:128
 #: app/templates/moderator/dashboard.html:90
 msgid "Search"
 msgstr "Suchen"
@@ -7753,7 +7908,7 @@ msgstr "Zu Fakten und Hintergrund hinzufügen"
 #. a status filter in Have your say: the issues in the voting phase.
 #: app/templates/issues/_facts_big.html:47
 #: app/templates/issues/_proposals_big.html:22
-#: app/templates/issues/index.html:125 app/templates/issues/proposal.html:77
+#: app/templates/issues/index.html:135 app/templates/issues/proposal.html:77
 #: app/templates/moderator/dashboard.html:74
 msgid "All"
 msgstr "Alle"
@@ -7768,7 +7923,7 @@ msgstr "Qualität zuerst"
 
 #: app/templates/issues/_facts_big.html:61
 #: app/templates/issues/_proposals_big.html:33
-#: app/templates/issues/index.html:113
+#: app/templates/issues/index.html:123
 msgid "Newest"
 msgstr "Neueste"
 
@@ -8183,7 +8338,7 @@ msgid "'Less'"
 msgstr "'Weniger'"
 
 #. label of the theme of an issue (housing, education ...), T1: one word.
-#: app/templates/issues/_theme_field.html:11 app/templates/issues/index.html:56
+#: app/templates/issues/_theme_field.html:11 app/templates/issues/index.html:64
 #: app/templates/moderator/beheer.html:93
 msgid "Theme"
 msgstr "Thema"
@@ -8348,41 +8503,71 @@ msgstr "Worum es geht"
 msgid "Submit the summary proposal"
 msgstr "Den zusammenfassenden Vorschlag einreichen"
 
+#. button or link in Have your say: start an issue with the theme and the area
+#. of the filter ("Start an issue about ‘Defence’ in Netherlands").
+#: app/templates/issues/index.html:21
+#, python-format
+msgid "Start an issue about %(theme)s %(where)s"
+msgstr "Starte eine Fragestellung zu %(theme)s %(where)s"
+
+#. button or link in Have your say: start an issue with the theme of the
+#. filter.
+#: app/templates/issues/index.html:22
+#, python-format
+msgid "Start an issue about %(theme)s"
+msgstr "Starte eine Fragestellung zu %(theme)s"
+
+#. button or link in Have your say: start an issue with the area of the filter
+#. ("Start an issue worldwide").
+#: app/templates/issues/index.html:23
+#, python-format
+msgid "Start an issue %(where)s"
+msgstr "Starte eine Fragestellung %(where)s"
+
+#. button in Have your say under an empty result: start an issue.
+#: app/templates/issues/index.html:24
+msgid "Start an issue"
+msgstr "Starte eine Fragestellung"
+
 #. the first choice of the theme filter in Have your say: every issue, whatever
 #. its theme.
-#: app/templates/issues/index.html:59
+#: app/templates/issues/index.html:67
 msgid "All themes"
 msgstr "Alle Themen"
 
 #. the first choice of the area filter in Have your say: every issue, whatever
 #. its area.
-#: app/templates/issues/index.html:70
+#: app/templates/issues/index.html:78
 msgid "All areas"
 msgstr "Alle Gebiete"
 
 #. the empty choice of the filter of regions (that participants named) in Have
 #. your say.
-#: app/templates/issues/index.html:89
+#: app/templates/issues/index.html:97
 msgid "All regions"
 msgstr "Alle Regionen"
 
+#: app/templates/issues/index.html:108
+msgid "Which country?"
+msgstr "Welches Land?"
+
 #. the empty choice of the country filter in Have your say: every country.
-#: app/templates/issues/index.html:101
+#: app/templates/issues/index.html:111
 msgid "All countries"
 msgstr "Alle Länder"
 
 #. an order of the list of issues: the issues with the latest activity first.
-#: app/templates/issues/index.html:112
+#: app/templates/issues/index.html:122
 msgid "Most active"
 msgstr "Am aktivsten"
 
 #. an order of the list of issues: the issue whose current phase ends first
 #. comes first.
-#: app/templates/issues/index.html:115
+#: app/templates/issues/index.html:125
 msgid "Closing soon"
 msgstr "Endet bald"
 
-#: app/templates/issues/index.html:161 app/templates/issues/proposal.html:99
+#: app/templates/issues/index.html:171 app/templates/issues/proposal.html:99
 #: app/templates/issues/proposal.html:133
 #: app/templates/issues/proposal.html:335 app/templates/issues/show.html:125
 #: app/templates/issues/show.html:126 app/templates/issues/show.html:206
@@ -8391,16 +8576,70 @@ msgid "Show more"
 msgstr "Mehr zeigen"
 
 #. under the list of issues: how many are shown of how many match ("25 of 64").
-#: app/templates/issues/index.html:163
+#: app/templates/issues/index.html:173
 #, python-format
 msgid "%(shown)d of %(total)d"
 msgstr "%(shown)d von %(total)d"
 
-#: app/templates/issues/index.html:167
+#. under the list of issues filtered on a theme or an area, before the link to
+#. start an issue with them.
+#: app/templates/issues/index.html:179
+msgid "Is your subject not here?"
+msgstr "Ist dein Thema nicht dabei?"
+
+#. heading of an empty result in Have your say: a theme and an area ("There is
+#. no issue about ‘Defence’ in Netherlands yet.").
+#: app/templates/issues/index.html:188
+#, python-format
+msgid "There is no issue about %(theme)s %(where)s yet."
+msgstr "Es gibt noch keine Fragestellung zu %(theme)s %(where)s."
+
+#. heading of an empty result in Have your say: a theme only.
+#: app/templates/issues/index.html:189
+#, python-format
+msgid "There is no issue about %(theme)s yet."
+msgstr "Es gibt noch keine Fragestellung zu %(theme)s."
+
+#. heading of an empty result in Have your say: an area only ("There is no
+#. issue worldwide yet.").
+#: app/templates/issues/index.html:190
+#, python-format
+msgid "There is no issue %(where)s yet."
+msgstr "Es gibt noch keine Fragestellung %(where)s."
+
+#. under the heading of an empty result in Have your say.
+#: app/templates/issues/index.html:195
+msgid "Would you like to think about this? Start an issue yourself."
+msgstr "Möchtest du dazu mitdenken? Starte selbst eine Fragestellung."
+
+#. after "Start an issue yourself." in an empty result.
+#: app/templates/issues/index.html:196
+msgid "The theme and the area will already be filled in."
+msgstr "Thema und Gebiet sind dann schon ausgefüllt."
+
+#. after "Start an issue yourself." in an empty result, filtered on a theme
+#. only.
+#: app/templates/issues/index.html:197
+msgid "The theme will already be filled in."
+msgstr "Das Thema ist dann schon ausgefüllt."
+
+#. after "Start an issue yourself." in an empty result, filtered on an area
+#. only.
+#: app/templates/issues/index.html:198
+msgid "The area will already be filled in."
+msgstr "Das Gebiet ist dann schon ausgefüllt."
+
+#: app/templates/issues/index.html:202
 msgid "No issues match this filter."
 msgstr "Keine Fragestellungen für diesen Filter."
 
-#: app/templates/issues/index.html:169
+#. before links under an empty result in Have your say: the same theme in a
+#. wider area ("in Europe", "worldwide", "in all areas").
+#: app/templates/issues/index.html:210
+msgid "Look wider:"
+msgstr "Weiter schauen:"
+
+#: app/templates/issues/index.html:216
 msgid "No issues yet. Start the first one."
 msgstr "Noch keine Fragestellungen. Starte die erste."
 

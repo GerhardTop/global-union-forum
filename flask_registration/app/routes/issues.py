@@ -154,9 +154,14 @@ def index():
     keep = {k: v for k, v in choices.items() if v and k != 'aantal' and
             not (k == 'stand' and v == 'alle') and not (k == 'sorteer' and v == 'actief')}
     from app import areas, districts
+    if choices['gebied'] == 'country' and not choices['land'] and not areas.has_world_regions():
+        keep['land'] = ''   # every country, not the brand's own (HOME_COUNTRY)
     return render_template('issues/index.html', rows=rows, total=total, choices=choices, keep=keep,
+                           where=issues.overview_where(choices, lang), wider=issues.overview_wider(choices),
+                           new_args=issues.overview_new_args(choices),
                            filtered=filtered, loaded_events=loaded, new_states=new_states,
-                           countries=participants.country_choices(lang) if areas.has_world_regions() else [],
+                           countries=participants.country_choices(lang)
+                           if areas.has_world_regions() or choices['gebied'] == 'country' else [],
                            districts_list=districts.choices() if 'district' in areas.scopes() else [])
 
 
@@ -212,6 +217,9 @@ def new():
         # Step 1o3 (R1): to the new issue, also inside an event, without a message.
         return redirect(url_for('issues.show', issue_id=issue.id))
     errors, data = _pop_form_state('issue_new')
+    if not data and form_event is None:
+        # From Have your say (an empty result, the link under the list): the theme and the area filled in.
+        data = issues.form_prefill(request.args)
     # Events step 1c: with EVENTS on an event issue chooses an existing event.
     # Step 1j: the choice Event only when there is an event to choose.
     event_choices, preselected = [], None

@@ -1,0 +1,42 @@
+{#- The icons of the themes of Wikipolitics (design 2; viewBox 0 0 48 48), as a tint behind a drawing in the
+    colours of brand.css. theme_icon(code): the icon of a theme, nothing for a code without one. other_icon():
+    the tile "Other theme ..." (three dots). empty_icon(): the icon of an empty result (the theme "Something
+    else entirely ..."). The shared _theme_icons.html has the same macros, empty. #}
+{%- set theme_icons = {
+  'wonen': ('highlight', '<path class="wp-fill-blue" d="M8 23L24 9l16 14v17H8z"/><path class="wp-stroke-ink" d="M4 24L24 7l20 17" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect class="wp-fill-yellow" x="19.5" y="27" width="9" height="13"/>'),
+  'onderwijs': ('blue', '<path class="wp-fill-yellow" d="M24 14C18 9 11 9 6 11v26c5-2 12-2 18 3z"/><path class="wp-fill-blue" d="M24 14c6-5 13-5 18-3v26c-5-2-12-2-18 3z"/>'),
+  'zorg': ('red', '<path class="wp-fill-red" d="M24 41C10 31 5 24 7 16c2-7 12-9 17-1 5-8 15-6 17 1 2 8-3 15-17 25z"/><path class="wp-stroke-paper" d="M24 19v12M18 25h12" stroke-width="4" stroke-linecap="round"/>'),
+  'klimaat': ('blue', '<circle class="wp-fill-yellow" cx="30" cy="18" r="11"/><path class="wp-fill-blue" d="M14 40a9 9 0 0 1-1-17.9A11 11 0 0 1 33.5 25 7.6 7.6 0 0 1 34 40z"/><path class="wp-fill-red" d="M25 27l-5 8h5l-2 7 7-10h-5l2-5z"/>'),
+  'werk': ('blue', '<path class="wp-stroke-ink" d="M18 15v-4h12v4" fill="none" stroke-width="3.5" stroke-linejoin="round"/><rect class="wp-fill-blue" x="7" y="15" width="34" height="24" rx="4"/><rect class="wp-fill-yellow" x="7" y="24" width="34" height="5"/>'),
+  'verkeer': ('highlight', '<rect class="wp-fill-blue" x="9" y="7" width="30" height="29" rx="5"/><rect class="wp-fill-paper" x="13" y="11" width="22" height="11" rx="2"/><circle class="wp-fill-yellow" cx="15" cy="29" r="2.5"/><circle class="wp-fill-yellow" cx="33" cy="29" r="2.5"/><circle class="wp-fill-ink" cx="16" cy="38" r="4"/><circle class="wp-fill-ink" cx="32" cy="38" r="4"/>'),
+  'veiligheid': ('blue', '<path class="wp-fill-blue" d="M24 5l16 5v12c0 10-6 17-16 21C14 39 8 32 8 22V10z"/><path class="wp-stroke-yellow" d="M16 24l6 6 10-11" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
+  'natuur': ('highlight', '<path class="wp-fill-blue" d="M10 38C10 20 22 10 40 8c-2 18-12 30-30 30z"/><path class="wp-stroke-yellow" d="M12 36L30 18" fill="none" stroke-width="3.5" stroke-linecap="round"/>'),
+  'economie': ('red', '<rect class="wp-fill-blue" x="7" y="27" width="9" height="13" rx="2"/><rect class="wp-fill-yellow" x="19.5" y="19" width="9" height="21" rx="2"/><rect class="wp-fill-red" x="32" y="10" width="9" height="30" rx="2"/>'),
+  'migratie': ('red', '<circle class="wp-fill-red" cx="17" cy="15" r="6"/><path class="wp-fill-red" d="M5 40c0-8 5-14 12-14s12 6 12 14z"/><circle class="wp-fill-blue" cx="31" cy="15" r="6"/><path class="wp-fill-blue" d="M19 40c0-8 5-14 12-14s12 6 12 14z"/>'),
+  'digitaal': ('blue', '<path class="wp-stroke-ink" d="M16 21v-5a8 8 0 0 1 16 0v5" fill="none" stroke-width="4"/><rect class="wp-fill-blue" x="10" y="20" width="28" height="21" rx="4"/><circle class="wp-fill-yellow" cx="24" cy="29" r="3.5"/><rect class="wp-fill-yellow" x="22.5" y="30" width="3" height="6" rx="1.5"/>'),
+  'democratie': ('highlight', '<g transform="rotate(-8 24 16)"><rect class="wp-fill-yellow" x="16" y="6" width="16" height="20" rx="2"/><path class="wp-stroke-ink" d="M19 15l3 3 6-6" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><rect class="wp-fill-blue" x="7" y="22" width="34" height="19" rx="3"/><path class="wp-stroke-ink" d="M16 22h16" stroke-width="3" stroke-linecap="round"/>'),
+  'internationaal': ('red', '<circle class="wp-fill-blue" cx="24" cy="24" r="17"/><path class="wp-stroke-paper" d="M7 24h34M24 7c-10 10-10 24 0 34M24 7c10 10 10 24 0 34" fill="none" stroke-width="2.5"/><circle class="wp-fill-red" cx="10" cy="14" r="5.5"/><circle class="wp-fill-yellow" cx="39" cy="17" r="5.5"/><circle class="wp-fill-red" cx="29" cy="40" r="5.5"/>'),
+  'openbare-ruimte': ('blue', '<circle class="wp-fill-blue" cx="19" cy="18" r="11"/><rect class="wp-fill-ink" x="17" y="26" width="4" height="13"/><rect class="wp-fill-red" x="29" y="27" width="11" height="13" rx="2"/><path class="wp-stroke-ink" d="M6 40h36" stroke-width="3.5" stroke-linecap="round"/>'),
+  'jeugd': ('highlight', '<circle class="wp-fill-blue" cx="18" cy="12" r="6"/><path class="wp-fill-blue" d="M7 41c0-11 5-18 11-18s11 7 11 18z"/><circle class="wp-fill-red" cx="34" cy="22" r="4.5"/><path class="wp-fill-red" d="M26 41c0-7 3.5-12 8-12s8 5 8 12z"/>'),
+  'cultuur': ('blue', '<circle class="wp-fill-blue" cx="24" cy="24" r="17"/><path class="wp-stroke-paper" d="M24 7v34M7 24h34" stroke-width="2.5"/><circle class="wp-fill-yellow" cx="24" cy="24" r="6"/><circle class="wp-fill-red" cx="38" cy="10" r="5.5"/>'),
+  'recht': ('red', '<path class="wp-stroke-ink" d="M24 7v32M14 39h20M10 13h28" stroke-width="3.5" stroke-linecap="round"/><path class="wp-fill-blue" d="M4 26l6-12 6 12a6 6 0 0 1-12 0z"/><path class="wp-fill-red" d="M32 26l6-12 6 12a6 6 0 0 1-12 0z"/>'),
+  'defensie': ('highlight', '<path class="wp-fill-blue" d="M7 30c0-11 7-19 17-19s17 8 17 19z"/><rect class="wp-fill-ink" x="4" y="30" width="40" height="5" rx="2.5"/><path class="wp-fill-yellow" d="M24 15l2.4 4.9 5.4.8-3.9 3.8.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.9-3.8 5.4-.8z"/>'),
+  'ruimte-water': ('blue', '<path class="wp-fill-red" d="M12 22l10-9 10 9v8H12z"/><rect class="wp-fill-yellow" x="19.5" y="23" width="5" height="7"/><path class="wp-stroke-blue" d="M5 35c4-3 7-3 11 0s7 3 11 0 7-3 11 0M5 42c4-3 7-3 11 0s7 3 11 0 7-3 11 0" fill="none" stroke-width="3.5" stroke-linecap="round"/>'),
+  'anders': ('blue', '<path class="wp-fill-yellow" d="M15 7H33A9 9 0 0 1 42 16V25A9 9 0 0 1 33 34H23L13 42V34A9 9 0 0 1 6 25V16A9 9 0 0 1 15 7Z"/><path class="wp-stroke-ink" d="M24 13.5v14M17 20.5h14" stroke-width="4" stroke-linecap="round"/>'),
+} %}
+
+{% macro _icon(tint, drawing) -%}
+<span class="wp-home__themeicon wp-home__themeicon--{{ tint }}"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true" focusable="false">{{ drawing | safe }}</svg></span>
+{%- endmacro %}
+
+{% macro theme_icon(code) -%}
+{%- set icon = theme_icons.get(code) %}{% if icon %}{{ _icon(icon[0], icon[1]) }}{% endif -%}
+{%- endmacro %}
+
+{% macro other_icon() -%}
+{{ _icon('blue', '<circle class="wp-fill-blue" cx="10" cy="24" r="5.5"/><circle class="wp-fill-red" cx="24" cy="24" r="5.5"/><circle class="wp-fill-yellow" cx="38" cy="24" r="5.5"/>') }}
+{%- endmacro %}
+
+{% macro empty_icon() -%}
+{{ theme_icon('anders') }}
+{%- endmacro %}

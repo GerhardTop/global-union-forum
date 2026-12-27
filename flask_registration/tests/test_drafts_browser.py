@@ -21,6 +21,6 @@ def test_drafts_are_kept_and_removed_in_the_browser(demo_server):  # noqa: F811
     assert out['afterReload'] == 'Concept een' and out['buttonOn']
     assert out['posted']
     assert out['afterPost'] == '' and out['keysAfterPost'] == []
-    assert out['expiredMessage'] and out['keysWhenExpired'] == 1
+    assert out['noExpiredMessage'] and out['keysWhenExpired'] == 1
     assert out['afterSignIn'] == 'Concept twee'
     assert out['keysAfterLogout'] == [] and out['afterLogout'] == ''

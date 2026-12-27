@@ -3,8 +3,9 @@ Sessions (decision Gerhard, 17 December 2026; app/sessions.py): a member is
 signed out after 24 hours without activity, whoever can moderate (a moderator,
 a senior moderator, an admin) after 2 hours, everyone 7 days after signing in.
 Background requests of the page are no activity. After the limit a page for
-visitors is shown as a visitor with the message; a page that needs signing in
-and a POST go to the login page with the page to come back to.
+visitors is shown as a visitor, without a message (27 December 2026); a page
+that needs signing in and a POST go to the login page with the page to come
+back to, and only there a line says why.
 
 The clock is app.sessions._now, set by the test; nothing sleeps.
 """
@@ -20,7 +21,8 @@ from tests.test_issue_polish import _req, make_user  # noqa: F401  (fixture)
 HOUR = 3600.0
 DAY = 24 * HOUR
 T0 = 1_900_000_000.0
-EXPIRED_NL = 'Je sessie is verlopen. Log opnieuw in.'
+EXPIRED_NL = 'Je bent uitgelogd omdat je een tijd niet actief was. Log opnieuw in om verder te gaan.'
+OLD_NL = 'Je sessie is verlopen'
 
 
 class Clock:
@@ -123,8 +125,20 @@ def test_background_requests_do_not_count_as_activity(app, make_user, clock):
     clock.advance(23.5 * HOUR)   # 24.5 hours after the last real activity
     _req(client, 'GET', '/live')
     assert _user_id(client) is None
-    # The background request had nothing to show; the next page tells it.
-    assert EXPIRED_NL in _req(client, 'GET', '/').get_data(as_text=True)
+    # The background request had nothing to show, and the next page for visitors says nothing either.
+    page = _req(client, 'GET', '/').get_data(as_text=True)
+    assert EXPIRED_NL not in page and OLD_NL not in page
+
+
+def test_after_a_background_request_a_protected_page_gives_the_line(app, make_user, clock):
+    member = make_user()
+    client = _signed_in(app, member)
+    clock.advance(25 * HOUR)
+    _req(client, 'GET', '/live')
+    assert _user_id(client) is None
+    assert _login_redirect(_req(client, 'GET', '/profile')) == '/profile'
+    with client.session_transaction() as s:
+        assert [m for _, m in s.get('_flashes', [])] == [EXPIRED_NL]
 
 
 def test_a_real_request_counts(app, make_user, clock):
@@ -137,14 +151,29 @@ def test_a_real_request_counts(app, make_user, clock):
     assert _still_in(client, member)
 
 
-def test_after_the_limit_a_page_for_visitors_shows_as_a_visitor_with_the_message(app, make_user, clock):
+@pytest.mark.parametrize('method', ['GET', 'HEAD'])
+def test_after_the_limit_a_get_shows_no_message(app, make_user, clock, method):
+    member = make_user()
+    client = _signed_in(app, member)
+    clock.advance(25 * HOUR)
+    resp = _req(client, method, '/forum')
+    assert resp.status_code == 200 and _user_id(client) is None
+    page = resp.get_data(as_text=True)
+    assert EXPIRED_NL not in page and OLD_NL not in page
+    with client.session_transaction() as s:
+        assert not s.get('_flashes')            # nothing waits for the next page either
+    page = _req(client, 'GET', '/forum').get_data(as_text=True)
+    assert EXPIRED_NL not in page and OLD_NL not in page
+
+
+def test_after_the_limit_a_page_for_visitors_shows_as_a_visitor(app, make_user, clock):
     member = make_user()
     client = _signed_in(app, member)
     clock.advance(25 * HOUR)
     resp = _req(client, 'GET', '/forum')
     assert resp.status_code == 200
     page = resp.get_data(as_text=True)
-    assert EXPIRED_NL in page and 'gu-alert' in page
+    assert EXPIRED_NL not in page and 'Inloggen' in page
     assert 'data-draft-user=""' in page and 'data-draft-keep' in page   # the drafts stay for signing in again
     assert _user_id(client) is None
     # The next page for a visitor removes the drafts.
@@ -178,6 +207,8 @@ def test_after_the_limit_a_post_goes_to_login_for_the_page_of_the_form(app, make
     resp = _req(client, 'POST', '/profile', data={'first_name': 'Nietopgeslagen'},
                 headers={'Referer': 'http://localhost/profile?tab=1'})
     assert _login_redirect(resp) == '/profile?tab=1'
+    with client.session_transaction() as s:
+        assert [m for _, m in s.get('_flashes', [])] == [EXPIRED_NL]   # the line on the login page
     db.session.expire_all()
     assert db.session.get(User, member.id).first_name != 'Nietopgeslagen'   # the POST did not happen
     # A POST from elsewhere (no Referer of this site): to the login page without next.

@@ -4,57 +4,64 @@
 {% block title %}{{ site_name }}{% endblock %}
 
 {% block content_outer %}
-{#- The icons of the themes and the kinds of area (design 2). Colours through classes of brand.css. #}
-{% set theme_icons = {
-  'wonen': ('highlight', '<path class="wp-fill-blue" d="M8 23L24 9l16 14v17H8z"/><path class="wp-stroke-ink" d="M4 24L24 7l20 17" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect class="wp-fill-yellow" x="19.5" y="27" width="9" height="13"/>'),
-  'onderwijs': ('blue', '<path class="wp-fill-yellow" d="M24 14C18 9 11 9 6 11v26c5-2 12-2 18 3z"/><path class="wp-fill-blue" d="M24 14c6-5 13-5 18-3v26c-5-2-12-2-18 3z"/>'),
-  'zorg': ('red', '<path class="wp-fill-red" d="M24 41C10 31 5 24 7 16c2-7 12-9 17-1 5-8 15-6 17 1 2 8-3 15-17 25z"/><path class="wp-stroke-paper" d="M24 19v12M18 25h12" stroke-width="4" stroke-linecap="round"/>'),
-  'klimaat': ('blue', '<circle class="wp-fill-yellow" cx="30" cy="18" r="11"/><path class="wp-fill-blue" d="M14 40a9 9 0 0 1-1-17.9A11 11 0 0 1 33.5 25 7.6 7.6 0 0 1 34 40z"/>'),
-  'internationaal': ('red', '<circle class="wp-fill-blue" cx="24" cy="24" r="17"/><path class="wp-stroke-paper" d="M7 24h34M24 7c-10 10-10 24 0 34M24 7c10 10 10 24 0 34" fill="none" stroke-width="2.5"/><circle class="wp-fill-red" cx="10" cy="14" r="5.5"/><circle class="wp-fill-yellow" cx="39" cy="17" r="5.5"/><circle class="wp-fill-red" cx="29" cy="40" r="5.5"/>'),
-  'anders': ('highlight', '<path class="wp-fill-red" d="M15 7H33A9 9 0 0 1 42 16V25A9 9 0 0 1 33 34H23L13 42V34A9 9 0 0 1 6 25V16A9 9 0 0 1 15 7Z"/><path class="wp-stroke-paper" d="M24 13.5v14M17 20.5h14" stroke-width="4" stroke-linecap="round"/>'),
-} %}
+{#- The icons of the kinds of area (design 2); those of the themes are in _theme_icons.html. #}
+{% from brand_page('_theme_icons.html') import theme_icon, other_icon with context %}
 {% set area_icons = {
   'local': '<path d="M4 21V9l6-4v16M10 21V3h10v18M14 8h2M14 12h2M14 16h2M3 21h18"/>',
   'district': '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
   'country': '<path d="M5 21V4M5 4h13l-3 4.5L18 13H5"/>',
   'world': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/>',
 } %}
+{#- The first themes on the home page; the rest behind "Other theme ..." (with JavaScript only). #}
+{% set themes_first = 7 %}
+{% set theme_list = themes.choices() %}
 <div class="wp-home">
-  <section class="wp-home__hero">
-    {# TRANSLATORS: the title of the home page of Wikipolitics. #}
-    <h1 class="wp-home__title">{{ _('Shaping policy together') }}</h1>
-    {# TRANSLATORS: the line under the title of the home page of Wikipolitics. #}
-    <p class="wp-home__intro">{{ _('On issues in your neighbourhood, your region and the world.') }}</p>
-    <p class="wp-home__actions">
-      {# TRANSLATORS: button on the home page of Wikipolitics: to the overview of all issues. #}
-      <a class="gu-btn gu-btn--primary wp-btn--lg" href="{{ url_for('issues.index') }}">{{ _('See the issues') }}</a>
-      {#- A visitor signs up; a member starts an issue. #}
-      {# TRANSLATORS: button on the home page of Wikipolitics: sign up, or (signed in) start an issue. #}
-      <a class="gu-btn gu-btn--ghost wp-btn--lg" href="{{ url_for('issues.new') if current_user.is_authenticated else url_for('auth.register') }}">{{ _('Join in') }}</a>
-    </p>
-  </section>
-
-  <section class="wp-home__photo">
+  <section class="wp-home__inner wp-home__hero">
+    <div class="wp-home__herotext">
+      {# TRANSLATORS: the title of the home page of Wikipolitics. #}
+      <h1 class="wp-home__title">{{ _('Shaping policy together') }}</h1>
+      {# TRANSLATORS: the line under the title of the home page of Wikipolitics. #}
+      <p class="wp-home__intro">{{ _('On issues in your neighbourhood, your region and the world.') }}</p>
+      <p class="wp-home__actions">
+        {# TRANSLATORS: button on the home page of Wikipolitics: to the overview of all issues. #}
+        <a class="gu-btn gu-btn--primary wp-btn--lg" href="{{ url_for('issues.index') }}">{{ _('See the issues') }}</a>
+        {#- A visitor signs up; a member starts an issue. #}
+        {# TRANSLATORS: button on the home page of Wikipolitics: sign up, or (signed in) start an issue. #}
+        <a class="gu-btn gu-btn--ghost wp-btn--lg" href="{{ url_for('issues.new') if current_user.is_authenticated else url_for('auth.register') }}">{{ _('Join in') }}</a>
+      </p>
+    </div>
     {# TRANSLATORS: the description of the photo on the home page of Wikipolitics, for screen readers. #}
-    <img src="{{ brand_asset('assets/gesprek.jpg') }}" width="1110" height="738"
+    <img class="wp-home__photo" src="{{ brand_asset('assets/gesprek.jpg') }}" width="1110" height="738"
          alt="{{ _('Young people standing outside, talking and laughing together') }}">
   </section>
 
-  <section class="wp-home__band">
-    <div class="wp-home__inner">
+  <section class="wp-home__inner">
+    <div class="wp-home__themesblock">
       {# TRANSLATORS: heading above the themes on the home page of Wikipolitics. #}
       <h2 class="wp-home__h2">{{ _('What would you like to think about?') }}</h2>
-      <ul class="wp-home__themes">
-        {% for code, name in themes.choices() %}{% set icon = theme_icons.get(code) %}
-        <li><a class="wp-home__theme" href="{{ url_for('issues.index', thema=code) }}">
-          {%- if icon %}<span class="wp-home__themeicon wp-home__themeicon--{{ icon[0] }}"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false">{{ icon[1] | safe }}</svg></span>{% endif %}
+      {#- All themes are in the page; without JavaScript they all show (the script hides the rest). #}
+      <ul class="wp-home__themes" id="wpThemes">
+        {% for code, name in theme_list %}
+        <li{% if loop.index > themes_first %} data-wp-more{% endif %}><a class="wp-home__theme" href="{{ url_for('issues.index', thema=code) }}">
+          {{- theme_icon(code) }}
           <span>{{ name }}</span></a></li>
+        {%- if loop.index == themes_first and theme_list | length > themes_first %}
+        <li data-wp-toggle hidden><button type="button" class="wp-home__theme" aria-expanded="false" aria-controls="wpThemes">
+          {{ other_icon() }}
+          {# TRANSLATORS: a tile after the first themes on the home page of Wikipolitics: shows the other themes; keep the three dots. #}
+          <span>{{ _('Other theme ...') }}</span></button></li>
+        {%- endif %}
         {% endfor %}
       </ul>
+      {%- if theme_list | length > themes_first %}
+      {# TRANSLATORS: a text button under all themes on the home page of Wikipolitics: shows only the first themes again. #}
+      <p class="wp-home__less" hidden><button type="button" class="wp-home__lessbtn" aria-expanded="true" aria-controls="wpThemes">{{ _('Fewer themes') }} <span aria-hidden="true">▴</span></button></p>
+      {%- endif %}
       <div class="wp-home__areas">
-        {# TRANSLATORS: heading before the kinds of area on the home page of Wikipolitics (city, region, country, world). #}
-        <h3 class="wp-home__h3">{{ _('Where is it happening?') }}</h3>
-        <ul>
+        {# TRANSLATORS: the short heading before the kinds of area on the home page of Wikipolitics (local, region, country, world). #}
+        <h3 class="wp-home__h3">{{ _('Where?') }}</h3>
+        {# TRANSLATORS: for screen readers: the name of the list of kinds of area on the home page of Wikipolitics. #}
+        <ul aria-label="{{ _('Where is the issue happening?') }}">
           {% for code, name in areas.scope_choices() %}
           <li><a class="wp-home__area" href="{{ url_for('issues.index', gebied=code) }}">
             {%- if area_icons.get(code) %}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ area_icons[code] | safe }}</svg>{% endif %}
@@ -65,32 +72,52 @@
     </div>
   </section>
 
-  <section class="wp-home__inner wp-home__point">
-    <div class="wp-home__art"><svg viewBox="0 0 260 132" width="260" height="132" aria-hidden="true" focusable="false"><path class="wp-fill-blue" d="M32 0H128A32 32 0 0 1 160 32V56A32 32 0 0 1 128 88H60L32 112V88A32 32 0 0 1 0 56V32A32 32 0 0 1 32 0Z"/><path class="wp-fill-red" d="M140 40H228A32 32 0 0 1 260 72V80A32 32 0 0 1 228 112V132L202 112H140A32 32 0 0 1 108 80V72A32 32 0 0 1 140 40Z"/><path class="wp-fill-yellow" d="M140 40H160V56A32 32 0 0 1 128 88H109A32 32 0 0 1 108 80V72A32 32 0 0 1 140 40Z"/></svg></div>
-    {# TRANSLATORS: a statement on the home page of Wikipolitics. #}
-    <p class="wp-home__statement">{{ _('Respectful conversations based on facts.') }}</p>
-  </section>
-
-  <section class="wp-home__band">
-    <div class="wp-home__inner wp-home__point">
-      <div class="wp-home__art"><svg viewBox="0 0 330 132" width="330" height="132" aria-hidden="true" focusable="false">
+  <section class="wp-home__inner wp-home__points">
+    <div class="wp-home__point">
+      <div class="wp-home__art wp-home__art--talk"><svg viewBox="0 0 260 132" width="260" height="132" aria-hidden="true" focusable="false"><path class="wp-fill-blue" d="M32 0H128A32 32 0 0 1 160 32V56A32 32 0 0 1 128 88H60L32 112V88A32 32 0 0 1 0 56V32A32 32 0 0 1 32 0Z"/><path class="wp-fill-red" d="M140 40H228A32 32 0 0 1 260 72V80A32 32 0 0 1 228 112V132L202 112H140A32 32 0 0 1 108 80V72A32 32 0 0 1 140 40Z"/><path class="wp-fill-yellow" d="M140 40H160V56A32 32 0 0 1 128 88H109A32 32 0 0 1 108 80V72A32 32 0 0 1 140 40Z"/></svg></div>
+      {# TRANSLATORS: a statement on the home page of Wikipolitics. #}
+      <p class="wp-home__statement">{{ _('Respectful conversations based on facts.') }}</p>
+    </div>
+    <div class="wp-home__point">
+      <div class="wp-home__art wp-home__art--crowd"><svg viewBox="0 0 330 132" width="330" height="132" aria-hidden="true" focusable="false">
         {%- for cx, cy, c in [(12,66,'blue'),(50,48,'red'),(50,84,'yellow'),(90,30,'yellow'),(90,66,'blue'),(90,102,'red'),(130,12,'red'),(130,48,'yellow'),(130,84,'blue'),(130,120,'yellow')] %}<circle class="wp-fill-{{ c }}" cx="{{ cx }}" cy="{{ cy }}" r="12"/>{% endfor -%}
         <circle class="wp-fill-paper wp-stroke-ink" cx="264" cy="66" r="63.5" stroke-width="5"/>
         {%- for cx, cy, c in [(216,66,'red'),(228,86.8,'blue'),(240,107.6,'yellow'),(228,45.2,'blue'),(240,66,'yellow'),(252,86.8,'red'),(264,107.6,'blue'),(240,24.4,'yellow'),(252,45.2,'red'),(264,66,'blue'),(276,86.8,'yellow'),(288,107.6,'red'),(264,24.4,'blue'),(276,45.2,'yellow'),(288,66,'red'),(300,86.8,'blue'),(288,24.4,'red'),(300,45.2,'blue'),(312,66,'yellow')] %}<circle class="wp-fill-{{ c }}" cx="{{ cx }}" cy="{{ cy }}" r="10.5"/>{% endfor -%}
         <circle class="wp-fill-ink wp-stroke-paper" cx="303" cy="106" r="24" stroke-width="4"/><path class="wp-stroke-paper" d="M292.5 107l7.5 7.5 14-15.5" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path class="wp-stroke-ink" d="M158 66h22m-9-9l9 9-9 9" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="wp-home__text">
-        {# TRANSLATORS: a statement on the home page of Wikipolitics; "recommendations" are what participants make and vote on. #}
-        <p class="wp-home__statement">{{ _('The more people think along critically, the better the recommendations.') }}</p>
-        {# TRANSLATORS: under the statement above, on the home page of Wikipolitics. #}
-        <p class="wp-home__small">{{ _('Our ambition: that they carry through into policy.') }}</p>
-      </div>
+      {# TRANSLATORS: a statement on the home page of Wikipolitics; "recommendations" are what participants make and vote on. #}
+      <p class="wp-home__statement">{{ _('The more people think along critically, the better the recommendations.') }}</p>
+      {# TRANSLATORS: under the statement above, on the home page of Wikipolitics. #}
+      <p class="wp-home__small">{{ _('Our ambition: strong recommendations that carry through into policy.') }}</p>
     </div>
   </section>
 
   <section class="wp-home__inner wp-home__closing">
-    <img src="{{ brand_asset('assets/logo-symbol.svg') }}" width="240" height="240" alt="">
+    <img src="{{ brand_asset('assets/logo-symbol.svg') }}" width="72" height="72" alt="">
     {# TRANSLATORS: the closing line of the home page of Wikipolitics. #}
     <p class="wp-home__slogan">{{ _('No polarisation, but a growing understanding of each other.') }}</p>
   </section>
 </div>
+{%- if theme_list | length > themes_first %}
+{#- The other themes behind "Other theme ...": the script hides them and shows the tile; "Fewer themes"
+    hides them again. Focus goes to the first theme that appears, and back to the tile. #}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    var list = document.getElementById('wpThemes');
+    if (!list) return;
+    var more = list.querySelectorAll('[data-wp-more]');
+    var tile = list.querySelector('[data-wp-toggle]');
+    var less = document.querySelector('.wp-home__less');
+    var open = tile.querySelector('button'), close = less.querySelector('button');
+    function show(expanded) {
+      more.forEach(function (li) { li.hidden = !expanded; });
+      tile.hidden = expanded;
+      less.hidden = !expanded;
+      open.setAttribute('aria-expanded', String(expanded));
+    }
+    open.addEventListener('click', function () { show(true); more[0].querySelector('a').focus(); });
+    close.addEventListener('click', function () { show(false); open.focus(); });
+    show(false);
+  })();
+</script>
+{%- endif %}
 {% endblock %}

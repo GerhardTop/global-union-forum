@@ -505,7 +505,7 @@ def overview_args(args):
     """The choices of the overview from the address, cleaned: q, gebied, land,
     stand, sorteer, aantal. Old addresses (filter=online, filter=event) land
     on All; filter=lopend and filter=afgerond keep their meaning."""
-    from app import areas
+    from app import areas, tenants
     from app.sources import countries
     q = ' '.join((args.get('q') or '').split())[:200]
     area = args.get('gebied') or ''
@@ -517,6 +517,13 @@ def overview_args(args):
         district = 0
     country = (args.get('land') or '').strip().upper()
     country = country if country in countries.all_codes() else ''
+    if not areas.has_world_regions():
+        # A brand without the regions of the world (Wikipolitics): a country only with the area
+        # Country, at first its own country (HOME_COUNTRY); an empty ?land= is every country.
+        if area != 'country':
+            country = ''
+        elif 'land' not in args:
+            country = tenants.setting('HOME_COUNTRY') or ''
     state = args.get('stand') or ''
     if not state and args.get('filter') in ('lopend', 'afgerond'):
         state = args.get('filter')
@@ -540,6 +547,103 @@ def overview_args(args):
 
 def _like(word):
     return '%' + word.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
+
+
+def _district_name(district_id):
+    from app import districts
+    from app.models import District
+    found = districts.resolve(db.session.get(District, district_id)) if district_id else None
+    return found.name if found is not None else ''
+
+
+def overview_where(choices, lang):
+    """The area of the filter of Have your say as words after "an issue" ("in Netherlands",
+    "worldwide", "in a town or city"); '' without an area. For the empty result and the link
+    to a new issue under the list."""
+    from flask_babel import gettext
+    from app import areas
+    name = _district_name(choices.get('regio')) if choices.get('regio') else ''
+    if not name and choices.get('land'):
+        name = areas.country_label(choices['land'], lang)
+    if not name and choices.get('gebied') in areas.REGIONS:
+        name = areas.region_label(choices['gebied'])
+    if name:
+        # TRANSLATORS: the area of a filter after "an issue" ("an issue about Defence in Netherlands"): a country, a region of the world or a region that participants named.
+        return gettext('in %(name)s', name=name)
+    area = choices.get('gebied')
+    if area == 'world':
+        # TRANSLATORS: the area World of a filter after "an issue" ("an issue about Defence worldwide").
+        return gettext('worldwide')
+    if area == 'country':
+        # TRANSLATORS: the area Country of a filter, without a chosen country, after "an issue".
+        return gettext('in a country')
+    if area == 'district':
+        # TRANSLATORS: the area Region (a region that participants name) of a filter, without a chosen region, after "an issue".
+        return gettext('in a region')
+    if area == 'local':
+        # TRANSLATORS: the area Local of a filter after "an issue" ("an issue about Housing in a town or city").
+        return gettext('in a town or city')
+    return ''
+
+
+def overview_wider(choices):
+    """[(words, address arguments)]: the same theme in a wider area, for the empty result of
+    Have your say: the region of the world of the country (gu), every country (a brand
+    without the regions of the world), the world, and every area."""
+    from flask_babel import gettext
+    from app import areas
+    base = {'thema': choices['thema']} if choices.get('thema') else {}
+    narrow = bool(choices.get('land') or choices.get('regio') or choices.get('gebied'))
+    links = []
+    if choices.get('land') and areas.has_world_regions():
+        region = areas.region_of(choices['land'])
+        if region:
+            links.append((gettext('in %(name)s', name=areas.region_label(region)), dict(base, gebied=region)))
+    elif choices.get('land'):
+        # TRANSLATORS: a link under an empty result in Have your say: the same theme, with the area Country and every country.
+        links.append((gettext('in all countries'), dict(base, gebied='country', land='')))
+    if narrow and choices.get('gebied') != 'world' and 'world' in areas.scopes():
+        links.append((gettext('worldwide'), dict(base, gebied='world')))
+    if narrow:
+        # TRANSLATORS: a link under an empty result in Have your say: the same theme, whatever the area.
+        links.append((gettext('in all areas'), base))
+    return links
+
+
+def overview_new_args(choices):
+    """The address arguments of a new issue with the theme and the area of the filter (form_prefill)."""
+    return {key: choices[key] for key in ('thema', 'gebied', 'land', 'regio') if choices.get(key)}
+
+
+def form_prefill(args):
+    """The values of the form New issue from the address (?thema, ?gebied, ?land, ?regio, as in
+    Have your say): the theme and the area filled in already. Unknown values are left out."""
+    from app import areas, themes
+    from app.sources import countries
+    data = {}
+    theme = themes.from_args(args.get('thema'))
+    if theme:
+        data['theme'] = theme
+    scopes = areas.scopes()
+    area = args.get('gebied') or ''
+    country = (args.get('land') or '').strip().upper()
+    country = country if country in countries.all_codes() else ''
+    if area in areas.REGIONS and 'region' in scopes:
+        data.update(area_scope='region', area_region=area)
+    elif area in scopes:
+        data['area_scope'] = area
+    elif country and 'country' in scopes:
+        data['area_scope'] = 'country'
+    if country and data.get('area_scope') in ('country', 'local'):
+        data['area_country'] = country
+    if data.get('area_scope') == 'district':
+        try:
+            name = _district_name(int(args.get('regio') or 0))
+        except ValueError:
+            name = ''
+        if name:
+            data['area_district'] = name
+    return data
 
 
 def overview(choices, lang):
@@ -574,7 +678,10 @@ def overview(choices, lang):
         query = query.filter(Issue.theme == choices['thema'])
     if choices.get('regio'):
         query = query.filter(Issue.area_scope == 'district', Issue.area_district_id == choices['regio'])
-    if choices['land']:
+    if choices['land'] and choices['gebied'] == 'country':
+        # A brand without the regions of the world: the issues about that country as a whole.
+        query = query.filter(Issue.area_scope == 'country', Issue.area_country == choices['land'])
+    elif choices['land']:
         query = query.filter(Issue.area_scope.in_(('country', 'local')), Issue.area_country == choices['land'])
     elif choices['gebied'] == 'world':
         query = query.filter(Issue.area_scope == 'world')

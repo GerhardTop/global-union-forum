@@ -36,7 +36,9 @@ const [base] = process.argv.slice(2);
   // signing in again it is back.
   await field().fill('Concept twee');
   await page.goto(`${base}/_expire`, { waitUntil: 'load' });
-  out.expiredMessage = (await page.content()).includes('Je sessie is verlopen');
+  // 27 December 2026: a page for visitors after the session ran out says nothing.
+  const expiredPage = await page.content();
+  out.noExpiredMessage = !expiredPage.includes('Je sessie is verlopen') && !expiredPage.includes('Je bent uitgelogd');
   out.keysWhenExpired = (await drafts()).length;
   await page.goto(`${base}/_as_admin?lang=nl`);
   await page.goto(url, { waitUntil: 'load' });

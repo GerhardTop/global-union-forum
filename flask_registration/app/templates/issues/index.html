@@ -14,6 +14,14 @@
 {% from '_mt.html' import mt_inline with context %}
 {% from 'issues/_byline.html' import issue_byline with context %}
 {% from '_newdot.html' import newdot, newdot_sr with context %}
+{% from brand_page('_theme_icons.html') import empty_icon with context %}
+{#- Starting an issue: for a visitor too (via logging in), not when suspended. #}
+{%- set can_start = not (current_user.is_authenticated and current_user.is_suspended) %}
+{%- set theme_name = themes.label(choices.thema) %}
+{%- if theme_name and where %}{# TRANSLATORS: button or link in Have your say: start an issue with the theme and the area of the filter ("Start an issue about ‘Defence’ in Netherlands"). #}{% set start_text = _('Start an issue about %(theme)s %(where)s', theme=quoted(theme_name), where=where) %}
+{%- elif theme_name %}{# TRANSLATORS: button or link in Have your say: start an issue with the theme of the filter. #}{% set start_text = _('Start an issue about %(theme)s', theme=quoted(theme_name)) %}
+{%- elif where %}{# TRANSLATORS: button or link in Have your say: start an issue with the area of the filter ("Start an issue worldwide"). #}{% set start_text = _('Start an issue %(where)s', where=where) %}
+{%- else %}{# TRANSLATORS: button in Have your say under an empty result: start an issue. #}{% set start_text = _('Start an issue') %}{% endif %}
 <div class="gu-forum gu-forum--soft" lang="{{ lang }}">
   <div class="gu-forum__inner gu-forum__inner--wide">
 
@@ -93,9 +101,11 @@
         </select>
       </div>
       {%- endif %}
-      {%- if areas.has_world_regions() %}
+      {%- if areas.has_world_regions() or choices.gebied == 'country' %}
+      {#- A brand without the regions of the world (Wikipolitics): the country once the area is Country. #}
       <div class="gu-issuefilter__field">
-        <label for="issueCountry">{{ _('Country') }}</label>
+        {# TRANSLATORS: label of the country filter in Have your say, shown once the area Country is chosen (Wikipolitics). #}
+        <label for="issueCountry">{{ _('Country') if areas.has_world_regions() else _('Which country?') }}</label>
         <select name="land" id="issueCountry" class="gu-input" data-combo data-combo-placeholder>
           {# TRANSLATORS: the empty choice of the country filter in Have your say: every country. #}
           <option value="">{{ _('All countries') }}</option>
@@ -163,8 +173,45 @@
       <span>{{ _('%(shown)d of %(total)d', shown=rows|length, total=total) }}</span>
     </div>
     {% endif %}
+    {%- if new_args and can_start %}
+    <p class="gu-issuelist__start">
+      {# TRANSLATORS: under the list of issues filtered on a theme or an area, before the link to start an issue with them. #}
+      {{ _('Is your subject not here?') }} <a href="{{ url_for('issues.new', **new_args) }}">{{ start_text }}</a>
+    </p>
+    {%- endif %}
     {% elif filtered %}
-    <p class="gu-threadlist__empty">{{ _('No issues match this filter.') }}</p>
+    {#- Nothing for this filter: a card with a button to start an issue with the theme and the area filled in. #}
+    <div class="gu-issueempty">
+      {%- if not choices.q and choices.stand == 'alle' and (theme_name or where) %}
+      {{ empty_icon() }}
+      <h2 class="gu-issueempty__title">
+        {%- if theme_name and where %}{# TRANSLATORS: heading of an empty result in Have your say: a theme and an area ("There is no issue about ‘Defence’ in Netherlands yet."). #}{{ _('There is no issue about %(theme)s %(where)s yet.', theme=quoted(theme_name), where=where) }}
+        {%- elif theme_name %}{# TRANSLATORS: heading of an empty result in Have your say: a theme only. #}{{ _('There is no issue about %(theme)s yet.', theme=quoted(theme_name)) }}
+        {%- else %}{# TRANSLATORS: heading of an empty result in Have your say: an area only ("There is no issue worldwide yet."). #}{{ _('There is no issue %(where)s yet.', where=where) }}{% endif -%}
+      </h2>
+      {%- if can_start %}
+      <p class="gu-issueempty__text">
+        {# TRANSLATORS: under the heading of an empty result in Have your say. #}
+        {{ _('Would you like to think about this? Start an issue yourself.') }}
+        {% if theme_name and where %}{# TRANSLATORS: after "Start an issue yourself." in an empty result. #}{{ _('The theme and the area will already be filled in.') }}
+        {%- elif theme_name %}{# TRANSLATORS: after "Start an issue yourself." in an empty result, filtered on a theme only. #}{{ _('The theme will already be filled in.') }}
+        {%- else %}{# TRANSLATORS: after "Start an issue yourself." in an empty result, filtered on an area only. #}{{ _('The area will already be filled in.') }}{% endif %}
+      </p>
+      {%- endif %}
+      {%- else %}
+      <h2 class="gu-issueempty__title">{{ _('No issues match this filter.') }}</h2>
+      {%- endif %}
+      {%- if can_start %}
+      <p class="gu-issueempty__action"><a class="gu-btn gu-btn--primary" href="{{ url_for('issues.new', **new_args) }}">{{ start_text }}</a></p>
+      {%- endif %}
+      {%- if wider %}
+      <p class="gu-issueempty__wider">
+        {# TRANSLATORS: before links under an empty result in Have your say: the same theme in a wider area ("in Europe", "worldwide", "in all areas"). #}
+        {{ _('Look wider:') }}
+        {% for words, args in wider %}<a href="{{ url_for('issues.index', **args) }}">{{ words }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}
+      </p>
+      {%- endif %}
+    </div>
     {% else %}
     <p class="gu-threadlist__empty">{{ _('No issues yet. Start the first one.') }}</p>
     {% endif %}

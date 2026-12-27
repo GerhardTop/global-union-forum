@@ -152,13 +152,13 @@ def test_the_form_of_wikipolitics(app, people):
     page = _get(client, '/gesprekken/nieuw')
     assert re.findall(r'name="area_scope" value="(\w+)"', page) == ['local', 'district', 'country', 'world']
     labels = re.findall(r'name="area_scope" value="\w+"[^>]*>\s*<span><strong>([^<]+)</strong>', page)
-    assert [label.strip() for label in labels] == ['Stad of gemeente', 'Regio', 'Land', 'Wereld'], labels
+    assert [label.strip() for label in labels] == ['Lokaal', 'Regio', 'Land', 'Wereld'], labels
     field = page.split('gu-newissue__areadistrict')[1].split('</datalist>')[0]
     assert '<label for="area_district">Regio</label>' in field
     assert 'maxlength="120"' in field and 'list="districtList"' in field
     assert f'<option value="Twente {tag}">' in field
     english = _get(_client(app, people['member'], lang='en'), '/gesprekken/nieuw')
-    assert 'City or municipality' in english and '<label for="area_district">Region</label>' in english
+    assert '<strong>Local</strong>' in english and '<label for="area_district">Region</label>' in english
 
 
 def test_a_new_issue_with_a_region(app, people):

@@ -85,14 +85,23 @@ def _form(title, **over):
     return {'title': title, 'intro': 'Uitleg.', 'kind': 'online', 'area_scope': 'world', **_schedule(), **over}
 
 
+WP_THEMES_NL = [('wonen', 'Wonen'), ('onderwijs', 'Onderwijs'), ('zorg', 'Zorg en welzijn'),
+                ('klimaat', 'Klimaat en energie'), ('werk', 'Werk en inkomen'), ('verkeer', 'Verkeer en vervoer'),
+                ('veiligheid', 'Veiligheid'), ('natuur', 'Natuur, landbouw en voedsel'),
+                ('economie', 'Economie en geld'), ('migratie', 'Migratie en samenleven'),
+                ('digitaal', 'Digitaal en privacy'), ('democratie', 'Democratie en bestuur'),
+                ('internationaal', 'Internationale samenwerking'), ('openbare-ruimte', 'Openbare ruimte'),
+                ('jeugd', 'Jeugd en gezin'), ('cultuur', 'Cultuur en sport'), ('recht', 'Recht en justitie'),
+                ('defensie', 'Defensie'), ('ruimte-water', 'Ruimte en water'), ('anders', 'Iets heel anders ...')]
+
+
 def test_the_themes_of_wikipolitics(app, wikipolitics):
     with app.app_context(), tenants.activate('wp'):
         _fresh_g()
         from app import i18n
         with i18n.force('nl'):
-            assert themes.choices() == [('wonen', 'Wonen'), ('onderwijs', 'Onderwijs'), ('zorg', 'Zorg'),
-                                        ('klimaat', 'Klimaat'), ('internationaal', 'Internationale samenwerking'),
-                                        ('anders', 'Iets heel anders ...')]
+            # Twenty themes since 27 December 2026; the codes of the first six stayed, 'anders' is last.
+            assert themes.choices() == WP_THEMES_NL
     with app.app_context(), tenants.activate('gu'):
         assert not themes.enabled() and themes.choices() == [] and themes.label('wonen') == ''
 
@@ -120,8 +129,7 @@ def test_a_theme_is_required_in_new_issue(app, people):
     page = _get(client, '/gesprekken/nieuw')
     field = page.split('<label for="theme">')[1].split('</select>')[0]
     assert field.startswith('Thema</label>')
-    assert re.findall(r'<option value="(\w*)"', field) == ['', 'wonen', 'onderwijs', 'zorg', 'klimaat',
-                                                           'internationaal', 'anders']
+    assert re.findall(r'<option value="([\w-]*)"', field) == [''] + [code for code, _name in WP_THEMES_NL]
     title = f'Woningen {_tag()}'
     assert _post(client, '/gesprekken/nieuw', _form(title)).status_code == 303
     with tenants.activate('wp'):
@@ -172,8 +180,8 @@ def test_the_theme_shows_on_the_issue_and_in_the_list_and_filters(app, people):
     row = listed.split(f'Huizen {tag}')[1].split('</li>')[0]
     assert '<span>Wonen</span>' in row
     for query, expected in ((f'q={tag}&thema=wonen', {f'Huizen {tag}'}),
-                            (f'q={tag}&thema=klimaat&land=NL', {f'Klimaat {tag}'}),
-                            (f'q={tag}&thema=wonen&land=NL', set()),
+                            (f'q={tag}&thema=klimaat&gebied=country&land=NL', {f'Klimaat {tag}'}),
+                            (f'q={tag}&thema=wonen&gebied=country&land=NL', set()),
                             (f'q={tag}&thema=onbekend', {f'Huizen {tag}', f'Klimaat {tag}', f'Geen {tag}'})):
         page = _get(client, f'/gesprekken?{query}')
         found = {t for t in (f'Huizen {tag}', f'Klimaat {tag}', f'Geen {tag}') if t in page}
@@ -184,12 +192,12 @@ def test_the_theme_shows_on_the_issue_and_in_the_list_and_filters(app, people):
 def test_a_theme_the_brand_no_longer_has_keeps_working(app, people):
     with tenants.activate('wp'):
         issue = _issue(people['member'], f'Oud {_tag()}', 'wonen')
-        _db.session.get(Issue, issue.id).theme = 'verkeer'     # a code the brand no longer has
+        _db.session.get(Issue, issue.id).theme = 'oud-thema'   # a code the brand no longer has
         _db.session.commit()
     client = _client(app)
     page = _get(client, f'/vraagstuk/{issue.id}')
-    assert 'verkeer' not in page.split('gu-cockpit__by')[1].split('</p>')[0]
-    assert 'verkeer' not in _get(client, f'/gesprekken?q={issue.title.split()[1]}')
+    assert 'oud-thema' not in page.split('gu-cockpit__by')[1].split('</p>')[0]
+    assert 'oud-thema' not in _get(client, f'/gesprekken?q={issue.title.split()[1]}')
 
 
 def test_the_theme_is_changed_where_the_area_is_changed(app, people):
