@@ -56,6 +56,25 @@ def english_name(iso2):
     return (_our_rows().get(iso2) or {}).get('en')
 
 
+# The countries of our list whose English name takes "the" in a sentence ("in the Netherlands").
+# The article comes from the catalogue ("the %(name)s"): only English has it; the other
+# languages translate it as the name itself.
+ENGLISH_WITH_THE = frozenset({'AE', 'BS', 'CD', 'CF', 'CG', 'CZ', 'DO', 'GB', 'GM', 'KM', 'MV', 'NL', 'PH', 'SB',
+                              'SC', 'US'})
+
+
+def name_in_sentence(iso2, lang):
+    """The name of a country inside a sentence: in English with "the" where it takes one
+    ("the Netherlands", "the United States"); otherwise display_name."""
+    name = display_name(iso2, lang)
+    if iso2 not in ENGLISH_WITH_THE:
+        return name
+    from flask_babel import force_locale, pgettext
+    with force_locale(lang):
+        # TRANSLATORS: the name of a country that takes an article in English, inside a sentence ("in the Netherlands"). Only English adds "the": write just %(name)s.
+        return pgettext('country in a sentence', 'the %(name)s', name=name)
+
+
 def display_name(iso2, lang):
     """The name of one of our countries in `lang`: our own list first (every
     country in nl and en, the sensitive areas in every enabled language),

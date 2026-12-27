@@ -108,3 +108,21 @@ def test_gu_keeps_its_filter(app, make_user):
     with tenants.activate('gu'), app.test_request_context('/', base_url=GU):
         assert issues.overview_args({'land': 'NL'})['land'] == 'NL'   # a country without an area, as before
         assert issues.form_prefill({'gebied': 'europe', 'land': 'FR'}) == {'area_scope': 'region', 'area_region': 'europe'}
+
+
+def test_english_country_names_take_the_in_a_sentence(app, people):
+    from app.sources import countries
+    with tenants.activate('wp'), app.test_request_context('/', base_url=WP):
+        assert countries.name_in_sentence('NL', 'en') == 'the Netherlands'
+        assert countries.name_in_sentence('US', 'en') == 'the United States'
+        assert countries.name_in_sentence('GB', 'en') == 'the United Kingdom'
+        assert countries.name_in_sentence('PH', 'en') == 'the Philippines'
+        assert countries.name_in_sentence('IS', 'en') == 'Iceland'          # no article
+        assert countries.name_in_sentence('NL', 'nl') == 'Nederland'        # Dutch: nothing changes
+        assert countries.ENGLISH_WITH_THE <= set(countries.all_codes())
+    en = _get(_client(app, lang='en'), '/gesprekken?thema=defensie&gebied=country&land=NL&q=' + _tag())
+    assert 'Start an issue about ‘Defence’ in the Netherlands' in en
+    empty = _get(_client(app, lang='en'), '/gesprekken?thema=defensie&gebied=country&land=US')
+    assert 'There is no issue about ‘Defence’ in the United States yet.' in empty
+    nl = _get(_client(app), '/gesprekken?thema=defensie&gebied=country&land=NL&q=' + _tag())
+    assert 'Start een vraagstuk over ‘Defensie’ in Nederland' in nl

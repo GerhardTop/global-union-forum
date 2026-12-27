@@ -215,12 +215,22 @@ body { color: var(--gu-fg-1); }
   .wp-home__closing img { inline-size: 56px; block-size: 56px; }
   .wp-home__slogan { font-size: 26px; }
 }
-/* Very narrow (360): the longest word ("Internationale") does not fit next to the icon; the icon above it. */
-@media (max-width: 379px) {
+/* Under 390px a smaller icon, so the longest word ("Internationale") still fits next to it at 375;
+   only under 370px the icon goes above the text. */
+@media (max-width: 389px) {
+  .wp-home__themesblock { padding-inline: 8px; }
+  .wp-home__theme { gap: 8px; }
+  .wp-home__themeicon { inline-size: 32px; block-size: 32px; border-radius: 9px; }
+  .wp-home__themeicon svg { inline-size: 22px; block-size: 22px; }
+}
+@media (max-width: 369px) {
   .wp-home__theme { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px; }
 }
+/* Narrow: the two buttons next to each other at their own width, under each other only when they do
+   not fit on one line. */
 @media (max-width: 600px) {
-  .wp-home__actions { flex-direction: column; align-items: stretch; align-self: stretch; }
+  .wp-home__actions { flex-wrap: wrap; justify-content: flex-start; gap: 12px; }
+  .wp-btn--lg { min-height: 48px; padding: 0 22px; font-size: 16px; }
 }
 
 /* ── The page of an issue (part D, design 2: vraagstuk-fase1 to fase5) ──────

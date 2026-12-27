@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:38+0100\n"
+"POT-Creation-Date: 2026-12-27 13:45+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -820,44 +820,44 @@ msgstr "Revisar la propuesta"
 #. TRANSLATORS: the area of a filter after "an issue" ("an issue about Defence
 #. in Netherlands"): a country, a region of the world or a region that
 #. participants named.
-#: app/issues.py:572 app/issues.py:601
+#: app/issues.py:573 app/issues.py:602
 #, python-format
 msgid "in %(name)s"
 msgstr "en %(name)s"
 
 #. TRANSLATORS: the area World of a filter after "an issue" ("an issue about
 #. Defence worldwide").
-#: app/issues.py:576 app/issues.py:606
+#: app/issues.py:577 app/issues.py:607
 msgid "worldwide"
 msgstr "en todo el mundo"
 
 #. TRANSLATORS: the area Country of a filter, without a chosen country, after
 #. "an issue".
-#: app/issues.py:579
+#: app/issues.py:580
 msgid "in a country"
 msgstr "en un país"
 
 #. TRANSLATORS: the area Region (a region that participants name) of a filter,
 #. without a chosen region, after "an issue".
-#: app/issues.py:582
+#: app/issues.py:583
 msgid "in a region"
 msgstr "en una región"
 
 #. TRANSLATORS: the area Local of a filter after "an issue" ("an issue about
 #. Housing in a town or city").
-#: app/issues.py:585
+#: app/issues.py:586
 msgid "in a town or city"
 msgstr "en una ciudad o un pueblo"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. with the area Country and every country.
-#: app/issues.py:604
+#: app/issues.py:605
 msgid "in all countries"
 msgstr "en todos los países"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. whatever the area.
-#: app/issues.py:609
+#: app/issues.py:610
 msgid "in all areas"
 msgstr "en todos los ámbitos"
 
@@ -2400,6 +2400,15 @@ msgstr "Rellena todos los campos."
 #: app/routes/social.py:262 app/routes/social.py:355
 msgid "Check your inbox for a confirmation link."
 msgstr "Revisa tu bandeja de entrada: te enviamos un enlace de confirmación."
+
+#. TRANSLATORS: the name of a country that takes an article in English, inside
+#. a sentence ("in the Netherlands"). Only English adds "the": write just
+#. %(name)s.
+#: app/sources/countries.py:75
+#, python-format
+msgctxt "country in a sentence"
+msgid "the %(name)s"
+msgstr "%(name)s"
 
 #: app/templates/404.html:2
 msgid "Page not found"
