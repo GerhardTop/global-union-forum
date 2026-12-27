@@ -42,6 +42,13 @@
     input.setAttribute('aria-autocomplete', 'list');
     input.setAttribute('autocomplete', 'off');
     input.spellcheck = false;
+    // Only with data-combo-placeholder (the country filter of Have your say): the text of
+    // the empty choice ("All countries") as placeholder, visible while nothing is chosen.
+    if (select.hasAttribute('data-combo-placeholder')) {
+      for (var e = 0; e < select.options.length; e++) {
+        if (select.options[e].value === '') { input.placeholder = select.options[e].textContent.trim(); break; }
+      }
+    }
     var list = document.createElement('ul');
     list.className = 'gu-combo__list';
     list.id = listId;

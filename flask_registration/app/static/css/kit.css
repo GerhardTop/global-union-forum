@@ -2615,6 +2615,7 @@ select[size="0"]:not([multiple]) {
   margin: 0 auto;
   padding: 0 24px;
 }
+.gu-forum__inner--wide { max-width: 960px; }
 
 /* Step 1o3 (B1 to B3 in CLAUDE.md): the one link back to the level above,
    at the top of every page under a main page (templates/_back.html). One
@@ -3815,7 +3816,7 @@ select[size="0"]:not([multiple]) {
 /* Step 1t (A2, docs/design/zoeken-filteren.html A): the search and filter
    form above the list, the status with the number, and Show more. On a phone
    Search and Sort take the full width, Area and Country next to each other. */
-.gu-issuefilter { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: end; margin: 0 0 14px; }
+.gu-issuefilter { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin: 0 0 14px; }
 .gu-issuefilter__field label { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--gu-fg-2); margin: 0 0 6px; }
 .gu-issuefilter__field .gu-input { inline-size: 100%; box-sizing: border-box; }
 .gu-issuefilter__search { position: relative; }
@@ -3827,6 +3828,10 @@ select[size="0"]:not([multiple]) {
 .gu-issuefilter__count { font-size: 0.875rem; color: var(--gu-fg-3); }
 .gu-issuelist__more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 20px 0 0; }
 .gu-issuelist__more span { font-size: 0.8125rem; color: var(--gu-fg-3); }
+@media (max-width: 900px) {
+  .gu-issuefilter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gu-issuefilter__field--search { grid-column: 1 / -1; }
+}
 @media (max-width: 600px) {
   .gu-issuefilter { grid-template-columns: 1fr 1fr; }
   .gu-issuefilter__field--search, .gu-issuefilter__field--sort { grid-column: 1 / -1; }
