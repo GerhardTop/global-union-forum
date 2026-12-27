@@ -8,6 +8,17 @@
     <a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a>
   </p>
   {% if machine_translated %}
+  {# TRANSLATORS: footer note, only shown in a language whose translation has not been reviewed by a native speaker yet. #}
   <p class="wp-footer__machine">{{ _('This page was translated by machine.') }}</p>
+  {% endif %}
+  {#- The languages, as in the footer of gu: for a visitor (a member chooses in the header and the profile). #}
+  {% if not current_user.is_authenticated %}
+  <p class="wp-footer__lang">
+    {% for language in languages %}
+    {% if not loop.first %}<span class="wp-footer__lang-sep" aria-hidden="true">|</span>{% endif %}
+    <a href="{{ url_for('main.set_lang', code=language.code) }}"
+       {% if language.code == lang %}class="is-active" aria-current="true" {% endif %}lang="{{ language.code }}" hreflang="{{ language.code }}">{{ language.code | upper }}</a>
+    {% endfor %}
+  </p>
   {% endif %}
 </footer>

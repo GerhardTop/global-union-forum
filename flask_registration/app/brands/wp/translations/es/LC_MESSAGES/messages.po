@@ -1,0 +1,461 @@
+# The texts of Wikipolitics that differ from the shared catalogue (27 December 2026).
+# Only whole sentences; the msgid is the shared one. See CLAUDE.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wikipolitics\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "How does an issue go, from discussion to vote?"
+msgstr "¿Cómo avanza una cuestión, del diálogo a la votación?"
+
+msgid "Someone starts an issue with a question or problem. In the first phase, facts and discussion, you bring in facts, research and media and discuss it together. Proposals come out of that. After that, the proposer can revise a proposal. Then there is a vote. If the initiator chose so, a summary proposal follows, with a new vote. Finally there is the follow-up phase: what happens with it, such as lobbying, media or implementation."
+msgstr "Alguien inicia una cuestión con una pregunta o un problema. En la primera fase, Hechos y diálogo, aportas hechos, estudios y medios, y se habla de ello entre todos. De ahí salen recomendaciones. Después, quien presentó una recomendación puede revisarla. Luego se vota. Si el promotor así lo eligió, sigue una recomendación de síntesis, con una nueva votación. Por último llega la fase de Seguimiento: qué se hace con el resultado, por ejemplo cabildeo, medios o puesta en práctica."
+
+msgid "How do proposals come about, and how is the vote held?"
+msgstr "¿Cómo surgen las recomendaciones y cómo se vota?"
+
+msgid "Proposals come out of the discussion. A proposal goes on the voting list as soon as enough people support it. Each proposal is voted on with for, against or abstain. Based on all proposals and the discussion, the initiator can adjust the issue and make a summary proposal. The participants can then vote on that again."
+msgstr "Las recomendaciones surgen del diálogo. Una recomendación entra en la lista de votación en cuanto suficientes personas la apoyan. Cada recomendación se vota a favor, en contra o con abstención. A partir de todas las recomendaciones y del diálogo, el promotor puede ajustar la cuestión y hacer una recomendación de síntesis. Quienes participan pueden volver a votar sobre ella."
+
+msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
+msgstr "Una medalla que se da automáticamente a una contribución que hace avanzar el diálogo. Puede ser un argumento nuevo o un respaldo con una fuente. No tener sello de calidad no es un castigo. El estilo y el dominio del idioma no cuentan."
+
+msgid "How does the order Best work in a discussion?"
+msgstr "¿Cómo funciona el orden Mejores en un diálogo?"
+
+msgid "We want you to be able to join the discussion freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
+msgstr "Queremos que puedas participar en el diálogo con libertad, sin tener que rendir cuentas aquí ante nadie. Un nombre de usuario lo hace posible. En muchos países, participar en política puede traer riesgos. Exigir la identidad dejaría fuera justo a las personas que queremos alcanzar."
+
+msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
+msgstr "Tus contribuciones se quedan, pero ya no están vinculadas a tu nombre. Así, los diálogos y las votaciones en los que participaron otras personas siguen teniendo sentido. Solo desaparece el vínculo contigo."
+
+msgid "Making proposals"
+msgstr "Hacer recomendaciones"
+
+msgid "Adjust the proposals"
+msgstr "Ajustar las recomendaciones"
+
+msgid "Summary proposal"
+msgstr "Recomendación de síntesis"
+
+msgid "Facts and discussion"
+msgstr "Hechos y diálogo"
+
+msgid "Revise the proposal"
+msgstr "Revisar la recomendación"
+
+msgid "Forum · proposal"
+msgstr "Foro · recomendación"
+
+msgid "Your proposal reaches the threshold or moves a phase on"
+msgstr "Tu recomendación alcanza el umbral o pasa a la siguiente fase"
+
+msgctxt "notification subject"
+msgid "a proposal"
+msgstr "una recomendación"
+
+msgid "Your proposal on %(title)s has enough support and is on the voting list."
+msgstr "Tu recomendación sobre %(title)s tiene suficiente apoyo y está en la lista de votación."
+
+msgid "A new voting round on your proposal %(title)s has opened."
+msgstr "Se ha abierto una nueva ronda de votación sobre tu recomendación %(title)s."
+
+msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
+msgstr "Tu recomendación %(title)s pasa a la siguiente fase: %(phase)s."
+
+msgid "News about your proposal"
+msgstr "Novedades sobre tu recomendación"
+
+msgid "Proposals"
+msgstr "Recomendaciones"
+
+msgid "Versions of a proposal"
+msgstr "Versiones de una recomendación"
+
+msgid "The statement of a proposal can only be changed in the revision phase."
+msgstr "La afirmación de una recomendación solo se puede cambiar en la fase de revisión."
+
+msgid "You already support this proposal."
+msgstr "Ya apoyas esta recomendación."
+
+msgid "The proposal has been deleted."
+msgstr "La recomendación se ha eliminado."
+
+msgid "Make your point as specific as possible: an example, a figure, a proposal. One clear argument beats ten vague ones."
+msgstr "Haz tu argumento lo más específico posible: un ejemplo, una cifra, una recomendación. Mejor un argumento claro que diez vagos."
+
+msgid "When you last opened an issue or a proposal, so that we can show you what is new since then."
+msgstr "Cuándo abriste por última vez una cuestión o una recomendación, para poder mostrarte lo que es nuevo desde entonces."
+
+msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
+msgstr "Borradores: lo que escribes en una contribución, reacción, cuestión, recomendación o hecho se guarda durante un tiempo en tu propio navegador, no en nuestro servidor, para que no se pierda si la página se vuelve a cargar o vuelves a iniciar sesión. Se borra cuando lo publicas, lo cancelas o cierras sesión."
+
+msgid "Proposals: maximum duration per phase"
+msgstr "Recomendaciones: duración máxima por fase"
+
+msgid "A public proposal has a fixed schedule. The starter chooses a duration per phase, up to these maximums. New maximums apply to new proposals; existing schedules stay as they are."
+msgstr "Una recomendación pública tiene un calendario fijo. Quien la inicia elige una duración por fase, hasta estos máximos. Los nuevos máximos se aplican a las recomendaciones nuevas; los calendarios existentes no cambian."
+
+msgid "Issues, proposals, their versions, the follow-up updates and facts are translated into every language right after saving. Below: the fields that still have no current translation. The hourly tick translates at most %(num)d of them; the button translates the backlog now, in the background."
+msgstr "Las cuestiones, las recomendaciones, sus versiones, las actualizaciones de seguimiento y los hechos se traducen a todos los idiomas justo después de guardarlos. Abajo: los campos que aún no tienen una traducción actual. La tarea de cada hora traduce como máximo %(num)d; el botón traduce el retraso ahora, en segundo plano."
+
+msgid "What changed in the proposals you follow:"
+msgstr "Qué ha cambiado en las recomendaciones que sigues:"
+
+msgid "You receive this because you follow these proposals. You can turn off the email in your profile:"
+msgstr "Recibes esto porque sigues estas recomendaciones. Puedes desactivar el correo en tu perfil:"
+
+msgid "%(num)d proposal"
+msgid_plural "%(num)d proposals"
+msgstr[0] "%(num)d recomendación"
+msgstr[1] "%(num)d recomendaciones"
+
+msgctxt "delete count"
+msgid "proposal"
+msgid_plural "proposals"
+msgstr[0] "recomendación"
+msgstr[1] "recomendaciones"
+
+msgctxt "delete count"
+msgid "message in the discussion"
+msgid_plural "messages in the discussion"
+msgstr[0] "mensaje en el diálogo"
+msgstr[1] "mensajes en el diálogo"
+
+msgid "Support needed for a proposal"
+msgstr "Apoyos necesarios para una recomendación"
+
+msgid "With 0 a proposal goes to the vote straight away."
+msgstr "Con 0, una recomendación pasa a votación directamente."
+
+msgid "End with a summary proposal"
+msgstr "Terminar con una recomendación de síntesis"
+
+msgid "The event disappears with all its issues, proposals and votes."
+msgstr "El evento desaparece con todas sus cuestiones, recomendaciones y votos."
+
+msgid "The proposals go to the vote. The voting rules are fixed."
+msgstr "Las recomendaciones pasan a votación. Las reglas de votación quedan fijadas."
+
+msgid "Participants can then no longer add new proposals or facts."
+msgstr "Los participantes ya no pueden añadir nuevas recomendaciones ni hechos."
+
+msgid "Voting on the summary proposal closes and the result is fixed."
+msgstr "La votación sobre la recomendación de síntesis se cierra y el resultado queda fijado."
+
+msgid "The issue has been reopened for discussion"
+msgstr "La cuestión se ha vuelto a abrir al diálogo"
+
+msgid "no proposals were on the voting list."
+msgstr "no había recomendaciones en la lista de votación."
+
+msgid "Summary proposal %(statement)s: voting open until %(date)s"
+msgstr "Recomendación de síntesis %(statement)s: votación abierta hasta el %(date)s"
+
+msgid "Summary proposal %(statement)s: rejected, no valid votes"
+msgstr "Recomendación de síntesis %(statement)s: rechazada, sin votos válidos"
+
+msgid "Summary proposal %(statement)s: adopted with %(pct)s%% in favour"
+msgstr "Recomendación de síntesis %(statement)s: aprobada con un %(pct)s%% a favor"
+
+msgid "Summary proposal %(statement)s: rejected with %(pct)s%% in favour"
+msgstr "Recomendación de síntesis %(statement)s: rechazada con un %(pct)s%% a favor"
+
+msgid "In discussion"
+msgstr "En diálogo"
+
+msgid "Bring in facts and arguments and discuss the proposal."
+msgstr "Aporta hechos y argumentos y habla sobre la recomendación."
+
+msgid "The proposer revises the proposal based on the discussion."
+msgstr "Quien presentó la recomendación la revisa según el diálogo."
+
+msgid "Phases of the proposal"
+msgstr "Fases de la recomendación"
+
+msgid "Lay the proposal before the public again: a new voting period on the same statement. Facts and discussion stay."
+msgstr "Vuelve a presentar la recomendación al público: un nuevo período de votación sobre la misma afirmación. Los hechos y el diálogo se mantienen."
+
+msgid "A proposal"
+msgstr "Una recomendación"
+
+msgid "Kind of proposal"
+msgstr "Tipo de recomendación"
+
+msgid "Public proposal"
+msgstr "Recomendación pública"
+
+msgid "Choose a kind of proposal."
+msgstr "Elige un tipo de recomendación."
+
+msgid "Start proposal"
+msgstr "Iniciar recomendación"
+
+msgid "Proposal"
+msgstr "Recomendación"
+
+msgid "You follow this proposal. You get at most one summary a day."
+msgstr "Sigues esta recomendación. Recibes como máximo un resumen al día."
+
+msgid "Follow this proposal"
+msgstr "Seguir esta recomendación"
+
+msgid "Reopening takes the issue back to the facts phase with a new schedule. Proposals, support and votes are kept, and the results are no longer final."
+msgstr "Al reabrir, la cuestión vuelve a la fase de hechos con un nuevo calendario. Las recomendaciones, los apoyos y los votos se conservan, y los resultados dejan de ser definitivos."
+
+msgid "Yes, reopen this issue for discussion"
+msgstr "Sí, reabrir esta cuestión para el diálogo"
+
+msgid "Why this proposal? Refer to the discussion and the facts."
+msgstr "¿Por qué esta recomendación? Remite al diálogo y a los hechos."
+
+msgid "A summary proposal is now being made based on all proposals and the discussion. The participants then vote on it again."
+msgstr "Ahora se está preparando una recomendación de síntesis basada en todas las recomendaciones y el diálogo. Después, quienes participan vuelven a votarla."
+
+msgid "The initiator is now making a summary proposal based on all proposals and the discussion. The participants then vote on it again."
+msgstr "El promotor está preparando ahora una recomendación de síntesis basada en todas las recomendaciones y el diálogo. Después, quienes participan vuelven a votarla."
+
+msgid "As the initiator, you can now make a summary proposal based on all proposals and the discussion."
+msgstr "Como promotor, ahora puedes preparar una recomendación de síntesis basada en todas las recomendaciones y el diálogo."
+
+msgid "You can now make a summary proposal based on all proposals and the discussion."
+msgstr "Ahora puedes hacer una recomendación de síntesis basada en todas las recomendaciones y el diálogo."
+
+msgid "Make the summary proposal"
+msgstr "Preparar la recomendación de síntesis"
+
+msgid "You support this proposal"
+msgstr "Apoyas esta recomendación"
+
+msgid "This proposal is not on the voting list. Only proposals with enough support are voted on."
+msgstr "Esta recomendación no está en la lista de votación. Solo se votan las recomendaciones con suficientes apoyos."
+
+msgid "Voting on proposals on the voting list opens in the voting phase."
+msgstr "La votación de las recomendaciones de la lista de votación se abre en la fase de votación."
+
+msgid "%(num)d participant voted on at least one proposal."
+msgid_plural "%(num)d participants voted on at least one proposal."
+msgstr[0] "%(num)d participante votó al menos una recomendación."
+msgstr[1] "%(num)d participantes votaron al menos una recomendación."
+
+msgid "Filter proposals"
+msgstr "Filtrar recomendaciones"
+
+msgid "No proposals with this status."
+msgstr "No hay recomendaciones con este estado."
+
+msgid "No proposals yet."
+msgstr "Todavía no hay recomendaciones."
+
+msgid "<a href=\"%(url)s\">Log in</a> to make a proposal."
+msgstr "<a href=\"%(url)s\">Inicia sesión</a> para hacer una recomendación."
+
+msgid "<a href=\"%(url)s\">Accept the conduct rules</a> to make a proposal."
+msgstr "<a href=\"%(url)s\">Acepta las normas de conducta</a> para hacer una recomendación."
+
+msgid "Only proposals with enough support are voted on. Adopted with more than %(pct)s%% in favour of the valid votes."
+msgstr "Solo se votan las recomendaciones con suficientes apoyos. Se aprueba con más del %(pct)s%% a favor de los votos válidos."
+
+msgid "At the end, the initiator can make a summary proposal, which is voted on again."
+msgstr "Al final, el promotor puede hacer una recomendación de síntesis, que se vuelve a votar."
+
+msgid "Adjust the proposal"
+msgid_plural "Adjust the proposals"
+msgstr[0] "Ajustar la recomendación"
+msgstr[1] "Ajustar las recomendaciones"
+
+msgid "Link to a proposal"
+msgstr "Vincular a una recomendación"
+
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it again, for %(days)s days, with the same threshold."
+msgstr "A partir de todas las recomendaciones y del diálogo, haces una sola recomendación de síntesis. Los participantes vuelven a votarla durante %(days)s días, con el mismo umbral."
+
+msgid "The proposals and their results"
+msgstr "Las recomendaciones y sus resultados"
+
+msgid "Submit the summary proposal"
+msgstr "Enviar la recomendación de síntesis"
+
+msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
+msgstr "Una recomendación pasa a votación cuando tiene este número de apoyos. Con 0 pasa a votación directamente."
+
+msgid "With this proposal"
+msgstr "Con esta recomendación"
+
+msgid "Anyone can link facts, also facts that argue against the proposal. The direction stays visible."
+msgstr "Cualquiera puede vincular hechos, también hechos que van en contra de la recomendación. La orientación sigue siendo visible."
+
+msgid "This proposal is hidden. Only moderators can still see it."
+msgstr "Esta recomendación está oculta. Solo los moderadores pueden verla."
+
+msgid "Adjust proposal"
+msgstr "Ajustar la recomendación"
+
+msgid "Withdraw proposal"
+msgstr "Retirar la recomendación"
+
+msgid "You can withdraw your own proposal as long as nobody has reacted yet."
+msgstr "Puedes retirar tu propia recomendación mientras nadie haya reaccionado."
+
+msgid "New proposal"
+msgstr "Nueva recomendación"
+
+msgid "Make a new proposal"
+msgstr "Hacer una nueva recomendación"
+
+msgid "The fact goes into the shared list of this issue and is linked to your proposal."
+msgstr "El hecho entra en la lista compartida de esta cuestión y se vincula a tu recomendación."
+
+msgid "Post proposal"
+msgstr "Publicar la recomendación"
+
+msgid "Others can support your proposal."
+msgstr "Otras personas pueden apoyar tu recomendación."
+
+msgid "Discussion"
+msgstr "Diálogo"
+
+msgid "This issue has no discussion yet."
+msgstr "Esta cuestión todavía no tiene diálogo."
+
+msgid "You earn a quality mark with a well argued contribution to a discussion."
+msgstr "Ganas un sello de calidad con una contribución bien argumentada a un diálogo."
+
+msgid "Permanently delete proposal"
+msgstr "Eliminar la recomendación definitivamente"
+
+msgctxt "delete count"
+msgid "proposal version"
+msgid_plural "proposal versions"
+msgstr[0] "versión de una recomendación"
+msgstr[1] "versiones de recomendaciones"
+
+msgctxt "delete count"
+msgid "reaction to the proposal"
+msgid_plural "reactions to the proposal"
+msgstr[0] "reacción a la recomendación"
+msgstr[1] "reacciones a la recomendación"
+
+msgid "Which proposals"
+msgstr "Qué recomendaciones"
+
+msgid "No hidden proposals."
+msgstr "No hay recomendaciones ocultas."
+
+msgid "No visible proposals."
+msgstr "No hay recomendaciones visibles."
+
+msgid "Hide proposals here and make them visible again"
+msgstr "Ocultar recomendaciones aquí y volver a hacerlas visibles"
+
+msgid "Delete proposals under this issue"
+msgstr "Eliminar recomendaciones de esta cuestión"
+
+msgid "Deleting proposals is turned off for moderators"
+msgstr "Eliminar recomendaciones está desactivado para los moderadores"
+
+msgid "A senior moderator may delete all proposals. An admin may do everything. You set these rights under %(rights_word)s."
+msgstr "Un Moderador sénior puede eliminar todas las recomendaciones. Un admin puede hacerlo todo. Tú defines estos derechos en %(rights_word)s."
+
+msgid "A senior moderator may delete all proposals. An admin may do everything. An admin sets these rights under %(rights_word)s."
+msgstr "Un Moderador sénior puede eliminar todas las recomendaciones. Un admin puede hacerlo todo. Un admin define estos derechos en %(rights_word)s."
+
+msgid "Proposal · reason"
+msgstr "Recomendación · motivo"
+
+msgid "Click <strong>Manage</strong> next to an issue to hide or delete proposals and to manage the issue. The issue label on a report leads to the same page."
+msgstr "Haz clic en <strong>Gestionar</strong> junto a una cuestión para ocultar o eliminar recomendaciones y gestionar la cuestión. La etiqueta de la cuestión en un reporte lleva a la misma página."
+
+msgid "Reported proposal"
+msgstr "Recomendación reportada"
+
+msgid "The proposal in the conversation"
+msgstr "La recomendación en la conversación"
+
+msgid "Reports on this proposal"
+msgstr "Reportes sobre esta recomendación"
+
+msgid "This is your own proposal: another moderator decides."
+msgstr "Es tu propia recomendación: decide otro moderador."
+
+msgid "Choose what happens to the proposal. The author is notified and can object."
+msgstr "Elige qué pasa con la recomendación. Quien la presentó recibe una notificación y puede presentar una objeción."
+
+msgid "Do nothing, the proposal stays"
+msgstr "No hacer nada, la recomendación se mantiene"
+
+msgid "on a proposal"
+msgstr "en una recomendación"
+
+msgid "A proposal is not moved or hidden on its own. Deleting a whole proposal comes in a later step."
+msgstr "Una recomendación no se mueve ni se oculta por separado. Eliminar una recomendación entera llega en un paso posterior."
+
+msgid "By default a senior moderator only deletes proposals; deleting issues then stays with the admin."
+msgstr "Por defecto, un Moderador sénior solo elimina recomendaciones; eliminar cuestiones queda entonces en manos del admin."
+
+msgid "Moderators may delete proposals under their own issue"
+msgstr "Los moderadores pueden eliminar recomendaciones de su propia cuestión"
+
+msgid "When this is off, a moderator can only hide those proposals, not delete them."
+msgstr "Si esto está desactivado, un moderador solo puede ocultar esas recomendaciones, no eliminarlas."
+
+msgid "Have your say"
+msgstr "Cuestiones"
+
+msgid "Bring in facts, take part in the discussion and make a proposal. If %(num)d person supports your proposal, it goes on the voting list."
+msgid_plural "Bring in facts, take part in the discussion and make a proposal. If %(num)d people support your proposal, it goes on the voting list."
+msgstr[0] "Aporta hechos, participa en el diálogo y haz una recomendación. Si %(num)d persona apoya tu recomendación, pasa a la lista de votación."
+msgstr[1] "Aporta hechos, participa en el diálogo y haz una recomendación. Si %(num)d personas apoyan tu recomendación, pasa a la lista de votación."
+
+msgid "Bring in facts, take part in the discussion and make a proposal."
+msgstr "Aporta hechos, participa en el diálogo y haz una recomendación."
+
+msgid "Whoever made a proposal can now improve it. Every change becomes a new version, so you can see what changed."
+msgstr "Quien hizo una recomendación puede mejorarla ahora. Cada cambio es una nueva versión, para que veas qué ha cambiado."
+
+msgid "Vote on every proposal on the voting list. A proposal is adopted with more than %(pct)s%% in favour."
+msgstr "Vota cada recomendación de la lista de votación. Una recomendación se aprueba con más del %(pct)s%% a favor."
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Then you vote on it once more."
+msgstr "Quien inició la cuestión hace una recomendación a partir de todas las recomendaciones y del diálogo. Después la votas una vez más."
+
+msgid "Whoever made a proposal improves it with what they heard."
+msgstr "Quien hizo una recomendación la mejora con lo que se ha dicho."
+
+msgid "The proposals on the voting list are voted on."
+msgstr "Se votan las recomendaciones de la lista de votación."
+
+msgid "Read the facts and the discussion"
+msgstr "Lee los hechos y el diálogo"
+
+msgid "Take part in the discussion"
+msgstr "Participa en el diálogo"
+
+msgid "Make a proposal or support one"
+msgstr "Haz una recomendación o apoya una"
+
+msgid "Make a proposal"
+msgstr "Haz una recomendación"
+
+msgid "Respond to a proposal"
+msgstr "Responde a una recomendación"
+
+msgid "Adjust your own proposal"
+msgstr "Ajusta tu propia recomendación"
+
+msgid "Read the proposals and the facts"
+msgstr "Lee las recomendaciones y los hechos"
+
+msgid "See the result per proposal"
+msgstr "Mira el resultado de cada recomendación"
+
+msgid "Vote on the summary proposal later"
+msgstr "Vota después la recomendación de síntesis"
+
+msgid "Discuss what should go into it"
+msgstr "Habla sobre lo que debe incluir"

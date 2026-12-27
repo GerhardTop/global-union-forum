@@ -84,6 +84,12 @@ body { color: var(--gu-fg-1); }
 .wp-footer__links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--gu-fg-2); }
 .wp-footer__links a:hover { color: var(--gu-action); }
 .wp-footer__machine { margin-block-start: 8px; font-size: 13px; color: var(--gu-fg-3); }
+.wp-footer__lang { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px;
+  margin-block-start: 12px; font-size: 14px; }
+.wp-footer__lang a { display: inline-flex; align-items: center; min-height: 32px; color: var(--gu-fg-2); text-decoration: none; }
+.wp-footer__lang a:hover { color: var(--gu-action); text-decoration: underline; }
+.wp-footer__lang a.is-active { color: var(--gu-fg-1); font-weight: 600; }
+.wp-footer__lang-sep { color: var(--gu-fg-3); }
 
 /* ── Colours of the drawings (inline SVG), through tokens ─────────────── */
 .wp-fill-blue { fill: var(--gu-action); }
@@ -225,6 +231,12 @@ body { color: var(--gu-fg-1); }
 }
 @media (max-width: 369px) {
   .wp-home__theme { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px; }
+}
+/* German compounds ("Zusammenarbeit", 115px at 14px) and French joined words ("vivre-ensemble")
+   only fit next to the icon from 414px: below 420px the icon goes above the text in those languages,
+   so no word breaks in the middle. */
+@media (max-width: 419px) {
+  .wp-home__themes:is(:lang(de), :lang(fr)) .wp-home__theme { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px; }
 }
 /* Narrow: the two buttons next to each other at their own width, under each other only when they do
    not fit on one line. */

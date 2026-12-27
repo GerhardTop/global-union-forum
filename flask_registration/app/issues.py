@@ -565,7 +565,11 @@ def overview_where(choices, lang):
     name = _district_name(choices.get('regio')) if choices.get('regio') else ''
     if not name and choices.get('land'):
         from app.sources import countries
-        name = countries.name_in_sentence(choices['land'], lang)   # English: in the Netherlands
+        # "in the Netherlands", "in den Niederlanden", "en los Países Bajos", "aux Pays-Bas" (our list).
+        phrase = countries.in_phrase(choices['land'], lang)
+        if phrase:
+            return phrase
+        name = countries.display_name(choices['land'], lang)
     if not name and choices.get('gebied') in areas.REGIONS:
         name = areas.region_label(choices['gebied'])
     if name:

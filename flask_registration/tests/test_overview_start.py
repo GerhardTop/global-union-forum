@@ -110,19 +110,39 @@ def test_gu_keeps_its_filter(app, make_user):
         assert issues.form_prefill({'gebied': 'europe', 'land': 'FR'}) == {'area_scope': 'region', 'area_region': 'europe'}
 
 
-def test_english_country_names_take_the_in_a_sentence(app, people):
+def test_a_country_in_a_sentence_takes_its_article_and_preposition(app, people):
+    """"in the Netherlands", "in den Niederlanden", "en los Países Bajos", "aux Pays-Bas": from our
+    country list (app/data/landenlijst_data.json, "in" per language); Dutch says "in Nederland"."""
+    import json
+    import os
     from app.sources import countries
+    assert countries.in_phrase('NL', 'en') == 'in the Netherlands'
+    assert countries.in_phrase('US', 'en') == 'in the United States'
+    assert countries.in_phrase('GB', 'en') == 'in the United Kingdom'
+    assert countries.in_phrase('PH', 'en') == 'in the Philippines'
+    assert countries.in_phrase('NL', 'de') == 'in den Niederlanden'
+    assert countries.in_phrase('NL', 'es') == 'en los Países Bajos'
+    assert countries.in_phrase('NL', 'fr') == 'aux Pays-Bas'
+    assert countries.in_phrase('CA', 'fr') == 'au Canada' and countries.in_phrase('CU', 'fr') == 'à Cuba'
+    assert countries.in_phrase('IS', 'en') is None and countries.in_phrase('NL', 'nl') is None
+    # Every phrase starts with a preposition of its language and names the country.
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'app', 'data',
+                        'landenlijst_data.json')
+    starts = {'en': ('in the ',), 'de': ('in ', 'im ', 'auf '), 'es': ('en ',), 'fr': ('en ', 'au ', 'aux ', 'à ')}
     with tenants.activate('wp'), app.test_request_context('/', base_url=WP):
-        assert countries.name_in_sentence('NL', 'en') == 'the Netherlands'
-        assert countries.name_in_sentence('US', 'en') == 'the United States'
-        assert countries.name_in_sentence('GB', 'en') == 'the United Kingdom'
-        assert countries.name_in_sentence('PH', 'en') == 'the Philippines'
-        assert countries.name_in_sentence('IS', 'en') == 'Iceland'          # no article
-        assert countries.name_in_sentence('NL', 'nl') == 'Nederland'        # Dutch: nothing changes
-        assert countries.ENGLISH_WITH_THE <= set(countries.all_codes())
+        for row in json.load(open(path, encoding='utf-8')):
+            for lang, phrase in (row.get('in') or {}).items():
+                assert phrase.startswith(starts[lang]), (row['iso'], lang, phrase)
+                assert '\u2013' not in phrase and '\u2014' not in phrase
+                if lang != 'de':   # German changes the ending in the dative (den Vereinigten Staaten)
+                    assert countries.display_name(row['iso'], lang) in phrase, (row['iso'], lang, phrase)
+    expected = {'en': 'There is no issue about ‘Defence’ in the United States yet.',
+                'nl': 'Er is nog geen vraagstuk over ‘Defensie’ in Verenigde Staten.',
+                'de': 'in den Vereinigten Staaten', 'es': 'en los Estados Unidos', 'fr': 'aux États-Unis'}
+    for lang, text in expected.items():
+        page = _get(_client(app, lang=lang), '/gesprekken?thema=defensie&gebied=country&land=US')
+        assert text in ' '.join(page.split()), lang
     en = _get(_client(app, lang='en'), '/gesprekken?thema=defensie&gebied=country&land=NL&q=' + _tag())
     assert 'Start an issue about ‘Defence’ in the Netherlands' in en
-    empty = _get(_client(app, lang='en'), '/gesprekken?thema=defensie&gebied=country&land=US')
-    assert 'There is no issue about ‘Defence’ in the United States yet.' in empty
     nl = _get(_client(app), '/gesprekken?thema=defensie&gebied=country&land=NL&q=' + _tag())
     assert 'Start een vraagstuk over ‘Defensie’ in Nederland' in nl

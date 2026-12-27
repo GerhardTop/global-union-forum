@@ -27,7 +27,13 @@ WP = 'http://wikipolitics.nl'
 WORDS = {
     ('wp', 'nl'): re.compile(r'voorstel|discussie', re.I),
     ('wp', 'en'): re.compile(r'proposal|discussion', re.I),
+    # 27 December 2026: Wikipolitics in five languages (Empfehlung, recomendación, recommandation; Dialog,
+    # diálogo, dialogue).
+    ('wp', 'de'): re.compile(r'vorschl|diskus|diskut', re.I),
+    ('wp', 'es'): re.compile(r'propuesta|discusi[oó]n|discut|debat', re.I),
+    ('wp', 'fr'): re.compile(r'proposition|discussion|discut|débat', re.I),
 }
+LANGUAGES = ['nl', 'en', 'de', 'es', 'fr']
 
 # Shared texts with these words that need no version of Wikipolitics: (msgid start, reason).
 NOT_FOR_WP = [
@@ -37,6 +43,8 @@ NOT_FOR_WP = [
     ('The conversation is held with respect', 'the about page of gu'),
     ('At the end of my student years the Wall fell.', 'the founder page of gu'),
     ('Discussions and votes take place online.', 'the manifesto of gu'),
+    ('Global Union is the idea and the movement.', 'the FAQ theme of gu (FAQ_THEMES)'),
+    ('This is a writing exercise, a first attempt.', 'the manifesto of gu'),
 ]
 
 PLACEHOLDER = re.compile(r'%\([a-z_]+\)[sd]|%%')
@@ -60,9 +68,22 @@ def _brand_catalogues():
     return sorted(BRANDS.glob('*/translations/*/LC_MESSAGES/messages.po'))
 
 
-def test_there_is_a_catalogue_of_wikipolitics_in_nl_and_en():
+def test_there_is_a_catalogue_of_wikipolitics_in_every_language():
     found = {(p.parts[-5], p.parts[-3]) for p in _brand_catalogues()}
-    assert {('wp', 'nl'), ('wp', 'en')} <= found
+    assert {('wp', lang) for lang in LANGUAGES} <= found
+
+
+@pytest.mark.parametrize('lang', [lang for lang in LANGUAGES if lang not in ('nl', 'en')])
+def test_every_text_of_wikipolitics_in_dutch_is_also_in_this_language(lang):
+    """Each own text of wp in nl has its own version in de, es and fr: filled in and not fuzzy."""
+    dutch = {_key(m) for m in _catalogue(BRANDS / 'wp' / 'translations' / 'nl' / 'LC_MESSAGES' / 'messages.po') if m.id}
+    own = {_key(m): m for m in _catalogue(BRANDS / 'wp' / 'translations' / lang / 'LC_MESSAGES' / 'messages.po')
+           if m.id}
+    assert sorted(dutch - set(own), key=str) == []
+    for key in dutch:
+        m = own[key]
+        strings = m.string if isinstance(m.string, tuple) else (m.string,)
+        assert not m.fuzzy and all((s or '').strip() for s in strings), key
 
 
 @pytest.mark.parametrize('path', _brand_catalogues(), ids=lambda p: f'{p.parts[-5]}-{p.parts[-3]}')
@@ -102,7 +123,7 @@ def test_the_compiled_brand_catalogue_is_current(path):
     assert compiled == source, f'run: pybabel compile -d {path.parents[2].relative_to(ROOT)}'
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en'])
+@pytest.mark.parametrize('lang', LANGUAGES)
 def test_every_shared_text_with_the_words_has_a_version_of_wikipolitics(lang):
     """A new shared text that says proposal or discussion needs its own version (CLAUDE.md)."""
     words = WORDS[('wp', lang)]
@@ -247,7 +268,7 @@ def _login(app, user_id, lang):
     return client
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en'])
+@pytest.mark.parametrize('lang', LANGUAGES)
 def test_no_page_of_wikipolitics_says_proposal_or_discussion(app, wp_world, lang):
     found, checked = [], 0
     for who, user_id in (('visitor', None), ('member', wp_world.user), ('admin', wp_world.admin)):
@@ -272,7 +293,7 @@ def sent(monkeypatch):
     return mails
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en'])
+@pytest.mark.parametrize('lang', LANGUAGES)
 def test_no_mail_or_notification_of_wikipolitics_says_proposal_or_discussion(app, wp_world, sent, db, lang):
     from flask import render_template
     from app import digest, mail, notifications
@@ -346,3 +367,28 @@ def test_a_prompt_whose_outcome_a_participant_reads_has_the_words_of_the_brand(a
                 assert '{proposal' not in selection
                 # The keys of the answer stay: the code reads them.
                 assert '"proposal_ids"' in selection and '[proposal ids]' in selection
+
+
+def test_wikipolitics_speaks_the_five_languages_of_the_platform(app, wikipolitics):
+    """The language choice in the header and the footer, /lang/<code> with its cookie and the
+    language of the browser: in Wikipolitics the five languages of config.py, as in gu."""
+    env = {tenants.ENVIRON_KEY: 'wp'}
+    with tenants.activate('wp'):
+        assert [language['code'] for language in i18n.enabled_languages()] == LANGUAGES
+    client = app.test_client()
+    page = client.get('/', base_url=WP, environ_overrides=env).get_data(as_text=True)
+    footer = page[page.index('wp-footer__lang'):]
+    for code in LANGUAGES:
+        assert f'hreflang="{code}">{code.upper()}</a>' in page
+        assert f'hreflang="{code}">{code.upper()}</a>' in footer
+    for code in ('de', 'es', 'fr'):
+        client = app.test_client()
+        response = client.get(f'/lang/{code}', base_url=WP, environ_overrides=env)
+        assert response.status_code in (302, 303)
+        assert f'lang={code}' in response.headers.get('Set-Cookie', '')
+        page = client.get('/', base_url=WP, environ_overrides=env).get_data(as_text=True)
+        assert f'<html lang="{code}"' in page
+        assert 'class="is-active" aria-current="true" lang="%s"' % code in page
+        browser = app.test_client().get('/', base_url=WP, environ_overrides=env,
+                                        headers={'Accept-Language': f'{code},en;q=0.5'})
+        assert f'<html lang="{code}"' in browser.get_data(as_text=True)

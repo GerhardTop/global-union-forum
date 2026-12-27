@@ -56,23 +56,19 @@ def english_name(iso2):
     return (_our_rows().get(iso2) or {}).get('en')
 
 
-# The countries of our list whose English name takes "the" in a sentence ("in the Netherlands").
-# The article comes from the catalogue ("the %(name)s"): only English has it; the other
-# languages translate it as the name itself.
-ENGLISH_WITH_THE = frozenset({'AE', 'BS', 'CD', 'CF', 'CG', 'CZ', 'DO', 'GB', 'GM', 'KM', 'MV', 'NL', 'PH', 'SB',
-                              'SC', 'US'})
+@lru_cache(maxsize=1)
+def _in_phrases():
+    """{iso2: {lang: phrase}}: "in <country>" in a sentence where a language does not simply say
+    the preposition and the name ("in the Netherlands", "in den Niederlanden", "aux Pays-Bas")."""
+    with open(os.path.join(_DATA, 'landenlijst_data.json'), encoding='utf-8') as f:
+        return {row['iso']: dict(row['in']) for row in json.load(f) if row.get('in')}
 
 
-def name_in_sentence(iso2, lang):
-    """The name of a country inside a sentence: in English with "the" where it takes one
-    ("the Netherlands", "the United States"); otherwise display_name."""
-    name = display_name(iso2, lang)
-    if iso2 not in ENGLISH_WITH_THE:
-        return name
-    from flask_babel import force_locale, pgettext
-    with force_locale(lang):
-        # TRANSLATORS: the name of a country that takes an article in English, inside a sentence ("in the Netherlands"). Only English adds "the": write just %(name)s.
-        return pgettext('country in a sentence', 'the %(name)s', name=name)
+def in_phrase(iso2, lang):
+    """The words "in <country>" in `lang` from our list, or None: then the sentence uses
+    the catalogue ("in %(name)s") with display_name. Translation data per language, like
+    the names; no language in the code."""
+    return (_in_phrases().get(iso2) or {}).get(lang)
 
 
 def display_name(iso2, lang):

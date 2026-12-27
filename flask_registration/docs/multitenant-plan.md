@@ -283,10 +283,10 @@ Stap 2 en 3 staan live, met `MULTITENANT` uit: globalunionforum.org is niet zich
 
 Stap 3b (besluit B14) maakt eigen woorden, thema's, gebieden en fases per merk mogelijk. Wikipolitics is het eerste merk dat ze gebruikt; het staat nog niet in het register van productie (`tenants.wikipolitics()`, voor de tests en de lokale weergave; in het register zetten is stap 4). `MULTITENANT` staat uit; gu is niet veranderd (paginavergelijking na elk deel).
 
-**Deel A, eigen woorden.** De catalogus per merk uit 6.2: `app/brands/<slug>/translations/`, gelezen vóór de gedeelde (`i18n.install_brand_catalogues`). Wikipolitics heeft er een in nl en en (125 teksten). Keuzes:
+**Deel A, eigen woorden.** De catalogus per merk uit 6.2: `app/brands/<slug>/translations/`, gelezen vóór de gedeelde (`i18n.install_brand_catalogues`). Wikipolitics heeft er een in elk van de vijf talen (nl, en, de, es, fr). Keuzes:
 
 - **De slug van Wikipolitics is `wp`**, zoals de namen in 11 al aannamen (`DATABASE_URL_WP`, `SECRET_KEY_WP`, `GOOGLE_CLIENT_ID_WP`).
-- **Wikipolitics staat voorlopig op nl en en** (`ENABLED_LANGUAGES`): alleen in die talen heeft het eigen woorden. Een andere taal aanzetten vraagt eerst de catalogus in die taal.
+- **Wikipolitics staat op dezelfde vijf talen als gu** (sinds 27 december 2026; `ENABLED_LANGUAGES` niet gezet, dus die van config.py). De eigen woorden: de Empfehlung en der Dialog, la recomendación en el diálogo, la recommandation en le dialogue. tests/test_brand_words.py eist dat elke tekst van de Nederlandse catalogus van het merk ook in de, es en fr staat. Een nieuwe taal vraagt eerst de catalogus van het merk in die taal.
 - **Geen extract of update voor de catalogus van een merk**: hij heeft alleen msgids van de gedeelde catalogus; een test bewaakt dat, en dat elke gedeelde tekst met de woorden een eigen versie heeft.
 - **Prompts**: de keuze van de achtergrondcijfers (de reden bij een grafiek) en het oordeel over een voorstel (de uitleg die de auteur leest) noemen de woorden van het merk (`{proposal}` in `tenants.named`); de andere prompts oordelen intern en blijven gelijk. De sleutels van het antwoord (`proposal_ids`) blijven, want de code leest ze.
 - **"the proposer"** in de Engelse uitleg van de FAQ wordt bij Wikipolitics "the author".
@@ -333,7 +333,7 @@ Stap 3b (besluit B14) maakt eigen woorden, thema's, gebieden en fases per merk m
 - Wikipolitics in het register van productie (`_code_source`), met zijn domein, database, geheim en Google-client in Render; daarna `MULTITENANT` aan (stap 6 in "Een merk toevoegen").
 - De startpagina, over ons, de FAQ en het ontwerp van Wikipolitics (O3); de FAQ en een eigen uitlegvideo spreken nu nog over alle vijf de fasen en de woorden van gu waar de catalogus van Wikipolitics ze niet vervangt.
 - De thema's van Wikipolitics zijn een eerste lijst (wonen, onderwijs, zorg, klimaat, internationale samenwerking, iets heel anders); Gerhard kan ze vóór de start aanpassen in `_wp_settings`.
-- Wikipolitics staat op nl en en; een andere taal vraagt eerst zijn eigen woorden in de catalogus van het merk.
+- Wikipolitics staat op de vijf talen van gu; een nieuwe taal vraagt eerst zijn eigen woorden in de catalogus van het merk.
 
 ## 16. Stap 4: Wikipolitics bouwen en klaarzetten (26 december 2026)
 

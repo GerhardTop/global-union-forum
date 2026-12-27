@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 13:45+0100\n"
+"POT-Creation-Date: 2026-12-27 14:24+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -820,44 +820,44 @@ msgstr "Revisar la propuesta"
 #. TRANSLATORS: the area of a filter after "an issue" ("an issue about Defence
 #. in Netherlands"): a country, a region of the world or a region that
 #. participants named.
-#: app/issues.py:573 app/issues.py:602
+#: app/issues.py:577 app/issues.py:606
 #, python-format
 msgid "in %(name)s"
 msgstr "en %(name)s"
 
 #. TRANSLATORS: the area World of a filter after "an issue" ("an issue about
 #. Defence worldwide").
-#: app/issues.py:577 app/issues.py:607
+#: app/issues.py:581 app/issues.py:611
 msgid "worldwide"
 msgstr "en todo el mundo"
 
 #. TRANSLATORS: the area Country of a filter, without a chosen country, after
 #. "an issue".
-#: app/issues.py:580
+#: app/issues.py:584
 msgid "in a country"
 msgstr "en un país"
 
 #. TRANSLATORS: the area Region (a region that participants name) of a filter,
 #. without a chosen region, after "an issue".
-#: app/issues.py:583
+#: app/issues.py:587
 msgid "in a region"
 msgstr "en una región"
 
 #. TRANSLATORS: the area Local of a filter after "an issue" ("an issue about
 #. Housing in a town or city").
-#: app/issues.py:586
+#: app/issues.py:590
 msgid "in a town or city"
 msgstr "en una ciudad o un pueblo"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. with the area Country and every country.
-#: app/issues.py:605
+#: app/issues.py:609
 msgid "in all countries"
 msgstr "en todos los países"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. whatever the area.
-#: app/issues.py:610
+#: app/issues.py:614
 msgid "in all areas"
 msgstr "en todos los ámbitos"
 
@@ -1578,127 +1578,127 @@ msgid "Senior"
 msgstr "Sénior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:683
+#: app/tenants.py:684
 msgctxt "theme"
 msgid "Housing"
 msgstr "Vivienda"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:685
+#: app/tenants.py:686
 msgctxt "theme"
 msgid "Education"
 msgstr "Educación"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care and wellbeing.
-#: app/tenants.py:687
+#: app/tenants.py:688
 msgctxt "theme"
 msgid "Care and wellbeing"
 msgstr "Cuidados y bienestar"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate and energy.
-#: app/tenants.py:689
+#: app/tenants.py:690
 msgctxt "theme"
 msgid "Climate and energy"
 msgstr "Clima y energía"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): work and income.
-#: app/tenants.py:691
+#: app/tenants.py:692
 msgctxt "theme"
 msgid "Work and income"
 msgstr "Trabajo e ingresos"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): traffic and transport.
-#: app/tenants.py:693
+#: app/tenants.py:694
 msgctxt "theme"
 msgid "Transport"
 msgstr "Transporte"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): safety and security.
-#: app/tenants.py:695
+#: app/tenants.py:696
 msgctxt "theme"
 msgid "Safety"
 msgstr "Seguridad"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): nature, farming and food.
-#: app/tenants.py:697
+#: app/tenants.py:698
 msgctxt "theme"
 msgid "Nature, farming and food"
 msgstr "Naturaleza, agricultura y alimentación"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the economy and money.
-#: app/tenants.py:699
+#: app/tenants.py:700
 msgctxt "theme"
 msgid "Economy and money"
 msgstr "Economía y dinero"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): migration and living
 #. together in society.
-#: app/tenants.py:701
+#: app/tenants.py:702
 msgctxt "theme"
 msgid "Migration and living together"
 msgstr "Migración y convivencia"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): digital matters and
 #. privacy.
-#: app/tenants.py:703
+#: app/tenants.py:704
 msgctxt "theme"
 msgid "Digital and privacy"
 msgstr "Digital y privacidad"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): democracy and government.
-#: app/tenants.py:705
+#: app/tenants.py:706
 msgctxt "theme"
 msgid "Democracy and government"
 msgstr "Democracia y gobierno"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:707
+#: app/tenants.py:708
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "Cooperación internacional"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): public space (streets,
 #. squares, parks).
-#: app/tenants.py:709
+#: app/tenants.py:710
 msgctxt "theme"
 msgid "Public space"
 msgstr "Espacio público"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): youth and family.
-#: app/tenants.py:711
+#: app/tenants.py:712
 msgctxt "theme"
 msgid "Youth and family"
 msgstr "Juventud y familia"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): culture and sport.
-#: app/tenants.py:713
+#: app/tenants.py:714
 msgctxt "theme"
 msgid "Culture and sport"
 msgstr "Cultura y deporte"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): law and justice.
-#: app/tenants.py:715
+#: app/tenants.py:716
 msgctxt "theme"
 msgid "Law and justice"
 msgstr "Derecho y justicia"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): defence.
-#: app/tenants.py:717
+#: app/tenants.py:718
 msgctxt "theme"
 msgid "Defence"
 msgstr "Defensa"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): spatial planning and water
 #. management.
-#: app/tenants.py:719
+#: app/tenants.py:720
 msgctxt "theme"
 msgid "Land use and water"
 msgstr "Territorio y agua"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:721
+#: app/tenants.py:722
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Algo totalmente distinto ..."
@@ -2401,15 +2401,6 @@ msgstr "Rellena todos los campos."
 msgid "Check your inbox for a confirmation link."
 msgstr "Revisa tu bandeja de entrada: te enviamos un enlace de confirmación."
 
-#. TRANSLATORS: the name of a country that takes an article in English, inside
-#. a sentence ("in the Netherlands"). Only English adds "the": write just
-#. %(name)s.
-#: app/sources/countries.py:75
-#, python-format
-msgctxt "country in a sentence"
-msgid "the %(name)s"
-msgstr "%(name)s"
-
 #: app/templates/404.html:2
 msgid "Page not found"
 msgstr "Página no encontrada"
@@ -2563,7 +2554,7 @@ msgstr "Contacto"
 #. footer note, only shown in a language whose translation has not been
 #. reviewed by a native speaker yet.
 #: app/templates/_footer.html:29 app/templates/brands/gu/_footer.html:36
-#: app/templates/brands/wp/_footer.html:11
+#: app/templates/brands/wp/_footer.html:12
 msgid "This page was translated by machine."
 msgstr "Esta página se tradujo automáticamente."
 
