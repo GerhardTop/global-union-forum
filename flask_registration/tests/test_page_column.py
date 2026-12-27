@@ -84,3 +84,15 @@ def test_no_inline_width_in_a_template():
             if re.search(r'max-(width|inline-size)', style):
                 found.append(name)
     assert not found, f'inline max-width in {sorted(set(found))}'
+
+
+def test_the_wide_overview_is_the_only_exception():
+    """Decision Gerhard, 27 December 2026: Have your say (/gesprekken) is 960px wide because of its
+    filters (gu-forum__inner--wide in kit.css), and only that page uses the class."""
+    kit = re.sub(r'/\*.*?\*/', '', open(CSS[0], encoding='utf-8').read(), flags=re.S)
+    rules = re.findall(r'(?:^|\})\s*\.gu-forum__inner--wide\s*\{([^{}]*)\}', kit)
+    assert rules and all(re.search(r'max-width\s*:\s*960px\s*;', body) for body in rules), rules
+    users = [os.path.relpath(path, TEMPLATES)
+             for path in glob.glob(os.path.join(TEMPLATES, '**', '*.html'), recursive=True)
+             if 'gu-forum__inner--wide' in open(path, encoding='utf-8').read()]
+    assert users == [os.path.join('issues', 'index.html')], users

@@ -3830,6 +3830,9 @@ select[size="0"]:not([multiple]) {
 .gu-issuefilter { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; margin: 0 0 14px; }
 .gu-issuefilter__field label { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--gu-fg-2); margin: 0 0 6px; }
 .gu-issuefilter__field .gu-input { inline-size: 100%; box-sizing: border-box; }
+/* A long chosen value (a country, a theme) ends on "..."; only the field itself clips, so its focus
+   line (outline) and the list of the country combobox (a sibling) stay whole. */
+.gu-issuefilter__field .gu-input { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .gu-issuefilter__search { position: relative; }
 .gu-issuefilter__search svg { position: absolute; inset-inline-start: 12px; inset-block-start: 50%; transform: translateY(-50%); color: var(--gu-fg-3); pointer-events: none; }
 .gu-issuefilter__search .gu-input { padding-inline-start: 38px; }

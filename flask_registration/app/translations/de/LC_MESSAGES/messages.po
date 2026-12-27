@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 12:59+0100\n"
+"POT-Creation-Date: 2026-12-27 13:38+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -8529,32 +8529,39 @@ msgstr "Starte eine Fragestellung %(where)s"
 msgid "Start an issue"
 msgstr "Starte eine Fragestellung"
 
-#. the first choice of the theme filter in Have your say: every issue, whatever
-#. its theme.
+#. the empty choice of the theme filter in Have your say (every theme). The
+#. label "Theme" is above it: keep it one word, in the gender of that label.
 #: app/templates/issues/index.html:67
-msgid "All themes"
-msgstr "Alle Themen"
+msgctxt "theme filter"
+msgid "All"
+msgstr "Alle"
 
-#. the first choice of the area filter in Have your say: every issue, whatever
-#. its area.
+#. the empty choice of the area filter in Have your say (every area). The label
+#. "Area" is above it: keep it one word, in the gender of that label.
 #: app/templates/issues/index.html:78
-msgid "All areas"
-msgstr "Alle Gebiete"
+msgctxt "area filter"
+msgid "All"
+msgstr "Alle"
 
 #. the empty choice of the filter of regions (that participants named) in Have
-#. your say.
+#. your say. The label "Region" is above it: keep it one word, in the gender of
+#. that label.
 #: app/templates/issues/index.html:97
-msgid "All regions"
-msgstr "Alle Regionen"
+msgctxt "region filter"
+msgid "All"
+msgstr "Alle"
 
 #: app/templates/issues/index.html:108
 msgid "Which country?"
 msgstr "Welches Land?"
 
-#. the empty choice of the country filter in Have your say: every country.
+#. the empty choice of the country filter in Have your say (every country),
+#. also its placeholder. The label "Country" is above it: keep it one word, in
+#. the gender of that label.
 #: app/templates/issues/index.html:111
-msgid "All countries"
-msgstr "Alle Länder"
+msgctxt "country filter"
+msgid "All"
+msgstr "Alle"
 
 #. an order of the list of issues: the issues with the latest activity first.
 #: app/templates/issues/index.html:122

@@ -176,7 +176,7 @@ def test_the_theme_shows_on_the_issue_and_in_the_list_and_filters(app, people):
     client = _client(app)
     assert 'Wonen' in _get(client, f'/vraagstuk/{housing.id}').split('gu-cockpit__by')[1].split('</p>')[0]
     listed = _get(client, f'/gesprekken?q={tag}')
-    assert '<label for="issueTheme">Thema</label>' in listed and 'Alle thema' in listed
+    assert '<label for="issueTheme">Thema</label>' in listed and re.search(r'id="issueTheme"[^>]*>\s*<option value="">Alle</option>', listed)
     row = listed.split(f'Huizen {tag}')[1].split('</li>')[0]
     assert '<span>Wonen</span>' in row
     for query, expected in ((f'q={tag}&thema=wonen', {f'Huizen {tag}'}),

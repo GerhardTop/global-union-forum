@@ -63,8 +63,8 @@
       <div class="gu-issuefilter__field">
         <label for="issueTheme">{{ _('Theme') }}</label>
         <select name="thema" id="issueTheme" class="gu-input">
-          {# TRANSLATORS: the first choice of the theme filter in Have your say: every issue, whatever its theme. #}
-          <option value="">{{ _('All themes') }}</option>
+          {# TRANSLATORS: the empty choice of the theme filter in Have your say (every theme). The label "Theme" is above it: keep it one word, in the gender of that label. #}
+          <option value="">{{ pgettext('theme filter', 'All') }}</option>
           {% for code, name in themes.choices() %}
           <option value="{{ code }}"{% if choices.thema == code %} selected{% endif %}>{{ name }}</option>
           {% endfor %}
@@ -74,8 +74,8 @@
       <div class="gu-issuefilter__field">
         <label for="issueArea">{{ _('Area') }}</label>
         <select name="gebied" id="issueArea" class="gu-input">
-          {# TRANSLATORS: the first choice of the area filter in Have your say: every issue, whatever its area. #}
-          <option value="">{{ _('All areas') }}</option>
+          {# TRANSLATORS: the empty choice of the area filter in Have your say (every area). The label "Area" is above it: keep it one word, in the gender of that label. #}
+          <option value="">{{ pgettext('area filter', 'All') }}</option>
           {%- if areas.has_world_regions() %}
           <option value="world"{% if choices.gebied == 'world' %} selected{% endif %}>{{ areas.world_label() }}</option>
           {% for code, name in areas.region_choices() %}
@@ -93,8 +93,8 @@
       <div class="gu-issuefilter__field">
         <label for="issueDistrict">{{ pgettext('district', 'Region') }}</label>
         <select name="regio" id="issueDistrict" class="gu-input">
-          {# TRANSLATORS: the empty choice of the filter of regions (that participants named) in Have your say. #}
-          <option value="">{{ _('All regions') }}</option>
+          {# TRANSLATORS: the empty choice of the filter of regions (that participants named) in Have your say. The label "Region" is above it: keep it one word, in the gender of that label. #}
+          <option value="">{{ pgettext('region filter', 'All') }}</option>
           {% for district in districts_list %}
           <option value="{{ district.id }}"{% if choices.regio == district.id %} selected{% endif %}>{{ district.name }}</option>
           {% endfor %}
@@ -107,8 +107,8 @@
         {# TRANSLATORS: label of the country filter in Have your say, shown once the area Country is chosen (Wikipolitics). #}
         <label for="issueCountry">{{ _('Country') if areas.has_world_regions() else _('Which country?') }}</label>
         <select name="land" id="issueCountry" class="gu-input" data-combo data-combo-placeholder>
-          {# TRANSLATORS: the empty choice of the country filter in Have your say: every country. #}
-          <option value="">{{ _('All countries') }}</option>
+          {# TRANSLATORS: the empty choice of the country filter in Have your say (every country), also its placeholder. The label "Country" is above it: keep it one word, in the gender of that label. #}
+          <option value="">{{ pgettext('country filter', 'All') }}</option>
           {% for code, name in countries %}
           <option value="{{ code }}"{% if choices.land == code %} selected{% endif %}>{{ name }}</option>
           {% endfor %}
