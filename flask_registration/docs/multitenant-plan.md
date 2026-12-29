@@ -168,6 +168,8 @@ Elke stap is een of meer commits via `scripts/check_and_push.sh`, achter een sch
 
 **Mijlpaal 1** is stap 4: Wikipolitics op wikipolitics.nl, met een eigen beheerder (gemaakt met `flask --app run rechten beheerder <e-mail> --tenant wp`), neutraal, zonder iets van GU. Tot stap 5 staan de merken in het register in de code (`app/tenants.py`).
 
+**De site van DemocracyXL** (democracyxl.org, 29 december 2026; `docs/democracyxl.md`) is geen merk en geen stap van dit plan. Het is één statische pagina in de map `democracyxl-site/` in de hoofdmap van de repo, zonder Python of database, los van de Flask-app, op Cloudflare Pages. Een wijziging daar raakt GU en Wikipolitics niet, en omgekeerd.
+
 Terug kan na elke stap: de schakelaar uit, of de vorige commit uitrollen. Stap 5 verhuist data (`ai_usage`); die stap kopieert eerst en schakelt pas om als de kopie klopt.
 
 ## 10. Kosten per stap
