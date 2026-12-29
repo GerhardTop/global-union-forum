@@ -70,7 +70,7 @@ def test_the_local_view_has_the_demo_of_wikipolitics(app, wikipolitics):
             assert lokaal.seed(_db) == 2
             assert lokaal.seed(_db) == 0   # once
             demo = Issue.query.filter(Issue.title.like('%(demo)')).all()
-            assert len(demo) == 6
+            assert len(demo) == 8
             assert all(issue.theme for issue in demo)
             assert {issue.area_scope for issue in demo} == {'local', 'district', 'country', 'world'}
             assert {issue.phase for issue in demo} == {'feiten', 'bijstellen', 'stemmen'}
@@ -109,7 +109,7 @@ def test_the_pages_of_wikipolitics_by_the_rules(app, wikipolitics, lang):
                'district': district.id}
         # Step 4 (H): the demo issues too, in their phases.
         demo = [i.id for i in Issue.query.filter(Issue.title.like('%(demo)')).order_by(Issue.id)]
-        assert len(demo) == 6
+        assert len(demo) == 8
     try:
         common = ['/', '/gesprekken', f'/gesprekken?gebied=district&regio={ids["district"]}',
                   f'/vraagstuk/{ids["issue"]}', f'/vraagstuk/{ids["issue"]}/voorstel/{ids["proposal"]}',

@@ -378,7 +378,7 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
 - **Privacy**: geen kopie. De gedeelde verklaring heeft drie plekken die een merk zelf invult via `brand_page`: `_privacy_who.html` (wie zijn wij; de gedeelde zin is de terugval), `_privacy_after_data.html` (na Welke gegevens) en `_privacy_before_rights.html` (vóór Jouw rechten); de gedeelde versies van de laatste twee zijn leeg. De alinea over inloggen met Google staat er alleen als het merk Google heeft (`google_enabled()`); wp heeft geen Google-client, dus geen alinea. De lijst van dienstverleners noemt Google nog wel; dat is een vaste alinea, die ik niet heb aangepast. De datum: de nieuwe instelling `PRIVACY_UPDATED` (26 december 2026 voor wp); de pagina toont de laatste datum, voor gu blijft het de oude.
 - **Adressen**: `MAIL_FROM` "Wikipolitics <noreply@wikipolitics.nl>"; antwoorden, contact, feedback en privacy allemaal info@wikipolitics.nl.
 
-**Deel F, voorbeeldinhoud.** `app/brand_demo.py` maakt voor een merk met `app/brands/<slug>/demo.json` (alleen wp) eenmalig de voorbeeldvraagstukken, als laatste stap van `migreren`. Er is geen apart commando. Een rij `brand_demo_seeded` in de instellingen onthoudt dat het gebeurd is; een verwijderd vraagstuk komt dus niet terug. Het Engels staat in `demo.en.json` en gaat zonder AI de vertaalcache in. De Nederlandse titels hebben "(demo)" erachter.
+**Deel F, voorbeeldinhoud.** `app/brand_demo.py` maakt voor een merk met `app/brands/<slug>/demo.json` (alleen wp) eenmalig de voorbeeldvraagstukken, als laatste stap van `migreren`. Er is geen apart commando. Een rij `brand_demo_seeded` in de instellingen onthoudt dat het gebeurd is; een verwijderd vraagstuk komt dus niet terug. Sinds versie 2 (29 december 2026, markering `brand_demo_seeded_v2`) staat elke tekst in de vijf talen in `demo.json` en gaat zonder AI de vertaalcache in; het origineel is de taal van de schrijver. De titels hebben "(demo)" erachter. Bij de eerste migratie met versie 2 gaan de oude voorbeelden weg, behalve een vraagstuk waaraan een echt account meedeed.
 
 - **De fasen**: gerekend vanaf het aanmaken. De lopende fase duurt nog 21 dagen; de fasen erna elk 7 dagen.
 - **De acht voorbeeldaccounts**: e-mail `<naam>@demo.invalid` (een domein dat niet bestaat) met een willekeurig wachtwoord, dus inloggen kan niet. Verder:
@@ -419,7 +419,7 @@ Waar alles van Wikipolitics staat:
 - **Huisstijl**: `app/static/brands/wp/brand.css`, met de logo's, iconen en de foto in `app/static/brands/wp/`.
 - **Pagina's**: `app/templates/brands/wp/` (home, over ons, footer, de drie stukken van de privacyverklaring).
 - **Woorden**: `app/brands/wp/translations/`.
-- **Voorbeeldinhoud**: `app/brands/wp/demo.json` en `demo.en.json`, met `app/brand_demo.py`.
+- **Voorbeeldinhoud**: `app/brands/wp/demo.json`, met `app/brand_demo.py`.
 
 Nieuw voor elk merk:
 

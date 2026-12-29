@@ -48,7 +48,7 @@ Stap 4 is gebouwd en live: Wikipolitics (`wp`, wikipolitics.nl) staat in het reg
 
 - de huisstijl in `app/static/brands/wp/brand.css` (alleen tokens);
 - het blok "Nu, Wat kun jij doen?, Daarna" op de pagina van een vraagstuk (instelling `PHASE_GUIDE`, `app/phase_guide.py`);
-- de voorbeeldvraagstukken in `app/brands/wp/demo.json` en `demo.en.json`. `app/brand_demo.py` maakt ze eenmalig bij het migreren; een verwijderd vraagstuk komt niet terug. De voorbeeldaccounts (`@demo.invalid`) kunnen niet inloggen, krijgen geen mail, tellen niet mee, modereren niet en stemmen niet.
+- de acht voorbeeldvraagstukken in `app/brands/wp/demo.json` (versie 2, `docs/demo-wikipolitics-v2.md`): elke tekst in de vijf talen, het origineel in de taal van de schrijver, elk voorbeeldaccount met een land dat het toont. `app/brand_demo.py` maakt ze eenmalig bij het migreren (markering `brand_demo_seeded_v2`); een verwijderd vraagstuk komt niet terug. Daarvoor gaan de voorbeelden van een eerdere versie weg, behalve een vraagstuk waaraan een echt account meedeed (dat blijft staan en staat in het log). De voorbeeldaccounts (`@demo.invalid`) kunnen niet inloggen, krijgen geen mail, tellen niet mee, modereren niet en stemmen niet.
 
 Een test die het overzicht van wp leest, ziet die vraagstukken ook: filter op je eigen unieke titel.
 
