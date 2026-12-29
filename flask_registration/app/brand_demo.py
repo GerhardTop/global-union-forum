@@ -237,9 +237,9 @@ def _account(name, info, now):
 def _texts(obj, field, texts, src):
     """The other languages of `texts` as handwritten translations of obj.field (original in src)."""
     from app import content_i18n, i18n
-    for lang in i18n.enabled_codes():
-        if lang != src and texts.get(lang):
-            content_i18n.set_translation(obj, field, lang, texts[lang])
+    for code in i18n.enabled_codes():
+        if code != src and texts.get(code):
+            content_i18n.set_translation(obj, field, code, texts[code])
 
 
 def _schedule(phase, start):
@@ -314,11 +314,11 @@ def _issue(item, people, now):
             when += step / 2
     for rec in item.get('aanbevelingen', ()):
         user = people[rec['door']]
-        lang = user.lang
+        code = user.lang
         explanation = rec.get('toelichting') or {}
-        proposal = IssueProposal(issue_id=issue.id, statement=rec['stelling'][lang],
-                                 explanation=explanation.get(lang) or None,
-                                 created_by_id=user.id, created_at=when, lang=lang)
+        proposal = IssueProposal(issue_id=issue.id, statement=rec['stelling'][code],
+                                 explanation=explanation.get(code) or None,
+                                 created_by_id=user.id, created_at=when, lang=code)
         db.session.add(proposal)
         db.session.flush()
         version = IssueProposalVersion(proposal_id=proposal.id, number=1, statement=proposal.statement,
@@ -326,9 +326,9 @@ def _issue(item, people, now):
         db.session.add(version)
         db.session.flush()
         for obj in (proposal, version):
-            _texts(obj, 'statement', rec['stelling'], lang)
+            _texts(obj, 'statement', rec['stelling'], code)
             if proposal.explanation:
-                _texts(obj, 'explanation', explanation, lang)
+                _texts(obj, 'explanation', explanation, code)
         for name in rec.get('steun', ()):
             db.session.add(IssueProposalSupport(proposal_id=proposal.id, user_id=people[name].id,
                                                 created_at=when + timedelta(hours=1)))
