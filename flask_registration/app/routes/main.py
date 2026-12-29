@@ -227,8 +227,9 @@ def privacy():
     own = tenants.setting('PRIVACY_UPDATED')   # step 4 (E): the brand's own pieces
     dates = [PRIVACY_UPDATED] + ([PARTICIPANT_PRIVACY_UPDATED] if shown else []) + \
         ([EVENTS_PRIVACY_UPDATED] if events.enabled() else []) + ([own] if own else [])
+    from app import user_country
     return render_template(tenants.page("privacy.html"), privacy_updated=format_date(max(dates), format='long'),
-                           participant_profile=shown)
+                           participant_profile=shown, country_text=user_country.privacy_text(shown))
 
 
 @main.route("/faq")

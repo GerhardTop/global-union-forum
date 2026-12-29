@@ -1,0 +1,53 @@
+{#
+  The country where you live (app/user_country.py), in the account: at sign-up,
+  when you choose your username after Google, in the one-time step and in the
+  profile. Context: cf = user_country.field_context(...) (None: no field).
+  Required: no "Prefer not to say". The checkbox only where the brand gives a
+  choice. The server checks again (cf.error).
+#}
+{% if cf %}
+<div class="gu-join__field" id="countryField">
+  <label for="country">{#- TRANSLATORS: the label of the country field in the account (sign-up, profile): the country where you live, not your nationality. #}{{ _('Which country do you live in?') }}{% if cf.required %}<span class="gu-join__req" aria-hidden="true">*</span>{% endif %}</label>
+  {#- With JavaScript a field to type in (static/js/combo.js); without it this select. #}
+  <select class="gu-pp__select" id="country" name="country" data-combo{% if cf.required %} data-required="1"{% endif %}
+          aria-describedby="countryError"{% if cf.error %} aria-invalid="true"{% endif %}>
+    <option value="">{{ _('Choose a country') }}</option>
+    {% if not cf.required %}<option value="{{ cf.prefer_not }}">{{ _('Prefer not to say') }}</option>{% endif %}
+    {% for code, name in cf.countries %}
+    <option value="{{ code }}"{% if cf.country == code %} selected{% endif %}>{{ name }}</option>
+    {% endfor %}
+  </select>
+  {#- TRANSLATORS: the error under the country field when no country was chosen (the country is required). #}
+  <p class="gu-join__formError" id="countryError"{% if not cf.error %} style="display:none;"{% endif %}>{{ _('Choose the country you live in.') }}</p>
+  {% if cf.choice %}
+  <label class="gu-join__check" for="show_country">
+    <input type="checkbox" id="show_country" name="show_country" value="1"{% if cf.show %} checked{% endif %}>
+    {#- TRANSLATORS: a checkbox under the country field: others see your country (as a code such as NL) after your name. #}
+    <span>{{ _('Show my country next to my name') }}</span>
+  </label>
+  {% endif %}
+</div>
+<script src="{{ static_v('js/combo.js') }}" nonce="{{ csp_nonce() }}" defer></script>
+<script nonce="{{ csp_nonce() }}">
+  /* A required country: the form is not sent without one, and the field comes into view. */
+  (function () {
+    var field = document.getElementById('countryField');
+    var form = field && field.closest('form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      var select = form.querySelector('select[name="country"][data-required]');
+      if (!select) return;
+      var value = form.querySelector('[name="country"]:not(select)');
+      var empty = !(value ? value.value : select.value);
+      document.getElementById('countryError').style.display = empty ? '' : 'none';
+      var input = document.getElementById('country');
+      if (input) input.setAttribute('aria-invalid', empty ? 'true' : 'false');
+      if (empty && !e.defaultPrevented) {
+        e.preventDefault();
+        input.scrollIntoView({ block: 'center' });
+        input.focus({ preventScroll: true });
+      }
+    });
+  })();
+</script>
+{% endif %}

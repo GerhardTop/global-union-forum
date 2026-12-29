@@ -1,3 +1,4 @@
+{% from '_country.html' import country_tag -%}
 {#
   Partial: issues/_lifecycle.html (herontwerp stap 7, vervolg als tijdlijn)
   In de vervolgfase: de updates als gedateerde tijdlijn, nieuwste bovenaan.
@@ -44,7 +45,7 @@
       </p>
       {{ mt(u, 'body', 'div', 'gu-followup__body', rich=true) }}
       <p class="gu-followup__meta">
-        {% if u.author %}{{ _('by %(name)s', name=u.author.public_name) }}{% endif %}
+        {% if u.author %}{{ _('by %(name)s', name=u.author.public_name) }}{{ country_tag(u.author) }}{% endif %}
       </p>
       {% if can_add_followup and loop.first %}
       <div class="gu-followup__actions">

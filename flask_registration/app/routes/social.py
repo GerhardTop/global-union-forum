@@ -7,7 +7,7 @@ from flask_login import current_user, login_required
 from sqlalchemy.exc import IntegrityError
 
 from app import tenants
-from app import db, bcrypt, limiter, i18n
+from app import db, bcrypt, limiter, i18n, user_country
 from app.forms import FeedbackForm, InvitationForm, AanmeldenForm
 from app.mail import send_email, with_home_footer
 from app.models import User
@@ -310,6 +310,16 @@ def aanmelden():
         # Artboard 20: 16 or older, required (the browser checks it first).
         if not form_data["confirm_age"]:
             errors["age"] = True
+        # 29 December 2026: the country where you live, when the brand asks it (app/user_country.py).
+        country = show_country = None
+        if user_country.in_account():
+            try:
+                country, show_country, country_error = user_country.parse(request.form, None)
+            except ValueError:
+                abort(400)
+            if country_error:
+                errors["country"] = True
+            form_data["country"], form_data["show_country"] = country, show_country
 
         if not errors:
             password_hash = bcrypt.generate_password_hash(password).decode("utf-8")
@@ -331,6 +341,8 @@ def aanmelden():
             # Artboard 20: a name filled in means taking part under it, exactly
             # the choice "Under my real name" in the profile (LinkedIn with it).
             user.show_real_name = bool(form_data["first_name"] and form_data["last_name"])
+            if user_country.in_account():
+                user_country.apply_new(user, country, show_country)
             db.session.add(user)
             try:
                 db.session.commit()
@@ -364,4 +376,7 @@ def aanmelden():
     errors, stashed_data = _pop_form_state("aanmelden")
     form_data = {"username": "", "first_name": "", "last_name": "", "email": "", "linkedin_url": ""}
     form_data.update(stashed_data)
-    return render_template("aanmelden/aanmelden.html", form=AanmeldenForm(), form_data=form_data, errors=errors)
+    cf = user_country.field_context(None, form_data.get("country"), form_data.get("show_country"),
+                                    'country' if errors.get("country") else None)
+    return render_template("aanmelden/aanmelden.html", form=AanmeldenForm(), form_data=form_data, errors=errors,
+                           cf=cf)

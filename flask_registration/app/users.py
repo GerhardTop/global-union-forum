@@ -176,6 +176,8 @@ def anonymise(user, actor, reason):
     from app import participants
     participants.delete_for_user(user.id)
     user.country = None
+    user.show_country = user.country_always = False
+    user.country_confirmed_at = None
     # Events step 1g (K14): the requests to organise events go, and the right.
     from app import events as _events
     _events.delete_requests_for(user.id)

@@ -1,3 +1,4 @@
+{% from '_country.html' import country_tag -%}
 {#
   Partial: events/_issue_list.html (step 1q, D). The issues of the event page,
   in its order, with the blue dot before what is new (behind NEW_MARKERS).
@@ -18,7 +19,7 @@
             {% if nd %}<span>{{ newdot(nd) }}<a class="gu-eventpage__issuetitle" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ newdot_sr(nd) }}{{ mt_inline(issue, 'title') }}</a></span>
             {%- else %}<a class="gu-eventpage__issuetitle" href="{{ url_for('issues.show', issue_id=issue.id) }}">{{ mt_inline(issue, 'title') }}</a>{% endif %}
             <span class="gu-threadlist__meta gu-issuelist__meta">
-              {% if issue.created_by %}<span>{{ _('submitted by') }} {{ issue.created_by.public_name }}</span>{% endif %}
+              {% if issue.created_by %}<span>{{ _('submitted by') }} {{ issue.created_by.public_name }}{{ country_tag(issue.created_by) }}</span>{% endif %}
               <span>{{ ngettext('%(num)d proposal', '%(num)d proposals', n_proposals) }}</span>
               <span>{{ ngettext('%(num)d participant', '%(num)d participants', n_people) }}</span>
             </span>

@@ -4604,6 +4604,10 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 /* Author name as a link to the moderation dossier (moderators only): same
    text and weight, it only becomes a link. */
 .gu-userlink { color:inherit; font-weight:inherit; text-decoration:none; }
+/* The country after a name, "name · NL" (app/user_country.py, templates/_country.html): the code,
+   with the full name as title and for screen readers. */
+.gu-country { font-weight:400; color:var(--gu-fg-2); white-space:nowrap; }
+.gu-country abbr { text-decoration:none; cursor:help; }
 .gu-userlink:hover, .gu-userlink:focus-visible { color:var(--mod-accent, var(--gu-accent-ink)); text-decoration:underline; }
 
 /* Bin extras (docs/design/main.html): search, sort and "Toon alle N". */

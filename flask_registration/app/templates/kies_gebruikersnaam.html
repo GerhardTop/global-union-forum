@@ -18,6 +18,8 @@
 
       {% with autofocus = not (errors.rules or errors.age) %}{% include '_username_field.html' %}{% endwith %}
 
+      {% include '_country_field.html' %}
+
       {% if needs_rules %}
       <hr class="gu-join__divider">
       {% include '_join_checks.html' %}

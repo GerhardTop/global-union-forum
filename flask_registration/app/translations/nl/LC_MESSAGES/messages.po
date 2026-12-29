@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-27 14:24+0100\n"
+"POT-Creation-Date: 2026-12-29 13:14+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Log in om deze pagina te bekijken."
 
-#: app/__init__.py:1008
+#: app/__init__.py:1013
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Te veel pogingen. Probeer het over een minuut opnieuw."
 
@@ -68,16 +68,18 @@ msgstr "Regio"
 
 #. TRANSLATORS: a heading in the block "Who voted" (the country where the
 #. voters live).
+#. profile, the heading above the country where you live and whether others see
+#. it.
 #. landenlijst, tekst 11
 #. label of the country filter in Have your say, shown once the area Country is
 #. chosen (Wikipolitics).
 #. representativeness, the label of the country field (step 1r2, T1: one word,
 #. the country where you live).
-#: app/areas.py:101 app/participants.py:363
+#: app/areas.py:101 app/participants.py:378
 #: app/templates/brands/gu/landenlijst.html:64
 #: app/templates/issues/_area_fields.html:40
 #: app/templates/issues/index.html:108
-#: app/templates/participants/_questions.html:43
+#: app/templates/participants/_questions.html:44 app/templates/profile.html:111
 msgid "Country"
 msgstr "Land"
 
@@ -292,7 +294,7 @@ msgid "Archived"
 msgstr "Gearchiveerd"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1425 app/templates/events/_issue_list.html:16
+#: app/events.py:1425 app/templates/events/_issue_list.html:17
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
@@ -739,13 +741,13 @@ msgid "Your contributions stay, but are no longer linked to your name. That way,
 msgstr "Je bijdragen blijven staan, maar losgekoppeld van je naam. Zo houden de discussies en stemmingen waaraan anderen hebben meegedaan hun samenhang. Alleen de koppeling met jou verdwijnt."
 
 #: app/forms.py:12 app/templates/aanmelden/aanmelden.html:48
-#: app/templates/profile.html:239 app/templates/wachtwoord_reset.html:45
+#: app/templates/profile.html:251 app/templates/wachtwoord_reset.html:45
 msgid "Password: 8 to 72 characters, with at least one capital letter, one number and one special character."
 msgstr "Wachtwoord: 8 tot 72 tekens, met minstens één hoofdletter, één cijfer en één speciaal teken."
 
 #: app/forms.py:27 app/templates/aanmelden/aanmelden.html:65
-#: app/templates/aanmelden/aanmelden.html:182
-#: app/templates/aanmelden/aanmelden.html:227 app/templates/profile.html:257
+#: app/templates/aanmelden/aanmelden.html:184
+#: app/templates/aanmelden/aanmelden.html:229 app/templates/profile.html:269
 #: app/templates/wachtwoord_reset.html:62
 msgid "Passwords do not match."
 msgstr "Wachtwoorden komen niet overeen."
@@ -794,7 +796,7 @@ msgstr "Stemmen"
 #: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
 #: app/templates/issues/_ip_final.html:25
 #: app/templates/issues/_proposals_big.html:43
-#: app/templates/issues/_steps.html:16 app/templates/issues/proposal.html:45
+#: app/templates/issues/_steps.html:16 app/templates/issues/proposal.html:46
 #: app/templates/moderator/beheer.html:127
 msgid "Summary proposal"
 msgstr "Samenvattend voorstel"
@@ -869,16 +871,16 @@ msgstr "in alle gebieden"
 msgid "Former account"
 msgstr "Voormalig account"
 
-#: app/models.py:297 app/templates/forum/thread.html:34
+#: app/models.py:304 app/templates/forum/thread.html:34
 msgid "Forum · conversation"
 msgstr "Forum · gesprek"
 
-#: app/models.py:298
+#: app/models.py:305
 msgid "Forum · proposal"
 msgstr "Forum · voorstel"
 
 # Herontwerp stap 1: vraagstukken (Issue)
-#: app/models.py:299 app/templates/forum/thread.html:34
+#: app/models.py:306 app/templates/forum/thread.html:34
 #: app/templates/issues/proposal_new.html:15 app/templates/issues/show.html:97
 #: app/templates/moderator/melding_beoordelen.html:19
 #: app/templates/moderator/melding_beoordelen.html:72
@@ -887,30 +889,30 @@ msgstr "Vraagstuk"
 
 #. TRANSLATORS: shown, between square brackets, instead of the text of a post
 #. its author deleted.
-#: app/models.py:432
+#: app/models.py:439
 msgid "Message deleted"
 msgstr "Bericht verwijderd"
 
-#: app/models.py:476
+#: app/models.py:483
 #, python-format
 msgid "%(num)d day ago"
 msgid_plural "%(num)d days ago"
 msgstr[0] "%(num)d dag geleden"
 msgstr[1] "%(num)d dagen geleden"
 
-#: app/models.py:479
+#: app/models.py:486
 #, python-format
 msgid "%(num)d hour ago"
 msgid_plural "%(num)d hours ago"
 msgstr[0] "%(num)d uur geleden"
 msgstr[1] "%(num)d uur geleden"
 
-#: app/models.py:482
+#: app/models.py:489
 #, python-format
 msgid "%(num)d min ago"
 msgstr "%(num)d min geleden"
 
-#: app/models.py:483
+#: app/models.py:490
 msgid "just now"
 msgstr "zojuist"
 
@@ -1232,8 +1234,9 @@ msgstr "%(low)s tot en met %(high)s"
 
 #. TRANSLATORS: the answer to a voluntary question (birth year, gender,
 #. education, country) for someone who does not want to answer.
-#: app/participants.py:98 app/templates/participants/_questions.html:12
-#: app/templates/participants/_questions.html:47
+#: app/participants.py:98 app/templates/_country_field.html:15
+#: app/templates/participants/_questions.html:12
+#: app/templates/participants/_questions.html:48
 msgid "Prefer not to say"
 msgstr "Zeg ik liever niet"
 
@@ -1293,36 +1296,36 @@ msgstr "Hbo of universiteit"
 
 #. TRANSLATORS: a heading in the block "Who voted" (the age groups of the
 #. voters).
-#: app/participants.py:355
+#: app/participants.py:370
 msgid "Age"
 msgstr "Leeftijd"
 
 #. TRANSLATORS: a heading in the block "Who voted".
-#: app/participants.py:358
+#: app/participants.py:373
 msgid "Gender"
 msgstr "Geslacht"
 
 #. TRANSLATORS: a heading in the block "Who voted" (the level of education of
 #. the voters).
-#: app/participants.py:361
+#: app/participants.py:376
 msgid "Education"
 msgstr "Opleiding"
 
 #. TRANSLATORS: in the block "Who voted": nothing filled in, "prefer not to
 #. say", or merged in.
-#: app/participants.py:369
+#: app/participants.py:384
 msgid "Not filled in"
 msgstr "Niet ingevuld"
 
 #. TRANSLATORS: in the block "Who voted": groups smaller than 10 people, shown
 #. together.
-#: app/participants.py:372
+#: app/participants.py:387
 msgid "Smaller groups combined"
 msgstr "Kleinere groepen samen"
 
 #. TRANSLATORS: in the block "Who voted": the countries with fewer than 10
 #. voters, together.
-#: app/participants.py:375
+#: app/participants.py:390
 msgid "Other countries combined"
 msgstr "Andere landen samen"
 
@@ -1580,130 +1583,183 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:684
+#: app/tenants.py:669
 msgctxt "theme"
 msgid "Housing"
 msgstr "Wonen"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:686
+#: app/tenants.py:671
 msgctxt "theme"
 msgid "Education"
 msgstr "Onderwijs"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care and wellbeing.
-#: app/tenants.py:688
+#: app/tenants.py:673
 msgctxt "theme"
 msgid "Care and wellbeing"
 msgstr "Zorg en welzijn"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate and energy.
-#: app/tenants.py:690
+#: app/tenants.py:675
 msgctxt "theme"
 msgid "Climate and energy"
 msgstr "Klimaat en energie"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): work and income.
-#: app/tenants.py:692
+#: app/tenants.py:677
 msgctxt "theme"
 msgid "Work and income"
 msgstr "Werk en inkomen"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): traffic and transport.
-#: app/tenants.py:694
+#: app/tenants.py:679
 msgctxt "theme"
 msgid "Transport"
 msgstr "Verkeer en vervoer"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): safety and security.
-#: app/tenants.py:696
+#: app/tenants.py:681
 msgctxt "theme"
 msgid "Safety"
 msgstr "Veiligheid"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): nature, farming and food.
-#: app/tenants.py:698
+#: app/tenants.py:683
 msgctxt "theme"
 msgid "Nature, farming and food"
 msgstr "Natuur, landbouw en voedsel"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the economy and money.
-#: app/tenants.py:700
+#: app/tenants.py:685
 msgctxt "theme"
 msgid "Economy and money"
 msgstr "Economie en geld"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): migration and living
 #. together in society.
-#: app/tenants.py:702
+#: app/tenants.py:687
 msgctxt "theme"
 msgid "Migration and living together"
 msgstr "Migratie en samenleven"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): digital matters and
 #. privacy.
-#: app/tenants.py:704
+#: app/tenants.py:689
 msgctxt "theme"
 msgid "Digital and privacy"
 msgstr "Digitaal en privacy"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): democracy and government.
-#: app/tenants.py:706
+#: app/tenants.py:691
 msgctxt "theme"
 msgid "Democracy and government"
 msgstr "Democratie en bestuur"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:708
+#: app/tenants.py:693
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "Internationale samenwerking"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): public space (streets,
 #. squares, parks).
-#: app/tenants.py:710
+#: app/tenants.py:695
 msgctxt "theme"
 msgid "Public space"
 msgstr "Openbare ruimte"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): youth and family.
-#: app/tenants.py:712
+#: app/tenants.py:697
 msgctxt "theme"
 msgid "Youth and family"
 msgstr "Jeugd en gezin"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): culture and sport.
-#: app/tenants.py:714
+#: app/tenants.py:699
 msgctxt "theme"
 msgid "Culture and sport"
 msgstr "Cultuur en sport"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): law and justice.
-#: app/tenants.py:716
+#: app/tenants.py:701
 msgctxt "theme"
 msgid "Law and justice"
 msgstr "Recht en justitie"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): defence.
-#: app/tenants.py:718
+#: app/tenants.py:703
 msgctxt "theme"
 msgid "Defence"
 msgstr "Defensie"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): spatial planning and water
 #. management.
-#: app/tenants.py:720
+#: app/tenants.py:705
 msgctxt "theme"
 msgid "Land use and water"
 msgstr "Ruimte en water"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:722
+#: app/tenants.py:707
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Iets heel anders ..."
+
+#. TRANSLATORS: privacy, the paragraph about the country (29 December 2026):
+#. the start when the country is required. "you live in": the country where you
+#. live, not your nationality.
+#: app/user_country.py:172
+msgid "We ask which country you live in. That is required."
+msgstr "We vragen in welk land je woont. Dat is verplicht."
+
+#. TRANSLATORS: privacy, the paragraph about the country: the start when the
+#. country is voluntary.
+#: app/user_country.py:175
+msgid "We ask which country you live in. That is voluntary."
+msgstr "We vragen in welk land je woont. Dat is vrijwillig."
+
+#. TRANSLATORS: privacy, the paragraph about the country: nobody else sees it.
+#: app/user_country.py:178
+msgid "Nobody else sees it."
+msgstr "Niemand anders ziet het."
+
+#. TRANSLATORS: privacy, the paragraph about the country: shown next to your
+#. name unless you switch it off.
+#: app/user_country.py:181
+msgid "Others see it next to your name, unless you switch that off in your profile."
+msgstr "Anderen zien het naast je naam, tenzij je dat in je profiel uitzet."
+
+#. TRANSLATORS: privacy, the paragraph about the country: only shown if you
+#. switch it on.
+#: app/user_country.py:184
+msgid "Others only see it next to your name if you switch that on in your profile."
+msgstr "Anderen zien het alleen naast je naam als je dat in je profiel aanzet."
+
+#. TRANSLATORS: privacy, the paragraph about the country: always shown next to
+#. your name.
+#: app/user_country.py:187
+msgid "Others see it next to your name."
+msgstr "Anderen zien het naast je naam."
+
+#. TRANSLATORS: privacy, the paragraph about the country: always shown, if you
+#. give it.
+#: app/user_country.py:190
+msgid "If you fill it in, others see it next to your name."
+msgstr "Als je het invult, zien anderen het naast je naam."
+
+#. TRANSLATORS: privacy, the paragraph about the country: the totals per
+#. country with the result of a vote (only totals, never per person).
+#: app/user_country.py:193
+msgid "We also use it for the totals per country with the result of a vote."
+msgstr "We gebruiken het ook voor de totalen per land bij de uitslag van een stemming."
+
+#. TRANSLATORS: privacy, the paragraph about the country: the last sentence.
+#: app/user_country.py:195
+msgid "You can always change your country in your profile."
+msgstr "Je kunt je land altijd wijzigen in je profiel."
 
 #. TRANSLATORS: subject of the mail to confirm an email address; %(site)s is
 #. the name of the platform.
@@ -1921,8 +1977,8 @@ msgstr "Feiten"
 
 #. TRANSLATORS: figures page: proposals made in the month.
 #: app/routes/admin.py:858 app/routes/admin.py:1075
-#: app/templates/issues/proposal.html:58 app/templates/issues/proposal.html:320
-#: app/templates/issues/proposal.html:322 app/templates/issues/show.html:100
+#: app/templates/issues/proposal.html:59 app/templates/issues/proposal.html:321
+#: app/templates/issues/proposal.html:323 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
 #: app/templates/issues/show.html:164 app/templates/issues/show.html:206
 #: app/templates/moderator/beheer.html:107
@@ -2092,43 +2148,43 @@ msgstr "Geen e-mailadres ontvangen van Google."
 msgid "Your Google email address is not verified. Please verify it with Google first."
 msgstr "Je Google-e-mailadres is nog niet bevestigd. Bevestig het eerst via Google."
 
-#: app/routes/auth.py:412
+#: app/routes/auth.py:424
 msgid "Username set."
 msgstr "Gebruikersnaam ingesteld."
 
-#: app/routes/auth.py:456
+#: app/routes/auth.py:500
 msgid "This verification link has expired. Request a new one."
 msgstr "Deze verificatielink is verlopen. Vraag een nieuwe aan."
 
-#: app/routes/auth.py:462
+#: app/routes/auth.py:506
 msgid "Invalid verification link."
 msgstr "Ongeldige verificatielink."
 
 #. TRANSLATORS: message at the top of the page after clicking the confirmation
 #. link in the email.
-#: app/routes/auth.py:481
+#: app/routes/auth.py:525
 msgid "Email address confirmed. You are now logged in."
 msgstr "E-mailadres bevestigd. Je bent nu ingelogd."
 
-#: app/routes/auth.py:500
+#: app/routes/auth.py:544
 msgid "Verification email resent: check your inbox."
 msgstr "Verificatiemail opnieuw verzonden: check je inbox."
 
 #. TRANSLATORS: message at the top of the login page after the confirmation
 #. email was sent again.
-#: app/routes/auth.py:539 app/templates/login.html:31
+#: app/routes/auth.py:583 app/templates/login.html:31
 msgid "Confirmation email resent."
 msgstr "Bevestigingsmail opnieuw verzonden."
 
-#: app/routes/auth.py:552
+#: app/routes/auth.py:596
 msgid "Admin accounts cannot be deleted."
 msgstr "Adminaccounts kunnen niet worden verwijderd."
 
-#: app/routes/auth.py:568
+#: app/routes/auth.py:612
 msgid "An error occurred. Please try again."
 msgstr "Er is een fout opgetreden. Probeer het opnieuw."
 
-#: app/routes/auth.py:578
+#: app/routes/auth.py:622
 msgid "Your account has been deleted."
 msgstr "Je account is verwijderd."
 
@@ -2190,7 +2246,7 @@ msgstr "Dit bericht heeft al reacties en kan daarom niet meer worden bewerkt."
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Een verplaatst of verborgen bericht kun je niet bewerken. Je kunt wel bezwaar maken."
 
-#: app/routes/forum.py:1570 app/templates/forum/_post.html:74
+#: app/routes/forum.py:1570 app/templates/forum/_post.html:75
 #, python-format
 msgid "edited %(when)s"
 msgstr "bewerkt %(when)s"
@@ -2301,7 +2357,7 @@ msgstr "n.v.t."
 msgid "separate status"
 msgstr "aparte status"
 
-#: app/routes/main.py:261
+#: app/routes/main.py:262
 msgid "Thank you. You can now join the conversation."
 msgstr "Bedankt. Je kunt nu meedoen aan het gesprek."
 
@@ -2309,24 +2365,24 @@ msgstr "Bedankt. Je kunt nu meedoen aan het gesprek."
 msgid "Current password is incorrect."
 msgstr "Huidig wachtwoord is onjuist."
 
-#: app/routes/profile.py:282 app/templates/_header.html:67
+#: app/routes/profile.py:307 app/templates/_header.html:67
 #, python-format
 msgid "Notifications, %(num)d new"
 msgid_plural "Notifications, %(num)d new"
 msgstr[0] "Meldingen, %(num)d nieuw"
 msgstr[1] "Meldingen, %(num)d nieuw"
 
-#: app/routes/profile.py:283 app/templates/_header.html:67
+#: app/routes/profile.py:308 app/templates/_header.html:67
 #: app/templates/meldingen.html:13 app/templates/meldingen.html:18
 #: app/templates/meldingen_samenvatting.html:12
 #: app/templates/notificaties.html:17 app/templates/notificaties.html:18
-#: app/templates/profile.html:202
+#: app/templates/profile.html:214
 msgid "Notifications"
 msgstr "Meldingen"
 
 #. TRANSLATORS: for screen readers on the event page, when new issues appear in
 #. the list.
-#: app/routes/profile.py:298
+#: app/routes/profile.py:323
 #, python-format
 msgid "%(num)d new issue"
 msgid_plural "%(num)d new issues"
@@ -2335,11 +2391,11 @@ msgstr[1] "%(num)d nieuwe vraagstukken"
 
 #. TRANSLATORS: one row in the list of notifications that opens the latest
 #. summary.
-#: app/routes/profile.py:324
+#: app/routes/profile.py:349
 msgid "Your weekly summary."
 msgstr "Je wekelijkse samenvatting."
 
-#: app/routes/profile.py:324
+#: app/routes/profile.py:349
 msgid "Your daily summary."
 msgstr "Je dagelijkse samenvatting."
 
@@ -2400,7 +2456,7 @@ msgstr "Bedankt voor je feedback."
 msgid "Please fill in all fields."
 msgstr "Vul alle velden in."
 
-#: app/routes/social.py:262 app/routes/social.py:355
+#: app/routes/social.py:262 app/routes/social.py:367
 msgid "Check your inbox for a confirmation link."
 msgstr "Check je inbox voor een bevestigingslink."
 
@@ -2431,6 +2487,31 @@ msgstr "Er is iets misgegaan<br><em>aan onze kant</em>"
 #: app/templates/500.html:12
 msgid "We've been notified and will fix this as soon as possible. Head back to the homepage and try again in a few minutes."
 msgstr "We zijn op de hoogte gesteld en lossen het zo snel mogelijk op. Ga terug naar de homepage en probeer het over een paar minuten opnieuw."
+
+#. the label of the country field in the account (sign-up, profile): the
+#. country where you live, not your nationality.
+#: app/templates/_country_field.html:10
+msgid "Which country do you live in?"
+msgstr "In welk land woon je?"
+
+#. representativeness, the empty choice of the country list.
+#: app/templates/_country_field.html:14
+#: app/templates/issues/_area_fields.html:42
+#: app/templates/participants/_questions.html:47
+msgid "Choose a country"
+msgstr "Kies een land"
+
+#. the error under the country field when no country was chosen (the country is
+#. required).
+#: app/templates/_country_field.html:21
+msgid "Choose the country you live in."
+msgstr "Kies het land waar je woont."
+
+#. a checkbox under the country field: others see your country (as a code such
+#. as NL) after your name.
+#: app/templates/_country_field.html:26
+msgid "Show my country next to my name"
+msgstr "Toon mijn land naast mijn naam"
 
 #: app/templates/_event_days.html:15
 msgid "Days"
@@ -2885,9 +2966,15 @@ msgstr "Kies je gebruikersnaam."
 msgid "This is how other participants will see you in the conversation."
 msgstr "Zo zien andere deelnemers je in het gesprek."
 
-#: app/templates/kies_gebruikersnaam.html:28
+#: app/templates/kies_gebruikersnaam.html:30 app/templates/kies_land.html:16
 msgid "Save and continue"
 msgstr "Opslaan en verder"
+
+#. the heading of the one-time step in which a member confirms the country
+#. where they live.
+#: app/templates/kies_land.html:4 app/templates/kies_land.html:10
+msgid "Your country"
+msgstr "Je land"
 
 #: app/templates/landing.html:3
 msgid "Dashboard"
@@ -2915,7 +3002,7 @@ msgstr "Dit is een placeholder voor toekomstige inhoud."
 #. the summary by email.
 #: app/templates/events/form.html:2 app/templates/events/form.html:38
 #: app/templates/events/manage.html:42 app/templates/landing.html:33
-#: app/templates/meldingen.html:27 app/templates/profile.html:165
+#: app/templates/meldingen.html:27 app/templates/profile.html:177
 msgid "Settings"
 msgstr "Instellingen"
 
@@ -2964,7 +3051,7 @@ msgstr "Ongeldig e-mailadres of wachtwoord."
 msgid "Forgot password?"
 msgstr "Wachtwoord vergeten?"
 
-#: app/templates/aanmelden/aanmelden.html:133 app/templates/login.html:118
+#: app/templates/aanmelden/aanmelden.html:135 app/templates/login.html:118
 msgid "or"
 msgstr "of"
 
@@ -2982,13 +3069,13 @@ msgstr "Registreer hier"
 
 #. on the login and sign-up pages; followed by the link "Enter your event
 #. code." to the page Events.
-#: app/templates/aanmelden/aanmelden.html:154 app/templates/login.html:141
+#: app/templates/aanmelden/aanmelden.html:156 app/templates/login.html:141
 msgid "Are you at an event?"
 msgstr "Ben je bij een event?"
 
 #. link on the login and sign-up pages to the page Events, after "Are you at an
 #. event?".
-#: app/templates/aanmelden/aanmelden.html:156 app/templates/login.html:143
+#: app/templates/aanmelden/aanmelden.html:158 app/templates/login.html:143
 msgid "Enter your event code."
 msgstr "Vul je eventcode in."
 
@@ -3010,7 +3097,7 @@ msgid "No notifications yet."
 msgstr "Nog geen meldingen."
 
 #: app/templates/meldingen_samenvatting.html:7
-#: app/templates/meldingen_samenvatting.html:13 app/templates/profile.html:202
+#: app/templates/meldingen_samenvatting.html:13 app/templates/profile.html:214
 msgid "Summaries"
 msgstr "Samenvattingen"
 
@@ -3047,7 +3134,7 @@ msgstr "Moderatie"
 msgid "for moderators"
 msgstr "voor moderators"
 
-#: app/templates/notificaties.html:61 app/templates/profile.html:201
+#: app/templates/notificaties.html:61 app/templates/profile.html:213
 msgid "Summary by email"
 msgstr "Samenvatting per e-mail"
 
@@ -3079,16 +3166,16 @@ msgstr "Wekelijks"
 #: app/templates/admin/proposal_limits.html:29
 #: app/templates/admin/proposal_limits.html:44
 #: app/templates/admin/thresholds.html:32 app/templates/events/form.html:257
-#: app/templates/forum/_facts.html:62 app/templates/forum/_post.html:240
+#: app/templates/forum/_facts.html:62 app/templates/forum/_post.html:241
 #: app/templates/issues/_fact_card.html:117
 #: app/templates/issues/_ip_vote.html:84
-#: app/templates/issues/_lifecycle.html:56
+#: app/templates/issues/_lifecycle.html:57
 #: app/templates/moderator/beheer.html:84
 #: app/templates/moderator/beheer.html:98
 #: app/templates/moderator/rechten.html:44
 #: app/templates/moderator/regios.html:43 app/templates/notificaties.html:73
-#: app/templates/profile.html:102 app/templates/profile.html:152
-#: app/templates/profile.html:261
+#: app/templates/profile.html:102 app/templates/profile.html:113
+#: app/templates/profile.html:164 app/templates/profile.html:273
 msgid "Save"
 msgstr "Opslaan"
 
@@ -3164,156 +3251,163 @@ msgstr "Als je vraagt om events te mogen organiseren: de toelichting die je bij 
 msgid "If you open the page of an event with your account: that you take part in the event. We use it only to send you notifications about the event and to show it on the page Events. We keep it until you stop taking part or delete your account."
 msgstr "Als je met je account de pagina van een event opent: dat je meedoet aan het event. We gebruiken dat alleen om je meldingen over het event te sturen en om het te tonen op de pagina Events. We bewaren het tot je niet meer meedoet of je account verwijdert."
 
+#. privacy, alinea 4b without the country (29 December 2026: a brand that asks
+#. the country in the account; "Who votes?" is the heading of the card in the
+#. profile, translate it as that heading)
+#: app/templates/privacy.html:47
+msgid "If you fill it in yourself: your year of birth, your gender and your level of education. This is voluntary. We ask once, after your first vote. You can change or clear it at any time in your profile, under \"Who votes?\". Nobody else sees your answers, not even a moderator."
+msgstr "Als je dat zelf invult: je geboortejaar, je geslacht en je opleidingsniveau. Dat is vrijwillig. We vragen het één keer, na je eerste stem. Je kunt het altijd wijzigen of wissen in je profiel, bij \"Wie stemt er mee?\". Niemand anders ziet je antwoorden, ook geen moderator."
+
 #. privacy, alinea 4b (representativeness: the voluntary questions after the
 #. first vote; "Who votes?" is the heading of the card in the profile,
 #. translate it as that heading)
-#: app/templates/brands/gu/privacy.html:41 app/templates/privacy.html:44
+#: app/templates/brands/gu/privacy.html:41 app/templates/privacy.html:49
 msgid "If you fill it in yourself: your year of birth, your gender, your level of education and the country you live in. This is voluntary. We ask once, after your first vote. You can change or clear it at any time in your profile, under \"Who votes?\". Nobody else sees your answers, not even a moderator."
 msgstr "Als je dat zelf invult: je geboortejaar, je geslacht, je opleidingsniveau en het land waar je woont. Dat is vrijwillig. We vragen het één keer, na je eerste stem. Je kunt het altijd wijzigen of wissen in je profiel, bij \"Wie stemt er mee?\". Niemand anders ziet je antwoorden, ook geen moderator."
 
 #. privacy, kop 5
-#: app/templates/brands/gu/privacy.html:46 app/templates/privacy.html:50
+#: app/templates/brands/gu/privacy.html:46 app/templates/privacy.html:55
 msgid "What we use it for"
 msgstr "Waarvoor we ze gebruiken"
 
 #. privacy, alinea 6
-#: app/templates/brands/gu/privacy.html:47 app/templates/privacy.html:51
+#: app/templates/brands/gu/privacy.html:47 app/templates/privacy.html:56
 msgid "To make your account work and sign you in, to run the forum, to prevent abuse and overload, to translate your contributions and give them a quality assessment, and to send you emails that relate to your account."
 msgstr "Om je account te laten werken en je aan te melden, om het forum te laten functioneren, om misbruik en overbelasting tegen te gaan, om je bijdragen te vertalen en van een kwaliteitsoordeel te voorzien, en om je e-mails te sturen die bij je account horen."
 
 #. privacy, kop 6b (representativeness: why we ask voters about their age,
 #. gender, education and country)
-#: app/templates/brands/gu/privacy.html:52 app/templates/privacy.html:56
+#: app/templates/brands/gu/privacy.html:52 app/templates/privacy.html:61
 msgid "Why we ask who votes"
 msgstr "Waarom we vragen wie er meestemt"
 
 #. privacy, alinea 6c
-#: app/templates/brands/gu/privacy.html:53 app/templates/privacy.html:57
+#: app/templates/brands/gu/privacy.html:53 app/templates/privacy.html:62
 msgid "We want to show how diverse the group is that votes on an issue, so that everyone can see whether a group is missing. Your vote counts either way, whether you answer the questions or not."
 msgstr "We willen laten zien hoe divers de groep is die over een vraagstuk stemt, zodat iedereen kan zien of er een groep ontbreekt. Je stem telt hoe dan ook, of je de vragen nu invult of niet."
 
 #. privacy, alinea 6d
-#: app/templates/brands/gu/privacy.html:54 app/templates/privacy.html:58
+#: app/templates/brands/gu/privacy.html:54 app/templates/privacy.html:63
 msgid "At the end of the voting phase we add up the answers of all voters. We only show totals: in groups of at least 10 people, and only if at least 30 people voted. We combine smaller groups. We never show who voted what, and we do not split the votes by group. We never show your year of birth or your age."
 msgstr "Aan het eind van de stemfase tellen we de antwoorden van alle stemmers op. We tonen alleen totalen: in groepen van minstens 10 mensen, en alleen als minstens 30 mensen stemden. Kleinere groepen voegen we samen. We laten nooit zien wie wat stemde, en we splitsen de stemmen niet uit per groep. Je geboortejaar en je leeftijd tonen we nergens."
 
 #. privacy, alinea 6e (the legal basis: consent)
-#: app/templates/brands/gu/privacy.html:55 app/templates/privacy.html:59
+#: app/templates/brands/gu/privacy.html:55 app/templates/privacy.html:64
 msgid "We use these answers only for this, based on your consent. You give it by answering the questions and withdraw it by clearing your answers. We keep them as long as your account exists. If you delete your account, they are deleted too. Totals already shown with a result stay; you cannot be found in them."
 msgstr "We gebruiken deze antwoorden alleen hiervoor, op basis van je toestemming. Je geeft die door de vragen in te vullen en trekt haar in door je antwoorden te wissen. We bewaren ze zolang je account bestaat. Verwijder je je account, dan verdwijnen ze ook. Totalen die al bij een uitslag staan, blijven staan; daarin ben je niet terug te vinden."
 
 #. privacy, kop 7
-#: app/templates/brands/gu/privacy.html:60 app/templates/privacy.html:64
+#: app/templates/brands/gu/privacy.html:60 app/templates/privacy.html:69
 msgid "Who we share data with"
 msgstr "Met wie we gegevens delen"
 
 #. privacy, alinea 8 (20 December 2026: Neon and Render in Frankfurt, Google
 #. among the providers)
-#: app/templates/brands/gu/privacy.html:61 app/templates/privacy.html:65
+#: app/templates/brands/gu/privacy.html:61 app/templates/privacy.html:70
 msgid "We do not sell your data. We do use service providers that process data on our behalf: Neon (database) and Render (hosting), both in Frankfurt, inside the European Union; Cloudflare (traffic and security), Resend (email), Google (signing in with Google) and Anthropic (automatic translation and the quality assessment). For the latter, the text of your contribution is sent to Anthropic to translate and assess. Some of these services may process data outside the European Union; in that case we ensure appropriate safeguards, such as the European Commission's standard contractual clauses. Your public contributions are visible to everyone; your real name and LinkedIn too if you take part under your own name."
 msgstr "We verkopen je gegevens niet. We gebruiken wel dienstverleners die namens ons gegevens verwerken: Neon (database) en Render (hosting), allebei in Frankfurt, binnen de Europese Unie; Cloudflare (verkeer en beveiliging), Resend (e-mail), Google (inloggen met Google) en Anthropic (automatische vertaling en het kwaliteitsoordeel). Voor dat laatste wordt de tekst van je bijdrage naar Anthropic gestuurd om te vertalen en te beoordelen. Sommige van deze diensten kunnen gegevens buiten de Europese Unie verwerken; in dat geval zorgen we voor passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie. Je openbare bijdragen zijn zichtbaar voor iedereen; je echte naam en LinkedIn ook als je onder je eigen naam meedoet."
 
 #. privacy, alinea 8b (step 1q2): reports in an event that is not public;
 #. "organiser" is the person who made the event.
-#: app/templates/brands/gu/privacy.html:63 app/templates/privacy.html:67
+#: app/templates/brands/gu/privacy.html:63 app/templates/privacy.html:72
 msgid "If you report something in an event that is not public, its organiser sees your report with your name, just like the moderators do."
 msgstr "Als je in een event dat niet openbaar is iets meldt, ziet de organisator van dat event je melding met je naam, net als de moderators."
 
 #. privacy, alinea 8c (step 1r): what happens with an event after it ends;
 #. "organiser" is the person who made the event, "the %(site)s forum" is the
 #. public forum of the site, %(site)s its name.
-#: app/templates/privacy.html:68
+#: app/templates/privacy.html:73
 #, python-format
 msgid "What you write in an event becomes public in the %(site)s forum after the event only if its organiser chooses so; the invitation says beforehand what the organiser chose."
 msgstr "Wat je in een event schrijft, wordt na afloop alleen openbaar in het forum van %(site)s als de organisator daarvoor kiest; de uitnodiging zegt vooraf wat de organisator koos."
 
 #. privacy, kop 9
-#: app/templates/brands/gu/privacy.html:69 app/templates/privacy.html:73
+#: app/templates/brands/gu/privacy.html:69 app/templates/privacy.html:78
 msgid "How long we keep it"
 msgstr "Hoe lang we bewaren"
 
 #. privacy, alinea 10
-#: app/templates/brands/gu/privacy.html:70 app/templates/privacy.html:74
+#: app/templates/brands/gu/privacy.html:70 app/templates/privacy.html:79
 msgid "We keep your account data as long as your account exists. If you ask for deletion, we delete your personal data; your public contributions we anonymise, so the conversation stays readable. We keep technical log data for six months."
 msgstr "We bewaren je accountgegevens zolang je account bestaat. Vraag je om verwijdering, dan verwijderen we je persoonsgegevens; je openbare bijdragen maken we anoniem, zodat het gesprek leesbaar blijft. Technische loggegevens bewaren we zes maanden."
 
 #. privacy, kop 11
-#: app/templates/brands/gu/privacy.html:74 app/templates/privacy.html:78
+#: app/templates/brands/gu/privacy.html:74 app/templates/privacy.html:83
 msgid "Minimum age"
 msgstr "Minimumleeftijd"
 
 #. privacy, alinea 12
-#: app/templates/brands/gu/privacy.html:75 app/templates/privacy.html:79
+#: app/templates/brands/gu/privacy.html:75 app/templates/privacy.html:84
 msgid "You must be at least 16 years old to create an account."
 msgstr "Je moet minstens 16 jaar zijn om een account aan te maken."
 
 #. privacy, kop 13
-#: app/templates/brands/gu/privacy.html:79 app/templates/privacy.html:83
+#: app/templates/brands/gu/privacy.html:79 app/templates/privacy.html:88
 msgid "Cookies"
 msgstr "Cookies"
 
 #. privacy, alinea 14
-#: app/templates/brands/gu/privacy.html:80 app/templates/privacy.html:84
+#: app/templates/brands/gu/privacy.html:80 app/templates/privacy.html:89
 msgid "We use only functional cookies, for example to keep you signed in and to remember your language choice. We do not use cookies to track you or for advertising."
 msgstr "We gebruiken alleen functionele cookies, bijvoorbeeld om je ingelogd te houden en je taalkeuze te onthouden. We gebruiken geen cookies om je te volgen of voor advertenties."
 
 #. privacy, alinea 14b (21 December 2026, monthly figures): page views are
 #. counted on the server, a number per month, nothing about the reader
-#: app/templates/brands/gu/privacy.html:81 app/templates/privacy.html:85
+#: app/templates/brands/gu/privacy.html:81 app/templates/privacy.html:90
 msgid "We count how often our pages are viewed: only a number per month, counted on our server. We do not use a cookie for this and do not store your IP address, your browser or who you are. Search engines and other bots are not counted."
 msgstr "We tellen hoe vaak onze pagina's bekeken worden: alleen een getal per maand, geteld op onze server. We gebruiken daarvoor geen cookie en bewaren niet je IP-adres, je browser of wie je bent. Zoekmachines en andere bots tellen niet mee."
 
 #. privacy, cookie list; "session" is the cookie's name and stays untranslated
-#: app/templates/brands/gu/privacy.html:83 app/templates/privacy.html:87
+#: app/templates/brands/gu/privacy.html:83 app/templates/privacy.html:92
 msgid "keeps you signed in and remembers your choices during your visit. Functional, no consent needed."
 msgstr "houdt je ingelogd en onthoudt je keuzes tijdens je bezoek. Functioneel, geen toestemming nodig."
 
 #. privacy, cookie list; "lang" is the cookie's name and stays untranslated
-#: app/templates/brands/gu/privacy.html:84 app/templates/privacy.html:88
+#: app/templates/brands/gu/privacy.html:84 app/templates/privacy.html:93
 msgid "remembers your language choice for one year, also when you are not signed in. Functional, no consent needed."
 msgstr "onthoudt je taalkeuze een jaar lang, ook als je niet ingelogd bent. Functioneel, geen toestemming nodig."
 
 #. privacy, cookie list (events step 1j); "guf_events" is the cookie's name and
 #. stays untranslated; "Your events" is the block on the page Events
-#: app/templates/brands/gu/privacy.html:86 app/templates/privacy.html:90
+#: app/templates/brands/gu/privacy.html:86 app/templates/privacy.html:95
 msgid "remembers for 90 days which events you opened via their link or event code in this browser, so they stay under Your events and you can open their issues. Nothing of this is stored on our server. Functional, no consent needed."
 msgstr "onthoudt 90 dagen welke events je in deze browser via hun link of eventcode hebt geopend, zodat ze onder Jouw events blijven staan en je hun vraagstukken kunt openen. Hiervan wordt niets op onze server opgeslagen. Functioneel, geen toestemming nodig."
 
 #. privacy, cookie list (sessions, 17 December 2026): not a cookie but text
 #. kept in the reader's own browser (localStorage) while typing; "sign out" as
 #. on the menu item Log out
-#: app/templates/brands/gu/privacy.html:88 app/templates/privacy.html:92
+#: app/templates/brands/gu/privacy.html:88 app/templates/privacy.html:97
 msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
 msgstr "Concepten: wat je typt in een bijdrage, reactie, vraagstuk, voorstel of feit, wordt tijdelijk in je eigen browser bewaard, niet op onze server, zodat het niet verloren gaat als de pagina opnieuw laadt of je opnieuw inlogt. Het verdwijnt als je het plaatst, annuleert of uitlogt."
 
 #. privacy, kop 15
-#: app/templates/brands/gu/privacy.html:93 app/templates/privacy.html:97
+#: app/templates/brands/gu/privacy.html:93 app/templates/privacy.html:102
 msgid "Security"
 msgstr "Beveiliging"
 
 #. privacy, alinea 16
-#: app/templates/brands/gu/privacy.html:94 app/templates/privacy.html:98
+#: app/templates/brands/gu/privacy.html:94 app/templates/privacy.html:103
 msgid "We store passwords encrypted, use a secure connection (https) and limit the number of attempts to prevent abuse."
 msgstr "We slaan wachtwoorden versleuteld op, gebruiken een beveiligde verbinding (https) en beperken het aantal pogingen om misbruik tegen te gaan."
 
 #. privacy, kop 17
-#: app/templates/brands/gu/privacy.html:98 app/templates/privacy.html:103
+#: app/templates/brands/gu/privacy.html:98 app/templates/privacy.html:108
 msgid "Your rights"
 msgstr "Jouw rechten"
 
 #. privacy, alinea 18
-#: app/templates/brands/gu/privacy.html:99 app/templates/privacy.html:104
+#: app/templates/brands/gu/privacy.html:99 app/templates/privacy.html:109
 #, python-format
 msgid "You may access, correct or delete your data, object to its use, and withdraw your consent. Email %(mail)s for this. If you disagree with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
 msgstr "Je mag je gegevens inzien, corrigeren of laten verwijderen, bezwaar maken tegen het gebruik, en je toestemming intrekken. Mail daarvoor %(mail)s. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
 
 #. privacy, kop 19
-#: app/templates/brands/gu/privacy.html:103 app/templates/privacy.html:108
+#: app/templates/brands/gu/privacy.html:103 app/templates/privacy.html:113
 msgid "Changes"
 msgstr "Wijzigingen"
 
 #. privacy, alinea 20
-#: app/templates/brands/gu/privacy.html:104 app/templates/privacy.html:109
+#: app/templates/brands/gu/privacy.html:104 app/templates/privacy.html:114
 msgid "We may update this statement. The date at the top shows when we last did so."
 msgstr "We kunnen deze verklaring aanpassen. De datum bovenaan laat zien wanneer we dat voor het laatst deden."
 
@@ -3386,7 +3480,7 @@ msgstr "Onder mijn gebruikersnaam (@%(username)s)"
 msgid "Under my real name"
 msgstr "Onder mijn echte naam"
 
-#: app/templates/aanmelden/aanmelden.html:81 app/templates/profile.html:70
+#: app/templates/aanmelden/aanmelden.html:83 app/templates/profile.html:70
 msgid "First name"
 msgstr "Voornaam"
 
@@ -3395,7 +3489,7 @@ msgstr "Voornaam"
 msgid "Enter your first name."
 msgstr "Vul je voornaam in."
 
-#: app/templates/aanmelden/aanmelden.html:87 app/templates/profile.html:77
+#: app/templates/aanmelden/aanmelden.html:89 app/templates/profile.html:77
 msgid "Last name"
 msgstr "Achternaam"
 
@@ -3416,11 +3510,11 @@ msgstr "LinkedIn-profiel (URL)"
 msgid "optional"
 msgstr "optioneel"
 
-#: app/templates/aanmelden/aanmelden.html:105 app/templates/profile.html:89
+#: app/templates/aanmelden/aanmelden.html:107 app/templates/profile.html:89
 msgid "https://www.linkedin.com/in/your-name"
 msgstr "https://www.linkedin.com/in/jouw-naam"
 
-#: app/templates/aanmelden/aanmelden.html:113 app/templates/profile.html:90
+#: app/templates/aanmelden/aanmelden.html:115 app/templates/profile.html:90
 msgid "Enter a valid LinkedIn URL (https://www.linkedin.com/in/…)."
 msgstr "Vul een geldig LinkedIn-profiel in (https://www.linkedin.com/in/…)."
 
@@ -3436,96 +3530,96 @@ msgstr "Bevestig eerst dat je echte naam zichtbaar mag worden."
 #. profile, the eyebrow of the section with what you may fill in but do not
 #. have to.
 #: app/templates/issues/final_new.html:48 app/templates/issues/new.html:222
-#: app/templates/issues/proposal_new.html:33 app/templates/profile.html:140
+#: app/templates/issues/proposal_new.html:33 app/templates/profile.html:152
 msgid "Optional"
 msgstr "Optioneel"
 
 #. profile, About me: the title of the voluntary questions (who takes part in
 #. the votes).
 #: app/templates/issues/_ip_vote.html:78 app/templates/issues/_ip_vote.html:87
-#: app/templates/issues/_ip_vote.html:92 app/templates/profile.html:144
+#: app/templates/issues/_ip_vote.html:92 app/templates/profile.html:156
 msgid "Who votes?"
 msgstr "Wie stemt er mee?"
 
 #. profile, About me: why we ask. "results": the outcome of the votes of an
 #. issue.
-#: app/templates/issues/_ip_vote.html:79 app/templates/profile.html:146
+#: app/templates/issues/_ip_vote.html:79 app/templates/profile.html:158
 msgid "When results are shown, we show how the group of voters is made up, only in groups of at least 10 people. Never who voted what."
 msgstr "Bij de uitslag laten we zien hoe de groep stemmers is samengesteld, alleen in groepen van minstens 10 mensen. Nooit wie wat stemde."
 
 #. a link to the privacy statement.
 #: app/templates/issues/_ip_vote.html:80
 #: app/templates/issues/_participation.html:18
-#: app/templates/issues/_participation.html:69 app/templates/profile.html:147
+#: app/templates/issues/_participation.html:69 app/templates/profile.html:159
 msgid "Why we ask this"
 msgstr "Waarom we dit vragen"
 
 #. profile, About me: a button that removes the answers.
-#: app/templates/profile.html:153
+#: app/templates/profile.html:165
 msgid "Clear answers"
 msgstr "Antwoorden wissen"
 
 #. profile, Settings: the heading above the language buttons.
 #: app/templates/admin/language_monitor.html:31
-#: app/templates/admin/language_monitor.html:70 app/templates/profile.html:168
+#: app/templates/admin/language_monitor.html:70 app/templates/profile.html:180
 msgid "Language"
 msgstr "Taal"
 
 #. profile, Settings: the heading above the switch for automatic translation.
-#: app/templates/profile.html:179
+#: app/templates/profile.html:191
 msgid "Automatic translation"
 msgstr "Automatisch vertalen"
 
-#: app/templates/profile.html:191
+#: app/templates/profile.html:203
 msgid "Automatically translate posts to English"
 msgstr "Vertaal berichten automatisch naar het Nederlands"
 
-#: app/templates/profile.html:195
+#: app/templates/profile.html:207
 msgid "Posts in another language are automatically translated when you open a conversation."
 msgstr "Berichten in een andere taal worden bij het openen van een gesprek automatisch vertaald."
 
-#: app/templates/profile.html:202
+#: app/templates/profile.html:214
 msgid "choose what you hear about, and where"
 msgstr "kies waarover je bericht krijgt, en waar"
 
-#: app/templates/profile.html:208
+#: app/templates/profile.html:220
 msgid "Change password"
 msgstr "Wachtwoord wijzigen"
 
-#: app/templates/profile.html:215
+#: app/templates/profile.html:227
 msgid "Current password"
 msgstr "Huidig wachtwoord"
 
-#: app/templates/profile.html:224
+#: app/templates/profile.html:236
 msgid "Enter your current password."
 msgstr "Vul je huidige wachtwoord in."
 
-#: app/templates/profile.html:230 app/templates/wachtwoord_reset.html:28
+#: app/templates/profile.html:242 app/templates/wachtwoord_reset.html:28
 #: app/templates/wachtwoord_reset.html:36
 msgid "New password"
 msgstr "Nieuw wachtwoord"
 
 #. profile, the label of the field where you type the new password again.
-#: app/templates/profile.html:249
+#: app/templates/profile.html:261
 msgid "Repeat new password"
 msgstr "Herhaal nieuw wachtwoord"
 
-#: app/templates/aanmelden/aanmelden.html:278 app/templates/profile.html:331
+#: app/templates/aanmelden/aanmelden.html:280 app/templates/profile.html:343
 #: app/templates/wachtwoord_reset.html:99
 msgid "Weak"
 msgstr "Zwak"
 
-#: app/templates/aanmelden/aanmelden.html:278 app/templates/profile.html:331
+#: app/templates/aanmelden/aanmelden.html:280 app/templates/profile.html:343
 #: app/templates/wachtwoord_reset.html:99
 msgid "Fair"
 msgstr "Matig"
 
-#: app/templates/aanmelden/aanmelden.html:278 app/templates/profile.html:331
+#: app/templates/aanmelden/aanmelden.html:280 app/templates/profile.html:343
 #: app/templates/wachtwoord_reset.html:99
 msgid "Strong"
 msgstr "Sterk"
 
-#: app/templates/profile.html:362
+#: app/templates/profile.html:374
 msgid "Danger zone"
 msgstr "Gevarenzone"
 
@@ -3533,17 +3627,17 @@ msgstr "Gevarenzone"
 #: app/templates/moderator/gebruiker.html:220
 #: app/templates/moderator/gebruiker.html:227
 #: app/templates/moderator/gebruiker_verwijderen.html:2
-#: app/templates/profile.html:365
+#: app/templates/profile.html:377
 msgid "Delete account"
 msgstr "Account verwijderen"
 
 #. profile, Danger zone and the confirmation window: what deleting your account
 #. does. Contributions stay under a placeholder name, without yours.
-#: app/templates/profile.html:369 app/templates/profile.html:400
+#: app/templates/profile.html:381 app/templates/profile.html:412
 msgid "This deletes your account and your personal data. Your contributions stay, without your name, so the conversations remain readable. This cannot be undone."
 msgstr "Dit verwijdert je account en je persoonsgegevens. Je bijdragen blijven staan, zonder je naam, zodat de gesprekken leesbaar blijven. Dit kan niet ongedaan worden gemaakt."
 
-#: app/templates/profile.html:374
+#: app/templates/profile.html:386
 msgid "Delete my account"
 msgstr "Verwijder mijn account"
 
@@ -3552,25 +3646,25 @@ msgstr "Verwijder mijn account"
 #: app/templates/events/form.html:254 app/templates/events/index.html:77
 #: app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:52 app/templates/events/stop.html:19
-#: app/templates/forum/_post.html:234 app/templates/forum/_post.html:265
+#: app/templates/forum/_post.html:235 app/templates/forum/_post.html:266
 #: app/templates/forum/edit_thread.html:50
 #: app/templates/forum/new_thread.html:126
 #: app/templates/issues/_chart_ask.html:24
 #: app/templates/issues/_facts_big.html:41
 #: app/templates/issues/final_new.html:61 app/templates/issues/new.html:236
-#: app/templates/issues/proposal.html:214
+#: app/templates/issues/proposal.html:215
 #: app/templates/issues/proposal_new.html:48
 #: app/templates/issues/verwijderen.html:76
 #: app/templates/moderator/gebruiker_verwijderen.html:68
-#: app/templates/profile.html:387 app/templates/profile.html:408
+#: app/templates/profile.html:399 app/templates/profile.html:420
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: app/templates/profile.html:396
+#: app/templates/profile.html:408
 msgid "Are you sure?"
 msgstr "Weet je het zeker?"
 
-#: app/templates/profile.html:412
+#: app/templates/profile.html:424
 msgid "Yes, delete my account"
 msgstr "Ja, verwijder mijn account"
 
@@ -3639,7 +3733,7 @@ msgstr "Bevestig nieuw wachtwoord"
 
 #: app/templates/aanmelden/aanmelden.html:61
 #: app/templates/aanmelden/aanmelden.html:65
-#: app/templates/aanmelden/aanmelden.html:181
+#: app/templates/aanmelden/aanmelden.html:183
 #: app/templates/wachtwoord_reset.html:58
 msgid "Repeat your password"
 msgstr "Herhaal je wachtwoord"
@@ -3697,47 +3791,47 @@ msgid "Confirm password"
 msgstr "Wachtwoord bevestigen"
 
 #. sign-up, the heading above first name, last name and LinkedIn.
-#: app/templates/aanmelden/aanmelden.html:72
+#: app/templates/aanmelden/aanmelden.html:74
 msgid "Take part under your own name (optional)"
 msgstr "Onder je eigen naam meedoen (optioneel)"
 
 #. sign-up, under the heading "Take part under your own name (optional)"; with
 #. a name the account starts under the real name, as the choice "Under my real
 #. name" in the profile.
-#: app/templates/aanmelden/aanmelden.html:76
+#: app/templates/aanmelden/aanmelden.html:78
 msgid "If you fill in your name, others will see it with your contributions instead of your username. You can always switch back in your profile."
 msgstr "Vul je je naam in, dan zien anderen die bij je bijdragen in plaats van je gebruikersnaam. Terugzetten kan altijd in je profiel."
 
-#: app/templates/aanmelden/aanmelden.html:94
+#: app/templates/aanmelden/aanmelden.html:96
 msgid "Fill in both first and last name, or leave both empty."
 msgstr "Vul zowel voor- als achternaam in, of laat beide leeg."
 
-#: app/templates/aanmelden/aanmelden.html:99
+#: app/templates/aanmelden/aanmelden.html:101
 msgid "LinkedIn profile URL"
 msgstr "LinkedIn-profiel (URL)"
 
-#: app/templates/aanmelden/aanmelden.html:109
+#: app/templates/aanmelden/aanmelden.html:111
 msgid "Find my profile"
 msgstr "Zoek mijn profiel"
 
-#: app/templates/aanmelden/aanmelden.html:116
+#: app/templates/aanmelden/aanmelden.html:118
 msgid "Find your profile, click on it and copy the URL from the address bar."
 msgstr "Zoek je profiel, klik erop en kopieer de URL uit de adresbalk."
 
 #. button in the block "Take part": sign up.
-#: app/templates/aanmelden/aanmelden.html:127 app/templates/events/page.html:76
+#: app/templates/aanmelden/aanmelden.html:129 app/templates/events/page.html:76
 msgid "Create account"
 msgstr "Account aanmaken"
 
-#: app/templates/aanmelden/aanmelden.html:144
+#: app/templates/aanmelden/aanmelden.html:146
 msgid "Register with Google"
 msgstr "Registreren met Google"
 
-#: app/templates/aanmelden/aanmelden.html:148
+#: app/templates/aanmelden/aanmelden.html:150
 msgid "Already have an account?"
 msgstr "Heb je al een account?"
 
-#: app/templates/aanmelden/aanmelden.html:149
+#: app/templates/aanmelden/aanmelden.html:151
 msgid "Log in here."
 msgstr "Log hier in."
 
@@ -4166,9 +4260,9 @@ msgstr "Nog geen vaste kosten."
 
 #: app/templates/admin/metrics.html:136 app/templates/events/delete.html:2
 #: app/templates/events/manage.html:192 app/templates/forum/_facts.html:68
-#: app/templates/forum/_post.html:165 app/templates/issues/_fact_card.html:72
+#: app/templates/forum/_post.html:166 app/templates/issues/_fact_card.html:72
 #: app/templates/issues/_fact_card.html:126
-#: app/templates/issues/_lifecycle.html:62 app/templates/issues/chart.html:123
+#: app/templates/issues/_lifecycle.html:63 app/templates/issues/chart.html:123
 #: app/templates/issues/verwijderen.html:2
 #: app/templates/moderator/beheer.html:154
 #: app/templates/moderator/events.html:48
@@ -5645,12 +5739,12 @@ msgstr "Eventcode"
 msgid "Go to the event"
 msgstr "Naar het event"
 
-#: app/templates/events/_issue_list.html:21
-#: app/templates/events/manage.html:305 app/templates/issues/_byline.html:18
+#: app/templates/events/_issue_list.html:22
+#: app/templates/events/manage.html:305 app/templates/issues/_byline.html:19
 msgid "submitted by"
 msgstr "ingebracht door"
 
-#: app/templates/events/_issue_list.html:22
+#: app/templates/events/_issue_list.html:23
 #: app/templates/events/manage.html:305 app/templates/issues/index.html:162
 #: app/templates/moderator/beheer.html:48
 #, python-format
@@ -5659,14 +5753,14 @@ msgid_plural "%(num)d proposals"
 msgstr[0] "%(num)d voorstel"
 msgstr[1] "%(num)d voorstellen"
 
-#: app/templates/events/_issue_list.html:23 app/templates/issues/index.html:163
+#: app/templates/events/_issue_list.html:24 app/templates/issues/index.html:163
 #, python-format
 msgid "%(num)d participant"
 msgid_plural "%(num)d participants"
 msgstr[0] "%(num)d deelnemer"
 msgstr[1] "%(num)d deelnemers"
 
-#: app/templates/events/_issue_list.html:31
+#: app/templates/events/_issue_list.html:32
 #: app/templates/events/manage.html:315
 msgid "No issues yet."
 msgstr "Nog geen vraagstukken."
@@ -5807,7 +5901,7 @@ msgstr "Geef het event een naam van hoogstens 200 tekens."
 
 #: app/templates/events/form.html:63 app/templates/events/manage.html:262
 #: app/templates/issues/_ip_fields.html:17 app/templates/issues/new.html:163
-#: app/templates/issues/proposal.html:269
+#: app/templates/issues/proposal.html:270
 #: app/templates/moderator/dashboard.html:180
 msgid "Explanation"
 msgstr "Toelichting"
@@ -6304,7 +6398,7 @@ msgstr "Niet relevant"
 msgid "Misleading"
 msgstr "Misleidend"
 
-#: app/templates/events/manage.html:262 app/templates/issues/proposal.html:195
+#: app/templates/events/manage.html:262 app/templates/issues/proposal.html:196
 #: app/templates/moderator/dashboard.html:180
 #: app/templates/moderator/gebruiker.html:93
 msgid "by"
@@ -6660,7 +6754,7 @@ msgstr "Eerst bijdragen met een keurmerk, daarna de rest. In beide groepen: mees
 #. visible label above the field for a new contribution in the discussion (two
 #. words).
 #. visible label above the field when you edit your own contribution (two
-#: app/templates/forum/_discussion.html:23 app/templates/forum/_post.html:228
+#: app/templates/forum/_discussion.html:23 app/templates/forum/_post.html:229
 msgid "Your contribution"
 msgstr "Je bijdrage"
 
@@ -6668,8 +6762,8 @@ msgstr "Je bijdrage"
 msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
 msgstr "Schrijf je reactie. Wees concreet (een gedachte, een vraag, een tegenwerping)."
 
-#: app/templates/forum/_discussion.html:35 app/templates/forum/_post.html:268
-#: app/templates/issues/proposal.html:293
+#: app/templates/forum/_discussion.html:35 app/templates/forum/_post.html:269
+#: app/templates/issues/proposal.html:294
 msgid "Post"
 msgstr "Posten"
 
@@ -6706,7 +6800,7 @@ msgstr "Tegen"
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23
 #: app/templates/issues/_facts_big.html:48 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:111
+#: app/templates/issues/proposal.html:71 app/templates/issues/show.html:111
 msgid "Neutral"
 msgstr "Neutraal"
 
@@ -6813,9 +6907,9 @@ msgstr "Feit verplaatst wegens de gedragsregels"
 msgid "View on the background page"
 msgstr "Bekijk op de achtergrondpagina"
 
-#: app/templates/forum/_facts.html:58 app/templates/forum/_post.html:150
+#: app/templates/forum/_facts.html:58 app/templates/forum/_post.html:151
 #: app/templates/issues/_fact_card.html:110
-#: app/templates/issues/_lifecycle.html:52
+#: app/templates/issues/_lifecycle.html:53
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -6839,66 +6933,66 @@ msgstr "Log in om een feit toe te voegen."
 #. accessible name of the LinkedIn icon after the author; %(name)s is the
 #. author. fr: %(name)s brings its own "de" or "d'" (fr_of), so leave "de" out
 #. before it.
-#: app/templates/forum/_post.html:63
+#: app/templates/forum/_post.html:64
 #, python-format
 msgid "LinkedIn profile of %(name)s"
 msgstr "LinkedIn-profiel van %(name)s"
 
-#: app/templates/forum/_post.html:126 app/templates/forum/_post.html:132
+#: app/templates/forum/_post.html:127 app/templates/forum/_post.html:133
 msgid "Agree"
 msgstr "Eens"
 
-#: app/templates/forum/_post.html:126 app/templates/forum/_post.html:132
+#: app/templates/forum/_post.html:127 app/templates/forum/_post.html:133
 msgid "Disagree"
 msgstr "Oneens"
 
-#: app/templates/forum/_post.html:131
+#: app/templates/forum/_post.html:132
 msgid "Agree or disagree"
 msgstr "Eens of oneens"
 
-#: app/templates/forum/_post.html:165
+#: app/templates/forum/_post.html:166
 msgid "Delete conversation"
 msgstr "Gesprek verwijderen"
 
-#: app/templates/forum/_post.html:180
+#: app/templates/forum/_post.html:181
 msgid "Reply"
 msgstr "Reageer"
 
-#: app/templates/forum/_post.html:196
+#: app/templates/forum/_post.html:197
 msgid "Don't always translate"
 msgstr "Vertaal niet altijd"
 
-#: app/templates/forum/_post.html:198
+#: app/templates/forum/_post.html:199
 msgid "Always translate to English"
 msgstr "Vertaal altijd naar Nederlands"
 
-#: app/templates/forum/_post.html:208 app/templates/issues/_fact_badges.html:43
+#: app/templates/forum/_post.html:209 app/templates/issues/_fact_badges.html:43
 #: app/templates/issues/_report_flag.html:9
 msgid "Reported"
 msgstr "Gemeld"
 
-#: app/templates/forum/_post.html:211 app/templates/issues/_fact_badges.html:48
+#: app/templates/forum/_post.html:212 app/templates/issues/_fact_badges.html:48
 #: app/templates/issues/_report_flag.html:14
 msgid "Report"
 msgstr "Melden"
 
-#: app/templates/forum/_post.html:215 app/templates/issues/_fact_badges.html:54
+#: app/templates/forum/_post.html:216 app/templates/issues/_fact_badges.html:54
 #: app/templates/issues/_report_flag.html:20
 msgid "Why are you reporting this?"
 msgstr "Waarom meld je dit?"
 
-#: app/templates/forum/_post.html:216 app/templates/issues/_fact_badges.html:55
+#: app/templates/forum/_post.html:217 app/templates/issues/_fact_badges.html:55
 #: app/templates/issues/_report_flag.html:21
 msgid "Briefly describe what is wrong."
 msgstr "Beschrijf kort wat er mis is."
 
-#: app/templates/forum/_post.html:217 app/templates/issues/_fact_badges.html:56
+#: app/templates/forum/_post.html:218 app/templates/issues/_fact_badges.html:56
 #: app/templates/issues/_report_flag.html:22
 msgid "Send report"
 msgstr "Melding versturen"
 
 #. visible label above the field for a reply to a contribution (two words).
-#: app/templates/forum/_post.html:254
+#: app/templates/forum/_post.html:255
 msgid "Your reply"
 msgstr "Je reactie"
 
@@ -7484,10 +7578,10 @@ msgstr "Taal van de bijdrage"
 msgid "The AI judges the English (translated) text and leaves style, spelling and fluency out of consideration."
 msgstr "De AI oordeelt op de Engelse (vertaalde) tekst en laat stijl, spelling en vlotheid buiten beschouwing."
 
-#: app/templates/forum/thread.html:61 app/templates/issues/proposal.html:45
-#: app/templates/issues/proposal.html:55 app/templates/issues/proposal.html:57
-#: app/templates/issues/proposal.html:172
+#: app/templates/forum/thread.html:61 app/templates/issues/proposal.html:46
+#: app/templates/issues/proposal.html:56 app/templates/issues/proposal.html:58
 #: app/templates/issues/proposal.html:173
+#: app/templates/issues/proposal.html:174
 #: app/templates/moderator/melding_beoordelen.html:24
 msgid "Proposal"
 msgstr "Voorstel"
@@ -7597,12 +7691,6 @@ msgstr "Kies een regio"
 #: app/templates/issues/_area_fields.html:37
 msgid "Choose a region."
 msgstr "Kies een regio."
-
-#. representativeness, the empty choice of the country list.
-#: app/templates/issues/_area_fields.html:42
-#: app/templates/participants/_questions.html:46
-msgid "Choose a country"
-msgstr "Kies een land"
 
 #. error in the issue form: the area is a country or local, but no country
 #. chosen.
@@ -7892,13 +7980,13 @@ msgstr "minder"
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23
 #: app/templates/issues/_facts_big.html:47 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:111
+#: app/templates/issues/proposal.html:71 app/templates/issues/show.html:111
 msgid "Argues for"
 msgstr "Pleit voor"
 
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:70 app/templates/issues/show.html:111
+#: app/templates/issues/proposal.html:71 app/templates/issues/show.html:111
 msgid "Argues against"
 msgstr "Pleit tegen"
 
@@ -7913,7 +8001,7 @@ msgstr "Toevoegen aan feiten en achtergrond"
 #. a status filter in Have your say: the issues in the voting phase.
 #: app/templates/issues/_facts_big.html:47
 #: app/templates/issues/_proposals_big.html:22
-#: app/templates/issues/index.html:135 app/templates/issues/proposal.html:77
+#: app/templates/issues/index.html:135 app/templates/issues/proposal.html:78
 #: app/templates/moderator/dashboard.html:74
 msgid "All"
 msgstr "Alle"
@@ -7938,7 +8026,7 @@ msgid "No facts with this direction."
 msgstr "Geen feiten met deze richting."
 
 #: app/templates/issues/_facts_big.html:77
-#: app/templates/issues/proposal.html:135 app/templates/issues/show.html:121
+#: app/templates/issues/proposal.html:136 app/templates/issues/show.html:121
 msgid "No facts yet."
 msgstr "Nog geen feiten."
 
@@ -8129,50 +8217,50 @@ msgid "voting closes %(date)s"
 msgstr "stemmen sluit %(date)s"
 
 # Herontwerp stap 7: levenscyclus, meldingen en vervolg
-#: app/templates/issues/_lifecycle.html:12
+#: app/templates/issues/_lifecycle.html:13
 msgid "What happens next"
 msgstr "Wat er nu gebeurt"
 
 #. above the follow-up of an issue of an event (events step 1l).
-#: app/templates/issues/_lifecycle.html:15
+#: app/templates/issues/_lifecycle.html:16
 msgid "The follow-up after the deliberation: lobbying, media, implementation. Kept up to date by the initiator, the organiser of the event and the moderators."
 msgstr "De nazorg na het beraad: lobby, media, uitvoering. Bijgehouden door de initiatiefnemer, de organisator van het event en de moderators."
 
-#: app/templates/issues/_lifecycle.html:17
+#: app/templates/issues/_lifecycle.html:18
 msgid "The follow-up after the deliberation: lobbying, media, implementation. Kept up to date by the initiator and the moderators."
 msgstr "De nazorg na het beraad: lobby, media, uitvoering. Bijgehouden door de initiatiefnemer en de moderators."
 
-#: app/templates/issues/_lifecycle.html:22
+#: app/templates/issues/_lifecycle.html:23
 msgid "Add an update"
 msgstr "Update toevoegen"
 
-#: app/templates/issues/_lifecycle.html:26
+#: app/templates/issues/_lifecycle.html:27
 msgid "What has happened since the last update?"
 msgstr "Wat is er sinds de vorige update gebeurd?"
 
-#: app/templates/issues/_lifecycle.html:28
+#: app/templates/issues/_lifecycle.html:29
 msgid "Post the update"
 msgstr "Plaatsen"
 
-#: app/templates/issues/_lifecycle.html:29
+#: app/templates/issues/_lifecycle.html:30
 msgid "The previous updates stay, each with the date from then."
 msgstr "De vorige updates blijven staan, elk met de datum van toen."
 
-#: app/templates/issues/_lifecycle.html:42
+#: app/templates/issues/_lifecycle.html:43
 msgid "Latest"
 msgstr "Nieuwste"
 
-#: app/templates/issues/_lifecycle.html:43
+#: app/templates/issues/_lifecycle.html:44
 #, python-format
 msgid "edited %(date)s"
 msgstr "bewerkt %(date)s"
 
-#: app/templates/issues/_lifecycle.html:47
+#: app/templates/issues/_lifecycle.html:48
 #, python-format
 msgid "by %(name)s"
 msgstr "door %(name)s"
 
-#: app/templates/issues/_lifecycle.html:60
+#: app/templates/issues/_lifecycle.html:61
 msgid "Delete this update?"
 msgstr "Deze update verwijderen?"
 
@@ -8273,9 +8361,9 @@ msgid "Most support"
 msgstr "Meeste steun"
 
 #: app/templates/issues/_proposals_big.html:52
-#: app/templates/issues/proposal.html:246
-#: app/templates/issues/proposal.html:265
-#: app/templates/issues/proposal.html:330
+#: app/templates/issues/proposal.html:247
+#: app/templates/issues/proposal.html:266
+#: app/templates/issues/proposal.html:331
 #, python-format
 msgid "Version %(n)s"
 msgstr "Versie %(n)s"
@@ -8317,7 +8405,7 @@ msgstr "Alleen over voorstellen met genoeg steun wordt gestemd. Aangenomen bij m
 msgid "At the end, the initiator can make a summary proposal, which is voted on again."
 msgstr "Aan het eind kan de initiatiefnemer een samenvattend voorstel doen, waarover opnieuw wordt gestemd."
 
-#: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:47
+#: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:48
 msgid "Phases of the issue"
 msgstr "Fasen van het vraagstuk"
 
@@ -8465,8 +8553,8 @@ msgstr "Gekozen door AI op %(date)s"
 msgid "Link to a proposal"
 msgstr "Koppelen aan een voorstel"
 
-#: app/templates/issues/chart.html:114 app/templates/issues/proposal.html:125
-#: app/templates/issues/proposal.html:147
+#: app/templates/issues/chart.html:114 app/templates/issues/proposal.html:126
+#: app/templates/issues/proposal.html:148
 msgid "Link"
 msgstr "Koppelen"
 
@@ -8583,9 +8671,9 @@ msgstr "Meest actief"
 msgid "Closing soon"
 msgstr "Sluit binnenkort"
 
-#: app/templates/issues/index.html:171 app/templates/issues/proposal.html:99
-#: app/templates/issues/proposal.html:133
-#: app/templates/issues/proposal.html:335 app/templates/issues/show.html:125
+#: app/templates/issues/index.html:171 app/templates/issues/proposal.html:100
+#: app/templates/issues/proposal.html:134
+#: app/templates/issues/proposal.html:336 app/templates/issues/show.html:125
 #: app/templates/issues/show.html:126 app/templates/issues/show.html:206
 #: app/templates/issues/show.html:207
 msgid "Show more"
@@ -8788,164 +8876,164 @@ msgstr "Nog een feit toevoegen"
 msgid "Start issue"
 msgstr "Vraagstuk starten"
 
-#: app/templates/issues/proposal.html:35 app/templates/issues/show.html:107
+#: app/templates/issues/proposal.html:36 app/templates/issues/show.html:107
 #: app/templates/issues/show.html:146 app/templates/issues/show.html:163
 msgid "Enlarge"
 msgstr "Vergroten"
 
-#: app/templates/issues/proposal.html:36 app/templates/issues/show.html:108
+#: app/templates/issues/proposal.html:37 app/templates/issues/show.html:108
 #: app/templates/issues/show.html:147 app/templates/issues/show.html:164
 msgid "Reduce"
 msgstr "Verkleinen"
 
-#: app/templates/issues/proposal.html:56 app/templates/issues/proposal.html:64
-#: app/templates/issues/proposal.html:66 app/templates/issues/show.html:98
+#: app/templates/issues/proposal.html:57 app/templates/issues/proposal.html:65
+#: app/templates/issues/proposal.html:67 app/templates/issues/show.html:98
 #: app/templates/issues/show.html:105 app/templates/issues/show.html:107
 #: app/templates/issues/show.html:108 app/templates/issues/show.html:125
 msgid "Facts and background"
 msgstr "Feiten en achtergrond"
 
-#: app/templates/issues/proposal.html:75
+#: app/templates/issues/proposal.html:76
 msgid "Which facts"
 msgstr "Welke feiten"
 
-#: app/templates/issues/proposal.html:76 app/templates/issues/proposal.html:81
+#: app/templates/issues/proposal.html:77 app/templates/issues/proposal.html:82
 msgid "With this proposal"
 msgstr "Bij dit voorstel"
 
-#: app/templates/issues/proposal.html:88
+#: app/templates/issues/proposal.html:89
 msgid "Linked by AI"
 msgstr "Gekoppeld door AI"
 
 # Herontwerp stap 5: feiten koppelen aan een voorstel
-#: app/templates/issues/proposal.html:88
+#: app/templates/issues/proposal.html:89
 msgid "Linked by"
 msgstr "Gekoppeld door"
 
-#: app/templates/issues/proposal.html:92 app/templates/issues/proposal.html:119
+#: app/templates/issues/proposal.html:93 app/templates/issues/proposal.html:120
 msgid "Unlink"
 msgstr "Ontkoppelen"
 
-#: app/templates/issues/proposal.html:101
+#: app/templates/issues/proposal.html:102
 msgid "No facts linked yet."
 msgstr "Nog geen feiten gekoppeld."
 
-#: app/templates/issues/proposal.html:106
+#: app/templates/issues/proposal.html:107
 msgid "All facts"
 msgstr "Alle feiten"
 
-#: app/templates/issues/proposal.html:115
+#: app/templates/issues/proposal.html:116
 msgid "Linked"
 msgstr "Gekoppeld"
 
-#: app/templates/issues/proposal.html:141
+#: app/templates/issues/proposal.html:142
 msgid "Link facts"
 msgstr "Feiten koppelen"
 
-#: app/templates/issues/proposal.html:142
+#: app/templates/issues/proposal.html:143
 msgid "Anyone can link facts, also facts that argue against the proposal. The direction stays visible."
 msgstr "Iedereen kan feiten koppelen, ook feiten die tegen het voorstel pleiten. De richting blijft zichtbaar."
 
-#: app/templates/issues/proposal.html:150
+#: app/templates/issues/proposal.html:151
 msgid "There are no other facts in this issue to link."
 msgstr "Er zijn geen andere feiten in dit vraagstuk om te koppelen."
 
-#: app/templates/issues/proposal.html:155
+#: app/templates/issues/proposal.html:156
 msgid "Or add a new fact"
 msgstr "Of voeg een nieuw feit toe"
 
-#: app/templates/issues/proposal.html:158
+#: app/templates/issues/proposal.html:159
 msgid "Add and link"
 msgstr "Toevoegen en koppelen"
 
-#: app/templates/issues/proposal.html:180
+#: app/templates/issues/proposal.html:181
 msgid "This proposal is hidden. Only moderators can still see it."
 msgstr "Dit voorstel is verborgen. Alleen moderators zien het nog."
 
-#: app/templates/issues/proposal.html:182
+#: app/templates/issues/proposal.html:183
 msgid "Manage issue"
 msgstr "Vraagstukbeheer"
 
-#: app/templates/issues/proposal.html:187
-#: app/templates/issues/proposal.html:206
+#: app/templates/issues/proposal.html:188
+#: app/templates/issues/proposal.html:207
 msgid "Adjust proposal"
 msgstr "Voorstel aanpassen"
 
-#: app/templates/issues/proposal.html:198
+#: app/templates/issues/proposal.html:199
 #, python-format
 msgid "%(num)d supporter"
 msgid_plural "%(num)d supporters"
 msgstr[0] "%(num)d steunbetuiging"
 msgstr[1] "%(num)d steunbetuigingen"
 
-#: app/templates/issues/proposal.html:210
+#: app/templates/issues/proposal.html:211
 msgid "Change the statement or the explanation."
 msgstr "Verander de stelling of de toelichting."
 
-#: app/templates/issues/proposal.html:211
+#: app/templates/issues/proposal.html:212
 msgid "Each revision becomes a new version. Earlier versions stay visible."
 msgstr "Elke bijstelling wordt een nieuwe versie. Eerdere versies blijven zichtbaar."
 
-#: app/templates/issues/proposal.html:213
+#: app/templates/issues/proposal.html:214
 msgid "Save the revision"
 msgstr "Bijstelling opslaan"
 
-#: app/templates/issues/proposal.html:240
+#: app/templates/issues/proposal.html:241
 msgid "Earlier versions"
 msgstr "Eerdere versies"
 
-#: app/templates/issues/proposal.html:250
+#: app/templates/issues/proposal.html:251
 msgid "Reactions"
 msgstr "Reacties"
 
-#: app/templates/issues/proposal.html:250
+#: app/templates/issues/proposal.html:251
 msgid "reactions"
 msgstr "reacties"
 
-#: app/templates/issues/proposal.html:255
+#: app/templates/issues/proposal.html:256
 #, python-format
 msgid "Reactions to version %(number)s"
 msgstr "Reacties op versie %(number)s"
 
-#: app/templates/issues/proposal.html:257
+#: app/templates/issues/proposal.html:258
 msgid "No reactions to this version."
 msgstr "Geen reacties op deze versie."
 
-#: app/templates/issues/proposal.html:265
+#: app/templates/issues/proposal.html:266
 msgid "Current version"
 msgstr "Huidige versie"
 
-#: app/templates/issues/proposal.html:273
+#: app/templates/issues/proposal.html:274
 msgid "No explanation."
 msgstr "Geen toelichting."
 
-#: app/templates/issues/proposal.html:284
+#: app/templates/issues/proposal.html:285
 #, python-format
 msgid "Reactions to version %(current_version)s"
 msgstr "Reacties op versie %(current_version)s"
 
-#: app/templates/issues/proposal.html:290
+#: app/templates/issues/proposal.html:291
 #, python-format
 msgid "Your reaction to version %(n)s"
 msgstr "Jouw reactie op versie %(n)s"
 
-#: app/templates/issues/proposal.html:291
+#: app/templates/issues/proposal.html:292
 msgid "Write a reaction…"
 msgstr "Schrijf een reactie…"
 
-#: app/templates/issues/proposal.html:300
+#: app/templates/issues/proposal.html:301
 msgid "No reactions to this version yet."
 msgstr "Nog geen reacties op deze versie."
 
-#: app/templates/issues/proposal.html:308
+#: app/templates/issues/proposal.html:309
 msgid "Withdraw proposal"
 msgstr "Voorstel intrekken"
 
-#: app/templates/issues/proposal.html:309
+#: app/templates/issues/proposal.html:310
 msgid "You can withdraw your own proposal as long as nobody has reacted yet."
 msgstr "Je kunt je eigen voorstel intrekken zolang er nog geen reacties zijn."
 
-#: app/templates/issues/proposal.html:321 app/templates/issues/show.html:162
+#: app/templates/issues/proposal.html:322 app/templates/issues/show.html:162
 msgid "New proposal"
 msgstr "Nieuw voorstel"
 

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{#- The one-time step "Which country do you live in?" (app/user_country.py): the country is
+    required in this brand; a member confirms it once, then goes on to where they were going. #}
+{% block title %}{{ _('Your country') }} · {{ site_short }}{% endblock %}
+
+{% block content_outer %}{% block content %}
+<div class="gu-auth-page">
+  <div class="gu-auth-panel">
+    {#- TRANSLATORS: the heading of the one-time step in which a member confirms the country where they live. #}
+    <h1 class="gu-join__h2">{{ _('Your country') }}</h1>
+    <form method="POST" action="{{ url_for('auth.kies_land', next=back) }}" novalidate>
+      {{ form.hidden_tag() }}
+      {% include '_country_field.html' %}
+      <button type="submit" class="gu-btn gu-btn--primary gu-btn--lg"
+              style="width: 100%; justify-content: center; margin-top: 8px;">
+        {{ _('Save and continue') }}
+        <span class="gu-arrow"></span>
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}{% endblock %}

@@ -102,6 +102,18 @@
         <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }}</button>{{ saved_mark('name') }}</div>
       </fieldset>
     </form>
+    {#- The country where you live (app/user_country.py), when the brand asks it in the account. #}
+    {% if cf %}
+    <form id="guCountry" class="gu-namechoice" method="POST" action="{{ url_for('profile.profiel_land') }}" novalidate>
+      {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+      <fieldset class="gu-namechoice__set">
+        {#- TRANSLATORS: profile, the heading above the country where you live and whether others see it. #}
+        <legend class="gu-profile__h3">{{ _('Country') }}</legend>
+        {% include '_country_field.html' %}
+        <div><button type="submit" class="gu-btn gu-btn--primary">{{ _('Save') }}</button>{{ saved_mark('country') }}</div>
+      </fieldset>
+    </form>
+    {% endif %}
     {% if name_errors %}
     <script nonce="{{ csp_nonce() }}">
       /* After a validation error (a full page load), the red fields are in view. */

@@ -1,4 +1,5 @@
 {% from 'moderator/_userlink.html' import user_link with context %}
+{% from '_country.html' import country_tag -%}
 {% from '_mt.html' import mt with context %}
 {#
   Partial: forum/_post.html
@@ -56,7 +57,7 @@
           {#- Step 1q (D): a contribution of someone else, made after your previous visit to the issue. -#}
           {% from '_newdot.html' import newdot, newdot_sr with context %}
           {%- set nd = new_item(post.created_at, post.user_id, new_previous | default(none)) %}{{ newdot(nd) }}{{ newdot_sr(nd) }}
-          {{ user_link(post.user_id, author_display) }}
+          {{ user_link(post.user_id, author_display) }}{% if not post.is_system %}{{ country_tag(post.author) }}{% endif %}
           {% if author_linkedin %}
 {# TRANSLATORS: accessible name of the LinkedIn icon after the author; %(name)s is the author. fr: %(name)s brings its own "de" or "d'" (fr_of), so leave "de" out before it. #}
           <a href="{{ author_linkedin }}" target="_blank" rel="noopener noreferrer"

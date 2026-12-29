@@ -392,6 +392,10 @@ _POLISH_COLUMNS = {
               # Representativeness 1b: "Mijn land" (ISO2); the tables
               # participant_profiles and issue_participation_stats come from db.create_all().
               ('country', 'VARCHAR(2) NULL'),
+              # The country next to your name (29 December 2026, app/user_country.py).
+              ('show_country', 'BOOLEAN NOT NULL DEFAULT FALSE'),
+              ('country_always', 'BOOLEAN NOT NULL DEFAULT FALSE'),
+              ('country_confirmed_at', 'TIMESTAMP NULL'),
               # Events step 1g (K14): the right to organise events (the table
               # event_organiser_requests comes from db.create_all()).
               ('can_organise_events', 'BOOLEAN NOT NULL DEFAULT FALSE'),
@@ -887,6 +891,7 @@ def create_app():
     # other brand on gu's names (app/tenants.py).
     tenants.check_databases(app)
     tenants.check_secrets(app)
+    tenants.check_settings(app)
     tenants.check_palettes(app)
     from app import areas as _area_kinds
     _area_kinds.check_scopes(app)
@@ -1056,6 +1061,29 @@ def create_app():
             return
         return redirect(url_for('auth.kies_gebruikersnaam'))
 
+    _COUNTRY_STEP_EXEMPT = {'auth.kies_land', 'auth.kies_gebruikersnaam', 'auth.logout', 'static',
+                            'main.set_lang', 'main.privacy'}
+
+    @app.before_request
+    def enforce_country_step():
+        """A brand with COUNTRY_REQUIRED (app/user_country.py): a signed-in member
+        whose country is not confirmed yet first gets the one-time step
+        /kies-land, then goes on to the page they asked for. Not for background
+        requests, files, or a request that does not ask for a page."""
+        from flask_login import current_user as _cu
+        if not _cu.is_authenticated or request.endpoint in _COUNTRY_STEP_EXEMPT or request.endpoint is None:
+            return
+        from app import sessions, user_country
+        if sessions.is_background() or not user_country.needs_step(_cu):
+            return
+        if request.method == 'GET':
+            if not request.accept_mimetypes.accept_html:
+                return
+            target = request.full_path.rstrip('?')
+        else:
+            target = None   # a POST is not done later (as after a session ran out)
+        return redirect(url_for('auth.kies_land', next=target))
+
     from app.routes import main, auth, forum_bp, profile_bp, admin_bp, social, intern, issues_bp
     app.register_blueprint(main)
     app.register_blueprint(auth)
@@ -1122,6 +1150,8 @@ def create_app():
     app.jinja_env.globals['brand_style_element'] = lambda: tenants.setting('STYLE_ELEMENT')
     from app.routes.auth import google_enabled
     app.jinja_env.globals['google_enabled'] = google_enabled
+    from app import user_country as _uc
+    app.jinja_env.globals['user_country_tag'] = _uc.tag
 
     @app.context_processor
     def inject_brand():

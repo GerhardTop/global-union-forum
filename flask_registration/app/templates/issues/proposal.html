@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from '_country.html' import country_tag -%}
 {% block title %}{{ content_i18n.display(proposal, 'statement', lang) }} · {{ site_short }}{% endblock %}
 {# Background figures: the chart cards in the facts (static/css/charts.css). #}
 {% block extra_css %}
@@ -192,7 +193,7 @@
           {#- The author and the support stay together on one line, so a line break never
               leaves the separator at the start of a line; the separator only between the two. #}
           <span class="gu-pv__metaitem">
-            {%- if by_name %}<span class="gu-pv__by" title="{{ _('by') }} {{ by_name }}">{{ _('by') }} {{ by_name }}</span>{% endif -%}
+            {%- if by_name %}<span class="gu-pv__by" title="{{ _('by') }} {{ by_name }}">{{ _('by') }} {{ by_name }}{{ country_tag(proposal.created_by) }}</span>{% endif -%}
             {%- if by_name and count is not none %}<span class="gu-pv__sep" aria-hidden="true">&middot;</span>{% endif -%}
             {%- if count is not none %}<span class="gu-pv__steun"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
             {{- ngettext('%(num)d supporter', '%(num)d supporters', count) }}</span>{% endif -%}
@@ -224,7 +225,7 @@
         <article class="gu-pv__cmt" id="post-{{ post.id }}">
           <div class="gu-pv__cmthead">
             <span class="gu-pv__av gu-pv__av--{{ colors[(post.user_id or 0) % 5] }}" aria-hidden="true">{{ ((name or '').lstrip('@') or '?')[:1] | upper }}</span>
-            <span class="gu-pv__cmtname">{{ name }}</span>
+            <span class="gu-pv__cmtname">{{ name }}{{ country_tag(post.author) }}</span>
             <span class="gu-pv__cmttime">{{ post.time_ago }}</span>
           </div>
           {{ mt(post, 'body', 'div', 'gu-pv__cmttxt', rich=true, on_request=true,

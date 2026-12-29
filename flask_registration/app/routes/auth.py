@@ -11,10 +11,10 @@ from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 from sqlalchemy.exc import IntegrityError
 
 from app import tenants
-from app import db, bcrypt, limiter, oauth, i18n, sessions
+from app import db, bcrypt, limiter, oauth, i18n, sessions, user_country
 from app.forms import (LoginForm, WachtwoordVergetenForm, WachtwoordResetForm,
                        KiesGebruikersnaamForm, DeleteAccountForm,
-                       VerifyResendForm)
+                       VerifyResendForm, ForumActionForm)
 from app.mail import send_email, with_home_footer
 from app.models import User
 from app.utils import (real_client_ip, MAIL_GLOBAL_RATE_LIMIT, MAIL_GLOBAL_SCOPE, _send_verify_email,
@@ -392,15 +392,27 @@ def kies_gebruikersnaam():
         # Artboard 20: 16 or older, required for a new account (with the rules).
         if needs_rules and not confirm_age:
             errors["age"] = True
+        # 29 December 2026: a new Google account gives its country here, as at sign-up.
+        asks_country = needs_rules and user_country.in_account()
+        country = show_country = None
+        if asks_country:
+            try:
+                country, show_country, country_error = user_country.parse(request.form, None)
+            except ValueError:
+                abort(400)
+            if country_error:
+                errors["country"] = True
         if errors:
             _stash_form_state("kies_gebruikersnaam", errors,
                               {"username": username, "accept_rules": accept_rules,
-                               "confirm_age": confirm_age})
+                               "confirm_age": confirm_age, "country": country, "show_country": show_country})
             return redirect(url_for('auth.kies_gebruikersnaam'), code=303)
         current_user.username = username
         if needs_rules:
             current_user.accept_rules()
             current_user.confirm_age()
+        if asks_country:
+            user_country.apply_new(current_user, country, show_country)
         try:
             db.session.commit()
         except IntegrityError:
@@ -425,8 +437,40 @@ def kies_gebruikersnaam():
     form_data = {"username": stashed_data.get("username", ""),
                  "accept_rules": stashed_data.get("accept_rules", False),
                  "confirm_age": stashed_data.get("confirm_age", False)}
+    cf = user_country.field_context(None, stashed_data.get("country"), stashed_data.get("show_country"),
+                                    'country' if errors.get("country") else None) if needs_rules else None
     return render_template('kies_gebruikersnaam.html', errors=errors, form_data=form_data, form=form,
-                           needs_rules=needs_rules)
+                           needs_rules=needs_rules, cf=cf)
+
+
+@auth.route('/kies-land', methods=['GET', 'POST'])
+@login_required
+def kies_land():
+    """The one-time step of a brand with COUNTRY_REQUIRED (app/user_country.py):
+    a member confirms the country where they live (filled in when they gave it
+    before), and goes on to the page they asked for. The before_request hook
+    in app/__init__.py sends every other page here until it is done."""
+    back = safe_next(request.args.get('next'), None)
+    if not user_country.needs_step(current_user):
+        return redirect(back or url_for('main.index'))
+    form = ForumActionForm()
+    if request.method == 'POST':
+        if not form.validate_on_submit():
+            abort(400)
+        try:
+            country, show, error = user_country.parse(request.form, current_user)
+        except ValueError:
+            abort(400)
+        if error:
+            _stash_form_state('kies_land', {'country': True}, {'country': country, 'show_country': show})
+            return redirect(url_for('auth.kies_land', next=back), code=303)
+        user_country.apply_existing(current_user, country, show)
+        db.session.commit()
+        return redirect(back or url_for('main.index'), code=303)
+    errors, data = _pop_form_state('kies_land')
+    cf = user_country.field_context(current_user, data.get('country'), data.get('show_country'),
+                                    'country' if errors.get('country') else None)
+    return render_template('kies_land.html', cf=cf, form=form, back=back)
 
 
 @auth.route("/logout")

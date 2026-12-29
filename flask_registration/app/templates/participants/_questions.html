@@ -39,6 +39,7 @@
     </div>
   </fieldset>
 
+  {% if q.ask_country %}
   <div class="gu-pp__field">
     <label class="gu-pp__label" for="pp-country">{# TRANSLATORS: representativeness, the label of the country field (step 1r2, T1: one word, the country where you live). #}{{ _('Country') }}</label>
     {#- Step 1r (D): with JavaScript a field to type in (static/js/combo.js, ARIA 1.2 combobox); without it this select. #}
@@ -50,5 +51,6 @@
       {% endfor %}
     </select>
   </div>
+  {% endif %}
 </div>
 <script src="{{ static_v('js/combo.js') }}" nonce="{{ csp_nonce() }}" defer></script>

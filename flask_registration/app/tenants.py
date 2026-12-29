@@ -568,49 +568,20 @@ class PerTenant(MutableMapping):
 
 # ── Settings per brand ────────────────────────────────────────────────────
 
-# The settings a brand can have (B12): a brand without its own value uses the
-# configuration of the installation (config.py, the environment).
-# The settings a brand can have. The switches (the first line) fall back to
-# the configuration of the app; the identity of a brand (the rest) to
-# BRAND_DEFAULTS, a neutral brand.
-SETTINGS = ('EVENTS', 'BACKGROUND_FIGURES', 'EUROSTAT_FIGURES', 'EXPLAINER_VIDEO', 'PARTICIPANT_PROFILE',
-            'NEW_MARKERS', 'AI_MONTHLY_TOKEN_LIMIT', 'ENABLED_LANGUAGES', 'DEMO_CONTENT',
-            'SITE_NAME', 'SITE_SHORT_NAME', 'FEATURES', 'STATUS', 'COLORS', 'STYLE_ELEMENT',
-            'MAIL_FROM', 'MAIL_REPLY_TO', 'FEEDBACK_ADDRESS', 'CONTACT_ADDRESS', 'PRIVACY_ADDRESS',
-            'PLACE', 'SYSTEM_NAME', 'SYSTEM_USERNAME', 'GOOGLE_ENV', 'FAQ_THEMES', 'OLD_FILE_PATHS',
-            'THEMES', 'AREA_SCOPES', 'PLACE_SUGGESTIONS', 'HOME_COUNTRY', 'PHASES', 'PHASE_GUIDE',
-            'PRIVACY_UPDATED')
+# The settings a brand can have (B12), with their rules (type, allowed values, default, kind):
+# one list, app/setting_rules.py. The switches fall back to the configuration of the app; the
+# identity of a brand (from SITE_NAME on) to BRAND_DEFAULTS, a neutral brand.
+from app import setting_rules  # noqa: E402
+
+SETTINGS = setting_rules.SETTINGS
 
 # Statuses of a brand: live, or in preparation (noindex everywhere, robots.txt refuses all).
 STATUS_LIVE = 'live'
 STATUS_PREPARATION = 'voorbereiding'
 
-# A neutral brand: what a brand has when it does not set it itself.
-BRAND_DEFAULTS = MappingProxyType({
-    'DEMO_CONTENT': False,
-    'FEATURES': (),
-    'STATUS': STATUS_LIVE,
-    'COLORS': None,                     # the tokens of colors_and_type.css
-    'STYLE_ELEMENT': MappingProxyType({'shape': 'none', 'colors': ()}),
-    'MAIL_REPLY_TO': None,
-    'PLACE': None,
-    'FAQ_THEMES': None,                 # None: the shared themes only
-    'OLD_FILE_PATHS': (),               # addresses under /static/ from before static/brands/
-    'THEMES': (),                       # step 3b (B, app/themes.py): (code, name); empty: no themes
-    # Step 3b (C, app/areas.py): the kinds of area, in this order (what gu has had since step 1t).
-    'AREA_SCOPES': ('world', 'region', 'country', 'local'),
-    'PLACE_SUGGESTIONS': False,         # step 3b (C): suggest places used before for a local issue
-    # The country (ISO code) the area filter Country starts with in Have your say, for a brand
-    # without the regions of the world; None: all countries.
-    'HOME_COUNTRY': None,
-    # Step 3b (E): the phases of the brand, from the blocks in app/phases.py, in their order.
-    'PHASES': ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg'),
-    # Step 4 (D, app/phase_guide.py): the block "Now", "What can you do?" and "Next" under the
-    # phase bar of an issue, and the support bar of a proposal.
-    'PHASE_GUIDE': False,
-    # Step 4 (E): the date of the last change to the brand's own pieces of the privacy statement.
-    'PRIVACY_UPDATED': None,
-})
+# A neutral brand: what a brand has when it does not set it itself (the defaults of the rules
+# that are a value; the comments per setting are in app/setting_rules.py).
+BRAND_DEFAULTS = MappingProxyType(setting_rules.static_defaults())
 
 
 def _gu_settings():
@@ -618,6 +589,13 @@ def _gu_settings():
     changes for globalunionforum.org."""
     return MappingProxyType({
         'DEMO_CONTENT': True,
+        # The country where you live (29 December 2026): voluntary, among the questions after the
+        # first vote, never shown next to your name (as before).
+        'COUNTRY_REQUIRED': False,
+        'COUNTRY_VISIBILITY': 'never',
+        # The fingerprint of the 'privacy' settings (app/setting_rules.py) at the date of the privacy
+        # statement; gu has the shared date (routes/main.py PRIVACY_UPDATED).
+        'PRIVACY_FINGERPRINT': '851b70b71347',
         'SITE_NAME': 'Global Union Forum',
         'SITE_SHORT_NAME': 'Global Union',
         # manifest: /manifest and the country list; founder: /gerhardtop; motion: /motie_d66;
@@ -671,7 +649,14 @@ def _wp_settings():
         'CONTACT_ADDRESS': 'info@wikipolitics.nl',
         'PRIVACY_ADDRESS': 'info@wikipolitics.nl',
         'FAQ_THEMES': ('wp',),
-        'PRIVACY_UPDATED': date(2026, 12, 26),
+        'PRIVACY_UPDATED': date(2026, 12, 29),
+        # The country where you live (29 December 2026): required at sign-up, shown next to your
+        # name unless you switch it off (app/user_country.py).
+        'COUNTRY_REQUIRED': True,
+        'COUNTRY_VISIBILITY': 'choice_on',
+        # The fingerprint of the 'privacy' settings (app/setting_rules.py) at PRIVACY_UPDATED: change
+        # them, and the date and this value change too (tests/test_setting_rules.py).
+        'PRIVACY_FINGERPRINT': 'db6b646f514c',
         # Step 4, design 2: blue, red and yellow, with dark blue text on a light blue page. The
         # yellow (1.45 to 1 on white) is only a surface or decoration, never text (highlight).
         'COLORS': MappingProxyType({'primary': '#1b45d6', 'accent': '#1b45d6', 'accent2': '#e5322d',
@@ -975,6 +960,16 @@ def palette_problems(colours):
         checks.append(('text on the highlight', text, highlight, 4.5))
     return [f'{name}: {contrast(fg, bg):.2f} to 1 (needs {need})'
             for item in checks if item for name, fg, bg, need in [item] if contrast(fg, bg) < need]
+
+
+def check_settings(app):
+    """At start: every brand meets the rules of its settings (app/setting_rules.py), or the app
+    does not start."""
+    brands = all_tenants() if app.config.get('MULTITENANT') else (get(DEFAULT),)
+    for tenant in brands:
+        problems = setting_rules.problems(tenant, app)
+        if problems:
+            raise BadBrand(f'Brand {tenant.slug}: settings against the rules ({"; ".join(problems)})')
 
 
 def check_palettes(app):

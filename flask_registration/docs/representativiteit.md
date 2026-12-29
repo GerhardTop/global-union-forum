@@ -92,6 +92,7 @@ Wie stemde mee (artboard 2):
 - Nieuwe tabel participant_profiles: user_id (uniek), birth_year (geheel getal of leeg; 0 betekent "zeg ik liever niet"), gender, education, answered_at, asked_at (de kaart is getoond en komt niet terug). Apart van users, zodat de antwoorden niet meekomen met elke query op de gebruiker. Waarden als vaste codes in code (gender f, m, x, na; education basic, middle, higher, na; de leeftijdstrap als vaste lijst in code); de labels via gettext.
 - "Mijn land": kolom users.country (ISO2 uit app/data/landenlijst_data.json), optioneel.
 - users.country slaat alleen een land op; "zeg ik liever niet" bij land wordt leeg opgeslagen.
+- Sinds 29 december 2026: een merk dat het land in het account vraagt (`app/user_country.py`, Wikipolitics) laat het land weg uit deze vragen; "Antwoorden wissen" laat het land daar staan.
 - Nieuwe tabel issue_participation_stats: issue_id, frozen_at, voters, answered, age_level (fine, middle, coarse of none), counts (JSON met per kenmerk de groepen na het toepassen van de drempels). Alleen totalen; geen user_id. De drempels gelden bij het bevriezen, zodat de opgeslagen cijfers zelf al veilig zijn.
 - Bevriezen in set_phase bij het einde van de stemfase, één keer per vraagstuk; bij heropenen (issue_lifecycle.reopen) niet opnieuw. Een vraagstuk dat eindigde vóór deze functie krijgt geen blok.
 - Account verwijderen: de rij in participant_profiles en users.country gaan weg. Bevroren totalen blijven (ze bevatten niemand).

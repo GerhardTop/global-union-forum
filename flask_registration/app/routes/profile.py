@@ -4,7 +4,7 @@ from flask import Blueprint, current_app, render_template, redirect, url_for, fl
 from flask_login import login_required, current_user
 from flask_babel import gettext as _, get_locale
 
-from app import db, bcrypt, i18n, limiter
+from app import db, bcrypt, i18n, limiter, user_country
 from app.utils import real_client_ip
 from app.forms import ForumActionForm
 from app.utils import _password_strong, _stash_form_state, _pop_form_state, mark_saved, safe_next
@@ -67,6 +67,9 @@ def profile():
         password_mismatch=errors.get("password_mismatch", False),
         current_password_empty=errors.get("current_password_empty", False),
         about_me=_about_me_context(),
+        cf=user_country.field_context(current_user, data.get("country") if errors.get("country") else None,
+                                      data.get("show_country") if errors.get("country") else None,
+                                      'country' if errors.get("country") else None),
         **_status_context(),
     )
 
@@ -172,6 +175,28 @@ def profiel_naamweergave():
         return jsonify({'ok': True, 'show_real_name': want_real})
     mark_saved("name")   # step 1r (C1)
     return redirect(url_for("profile.profile") + "#guNameDisplay", code=303)
+
+
+@profile_bp.route("/profiel/land", methods=["POST"])
+@login_required
+def profiel_land():
+    """The country where you live and whether others see it next to your name
+    (app/user_country.py), when the brand asks it in the account."""
+    if not user_country.in_account():
+        abort(404)
+    if not ForumActionForm().validate_on_submit():
+        abort(400)
+    try:
+        country, show, error = user_country.parse(request.form, current_user)
+    except ValueError:
+        abort(400)
+    if error:
+        _stash_form_state("profile", {"country": True}, {"country": country, "show_country": show})
+        return redirect(url_for("profile.profile") + "#guCountry", code=303)
+    user_country.apply_existing(current_user, country, show)
+    db.session.commit()
+    mark_saved("country")
+    return redirect(url_for("profile.profile") + "#guCountry", code=303)
 
 
 @profile_bp.route("/profiel/promotie-gezien", methods=["POST"])

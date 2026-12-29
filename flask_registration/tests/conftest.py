@@ -143,6 +143,22 @@ def _no_background_translations(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_country_step(request, monkeypatch):
+    """The one-time step "Which country do you live in?" (app/user_country.py)
+    is off in every test, so a member of Wikipolitics made by a test goes
+    straight to the page it asks for. A test of the step itself is marked
+    @pytest.mark.country_step and gets the real one."""
+    if request.node.get_closest_marker('country_step'):
+        return
+    from app import user_country
+    monkeypatch.setattr(user_country, 'needs_step', lambda user: False)
+
+
+def pytest_configure(config):
+    config.addinivalue_line('markers', 'country_step: the test runs with the real one-time country step')
+
+
+@pytest.fixture(autouse=True)
 def _no_rejected_charts():
     """Background figures (step 1i): the memory of charts no issue can use
     (owid_rejected_slugs) is shared by every issue, so a chart one test

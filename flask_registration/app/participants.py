@@ -159,7 +159,17 @@ def form_context(user, lang, today=None):
         'countries': country_choices(lang),
         'example_group': age_group_label(*example),
         'answered_at': profile.answered_at if profile else None,
+        # 29 December 2026: a brand that asks the country in the account (app/user_country.py)
+        # leaves it out of these questions.
+        'ask_country': asks_country(),
     }
+
+
+def asks_country():
+    """Whether the country is one of these questions: not where the brand asks it
+    in the account (app/user_country.py)."""
+    from app import user_country
+    return not user_country.in_account()
 
 
 # ── Saving and clearing ───────────────────────────────────────────────────
@@ -183,6 +193,9 @@ def _parse(form, today):
         if raw[name] and raw[name] not in allowed:
             abort(400)
         values[name] = raw[name] or None
+    if not asks_country():
+        raw['country'] = ''      # the account has it (app/user_country.py)
+        return values, any(raw.values())
     country = raw['country']
     if country and country != PREFER_NOT and country not in countries.all_codes():
         abort(400)
@@ -204,7 +217,8 @@ def save(user, form, today=None, now=None):
     profile.gender = values['gender']
     profile.education = values['education']
     profile.answered_at = (now or datetime.utcnow()) if answered else None
-    user.country = values['country']
+    if 'country' in values:
+        user.country = values['country']
     return profile
 
 
@@ -214,7 +228,8 @@ def clear(user):
     profile = get(user)
     if profile is not None:
         profile.birth_year = profile.gender = profile.education = profile.answered_at = None
-    user.country = None
+    if asks_country():
+        user.country = None
 
 
 def delete_for_user(user_id):

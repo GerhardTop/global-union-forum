@@ -131,6 +131,13 @@ class User(UserMixin, db.Model):
     # ISO2 code of our country list (app/data/landenlijst_data.json). Only a
     # country: "prefer not to say" is stored as NULL.
     country             = db.Column(db.String(2), nullable=True, default=None)
+    # The country next to your name (29 December 2026, app/user_country.py): whether you show it
+    # (only where the brand's COUNTRY_VISIBILITY allows it); whether the account was made under
+    # 'always' (then it has no choice); and when you last gave or confirmed your country under a
+    # brand where it is required (empty: the one-time step after signing in is due).
+    show_country         = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    country_always       = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    country_confirmed_at = db.Column(db.DateTime, nullable=True)
     # Events step 1g (docs/events.md, K14): the right "May organise events",
     # given by a moderator or admin (on request or on the user page).
     # Moderators and admins have it anyway (events.can_create).

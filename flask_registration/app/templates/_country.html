@@ -1,0 +1,9 @@
+{#
+  The country after the name of a participant, "name · NL" (app/user_country.py):
+  only when the brand and the participant allow it. The code is shown; the full
+  name in the language of the reader is its title and what a screen reader says.
+#}
+{% macro country_tag(user) -%}
+{%- set ct = user_country_tag(user) -%}
+{%- if ct %} <span class="gu-country"><span aria-hidden="true">·</span> <abbr title="{{ ct[1] }}" aria-hidden="true">{{ ct[0] }}</abbr><span class="gu-sr-only">{{ ct[1] }}</span></span>{% endif -%}
+{%- endmacro %}

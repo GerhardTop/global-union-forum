@@ -25,6 +25,9 @@
   }
 
   function enhance(select, index) {
+    // Once per select, also when a page loads this script twice (two forms with a country).
+    if (select.dataset.comboReady) return;
+    select.dataset.comboReady = '1';
     var label = select.id ? document.querySelector('label[for="' + select.id + '"]') : null;
     var options = Array.prototype.filter.call(select.options, function (o) { return o.value !== ''; })
       .map(function (o) { return {value: o.value, text: o.textContent.trim(), plain: plain(o.textContent.trim())}; });
