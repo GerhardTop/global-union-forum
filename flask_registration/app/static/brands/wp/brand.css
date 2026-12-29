@@ -269,10 +269,12 @@ body { color: var(--gu-fg-1); }
   border-image: linear-gradient(var(--gu-surface) 0 0) fill 0 / 0 / 0 100vmax 100vh;
 }
 
-/* The phase bar: numbered, white circles, the current one yellow with a ring. */
-.gu-phasebar { counter-reset: wp-phase; }
-.gu-phasebar__step { counter-increment: wp-phase; gap: 12px; }
-.gu-phasebar__step .gu-proposal-steps__title::before { content: counter(wp-phase) ". "; }
+/* The phase bar: numbered, white circles, the current one yellow with a ring.
+   The number comes from the template (data-step), not a CSS counter: on a
+   narrow screen the bar shows only the current phase, and hidden phases
+   would not count. */
+.gu-phasebar__step { gap: 12px; }
+.gu-phasebar__step .gu-proposal-steps__title[data-step]::before { content: attr(data-step) ". "; }
 .gu-phasebar__icon { width: 54px; height: 54px; border: 0; background: var(--gu-paper); color: var(--gu-fg-2); }
 .gu-phasebar__icon svg { width: 20px; height: 20px; }
 .gu-phasebar__step.is-done .gu-phasebar__icon { background: var(--gu-action); color: var(--gu-paper); }

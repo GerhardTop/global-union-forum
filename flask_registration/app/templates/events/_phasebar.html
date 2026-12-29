@@ -21,7 +21,7 @@
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">{{ icons[key] | safe }}</svg>
     </span>
     <span class="gu-phasebar__label">
-      <span class="gu-proposal-steps__title">{{ phase_labels.get(key, key) }}{% if state == 'current' %}<span class="gu-sr-only"> ({{ _('current phase') }})</span>{% elif state == 'done' %}<span class="gu-sr-only"> ({{ _('done') }})</span>{% endif %}</span>
+      <span class="gu-proposal-steps__title" data-step="{{ loop.index }}">{{ phase_labels.get(key, key) }}{% if state == 'current' %}<span class="gu-sr-only"> ({{ _('current phase') }})</span>{% elif state == 'done' %}<span class="gu-sr-only"> ({{ _('done') }})</span>{% endif %}</span>
     </span>
   </li>
   {% endfor %}

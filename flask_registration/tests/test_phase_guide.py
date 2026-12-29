@@ -146,3 +146,37 @@ def test_the_support_bar_shows_the_support_against_the_threshold(app, people):
     bar = re.search(r'<span class="gu-supportbar" aria-hidden="true">(.*?)</span></span>', html + '</span>').group(1)
     assert bar.count('<span') == 4 and bar.count('is-on') == 1
     assert 'Verzamelt steun (1 van 4)' in html
+
+
+def _current_step(html):
+    found = re.search(r'aria-current="step">.*?<span class="gu-proposal-steps__title" data-step="(\d+)">', html, re.S)
+    return int(found.group(1))
+
+
+@pytest.mark.parametrize('phase, number', [('feiten', 1), ('bijstellen', 2), ('stemmen', 3),
+                                           ('samenvatten', 4), ('vervolg', 5)])
+def test_the_current_phase_has_its_own_number(app, people, phase, number):
+    # The number comes from the template, not from a CSS counter: on a narrow
+    # screen only the current phase is shown, and hidden phases do not count.
+    issue_id = _issue(people['owner'], phase=phase)
+    html = _get(_client(app, people['member']), f'/vraagstuk/{issue_id}')
+    assert _current_step(html) == number
+    assert f'Nu, stap {number} van 5' in _guide(html)
+    steps = re.findall(r'<span class="gu-proposal-steps__title" data-step="(\d+)">', html)
+    assert steps == ['1', '2', '3', '4', '5']
+
+
+def test_an_issue_without_voting_numbers_its_own_phases(app, people):
+    issue_id = _issue(people['owner'], phase='vervolg')
+    with tenants.activate('wp'):
+        _db.session.get(Issue, issue_id).phase_set = 'feiten,vervolg'
+        _db.session.commit()
+    html = _get(_client(app, people['member']), f'/vraagstuk/{issue_id}')
+    assert _current_step(html) == 2 and 'Nu, stap 2 van 2' in _guide(html)
+
+
+def test_the_number_is_not_a_css_counter():
+    from pathlib import Path
+    css = (Path(__file__).parents[1] / 'app/static/brands/wp/brand.css').read_text()
+    assert 'counter(' not in css and 'counter-increment' not in css
+    assert 'content: attr(data-step)' in css
