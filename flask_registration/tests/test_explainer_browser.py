@@ -1,0 +1,36 @@
+"""The subtitle of the explainer video under the video, in a real browser (30 December 2026,
+docs/uitlegvideo.md). Playwright for Node on the demo server of tests/browser/ with the explainer
+video on; tests/browser/explainer_cue.js does the clicks. Skipped without node and the playwright
+package, like tests/test_mobile_overflow.py (on GitHub it must run).
+"""
+import json
+import os
+import subprocess
+
+import pytest
+
+from tests.test_mobile_overflow import HERE, start_demo_server
+
+
+@pytest.fixture(scope='module')
+def explainer_server(tmp_path_factory):
+    yield from start_demo_server(tmp_path_factory, {'EXPLAINER_VIDEO': '1'})
+
+
+def test_the_subtitle_under_the_video_follows_the_player(explainer_server):
+    base, node_path = explainer_server
+    run = subprocess.run(['node', os.path.join(HERE, 'browser', 'explainer_cue.js'), base],
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
+    assert run.returncode == 0, run.stderr
+    out = json.loads(run.stdout)
+
+    # On by default the first time the window opens.
+    assert out['opened']['mode'] == 'showing' and not out['opened']['hidden']
+    shown = out['shown']
+    assert shown['text'] == 'De wereld verandert snel.' and shown['underVideo'] and shown['display'] == 'block'
+    # Off through the player: the block is gone, no empty room.
+    assert out['off']['mode'] == 'disabled' and out['off']['hidden'] and out['off']['display'] == 'none'
+    # Closed and opened again: it stays off.
+    assert out['reopened']['mode'] == 'disabled' and out['reopened']['hidden']
+    # On again: the sentence is back, at the same height.
+    assert out['on']['text'] == shown['text'] and not out['on']['hidden'] and out['on']['height'] == shown['height']

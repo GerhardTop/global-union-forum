@@ -64,6 +64,12 @@ def _wait_for(base, token, proc):
 
 @pytest.fixture(scope='module')
 def demo_server(tmp_path_factory):
+    yield from start_demo_server(tmp_path_factory)
+
+
+def start_demo_server(tmp_path_factory, extra_env=None):
+    """The demo server of tests/browser/serve_demo.py for one test module, with extra_env on top
+    of the environment (tests/test_explainer_browser.py turns the explainer video on)."""
     node_path = _playwright_node_path()
     if shutil.which('node') is None or node_path is None:
         # On GitHub (tests.yml sets GUF_REQUIRE_BROWSER=1) the browser checks
@@ -79,7 +85,8 @@ def demo_server(tmp_path_factory):
         port = _free_port()
         db_file = tmp_path_factory.mktemp('overflow') / 'demo.sqlite3'
         proc = subprocess.Popen([sys.executable, os.path.join(HERE, 'browser', 'serve_demo.py'), str(db_file),
-                                 str(port)], cwd=PROJECT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                                 str(port)], cwd=PROJECT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                env={**os.environ, **(extra_env or {})})
         base = f'http://127.0.0.1:{port}'
         if _wait_for(base, str(db_file), proc):
             break

@@ -30,6 +30,8 @@
     <div class="gu-videoplayer"><video controls preload="none" playsinline data-src="{{ ex.video }}">
       <track kind="subtitles" src="{{ ex.vtt }}" srclang="{{ ex.lang }}" label="{{ language_name(ex.lang) }}" default>
     </video></div>
+    {#- The active subtitle as plain text under the video (explainer.js); the browser's own subtitles only on full screen. #}
+    <p class="gu-video__cue" aria-hidden="true" hidden></p>
     {#- TRANSLATORS: collapsed block with the written-out text of the video. #}
     <details class="gu-video__transcript"><summary>{{ _('Transcript') }}</summary>{% for p in ex.transcript %}<p>{{ p }}</p>{% endfor %}</details>
   </div>

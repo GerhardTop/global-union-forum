@@ -529,13 +529,19 @@ select[size="0"]:not([multiple]) {
 .gu-hero__videotext { display: flex; flex-direction: column; gap: 2px; }
 .gu-hero__videohead { font-size: 1.125rem; font-weight: 600; }
 .gu-hero__videomin { font-size: .875rem; color: var(--gu-fg-3); }
-.gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 150px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 52px 20px; padding-inline: 24px; text-align: start; }
+.gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 215px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 52px 20px; padding-inline: 24px; text-align: start; }
 .gu-videoplayer { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
 .gu-videoplayer video { inline-size: 100%; block-size: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
-.gu-videoplayer video::cue { color: #3f4753; background: transparent; text-shadow: none; }
-@supports (font: -apple-system-body) {
-  .gu-videoplayer video::cue { color: #d0d4da; }
+/* The subtitles stand under the video (.gu-video__cue, explainer.js), not on it: some browsers draw
+   their own bar behind the cues. On full screen the browser's own subtitles show. Two rules, not one
+   list: a selector one browser does not know would drop the other. is-fullscreen: an iPhone. */
+.gu-videoplayer video:not(:fullscreen):not(.is-fullscreen)::-webkit-media-text-track-container { display: none; }
+.gu-videoplayer video:not(:fullscreen):not(.is-fullscreen)::cue { color: transparent; background: transparent; text-shadow: none; }
+.gu-video__cue {
+  margin-block: 12px 0; min-block-size: calc(2em * 1.35); color: var(--gu-fg-2); font-size: 1.125rem; line-height: 1.35;
+  text-align: center; text-wrap: balance; background: none; border: 0; box-shadow: none;
 }
+.gu-video__cue[hidden] { display: none; }
 .gu-video__transcript { margin-block-start: 14px; font-size: .9375rem; color: var(--gu-fg-2); max-block-size: 40vh; overflow-y: auto; }
 .gu-video__transcript summary { cursor: pointer; font-weight: 600; }
 /* The phase bar and the link on one row where there is room, else the link under it on the right. */
@@ -549,6 +555,11 @@ select[size="0"]:not([multiple]) {
   .gu-hero__video { display: flex; margin-block: 0 8px; }
   .gu-hero__videothumb { inline-size: 140px; }
   .gu-modal.gu-modal--video { padding-block: 44px 14px; padding-inline: 12px; inline-size: calc(100% - 24px); }
+  /* Room for the longest cue (de, 132 characters): 4 lines from 360px, 5 below. */
+  .gu-video__cue { font-size: 1rem; min-block-size: calc(4em * 1.35); }
+}
+@media (max-width: 359px) {
+  .gu-video__cue { min-block-size: calc(5em * 1.35); }
 }
 @media (prefers-reduced-motion: reduce) {
   .gu-hero__video { transition: none; }

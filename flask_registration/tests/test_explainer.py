@@ -77,6 +77,20 @@ def test_the_card_on_the_home_page(app, switch):
     assert re.search(r'<img src="[^"]*poster_thumb\.jpg[^"]*" alt="" loading="lazy"', page)
 
 
+def test_the_subtitle_stands_under_the_video(app, switch):
+    """30 December 2026: the active subtitle as plain text right under the video and before the
+    transcript (explainer.js fills it), not on the picture; the track stays as it was."""
+    switch(True)
+    page = _page(app.test_client(), '/')
+    window = page[page.index('id="guExplainer"'):]
+    assert window.count('gu-video__cue') == 1
+    cue = re.search(r'<p class="gu-video__cue"[^>]*></p>', window).group(0)
+    assert 'aria-hidden="true"' in cue and 'hidden' in cue.replace('aria-hidden', '')
+    assert window.index('</video></div>') < window.index('gu-video__cue') < window.index('gu-video__transcript')
+    track = re.search(r'<track[^>]*>', window).group(0)
+    assert 'kind="subtitles"' in track and re.search(r'\sdefault(\s|>)', track)
+
+
 def test_a_member_sees_the_card_too(app, switch, people):
     switch(True)
     page = _page(_login(app, people[0]), '/')
