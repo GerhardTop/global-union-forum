@@ -12,7 +12,9 @@ Hiermee maak je de uitlegvideo opnieuw, in vijf talen (nl, en, de, es, fr). De a
 - `audio/<taal>/beeld01.mp3` tot `beeld11.mp3`: de stem per deel (ElevenLabs, Eleven v4). In `beeld07.mp3` zit 2 seconden rust na de zin over feiten; `beeld07_orig.mp3` is zonder.
 - `script_talen.json`: de gesproken tekst per taal.
 
-Stemmen: nl Lotte, en Cristina - Kind & Knowledgable, de Juna - Natural, Authentic, es Lulú - Warm & Natural, fr Emilie - Pro.
+Stemmen: nl Lotte, en Cristina - Kind & Knowledgable, de Juna - Natural, Authentic, es Lulú - Warm & Natural, fr Emilie - Pro, ja Yoshi M - Calm & Clear Customer Care, pt Claudia - Friendly, pt_BR Fernanda - Formal, Polite and Direct, it Cecilia - Fresh Female Narrator, pl Olenka - Warm & Youthful Female, ko Yoonkyung - Calm Korean Female.
+
+Van ja, pt, pt_BR, it, pl en ko staan de opnames in `audio/<taal>/`, maar de video's voor deze talen zijn nog niet gemaakt (er is nog geen tekst in `script_talen.json` en `langdata.py`).
 
 ## Opnieuw maken
 1. `tools/uitlegvideo/setup.sh` zet alles klaar in `/home/claude/video`.
