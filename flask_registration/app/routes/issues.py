@@ -35,7 +35,7 @@ from app import phase_guide
 from app.models import FACT_DIRECTIONS, FACT_KIND, Issue, IssueFollowup, IssueProposal, Post
 from sqlalchemy.orm import joinedload
 from app.routes.forum import (_auto_translate, _fact_form, _fact_phase_open, _new_fact, _require_csrf,
-                              _rules_first_redirect, _thread_context, refuse_if_suspended)
+                              _rules_first_redirect, _thread_context, dialogue_on, refuse_if_suspended)
 from app.utils import _pop_form_state, _pop_form_state_if, _stash_form_state, safe_next
 
 issues_bp = Blueprint("issues", __name__)
@@ -620,8 +620,23 @@ def proposal(issue_id, proposal_id):
     _preload_translations(issue, proposal)  # after the last commit (a commit empties the cache)
     from app import background_figures
     chart_views = background_figures.chart_cards(issue_facts, i18n.current())
+    # PROPOSAL_DIALOGUE: the discussion of this proposal, per version, with the
+    # code of the discussion of the issue (forum._thread_context).
+    discussion, versions = {}, None
+    if dialogue_on() and issue.thread is not None:
+        version_rows = ip.versions(proposal)
+        discussion = _thread_context(issue.thread, proposal=proposal,
+                                     version_numbers=[v.number for v in version_rows] or [1])
+        by_number = {row['number']: row for row in discussion['proposal_versions']}
+        versions = [{'version': v, 'discussion': by_number[v.number]} for v in version_rows]
+        discussion['my_reported_ids'] = discussion['my_reported_ids'] | _reported_fact_ids(issue_fact_ids)
+    else:
+        discussion['my_reported_ids'] = _reported_fact_ids(issue_fact_ids)
+    discussion.update(fact_box)
+    for key in ('auto_translate', 'fact_marks'):   # the page passes its own
+        discussion.pop(key, None)
     # Step 3b (E): without voting no number of supporters.
-    return render_template('issues/proposal.html', issue=issue, proposal=proposal,
+    return render_template('issues/proposal.html', issue=issue, proposal=proposal, dialogue=versions is not None,
                            count=count if issue.has_voting else None,
                            chart_views=chart_views,
                            auto_translate=_auto_translate(),
@@ -634,16 +649,16 @@ def proposal(issue_id, proposal_id):
                            can_add_fact=_can_add_fact(issue),
                            vote=_vote_context(proposal, count, ask_participant, participant_saved, vote_tallies),
                            vote_tallies=vote_tallies,
-                           versions=_versions_with_reactions(proposal), current_version=ip.current_version(proposal),
+                           versions=versions if versions is not None else _versions_with_reactions(proposal),
+                           current_version=ip.current_version(proposal),
                            can_react=_can_react(issue), remaining=issues.remaining(issue),
                            rail_facts=fact_signals.listing(issue_facts, order='kwaliteit'),
                            rail_proposals=rail_proposals, rail_shown=RAIL_SHOWN,
                            rail_versions=rail_versions, big=_enlarged_proposals(issue, rail_versions),
-                           big_facts=_enlarged_facts(issue_facts), **fact_box,
+                           big_facts=_enlarged_facts(issue_facts),
                            can_propose=ip.can_propose(issue, current_user),
                            reaction_counts=reaction_counts, new_discussion=new_discussion,
-                           fact_marks=fact_signals.marked_ids(issue_fact_ids),
-                           my_reported_ids=_reported_fact_ids(issue_fact_ids))
+                           fact_marks=fact_signals.marked_ids(issue_fact_ids), **discussion)
 
 
 def _versions_with_reactions(proposal):

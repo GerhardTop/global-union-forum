@@ -16,7 +16,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Gebruiker (gepland) | (gebruikersmoderatie) | docs/design/gebruiker.html |
 | Meldingen instellen | /profiel/meldingen | docs/design/notificaties.html |
 | Meldingen: het belletje in de kop (met en zonder aantal), de pagina Meldingen met ongelezen en gelezen regels, de lege pagina en de samenvattingen (meldingen, stap M1) | kop, /meldingen, /meldingen/samenvatting | docs/design/meldingen.html |
-| Voorstel bekijken en aanpassen | /vraagstuk/<id>/voorstel/<pid> | docs/design/voorstel.html |
+| Voorstel bekijken en aanpassen, met de dialoog per versie (PROPOSAL_DIALOGUE, 30 december 2026) | /vraagstuk/<id>/voorstel/<pid> | docs/design/voorstel.html |
 | Voorstellen vergroot (in-pagina) | /vraagstuk/<id>/voorstel/<pid> (vergroot) en /vraagstuk/<id> (vergroot) | docs/design/voorstel-vergroot.html |
 | Feit toevoegen (in-pagina) | /vraagstuk/<id> (feitenkolom vergroot, invoervak) | docs/design/feit-toevoegen.html |
 | Feitacties op de kaart | /vraagstuk/<id> (feitenkolom vergroot) | docs/design/feit-acties.html |

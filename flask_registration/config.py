@@ -172,6 +172,11 @@ class Config:
     # Step 1q (D): "1" switches on the blue dot before what is new (lists, the
     # issue page, the menu item Event) and the semi-live event page. Off by default.
     NEW_MARKERS = os.environ.get("NEW_MARKERS", "") == "1"
+    # The dialogue at a proposal (step 1 and 2 of the build order of 30 December
+    # 2026): "1" makes the reactions at a proposal the same discussion as at the
+    # issue (replies, branches, Best or Time) and notifies who reacted or supports
+    # when a proposal gets a new version. Off by default.
+    PROPOSAL_DIALOGUE = os.environ.get("PROPOSAL_DIALOGUE", "") == "1"
     # Step 1t2 (B1): the discussion refreshes by itself, for a signed in reader,
     # only while the tab is visible: every LIVE_DISCUSSION_ACTIVE_SECONDS when the
     # reader scrolled, typed or clicked in the last LIVE_DISCUSSION_ACTIVE_WINDOW

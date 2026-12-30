@@ -4854,6 +4854,10 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 
 .gu-pv__section { margin-top: 26px; }
 .gu-pv__disc { padding-top: 16px; border-top: 1px solid var(--gu-n-100); }
+/* PROPOSAL_DIALOGUE: the heading of the discussion of the current version with Best or Time on the right. */
+.gu-pv__dischead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 12px; }
+.gu-pv__dischead .gu-pv__h { margin: 0; }
+.gu-pv__disc .gu-composer { margin-top: 16px; }
 .gu-pv__h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.9375rem; font-weight: 600; color: var(--gu-fg-1); }
 .gu-pv__h--sub { margin-top: 16px; font-size: 0.875rem; }
 .gu-pv__n { font-size: 0.8125rem; font-weight: 500; color: var(--gu-fg-3); }

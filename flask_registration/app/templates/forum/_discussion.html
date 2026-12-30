@@ -15,27 +15,7 @@
 {% if branch_root or thread.is_closed %}
 {% elif current_user.can_contribute() and (contrib_open is not defined or contrib_open) %}
 {#- Step 1o5 (T13, R5): no composer while the platform is closed (an event between its days). #}
-<form class="gu-composer" id="composer" method="POST" action="{{ url_for('forum.forum_thread', thread_id=thread.id) }}" enctype="multipart/form-data">
-  {% if reply_form.meta.csrf %}{{ reply_form.csrf_token(id=False) }}{% endif %}
-  {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
-  {#- Step 1r2 (6a, T1): a visible label above the field. #}
-  {# TRANSLATORS: visible label above the field for a new contribution in the discussion (two words). #}
-  <label class="gu-composer__label" for="composerBody">{{ _('Your contribution') }}</label>
-  <textarea
-    class="gu-composer__input"
-    name="body"
-    id="composerBody"
-    data-draft="contribution"
-    rows="3"
-    placeholder="{{ _('Write your reply. Be concrete (a thought, a question, a pushback).') }}"
-  ></textarea>
-  <div class="gu-composer__actions">
-    <span class="gu-composer__hint"></span>
-    <button type="submit" class="gu-btn gu-btn--primary" id="composerSubmit" disabled>
-      {{ _('Post') }} <span class="gu-arrow"></span>
-    </button>
-  </div>
-</form>
+{% include 'forum/_composer.html' %}
 {% elif current_user.is_authenticated %}
 {# Ingelogd zonder akkoord op de gedragsregels (nieuwe registratie): eerst akkoord. #}
 <div class="gu-composer gu-composer--locked">

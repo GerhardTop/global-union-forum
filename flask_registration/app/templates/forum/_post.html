@@ -188,7 +188,7 @@
     {% if current_user.is_authenticated %}
     <form method="POST" action="{{ url_for('profile.profiel_vertaalvoorkeur') }}" style="display:inline;">
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
-      <input type="hidden" name="next" value="{{ url_for('forum.forum_thread', thread_id=thread.id) }}">
+      <input type="hidden" name="next" value="{{ request.path if (reply_proposal is defined and reply_proposal) else url_for('forum.forum_thread', thread_id=thread.id) }}">
       {% if not auto_translate %}
         <input type="hidden" name="auto_translate" value="1">
       {% endif %}
@@ -251,6 +251,8 @@
       {% if reply_form.meta.csrf %}{{ reply_form.csrf_token(id=False) }}{% endif %}
       {% if return_to %}<input type="hidden" name="return_to" value="{{ return_to }}">{% endif %}
       <input type="hidden" name="parent_id" value="{{ post.id }}">
+      {#- PROPOSAL_DIALOGUE: the proposal page this reply comes from (the server checks it against the parent). #}
+      {%- if reply_proposal is defined and reply_proposal %}<input type="hidden" name="issue_proposal_id" value="{{ reply_proposal }}">{% endif %}
       {# TRANSLATORS: visible label above the field for a reply to a contribution (two words). #}
       <label class="gu-composer__label" for="reply-body-{{ post.id }}">{{ _('Your reply') }}</label>
       <textarea
