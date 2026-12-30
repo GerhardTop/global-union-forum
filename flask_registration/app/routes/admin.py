@@ -819,7 +819,7 @@ def ai_usage_page():
         purposes = [(_AI_PURPOSE_LABELS.get(p, lambda p=p: p)(), p, data['purposes'][p])
                     for p in ai_usage.PURPOSES if p in data['purposes']]
         purposes += [(p, p, line) for p, line in data['purposes'].items() if p not in ai_usage.PURPOSES]
-        months.append((i18n.format_date(date(year, month, 1), 'LLLL yyyy', locale=locale), data, purposes))
+        months.append((format_date(date(year, month, 1), i18n.date_pattern('LLLL yyyy', locale), locale=locale), data, purposes))
     cap = ai_usage.limit()
     used = ai_usage.tokens_this_month()
     return render_template('admin/ai_usage.html', months=months, cap=cap, used=used,
@@ -928,8 +928,8 @@ def _metrics_page(errors=None, form_values=None, status=200):
 
     def month_date(month):
         return date(int(month[:4]), int(month[5:7]), 1)
-    short = [i18n.format_date(month_date(m), 'MMM yyyy', locale=locale) for m in months]
-    long = [i18n.format_date(month_date(m), 'LLLL yyyy', locale=locale) for m in months]
+    short = [format_date(month_date(m), i18n.date_pattern('MMM yyyy', locale), locale=locale) for m in months]
+    long = [format_date(month_date(m), i18n.date_pattern('LLLL yyyy', locale), locale=locale) for m in months]
     # The last finished month and the one before it, for the numbers under each chart.
     now = metrics.current_month()
     last_i = len(months) - 2 if months and months[-1] == now else len(months) - 1

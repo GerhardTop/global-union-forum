@@ -172,13 +172,13 @@ def date_pattern(pattern, locale=None):
 def format_date(value, pattern='medium', **kwargs):
     """flask_babel.format_date with the pattern in the order of the language (date_pattern)."""
     import flask_babel
-    return flask_babel.format_date(value, date_pattern(pattern, kwargs.get('locale')), **kwargs)
+    return flask_babel.format_date(value, date_pattern(pattern), **kwargs)
 
 
 def format_datetime(value, pattern='medium', **kwargs):
     """flask_babel.format_datetime with the pattern in the order of the language (date_pattern)."""
     import flask_babel
-    return flask_babel.format_datetime(value, date_pattern(pattern, kwargs.get('locale')), **kwargs)
+    return flask_babel.format_datetime(value, date_pattern(pattern), **kwargs)
 
 
 # Step 1o8 (C): the vowels before which French writes "d'" instead of "de" (an h does not count).
