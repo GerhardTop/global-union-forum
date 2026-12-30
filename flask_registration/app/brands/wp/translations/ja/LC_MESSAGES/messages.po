@@ -1,0 +1,469 @@
+# The texts of Wikipolitics that differ from the shared catalogue (27 December 2026; Japanese 30 December 2026).
+# Only whole sentences; the msgid is the shared one. See CLAUDE.md.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wikipolitics\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "How does an issue go, from discussion to vote?"
+msgstr "課題は、対話から投票までどのように進みますか？"
+
+msgid "Someone starts an issue with a question or problem. In the first phase, facts and discussion, you bring in facts, research and media and discuss it together. Proposals come out of that. After that, the proposer can revise a proposal. Then there is a vote. If the initiator chose so, a summary proposal follows, with a new vote. Finally there is the follow-up phase: what happens with it, such as lobbying, media or implementation."
+msgstr "誰かが質問や問題を出して課題を始めます。最初のフェーズ「事実と対話」では、事実、研究、メディアを持ち寄り、一緒に話し合います。そこから提言が生まれます。その後、提言者は提言を修正できます。次に投票が行われます。発起人がそう選んだ場合は、まとめの提言が続き、改めて投票が行われます。最後はフォローアップのフェーズです。ロビー活動、メディア、実施など、その結果がどうなるかを追います。"
+
+msgid "How do proposals come about, and how is the vote held?"
+msgstr "提言はどのように生まれ、投票はどのように行われますか？"
+
+msgid "Proposals come out of the discussion. A proposal goes on the voting list as soon as enough people support it. Each proposal is voted on with for, against or abstain. Based on all proposals and the discussion, the initiator can adjust the issue and make a summary proposal. The participants can then vote on that again."
+msgstr "提言は対話から生まれます。十分な人が支持すると、提言は投票リストに載ります。各提言について、賛成、反対、棄権で投票します。発起人は、すべての提言と対話をもとに課題を見直し、まとめの提言を出すことができます。参加者はそれについて改めて投票できます。"
+
+msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
+msgstr "対話を前に進める投稿に自動的に与えられるメダルです。新しい論点や、出典による裏付けなどが該当します。品質マークが付かなくても、罰ではありません。文体や語学力は評価に含まれません。"
+
+msgid "How does the order Best work in a discussion?"
+msgstr "対話の並び順「ベスト」はどのような仕組みですか？"
+
+msgid "We want you to be able to join the discussion freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
+msgstr "ここで誰に対しても説明する必要なく、自由に対話に参加してほしいからです。ユーザー名ならそれが可能です。多くの国では、政治への参加が危険を伴うことがあります。身元確認という壁があると、まさに私たちが届けたい人たちを締め出してしまいます。"
+
+msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
+msgstr "投稿は残りますが、あなたの名前とは切り離されます。こうすることで、ほかの人が参加した対話や投票のつながりが保たれます。消えるのは、あなたとの結び付きだけです。"
+
+msgid "Making proposals"
+msgstr "提言づくり"
+
+msgid "Adjust the proposals"
+msgstr "提言の修正"
+
+msgid "Summary proposal"
+msgstr "まとめの提言"
+
+msgid "Facts and discussion"
+msgstr "事実と対話"
+
+msgid "Revise the proposal"
+msgstr "提言の修正"
+
+msgid "Forum · proposal"
+msgstr "フォーラム・提言"
+
+msgid "Your proposal reaches the threshold or moves a phase on"
+msgstr "提言が基準に達した、または次のフェーズに進んだとき"
+
+msgctxt "notification subject"
+msgid "a proposal"
+msgstr "提言"
+
+#, python-format
+msgid "Your proposal on %(title)s has enough support and is on the voting list."
+msgstr "%(title)sへのあなたの提言が十分な支持を集め、投票リストに載りました。"
+
+#, python-format
+msgid "A new voting round on your proposal %(title)s has opened."
+msgstr "あなたの提言%(title)sについて、新しい投票ラウンドが始まりました。"
+
+#, python-format
+msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
+msgstr "あなたの提言%(title)sが次のフェーズ%(phase)sに進みました。"
+
+msgid "News about your proposal"
+msgstr "あなたの提言に関するお知らせ"
+
+msgid "Proposals"
+msgstr "提言"
+
+msgid "Versions of a proposal"
+msgstr "提言の版"
+
+msgid "The statement of a proposal can only be changed in the revision phase."
+msgstr "提言の要旨は、修正フェーズでのみ変更できます。"
+
+msgid "You already support this proposal."
+msgstr "この提言はすでに支持しています。"
+
+msgid "The proposal has been deleted."
+msgstr "提言を削除しました。"
+
+msgid "Make your point as specific as possible: an example, a figure, a proposal. One clear argument beats ten vague ones."
+msgstr "できるだけ具体的に伝えてください：例、数字、提言など。あいまいな意見10個より、明確な意見1つのほうが伝わります。"
+
+msgid "When you last opened an issue or a proposal, so that we can show you what is new since then."
+msgstr "課題や提言を最後に開いた日時。それ以降の新しい内容をお知らせするためです。"
+
+msgid "Drafts: what you type in a contribution, reaction, issue, proposal or fact is kept for a while in your own browser, not on our server, so it is not lost when the page reloads or you sign in again. It is removed when you post it, cancel or sign out."
+msgstr "下書き：投稿、返信、課題、提言、事実に入力した内容は、サーバーではなくあなた自身のブラウザに一時的に保存されます。そのため、ページを再読み込みしたり、もう一度ログインしたりしても消えません。投稿、キャンセル、ログアウトをすると削除されます。"
+
+msgid "Proposals: maximum duration per phase"
+msgstr "提言：フェーズごとの最長期間"
+
+msgid "A public proposal has a fixed schedule. The starter chooses a duration per phase, up to these maximums. New maximums apply to new proposals; existing schedules stay as they are."
+msgstr "公開の提言には決まった日程があります。始めた人は、この上限までフェーズごとの期間を選びます。新しい上限は新しい提言に適用され、すでにある日程はそのままです。"
+
+#, python-format
+msgid "Issues, proposals, their versions, the follow-up updates and facts are translated into every language right after saving. Below: the fields that still have no current translation. The hourly tick translates at most %(num)d of them; the button translates the backlog now, in the background."
+msgstr "課題、提言、そのバージョン、フォローアップの更新、事実は、保存するとすぐにすべての言語に翻訳されます。以下は、まだ最新の翻訳がない項目です。1時間ごとの処理で最大%(num)d件を翻訳します。ボタンを押すと、残りを今すぐバックグラウンドで翻訳します。"
+
+msgid "What changed in the proposals you follow:"
+msgstr "フォロー中の提言の変更点："
+
+msgid "You receive this because you follow these proposals. You can turn off the email in your profile:"
+msgstr "これらの提言をフォローしているため、このメールが届いています。メールはプロフィールで停止できます："
+
+#, python-format
+msgid "%(num)d proposal"
+msgid_plural "%(num)d proposals"
+msgstr[0] "%(num)d件の提言"
+
+msgctxt "delete count"
+msgid "proposal"
+msgid_plural "proposals"
+msgstr[0] "提言"
+
+msgctxt "delete count"
+msgid "message in the discussion"
+msgid_plural "messages in the discussion"
+msgstr[0] "件の対話のメッセージ"
+
+msgid "Support needed for a proposal"
+msgstr "提言に必要な支持"
+
+msgid "With 0 a proposal goes to the vote straight away."
+msgstr "0にすると、提言はすぐに投票に進みます。"
+
+msgid "End with a summary proposal"
+msgstr "まとめの提言で締めくくる"
+
+msgid "The event disappears with all its issues, proposals and votes."
+msgstr "イベントは、すべての課題、提言、投票とともに削除されます。"
+
+msgid "The proposals go to the vote. The voting rules are fixed."
+msgstr "提言は投票に進みます。投票ルールは確定します。"
+
+msgid "Participants can then no longer add new proposals or facts."
+msgstr "参加者は、新しい提言や事実を追加できなくなります。"
+
+msgid "Voting on the summary proposal closes and the result is fixed."
+msgstr "まとめの提言への投票が締め切られ、結果が確定します。"
+
+msgid "The issue has been reopened for discussion"
+msgstr "課題は対話のために再び開かれました"
+
+msgid "no proposals were on the voting list."
+msgstr "投票リストに提言がありませんでした。"
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open until %(date)s"
+msgstr "まとめの提言%(statement)s：%(date)sまで投票受付中"
+
+#, python-format
+msgid "Summary proposal %(statement)s: rejected, no valid votes"
+msgstr "まとめの提言%(statement)s：否決（有効票なし）"
+
+#, python-format
+msgid "Summary proposal %(statement)s: adopted with %(pct)s%% in favour"
+msgstr "まとめの提言%(statement)s：賛成%(pct)s%%で可決"
+
+#, python-format
+msgid "Summary proposal %(statement)s: rejected with %(pct)s%% in favour"
+msgstr "まとめの提言%(statement)s：賛成%(pct)s%%で否決"
+
+msgid "In discussion"
+msgstr "対話中"
+
+msgid "Bring in facts and arguments and discuss the proposal."
+msgstr "事実と論拠を出し合い、提言について話し合います。"
+
+msgid "The proposer revises the proposal based on the discussion."
+msgstr "提言者が対話をもとに提言を修正します。"
+
+msgid "Phases of the proposal"
+msgstr "提言のフェーズ"
+
+msgid "Lay the proposal before the public again: a new voting period on the same statement. Facts and discussion stay."
+msgstr "提言をもう一度公開で問います。同じ提言の要旨について、新しい投票期間を設けます。事実と対話はそのまま残ります。"
+
+msgid "A proposal"
+msgstr "提言"
+
+msgid "Kind of proposal"
+msgstr "提言の種類"
+
+msgid "Public proposal"
+msgstr "公開提言"
+
+msgid "Choose a kind of proposal."
+msgstr "提言の種類を選んでください。"
+
+msgid "Start proposal"
+msgstr "提言を始める"
+
+msgid "Proposal"
+msgstr "提言"
+
+msgid "You follow this proposal. You get at most one summary a day."
+msgstr "この提言をフォローしています。まとめは1日に最大1回届きます。"
+
+msgid "Follow this proposal"
+msgstr "この提言をフォローする"
+
+msgid "Reopening takes the issue back to the facts phase with a new schedule. Proposals, support and votes are kept, and the results are no longer final."
+msgstr "再開すると、課題は新しい日程で事実のフェーズに戻ります。提言、支持、投票はそのまま残り、結果は確定ではなくなります。"
+
+msgid "Yes, reopen this issue for discussion"
+msgstr "はい、この課題を対話のために再開します"
+
+msgid "Why this proposal? Refer to the discussion and the facts."
+msgstr "なぜこの提言なのですか？対話と事実に触れてください。"
+
+msgid "A summary proposal is now being made based on all proposals and the discussion. The participants then vote on it again."
+msgstr "すべての提言と対話をもとに、まとめの提言を作成しています。その後、参加者がもう一度投票します。"
+
+msgid "The initiator is now making a summary proposal based on all proposals and the discussion. The participants then vote on it again."
+msgstr "発起人が、すべての提言と対話をもとにまとめの提言を作成しています。その後、参加者がもう一度投票します。"
+
+msgid "As the initiator, you can now make a summary proposal based on all proposals and the discussion."
+msgstr "発起人として、すべての提言と対話をもとにまとめの提言を作成できます。"
+
+msgid "You can now make a summary proposal based on all proposals and the discussion."
+msgstr "すべての提言と対話をもとに、まとめの提言を作成できます。"
+
+msgid "Make the summary proposal"
+msgstr "まとめの提言を作る"
+
+msgid "You support this proposal"
+msgstr "この提言を支持しています"
+
+msgid "This proposal is not on the voting list. Only proposals with enough support are voted on."
+msgstr "この提言は投票リストに載っていません。投票の対象になるのは、十分な支持を集めた提言だけです。"
+
+msgid "Voting on proposals on the voting list opens in the voting phase."
+msgstr "投票リストに載った提言への投票は、投票フェーズで始まります。"
+
+#, python-format
+msgid "%(num)d participant voted on at least one proposal."
+msgid_plural "%(num)d participants voted on at least one proposal."
+msgstr[0] "%(num)d人の参加者が1件以上の提言に投票しました。"
+
+msgid "Filter proposals"
+msgstr "提言を絞り込む"
+
+msgid "No proposals with this status."
+msgstr "このステータスの提言はありません。"
+
+msgid "No proposals yet."
+msgstr "まだ提言はありません。"
+
+#, python-format
+msgid "<a href=\"%(url)s\">Log in</a> to make a proposal."
+msgstr "提言するには<a href=\"%(url)s\">ログイン</a>してください。"
+
+#, python-format
+msgid "<a href=\"%(url)s\">Accept the conduct rules</a> to make a proposal."
+msgstr "提言するには<a href=\"%(url)s\">行動規範に同意</a>してください。"
+
+#, python-format
+msgid "Only proposals with enough support are voted on. Adopted with more than %(pct)s%% in favour of the valid votes."
+msgstr "投票の対象になるのは、十分な支持を集めた提言だけです。有効票のうち賛成が%(pct)s%%を超えると可決されます。"
+
+msgid "At the end, the initiator can make a summary proposal, which is voted on again."
+msgstr "最後に、発起人がまとめの提言を作成でき、それについてもう一度投票が行われます。"
+
+msgid "Adjust the proposal"
+msgid_plural "Adjust the proposals"
+msgstr[0] "提言の修正"
+
+msgid "Link to a proposal"
+msgstr "提言に関連付ける"
+
+#, python-format
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it again, for %(days)s days, with the same threshold."
+msgstr "すべての提言と対話をもとに、まとめの提言を1つ作成します。参加者は同じ基準で、%(days)s日間もう一度投票します。"
+
+msgid "The proposals and their results"
+msgstr "提言とその結果"
+
+msgid "Submit the summary proposal"
+msgstr "まとめの提言を提出"
+
+msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
+msgstr "この数の支持が集まると、提言は投票にかけられます。0にすると、すぐに投票にかけられます。"
+
+msgid "With this proposal"
+msgstr "この提言の事実"
+
+msgid "Anyone can link facts, also facts that argue against the proposal. The direction stays visible."
+msgstr "提言に反対する事実も含め、誰でも事実を関連付けられます。賛否の方向は表示されたままです。"
+
+msgid "This proposal is hidden. Only moderators can still see it."
+msgstr "この提言は非表示です。見られるのはモデレーターだけです。"
+
+msgid "Adjust proposal"
+msgstr "提言を修正"
+
+msgid "Withdraw proposal"
+msgstr "提言を取り下げる"
+
+msgid "You can withdraw your own proposal as long as nobody has reacted yet."
+msgstr "まだ誰も反応していなければ、自分の提言を取り下げることができます。"
+
+msgid "New proposal"
+msgstr "新しい提言"
+
+msgid "Make a new proposal"
+msgstr "新しい提言をする"
+
+msgid "The fact goes into the shared list of this issue and is linked to your proposal."
+msgstr "事実はこの課題の共有リストに入り、あなたの提言にリンクされます。"
+
+msgid "Post proposal"
+msgstr "提言を投稿"
+
+msgid "Others can support your proposal."
+msgstr "ほかの参加者があなたの提言を支持できます。"
+
+msgid "Discussion"
+msgstr "対話"
+
+msgid "This issue has no discussion yet."
+msgstr "この課題にはまだ対話がありません。"
+
+msgid "You earn a quality mark with a well argued contribution to a discussion."
+msgstr "品質マークは、対話への根拠のしっかりした投稿で得られます。"
+
+msgid "Permanently delete proposal"
+msgstr "提言を完全に削除"
+
+msgctxt "delete count"
+msgid "proposal version"
+msgid_plural "proposal versions"
+msgstr[0] "件の提言のバージョン"
+
+msgctxt "delete count"
+msgid "reaction to the proposal"
+msgid_plural "reactions to the proposal"
+msgstr[0] "件の提言への反応"
+
+msgid "Which proposals"
+msgstr "表示する提言"
+
+msgid "No hidden proposals."
+msgstr "非表示の提言はありません。"
+
+msgid "No visible proposals."
+msgstr "表示中の提言はありません。"
+
+msgid "Hide proposals here and make them visible again"
+msgstr "ここで提言を非表示にし、再び表示する"
+
+msgid "Delete proposals under this issue"
+msgstr "この課題の提言を削除する"
+
+msgid "Deleting proposals is turned off for moderators"
+msgstr "モデレーターによる提言の削除はオフになっています"
+
+#, python-format
+msgid "A senior moderator may delete all proposals. An admin may do everything. You set these rights under %(rights_word)s."
+msgstr "シニアモデレーターはすべての提言を削除できます。管理者はすべての操作ができます。これらの権限は%(rights_word)sで設定します。"
+
+#, python-format
+msgid "A senior moderator may delete all proposals. An admin may do everything. An admin sets these rights under %(rights_word)s."
+msgstr "シニアモデレーターはすべての提言を削除できます。管理者はすべての操作ができます。これらの権限は管理者が%(rights_word)sで設定します。"
+
+msgid "Proposal · reason"
+msgstr "提言・理由"
+
+msgid "Click <strong>Manage</strong> next to an issue to hide or delete proposals and to manage the issue. The issue label on a report leads to the same page."
+msgstr "課題の横の<strong>管理</strong>をクリックすると、提言を非表示にしたり削除したり、課題を管理したりできます。通報についている課題のラベルからも同じページに移動します。"
+
+msgid "Reported proposal"
+msgstr "通報された提言"
+
+msgid "The proposal in the conversation"
+msgstr "話し合いの中の提言"
+
+msgid "Reports on this proposal"
+msgstr "この提言への通報"
+
+msgid "This is your own proposal: another moderator decides."
+msgstr "自分の提言です。ほかのモデレーターが判断します。"
+
+msgid "Choose what happens to the proposal. The author is notified and can object."
+msgstr "提言をどうするか選んでください。作成者に通知が届き、異議を申し立てることができます。"
+
+msgid "Do nothing, the proposal stays"
+msgstr "何もしない（提言は残ります）"
+
+msgid "on a proposal"
+msgstr "提言への投稿"
+
+msgid "A proposal is not moved or hidden on its own. Deleting a whole proposal comes in a later step."
+msgstr "提言だけを移動したり非表示にしたりすることはできません。提言全体の削除は、今後のステップで追加されます。"
+
+msgid "By default a senior moderator only deletes proposals; deleting issues then stays with the admin."
+msgstr "標準では、シニアモデレーターが削除できるのは提言だけです。課題の削除は管理者が行います。"
+
+msgid "Moderators may delete proposals under their own issue"
+msgstr "モデレーターは自分の課題の提言を削除できる"
+
+msgid "When this is off, a moderator can only hide those proposals, not delete them."
+msgstr "オフの場合、モデレーターはそれらの提言を非表示にできるだけで、削除はできません。"
+
+msgid "Have your say"
+msgstr "課題"
+
+#, python-format
+msgid "Bring in facts, take part in the discussion and make a proposal. If %(num)d person supports your proposal, it goes on the voting list."
+msgid_plural "Bring in facts, take part in the discussion and make a proposal. If %(num)d people support your proposal, it goes on the voting list."
+msgstr[0] "事実を出し合い、対話に参加して、提言をしましょう。%(num)d人が提言を支持すると、投票リストに載ります。"
+
+msgid "Bring in facts, take part in the discussion and make a proposal."
+msgstr "事実を出し合い、対話に参加して、提言をしましょう。"
+
+msgid "Whoever made a proposal can now improve it. Every change becomes a new version, so you can see what changed."
+msgstr "提言をした人は、ここで提言を改善できます。変更するたびに新しい版になるので、何が変わったかがわかります。"
+
+#, python-format
+msgid "Vote on every proposal on the voting list. A proposal is adopted with more than %(pct)s%% in favour."
+msgstr "投票リストのすべての提言に投票してください。賛成が%(pct)s%%を超えると、提言は採択されます。"
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Then you vote on it once more."
+msgstr "発起人が、すべての提言と対話をもとに一つの提言をまとめます。その後、もう一度それに投票します。"
+
+msgid "Whoever made a proposal improves it with what they heard."
+msgstr "提言をした人が、寄せられた意見をもとに提言を改善します。"
+
+msgid "The proposals on the voting list are voted on."
+msgstr "投票リストの提言に投票します。"
+
+msgid "Read the facts and the discussion"
+msgstr "事実と対話を読む"
+
+msgid "Take part in the discussion"
+msgstr "対話に参加する"
+
+msgid "Make a proposal or support one"
+msgstr "提言するか、提言を支持する"
+
+msgid "Make a proposal"
+msgstr "提言する"
+
+msgid "Respond to a proposal"
+msgstr "提言にコメントする"
+
+msgid "Adjust your own proposal"
+msgstr "自分の提言を修正する"
+
+msgid "Read the proposals and the facts"
+msgstr "提言と事実を読む"
+
+msgid "See the result per proposal"
+msgstr "提言ごとの結果を見る"
+
+msgid "Vote on the summary proposal later"
+msgstr "後でまとめの提言に投票する"
+

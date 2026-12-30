@@ -130,6 +130,7 @@ Wikipolitics heeft eigen woorden (`app/brands/wp/translations/ja/`): aanbeveling
 | recommendation | aanbeveling | 提言 | Het woord van een burgerberaad of adviesraad voor een aanbeveling. |
 | summary recommendation | samenvattende aanbeveling | まとめの提言 | Volgt まとめ提案. |
 | dialogue | dialoog | 対話 | Het gangbare woord voor een open gesprek tussen burgers. |
+| proposer (wie een aanbeveling doet) | indiener | 提言者 | Volgt 提言; in het gedeelde Japans 提案者. |
 
 ## Landnamen
 

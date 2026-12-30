@@ -7,7 +7,7 @@ there is no command of its own. An AppSetting row (MARKER) marks it as made,
 so an issue a moderator deletes does not come back. The marker of the first
 version (OLD_MARKERS) does not stop the second and never makes the first again.
 
-The file, per text one object with the five languages:
+The file, per text one object with every enabled language:
   gebruikers     {name: {"land": ISO2, "taal": language}}: every account has a
                  country it shows next to its name, and writes in its language;
   vraagstukken   [{titel, inleiding, thema, gebied, fase, door, feiten, dialoog,
@@ -107,6 +107,81 @@ def seed_once(now=None):
     db.session.commit()
     log.info('Brand %s: demo version 2 made (%d issues)', tenants.slug(), len(data['vraagstukken']))
     return len(data['vraagstukken'])
+
+
+# ── A language switched on later (30 December 2026) ──────────────────────────
+
+def add_languages():
+    """Give the demo that is already made the texts of a language switched on later
+    (its handwritten translation from the file), at every migration: idempotent. An
+    issue, fact, post or recommendation is found by its author (an account of the
+    demo) and its original text; one that is gone or edited stays as it is, and so does
+    a handwritten translation that is there (a machine translation is replaced).
+    Nothing is made or removed. Returns the number of texts added."""
+    from app.models import AppSetting, Issue, IssueProposal, IssueProposalVersion, Post, Thread, User
+    if not has_demo() or db.session.get(AppSetting, MARKER) is None:
+        return 0
+    data = load()
+    people = {u.username: u for u in User.query.filter(User.email.like('%@' + DEMO_DOMAIN))}
+    added = 0
+
+    def give(obj, field, texts):
+        nonlocal added
+        from app import content_i18n, i18n
+        if obj is None:
+            return
+        for code in i18n.enabled_codes():
+            if texts.get(code) and content_i18n.view(obj, field, code).kind in ('pending', 'machine'):
+                content_i18n.set_translation(obj, field, code, texts[code])
+                added += 1
+
+    for item in data['vraagstukken']:
+        author = people.get(item['door'])
+        if author is None:
+            continue
+        issue = Issue.query.filter_by(created_by_id=author.id, title=item['titel'][author.lang]).first()
+        if issue is None:
+            continue
+        give(issue, 'title', item['titel'])
+        give(issue, 'intro', item['inleiding'])
+        thread = db.session.get(Thread, issue.thread_id) if issue.thread_id else None
+        if thread is None:
+            continue
+        give(thread, 'title_prefix', item['titel'])
+
+        def post(name, texts, **where):
+            user = people.get(name)
+            if user is None:
+                return None
+            return Post.query.filter_by(thread_id=thread.id, user_id=user.id, body=texts[user.lang],
+                                        **where).first()
+        give(post(item['door'], item['inleiding'], is_op=True), 'body', item['inleiding'])
+        for fact in item.get('feiten', ()):
+            found = post(fact['door'], fact['tekst'], kind='feit')
+            give(found, 'body', fact['tekst'])
+            give(found, 'fact_title', fact['titel'])
+        for opening in item.get('dialoog', ()):
+            give(post(opening['door'], opening['tekst']), 'body', opening['tekst'])
+            for answer in opening.get('antwoorden', ()):
+                give(post(answer['door'], answer['tekst']), 'body', answer['tekst'])
+        for rec in item.get('aanbevelingen', ()):
+            user = people.get(rec['door'])
+            if user is None:
+                continue
+            proposal = IssueProposal.query.filter_by(issue_id=issue.id, created_by_id=user.id,
+                                                     statement=rec['stelling'][user.lang]).first()
+            if proposal is None:
+                continue
+            versions = IssueProposalVersion.query.filter_by(proposal_id=proposal.id,
+                                                            statement=proposal.statement).all()
+            for obj in [proposal, *versions]:
+                give(obj, 'statement', rec['stelling'])
+                if obj.explanation:
+                    give(obj, 'explanation', rec.get('toelichting') or {})
+    if added:
+        db.session.commit()
+        log.info('Brand %s: demo texts added in a new language (%d texts)', tenants.slug(), added)
+    return added
 
 
 # ── The old demo ─────────────────────────────────────────────────────────────

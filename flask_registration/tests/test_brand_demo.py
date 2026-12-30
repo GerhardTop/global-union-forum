@@ -4,7 +4,7 @@ part F, and version 2 of 29 December 2026 (docs/demo-wikipolitics-v2.md).
 Migrating the database of a brand with a demo file makes the content once
 (the test database of wp is migrated when it is made, so the demo is there);
 a deleted demo issue does not come back, and the marker of the first version
-does not make anything again. Every text is in the five languages, the
+does not make anything again. Every text is in every enabled language, the
 original in the language of the account that wrote it; no AI is called. The
 accounts of the demo show their country, cannot log in, get no mail, do not
 count in the monthly figures, cannot moderate and cannot vote. The demo of an
@@ -17,19 +17,21 @@ from datetime import datetime, timedelta
 
 import pytest
 
+import config
 from app import brand_demo, content_i18n, db as _db, issue_proposals as ip, tenants
 from app.models import AppSetting, Issue, Post, User
 from app.sources import countries
 from tests.test_themes import _client, _get
 
 DEMO = brand_demo.load('wp')
-LANGUAGES = ('nl', 'en', 'de', 'es', 'fr')
+LANGUAGES = tuple(config.ENABLED_LANGUAGES)
 CLOSING = {
     'nl': 'Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.',
     'en': 'This is an example: the contributions are made up, the facts have a source.',
     'de': 'Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.',
     'es': 'Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.',
     'fr': 'Ceci est un exemple\u00a0: les contributions sont inventées, les faits ont une source.',
+    'ja': 'これは例です。投稿は架空のもので、事実には出典があります。',
 }
 
 
@@ -85,17 +87,17 @@ def test_the_file_has_eight_issues_and_accounts_with_a_country_and_a_language(ap
         assert used == set(DEMO['gebruikers'])
 
 
-def test_every_text_of_the_file_is_in_the_five_languages(app):
+def test_every_text_of_the_file_is_in_every_enabled_language(app):
     for item in DEMO['vraagstukken']:
         for lang in LANGUAGES:
             assert item['titel'][lang].endswith(' (demo)'), (item['titel']['nl'], lang)
             assert item['inleiding'][lang].endswith(CLOSING[lang]), (item['titel']['nl'], lang)
         for where, _who, texts in _texts(item):
-            assert set(texts) == set(LANGUAGES), (item['titel']['nl'], where)
+            assert set(texts) >= set(LANGUAGES), (item['titel']['nl'], where)
             for lang, text in texts.items():
                 assert text.strip() == text and text, (item['titel']['nl'], where, lang)
                 assert '\u2013' not in text and '\u2014' not in text, (where, lang, text)
-                assert '!' not in text, (where, lang, text)
+                assert '!' not in text and '！' not in text, (where, lang, text)
                 if lang == 'fr':
                     assert not re.search(r'\S[?!:;]', text.replace('://', '')), (where, text)
             # The other languages differ from the original (a translation was written).
@@ -110,7 +112,7 @@ def test_the_themes_and_areas_of_the_file_are_those_of_wikipolitics(app, wikipol
             assert item['gebied']['area_scope'] in areas.scopes()
 
 
-# ── made once, in the five languages ─────────────────────────────────────
+# ── made once, in every enabled language ─────────────────────────────────────
 
 def test_migrating_wp_made_the_eight_issues_once(app, wikipolitics):
     with tenants.activate('wp'):
@@ -140,7 +142,7 @@ def test_migrating_wp_made_the_eight_issues_once(app, wikipolitics):
         assert Issue.query.filter(Issue.title.in_(TITLES)).count() == 0
 
 
-def test_every_text_is_stored_in_the_five_languages(app, wikipolitics):
+def test_every_text_is_stored_in_every_enabled_language(app, wikipolitics):
     with tenants.activate('wp'):
         for item, issue in zip(DEMO['vraagstukken'], _demo_issues()):
             posts = issue.thread.posts
@@ -317,3 +319,43 @@ def test_a_visitor_sees_the_demo(app, wikipolitics):
     page = _get(_client(app), '/gesprekken')
     for item in DEMO['vraagstukken']:
         assert item['titel']['nl'] in page
+
+
+# ── a language switched on later (30 December 2026) ──────────────────────
+
+def test_a_language_switched_on_later_gets_its_texts(app, demo_on_test2, monkeypatch):
+    """The demo was made before Japanese was on: at the next migration every text of
+    the file gets its Japanese, once; a machine translation gives way, an edited text
+    keeps what it has, and nothing is made or removed."""
+    item = DEMO['vraagstukken'][0]
+    issues = Issue.query.filter(Issue.title.in_(TITLES)).order_by(Issue.id).all()
+    first = issues[0]
+    # Without Japanese, as before 30 December 2026.
+    for obj, field in ((first, 'title'), (first, 'intro')):
+        from app.models import ContentTranslation
+        ContentTranslation.query.filter_by(object_type=content_i18n.object_type(obj), object_id=obj.id,
+                                           field=field, lang='ja').delete()
+    content_i18n.set_translation(first, 'intro', 'ja', 'machine', is_machine=True)
+    # An edited issue (a moderator changed the title) keeps what it has.
+    edited = issues[1]
+    edited.title = edited.title + ' (edited)'
+    _db.session.commit()
+    content_i18n.clear_cache()
+    count = len(issues)
+    monkeypatch.setattr(config, 'ENABLED_LANGUAGES', list(dict.fromkeys(config.ENABLED_LANGUAGES + ['ja'])))
+    assert brand_demo.add_languages() > 0
+    content_i18n.clear_cache()
+    assert content_i18n.view(first, 'title', 'ja') == (item['titel']['ja'], first.title, first.lang, 'handwritten')
+    assert content_i18n.view(first, 'intro', 'ja').kind == 'handwritten'
+    assert content_i18n.text_for(first, 'intro', 'ja') == item['inleiding']['ja']
+    assert content_i18n.text_for(first.thread, 'title_prefix', 'ja') == item['titel']['ja']
+    opening = [p for p in first.thread.posts if p.is_op][0]
+    assert content_i18n.text_for(opening, 'body', 'ja') == item['inleiding']['ja']
+    fact = sorted((p for p in first.thread.posts if p.kind == 'feit'), key=lambda p: p.id)[0]
+    assert content_i18n.text_for(fact, 'fact_title', 'ja') == item['feiten'][0]['titel']['ja']
+    proposal = sorted(first.issue_proposals, key=lambda p: p.id)[0]
+    assert content_i18n.text_for(proposal, 'statement', 'ja') == item['aanbevelingen'][0]['stelling']['ja']
+    assert content_i18n.view(edited, 'title', 'ja').kind == 'pending'
+    # Once: nothing more to add, nothing made or removed.
+    assert brand_demo.add_languages() == 0
+    assert Issue.query.filter(Issue.id.in_([i.id for i in issues])).count() == count

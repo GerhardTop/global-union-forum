@@ -13,6 +13,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+import config
 from babel.messages.pofile import read_po
 from flask import g
 
@@ -32,8 +34,10 @@ WORDS = {
     ('wp', 'de'): re.compile(r'vorschl|diskus|diskut', re.I),
     ('wp', 'es'): re.compile(r'propuesta|discusi[oó]n|discut|debat', re.I),
     ('wp', 'fr'): re.compile(r'proposition|discussion|discut|débat', re.I),
+    # 30 December 2026: Japanese (提言 for 提案, 対話 for 議論).
+    ('wp', 'ja'): re.compile(r'提案|議論'),
 }
-LANGUAGES = ['nl', 'en', 'de', 'es', 'fr']
+LANGUAGES = list(config.ENABLED_LANGUAGES)
 
 # Shared texts with these words that need no version of Wikipolitics: (msgid start, reason).
 NOT_FOR_WP = [
@@ -75,7 +79,7 @@ def test_there_is_a_catalogue_of_wikipolitics_in_every_language():
 
 @pytest.mark.parametrize('lang', [lang for lang in LANGUAGES if lang not in ('nl', 'en')])
 def test_every_text_of_wikipolitics_in_dutch_is_also_in_this_language(lang):
-    """Each own text of wp in nl has its own version in de, es and fr: filled in and not fuzzy."""
+    """Each own text of wp in nl has its own version in every other enabled language: filled in and not fuzzy."""
     dutch = {_key(m) for m in _catalogue(BRANDS / 'wp' / 'translations' / 'nl' / 'LC_MESSAGES' / 'messages.po') if m.id}
     own = {_key(m): m for m in _catalogue(BRANDS / 'wp' / 'translations' / lang / 'LC_MESSAGES' / 'messages.po')
            if m.id}
@@ -369,9 +373,9 @@ def test_a_prompt_whose_outcome_a_participant_reads_has_the_words_of_the_brand(a
                 assert '"proposal_ids"' in selection and '[proposal ids]' in selection
 
 
-def test_wikipolitics_speaks_the_five_languages_of_the_platform(app, wikipolitics):
+def test_wikipolitics_speaks_the_languages_of_the_platform(app, wikipolitics):
     """The language choice in the header and the footer, /lang/<code> with its cookie and the
-    language of the browser: in Wikipolitics the five languages of config.py, as in gu."""
+    language of the browser: in Wikipolitics the enabled languages of config.py, as in gu."""
     env = {tenants.ENVIRON_KEY: 'wp'}
     with tenants.activate('wp'):
         assert [language['code'] for language in i18n.enabled_languages()] == LANGUAGES
@@ -381,7 +385,7 @@ def test_wikipolitics_speaks_the_five_languages_of_the_platform(app, wikipolitic
     for code in LANGUAGES:
         assert f'hreflang="{code}">{code.upper()}</a>' in page
         assert f'hreflang="{code}">{code.upper()}</a>' in footer
-    for code in ('de', 'es', 'fr'):
+    for code in [lang for lang in LANGUAGES if lang not in ('nl', 'en')]:
         client = app.test_client()
         response = client.get(f'/lang/{code}', base_url=WP, environ_overrides=env)
         assert response.status_code in (302, 303)

@@ -76,9 +76,11 @@ def migrate_current():
         app_module._prepare_database()
         db.session.commit()
         rate_limit_storage.create_table(db.engine)
-        # Step 4 (F): the demo of a brand with app/brands/<slug>/demo.json, once.
+        # Step 4 (F): the demo of a brand with app/brands/<slug>/demo.json, once; and the texts of
+        # a language switched on later (30 December 2026), at every migration.
         from app import brand_demo
         brand_demo.seed_once()
+        brand_demo.add_languages()
 
 
 def schema_problems():
