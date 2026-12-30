@@ -355,6 +355,17 @@ SAME_IN_FRENCH = {
 }
 
 
+SAME_IN_JAPANESE = {
+    'https://www.linkedin.com/in/your-name': 'voorbeeldadres in het veld: een LinkedIn-adres heeft Latijnse letters',
+    'name@example.com': 'voorbeeldadres in het veld: een e-mailadres heeft Latijnse letters',
+    'Freedom for all': 'slogan, niet vertaald',
+    '≥ 8.0': 'drempel in cijfers', '≥ 0.75': 'drempel in cijfers', '≥ 6.0': 'drempel in cijfers',
+    '≥ 0.70': 'drempel in cijfers',
+    'WTO': 'afkorting van een organisatie, ook in het Japans', 'FAO/WHO': 'afkortingen van organisaties',
+    'IFRS': 'afkorting van een standaard', 'IASB': 'afkorting van een organisatie',
+}
+
+
 # Per language: the msgids whose translation may equal the msgid, with the
 # reason. A newly enabled language gets its own entry here.
 SAME_AS_MSGID = {
@@ -362,6 +373,7 @@ SAME_AS_MSGID = {
     'de': SAME_IN_GERMAN,
     'es': SAME_IN_SPANISH,
     'fr': SAME_IN_FRENCH,
+    'ja': SAME_IN_JAPANESE,
 }
 
 
