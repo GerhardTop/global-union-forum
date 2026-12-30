@@ -201,18 +201,18 @@ def test_the_threshold_notification_keeps_its_text(app, db, make_user, dialogue)
 
 EXPECTED = {
     1: {'nl': 'Aangepast: ‘P0’', 'en': 'Changed: ‘P0’', 'de': 'Geändert: ‚P0‘',
-        'es': 'Modificadas: «P0»', 'fr': 'Modifiées : « P0 »'},
+        'es': 'Modificadas: «P0»', 'fr': 'Modifiées : « P0 »', 'ja': '変更：「P0」'},
     3: {'nl': 'Aangepast: ‘P0’, ‘P1’ en ‘P2’', 'en': 'Changed: ‘P0’, ‘P1’, and ‘P2’',
         'de': 'Geändert: ‚P0‘, ‚P1‘ und ‚P2‘', 'es': 'Modificadas: «P0», «P1» y «P2»',
-        'fr': 'Modifiées : « P0 », « P1 » et « P2 »'},
+        'fr': 'Modifiées : « P0 », « P1 » et « P2 »', 'ja': '変更：「P0」、「P1」、「P2」'},
     5: {'nl': 'Aangepast: ‘P0’, ‘P1’, ‘P2’ en nog 2', 'en': 'Changed: ‘P0’, ‘P1’, ‘P2’ and 2 more',
         'de': 'Geändert: ‚P0‘, ‚P1‘, ‚P2‘ und 2 weitere', 'es': 'Modificadas: «P0», «P1», «P2» y 2 más',
-        'fr': 'Modifiées : « P0 », « P1 », « P2 » et 2 autres'},
+        'fr': 'Modifiées : « P0 », « P1 », « P2 » et 2 autres', 'ja': '変更：「P0」、「P1」、「P2」ほか2件'},
 }
 
 
 @pytest.mark.parametrize('n', [1, 3, 5])
-def test_summary_line_in_five_languages(app, db, make_user, dialogue, n):
+def test_summary_line_in_every_language(app, db, make_user, dialogue, n):
     from flask import render_template
     from app import i18n
     host, member = make_user(), make_user()

@@ -495,3 +495,17 @@ msgstr "確認のため、提言の要旨を入力してください："
 
 msgid "The button only becomes active when the statement matches exactly."
 msgstr "提言の要旨が完全に一致すると、ボタンが使えるようになります。"
+
+msgid "A proposal you reacted to or support has been changed"
+msgstr "コメントした提言や支持している提言が変更されたとき"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "提言%(statement)sが変更されました。"
+
+msgid "A proposal has been changed"
+msgstr "提言が変更されました"
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "まとめの提言%(statement)s：投票受付中"

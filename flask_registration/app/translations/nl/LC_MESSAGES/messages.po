@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-30 17:21+0100\n"
+"POT-Creation-Date: 2026-12-30 19:50+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Log in om deze pagina te bekijken."
 
-#: app/__init__.py:1022
+#: app/__init__.py:1025
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Te veel pogingen. Probeer het over een minuut opnieuw."
 
@@ -75,7 +75,7 @@ msgstr "Regio"
 #. chosen (Wikipolitics).
 #. representativeness, the label of the country field (step 1r2, T1: one word,
 #. the country where you live).
-#: app/areas.py:101 app/participants.py:378
+#: app/areas.py:101 app/participants.py:374
 #: app/templates/brands/gu/landenlijst.html:64
 #: app/templates/issues/_area_fields.html:40
 #: app/templates/issues/index.html:108
@@ -179,14 +179,14 @@ msgid "Online"
 msgstr "Online"
 
 #. TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
-#: app/events.py:1035
+#: app/events.py:1036
 #, python-format
 msgid "%(day)s, %(start)s to %(end)s"
 msgstr "%(day)s, %(start)s tot %(end)s"
 
 #. TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan
 #. 2027".
-#: app/events.py:1044
+#: app/events.py:1045
 #, python-format
 msgid "%(first)s to %(last)s"
 msgstr "%(first)s tot %(last)s"
@@ -194,14 +194,14 @@ msgstr "%(first)s tot %(last)s"
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its
 #. own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
-#: app/events.py:1282 app/templates/events/page.html:38
+#: app/events.py:1280 app/templates/events/page.html:38
 #, python-format
 msgid "time in %(city)s"
 msgstr "tijd in %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1335
+#: app/events.py:1334
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Uitnodiging: %(name)s"
@@ -209,7 +209,7 @@ msgstr "Uitnodiging: %(name)s"
 #. TRANSLATORS: line in the invitation text when the organiser chose "Make
 #. public" for after the event. %(short)s is the short name of the platform; it
 #. may be followed by "forum" or "Forum".
-#: app/events.py:1346
+#: app/events.py:1345
 #, python-format
 msgid "After the event the issues become public in the %(short)s forum."
 msgstr "Na afloop worden de vraagstukken openbaar in het %(short)s forum."
@@ -217,32 +217,32 @@ msgstr "Na afloop worden de vraagstukken openbaar in het %(short)s forum."
 #. TRANSLATORS: line in the invitation text when the organiser decides after
 #. the event. %(short)s is the short name of the platform; it may be followed
 #. by "forum" or "Forum".
-#: app/events.py:1349
+#: app/events.py:1348
 #, python-format
 msgid "After the event the organiser can make the issues public in the %(short)s forum."
 msgstr "Na afloop kan de organisator de vraagstukken openbaar maken in het %(short)s forum."
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1352
+#: app/events.py:1351
 msgid "Join via this link:"
 msgstr "Doe mee via deze link:"
 
 #. TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3:
 #. no reference to a page).
-#: app/events.py:1354
+#: app/events.py:1353
 #, python-format
 msgid "Event code: %(code)s"
 msgstr "Eventcode: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1356
+#: app/events.py:1355
 msgid "No account yet? You create one via the link."
 msgstr "Nog geen account? Die maak je via de link."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1359 app/templates/events/page.html:46
+#: app/events.py:1358 app/templates/events/page.html:46
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Organisator: %(name)s"
@@ -250,27 +250,27 @@ msgstr "Organisator: %(name)s"
 #. TRANSLATORS: small, after the maker under the title of an issue before it
 #. opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon
 #. follows it).
-#: app/events.py:1521
+#: app/events.py:1523
 #, python-format
 msgid "Open from %(day)s at %(time)s"
 msgstr "Open vanaf %(day)s om %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. after its last day.
-#: app/events.py:1537 app/events.py:1553 app/events.py:1562
+#: app/events.py:1540 app/events.py:1556 app/events.py:1565
 msgid "The event has ended"
 msgstr "Het event is afgelopen"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event
 #. that is open until its organiser closes it (EVENT_MANUAL_CLOSE).
-#: app/events.py:1557
+#: app/events.py:1560
 msgctxt "event state"
 msgid "Open"
 msgstr "Open"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open; %(time)s the time it closes (a globe icon follows it).
-#: app/events.py:1569
+#: app/events.py:1572
 #, python-format
 msgid "Open until %(time)s"
 msgstr "Open tot %(time)s"
@@ -278,7 +278,7 @@ msgstr "Open tot %(time)s"
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open until another day; %(day)s a weekday (or a date), %(time)s
 #. a time (a globe icon follows it).
-#: app/events.py:1571
+#: app/events.py:1574
 #, python-format
 msgid "Open until %(day)s at %(time)s"
 msgstr "Open tot %(day)s om %(time)s"
@@ -287,21 +287,21 @@ msgstr "Open tot %(day)s om %(time)s"
 #. between two days; %(day)s a weekday such as "Saturday" (or a date such as
 #. "12 December" when it is more than six days away), %(time)s a time (a globe
 #. icon follows it).
-#: app/events.py:1575
+#: app/events.py:1578
 #, python-format
 msgid "Open again on %(day)s at %(time)s"
 msgstr "Weer open op %(day)s om %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an archived issue or
 #. event.
-#: app/events.py:1588 app/templates/events/page.html:44
+#: app/events.py:1591 app/templates/events/page.html:44
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/events.html:33
 msgid "Archived"
 msgstr "Gearchiveerd"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1591 app/templates/events/_issue_list.html:17
+#: app/events.py:1594 app/templates/events/_issue_list.html:17
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
@@ -313,32 +313,32 @@ msgid "Closed"
 msgstr "Gesloten"
 
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1610 app/events.py:1625
+#: app/events.py:1614 app/events.py:1629
 msgid "This event is over."
 msgstr "Dit event is afgelopen."
 
 #. TRANSLATORS: on the event page before the first day; participants can only
 #. read until then.
-#: app/events.py:1618 app/events.py:1622
+#: app/events.py:1622 app/events.py:1626
 msgid "You can take part from the start of the event."
 msgstr "Meedoen kan vanaf het begin van het event."
 
 #. TRANSLATORS: on the event page during a day of the event.
-#: app/events.py:1619 app/events.py:1628
+#: app/events.py:1623 app/events.py:1632
 msgid "The event is running."
 msgstr "Het event loopt."
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time. A globe icon for the time
 #. zone and a full stop follow.
-#: app/events.py:1632
+#: app/events.py:1636
 #, python-format
 msgid "The event continues on %(day)s at %(time)s"
 msgstr "Het event gaat verder op %(day)s om %(time)s"
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1635
+#: app/events.py:1639
 msgid "Until then you can continue online."
 msgstr "Tot dan kun je online verder."
 
@@ -761,7 +761,7 @@ msgstr "Wachtwoorden komen niet overeen."
 
 #. TRANSLATORS: the quotes around a name or a title in running text (a phase,
 #. an issue, an event). Use the usual quotes of your language; keep %(text)s.
-#: app/i18n.py:163
+#: app/i18n.py:223
 #, python-format
 msgctxt "quotes"
 msgid "‘%(text)s’"
@@ -769,14 +769,14 @@ msgstr "‘%(text)s’"
 
 #. TRANSLATORS: a list of quoted titles that goes on: %(names)s are the first
 #. three, separated by commas, %(num)d how many more.
-#: app/i18n.py:180
+#: app/i18n.py:240
 #, python-format
 msgid "%(names)s and %(num)d more"
 msgid_plural "%(names)s and %(num)d more"
 msgstr[0] "%(names)s en nog %(num)d"
 msgstr[1] "%(names)s en nog %(num)d"
 
-#: app/i18n.py:243 app/i18n.py:244 app/templates/events/delete.html:48
+#: app/i18n.py:303 app/i18n.py:304 app/templates/events/delete.html:48
 #: app/templates/issues/verwijderen.html:44
 msgctxt "delete count"
 msgid "proposal"
@@ -784,7 +784,7 @@ msgid_plural "proposals"
 msgstr[0] "voorstel"
 msgstr[1] "voorstellen"
 
-#: app/i18n.py:245 app/templates/issues/show.html:99
+#: app/i18n.py:305 app/templates/issues/show.html:99
 #: app/templates/issues/show.html:143 app/templates/issues/show.html:146
 #: app/templates/issues/show.html:147
 msgid "Discussion"
@@ -1331,36 +1331,36 @@ msgstr "Hbo of universiteit"
 
 #. TRANSLATORS: a heading in the block "Who voted" (the age groups of the
 #. voters).
-#: app/participants.py:370
+#: app/participants.py:366
 msgid "Age"
 msgstr "Leeftijd"
 
 #. TRANSLATORS: a heading in the block "Who voted".
-#: app/participants.py:373
+#: app/participants.py:369
 msgid "Gender"
 msgstr "Geslacht"
 
 #. TRANSLATORS: a heading in the block "Who voted" (the level of education of
 #. the voters).
-#: app/participants.py:376
+#: app/participants.py:372
 msgid "Education"
 msgstr "Opleiding"
 
 #. TRANSLATORS: in the block "Who voted": nothing filled in, "prefer not to
 #. say", or merged in.
-#: app/participants.py:384
+#: app/participants.py:380
 msgid "Not filled in"
 msgstr "Niet ingevuld"
 
 #. TRANSLATORS: in the block "Who voted": groups smaller than 10 people, shown
 #. together.
-#: app/participants.py:387
+#: app/participants.py:383
 msgid "Smaller groups combined"
 msgstr "Kleinere groepen samen"
 
 #. TRANSLATORS: in the block "Who voted": the countries with fewer than 10
 #. voters, together.
-#: app/participants.py:390
+#: app/participants.py:386
 msgid "Other countries combined"
 msgstr "Andere landen samen"
 
@@ -2573,7 +2573,7 @@ msgid "Per day the times the platform is open, in Dutch time."
 msgstr "Per dag de tijden dat het platform open is, in Nederlandse tijd."
 
 #: app/templates/_event_days.html:43
-#: app/templates/admin/language_monitor.html:74
+#: app/templates/admin/language_monitor.html:76
 msgid "Date"
 msgstr "Datum"
 
@@ -3597,7 +3597,7 @@ msgstr "Antwoorden wissen"
 
 #. profile, Settings: the heading above the language buttons.
 #: app/templates/admin/language_monitor.html:31
-#: app/templates/admin/language_monitor.html:70 app/templates/profile.html:180
+#: app/templates/admin/language_monitor.html:72 app/templates/profile.html:180
 msgid "Language"
 msgstr "Taal"
 
@@ -4153,34 +4153,34 @@ msgstr "nog niet te berekenen (een van de talen heeft geen beoordelingen)"
 msgid "Sample: most recent judgements"
 msgstr "Steekproef: recentste oordelen"
 
-#: app/templates/admin/language_monitor.html:60
+#: app/templates/admin/language_monitor.html:61
 msgid "all languages"
 msgstr "alle talen"
 
-#: app/templates/admin/language_monitor.html:71
+#: app/templates/admin/language_monitor.html:73
 msgid "AI judgement"
 msgstr "Oordeel AI"
 
-#: app/templates/admin/language_monitor.html:72
+#: app/templates/admin/language_monitor.html:74
 msgid "Current status"
 msgstr "Huidige stand"
 
-#: app/templates/admin/language_monitor.html:73
+#: app/templates/admin/language_monitor.html:75
 #: app/templates/moderator/melding_beoordelen.html:34
 msgid "Contribution"
 msgstr "Bijdrage"
 
-#: app/templates/admin/language_monitor.html:81
-#: app/templates/admin/language_monitor.html:82
+#: app/templates/admin/language_monitor.html:83
+#: app/templates/admin/language_monitor.html:84
 msgid "awarded"
 msgstr "toegekend"
 
-#: app/templates/admin/language_monitor.html:81
-#: app/templates/admin/language_monitor.html:82
+#: app/templates/admin/language_monitor.html:83
+#: app/templates/admin/language_monitor.html:84
 msgid "declined"
 msgstr "afgewezen"
 
-#: app/templates/admin/language_monitor.html:91
+#: app/templates/admin/language_monitor.html:93
 msgid "No judgements yet."
 msgstr "Nog geen oordelen."
 
