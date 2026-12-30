@@ -42,6 +42,7 @@ Alle tekst staat in `index.html` (en de namen in de voorbeelden van "Probeer het
 - Witte iconen op de koraal rondjes halen 2,77 op 1. Dat blijft zo: ze zijn decoratie, de tekst ernaast zegt het.
 - De meta description is de eerste zin van de intro. De tekst van de 404-pagina staat niet in het ontwerp: één kop, één zin en een knop naar de homepage.
 - Het favicon is het beeldmerk voor een lichte achtergrond, zonder aparte donkere versie.
+- Beeldmerk en naam zijn samen één inline SVG (besluit Gerhard, 30 december 2026). De bovenkant van de hoofdletters valt gelijk met de bovenkant van het hoofdje van het linkerfiguurtje (y = 40), de grondlijn met de onderkant van het beeldmerk (y = 90); alleen de staart van de y valt eronder. De naam staat in Manrope op 69,44 (de hoofdletters van Manrope zijn 0,72 em hoog). Het beeldmerk blijft 42 px in de kop en 32 px in de footer, de naam is in de kop dus ongeveer 29 px. De opmaak staat in de klasse `woordbeeld`, niet in een style-attribuut, omdat de CSP dat niet toestaat. In de footer heeft de SVG de naam voor schermlezers; in de kop draagt de link die naam.
 - `_headers`: de CSP staat alleen eigen bestanden toe, ook `connect-src 'self'` (zonder kan een browser of Lighthouse `robots.txt` niet ophalen). Geen HSTS: dat regelt Cloudflare per domein.
 
 ## Controle (29 december 2026)
