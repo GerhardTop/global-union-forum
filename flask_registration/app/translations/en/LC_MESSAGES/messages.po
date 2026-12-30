@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-29 13:14+0100\n"
+"POT-Creation-Date: 2026-12-30 15:31+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -2590,17 +2590,18 @@ msgstr "How does it work? (%(min)s min)"
 msgid "Explainer video"
 msgstr "Explainer video"
 
-#: app/templates/_explainer.html:29 app/templates/base.html:54
+#. small button above the explainer video that shows or hides the written-out
+#. text of the video.
+#: app/templates/_explainer.html:31
+msgid "Transcript"
+msgstr "Transcript"
+
+#: app/templates/_explainer.html:32 app/templates/base.html:54
 #: app/templates/base.html:95 app/templates/brands/gu/index.html:261
 #: app/templates/brands/gu/index.html:317
 #: app/templates/issues/_facts_big.html:31 app/templates/login.html:22
 msgid "Close"
 msgstr "Close"
-
-#. collapsed block with the written-out text of the video.
-#: app/templates/_explainer.html:34
-msgid "Transcript"
-msgstr "Transcript"
 
 #: app/templates/_footer.html:10 app/templates/brands/gu/_footer.html:16
 msgid "Participate"

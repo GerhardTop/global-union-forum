@@ -529,7 +529,16 @@ select[size="0"]:not([multiple]) {
 .gu-hero__videotext { display: flex; flex-direction: column; gap: 2px; }
 .gu-hero__videohead { font-size: 1.125rem; font-weight: 600; }
 .gu-hero__videomin { font-size: .875rem; color: var(--gu-fg-3); }
-.gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 215px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 52px 20px; padding-inline: 24px; text-align: start; }
+.gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 180px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 8px 20px; padding-inline: 24px; text-align: start; }
+/* The top row: the small button for the written-out text on the left, the cross on the right. */
+.gu-video__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; }
+.gu-video__top .gu-modal__close { position: static; flex: none; min-block-size: 44px; min-inline-size: 44px; margin-inline-end: -10px; }
+.gu-video__textbtn {
+  min-block-size: 44px; margin-inline-start: -4px; padding: 0 4px; border: 0; border-radius: 4px; background: none;
+  font: inherit; font-size: 13px; color: var(--gu-fg-3); cursor: pointer;
+  text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.gu-video__textbtn:hover { color: var(--gu-fg-1); }
 .gu-videoplayer { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
 .gu-videoplayer video { inline-size: 100%; block-size: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
 /* The subtitles stand under the video (.gu-video__cue, explainer.js), not on it: some browsers draw
@@ -542,8 +551,7 @@ select[size="0"]:not([multiple]) {
   text-align: center; text-wrap: balance; background: none; border: 0; box-shadow: none;
 }
 .gu-video__cue[hidden] { display: none; }
-.gu-video__transcript { margin-block-start: 14px; font-size: .9375rem; color: var(--gu-fg-2); max-block-size: 40vh; overflow-y: auto; }
-.gu-video__transcript summary { cursor: pointer; font-weight: 600; }
+.gu-video__transcript { margin-block-start: 14px; font-size: .9375rem; color: var(--gu-fg-2); }
 /* The phase bar and the link on one row where there is room, else the link under it on the right. */
 .gu-phasebar__wrap { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 16px; }
 .gu-phasebar__wrap > ol { flex: 1 1 480px; min-inline-size: 0; }
@@ -554,12 +562,38 @@ select[size="0"]:not([multiple]) {
 @media (max-width: 767px) {
   .gu-hero__video { display: flex; margin-block: 0 8px; }
   .gu-hero__videothumb { inline-size: 140px; }
-  .gu-modal.gu-modal--video { padding-block: 44px 14px; padding-inline: 12px; inline-size: calc(100% - 24px); }
-  /* Room for the longest cue (de, 132 characters): 4 lines from 360px, 5 below. */
-  .gu-video__cue { font-size: 1rem; min-block-size: calc(4em * 1.35); }
+  /* Upright phone: the window over the whole width, the video from edge to edge. 100dvh where the
+     browser knows it: its bars take room. */
+  .gu-modal.gu-modal--video {
+    inline-size: 100%; max-inline-size: none; border-radius: 0; padding: 0 0 12px;
+    max-block-size: 100vh; max-block-size: 100dvh;
+  }
+  .gu-video__top, .gu-video__cue, .gu-video__transcript { padding-inline: 12px; }
+  .gu-video__top .gu-modal__close { margin-inline-end: -10px; }
+  .gu-modal--video .gu-videoplayer { border-radius: 0; }
+  /* Room for the longest cue (de, 132 characters): 3 lines from 360px, 4 below. */
+  .gu-video__cue { font-size: 1rem; min-block-size: calc(3em * 1.35); }
 }
 @media (max-width: 359px) {
-  .gu-video__cue { min-block-size: calc(5em * 1.35); }
+  .gu-video__cue { min-block-size: calc(4em * 1.35); }
+}
+/* A phone on its side: a low top row, narrow edges, the video as large as the height allows (the top
+   row of 36px, two lines of cue at 15px, 6px above it and 4px under it), the notch kept free. */
+@media (max-height: 500px) and (min-width: 500px) {
+  .gu-modal.gu-modal--video {
+    inline-size: 100%; max-inline-size: none; border-radius: 0; padding: 0 0 4px;
+    max-block-size: 100vh; max-block-size: 100dvh;
+  }
+  .gu-video__top, .gu-video__cue, .gu-video__transcript {
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+  .gu-video__top, .gu-video__top .gu-modal__close, .gu-video__textbtn { min-block-size: 36px; }
+  .gu-modal--video .gu-videoplayer {
+    margin-inline: auto; border-radius: 0;
+    inline-size: min(100%, calc((100vh - 86.5px) * 16 / 9));
+    inline-size: min(100%, calc((100dvh - 86.5px) * 16 / 9));
+  }
+  .gu-video__cue { margin-block-start: 6px; font-size: 15px; min-block-size: calc(2em * 1.35); }
 }
 @media (prefers-reduced-motion: reduce) {
   .gu-hero__video { transition: none; }

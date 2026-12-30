@@ -91,6 +91,28 @@ def test_the_subtitle_stands_under_the_video(app, switch):
     assert 'kind="subtitles"' in track and re.search(r'\sdefault(\s|>)', track)
 
 
+def test_the_transcript_opens_from_a_small_button(app, switch):
+    """30 December 2026: the written-out text behind a small button on the row of the cross, the
+    text itself under the subtitle and hidden at first; no <details> any more. No picture in
+    picture on the video."""
+    switch(True)
+    page = _page(app.test_client(), '/')
+    window = page[page.index('id="guExplainer"'):]
+    window = window[:window.index('<script')]   # the window only, up to the scripts after it
+    button = re.search(r'<button type="button" class="gu-video__textbtn"[^>]*>([^<]*)</button>', window)
+    assert button and button.group(1) == 'Uitgeschreven tekst'
+    assert 'aria-expanded="false"' in button.group(0) and 'aria-controls="guExplainerText"' in button.group(0)
+    # The button and the cross share the top row, the button first (the order for Tab).
+    top = re.search(r'<div class="gu-video__top">(.*?)</div>', window, re.S).group(1)
+    assert top.index('gu-video__textbtn') < top.index('gu-modal__close')
+    text = re.search(r'<div class="gu-video__transcript" id="guExplainerText"([^>]*)>', window)
+    assert text and re.search(r'\shidden(\s|$)', text.group(1))
+    assert window.count('id="guExplainerText"') == 1 and _nl()['transcript'][0] in window
+    assert '<details' not in window and '<summary' not in window
+    assert window.index('gu-video__cue') < window.index('id="guExplainerText"')
+    assert 'disablepictureinpicture' in re.search(r'<video[^>]*>', window).group(0)
+
+
 def test_a_member_sees_the_card_too(app, switch, people):
     switch(True)
     page = _page(_login(app, people[0]), '/')

@@ -5,7 +5,10 @@
 // the real Dutch track stays, and its first cue (0.6 to 2.29 seconds) is the
 // sentence. 1) The sentence appears under the video. 2) Mode 'disabled' hides
 // the block. 3) After closing and opening again it stays off. 4) Mode
-// 'showing' brings the sentence back.
+// 'showing' brings the sentence back. 5) The small button opens and closes the
+// written-out text (aria-expanded follows); closing the window folds it. 6) A
+// change to picture in picture (webkitpresentationmodechanged, as on iOS) asks
+// for 'inline' once and takes is-fullscreen away.
 const { launch } = require('./launch');
 const [base] = process.argv.slice(2);
 const SENTENCE = 'De wereld verandert snel.';
@@ -62,6 +65,32 @@ const SENTENCE = 'De wereld verandert snel.';
   await page.evaluate(() => { document.querySelector('#guExplainer video').textTracks[0].mode = 'showing'; });
   await page.waitForFunction(s => document.querySelector('#guExplainer .gu-video__cue').textContent === s, SENTENCE);
   out.on = await state();
+
+  const textState = () => page.evaluate(() => ({
+    expanded: document.querySelector('#guExplainer .gu-video__textbtn').getAttribute('aria-expanded'),
+    hidden: document.getElementById('guExplainerText').hidden,
+  }));
+  await page.click('#guExplainer .gu-video__textbtn');
+  out.textOpen = await textState();
+  await page.click('#guExplainer .gu-video__textbtn');
+  out.textClosed = await textState();
+  await page.click('#guExplainer .gu-video__textbtn');
+  await page.click('#guExplainer .gu-modal__close');
+  await page.click('.gu-hero__video');
+  out.textAfterReopen = await textState();
+
+  out.pip = await page.evaluate(() => {
+    const video = document.querySelector('#guExplainer video');
+    let mode = 'fullscreen'; const asked = [];
+    Object.defineProperty(video, 'webkitPresentationMode', { configurable: true, get: () => mode });
+    video.webkitSetPresentationMode = m => { asked.push(m); };   // the browser keeps it: no loop
+    video.dispatchEvent(new Event('webkitpresentationmodechanged'));
+    const fullscreenClass = video.classList.contains('is-fullscreen');
+    mode = 'picture-in-picture';
+    video.dispatchEvent(new Event('webkitpresentationmodechanged'));
+    video.dispatchEvent(new Event('webkitpresentationmodechanged'));
+    return { fullscreenClass, asked, after: video.classList.contains('is-fullscreen') };
+  });
 
   console.log(JSON.stringify(out));
   await browser.close();

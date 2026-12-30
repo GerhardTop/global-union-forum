@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-29 13:14+0100\n"
+"POT-Creation-Date: 2026-12-30 15:31+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -2587,17 +2587,18 @@ msgstr "¿Cómo funciona? (%(min)s min)"
 msgid "Explainer video"
 msgstr "Vídeo explicativo"
 
-#: app/templates/_explainer.html:29 app/templates/base.html:54
+#. small button above the explainer video that shows or hides the written-out
+#. text of the video.
+#: app/templates/_explainer.html:31
+msgid "Transcript"
+msgstr "Transcripción"
+
+#: app/templates/_explainer.html:32 app/templates/base.html:54
 #: app/templates/base.html:95 app/templates/brands/gu/index.html:261
 #: app/templates/brands/gu/index.html:317
 #: app/templates/issues/_facts_big.html:31 app/templates/login.html:22
 msgid "Close"
 msgstr "Cerrar"
-
-#. collapsed block with the written-out text of the video.
-#: app/templates/_explainer.html:34
-msgid "Transcript"
-msgstr "Transcripción"
 
 #: app/templates/_footer.html:10 app/templates/brands/gu/_footer.html:16
 msgid "Participate"

@@ -34,3 +34,9 @@ def test_the_subtitle_under_the_video_follows_the_player(explainer_server):
     assert out['reopened']['mode'] == 'disabled' and out['reopened']['hidden']
     # On again: the sentence is back, at the same height.
     assert out['on']['text'] == shown['text'] and not out['on']['hidden'] and out['on']['height'] == shown['height']
+    # The small button opens and closes the written-out text; closing the window folds it.
+    assert out['textOpen'] == {'expanded': 'true', 'hidden': False}
+    assert out['textClosed'] == {'expanded': 'false', 'hidden': True}
+    assert out['textAfterReopen'] == {'expanded': 'false', 'hidden': True}
+    # Picture in picture (iOS): set back to inline once, no loop, and is-fullscreen follows the mode.
+    assert out['pip'] == {'fullscreenClass': True, 'asked': ['inline'], 'after': False}
