@@ -10,8 +10,11 @@ tests/test_mobile_overflow.py.
 import json
 import os
 import subprocess
+import urllib.request
 
 import pytest
+
+import config
 
 from tests.test_mobile_overflow import HERE, start_demo_server
 
@@ -49,3 +52,20 @@ def test_dialogue_and_closing_in_the_browser(dialogue_server, width):
     assert out['reopened'] == 1, out
     for name, measured in out['overflow'].items():
         assert measured['html'] <= width and not measured['wide'], (name, measured)
+
+
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
+def test_a_long_word_or_link_breaks_with_events_and_both_switches(dialogue_server, lang):
+    """The check of tests/test_mobile_overflow.py with a word of 120 letters and a
+    long link, here with EVENTS and both switches on: the event pages too."""
+    base, node_path = dialogue_server
+    with urllib.request.urlopen(base + '/_long', timeout=60) as resp:
+        paths = json.loads(resp.read())
+    assert any(p.startswith('/events/') for p in paths)   # the event pages are there
+    run = subprocess.run(['node', os.path.join(HERE, 'browser', 'long_word.js'), base, lang, '320', *paths],
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
+    assert run.returncode == 0, run.stderr
+    result = json.loads(run.stdout)
+    assert {path: r['status'] for path, r in result.items()} == {path: 200 for path in paths}
+    wrong = {path: r for path, r in result.items() if r['html'] > 320 or r['wide']}
+    assert wrong == {}
