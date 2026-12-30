@@ -475,3 +475,12 @@ msgstr "See the result per recommendation"
 msgid "Vote on the summary proposal later"
 msgstr "Vote on the summary recommendation later"
 
+msgid "A proposal you reacted to or support has been changed"
+msgstr "A recommendation you reacted to or support has been changed"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "The recommendation %(statement)s has been changed."
+
+msgid "A proposal has been changed"
+msgstr "A recommendation has been changed"

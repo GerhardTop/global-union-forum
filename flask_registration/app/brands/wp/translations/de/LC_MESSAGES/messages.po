@@ -459,3 +459,13 @@ msgstr "Stimme später über die zusammenfassende Empfehlung ab"
 
 msgid "Discuss what should go into it"
 msgstr "Sprich mit darüber, was hineingehört"
+
+msgid "A proposal you reacted to or support has been changed"
+msgstr "Eine Empfehlung, auf die du reagiert hast oder die du unterstützt, wurde geändert"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "Die Empfehlung %(statement)s wurde geändert."
+
+msgid "A proposal has been changed"
+msgstr "Eine Empfehlung wurde geändert"

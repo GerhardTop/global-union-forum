@@ -36,11 +36,23 @@ Besluit Gerhard, 5 december 2026 (bouwstap M1). De meldingen zelf (de soorten, d
 - Een regel in de lijst linkt via /meldingen/<id>/open: dat zet read_at voor die melding (alleen je eigen; anders 404) en stuurt door naar haar pagina. Werkt zonder JavaScript.
 - Rechtstreeks een pagina openen leest de ongelezen meldingen die precies naar die pagina wijzen, met één kleine UPDATE, en alleen als het belletje iets ongelezens heeft:
   - het vraagstuk (/vraagstuk/<id>): de meldingen van de uurtik over dat vraagstuk (fase, sluiten, uitslag, eindstemming; event_key `issue:<id>:...`) en een nieuw vraagstuk in een event (`event:<event>:issue:<id>`);
-  - een voorstel van een vraagstuk: "je voorstel staat op de stemlijst" (`issueproposal:<id>:...`);
+  - een voorstel van een vraagstuk: "je voorstel staat op de stemlijst" en "het voorstel ... is aangepast" (`issueproposal:<id>:...`);
   - een gesprek (/forum/<id>): de meldingen van de uurtik over het oude publieke voorstel (`proposal:...` met dat gesprek).
   Niet bij rechtstreeks openen: een reactie op je bijdrage, je feit, en de meldingen voor moderatoren; hun link wijst naar een plek binnen een pagina (een bijdrage, een feit) of naar de moderatorschermen. Die lees je via de lijst, de e-mail of "Alles gelezen".
 - "Alles gelezen" leest alles, ook de samenvatting en de meldingen die alleen per e-mail kwamen.
 - Het aantal in het belletje klopt daarna meteen (geen cache tussen verzoeken).
+
+## Een nieuwe versie van een voorstel (soort "versie")
+
+Besluit Gerhard, 30 december 2026 (bouwopdracht dialoog bij voorstellen, stap 2), achter de schakelaar PROPOSAL_DIALOGUE. Uit: de soort staat niet in de instellingen en er gaat niets uit.
+
+- Na het aanpassen van een voorstel (proposal_revise) een melding aan wie op het voorstel reageerde (ook met een antwoord in zijn discussie) of het steunt. Niet aan wie het aanpaste, en bij een verborgen voorstel alleen aan wie het nog mag zien (wie het mag verbergen).
+- Tekst: "Het voorstel ‘...’ is aangepast." (de stelling in de taal van de lezer). De link gaat naar het voorstel; dat openen leest de melding (mark_read_for_proposal).
+- Instelling (sectie deelname): "Een voorstel waarop je reageerde of dat je steunt, is aangepast", standaard in de app aan en per e-mail uit.
+- Bundelen: per voorstel hoogstens één ongelezen melding per persoon. Een volgende versie geeft de ongelezen melding de nieuwe tijd (en het nieuwe nummer); na het lezen maakt een volgende versie weer een nieuwe.
+- De e-mail, voor wie die aanzet: hoogstens één per voorstel per dag (24 uur), ook als de melding in de app uit staat.
+- event_key `issueproposal:<id>:version:<n>`; de melding "genoeg steun" houdt `issueproposal:<id>:threshold`.
+- In de samenvatting: één regel per vraagstuk, "Aangepast: ‘A’, ‘B’ en ‘C’", bij meer dan drie "‘A’, ‘B’, ‘C’ en nog 2" (type `voorstel_aangepast` in issue_lifecycle.changes). Elk voorstel één keer, ook bij meer versies; een verborgen voorstel wordt niet genoemd. Het telt als belangrijke verandering: alleen hierom kan de samenvatting uitgaan, hoogstens zo vaak als iemand koos.
 
 ## De link in de e-mail
 

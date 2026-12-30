@@ -535,6 +535,20 @@ def changes(issue, since, now=None, lang=None):
             res = ip.result(final)
             out.append({'type': 'ultiem_uitslag', 'statement': statement(final), 'adopted': res['adopted'],
                         'pct': res['pct_for']})
+    # PROPOSAL_DIALOGUE (step 2): the proposals that got a new version, each
+    # once however many versions, oldest change first; a hidden one not.
+    from app import notifications
+    if notifications.dialogue_enabled() and issue.id is not None:
+        from app.models import IssueProposalVersion
+        rows = (db.session.query(IssueProposal, func.min(IssueProposalVersion.created_at))
+                .join(IssueProposalVersion, IssueProposalVersion.proposal_id == IssueProposal.id)
+                .filter(IssueProposal.issue_id == issue.id, IssueProposal.hidden_at.is_(None),
+                        IssueProposalVersion.number > 1, IssueProposalVersion.created_at > since,
+                        IssueProposalVersion.created_at <= now)
+                .group_by(IssueProposal.id).all())
+        if rows:
+            rows.sort(key=lambda r: (r[1], r[0].id))
+            out.append({'type': 'voorstel_aangepast', 'statements': [statement(p) for p, _at in rows]})
     latest = issue.followups[0] if issue.followups else None
     if latest is not None and since < latest.created_at <= now:
         out.append(dict({'type': 'issue_vervolgtekst'}, **({'event': True} if in_event(issue) else {})))

@@ -804,6 +804,7 @@ def proposal_revise(issue_id, proposal_id):
                                       'explanation': request.form.get('explanation', '')}})
         return redirect(detail + '#bijstellen', code=303)
     ip.revise(proposal, statement, explanation)
+    notifications.notify_new_version(proposal, current_user.id)   # PROPOSAL_DIALOGUE (step 2); nothing when off
     db.session.commit()
     from app import quality
     quality.schedule_item_judgement('proposal', proposal.id)  # step 1q (E): the new version

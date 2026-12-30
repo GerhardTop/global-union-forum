@@ -462,3 +462,13 @@ msgstr "Parlez de ce qu’elle doit contenir"
 
 msgid "Young people standing outside, talking and laughing together"
 msgstr "Des jeunes debout dehors, qui parlent et rient ensemble"
+
+msgid "A proposal you reacted to or support has been changed"
+msgstr "Une recommandation à laquelle vous avez réagi ou que vous soutenez a été modifiée"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "La recommandation %(statement)s a été modifiée."
+
+msgid "A proposal has been changed"
+msgstr "Une recommandation a été modifiée"

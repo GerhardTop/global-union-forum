@@ -475,3 +475,12 @@ msgstr "Bekijk de uitslag per aanbeveling"
 msgid "Vote on the summary proposal later"
 msgstr "Stem straks over de samenvattende aanbeveling"
 
+msgid "A proposal you reacted to or support has been changed"
+msgstr "Een aanbeveling waarop je reageerde of die je steunt, is aangepast"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "De aanbeveling %(statement)s is aangepast."
+
+msgid "A proposal has been changed"
+msgstr "Een aanbeveling is aangepast"
