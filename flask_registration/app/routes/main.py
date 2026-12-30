@@ -249,6 +249,15 @@ def spelregels():
                            next=safe_next(request.args.get("next"), ""))
 
 
+@main.route("/ai")
+def ai():
+    """How AI helps: what the AI does, what people decide, and the prompts
+    themselves, straight from the code (app/ai_prompts.py). For every brand."""
+    from app import ai_prompts
+    return render_template("ai.html", tasks=ai_prompts.page(), show_area=ai_prompts.shows_area(),
+                           show_figures=ai_prompts.shows_figures())
+
+
 @main.route("/spelregels/accepteren", methods=["POST"])
 @login_required
 def spelregels_accepteren():

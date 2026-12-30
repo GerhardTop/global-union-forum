@@ -18,6 +18,7 @@
     <p style="color: var(--gu-fg-2);">
       {% trans value=url_for('forum.achtergrond') %}Moderators oversee the conduct rules. A contribution that breaks a conduct rule is not deleted but moved to the public <a href="{{ value }}">background page</a>, with the rule and the explanation. Spam or gross abuse is hidden completely. The author can object within seven days, and a moderator decides. Moderators can also close a conversation.{% endtrans %}
     </p>
+    <p class="gu-rules__more">{# TRANSLATORS: ground rules, under the text about the moderators; the link opens the page How AI helps. Keep the <a> tag. #}{% trans value=url_for('main.ai') %}AI helps with this. Read <a href="{{ value }}">how AI helps</a>.{% endtrans %}</p>
 
     <hr class="gu-auth__divider" style="margin: 28px 0;">
 

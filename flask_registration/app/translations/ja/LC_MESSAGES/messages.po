@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 15:31+0100\n"
+"POT-Creation-Date: 2026-12-30 21:00+0100\n"
 "PO-Revision-Date: 2026-12-30 17:57+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -23,9 +23,123 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "このページを見るにはログインしてください。"
 
-#: app/__init__.py:1013
+#: app/__init__.py:1016
 msgid "Too many attempts. Please try again in a minute."
 msgstr "試行回数が多すぎます。1分後にもう一度お試しください。"
+
+#. TRANSLATORS: page How AI helps: the label above the fixed instruction
+#. (system prompt) of a task.
+#: app/ai_prompts.py:50
+msgctxt "ai prompt"
+msgid "Fixed instruction"
+msgstr "固定の指示"
+
+#. TRANSLATORS: page How AI helps: the label above the instruction that goes
+#. along with each text.
+#: app/ai_prompts.py:52
+msgctxt "ai prompt"
+msgid "With each text"
+msgstr "各テキストに付ける指示"
+
+#. TRANSLATORS: page How AI helps: a task of the AI.
+#: app/ai_prompts.py:60
+msgctxt "ai prompt"
+msgid "Contributions and facts"
+msgstr "投稿と事実"
+
+#. TRANSLATORS: page How AI helps: the label above an instruction that only
+#. goes along with a text in another language than English.
+#: app/ai_prompts.py:64
+msgctxt "ai prompt"
+msgid "If the text is not in English"
+msgstr "テキストが英語でない場合"
+
+#. TRANSLATORS: page How AI helps: the label above an instruction that only
+#. goes along with a fact.
+#: app/ai_prompts.py:66
+msgctxt "ai prompt"
+msgid "With a fact"
+msgstr "事実の場合"
+
+#. TRANSLATORS: page How AI helps: a task of the AI.
+#. page How AI helps, a task.
+#: app/ai_prompts.py:72 app/templates/ai.html:31
+msgctxt "ai prompt"
+msgid "Issues and proposals"
+msgstr "課題と提案"
+
+#. TRANSLATORS: page How AI helps: the label above the instruction for an
+#. issue.
+#: app/ai_prompts.py:74
+msgctxt "ai prompt"
+msgid "With an issue"
+msgstr "課題の場合"
+
+#. TRANSLATORS: page How AI helps: the label above the instruction for a
+#. proposal.
+#: app/ai_prompts.py:77
+msgctxt "ai prompt"
+msgid "With a proposal"
+msgstr "提案の場合"
+
+#. TRANSLATORS: page How AI helps: a task of the AI: the rule about the
+#. language it answers in.
+#: app/ai_prompts.py:85
+msgctxt "ai prompt"
+msgid "Language of the answer"
+msgstr "回答の言語"
+
+#. TRANSLATORS: page How AI helps: a task of the AI.
+#: app/ai_prompts.py:93
+msgctxt "ai prompt"
+msgid "Translating texts"
+msgstr "文章の翻訳"
+
+#. TRANSLATORS: page How AI helps: a task of the AI.
+#: app/ai_prompts.py:95
+msgctxt "ai prompt"
+msgid "Translating titles"
+msgstr "タイトルの翻訳"
+
+#. TRANSLATORS: page How AI helps: a task of the AI: the area an issue is
+#. about.
+#: app/ai_prompts.py:105
+msgctxt "ai prompt"
+msgid "Area of an issue"
+msgstr "課題の地域"
+
+#. TRANSLATORS: page How AI helps: the label above instructions of which some
+#. go along, depending on the issue.
+#: app/ai_prompts.py:116
+msgctxt "ai prompt"
+msgid "Depending on the issue"
+msgstr "課題に応じて付ける指示"
+
+#. TRANSLATORS: page How AI helps: a task of the AI.
+#: app/ai_prompts.py:118
+msgctxt "ai prompt"
+msgid "Background figures: searching"
+msgstr "背景データ：検索"
+
+#. TRANSLATORS: page How AI helps: a task of the AI.
+#: app/ai_prompts.py:122
+msgctxt "ai prompt"
+msgid "Background figures: choosing"
+msgstr "背景データ：選択"
+
+#. TRANSLATORS: page How AI helps: a task of the AI: which part of a table to
+#. show (Eurostat is the statistics office of the EU).
+#: app/ai_prompts.py:128
+msgctxt "ai prompt"
+msgid "Background figures: tables of Eurostat"
+msgstr "背景データ：Eurostatの表"
+
+#. TRANSLATORS: page How AI helps: a task of the AI: does a chart fit the
+#. issue.
+#: app/ai_prompts.py:131
+msgctxt "ai prompt"
+msgid "Background figures: checking"
+msgstr "背景データ：確認"
 
 #. TRANSLATORS: a region of the world (one of five, as in the logo): an issue
 #. about Europe.
@@ -76,7 +190,7 @@ msgstr "地域"
 #. chosen (Wikipolitics).
 #. representativeness, the label of the country field (step 1r2, T1: one word,
 #. the country where you live).
-#: app/areas.py:101 app/participants.py:378
+#: app/areas.py:101 app/participants.py:374
 #: app/templates/brands/gu/landenlijst.html:64
 #: app/templates/issues/_area_fields.html:40
 #: app/templates/issues/index.html:108
@@ -105,23 +219,23 @@ msgstr "地方"
 msgid "%(place)s, %(country)s"
 msgstr "%(place)s（%(country)s）"
 
-#: app/conduct.py:41
+#: app/conduct.py:44
 msgid "Respect"
 msgstr "敬意"
 
-#: app/conduct.py:43 app/conduct.py:52 app/templates/_rules_list.html:33
+#: app/conduct.py:46 app/conduct.py:55 app/templates/_rules_list.html:33
 msgid "On topic"
 msgstr "テーマに沿う"
 
-#: app/conduct.py:44
+#: app/conduct.py:47
 msgid "Spam"
 msgstr "スパム"
 
-#: app/conduct.py:50 app/templates/_rules_list.html:24
+#: app/conduct.py:53 app/templates/_rules_list.html:24
 msgid "About the idea, not the person"
 msgstr "人ではなく考えについて"
 
-#: app/conduct.py:53
+#: app/conduct.py:56
 msgid "Spam or abuse"
 msgstr "スパムまたは悪用"
 
@@ -179,14 +293,14 @@ msgid "Online"
 msgstr "オンライン"
 
 #. TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
-#: app/events.py:881
+#: app/events.py:882
 #, python-format
 msgid "%(day)s, %(start)s to %(end)s"
 msgstr "%(day)s %(start)s〜%(end)s"
 
 #. TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan
 #. 2027".
-#: app/events.py:890
+#: app/events.py:891
 #, python-format
 msgid "%(first)s to %(last)s"
 msgstr "%(first)s〜%(last)s"
@@ -194,14 +308,14 @@ msgstr "%(first)s〜%(last)s"
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its
 #. own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
-#: app/events.py:1128 app/templates/events/page.html:38
+#: app/events.py:1126 app/templates/events/page.html:38
 #, python-format
 msgid "time in %(city)s"
 msgstr "%(city)sの時間"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1181
+#: app/events.py:1180
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "招待：%(name)s"
@@ -209,7 +323,7 @@ msgstr "招待：%(name)s"
 #. TRANSLATORS: line in the invitation text when the organiser chose "Make
 #. public" for after the event. %(short)s is the short name of the platform; it
 #. may be followed by "forum" or "Forum".
-#: app/events.py:1192
+#: app/events.py:1191
 #, python-format
 msgid "After the event the issues become public in the %(short)s forum."
 msgstr "イベント終了後、課題は%(short)sフォーラムで公開されます。"
@@ -217,32 +331,32 @@ msgstr "イベント終了後、課題は%(short)sフォーラムで公開され
 #. TRANSLATORS: line in the invitation text when the organiser decides after
 #. the event. %(short)s is the short name of the platform; it may be followed
 #. by "forum" or "Forum".
-#: app/events.py:1195
+#: app/events.py:1194
 #, python-format
 msgid "After the event the organiser can make the issues public in the %(short)s forum."
 msgstr "イベント終了後、主催者は課題を%(short)sフォーラムで公開できます。"
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1198
+#: app/events.py:1197
 msgid "Join via this link:"
 msgstr "こちらのリンクから参加できます："
 
 #. TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3:
 #. no reference to a page).
-#: app/events.py:1200
+#: app/events.py:1199
 #, python-format
 msgid "Event code: %(code)s"
 msgstr "イベントコード：%(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1202
+#: app/events.py:1201
 msgid "No account yet? You create one via the link."
 msgstr "アカウントをお持ちでない方は、リンクから作成できます。"
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1205 app/templates/events/page.html:46
+#: app/events.py:1204 app/templates/events/page.html:46
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "主催者：%(name)s"
@@ -250,20 +364,20 @@ msgstr "主催者：%(name)s"
 #. TRANSLATORS: small, after the maker under the title of an issue before it
 #. opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon
 #. follows it).
-#: app/events.py:1366
+#: app/events.py:1368
 #, python-format
 msgid "Open from %(day)s at %(time)s"
 msgstr "%(day)s %(time)sから開始"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. after its last day.
-#: app/events.py:1396
+#: app/events.py:1399
 msgid "The event has ended"
 msgstr "イベントは終了しました"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open; %(time)s the time it closes (a globe icon follows it).
-#: app/events.py:1403
+#: app/events.py:1406
 #, python-format
 msgid "Open until %(time)s"
 msgstr "%(time)sまで開催中"
@@ -271,7 +385,7 @@ msgstr "%(time)sまで開催中"
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open until another day; %(day)s a weekday (or a date), %(time)s
 #. a time (a globe icon follows it).
-#: app/events.py:1405
+#: app/events.py:1408
 #, python-format
 msgid "Open until %(day)s at %(time)s"
 msgstr "%(day)s %(time)sまで開催中"
@@ -280,21 +394,21 @@ msgstr "%(day)s %(time)sまで開催中"
 #. between two days; %(day)s a weekday such as "Saturday" (or a date such as
 #. "12 December" when it is more than six days away), %(time)s a time (a globe
 #. icon follows it).
-#: app/events.py:1409
+#: app/events.py:1412
 #, python-format
 msgid "Open again on %(day)s at %(time)s"
 msgstr "%(day)s %(time)sに再開"
 
 #. TRANSLATORS: small, after the maker under the title of an archived issue or
 #. event.
-#: app/events.py:1422 app/templates/events/page.html:44
+#: app/events.py:1425 app/templates/events/page.html:44
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/events.html:33
 msgid "Archived"
 msgstr "アーカイブ済み"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1425 app/templates/events/_issue_list.html:17
+#: app/events.py:1428 app/templates/events/_issue_list.html:17
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
@@ -307,31 +421,31 @@ msgstr "終了"
 
 #. TRANSLATORS: on the event page before the first day; participants can only
 #. read until then.
-#: app/events.py:1448
+#: app/events.py:1452
 msgid "You can take part from the start of the event."
 msgstr "イベントの開始から参加できます。"
 
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1451
+#: app/events.py:1455
 msgid "This event is over."
 msgstr "このイベントは終了しました。"
 
 #. TRANSLATORS: on the event page during a day of the event.
-#: app/events.py:1454
+#: app/events.py:1458
 msgid "The event is running."
 msgstr "イベントは開催中です。"
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time. A globe icon for the time
 #. zone and a full stop follow.
-#: app/events.py:1458
+#: app/events.py:1462
 #, python-format
 msgid "The event continues on %(day)s at %(time)s"
 msgstr "イベントは%(day)s %(time)sに再開します"
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1461
+#: app/events.py:1465
 msgid "Until then you can continue online."
 msgstr "それまではオンラインで続けられます。"
 
@@ -386,357 +500,410 @@ msgstr "イベントを主催するには？"
 msgid "You need permission from a moderator for this. With it, you make an event on the page <a href=\"%(url)s\">Events</a>."
 msgstr "モデレーターの許可が必要です。許可があれば、<a href=\"%(url)s\">イベント</a>のページでイベントを作成できます。"
 
-#: app/faq.py:56
+#. TRANSLATORS: faq, added to two answers; the link opens the page How AI
+#. helps. Keep the <a> tag.
+#: app/faq.py:58
+#, python-format
+msgid "Read also <a href=\"%(url)s\">how AI helps</a>."
+msgstr "<a href=\"%(url)s\">AIの役割</a>もご覧ください。"
+
+#. TRANSLATORS: faq, antwoord 3.4
+#: app/faq.py:60
+msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
+msgstr "議論を前に進める投稿に自動的に与えられるメダルです。新しい論点や、出典による裏付けなどが該当します。品質マークが付かなくても、罰ではありません。文体や語学力は評価に含まれません。"
+
+#. TRANSLATORS: faq, antwoord 3.6
+#: app/faq.py:64
+msgid "There are conduct rules: stay respectful, stay on topic and one account per person. These are enforced. There are also quality guidelines, such as well-founded and concrete. These are rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public background page with an explanation. You can object to that there. Nothing is removed for good. Only pure spam and gross abuse are hidden completely."
+msgstr "行動規範があります。敬意を保つこと、テーマに沿うこと、1人1アカウントであることです。これらは守られるよう運用されています。また、根拠があること、具体的であることといった質に関する指針もあります。こちらは評価の対象ですが、強制はされません。明らかな違反がある場合、投稿は説明付きで公開の背景ページに移されます。そこで異議を申し立てることができます。完全に削除されるものはありません。完全に非表示になるのは、純粋なスパムとひどい悪用だけです。"
+
+#: app/faq.py:69
 msgid "It cannot be prevented completely. A new account starts at zero and has to earn the right to vote first, with quality contributions. One account per person is a rule, and moderation steps in when there is abuse. This makes mass fake voting a lot of work for little gain."
 msgstr "完全に防ぐことはできません。新しいアカウントはゼロから始まり、まず優良投稿によって投票権を得る必要があります。1人1アカウントがルールで、悪用があればモデレーションが対応します。そのため、大量の偽投票は手間がかかるうえに得るものがほとんどありません。"
 
 #. TRANSLATORS: faq, vraag 4.5b en antwoord 4.5b (artboard 20: the checkbox "I
 #. am 16 or older" at sign-up); %(site)s is the name of the platform.
-#: app/faq.py:63
+#: app/faq.py:76
 #, python-format
 msgid "In the Netherlands and much of Europe you can give consent for the use of your personal data yourself from the age of 16. If you are younger, you need permission from a parent. That is why %(site)s is open from 16."
 msgstr "オランダやヨーロッパの多くの国では、16歳から自分の個人データの利用に自分で同意できます。16歳未満の場合は、保護者の同意が必要です。そのため、%(site)sは16歳から利用できます。"
 
+#. TRANSLATORS: faq of Wikipolitics; a list of the photos comes after this.
+#: app/faq.py:87
+msgid "The photos on the page About come from Wikimedia Commons and are free to use. We cropped them and made the background white."
+msgstr "「私たちについて」のページの写真はWikimedia Commonsのもので、自由に使えます。写真を切り抜き、背景を白くしました。"
+
+#. TRANSLATORS: faq of Wikipolitics: a photo in the list, before its maker.
+#: app/faq.py:94
+msgid "Woman in the kitchen"
+msgstr "キッチンの女性"
+
+#. TRANSLATORS: faq of Wikipolitics: a photo in the list (a student), before
+#. its maker.
+#: app/faq.py:97
+msgid "Student"
+msgstr "学生"
+
+#. TRANSLATORS: faq of Wikipolitics: a photo in the list, before its maker.
+#: app/faq.py:99
+msgid "Woman on the sofa"
+msgstr "ソファの女性"
+
+#. TRANSLATORS: faq of Wikipolitics: a photo in the list, before its maker.
+#: app/faq.py:101
+msgid "Woman with a pencil"
+msgstr "鉛筆を持つ女性"
+
 #. TRANSLATORS: the title of a FAQ theme and of the page About; %(site)s is the
 #. name of the platform.
 #. the title of the page About of a platform; %(site)s is its name.
-#: app/faq.py:74 app/templates/about.html:9
+#: app/faq.py:122 app/templates/about.html:9
 #, python-format
 msgid "About %(site)s"
 msgstr "%(site)sについて"
 
 #. TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
-#: app/faq.py:77
+#: app/faq.py:125
 #, python-format
 msgid "What is %(site)s?"
 msgstr "%(site)sとは？"
 
 #. TRANSLATORS: faq of Wikipolitics; "recommendations" is its word for
 #. proposals.
-#: app/faq.py:79
+#: app/faq.py:127
 msgid "A place where, together with others, you make recommendations on issues in your neighbourhood, your region and the world. With respect and based on facts."
 msgstr "身近な地域、地方、そして世界の課題について、ほかの人と一緒に提言をつくる場です。敬意をもって、事実に基づいて行います。"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:82
+#: app/faq.py:130
 msgid "I have no opinion yet. Can I take part?"
 msgstr "まだ意見がありません。参加できますか？"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:84
+#: app/faq.py:132
 msgid "All the more so. You can read, ask a question or bring in a fact. An opinion is not needed."
 msgstr "だからこそ参加してください。読む、質問する、事実を持ち寄るといったことができます。意見は必要ありません。"
 
 #. TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
-#: app/faq.py:86
+#: app/faq.py:134
 #, python-format
 msgid "Does %(site)s belong to a party or a government?"
 msgstr "%(site)sは政党や政府に属していますか？"
 
 #. TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
-#: app/faq.py:88
+#: app/faq.py:136
 #, python-format
 msgid "No. %(site)s is independent and takes no side. We want all points of view to get a fair chance."
 msgstr "いいえ。%(site)sは独立しており、どちらの側にも立ちません。すべての立場に公平な機会があることを目指しています。"
 
 #. TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
-#: app/faq.py:90
+#: app/faq.py:138
 #, python-format
 msgid "Does %(site)s belong to Wikipedia?"
 msgstr "%(site)sはWikipediaの一部ですか？"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:92
+#: app/faq.py:140
 msgid "No. Wikipedia is an example to us, but we are not affiliated with it."
 msgstr "いいえ。Wikipediaは私たちのお手本ですが、提携はしていません。"
 
 #. TRANSLATORS: faq of Wikipolitics; "recommendation" is its word for a
 #. proposal.
-#: app/faq.py:94
+#: app/faq.py:142
 msgid "What happens with a recommendation?"
 msgstr "提言はどうなりますか？"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:96
+#: app/faq.py:144
 msgid "In the last phase, the follow-up, we keep track of what happens with it. We cannot promise that a government adopts a recommendation. That is our ambition, though."
 msgstr "最後のフェーズであるフォローアップで、提言がどうなったかを記録します。政府が提言を採用すると約束することはできません。ただ、それが私たちの目標です。"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:99
+#: app/faq.py:147
 msgid "Do the participants represent the whole of the Netherlands?"
 msgstr "参加者はオランダ全体を代表していますか？"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:101
+#: app/faq.py:149
 msgid "No. Anyone can sign up, so the group is not a reflection of the country. A result shows what the participants think, not what the Netherlands thinks."
 msgstr "いいえ。誰でも登録できるため、参加者は国全体を反映したものではありません。結果は参加者の考えを示すもので、オランダの考えを示すものではありません。"
 
 #. TRANSLATORS: faq of Wikipolitics; "(demo)" stands after the title of an
 #. example issue.
-#: app/faq.py:104
+#: app/faq.py:152
 msgid "What does (demo) after an issue mean?"
 msgstr "課題の後ろにある（demo）とは何ですか？"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:106
+#: app/faq.py:154
 msgid "That it is an example. The contributions are made up, the facts have a real source. That way you see how it works."
 msgstr "例であることを示しています。投稿は架空のものですが、事実には実際の出典があります。これで仕組みがわかります。"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:109
+#: app/faq.py:157
 msgid "Who is behind it?"
 msgstr "運営しているのは誰ですか？"
 
-#. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:111
-msgid "Gerhard Top took the initiative. We are setting up a non-profit foundation and are looking for people who want to help build it."
-msgstr "Gerhard Topが立ち上げました。現在、非営利の財団を設立しており、一緒につくってくれる人を探しています。"
+#. TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform,
+#. DemocracyXL that of the foundation.
+#: app/faq.py:159
+#, python-format
+msgid "Gerhard Top took the initiative. %(site)s belongs to DemocracyXL, a foundation being set up. We are looking for people who want to help build it."
+msgstr "Gerhard Topが立ち上げました。%(site)sは、設立準備中の財団DemocracyXLの取り組みです。一緒につくってくれる人を探しています。"
 
 #. TRANSLATORS: faq of Wikipolitics.
-#: app/faq.py:114
+#: app/faq.py:162
 msgid "How can I help?"
 msgstr "どうすれば協力できますか？"
 
 #. TRANSLATORS: faq of Wikipolitics; %(mail)s is an email address.
-#: app/faq.py:116
+#: app/faq.py:164
 #, python-format
 msgid "Take part in an issue, invite someone who thinks differently about it, or email %(mail)s."
 msgstr "課題に参加する、違う考えを持つ人を招待する、または%(mail)sにメールしてください。"
 
+#. TRANSLATORS: faq of Wikipolitics.
+#: app/faq.py:166
+msgid "Where do the photos come from?"
+msgstr "写真はどこのものですか？"
+
+#. TRANSLATORS: faq of Wikipolitics.
+#: app/faq.py:168
+msgid "I am in a photo and do not want that. What can I do?"
+msgstr "写真に自分が写っていて、載せてほしくありません。どうすればよいですか？"
+
+#. TRANSLATORS: faq of Wikipolitics; %(mail)s is an email address.
+#: app/faq.py:170
+#, python-format
+msgid "Email %(mail)s. Then we will replace the photo."
+msgstr "%(mail)sまでメールでお知らせください。写真を差し替えます。"
+
 #. TRANSLATORS: faq, thema 1
 #. TRANSLATORS: faq, vraag 1.1 en antwoord 1.1
-#: app/faq.py:123
+#: app/faq.py:177
 msgid "What is Global Union?"
 msgstr "Global Unionとは？"
 
-#: app/faq.py:124
+#: app/faq.py:178
 msgid "Global Union is the idea of a partnership of functioning democracies worldwide. It is built on attraction instead of force, following the example of the European Union. It is open to countries that respect the rule of law, human rights, the fight against corruption, sustainability and the international legal order."
 msgstr "Global Unionは、世界中の機能している民主主義国によるパートナーシップという構想です。欧州連合（EU）にならい、強制ではなく魅力によって成り立ちます。法の支配、人権、汚職との闘い、持続可能性、国際法秩序を尊重する国に開かれています。"
 
 #. TRANSLATORS: faq, vraag 1.2 en antwoord 1.2
-#: app/faq.py:129
+#: app/faq.py:183
 msgid "What is the difference between Global Union and the Global Union Forum?"
 msgstr "Global UnionとGlobal Union Forumの違いは何ですか？"
 
-#: app/faq.py:130
+#: app/faq.py:184
 msgid "Global Union is the idea and the movement. The Global Union Forum is the place where that idea is developed and discussed. Here you think along, bring in facts and vote. Experts and beginners do this side by side."
 msgstr "Global Unionは構想であり、運動です。Global Union Forumは、その構想を発展させ、話し合う場です。ここでは一緒に考え、事実を持ち寄り、投票します。専門家も初心者も肩を並べて参加します。"
 
 #. TRANSLATORS: faq, vraag 1.3 en antwoord 1.3
-#: app/faq.py:134
+#: app/faq.py:188
 msgid "Who is behind the platform?"
 msgstr "このプラットフォームを運営しているのは誰ですか？"
 
-#: app/faq.py:135
+#: app/faq.py:189
 msgid "It is an independent initiative, set up by founder Gerhard Top. With enough momentum, this initiative will be placed in a foundation. The idea is to involve co-initiators first, and then a growing group of participants and experts, to develop it further together."
 msgstr "創設者のGerhard Topが立ち上げた独立した取り組みです。十分な勢いがつけば、この取り組みは財団に移されます。まず共同発起人を巻き込み、その後、増えていく参加者や専門家と一緒にさらに発展させていく考えです。"
 
 #. TRANSLATORS: faq, vraag 1.4 en antwoord 1.4
-#: app/faq.py:139
+#: app/faq.py:193
 msgid "Is this linked to a political party or a government?"
 msgstr "政党や政府とつながりがありますか？"
 
-#: app/faq.py:140
+#: app/faq.py:194
 msgid "No. The forum is independent and not linked to a party, a government or a company. It is reformist and it is not tied to a political colour."
 msgstr "いいえ。このフォーラムは独立しており、政党、政府、企業とはつながっていません。改革を目指す立場ですが、特定の政治的色合いには縛られていません。"
 
 #. TRANSLATORS: faq, vraag 1.5 en antwoord 1.5
-#: app/faq.py:143
+#: app/faq.py:197
 msgid "How can I take part or contribute?"
 msgstr "どうすれば参加や貢献ができますか？"
 
-#: app/faq.py:144
+#: app/faq.py:198
 msgid "Create an account and read the ground rules. Then you can start: add facts, give your opinion or start an issue yourself. What this becomes is decided by the people who take part."
 msgstr "アカウントを作成し、参加ルールを読んでください。その後すぐに始められます。事実を追加する、意見を述べる、自分で課題を始めるなど。これが何になるかは、参加する人たちが決めます。"
 
 #. TRANSLATORS: faq, thema 2
-#: app/faq.py:148 app/templates/_header.html:27
+#: app/faq.py:202 app/templates/_header.html:27
 #: app/templates/brands/gu/_footer.html:12
 msgid "Manifesto"
 msgstr "マニフェスト"
 
 #. TRANSLATORS: faq, vraag 2.1 en antwoord 2.1
-#: app/faq.py:150
+#: app/faq.py:204
 msgid "What is in the manifesto?"
 msgstr "マニフェストには何が書かれていますか？"
 
-#: app/faq.py:151
+#: app/faq.py:205
 msgid "The manifesto from March 2026 is a personal essay by the founder. In it he sets out the idea of a global union of functioning democracies: why it is needed, how it could work and why it is worth trying. See it as the start of the discussion."
 msgstr "2026年3月のマニフェストは、創設者による個人的なエッセイです。機能している民主主義国によるグローバルな連合という構想について、なぜ必要なのか、どう機能しうるのか、なぜ試す価値があるのかを述べています。議論の出発点として読んでください。"
 
 #. TRANSLATORS: faq, vraag 2.2 en antwoord 2.2
-#: app/faq.py:155
+#: app/faq.py:209
 msgid "What does \"a union of functioning democracies\" mean?"
 msgstr "「機能している民主主義国の連合」とはどういう意味ですか？"
 
-#: app/faq.py:156
+#: app/faq.py:210
 msgid "A partnership of countries that truly uphold democracy and the rule of law. Countries from all over the world can join. What counts is whether a country meets those values."
 msgstr "民主主義と法の支配を本当に守っている国々の協力関係です。世界のどこの国でも参加できます。大切なのは、その国がこれらの価値を満たしているかどうかです。"
 
 #. TRANSLATORS: faq, vraag 2.3 en antwoord 2.3
-#: app/faq.py:159
+#: app/faq.py:213
 msgid "Why the example of the European Union?"
 msgstr "なぜ欧州連合をお手本にするのですか？"
 
-#: app/faq.py:160
+#: app/faq.py:214
 msgid "The EU shows that countries can work together voluntarily, based on shared rules. They attract each other instead of forcing each other. We want to apply that principle on a world scale."
 msgstr "EUは、国々が共通のルールに基づいて自発的に協力できることを示しています。互いに強制し合うのではなく、引き付け合っています。私たちはその原則を世界規模で生かしたいと考えています。"
 
 #. TRANSLATORS: faq, vraag 2.4 en antwoord 2.4
-#: app/faq.py:163
+#: app/faq.py:217
 msgid "Which countries could join, and on what basis?"
 msgstr "どの国が、どのような基準で参加できますか？"
 
-#: app/faq.py:164
+#: app/faq.py:218
 msgid "Countries that meet standards such as the rule of law, human rights, the fight against corruption and the international legal order. Membership is based on democratic performance. Not only wealthy Western countries, but also, and especially, model countries from Africa and South America."
 msgstr "法の支配、人権、汚職との闘い、国際法秩序といった基準を満たす国です。加盟は民主主義の実績に基づきます。豊かな西側諸国だけでなく、むしろアフリカや南米のお手本となる国々も対象です。"
 
 #. TRANSLATORS: faq, vraag 2.5 en antwoord 2.5
-#: app/faq.py:169
+#: app/faq.py:223
 msgid "Is this not too grand or too idealistic?"
 msgstr "壮大すぎたり、理想主義的すぎたりしませんか？"
 
-#: app/faq.py:170
+#: app/faq.py:224
 msgid "It is a grand idea. Perhaps hard to achieve, but worth it. You start small and build it up together, step by step."
 msgstr "壮大な構想です。実現は難しいかもしれませんが、その価値はあります。小さく始めて、一歩ずつ一緒に築いていきます。"
 
 #. TRANSLATORS: faq, thema 3
-#: app/faq.py:174
+#: app/faq.py:228
 msgid "How it works"
 msgstr "仕組み"
 
 #. TRANSLATORS: faq, vraag 3.1 en antwoord 3.1
-#: app/faq.py:176
+#: app/faq.py:230
 msgid "How does an issue go, from discussion to vote?"
 msgstr "課題は、議論から投票までどのように進みますか？"
 
-#: app/faq.py:177
+#: app/faq.py:231
 msgid "Someone starts an issue with a question or problem. In the first phase, facts and discussion, you bring in facts, research and media and discuss it together. Proposals come out of that. After that, the proposer can revise a proposal. Then there is a vote. If the initiator chose so, a summary proposal follows, with a new vote. Finally there is the follow-up phase: what happens with it, such as lobbying, media or implementation."
 msgstr "誰かが質問や問題を出して課題を始めます。最初のフェーズ「事実と議論」では、事実、研究、メディアを持ち寄り、一緒に議論します。そこから提案が生まれます。その後、提案者は提案を修正できます。次に投票が行われます。発起人がそう選んだ場合は、まとめ提案が続き、改めて投票が行われます。最後はフォローアップのフェーズです。ロビー活動、メディア、実施など、その結果がどうなるかを追います。"
 
 #. TRANSLATORS: faq, vraag 3.2 en antwoord 3.2
-#: app/faq.py:183
+#: app/faq.py:237
 msgid "What are facts, research and media, and how do they count?"
 msgstr "事実、研究、メディアとは何で、どのように評価されますか？"
 
-#: app/faq.py:184
+#: app/faq.py:238
 msgid "Facts, research and media are well-founded contributions with a source. Media are news items, podcasts or videos. Each fact has a direction: argues for, argues against or neutral. A fact gets a green quality mark when the AI finds a source, a findable link, where in the source it is, that it is on the topic and that it is new. The mark does not judge how reliable the source is."
 msgstr "事実、研究、メディアは、出典のある根拠のしっかりした投稿です。メディアとは、ニュース記事、ポッドキャスト、動画のことです。それぞれの事実には方向があります。賛成の根拠、反対の根拠、中立のいずれかです。AIが出典、たどれるリンク、出典のどこに書かれているか、テーマに沿っていること、新しい内容であることを確認できると、事実に緑の品質マークが付きます。このマークは出典の信頼性を評価するものではありません。"
 
 #. TRANSLATORS: faq, vraag 3.3 en antwoord 3.3
-#: app/faq.py:190
+#: app/faq.py:244
 msgid "How do proposals come about, and how is the vote held?"
 msgstr "提案はどのように生まれ、投票はどのように行われますか？"
 
-#: app/faq.py:191
+#: app/faq.py:245
 msgid "Proposals come out of the discussion. A proposal goes on the voting list as soon as enough people support it. Each proposal is voted on with for, against or abstain. Based on all proposals and the discussion, the initiator can adjust the issue and make a summary proposal. The participants can then vote on that again."
 msgstr "提案は議論から生まれます。十分な人が支持すると、提案は投票リストに載ります。各提案について、賛成、反対、棄権で投票します。発起人は、すべての提案と議論をもとに課題を見直し、まとめ提案を出すことができます。参加者はそれについて改めて投票できます。"
 
 #. TRANSLATORS: faq, vraag 3.4 en antwoord 3.4
-#: app/faq.py:196
+#: app/faq.py:250
 msgid "What is the quality mark?"
 msgstr "品質マークとは何ですか？"
 
-#: app/faq.py:197
-msgid "A medal that is given automatically to a contribution that moves the discussion forward. That can be a new argument or support with a source. No quality mark is not a punishment. Style and language skills do not count."
-msgstr "議論を前に進める投稿に自動的に与えられるメダルです。新しい論点や、出典による裏付けなどが該当します。品質マークが付かなくても、罰ではありません。文体や語学力は評価に含まれません。"
-
 #. TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
-#: app/faq.py:201
+#: app/faq.py:253
 msgid "How do I earn the right to vote?"
 msgstr "投票権はどうすれば得られますか？"
 
 #. TRANSLATORS: faq, vraag 3.6 en antwoord 3.6
-#: app/faq.py:204
+#: app/faq.py:256
 msgid "Which ground rules apply, and what happens when they are broken?"
 msgstr "どのような参加ルールがあり、違反するとどうなりますか？"
 
-#: app/faq.py:205
-msgid "There are conduct rules: stay respectful, stay on topic and one account per person. These are enforced. There are also quality guidelines, such as well-founded and concrete. These are rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public background page with an explanation. You can object to that there. Nothing is removed for good. Only pure spam and gross abuse are hidden completely."
-msgstr "行動規範があります。敬意を保つこと、テーマに沿うこと、1人1アカウントであることです。これらは守られるよう運用されています。また、根拠があること、具体的であることといった質に関する指針もあります。こちらは評価の対象ですが、強制はされません。明らかな違反がある場合、投稿は説明付きで公開の背景ページに移されます。そこで異議を申し立てることができます。完全に削除されるものはありません。完全に非表示になるのは、純粋なスパムとひどい悪用だけです。"
-
 #. TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
-#: app/faq.py:211
+#: app/faq.py:259
 msgid "How do you prevent double voting or fake accounts?"
 msgstr "二重投票や偽アカウントをどのように防いでいますか？"
 
 #. TRANSLATORS: faq, step 1t (D6): the question and answer about the order Best
 #. in a discussion.
-#: app/faq.py:214
+#: app/faq.py:262
 msgid "How does the order Best work in a discussion?"
 msgstr "議論の並び順「ベスト」はどのような仕組みですか？"
 
-#: app/faq.py:215
+#: app/faq.py:263
 msgid "With Best you first see the contributions with a quality mark, then the rest. In both groups the contribution with the most agree minus disagree is on top. At an equal score the newest first. Replies stay under their reaction. With Time you see the order of posting. The AI judges every contribution for the quality mark. A moderator can change that, and you can report it."
 msgstr "「おすすめ順」では、まず品質マークの付いた投稿が表示され、その後にほかの投稿が続きます。どちらのグループでも、「賛成」から「反対」を引いた数が最も多い投稿が一番上に来ます。同じ点数の場合は新しいものが先です。返信はそれぞれの元の投稿の下に表示されます。「投稿順」では投稿された順に表示されます。AIはすべての投稿を品質マークについて判断します。モデレーターはそれを変更でき、あなたも通報できます。"
 
 #. TRANSLATORS: faq, thema 4
-#: app/faq.py:223
+#: app/faq.py:271
 msgid "Account and privacy"
 msgstr "アカウントとプライバシー"
 
 #. TRANSLATORS: faq, vraag 4.1 en antwoord 4.1
-#: app/faq.py:225
+#: app/faq.py:273
 msgid "How do I create an account?"
 msgstr "アカウントはどうやって作成しますか？"
 
-#: app/faq.py:226
+#: app/faq.py:274
 msgid "Choose a name and enter an email address. That email address is only for recovery and is never shown. Accept the ground rules and you can start. You do not have to pay and you do not need to show any ID."
 msgstr "名前を選び、メールアドレスを入力してください。メールアドレスは復旧のためだけに使われ、表示されることはありません。参加ルールに同意すれば、すぐに始められます。料金はかからず、身分証明書も必要ありません。"
 
 #. TRANSLATORS: faq, vraag 4.2 en antwoord 4.2
-#: app/faq.py:230
+#: app/faq.py:278
 msgid "Why can I take part under a username?"
 msgstr "なぜユーザー名で参加できるのですか？"
 
-#: app/faq.py:231
+#: app/faq.py:279
 msgid "We want you to be able to join the discussion freely, without having to answer to anyone here. A username makes that possible. In many countries, political participation can bring risks. An identity barrier would shut out exactly the people we want to reach."
 msgstr "ここで誰に対しても説明する必要なく、自由に議論に参加してほしいからです。ユーザー名ならそれが可能です。多くの国では、政治への参加が危険を伴うことがあります。身元確認という壁があると、まさに私たちが届けたい人たちを締め出してしまいます。"
 
 #. TRANSLATORS: faq, vraag 4.3 en antwoord 4.3
-#: app/faq.py:235
+#: app/faq.py:283
 msgid "Which data do you keep, and what for?"
 msgstr "どのようなデータを、何のために保存していますか？"
 
 #. TRANSLATORS: faq, vraag 4.4 en antwoord 4.4
-#: app/faq.py:239
+#: app/faq.py:287
 msgid "Who can see what I write?"
 msgstr "私が書いたものは誰が見られますか？"
 
-#: app/faq.py:240
+#: app/faq.py:288
 msgid "Your contributions are public and visible under your username. Anyone can read them. Your email address and any private details stay private."
 msgstr "投稿は公開され、ユーザー名とともに表示されます。誰でも読むことができます。メールアドレスや個人的な情報は非公開のままです。"
 
 #. TRANSLATORS: faq, vraag 4.5 en antwoord 4.5
-#: app/faq.py:243
+#: app/faq.py:291
 msgid "What is the minimum age?"
 msgstr "何歳から参加できますか？"
 
-#: app/faq.py:244
+#: app/faq.py:292
 msgid "Sixteen."
 msgstr "16歳です。"
 
 #. TRANSLATORS: faq, vraag 4.5b (artboard 20: the checkbox "I am 16 or older"
 #. at sign-up)
-#: app/faq.py:246
+#: app/faq.py:294
 msgid "Why do I have to be 16 or older?"
 msgstr "なぜ16歳以上でなければならないのですか？"
 
 #. TRANSLATORS: faq, vraag 4.6 en antwoord 4.6
-#: app/faq.py:248
+#: app/faq.py:296
 msgid "How do I delete my account or my data?"
 msgstr "アカウントやデータはどうやって削除しますか？"
 
-#: app/faq.py:249
+#: app/faq.py:297
 msgid "You can do that in your account settings or on request. Your personal data, such as your email address and profile, is then erased."
 msgstr "アカウント設定から、または依頼によって削除できます。その場合、メールアドレスやプロフィールなどの個人データは消去されます。"
 
 #. TRANSLATORS: faq, vraag 4.7 en antwoord 4.7
-#: app/faq.py:252
+#: app/faq.py:300
 msgid "What happens to my contributions after I delete my account?"
 msgstr "アカウントを削除した後、投稿はどうなりますか？"
 
-#: app/faq.py:253
+#: app/faq.py:301
 msgid "Your contributions stay, but are no longer linked to your name. That way, the discussions and votes others took part in keep their coherence. Only the link to you disappears."
 msgstr "投稿は残りますが、あなたの名前とは切り離されます。こうすることで、ほかの人が参加した議論や投票のつながりが保たれます。消えるのは、あなたとの結び付きだけです。"
 
@@ -754,20 +921,20 @@ msgstr "パスワードが一致しません。"
 
 #. TRANSLATORS: the quotes around a name or a title in running text (a phase,
 #. an issue, an event). Use the usual quotes of your language; keep %(text)s.
-#: app/i18n.py:163
+#: app/i18n.py:223
 #, python-format
 msgctxt "quotes"
 msgid "‘%(text)s’"
 msgstr "「%(text)s」"
 
-#: app/i18n.py:228 app/i18n.py:229 app/templates/events/delete.html:48
+#: app/i18n.py:288 app/i18n.py:289 app/templates/events/delete.html:48
 #: app/templates/issues/verwijderen.html:44
 msgctxt "delete count"
 msgid "proposal"
 msgid_plural "proposals"
 msgstr[0] "提案"
 
-#: app/i18n.py:230 app/templates/issues/show.html:99
+#: app/i18n.py:290 app/templates/issues/show.html:99
 #: app/templates/issues/show.html:143 app/templates/issues/show.html:146
 #: app/templates/issues/show.html:147
 msgid "Discussion"
@@ -1291,36 +1458,36 @@ msgstr "専門学校、短大、大学、大学院"
 
 #. TRANSLATORS: a heading in the block "Who voted" (the age groups of the
 #. voters).
-#: app/participants.py:370
+#: app/participants.py:366
 msgid "Age"
 msgstr "年齢"
 
 #. TRANSLATORS: a heading in the block "Who voted".
-#: app/participants.py:373
+#: app/participants.py:369
 msgid "Gender"
 msgstr "性別"
 
 #. TRANSLATORS: a heading in the block "Who voted" (the level of education of
 #. the voters).
-#: app/participants.py:376
+#: app/participants.py:372
 msgid "Education"
 msgstr "学歴"
 
 #. TRANSLATORS: in the block "Who voted": nothing filled in, "prefer not to
 #. say", or merged in.
-#: app/participants.py:384
+#: app/participants.py:380
 msgid "Not filled in"
 msgstr "未回答"
 
 #. TRANSLATORS: in the block "Who voted": groups smaller than 10 people, shown
 #. together.
-#: app/participants.py:387
+#: app/participants.py:383
 msgid "Smaller groups combined"
 msgstr "少人数のグループ（合計）"
 
 #. TRANSLATORS: in the block "Who voted": the countries with fewer than 10
 #. voters, together.
-#: app/participants.py:390
+#: app/participants.py:386
 msgid "Other countries combined"
 msgstr "その他の国（合計）"
 
@@ -1489,15 +1656,15 @@ msgstr "課題をフォローして最新情報を受け取る"
 msgid "Start a new issue yourself"
 msgstr "自分で新しい課題を始める"
 
-#: app/quality.py:54 app/templates/forum/quality.html:102
+#: app/quality.py:55 app/templates/forum/quality.html:103
 msgid "New argument"
 msgstr "新しい論点"
 
-#: app/quality.py:55
+#: app/quality.py:56
 msgid "Substantiation with a new fact and source"
 msgstr "新しい事実と出典による裏付け"
 
-#: app/quality.py:56
+#: app/quality.py:57
 msgid "Fairness"
 msgstr "公平さ"
 
@@ -2345,7 +2512,7 @@ msgstr "該当なし"
 msgid "separate status"
 msgstr "別の地位"
 
-#: app/routes/main.py:262
+#: app/routes/main.py:271
 msgid "Thank you. You can now join the conversation."
 msgstr "ありがとうございます。これで話し合いに参加できます。"
 
@@ -2524,7 +2691,7 @@ msgid "Per day the times the platform is open, in Dutch time."
 msgstr "プラットフォームが開いている時間（日ごと、オランダ時間）。"
 
 #: app/templates/_event_days.html:43
-#: app/templates/admin/language_monitor.html:74
+#: app/templates/admin/language_monitor.html:76
 msgid "Date"
 msgstr "日付"
 
@@ -2597,18 +2764,19 @@ msgstr "参加する"
 #: app/templates/brands/gu/about.html:105 app/templates/brands/gu/index.html:71
 #: app/templates/brands/gu/index.html:105
 #: app/templates/brands/gu/index.html:223
-#: app/templates/brands/gu/manifest.html:344 app/templates/spelregels.html:26
+#: app/templates/brands/gu/manifest.html:344 app/templates/spelregels.html:27
 msgid "Join the thinking"
 msgstr "一緒に考える"
 
-#: app/templates/_footer.html:13 app/templates/brands/gu/_footer.html:19
-#: app/templates/brands/wp/_footer.html:6 app/templates/spelregels.html:2
+#: app/templates/_footer.html:13 app/templates/ai.html:16
+#: app/templates/brands/gu/_footer.html:19
+#: app/templates/brands/wp/_footer.html:7 app/templates/spelregels.html:2
 #: app/templates/spelregels.html:9
 msgid "Ground rules"
 msgstr "参加ルール"
 
 #: app/templates/_footer.html:14 app/templates/brands/gu/_footer.html:20
-#: app/templates/brands/wp/_footer.html:7
+#: app/templates/brands/wp/_footer.html:8
 msgid "Privacy"
 msgstr "プライバシー"
 
@@ -2625,7 +2793,7 @@ msgstr "お問い合わせ"
 #. footer note, only shown in a language whose translation has not been
 #. reviewed by a native speaker yet.
 #: app/templates/_footer.html:29 app/templates/brands/gu/_footer.html:36
-#: app/templates/brands/wp/_footer.html:12
+#: app/templates/brands/wp/_footer.html:13
 msgid "This page was translated by machine."
 msgstr "このページは機械翻訳されています。"
 
@@ -2667,7 +2835,7 @@ msgstr "、新着あり"
 
 #. about, tekst 1
 #: app/templates/_header.html:32 app/templates/about.html:3
-#: app/templates/brands/gu/about.html:2 app/templates/brands/wp/about.html:3
+#: app/templates/brands/gu/about.html:2 app/templates/brands/wp/about.html:4
 msgid "About"
 msgstr "私たちについて"
 
@@ -2699,7 +2867,7 @@ msgstr "ログイン"
 msgid "Menu"
 msgstr "メニュー"
 
-#: app/templates/_join_checks.html:15 app/templates/spelregels.html:36
+#: app/templates/_join_checks.html:15 app/templates/spelregels.html:37
 msgid "I accept the conduct rules"
 msgstr "行動規範に同意します"
 
@@ -2734,7 +2902,7 @@ msgstr "原文（%(language)s）"
 
 #: app/templates/_mt.html:55 app/templates/_mt.html:66
 #: app/templates/_mt.html:113 app/templates/_mt.html:126
-#: app/templates/forum/quality.html:32 app/templates/issues/_ip_vote.html:53
+#: app/templates/forum/quality.html:33 app/templates/issues/_ip_vote.html:53
 msgid "Show original"
 msgstr "原文を表示"
 
@@ -2743,16 +2911,16 @@ msgstr "原文を表示"
 msgid "Show translation"
 msgstr "翻訳を表示"
 
-#: app/templates/_mt.html:56 app/templates/forum/quality.html:33
+#: app/templates/_mt.html:56 app/templates/forum/quality.html:34
 msgid "Translating…"
 msgstr "翻訳中…"
 
-#: app/templates/_mt.html:56 app/templates/forum/quality.html:34
+#: app/templates/_mt.html:56 app/templates/forum/quality.html:35
 msgid "Failed, try again"
 msgstr "失敗しました。再試行"
 
-#: app/templates/_mt.html:68 app/templates/forum/quality.html:31
-#: app/templates/forum/quality.html:35
+#: app/templates/_mt.html:68 app/templates/forum/quality.html:32
+#: app/templates/forum/quality.html:36
 msgid "Translate to English"
 msgstr "日本語に翻訳"
 
@@ -2789,8 +2957,9 @@ msgstr "パスワードを表示"
 msgid "Hide password"
 msgstr "パスワードを隠す"
 
-#: app/templates/_rules_list.html:18 app/templates/events/manage.html:166
-#: app/templates/events/manage.html:215 app/templates/events/manage.html:235
+#: app/templates/_rules_list.html:18 app/templates/ai.html:29
+#: app/templates/events/manage.html:166 app/templates/events/manage.html:215
+#: app/templates/events/manage.html:235
 #: app/templates/moderator/dashboard.html:282
 #: app/templates/moderator/dashboard.html:293
 #: app/templates/moderator/dashboard.html:327
@@ -2893,6 +3062,134 @@ msgstr "この名前は誰でも見ることができます。3〜20文字：英
 #, python-format
 msgid "Questions or ideas? Email %(mail)s."
 msgstr "ご質問やアイデアは%(mail)sまでメールでお寄せください。"
+
+#. the title of the page about what the AI does.
+#: app/templates/ai.html:8 app/templates/ai.html:18
+#: app/templates/forum/quality.html:18
+msgid "How AI helps"
+msgstr "AIの役割"
+
+#. page How AI helps, the introduction; %(site)s is the name of the platform.
+#: app/templates/ai.html:19
+#, python-format
+msgid "On %(site)s, AI reads along. Here you can see what the AI does, what people decide and which instructions (prompts) the AI gets."
+msgstr "%(site)sではAIも投稿を読んでいます。このページでは、AIがすること、人が決めること、AIへの指示（プロンプト）を紹介します。"
+
+#. page How AI helps, a heading.
+#: app/templates/ai.html:23
+msgid "What the AI does"
+msgstr "AIがすること"
+
+#. page How AI helps, a task: the quality mark of a contribution.
+#: app/templates/ai.html:25
+msgctxt "ai"
+msgid "Quality mark"
+msgstr "品質マーク"
+
+#. page How AI helps, about the quality mark.
+#: app/templates/ai.html:26
+msgid "The AI checks whether a contribution gives a new argument, or a new fact with a source. Style and spelling do not count."
+msgstr "AIは、投稿に新しい論点があるか、または出典のある新しい事実があるかを見ます。文体やつづりは評価に含まれません。"
+
+#. page How AI helps, a task.
+#: app/templates/ai.html:27
+msgctxt "ai"
+msgid "Facts"
+msgstr "事実"
+
+#. page How AI helps, about facts.
+#: app/templates/ai.html:28
+msgid "The AI checks whether there is a source, whether it can be found, whether it says where in the source the fact is, and whether the fact is new and on topic. The AI does not say whether a source is reliable."
+msgstr "AIは、出典があるか、その出典が見つかるか、出典のどこにその事実があるかが書かれているか、事実が新しくテーマに合っているかを見ます。出典が信頼できるかどうかは判断しません。"
+
+#. page How AI helps, about the conduct rules.
+#: app/templates/ai.html:30
+msgid "When a rule is clearly broken, the AI moves a contribution to the public background page at once. The AI hides spam and gross abuse. When in doubt, a moderator decides."
+msgstr "明らかな違反がある場合、AIは投稿をすぐに公開の背景ページに移します。スパムとひどい悪用は非表示にします。判断に迷う場合は、モデレーターが決めます。"
+
+#. page How AI helps, about issues and proposals ("these").
+#: app/templates/ai.html:32
+msgid "The AI never removes these. When in doubt, a moderator gets a notification."
+msgstr "AIがこれらを取り除くことはありません。判断に迷う場合は、モデレーターに知らせます。"
+
+#. page How AI helps, a task.
+#: app/templates/ai.html:33
+msgctxt "ai"
+msgid "Translating"
+msgstr "翻訳"
+
+#. page How AI helps, about translating.
+#: app/templates/ai.html:34
+msgid "The AI translates texts. You can always see the original."
+msgstr "AIは文章を翻訳します。原文はいつでも見られます。"
+
+#. page How AI helps, a task: the area an issue is about.
+#: app/templates/ai.html:36
+msgctxt "ai"
+msgid "Area"
+msgstr "地域"
+
+#. page How AI helps, about the area of an issue (a town, a country, the
+#. world).
+#: app/templates/ai.html:37
+msgid "If an older issue has no area yet, the AI can work it out."
+msgstr "以前の課題に地域がまだない場合、AIが地域を判断することがあります。"
+
+#. page How AI helps, a task: charts with figures from open sources.
+#: app/templates/ai.html:40
+msgctxt "ai"
+msgid "Background figures"
+msgstr "背景データ"
+
+#. page How AI helps, about the background figures.
+#: app/templates/ai.html:41
+msgid "The AI chooses charts for an issue; the figures come straight from open sources."
+msgstr "AIは課題に合うグラフを選びます。数値はオープンな出典から直接取り込みます。"
+
+#. page How AI helps, a heading.
+#: app/templates/ai.html:47
+msgid "What people decide"
+msgstr "人が決めること"
+
+#. page How AI helps.
+#: app/templates/ai.html:48
+msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
+msgstr "モデレーターは、AIによる品質マークや移動を変更できます。投稿が移された場合は、7日以内に異議を申し立てることができ、人が判断します。AIは投票せず、提案もしません。"
+
+#. page How AI helps, a heading.
+#: app/templates/ai.html:52
+msgid "When it goes wrong"
+msgstr "うまくいかないとき"
+
+#. page How AI helps; {{ mail }} is an email address.
+#: app/templates/ai.html:53
+#, python-format
+msgid "AI makes mistakes. If you see one, report it at the contribution or email %(mail)s."
+msgstr "AIは間違えることがあります。気づいたら、その投稿から通報するか、%(mail)sまでメールでお知らせください。"
+
+#. page How AI helps, the heading above the prompts.
+#: app/templates/ai.html:57
+msgid "The instructions"
+msgstr "AIへの指示"
+
+#. page How AI helps, above the prompts.
+#: app/templates/ai.html:58
+msgid "The instructions are in English. Only the rule about the language of the answer is in that language. The text of the conversation is added each time."
+msgstr "指示は英語です。回答の言語についてのルールだけは、その言語で書かれています。話し合いの文章が毎回加えられます。"
+
+#. page How AI helps, under a task: the AI model and the date of the last
+#. change of the prompt.
+#: app/templates/ai.html:64
+#, python-format
+msgid "Model: %(model)s. Last changed: %(date)s."
+msgstr "モデル：%(model)s。最終変更：%(date)s。"
+
+#. page How AI helps: an earlier version of a prompt, with the date from which
+#. it was used.
+#: app/templates/ai.html:70
+#, python-format
+msgid "Earlier version of %(date)s"
+msgstr "%(date)sの以前の版"
 
 #. the first link on every page, visible on keyboard focus: jumps past the menu
 #. to the main content.
@@ -3545,7 +3842,7 @@ msgstr "回答を削除"
 
 #. profile, Settings: the heading above the language buttons.
 #: app/templates/admin/language_monitor.html:31
-#: app/templates/admin/language_monitor.html:70 app/templates/profile.html:180
+#: app/templates/admin/language_monitor.html:72 app/templates/profile.html:180
 msgid "Language"
 msgstr "言語"
 
@@ -3657,16 +3954,23 @@ msgstr "はい、アカウントを削除します"
 msgid "Moderators oversee the conduct rules. A contribution that breaks a conduct rule is not deleted but moved to the public <a href=\"%(value)s\">background page</a>, with the rule and the explanation. Spam or gross abuse is hidden completely. The author can object within seven days, and a moderator decides. Moderators can also close a conversation."
 msgstr "モデレーターは行動規範が守られているかを見守っています。行動規範に違反する投稿は削除されず、違反したルールと説明を添えて、公開の<a href=\"%(value)s\">背景ページ</a>に移されます。スパムやひどい不正利用は完全に非表示になります。投稿者は7日以内に異議を申し立てることができ、モデレーターが判断します。モデレーターは話し合いを終了することもできます。"
 
-#: app/templates/spelregels.html:25
+#. ground rules, under the text about the moderators; the link opens the page
+#. How AI helps. Keep the <a> tag.
+#: app/templates/spelregels.html:21
+#, python-format
+msgid "AI helps with this. Read <a href=\"%(value)s\">how AI helps</a>."
+msgstr "これにはAIも役立てています。くわしくは<a href=\"%(value)s\">AIの役割</a>をご覧ください。"
+
+#: app/templates/spelregels.html:26
 msgid "When you sign up, you agree to the conduct rules."
 msgstr "登録すると、行動規範に同意したことになります。"
 
-#: app/templates/spelregels.html:29
+#: app/templates/spelregels.html:30
 #, python-format
 msgid "You accepted the conduct rules on %(date)s."
 msgstr "%(date)sに行動規範に同意しました。"
 
-#: app/templates/spelregels.html:35
+#: app/templates/spelregels.html:36
 msgid "To join the conversation, first agree to the conduct rules."
 msgstr "話し合いに参加するには、まず行動規範に同意してください。"
 
@@ -4101,34 +4405,34 @@ msgstr "まだ計算できません（いずれかの言語に判断がありま
 msgid "Sample: most recent judgements"
 msgstr "サンプル：最近の判断"
 
-#: app/templates/admin/language_monitor.html:60
+#: app/templates/admin/language_monitor.html:61
 msgid "all languages"
 msgstr "すべての言語"
 
-#: app/templates/admin/language_monitor.html:71
+#: app/templates/admin/language_monitor.html:73
 msgid "AI judgement"
 msgstr "AIの判断"
 
-#: app/templates/admin/language_monitor.html:72
+#: app/templates/admin/language_monitor.html:74
 msgid "Current status"
 msgstr "現在の状態"
 
-#: app/templates/admin/language_monitor.html:73
+#: app/templates/admin/language_monitor.html:75
 #: app/templates/moderator/melding_beoordelen.html:34
 msgid "Contribution"
 msgstr "投稿"
 
-#: app/templates/admin/language_monitor.html:81
-#: app/templates/admin/language_monitor.html:82
+#: app/templates/admin/language_monitor.html:83
+#: app/templates/admin/language_monitor.html:84
 msgid "awarded"
 msgstr "付与"
 
-#: app/templates/admin/language_monitor.html:81
-#: app/templates/admin/language_monitor.html:82
+#: app/templates/admin/language_monitor.html:83
+#: app/templates/admin/language_monitor.html:84
 msgid "declined"
 msgstr "却下"
 
-#: app/templates/admin/language_monitor.html:91
+#: app/templates/admin/language_monitor.html:93
 msgid "No judgements yet."
 msgstr "まだ判断はありません。"
 
@@ -5491,12 +5795,12 @@ msgstr "Global Union Forumは、Stichting Global Union Forum（設立準備中�
 msgid "What you write in an event becomes public in the Global Union forum after the event only if its organiser chooses so; the invitation says beforehand what the organiser chose."
 msgstr "イベントで書いた内容がイベント終了後にGlobal Unionフォーラムで公開されるのは、主催者がそう選んだ場合だけです。主催者が何を選んだかは、招待状に事前に書かれています。"
 
-#. the line at the bottom of every page of Wikipolitics; "Wikipedia" stays as
-#. it is.
-#: app/templates/brands/wp/_footer.html:4
+#. the line at the bottom of every page of Wikipolitics; {{ foundation }} is a
+#. link (DemocracyXL); "Wikipedia" stays as it is.
+#: app/templates/brands/wp/_footer.html:5
 #, python-format
-msgid "%(site)s will become a non-profit foundation. Not affiliated with Wikipedia."
-msgstr "%(site)sは非営利の財団になる予定です。Wikipediaとは関係ありません。"
+msgid "%(site)s is an initiative of %(foundation)s, a foundation being set up. Not affiliated with Wikipedia."
+msgstr "%(site)sは、設立準備中の財団%(foundation)sの取り組みです。Wikipediaとは関係ありません。"
 
 #. privacy of Wikipolitics, a heading.
 #: app/templates/brands/wp/_privacy_after_data.html:3
@@ -5520,114 +5824,266 @@ msgid "The site shows photos from public sources, with the name of the maker whe
 msgstr "このサイトには、公開されている情報源の写真を、必要な場合は撮影者の名前とともに掲載しています。写真に写っていて、それを望まない場合は、%(mail)sまでメールしてください。写真を差し替えます。"
 
 #. privacy of Wikipolitics, who we are; {{ site }} is its name, {{ mail }} an
-#. email address; "he" is Gerhard Top.
+#. email address; "he" is Gerhard Top, DemocracyXL the name of the foundation.
 #: app/templates/brands/wp/_privacy_who.html:2
 #, python-format
-msgid "%(site)s is an initiative of Gerhard Top. Until the foundation exists, he is responsible for your data on this site. After that, the foundation takes this over. We will then update this statement and let you know. If you have a question about your data, email %(mail)s."
-msgstr "%(site)sはGerhard Topが始めた取り組みです。財団ができるまでは、このサイトでのデータについてGerhard Topが責任を負います。その後は財団が引き継ぎます。その際はこの説明を更新し、お知らせします。ご自身のデータについて質問がある場合は、%(mail)sまでメールでお問い合わせください。"
+msgid "%(site)s is an initiative of Gerhard Top. He is responsible for your data on this site until the foundation DemocracyXL has been set up. After that, DemocracyXL takes this over. We will then update this statement and let you know. If you have a question about your data, email %(mail)s."
+msgstr "%(site)sはGerhard Topが始めた取り組みです。財団DemocracyXLが設立されるまでは、このサイトでのデータについてGerhard Topが責任を負います。その後はDemocracyXLが引き継ぎます。その際はこの説明を更新し、お知らせします。ご自身のデータについて質問がある場合は、%(mail)sまでメールでお問い合わせください。"
 
-#. the title of the home page of Wikipolitics.
-#: app/templates/brands/wp/about.html:9 app/templates/brands/wp/index.html:22
-msgid "Shaping policy together"
-msgstr "一緒に政策をつくる"
+#. About (Wikipolitics), the title of the page.
+#: app/templates/brands/wp/about.html:34
+msgid "An online assembly for everyone"
+msgstr "だれでも参加できるオンライン市民会議"
 
 #. About (Wikipolitics), the introduction; %(site)s is the name of the
 #. platform.
-#: app/templates/brands/wp/about.html:10
+#: app/templates/brands/wp/about.html:35
 #, python-format
-msgid "%(site)s is a place where you work out what works, in good consultation with all kinds of people. On issues in your neighbourhood, your region and the world."
-msgstr "%(site)sは、さまざまな人とよく話し合いながら、何がうまくいくかを考える場です。近所、地域、そして世界の課題について。"
+msgid "On %(site)s we work out together what works, for issues in your neighbourhood, your region, your country and the world. The participants bring in those issues themselves."
+msgstr "%(site)sでは、近所、地域、国、世界の課題について、何がうまくいくかを一緒に考えます。課題は参加者自身が持ち寄ります。"
+
+#. About (Wikipolitics): the description of a photo, for screen readers.
+#: app/templates/brands/wp/about.html:39
+msgid "Woman with grey curls working on a laptop"
+msgstr "ノートパソコンで作業する、白髪まじりの巻き毛の女性"
+
+#. About (Wikipolitics): the description of a photo, for screen readers.
+#: app/templates/brands/wp/about.html:41
+msgid "Young man with glasses and curls typing on a laptop"
+msgstr "ノートパソコンで文字を打つ、眼鏡をかけた巻き毛の若い男性"
+
+#. About (Wikipolitics): the description of a photo, for screen readers.
+#: app/templates/brands/wp/about.html:43
+msgid "Woman with long twisted braids smiling at her laptop"
+msgstr "ノートパソコンを見てほほえむ、長いツイストの三つ編みの女性"
+
+#. About (Wikipolitics): the description of a photo, for screen readers.
+#: app/templates/brands/wp/about.html:45
+msgid "Woman with glasses biting a pencil behind her laptop"
+msgstr "ノートパソコンの前で鉛筆をかむ、眼鏡をかけた女性"
 
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:13
-msgctxt "about"
-msgid "Why"
-msgstr "なぜ"
+#: app/templates/brands/wp/about.html:51
+msgid "Politics is too important to leave to politicians alone"
+msgstr "政治は、政治家だけに任せるには大切すぎる"
 
-#. About (Wikipolitics).
-#: app/templates/brands/wp/about.html:14
-msgid "Many conversations about politics get stuck. Everyone is in their own bubble and wants to be proven right. We believe it can be different: first understand, then be understood. No polarisation, but a growing understanding of each other."
-msgstr "政治についての話し合いの多くは、行き詰まってしまいます。誰もが自分の殻にこもり、自分が正しいと認められたがります。私たちは、違うやり方ができると信じています。まず理解し、それから理解してもらう。分断ではなく、互いへの理解を深めていくことです。"
-
-#. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:17
-msgctxt "about"
-msgid "How"
-msgstr "どのように"
-
-#. About (Wikipolitics); "recommendations" is the word of Wikipolitics for
-#. proposals.
-#: app/templates/brands/wp/about.html:18
-msgid "You bring in facts with a source, listen to others and think critically yourself. Together we make recommendations and vote on them. No opinion yet? Then you are just as welcome. A good question helps everyone further."
-msgstr "出典のある事実を持ち寄り、他の人の話を聞き、自分でも批判的に考えます。一緒に提言をつくり、それについて投票します。まだ意見がなくても大歓迎です。よい質問は、みんなを前に進めます。"
-
-#. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:21
-msgctxt "about"
-msgid "What it achieves"
-msgstr "何が生まれるか"
-
-#. About (Wikipolitics).
-#: app/templates/brands/wp/about.html:22
-msgid "The more people think along critically, the better the recommendations. Our ambition is that they find their way into policy."
-msgstr "批判的に考える人が多いほど、提言はよくなります。私たちの目標は、提言が政策に生かされることです。"
-
-#. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:25
-msgctxt "about"
-msgid "Neutral and independent"
-msgstr "中立と独立"
+#. About (Wikipolitics); a citizens’ assembly is a group of residents who
+#. advise together on an issue.
+#: app/templates/brands/wp/about.html:52
+msgid "Many conversations about politics get stuck, because everyone wants to be proven right. It can be different. In citizens’ assemblies, a diverse group of people often arrives at good recommendations together. That takes reliable sources and respect for each other."
+msgstr "政治についての話し合いの多くは、誰もが自分の正しさを認めさせようとするために行き詰まります。でも、違うやり方もできます。市民会議では、多様な人々が一緒によい提言にたどり着くことがよくあります。そのためには、信頼できる出典と互いへの敬意が必要です。"
 
 #. About (Wikipolitics); %(site)s is the name of the platform.
-#: app/templates/brands/wp/about.html:26
+#: app/templates/brands/wp/about.html:53
 #, python-format
-msgid "%(site)s takes no side. We do not belong to a party, a government or a company. Everyone keeps to the same ground rules."
-msgstr "%(site)sはどちらの側にも立ちません。政党、政府、企業のどれにも属していません。誰もが同じ参加ルールを守ります。"
+msgid "There are more and more citizens’ assemblies, mostly local and sometimes national. Their participants are usually drawn by lot. At %(site)s everyone aged 16 or over can take part, wherever you live. That way we learn from each other and together make a difference for a better world."
+msgstr "市民会議は増えています。多くは地域のもので、国全体のものもあります。参加者はたいてい抽選で選ばれます。%(site)sには、16歳以上ならどこに住んでいてもだれでも参加できます。そうして互いに学び合い、よりよい世界のために一緒に力を発揮します。"
+
+#. About (Wikipolitics): the description of a drawing, for screen readers.
+#: app/templates/brands/wp/about.html:57
+msgid "Two speech bubbles that interlock like links of a chain"
+msgstr "鎖の輪のようにつながった二つの吹き出し"
+
+#. About (Wikipolitics), a short motto under a drawing.
+#: app/templates/brands/wp/about.html:58
+msgid "First understand, then be understood."
+msgstr "まず理解し、それから理解してもらう。"
+
+#. About (Wikipolitics), the heading above the five steps; "recommendations" is
+#. the word of Wikipolitics for proposals.
+#: app/templates/brands/wp/about.html:63
+msgid "From facts to recommendations"
+msgstr "事実から提言へ"
+
+#. About (Wikipolitics), step 1 of 5.
+#: app/templates/brands/wp/about.html:66
+msgctxt "about step"
+msgid "Facts"
+msgstr "事実"
+
+#: app/templates/brands/wp/about.html:66
+msgid "We set out the facts, with their source."
+msgstr "出典を添えて事実を整理します。"
+
+#. About (Wikipolitics), step 2 of 5.
+#: app/templates/brands/wp/about.html:68
+msgctxt "about step"
+msgid "Dialogue"
+msgstr "対話"
+
+#: app/templates/brands/wp/about.html:68
+msgid "We ask questions, listen and exchange arguments."
+msgstr "質問し、耳を傾け、意見とその理由を交わします。"
+
+#. About (Wikipolitics), step 3 of 5; "suggestions" are ideas for
+#. recommendations.
+#: app/templates/brands/wp/about.html:70
+msgctxt "about step"
+msgid "Recommendations"
+msgstr "提言"
+
+#: app/templates/brands/wp/about.html:70
+msgid "We make suggestions and improve them with everyone’s input."
+msgstr "案を出し、みんなの意見でよりよくします。"
+
+#. About (Wikipolitics), step 4 of 5.
+#: app/templates/brands/wp/about.html:72
+msgctxt "about step"
+msgid "Voting"
+msgstr "投票"
+
+#: app/templates/brands/wp/about.html:72
+msgid "We vote on every recommendation. You earn the right to vote with good contributions."
+msgstr "すべての提言について投票します。投票権は、よい投稿をすることで得られます。"
+
+#. About (Wikipolitics), step 5 of 5.
+#: app/templates/brands/wp/about.html:74
+msgctxt "about step"
+msgid "Follow-up"
+msgstr "フォローアップ"
+
+#: app/templates/brands/wp/about.html:74
+msgid "We keep track of what happens with it. Our ambition: to carry through into policy."
+msgstr "その後どうなるかを見守ります。目標は、政策に生かされることです。"
 
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:29
+#: app/templates/brands/wp/about.html:79
+msgid "Everyone can take part"
+msgstr "だれでも参加できます"
+
+#. About (Wikipolitics), a heading under "Everyone can take part".
+#: app/templates/brands/wp/about.html:82
+msgid "In your own language"
+msgstr "自分の言語で"
+
+#. About (Wikipolitics).
+#: app/templates/brands/wp/about.html:83
+msgid "The site is available in several languages and contributions are translated automatically. We write as simply as possible."
+msgstr "このサイトは複数の言語で使え、投稿は自動で翻訳されます。できるだけやさしい言葉で書いています。"
+
+#. About (Wikipolitics), a heading under "Everyone can take part".
+#: app/templates/brands/wp/about.html:86
+msgid "With or without an opinion"
+msgstr "意見があっても、なくても"
+
+#. About (Wikipolitics).
+#: app/templates/brands/wp/about.html:87
+msgid "No opinion yet? Then you are just as welcome. A good question helps everyone further."
+msgstr "まだ意見がなくても、同じように歓迎します。よい質問は、みんなの助けになります。"
+
+#. About (Wikipolitics), a heading under "Everyone can take part".
+#: app/templates/brands/wp/about.html:90
+msgid "With the same ground rules"
+msgstr "同じ参加ルールで"
+
+#. About (Wikipolitics); the first link goes to the ground rules, the second to
+#. the page How AI helps with the prompts. Keep both <a> tags.
+#: app/templates/brands/wp/about.html:91
+#, python-format
+msgid "Together we look after the <a href=\"%(rules)s\">ground rules</a>. Moderators keep watch. The AI judges every contribution, and a moderator can change a quality mark or a move. You can <a href=\"%(ai)s\">read which instructions the AI gets</a>."
+msgstr "<a href=\"%(rules)s\">参加ルール</a>をみんなで守ります。モデレーターが見守ります。AIがすべての投稿を評価し、モデレーターは品質マークや移動を変更できます。<a href=\"%(ai)s\">AIへの指示を読む</a>こともできます。"
+
+#. About (Wikipolitics), a heading.
+#: app/templates/brands/wp/about.html:98
 msgctxt "about"
 msgid "Who we are"
 msgstr "私たちについて"
 
-#. About (Wikipolitics); %(site)s is the name of the platform.
-#: app/templates/brands/wp/about.html:30
+#. About (Wikipolitics); {{ site }} is the name of the platform, {{ linkedin }}
+#. a link with the text LinkedIn.
+#: app/templates/brands/wp/about.html:99
 #, python-format
-msgid "%(site)s is an initiative of Gerhard Top. We are setting up a non-profit foundation and are looking for people who want to help build it. We are inspired by Wikipedia, but not affiliated with it."
-msgstr "%(site)sはGerhard Topが始めた取り組みです。非営利の財団を設立中で、一緒につくってくれる人を探しています。Wikipediaに刺激を受けていますが、Wikipediaとは関係ありません。"
+msgid "%(site)s is an initiative of Gerhard Top (%(linkedin)s). We are inspired by the success and the way of working of Wikipedia, but not affiliated with it."
+msgstr "%(site)sはGerhard Top（%(linkedin)s）が始めた取り組みです。Wikipediaの成功と進め方に刺激を受けていますが、Wikipediaとは関係ありません。"
 
-#. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:33
+#. About (Wikipolitics); {{ foundation }} is a link (DemocracyXL), {{ site }}
+#. the name of the platform, {{ sister }} a link with the name of the other
+#. initiative.
+#: app/templates/brands/wp/about.html:100
+#, python-format
+msgid "Gerhard is also the founder of %(foundation)s, a foundation being set up that makes software for online consultation. The foundation starts with two initiatives: %(site)s and %(sister)s. The latter is a new think tank for more cooperation between a growing number of well-functioning democracies. With enough success, each becomes a foundation of its own."
+msgstr "Gerhardは%(foundation)sの創設者でもあります。%(foundation)sは、オンラインで意見を集めるためのソフトウェアをつくる、設立準備中の財団です。まず%(site)sと%(sister)sの二つの取り組みから始めます。%(sister)sは、きちんと機能する民主主義国を増やし、その協力を深めるための新しいシンクタンクです。十分にうまくいけば、どちらも独立した財団になります。"
+
+#. About (Wikipolitics); {{ sister }} is the name of the other initiative, {{
+#. site }} that of this platform.
+#: app/templates/brands/wp/about.html:101
+#, python-format
+msgid "%(sister)s has a mission of its own, %(site)s takes no side. We do not belong to a party, a government or a company. How we improve the platform, we decide together with the participants."
+msgstr "%(sister)sには独自の使命がありますが、%(site)sはどの立場にも立ちません。私たちは、政党、政府、企業のいずれにも属していません。このプラットフォームをどうよくしていくかは、参加者と一緒に決めます。"
+
+#. About (Wikipolitics), a heading: how far the platform is.
+#: app/templates/brands/wp/about.html:104
+msgid "Where we stand"
+msgstr "現在の状況"
+
+#. About (Wikipolitics), the first moment on the timeline.
+#: app/templates/brands/wp/about.html:107
 msgctxt "about"
-msgid "Contact"
-msgstr "お問い合わせ"
+msgid "Now"
+msgstr "現在"
+
+#. About (Wikipolitics); %(site)s is the name of the platform.
+#: app/templates/brands/wp/about.html:108
+#, python-format
+msgid "A small team is testing %(site)s."
+msgstr "小さなチームが%(site)sを試しています。"
+
+#. About (Wikipolitics), the second moment on the timeline.
+#: app/templates/brands/wp/about.html:111
+msgid "First half of 2027"
+msgstr "2027年前半"
+
+#. About (Wikipolitics), a plan.
+#: app/templates/brands/wp/about.html:113
+msgid "More people test and improve the platform"
+msgstr "より多くの人がプラットフォームを試し、改善します"
+
+#. About (Wikipolitics), a plan; DemocracyXL is the name of the foundation.
+#: app/templates/brands/wp/about.html:114
+msgid "We set up DemocracyXL, with a supervisory board"
+msgstr "監督役の理事会を置いて、DemocracyXLを設立します"
+
+#. About (Wikipolitics), a plan.
+#: app/templates/brands/wp/about.html:115
+msgid "We arrange the funding"
+msgstr "資金を確保します"
+
+#. About (Wikipolitics), a plan.
+#: app/templates/brands/wp/about.html:116
+msgid "We work out how to reach as many people as possible"
+msgstr "できるだけ多くの人に届ける方法を具体化します"
+
+#. About (Wikipolitics), a heading: an invitation to help build the platform.
+#: app/templates/brands/wp/about.html:125
+msgid "Will you help build it?"
+msgstr "一緒につくりませんか？"
 
 #. About (Wikipolitics); {{ mail }} is an email address.
-#: app/templates/brands/wp/about.html:34
+#: app/templates/brands/wp/about.html:126
 #, python-format
-msgid "Questions, ideas or want to help build? Email %(mail)s."
-msgstr "質問やアイデアがある、または一緒につくりたい場合は、%(mail)sまでメールしてください。"
+msgid "Help with testing, share your idea or ask a question. Email %(mail)s."
+msgstr "テストに協力する、アイデアを伝える、質問するなど、お気軽にどうぞ。%(mail)sまでメールをお送りください。"
 
-#. About (Wikipolitics): someone in one of the photos on the site.
-#: app/templates/brands/wp/about.html:35
-msgid "Are you in a photo and do not want to be? Email us and we will replace the photo."
-msgstr "写真に写っていて、それを望まない場合は、メールでお知らせください。写真を差し替えます。"
+#. button on the home page of Wikipolitics: sign up, or (signed in) start an
+#. issue.
+#: app/templates/brands/wp/about.html:130 app/templates/brands/wp/index.html:30
+msgid "Join in"
+msgstr "参加する"
+
+#. button on the home page of Wikipolitics: to the overview of all issues.
+#: app/templates/brands/wp/about.html:132 app/templates/brands/wp/index.html:27
+msgid "See the issues"
+msgstr "課題を見る"
+
+#. the title of the home page of Wikipolitics.
+#: app/templates/brands/wp/index.html:22
+msgid "Shaping policy together"
+msgstr "一緒に政策をつくる"
 
 #. the line under the title of the home page of Wikipolitics.
 #: app/templates/brands/wp/index.html:24
 msgid "On issues in your neighbourhood, your region and the world."
 msgstr "近所、地域、そして世界の課題について。"
-
-#. button on the home page of Wikipolitics: to the overview of all issues.
-#: app/templates/brands/wp/index.html:27
-msgid "See the issues"
-msgstr "課題を見る"
-
-#. button on the home page of Wikipolitics: sign up, or (signed in) start an
-#. issue.
-#: app/templates/brands/wp/index.html:30
-msgid "Join in"
-msgstr "参加する"
 
 #. the description of the photo on the home page of Wikipolitics, for screen
 #. readers.
@@ -7205,7 +7661,7 @@ msgid "Quality mark"
 msgstr "品質マーク"
 
 #: app/templates/forum/_quality_block.html:13
-#: app/templates/forum/quality.html:109
+#: app/templates/forum/quality.html:110
 #, python-format
 msgid "Confirmed by %(name)s"
 msgstr "%(name)sが確認"
@@ -7488,7 +7944,7 @@ msgstr "話し合いを始める"
 msgid "Start proposal"
 msgstr "提案を始める"
 
-#: app/templates/forum/quality.html:8 app/templates/forum/quality.html:58
+#: app/templates/forum/quality.html:8 app/templates/forum/quality.html:59
 msgid "Quality judgement"
 msgstr "品質の評価"
 
@@ -7496,55 +7952,55 @@ msgstr "品質の評価"
 msgid "Prompt used"
 msgstr "使用したプロンプト"
 
-#: app/templates/forum/quality.html:67
+#: app/templates/forum/quality.html:68
 msgid "Current status, after a change by a moderator"
 msgstr "モデレーターによる変更後の現在の状況"
 
-#: app/templates/forum/quality.html:69 app/templates/forum/quality.html:91
+#: app/templates/forum/quality.html:70 app/templates/forum/quality.html:92
 msgid "Quality contribution"
 msgstr "優良投稿"
 
-#: app/templates/forum/quality.html:72
+#: app/templates/forum/quality.html:73
 msgid "By"
 msgstr "評価者"
 
-#: app/templates/forum/quality.html:80
+#: app/templates/forum/quality.html:81
 msgid "Judgement by the AI"
 msgstr "AIによる評価"
 
-#: app/templates/forum/quality.html:81
+#: app/templates/forum/quality.html:82
 msgid "Judgement (demo content)"
 msgstr "評価（デモ用の内容）"
 
-#: app/templates/forum/quality.html:82
+#: app/templates/forum/quality.html:83
 msgid "Judgement by a moderator"
 msgstr "モデレーターによる評価"
 
-#: app/templates/forum/quality.html:93
+#: app/templates/forum/quality.html:94
 msgid "Not marked as a quality contribution"
 msgstr "優良投稿として認められていません"
 
-#: app/templates/forum/quality.html:101
+#: app/templates/forum/quality.html:102
 msgid "Source present"
 msgstr "出典あり"
 
-#: app/templates/forum/quality.html:101
+#: app/templates/forum/quality.html:102
 msgid "new in this conversation"
 msgstr "この話し合いで初出"
 
-#: app/templates/forum/quality.html:101
+#: app/templates/forum/quality.html:102
 msgid "used before"
 msgstr "既出"
 
-#: app/templates/forum/quality.html:103
+#: app/templates/forum/quality.html:104
 msgid "Possibly K3 (fairness, judged by a person)"
 msgstr "K3の可能性あり（公正さ、人が判断）"
 
-#: app/templates/forum/quality.html:104
+#: app/templates/forum/quality.html:105
 msgid "Language of the contribution"
 msgstr "投稿の言語"
 
-#: app/templates/forum/quality.html:106
+#: app/templates/forum/quality.html:107
 msgid "The AI judges the English (translated) text and leaves style, spelling and fluency out of consideration."
 msgstr "AIは英語の（翻訳された）テキストをもとに評価し、文体、つづり、読みやすさは考慮しません。"
 

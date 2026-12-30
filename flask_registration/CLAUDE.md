@@ -65,6 +65,16 @@ Het land waar je woont (`app/user_country.py`, 29 december 2026): `COUNTRY_REQUI
 
 Een merk toevoegen: (1) een `Tenant` in het register met slug, hoofddomein, andere domeinen, eigen `database_env` en `secret_env` (nooit `DATABASE_URL` of `SECRET_KEY`) en zijn instellingen, met `STATUS` `voorbereiding`; (2) zijn pagina's in `app/templates/brands/<slug>/` en bestanden in `app/static/brands/<slug>/` (of de neutrale houden); (3) zijn database, geheim en eventueel Google-client in de omgeving onder de namen die het merk noemt; (4) `flask --app run migreren --tenant <slug>`; (5) de neutraliteitstest draaien met het merk in plaats van test2 als controle; (6) pas live: `STATUS` `live` en `MULTITENANT` aan.
 
+## Hoe AI meehelpt (/ai) en de prompts
+
+`/ai` (`app/templates/ai.html`, voor elk merk) legt uit wat de AI doet en toont de prompts rechtstreeks uit de code: een bewuste uitzondering op T3 en T4 (besluit Gerhard, 30 december 2026). `app/ai_prompts.py` is het register: per taak de naam, het model (de bestaande constante) en de vaste teksten. Een prompt wijzigen:
+
+1. pas de constante aan (`app/quality.py`, `app/areas.py`, `app/background_figures.py`), met `{naam}` voor wat per keer wordt ingevuld (`ai_prompts.fill`);
+2. draai `.venv/bin/python scripts/ai_prompt_history.py`: dat zet de nieuwe versie met de datum van vandaag in `app/data/ai_prompts_history.json` (een eerdere versie blijft staan en is op de pagina te lezen);
+3. neem de verzonden berichten opnieuw op (`GUF_RECORD_PROMPTS=1 .venv/bin/python -m pytest tests/test_ai_prompts.py`) en bekijk het verschil.
+
+Een nieuwe functie die de AI aanroept, krijgt een taak in het register en haar naam in `CALLERS`. Klopt een zin op `/ai` niet meer met de code, pas dan ook de zin aan. tests/test_ai_prompts.py bewaakt dit.
+
 ## Toegankelijkheid
 
 `docs/toegankelijkheid.md` is leidend voor kleuren, focus en toegankelijkheid op de hele site (WCAG 2.2 AA: de tokens voor knoppen, links, secundaire tekst en veldranden, de focuslijn, onderstreepte links, paginatitels, de sprong naar de inhoud, meldingen) en geldt voor elk nieuw artboard en elke bouwstap met schermen. Artboards in `docs/design/` zijn leidend voor de indeling en de teksten; maten en kleuren komen altijd uit de klassen en tokens in `app/static/css/kit.css` en `app/static/css/colors_and_type.css`. tests/test_contrast.py en tests/test_accessibility.py bewaken de regels die automatisch te controleren zijn.

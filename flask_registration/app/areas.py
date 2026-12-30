@@ -266,6 +266,7 @@ Rules:
 4. "local": about one town, city or province in one country; give "country" and "place".
 5. When the text does not make clear which area, choose "world"."""
 
+_DETERMINE_TASK = '<issue>\nTitle: {title}\nIntroduction: {intro}\n</issue>'
 
 _RULES = {
     'world': '"world": the issue is about the whole world or about many countries in more than one region.',
@@ -312,7 +313,8 @@ def determine(issue, client, create=True):
     is not usable. One AI call (JUDGE_MODEL), with only the kinds of the brand."""
     import json as _json
     from app import quality
-    user_msg = f'<issue>\nTitle: {issue.title}\nIntroduction: {issue.intro or ""}\n</issue>'
+    from app.ai_prompts import fill
+    user_msg = fill(_DETERMINE_TASK, title=issue.title, intro=issue.intro or '')
     try:
         from app import ai_usage   # above the monthly limit: LimitReached, the area stays empty
         response = ai_usage.create(client, ai_usage.AREA, model=quality.JUDGE_MODEL, max_tokens=200,
