@@ -1,38 +1,136 @@
 {% extends "base.html" %}
-{#- The page About of Wikipolitics (step 4, part E; the texts of teksten.md, approved by Gerhard 26 December 2026). #}
+{#- The page About of Wikipolitics (docs/design/wikipolitics/over-ons.html, 30 December 2026).
+    The styles are in brand.css (wp-about); the colours of the drawings are its wp-fill and wp-stroke classes. #}
 {% block title %}{{ _('About') }} · {{ site_short }}{% endblock %}
 
-{% block content %}
+{% macro photo(name, alt, colour) %}
+      <div class="wp-about__bubble wp-about__bubble--{{ colour }}">
+        <img src="{{ brand_asset('assets/over-' ~ name ~ '.jpg') }}" width="480" height="480" alt="{{ alt }}">
+        <svg viewBox="0 0 30 18" width="30" height="18" aria-hidden="true" focusable="false"><path class="wp-fill-paper" d="M3 0L18 0L27 15Z"/><path class="wp-stroke-{{ colour }}" d="M2 3.5L27 15L18 2" fill="none" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+{%- endmacro %}
+
+{% macro step(title, text) %}
+      <li class="wp-about__step">
+        <span class="wp-about__stepicon"><svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" focusable="false">{{ caller() }}</svg></span>
+        <div class="wp-about__steptext">
+          <h3>{{ title }}</h3>
+          <p>{{ text }}</p>
+        </div>
+      </li>
+{%- endmacro %}
+
+{% block content_outer %}
 {% set mail %}<a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a>{% endset %}
-<div class="gu-profile wp-about">
-  <div class="gu-profile__head">
-    <h1 class="gu-profile__title wp-about__title">{{ _('Shaping policy together') }}</h1>
-    <p class="wp-about__lead">{# TRANSLATORS: About (Wikipolitics), the introduction; %(site)s is the name of the platform. #}{{ _('%(site)s is a place where you work out what works, in good consultation with all kinds of people. On issues in your neighbourhood, your region and the world.', site=site_name) }}</p>
-  </div>
-  <section class="wp-about__part">
-    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Why') }}</h2>
-    <p>{# TRANSLATORS: About (Wikipolitics). #}{{ _('Many conversations about politics get stuck. Everyone is in their own bubble and wants to be proven right. We believe it can be different: first understand, then be understood. No polarisation, but a growing understanding of each other.') }}</p>
+{% set linkedin %}<a href="https://www.linkedin.com/in/gerhardtop/" rel="noopener">LinkedIn</a>{% endset %}
+{% set foundation %}<a href="https://democracyxl.org" rel="noopener">DemocracyXL</a>{% endset %}
+{#- The other initiative of DemocracyXL, named here on purpose (decision Gerhard, 30 December 2026). #}
+{% set sister_name = 'Global Union Forum' %}
+{% set sister %}<a href="https://globalunionforum.org" rel="noopener">{{ sister_name }}</a>{% endset %}
+<div class="wp-about">
+
+  <section class="wp-about__hero">
+    <div class="wp-about__herotext">
+      <h1 class="wp-about__title">{# TRANSLATORS: About (Wikipolitics), the title of the page. #}{{ _('An online assembly for everyone') }}</h1>
+      <p class="wp-about__lead">{# TRANSLATORS: About (Wikipolitics), the introduction; %(site)s is the name of the platform. #}{{ _('On %(site)s we work out together what works, for issues in your neighbourhood, your region, your country and the world. The participants bring in those issues themselves.', site=site_name) }}</p>
+    </div>
+    <div class="wp-about__photos">
+      {#- TRANSLATORS: About (Wikipolitics): the description of a photo, for screen readers. #}
+      {{- photo('keuken', _('Woman with grey curls working on a laptop'), 'blue') }}
+      {#- TRANSLATORS: About (Wikipolitics): the description of a photo, for screen readers. #}
+      {{- photo('student', _('Young man with glasses and curls typing on a laptop'), 'red') }}
+      {#- TRANSLATORS: About (Wikipolitics): the description of a photo, for screen readers. #}
+      {{- photo('bank', _('Woman with long twisted braids smiling at her laptop'), 'yellow') }}
+      {#- TRANSLATORS: About (Wikipolitics): the description of a photo, for screen readers. #}
+      {{- photo('potlood', _('Woman with glasses biting a pencil behind her laptop'), 'blue') }}
+    </div>
   </section>
-  <section class="wp-about__part">
-    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'How') }}</h2>
-    <p>{# TRANSLATORS: About (Wikipolitics); "recommendations" is the word of Wikipolitics for proposals. #}{{ _('You bring in facts with a source, listen to others and think critically yourself. Together we make recommendations and vote on them. No opinion yet? Then you are just as welcome. A good question helps everyone further.') }}</p>
+
+  <section class="wp-about__why">
+    <div class="wp-about__whytext">
+      <h2 class="wp-about__whytitle">{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ _('Politics is too important to leave to politicians alone') }}</h2>
+      <p>{# TRANSLATORS: About (Wikipolitics); a citizens’ assembly is a group of residents who advise together on an issue. #}{{ _('Many conversations about politics get stuck, because everyone wants to be proven right. It can be different. In citizens’ assemblies, a diverse group of people often arrives at good recommendations together. That takes reliable sources and respect for each other.') }}</p>
+      <p>{# TRANSLATORS: About (Wikipolitics); %(site)s is the name of the platform. #}{{ _('There are more and more citizens’ assemblies, mostly local and sometimes national. Their participants are usually drawn by lot. At %(site)s everyone aged 16 or over can take part, wherever you live. That way we learn from each other and together make a difference for a better world.', site=site_name) }}</p>
+    </div>
+    <div class="wp-about__motto">
+      {# TRANSLATORS: About (Wikipolitics): the description of a drawing, for screen readers. #}
+      <svg viewBox="4 24 392 234" width="330" height="197" role="img" aria-label="{{ _('Two speech bubbles that interlock like links of a chain') }}" focusable="false"><defs><clipPath id="wpAboutLink"><rect x="200" y="52" width="60" height="56"/></clipPath></defs><g fill="none" stroke-width="24"><rect class="wp-stroke-paper" x="20" y="40" width="210" height="120" rx="50"/><path class="wp-fill-paper" d="M62 166L44 212L104 168Z"/><rect class="wp-stroke-yellow" x="170" y="80" width="210" height="120" rx="50"/><path class="wp-fill-yellow" d="M338 206L356 252L296 208Z"/><g clip-path="url(#wpAboutLink)"><rect class="wp-stroke-paper" x="20" y="40" width="210" height="120" rx="50"/></g></g></svg>
+      <p>{# TRANSLATORS: About (Wikipolitics), a short motto under a drawing. #}{{ _('First understand, then be understood.') }}</p>
+    </div>
   </section>
-  <section class="wp-about__part">
-    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'What it achieves') }}</h2>
-    <p>{# TRANSLATORS: About (Wikipolitics). #}{{ _('The more people think along critically, the better the recommendations. Our ambition is that they find their way into policy.') }}</p>
+
+  <section class="wp-about__steps">
+    <h2 class="wp-about__h2">{# TRANSLATORS: About (Wikipolitics), the heading above the five steps; "recommendations" is the word of Wikipolitics for proposals. #}{{ _('From facts to recommendations') }}</h2>
+    <ol class="wp-about__steplist">
+      {#- TRANSLATORS: About (Wikipolitics), step 1 of 5. #}
+      {%- call step(pgettext('about step', 'Facts'), _('We set out the facts, with their source.')) %}<rect class="wp-fill-blue" x="8" y="5" width="26" height="36" rx="4"/><path class="wp-stroke-paper" d="M14 14h14M14 21h14M14 28h7" stroke-width="3" stroke-linecap="round"/><circle class="wp-fill-yellow wp-stroke-ink" cx="31" cy="30" r="8" stroke-width="3.5"/><path class="wp-stroke-ink" d="M37 36l6 6" stroke-width="4.5" stroke-linecap="round"/>{% endcall %}
+      {#- TRANSLATORS: About (Wikipolitics), step 2 of 5. #}
+      {%- call step(pgettext('about step', 'Dialogue'), _('We ask questions, listen and exchange arguments.')) %}<path class="wp-fill-blue" d="M11 6h16a7 7 0 0 1 7 7v7a7 7 0 0 1-7 7H17l-7 6v-6.1a7 7 0 0 1-6-6.9v-7a7 7 0 0 1 7-7z"/><path class="wp-fill-red" d="M25 18h12a7 7 0 0 1 7 7v5a7 7 0 0 1-6 6.9V43l-7-6h-6a7 7 0 0 1-7-7v-5a7 7 0 0 1 7-7z"/><path class="wp-fill-yellow" d="M25 18h9v2a7 7 0 0 1-7 7h-9v-2a7 7 0 0 1 7-7z"/>{% endcall %}
+      {#- TRANSLATORS: About (Wikipolitics), step 3 of 5; "suggestions" are ideas for recommendations. #}
+      {%- call step(pgettext('about step', 'Recommendations'), _('We make suggestions and improve them with everyone’s input.')) %}<path class="wp-fill-yellow" d="M24 4a14 14 0 0 0-8 25.5c1.5 1.2 2 2.5 2 4.5h12c0-2 .5-3.3 2-4.5A14 14 0 0 0 24 4z"/><path class="wp-stroke-ink" d="M18 37.5h12M20.5 43h7" stroke-width="3.8" stroke-linecap="round"/><path class="wp-stroke-blue" d="M18 18l4.5 4.5 8-9" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>{% endcall %}
+      {#- TRANSLATORS: About (Wikipolitics), step 4 of 5. #}
+      {%- call step(pgettext('about step', 'Voting'), _('We vote on every recommendation. You earn the right to vote with good contributions.')) %}<rect class="wp-fill-red" x="16" y="4" width="16" height="22" rx="2" transform="rotate(-8 24 15)"/><path class="wp-stroke-paper" d="M19.5 13.5l3 3 6-6.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 24 15)"/><rect class="wp-fill-blue" x="6" y="22" width="36" height="20" rx="4"/><path class="wp-stroke-ink" d="M15 22h18" stroke-width="4" stroke-linecap="round"/>{% endcall %}
+      {#- TRANSLATORS: About (Wikipolitics), step 5 of 5. #}
+      {%- call step(pgettext('about step', 'Follow-up'), _('We keep track of what happens with it. Our ambition: to carry through into policy.')) %}<path class="wp-stroke-blue" d="M8 41c9 0 6-12 15-12h4" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/><circle class="wp-fill-blue" cx="8" cy="41" r="4.5"/><path class="wp-stroke-ink" d="M29 42V6" stroke-width="4" stroke-linecap="round"/><path class="wp-fill-red" d="M31 7h13l-4 6.5 4 6.5H31z"/>{% endcall %}
+    </ol>
   </section>
-  <section class="wp-about__part">
-    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Neutral and independent') }}</h2>
-    <p>{# TRANSLATORS: About (Wikipolitics); %(site)s is the name of the platform. #}{{ _('%(site)s takes no side. We do not belong to a party, a government or a company. Everyone keeps to the same ground rules.', site=site_name) }}</p>
+
+  <section class="wp-about__everyone">
+    <h2 class="wp-about__h2">{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ _('Everyone can take part') }}</h2>
+    <div class="wp-about__columns">
+      <div>
+        <h3>{# TRANSLATORS: About (Wikipolitics), a heading under "Everyone can take part". #}{{ _('In your own language') }}</h3>
+        <p>{# TRANSLATORS: About (Wikipolitics). #}{{ _('The site is available in several languages and contributions are translated automatically. We write as simply as possible.') }}</p>
+      </div>
+      <div>
+        <h3>{# TRANSLATORS: About (Wikipolitics), a heading under "Everyone can take part". #}{{ _('With or without an opinion') }}</h3>
+        <p>{# TRANSLATORS: About (Wikipolitics). #}{{ _('No opinion yet? Then you are just as welcome. A good question helps everyone further.') }}</p>
+      </div>
+      <div>
+        <h3>{# TRANSLATORS: About (Wikipolitics), a heading under "Everyone can take part". #}{{ _('With the same ground rules') }}</h3>
+        <p>{# TRANSLATORS: About (Wikipolitics); the first link goes to the ground rules, the second to the page How AI helps with the prompts. Keep both <a> tags. #}{% trans rules=url_for('main.spelregels'), ai=url_for('main.ai') %}Together we look after the <a href="{{ rules }}">ground rules</a>. Moderators keep watch. The AI judges every contribution, and a moderator can change a quality mark or a move. You can <a href="{{ ai }}">read which instructions the AI gets</a>.{% endtrans %}</p>
+      </div>
+    </div>
   </section>
-  <section class="wp-about__part">
-    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Who we are') }}</h2>
-    <p>{# TRANSLATORS: About (Wikipolitics); %(site)s is the name of the platform. #}{{ _('%(site)s is an initiative of Gerhard Top. We are setting up a non-profit foundation and are looking for people who want to help build it. We are inspired by Wikipedia, but not affiliated with it.', site=site_name) }}</p>
+
+  <section class="wp-about__two">
+    <div class="wp-about__who">
+      <h2 class="wp-about__h2">{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Who we are') }}</h2>
+      <p>{# TRANSLATORS: About (Wikipolitics); {{ site }} is the name of the platform, {{ linkedin }} a link with the text LinkedIn. #}{% trans site=site_name, linkedin=linkedin %}{{ site }} is an initiative of Gerhard Top ({{ linkedin }}). We are inspired by the success and the way of working of Wikipedia, but not affiliated with it.{% endtrans %}</p>
+      <p>{# TRANSLATORS: About (Wikipolitics); {{ foundation }} is a link (DemocracyXL), {{ site }} the name of the platform, {{ sister }} a link with the name of the other initiative. #}{% trans foundation=foundation, site=site_name, sister=sister %}Gerhard is also the founder of {{ foundation }}, a foundation being set up that makes software for online consultation. The foundation starts with two initiatives: {{ site }} and {{ sister }}. The latter is a new think tank for more cooperation between a growing number of well-functioning democracies. With enough success, each becomes a foundation of its own.{% endtrans %}</p>
+      <p>{# TRANSLATORS: About (Wikipolitics); {{ sister }} is the name of the other initiative, {{ site }} that of this platform. #}{% trans site=site_name, sister=sister_name %}{{ sister }} has a mission of its own, {{ site }} takes no side. We do not belong to a party, a government or a company. How we improve the platform, we decide together with the participants.{% endtrans %}</p>
+    </div>
+    <div class="wp-about__where">
+      <h2 class="wp-about__h2">{# TRANSLATORS: About (Wikipolitics), a heading: how far the platform is. #}{{ _('Where we stand') }}</h2>
+      <ol class="wp-about__timeline">
+        <li class="wp-about__moment wp-about__moment--now">
+          <h3>{# TRANSLATORS: About (Wikipolitics), the first moment on the timeline. #}{{ pgettext('about', 'Now') }}</h3>
+          <p>{# TRANSLATORS: About (Wikipolitics); %(site)s is the name of the platform. #}{{ _('A small team is testing %(site)s.', site=site_name) }}</p>
+        </li>
+        <li class="wp-about__moment">
+          <h3>{# TRANSLATORS: About (Wikipolitics), the second moment on the timeline. #}{{ _('First half of 2027') }}</h3>
+          <ul>
+            <li>{# TRANSLATORS: About (Wikipolitics), a plan. #}{{ _('More people test and improve the platform') }}</li>
+            <li>{# TRANSLATORS: About (Wikipolitics), a plan; DemocracyXL is the name of the foundation. #}{{ _('We set up DemocracyXL, with a supervisory board') }}</li>
+            <li>{# TRANSLATORS: About (Wikipolitics), a plan. #}{{ _('We arrange the funding') }}</li>
+            <li>{# TRANSLATORS: About (Wikipolitics), a plan. #}{{ _('We work out how to reach as many people as possible') }}</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
   </section>
-  <section class="wp-about__part">
-    <h2>{# TRANSLATORS: About (Wikipolitics), a heading. #}{{ pgettext('about', 'Contact') }}</h2>
-    <p>{# TRANSLATORS: About (Wikipolitics); {{ mail }} is an email address. #}{% trans mail=mail %}Questions, ideas or want to help build? Email {{ mail }}.{% endtrans %}</p>
-    <p>{# TRANSLATORS: About (Wikipolitics): someone in one of the photos on the site. #}{{ _('Are you in a photo and do not want to be? Email us and we will replace the photo.') }}</p>
+
+  <section class="wp-about__join">
+    <div class="wp-about__jointext">
+      <h2 class="wp-about__h2">{# TRANSLATORS: About (Wikipolitics), a heading: an invitation to help build the platform. #}{{ _('Will you help build it?') }}</h2>
+      <p>{# TRANSLATORS: About (Wikipolitics); {{ mail }} is an email address. #}{% trans mail=mail %}Help with testing, share your idea or ask a question. Email {{ mail }}.{% endtrans %}</p>
+    </div>
+    <p class="wp-about__actions">
+      {%- if not current_user.is_authenticated %}
+      <a class="gu-btn gu-btn--primary wp-btn--lg" href="{{ url_for('auth.register') }}">{{ _('Join in') }}</a>
+      {%- endif %}
+      <a class="gu-btn gu-btn--ghost wp-btn--lg" href="{{ url_for('issues.index') }}">{{ _('See the issues') }}</a>
+    </p>
   </section>
 </div>
 {% endblock %}

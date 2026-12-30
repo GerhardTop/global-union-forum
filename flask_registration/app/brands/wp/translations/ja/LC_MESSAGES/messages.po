@@ -495,3 +495,14 @@ msgstr "確認のため、提言の要旨を入力してください："
 
 msgid "The button only becomes active when the statement matches exactly."
 msgstr "提言の要旨が完全に一致すると、ボタンが使えるようになります。"
+
+msgctxt "ai prompt"
+msgid "Issues and proposals"
+msgstr "課題と提言"
+
+msgctxt "ai prompt"
+msgid "With a proposal"
+msgstr "提言の場合"
+
+msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
+msgstr "モデレーターは、AIによる品質マークや移動を変更できます。投稿が移された場合は、7日以内に異議を申し立てることができ、人が判断します。AIは投票せず、提言もしません。"

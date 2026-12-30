@@ -49,6 +49,7 @@ NOT_FOR_WP = [
     ('Discussions and votes take place online.', 'the manifesto of gu'),
     ('Global Union is the idea and the movement.', 'the FAQ theme of gu (FAQ_THEMES)'),
     ('This is a writing exercise, a first attempt.', 'the manifesto of gu'),
+    ('We make suggestions and improve them', 'step 3 on the page About of wp: the Dutch text of Gerhard (30 December 2026)'),
 ]
 
 PLACEHOLDER = re.compile(r'%\([a-z_]+\)[sd]|%%')
@@ -183,6 +184,8 @@ class _Visible(HTMLParser):
     def handle_data(self, data):
         if self._in and self._in[-1] == 'style':
             return
+        if 'pre' in self._in:   # /ai: a prompt as it is sent; one that only judges keeps the shared words
+            return
         if self._in and self._in[-1] == 'script':
             # Only sentences: string literals with a space and a capital or a full stop.
             self.parts += [s for s in re.findall(r'"([^"\\\n]{3,})"|\'([^\'\\\n]{3,})\'', data)
@@ -197,7 +200,13 @@ def visible_text(html):
     return ' '.join(' '.join(parser.parts).split())
 
 
+# The one sentence of Wikipolitics with a shared word, on its page About (30 December 2026).
+ALLOWED_SENTENCE = 'We doen voorstellen en verbeteren ze met ieders inbreng.'
+
+
 def _hits(text, lang, where):
+    if where.endswith(' /about'):
+        text = text.replace(ALLOWED_SENTENCE, '', 1)
     words = WORDS[('wp', lang)]
     return [f'{where}: ...{text[max(0, m.start() - 70):m.end() + 70]}...' for m in words.finditer(text)]
 

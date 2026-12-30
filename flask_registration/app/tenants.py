@@ -649,7 +649,7 @@ def _wp_settings():
         'CONTACT_ADDRESS': 'info@wikipolitics.nl',
         'PRIVACY_ADDRESS': 'info@wikipolitics.nl',
         'FAQ_THEMES': ('wp',),
-        'PRIVACY_UPDATED': date(2026, 12, 29),
+        'PRIVACY_UPDATED': date(2026, 12, 30),
         # The country where you live (29 December 2026): required at sign-up, shown next to your
         # name unless you switch it off (app/user_country.py).
         'COUNTRY_REQUIRED': True,
