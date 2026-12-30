@@ -12,6 +12,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+import config
 import resend
 from flask import g
 
@@ -99,7 +101,7 @@ def test_no_page_of_test2_shows_global_union(app, test2_world):
     from tests.test_tenant_isolation import _login
     with tenants.activate('test2'):
         langs = i18n.enabled_codes()
-    assert len(langs) == 5
+    assert langs == list(config.ENABLED_LANGUAGES)
     found, checked = [], 0
     for who in ('visitor', 'member'):
         for lang in langs:
@@ -148,6 +150,11 @@ def test_no_mail_of_test2_names_global_union(app, test2_world, sent, db, monkeyp
                                        note='A note', system=True, settings_url='https://x/settings')
             mail.send_email('a@example.org', 'x', mail.with_home_footer(html, lang))
         client = _login(app, test2_world.user, TEST2)
+        # One invitation per language: with more languages than the limit of five an hour,
+        # each language starts with empty counters.
+        from app import limiter
+        with tenants.activate('test2'):
+            limiter.reset()
         for path, data in (('/uitnodiging', {'invite_email': 'friend@example.org', 'invite_message': 'Come',
                                              'lang': lang}),
                            ('/feedback', {'feedback_message': 'Fine'})):

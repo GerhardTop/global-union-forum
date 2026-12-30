@@ -81,7 +81,10 @@ def ratelimit_storage_uri(db_uri: str) -> str:
 # machine translation, the footer says so). app/i18n.py reads it; nothing
 # else keeps its own list of languages. "world": the words for "the world" in the
 # language, that make the region of a background figure the world
-# (background_figures.region_for).
+# (background_figures.region_for). "own_date_order": a date in the order of the
+# language (CLDR skeletons: 2026年12月8日) instead of the fixed patterns of the code
+# (d MMM y: 8 Dec 2026), for languages that do not write day, month, year
+# (i18n.date_pattern).
 LANGUAGES = [
     {"code": "nl", "name": "Nederlands", "english": "Dutch", "dir": "ltr", "reviewed": True,
      "world": ("wereld", "wereldwijd", "mondiaal")},
@@ -96,7 +99,7 @@ LANGUAGES = [
     {"code": "fr", "name": "Français", "english": "French", "dir": "ltr", "reviewed": False,
      "world": ("monde", "mondial", "mondiale")},
     {"code": "ja", "name": "日本語", "english": "Japanese", "dir": "ltr", "reviewed": False,
-     "world": ("世界", "グローバル")},
+     "world": ("世界", "グローバル"), "own_date_order": True},
     # Portuguese of Portugal (tu): Babel's "pt" is Brazilian, so pt_PT formats dates and numbers.
     {"code": "pt", "name": "Português", "english": "Portuguese", "dir": "ltr", "reviewed": False, "format": "pt_PT",
      "world": ("mundo", "mundial", "global")},
@@ -108,12 +111,12 @@ LANGUAGES = [
      "collation": "aąbcćdeęfghijklłmnńoópqrsśtuvwxyzźż",
      "world": ("świat", "świata", "światowy", "światowa", "globalny", "globalna")},
     {"code": "ko", "name": "한국어", "english": "Korean", "dir": "ltr", "reviewed": False,
-     "world": ("세계", "글로벌")},
+     "world": ("세계", "글로벌"), "own_date_order": True},
 ]
 
 # The languages that are switched on. Switching a language on is adding its
 # code here (after its catalog is translated and compiled, see CLAUDE.md).
-ENABLED_LANGUAGES = ["nl", "en", "de", "es", "fr"]
+ENABLED_LANGUAGES = ["nl", "en", "de", "es", "fr", "ja"]
 
 # The fallback everywhere a language is needed and none is known: emails to
 # a member without a stored language, migrations, the source language of old

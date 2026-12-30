@@ -11,6 +11,8 @@ import pytest
 import resend
 from flask import g
 
+import config
+
 from app import tenants
 
 GU, TEST2 = 'http://localhost', 'http://test2.example'
@@ -213,7 +215,7 @@ def test_languages_per_brand(app, client, two_brands):
     other = _get(client, '/faq', TEST2).get_data(as_text=True)
     assert 'hreflang="de"' in other and 'hreflang="nl"' not in other and 'hreflang="fr"' not in other
     gu = _get(client, '/faq').get_data(as_text=True)
-    assert all(f'hreflang="{code}"' in gu for code in ('nl', 'en', 'de', 'es', 'fr'))
+    assert all(f'hreflang="{code}"' in gu for code in config.ENABLED_LANGUAGES)
     from app import i18n
     with tenants.activate('test2'):
         assert i18n.enabled_codes() == ['en', 'de'] and not i18n.is_enabled('nl')

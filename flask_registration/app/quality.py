@@ -146,6 +146,8 @@ _OWN_LANGUAGE_RULES = (
            'No mezcles idiomas. Trata a la persona de tú, nunca de usted.'),
     ('fr', "Rédigez toute votre réponse en français. N'utilisez pas de mots ni d'expressions en anglais. "
            "Ne mélangez pas les langues. Vouvoyez la personne, ne la tutoyez jamais."),
+    ('ja', '回答はすべて日本語で書いてください。英語の単語や表現は使わないでください。'
+           '言語を混ぜないでください。です・ます調の丁寧な言葉で書いてください。'),
 )
 
 

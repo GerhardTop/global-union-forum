@@ -20,6 +20,7 @@ from datetime import datetime, timedelta
 import pytest
 from babel.messages.pofile import read_po
 
+import config
 from app import db as _db
 from app.models import EventDay, QualityPromotion
 from tests.test_delete_issue import _clean_session  # noqa: F401  (autouse fixture)
@@ -27,7 +28,7 @@ from tests.test_events_manage import _event, _issue_in, _uid
 from tests.test_issue_polish import _client, _req, make_user  # noqa: F401  (fixture)
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'app')
-LANGS = ('nl', 'en', 'de', 'es', 'fr')
+LANGS = config.ENABLED_LANGUAGES
 # Texts that may keep an exclamation mark, with the reason.
 EXCLAMATION_ALLOWED = {
     # The personal story of the initiator on /initiatiefnemer ("Goosebumps!"): his own words, not interface.
@@ -108,7 +109,7 @@ def test_no_exclamation_mark_in_the_catalogs():
                 continue
             strings = message.string if isinstance(message.string, tuple) else (message.string,)
             for text in ids + strings:
-                if '!' in (text or '') or '¡' in (text or ''):
+                if any(mark in (text or '') for mark in ('!', '¡', '！')):
                     found.append((lang, ids[0][:60], text[:80]))
     assert found == []
 

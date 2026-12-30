@@ -128,6 +128,59 @@ def format_locale(code):
     return entry.get('format', code)
 
 
+# ── Dates in the order of the language (30 December 2026) ─────────────────
+# The code formats dates with fixed patterns in the order day, month, year
+# ('d MMM y', 'd MMMM y HH:mm', 'EEEE d MMMM y, HH:mm'). A language with
+# "own_date_order" in the register (ja, ko) gets the same fields in its own
+# order and words instead, from the CLDR skeletons of Babel (ja: 2026年12月8日,
+# ko: 2026년 12월 8일). Every other language keeps the pattern as it is.
+_DATE_FIELD = __import__('re').compile(r'E+|y+|M+|L+|d+')
+_SKELETON_ORDER = 'yMEd'
+
+
+def date_pattern(pattern, locale=None):
+    """The pattern to format a date with in `locale` (default: that of the
+    request or of force()). The names short, medium, long and full, a pattern
+    without day, month or year ('HH:mm', 'EEEE') and every language without
+    "own_date_order" keep `pattern`."""
+    if pattern in ('short', 'medium', 'long', 'full'):
+        return pattern
+    from babel import Locale
+    from babel.dates import match_skeleton
+    if locale is None:
+        from flask_babel import get_locale
+        locale = get_locale()
+    if not locale:
+        return pattern
+    locale = Locale.parse(locale)
+    if not (_register().get(locale.language) or {}).get('own_date_order'):
+        return pattern
+    hour = min((i for i in (pattern.find('H'), pattern.find('h')) if i >= 0), default=len(pattern))
+    fields = _DATE_FIELD.findall(pattern[:hour])
+    if not any(field[0] in 'yMLd' for field in fields):
+        return pattern
+    skeleton = ''.join(sorted((('M' * len(f)) if f[0] == 'L' else f for f in fields),
+                              key=lambda f: _SKELETON_ORDER.index(f[0])))
+    key = match_skeleton(skeleton, locale.datetime_skeletons)
+    if key is None:
+        return pattern
+    date = locale.datetime_skeletons[key].pattern
+    time = pattern[hour:].strip()
+    return f'{date} {time}' if time else date
+
+
+def format_date(value, pattern='medium', **kwargs):
+    """flask_babel.format_date with the pattern in the order of the language (date_pattern)."""
+    import flask_babel
+    return flask_babel.format_date(value, date_pattern(pattern, kwargs.get('locale')), **kwargs)
+
+
+def format_datetime(value, pattern='medium', **kwargs):
+    """flask_babel.format_datetime with the pattern in the order of the language (date_pattern)."""
+    import flask_babel
+    return flask_babel.format_datetime(value, date_pattern(pattern, kwargs.get('locale')), **kwargs)
+
+
 # Step 1o8 (C): the vowels before which French writes "d'" instead of "de" (an h does not count).
 _FR_VOWELS = 'aeiouéèêàâîôû'
 

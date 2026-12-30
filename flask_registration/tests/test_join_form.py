@@ -30,9 +30,11 @@ HINT = {
     'de': 'Alle können diesen Namen sehen. 3 bis 20 Zeichen: Buchstaben, Ziffern, - und _',
     'es': 'Todo el mundo puede ver este nombre. De 3 a 20 caracteres: letras, números, - y _',
     'fr': 'Tout le monde peut voir ce nom. 3 à 20 caractères\u00a0: lettres, chiffres, - et _',
+    'ja': 'この名前は誰でも見ることができます。3〜20文字：英字、数字、-、_',
 }
 AGE = {'en': 'I am 16 or older', 'nl': 'Ik ben 16 jaar of ouder', 'de': 'Ich bin 16 Jahre oder älter',
-       'es': 'Tengo 16 años o más', 'fr': "J'ai 16 ans ou plus"}
+       'es': 'Tengo 16 años o más', 'fr': "J'ai 16 ans ou plus",
+       'ja': '16歳以上です'}
 NEW_MSGIDS = ('I am 16 or older', 'Confirm that you are 16 or older to continue.', 'Hide password',
               'Everyone can see this name. 3 to 20 characters: letters, numbers, - and _',
               'Take part under your own name (optional)',
@@ -72,7 +74,7 @@ def _html(text):
     return text.replace("'", '&#39;')
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_the_sign_up_form(app, lang):
     html = _req(_client(app, lang=lang), 'GET', '/aanmelden').get_data(as_text=True)
     form = html[html.index('class="gu-join__panel"'):]
@@ -196,7 +198,7 @@ def test_the_migration_adds_the_column_once(app):
     assert 'age_confirmed_at' in {c['name'] for c in inspect(db.engine).get_columns('users')}
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_the_username_after_google(app, made, lang):
     user = _google_user(made)
     html = _req(_client(app, user, lang), 'GET', '/kies-gebruikersnaam').get_data(as_text=True)

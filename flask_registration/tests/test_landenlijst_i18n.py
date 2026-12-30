@@ -91,7 +91,7 @@ def test_every_enabled_language_has_an_own_name_for_the_sensitive_territories():
 
 
 def test_the_guard_fails_for_a_language_without_own_names(monkeypatch):
-    monkeypatch.setattr(config, 'ENABLED_LANGUAGES', ['nl', 'en', 'de', 'es', 'fr', 'it'])
+    monkeypatch.setattr(config, 'ENABLED_LANGUAGES', list(config.ENABLED_LANGUAGES) + ['it'])
     assert _missing_sensitive_names() == [('HK', 'it'), ('PS', 'it'), ('TW', 'it'), ('XK', 'it')]
 
 

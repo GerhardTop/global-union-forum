@@ -4,8 +4,8 @@ you appear in the forum?"), Optional (only with PARTICIPANT_PROFILE on),
 Settings, Change password, Danger zone. The status in one row with a link to
 the FAQ question about the right to vote, which explains the steps of the
 ladder with the thresholds of status.get_thresholds(). And one word for the
-name you take part under: "username", nowhere "pseudonym", in all five
-languages.
+name you take part under: "username", nowhere "pseudonym", in every enabled
+language.
 
 Shared conftest app.
 """
@@ -146,11 +146,15 @@ def test_no_progress_line_with_the_right_to_vote(app, make_user):
 
 ABOUT_ME = re.compile(r'About me|Over mij|Über mich|Sobre mí|À propos de moi', re.I)
 WHO_VOTES = {'nl': 'Wie stemt er mee?', 'en': 'Who votes?', 'de': 'Wer stimmt mit ab?', 'es': '¿Quién vota?',
-             'fr': 'Qui vote ?'}
-QUOTES = {'nl': ('‘', '’'), 'en': ('‘', '’'), 'de': ('‚', '‘'), 'es': ('«', '»'), 'fr': ('«\u00a0', '\u00a0»')}
+             'fr': 'Qui vote ?', 'ja': '投票に参加するのは誰？'}
+QUOTES = {'nl': ('‘', '’'), 'en': ('‘', '’'), 'de': ('‚', '‘'), 'es': ('«', '»'), 'fr': ('«\u00a0', '\u00a0»'),
+          'ja': ('「', '」')}
+# The privacy statement quotes the name with the quotation marks of the msgid,
+# Japanese with its own corner brackets.
+PRIVACY_QUOTES = {'ja': ('「', '」')}
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_card_after_the_first_vote_and_privacy_refer_to_who_votes(app, db, make_user, monkeypatch, lang):
     import html
     import uuid
@@ -185,4 +189,5 @@ def test_card_after_the_first_vote_and_privacy_refer_to_who_votes(app, db, make_
     finally:
         _cleanup(issue.id)
     privacy = html.unescape(_page(app, None, lang, '/privacy'))
-    assert not ABOUT_ME.search(privacy) and f'"{who}"' in privacy
+    p1, p2 = PRIVACY_QUOTES.get(lang, ('"', '"'))
+    assert not ABOUT_ME.search(privacy) and f'{p1}{who}{p2}' in privacy

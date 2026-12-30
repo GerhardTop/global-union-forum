@@ -80,5 +80,24 @@ def test_every_letter_of_the_catalogue_is_covered(lang):
         for line in f:
             if line.startswith(('msgstr', '"')):
                 letters |= {c for c in line if unicodedata.category(c).startswith('L')}
+    if _system_font(lang):
+        # Japanese and Korean letters come from the fonts of the system (:lang() in
+        # colors_and_type.css, no web font); their Latin letters still need Inter.
+        letters = {c for c in letters if not _SYSTEM_SCRIPTS.match(unicodedata.name(c, ''))}
     missing = sorted(c for c in letters if not any(lo <= ord(c) <= hi for lo, hi in ranges))
     assert missing == []
+
+
+_SYSTEM_SCRIPTS = re.compile(r'CJK|HIRAGANA|KATAKANA|HANGUL|IDEOGRAPHIC|FULLWIDTH|HALFWIDTH')
+
+
+def _system_font(lang):
+    with open(CSS, encoding='utf-8') as f:
+        css = f.read()
+    block = re.search(r':root:lang\(%s\)\s*\{([^}]*)\}' % re.escape(lang), css)
+    return bool(block and '--gu-font-sans' in block.group(1))
+
+
+def test_japanese_and_korean_have_their_own_system_fonts():
+    assert _system_font('ja') and _system_font('ko')
+    assert not _system_font('nl')

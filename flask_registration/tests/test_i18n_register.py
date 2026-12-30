@@ -3,11 +3,10 @@
 config.py holds the register (LANGUAGES), the switched-on languages
 (ENABLED_LANGUAGES) and the default language; app/i18n.py is the one place
 that reads them. German, Spanish and French are on (phase 1, machine
-translations); these tests add Italian to the register and switch it on for a
-moment, with a minimal Italian catalog in a temporary folder (never in
+translations); these tests switch Italian (in the register, not yet enabled) on
+for a moment, with a minimal Italian catalog in a temporary folder (never in
 app/translations), and show that switching a language on needs no other code
-change. Italian, not in the register, is also the example of a language that
-is not enabled.
+change. Italian is also the example of a language that is not enabled.
 """
 import importlib
 
@@ -34,7 +33,7 @@ FRENCH_NOTE = 'Cette page a été traduite automatiquement.'
 
 @pytest.fixture
 def italian(app, monkeypatch, tmp_path):
-    """Italian in the register and switched on, with a tiny catalog in tmp_path."""
+    """Italian switched on next to every enabled language, with a tiny catalog in tmp_path."""
     catalog = Catalog(locale='it')
     for msgid, msgstr in ITALIAN.items():
         catalog.add(msgid, msgstr)
@@ -43,9 +42,8 @@ def italian(app, monkeypatch, tmp_path):
     with open(folder / 'messages.mo', 'wb') as f:
         write_mo(f, catalog)
     babel = app.extensions['babel']
-    monkeypatch.setattr(config, 'LANGUAGES', config.LANGUAGES + [
-        {"code": "it", "name": "Italiano", "english": "Italian", "dir": "ltr", "reviewed": False}])
-    monkeypatch.setattr(config, 'ENABLED_LANGUAGES', ['nl', 'en', 'de', 'es', 'fr', 'it'])
+    assert 'it' in {lang['code'] for lang in config.LANGUAGES} and 'it' not in config.ENABLED_LANGUAGES
+    monkeypatch.setattr(config, 'ENABLED_LANGUAGES', list(config.ENABLED_LANGUAGES) + ['it'])
     monkeypatch.setattr(babel, 'translation_directories', babel.translation_directories + [str(tmp_path)])
     cache = babel.instance.domain_instance.cache
     cache.pop(('it', 'messages'), None)
@@ -57,9 +55,9 @@ def italian(app, monkeypatch, tmp_path):
 # ── The helpers ────────────────────────────────────────────────────────────
 
 def test_register_helpers():
-    assert i18n.enabled_codes() == ['nl', 'en', 'de', 'es', 'fr']
-    assert [lang['code'] for lang in i18n.enabled_languages()] == ['nl', 'en', 'de', 'es', 'fr']
-    assert all(i18n.is_enabled(code) for code in ('nl', 'en', 'de', 'es', 'fr'))
+    assert i18n.enabled_codes() == list(config.ENABLED_LANGUAGES)
+    assert [lang['code'] for lang in i18n.enabled_languages()] == list(config.ENABLED_LANGUAGES)
+    assert all(i18n.is_enabled(code) for code in config.ENABLED_LANGUAGES)
     assert not i18n.is_enabled('it')
     assert not i18n.is_enabled(None)
     assert i18n.language_name('de') == 'Deutsch' and i18n.language_name('fr') == 'Français'
@@ -68,7 +66,7 @@ def test_register_helpers():
     assert i18n.normalize('it') == 'nl' and i18n.normalize(None) == 'nl' and i18n.normalize('') == 'nl'
     assert i18n.auto_translate_default('en') and not i18n.auto_translate_default('nl')
     assert i18n.is_reviewed('nl') and i18n.is_reviewed('en')
-    assert not any(i18n.is_reviewed(code) for code in ('de', 'es', 'fr', 'xx'))
+    assert not any(i18n.is_reviewed(code) for code in ('de', 'es', 'fr', 'ja', 'xx'))
     assert not i18n.auto_translate_default('it')  # not enabled: the default language
 
 
@@ -95,7 +93,7 @@ def test_a_disabled_language_is_ignored(app):
 def test_the_switcher_shows_the_enabled_languages(app):
     page = _req(_client(app, None, 'en'), 'GET', '/').get_data(as_text=True)
     assert '<html lang="en" dir="ltr">' in page
-    for code in ('nl', 'en', 'de', 'es', 'fr'):
+    for code in config.ENABLED_LANGUAGES:
         assert f'lang="{code}" hreflang="{code}"' in page
     assert 'hreflang="it"' not in page
 
@@ -111,18 +109,18 @@ def test_german_is_on(app):
     page = _req(client, 'GET', '/').get_data(as_text=True)
     assert '<html lang="de" dir="ltr">' in page
     assert 'funktionierender Demokratien' in page
-    # Header (nav and end dropdown) and footer each list the five enabled languages.
-    for code in ('nl', 'en', 'de', 'es', 'fr'):
+    # Header (nav and end dropdown) and footer each list every enabled language.
+    for code in config.ENABLED_LANGUAGES:
         assert page.count(f'hreflang="{code}"') == 3, code
     assert 'hreflang="it"' not in page
     assert 'is-active" lang="de" hreflang="de"' in page
 
 
 def test_the_footer_says_when_a_page_is_machine_translated(app):
-    """Only in a language the register marks as not reviewed (de, es, fr), in that language."""
+    """Only in a language the register marks as not reviewed (de, es, fr, ja), in that language."""
     note = {'de': 'Diese Seite wurde maschinell übersetzt.', 'es': 'Esta página se tradujo automáticamente.',
-            'fr': FRENCH_NOTE}
-    for lang in ('nl', 'en', 'de', 'es', 'fr'):
+            'fr': FRENCH_NOTE, 'ja': 'このページは機械翻訳されています。'}
+    for lang in config.ENABLED_LANGUAGES:
         page = _req(_client(app, None, lang), 'GET', '/').get_data(as_text=True)
         refresh()
         assert ('gu-footer__machine' in page) == (lang in note), lang
@@ -150,7 +148,8 @@ def test_switching_italian_on_needs_no_code_change(app, italian):
     page = _req(client, 'GET', '/').get_data(as_text=True)
     assert '<html lang="it" dir="ltr">' in page
     assert 'democrazie funzionanti' in page
-    for code in ('nl', 'en', 'de', 'es', 'fr', 'it'):
+    assert 'it' in config.ENABLED_LANGUAGES
+    for code in config.ENABLED_LANGUAGES:   # every enabled language plus 'it'
         assert page.count(f'hreflang="{code}"') == 3, code
 
 

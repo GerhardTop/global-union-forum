@@ -22,7 +22,7 @@ De Japanse vertaling is een machinevertaling (30 december 2026). `docs/i18n/revi
 - **Geen persoonlijk voornaamwoord waar het kan.** Japans laat "je" meestal weg; 「あなた」 alleen waar de zin zonder onduidelijk wordt ("Jouw events": 「参加中のイベント」 of 「あなたのイベント」).
 - **Geen genderwoorden.** Neutrale woorden (参加者, 投稿者); geen 彼 of 彼女.
 - **Eenvoudige taal.** Korte zinnen, op het niveau van de Nederlandse tekst. Kanji die een middelbare scholier leest; geen ambtelijke stijl.
-- **Geen lange of korte streepjes** (– en —, ook niet ―). Gebruik 、。： of haakjes. Het lengteteken ー in katakana is geen streepje en hoort gewoon in woorden (ユーザー, データ). `tests/test_i18n_safety.py` bewaakt dit.
+- **Geen lange of korte streepjes**, ook niet het Japanse lange streepje (U+2015). Gebruik 、。： of haakjes. Het lengteteken ー in katakana is geen streepje en hoort gewoon in woorden (ユーザー, データ). `tests/test_i18n_safety.py` bewaakt dit.
 - **Typografie:** leestekens in volledige breedte (、。？！（）：); cijfers, Latijnse letters, URL's en e-mailadressen in halve breedte. Geen spatie tussen Japanse tekst en een placeholder of een Latijns woord. Aanhalingstekens in HTML-attributen (`href="..."`) blijven gewone rechte aanhalingstekens. Rond namen van fasen en titels zet de code 「 」 (msgctxt `quotes`); zet ze niet zelf in een vertaling rond `%(phase)s`, `%(title)s`, `%(name)s`, `%(statement)s`, `%(what)s`, `%(snap)s`, `%(section)s` of `%(label)s`.
 - **Datums en tijden** maakt Babel op (ja: 2026年12月30日, 19:00); een vertaling zet geen eigen datumvolgorde.
 - **Niet vertalen:** "Global Union", "Global Union Forum", "Freedom for all", namen van organisaties, verdragen en standaarden; afkortingen in hun gangbare Japanse vorm (WTO, ILO, WHO, 国連 voor VN, OECD, IFRS, EU).
@@ -140,3 +140,19 @@ Eigen Japanse namen in `app/data/landenlijst_data.json` voor de vier gevoelige g
 
 - De punten onder "Eerst voor de nalezer" hierboven.
 - De lange juridische en beleidsteksten (privacyverklaring, manifest, spelregels): de termen van het Europese recht (AVG: 一般データ保護規則（GDPR）) en van de verdragen staan er in hun gangbare Japanse vorm, maar een jurist zou ze moeten nalezen.
+- Tijdvakken staan met 〜 (8〜72文字, 2016〜2025, 12月8日〜2026年12月23日); in lopende zinnen soms 「から…まで」. Dat is het gangbare Japanse teken, geen streepje, maar kies zo nodig één vorm.
+- Wie wat deed, in het logboek: de zin begint na de vette naam met が, met een spatie ervoor ("<b>naam</b> が…"), omdat de naam buiten de zin staat.
+- Tellers bij een vet getal ("<b>3</b> 件の課題"): de teller staat in het label, niet bij het getal.
+- De sorteerknoppen in een gesprek: おすすめ順 (Best) en 投稿順 (Time); 新しい順 (Newest).
+- "Have your say" is 一緒に考える (samen nadenken), als menu-item en in zinnen.
+- Rollen en status: 閲覧者, 投稿者, 投票者; geschorst als 一時停止; de samenvattingen als 毎週のまとめ en 毎日のまとめ.
+- "Translate to English" en dergelijke knoppen zeggen de taal van de lezer (日本語に翻訳).
+- Reacties heten コメント, de bijdragen 投稿; de moderator die een gesprek leidt 進行役.
+- Mailto-onderwerp van de motie: Japans in URL-codering (Global%20Union%20%E5%8B%95%E8%AD%B0). Controleer dat de link nog werkt.
+- De drempels in het manifest: 可決要件, 可決ライン, "%(pct)sの賛成が必要"; 判断基準 voor Criterion.
+- Juridische formules in de motie (以下を確認し, 以下を考慮し, 欧州議会代表団に対し) en de verdragen (108号条約（108+）, HS条約): door een jurist laten nalezen.
+- Plaats en locatie: 場所 (Place), 開催地 (Location), 会場 (een event op een locatie).
+- Wikipolitics: wie een aanbeveling doet is 提言者; 公開提言 als label (of 公開の提言 zoals in de zin).
+- Voorbeeldvraagstukken van Wikipolitics: middelbare scholen als 中学校や高校, sociale media als SNS, plaatsnamen in katakana (アハテルフック, ナイメーヘン, ワッデン海); Jantje Beton in Latijnse letters.
+- In plaats van een voornaamwoord ("he") staat de naam (Gerhard Top), zonder woord dat een gender noemt.
+- Bekend, ook in de andere talen: in het profiel (na "N kwaliteitsbijdragen in N thema's", profile.html) en bij aanmelden (na "Herhaal je wachtwoord", aanmelden.html) staat de punt vast in de template, buiten de vertaling; in het Japans staat er daardoor een Westerse punt. Op te lossen met een msgid met de hele zin.

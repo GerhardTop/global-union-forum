@@ -871,7 +871,8 @@ def dates_short(event, lang=None):
     """Step 1o3 (K24): the first line on /events: one day "12 Dec 2026, 19:00
     to 22:00", more days only the dates "9 to 10 Jan 2027", in the time zone
     of the event; None without days."""
-    from flask_babel import format_date, format_datetime, gettext
+    from flask_babel import gettext
+    from app.i18n import format_date, format_datetime
     days = list(event.days)
     if not days:
         return None
@@ -1128,7 +1129,8 @@ def time_in(event, lang=None):
 def _day_line(event, day, lang, zone=True):
     """One day; with zone "(time in <city>)" after it (the invitation, T12); without it
     the page shows the time zone as an icon."""
-    from flask_babel import format_datetime, gettext
+    from flask_babel import gettext
+    from app.i18n import format_datetime
     start = format_datetime(to_event_time(event, day.starts_at), 'EEEE d MMMM y, HH:mm')
     end = format_datetime(to_event_time(event, day.ends_at), 'HH:mm')
     line = f"{start[:1].upper()}{start[1:]} {gettext('to')} {end}"
@@ -1152,7 +1154,7 @@ def when_short(event, lang=None):
     """The first day, short, for labels and lists: "12 Dec 2026 19:00" in the
     time zone of the event (step 1o6, T12: the template puts the time zone
     icon after it, not the zone in words); None without days."""
-    from flask_babel import format_datetime
+    from app.i18n import format_datetime
     if not event.days:
         return None
     return format_datetime(to_event_time(event, event.days[0].starts_at), 'd MMM y HH:mm')
@@ -1345,20 +1347,23 @@ def _date_pattern(kind, lang):
 
 def day_and_date(local):
     """A weekday and a date in the reader's language, as Babel writes it ("Freitag, 15. Januar")."""
-    from flask_babel import format_datetime, get_locale
+    from flask_babel import get_locale
+    from app.i18n import format_datetime
     return format_datetime(local, _date_pattern('full', str(get_locale())))
 
 
 def date_only(local):
     """A date without the year in the reader's language ("15. Januar")."""
-    from flask_babel import format_datetime, get_locale
+    from flask_babel import get_locale
+    from app.i18n import format_datetime
     return format_datetime(local, _date_pattern('long', str(get_locale())))
 
 
 def opens_from(local, zone):
     """Step 1o6: "Open from Friday 15 January at 19:00", for an event before its
     first day and an issue for everyone before its start (in `zone`)."""
-    from flask_babel import format_datetime, gettext
+    from flask_babel import gettext
+    from app.i18n import format_datetime
     # TRANSLATORS: small, after the maker under the title of an issue before it opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon follows it).
     return State(gettext('Open from %(day)s at %(time)s', day=day_and_date(local),
                          time=format_datetime(local, 'HH:mm')), zone)
@@ -1373,7 +1378,8 @@ def issue_state(event, now=None):
     Saturday at 10:00" (the date when it is more than six days away). Before
     the first day: "Open from Saturday 12 December at 19:00". After the last
     day: "The event has ended"."""
-    from flask_babel import format_datetime, gettext
+    from flask_babel import gettext
+    from app.i18n import format_datetime
     if event is None or not event.days:
         return None
     now = now or datetime.utcnow()
@@ -1435,7 +1441,8 @@ def state_line(event, now=None):
     the reader's language and the time zone of the event (a State; step 1o6:
     with the zone when it has a clock time, for the icon); None without days.
     Before the first day, running, between two days (the next day), finished."""
-    from flask_babel import format_datetime, gettext
+    from flask_babel import gettext
+    from app.i18n import format_datetime
     if not event.days:
         return None
     now = now or datetime.utcnow()

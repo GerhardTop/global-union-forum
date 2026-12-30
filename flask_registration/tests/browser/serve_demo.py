@@ -24,8 +24,8 @@ os.environ['ANTHROPIC_API_KEY'] = ''
 # GUF_ALL_LANGUAGES=1: every language of the register switched on, also those
 # without a catalog yet (their texts in English), for the language choice with
 # ten languages (tests/test_mobile_overflow.py).
+import config  # noqa: E402
 if os.environ.get('GUF_ALL_LANGUAGES') == '1':
-    import config  # noqa: E402
     config.ENABLED_LANGUAGES = [language['code'] for language in config.LANGUAGES]
 
 import app.quality as quality  # noqa: E402
@@ -87,7 +87,7 @@ with app.app_context():
         def create(self, **kw):
             prompt = kw['messages'][0]['content']
             language = kw['system'].split(' into ', 1)[1].split('.', 1)[0]
-            code = {'English': 'EN', 'Dutch': 'NL', 'German': 'DE', 'Spanish': 'ES', 'French': 'FR'}[language]
+            code = {entry['english']: entry['code'].upper() for entry in config.LANGUAGES}[language]
             return SimpleNamespace(content=[SimpleNamespace(text=f'[{code}] ' + prompt.split('<source>\n', 1)[1].rsplit('\n</source>', 1)[0])])
 
     content_jobs.backfill(limit=100000, client=_FakeTranslator())

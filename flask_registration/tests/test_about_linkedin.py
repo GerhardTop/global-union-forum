@@ -6,12 +6,13 @@ the initiator moved to /gerhardtop (noindex, nothing links to it) and
 """
 import pytest
 
+import config
 from tests.test_issue_polish import _client, _req
 
 LINKEDIN = 'https://www.linkedin.com/in/gerhardtop/'
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_about_links_gerhard_top_to_linkedin(app, lang):
     page = _req(_client(app, lang=lang), 'GET', '/about').get_data(as_text=True)
     assert f'<a href="{LINKEDIN}" rel="noopener">Gerhard Top</a>' in page

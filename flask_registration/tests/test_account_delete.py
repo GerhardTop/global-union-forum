@@ -5,7 +5,7 @@ personal, so posts, likes and votes keep working under the label "Former
 account"; name,
 email, LinkedIn, password, the answers of "Who votes?" and users.country go.
 Login is impossible and the username and email address are free again. The
-text in the danger zone says so, in all five languages.
+text in the danger zone says so, in every enabled language.
 
 Shared conftest app (CSRF off).
 """
@@ -16,6 +16,7 @@ import pytest
 from flask import g
 from flask_babel import refresh
 
+import config
 from app import bcrypt
 from app.models import (DELETED_HANDLE, IssueProposalVote, ParticipantProfile, Post, PostLike,
                         Thread, User)
@@ -32,6 +33,7 @@ NEW_TEXT = {
     'de': 'Damit löschst du dein Konto und deine persönlichen Daten.',
     'es': 'Esto elimina tu cuenta y tus datos personales.',
     'fr': 'Cela supprime votre compte et vos données personnelles.',
+    'ja': 'アカウントと個人データが削除されます。',
 }
 OLD_TEXT = ('This permanently deletes', 'all your forum posts', 'all associated data',
             'al je forumberichten', 'alle bijbehorende gegevens')
@@ -149,7 +151,7 @@ def test_admin_cannot_delete_itself(app, db, make_user):
     assert db.session.get(User, admin.id).deleted_at is None
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_danger_zone_text(app, make_user, lang):
     page = _req(_client(app, make_user(), lang), 'GET', '/profile').get_data(as_text=True)
     assert page.count(NEW_TEXT[lang]) == 2  # the danger zone and the confirmation window
@@ -160,10 +162,10 @@ def test_danger_zone_text(app, make_user, lang):
 # ── One translated label for a deleted author ────────────────────────────
 
 LABEL = {'nl': 'Voormalig account', 'en': 'Former account', 'de': 'Ehemaliges Konto', 'es': 'Cuenta antigua',
-         'fr': 'Ancien compte'}
+         'fr': 'Ancien compte', 'ja': '以前のアカウント'}
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_deleted_author_shows_the_label(app, db, world, make_user, lang):
     import html
     from app import users
@@ -213,7 +215,7 @@ OLD_LABELS = ('Deleted account', 'Verwijderd account', 'Gelöschtes Konto', 'Cue
               '@verwijderd', '@deleted_user')
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_no_old_labels_for_a_former_account(app, db, world, make_user, lang):
     import html
     from app import users
@@ -228,10 +230,11 @@ def test_no_old_labels_for_a_former_account(app, db, world, make_user, lang):
 # ── A deleted post: the stored code, a translated text on screen ─────────
 
 MESSAGE_DELETED = {'nl': '[Bericht verwijderd]', 'en': '[Message deleted]', 'de': '[Beitrag gelöscht]',
-                   'es': '[Mensaje eliminado]', 'fr': '[Message supprimé]'}
+                   'es': '[Mensaje eliminado]', 'fr': '[Message supprimé]',
+                   'ja': '[メッセージは削除されました]'}
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_deleted_post_shows_a_translated_text(app, db, world, make_user, lang):
     import html
     from app.models import DELETED_BODY

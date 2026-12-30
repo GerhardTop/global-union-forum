@@ -9,6 +9,8 @@ pl and ko in the register, and nothing that keeps its own list of languages.
   for every language of it.
 - The country names a background figure finds in a text: Babel's names in every
   enabled language, also in a script without spaces.
+- Dates in the order of the language: Japanese and Korean year, month, day
+  (2026年12月8日), every other language the fixed pattern of the code.
 """
 import re
 
@@ -110,3 +112,44 @@ def test_timezones_sort_in_japanese(app):
 def test_collation_comes_from_the_register():
     assert i18n.collation('pl').startswith('aąbcć')
     assert i18n.collation('nl') == '' and i18n.collation('xx') == ''
+
+
+# ── Dates in the order of the language ─────────────────────────────────────
+
+PATTERNS = ('d MMM y', 'd MMMM y', 'd MMM', 'd', 'd MMM y HH:mm', 'd MMMM y HH:mm',
+            'EEEE d MMMM y, HH:mm', 'LLLL yyyy', 'MMM yyyy', 'HH:mm', 'EEEE', 'long')
+
+
+def test_japanese_and_korean_write_year_month_day():
+    from datetime import datetime
+    from babel.dates import format_datetime
+    when = datetime(2026, 12, 8, 19, 5)
+
+    def shown(pattern, lang):
+        return format_datetime(when, i18n.date_pattern(pattern, lang), locale=lang)
+    assert shown('d MMM y', 'ja') == shown('d MMMM y', 'ja') == '2026年12月8日'
+    assert shown('d MMM', 'ja') == '12月8日' and shown('d', 'ja') == '8日'
+    assert shown('d MMMM y HH:mm', 'ja') == '2026年12月8日 19:05'
+    assert shown('EEEE d MMMM y, HH:mm', 'ja') == '2026年12月8日火曜日 19:05'
+    assert shown('LLLL yyyy', 'ja') == '2026年12月'
+    assert shown('d MMM y', 'ko') == '2026년 12월 8일'
+    assert shown('HH:mm', 'ja') == '19:05' and shown('EEEE', 'ja') == '火曜日'
+
+
+def test_every_other_language_keeps_the_pattern_of_the_code():
+    own = {entry['code'] for entry in config.LANGUAGES if entry.get('own_date_order')}
+    assert own == {'ja', 'ko'}
+    for entry in config.LANGUAGES:
+        if entry['code'] in own:
+            continue
+        locale = i18n.format_locale(entry['code'])
+        assert all(i18n.date_pattern(pattern, locale) == pattern for pattern in PATTERNS), entry['code']
+
+
+def test_the_date_filters_of_the_templates_follow_the_language(app):
+    from datetime import date
+    from flask import render_template_string
+    with app.test_request_context('/'):
+        for lang, expected in (('ja', '2026年12月8日'), ('nl', '8 dec 2026')):
+            with i18n.force(lang):
+                assert render_template_string("{{ day | dateformat('d MMM y') }}", day=date(2026, 12, 8)) == expected

@@ -962,6 +962,9 @@ def create_app():
 
     babel.init_app(app, locale_selector=get_locale)
     i18n.install_brand_catalogues(babel, app)
+    # Dates in the order of the language (ja, ko: 2026年12月8日), the fixed patterns of
+    # the templates unchanged for the other languages (i18n.date_pattern).
+    app.jinja_env.filters.update(dateformat=i18n.format_date, datetimeformat=i18n.format_datetime)
     oauth.register(
         name='google',
         client_id=app.config['GOOGLE_CLIENT_ID'],

@@ -118,43 +118,52 @@ CORE = {
           'en': ('A union of functioning democracies', 'Global Union Forum is an open think tank.'),
           'de': ('Eine Union funktionierender Demokratien', 'Global Union Forum ist eine offene Denkfabrik.'),
           'es': ('Una unión de democracias que funcionan', 'Global Union Forum es un laboratorio de ideas abierto.'),
-          'fr': ('Une union de démocraties qui fonctionnent', "Global Union Forum est un laboratoire d'idées ouvert.")},
+          'fr': ('Une union de démocraties qui fonctionnent', "Global Union Forum est un laboratoire d'idées ouvert."),
+          'ja': ('ひとつに結ばれる 機能する民主主義国', 'Global Union Forumは開かれたシンクタンクです。')},
     '/forum': {'nl': ('Het gesprek', 'reacties · laatst'), 'en': ('The conversation', 'replies · last'),
                'de': ('Das Gespräch', 'Antworten · zuletzt'), 'es': ('La conversación', 'respuestas · última'),
-               'fr': ('La conversation', 'réponses · dernier message')},
+               'fr': ('La conversation', 'réponses · dernier message'),
+               'ja': ('話し合い', '件の返信 · 最終')},
     # Step 1o3 (B1): the one link back "‹ The conversation" replaces the breadcrumb.
     'thread': {'nl': ('‹ Het gesprek', 'reacties · laatst'), 'en': ('‹ The conversation', 'replies · last'),
                'de': ('‹ Das Gespräch', 'Antworten · zuletzt'), 'es': ('‹ La conversación', 'respuestas · última'),
-               'fr': ('‹ La conversation', 'réponses · dernier message')},
+               'fr': ('‹ La conversation', 'réponses · dernier message'),
+               'ja': ('‹ 話し合い', '件の返信 · 最終')},
     'issue': {'nl': ('Feiten en achtergrond', 'Discussie', 'Voorstellen'),
               'en': ('Facts and background', 'Discussion', 'Proposals'),
               'de': ('Fakten und Hintergrund', 'Diskussion', 'Vorschläge'),
               'es': ('Hechos y contexto', 'Debate', 'Propuestas'),
-              'fr': ('Faits et contexte', 'Débat', 'Propositions')},
+              'fr': ('Faits et contexte', 'Débat', 'Propositions'),
+              'ja': ('事実と背景', '議論', '提案')},
     '/profile': {'nl': ('Mijn profiel', 'Hoe verschijn je in het forum?'),
                  'en': ('My profile', 'How do you appear in the forum?'),
                  'de': ('Mein Profil', 'Wie erscheinst du im Forum?'),
                  'es': ('Mi perfil', '¿Cómo apareces en el foro?'),
-                 'fr': ('Mon profil', 'Comment apparaissez-vous dans le forum ?')},
+                 'fr': ('Mon profil', 'Comment apparaissez-vous dans le forum ?'),
+                 'ja': ('マイプロフィール', 'フォーラムでの表示名')},
     '/moderator': {'nl': ('Betwiste feiten', 'Geen open meldingen.'), 'en': ('Disputed facts', 'No open reports.'),
                    'de': ('Angezweifelte Fakten', 'Keine offenen Meldungen.'),
                    'es': ('Hechos cuestionados', 'No hay reportes abiertos.'),
-                   'fr': ('Faits contestés', 'Aucun signalement ouvert.')},
+                   'fr': ('Faits contestés', 'Aucun signalement ouvert.'),
+                   'ja': ('異議のある事実', '未対応の通報はありません。')},
     '/manifest': {'nl': ('Gelijkgezinde landen als positieve kracht', 'In dit manifest'),
                   'en': ('Like-minded countries as a positive force', 'In this manifesto'),
                   'de': ('Gleichgesinnte Länder als positive Kraft', 'In diesem Manifest'),
                   'es': ('Países afines como fuerza positiva', 'En este manifiesto'),
-                  'fr': ('Des pays partageant les mêmes valeurs, une force positive', 'Dans ce manifeste')},
+                  'fr': ('Des pays partageant les mêmes valeurs, une force positive', 'Dans ce manifeste'),
+                  'ja': ('前向きな力としての、価値観を共有する国々', 'このマニフェストの内容')},
     '/about': {'nl': ('Een denktank met sterke intentie', 'Geen lidmaatschap. Geen contributie.'),
                'en': ('A think tank with strong intent', 'No membership. No fees.'),
                'de': ('Eine Denkfabrik mit starker Absicht', 'Keine Mitgliedschaft. Keine Beiträge.'),
                'es': ('Un laboratorio de ideas con un propósito firme', 'Sin afiliación. Sin cuotas.'),
-               'fr': ("Un laboratoire d'idées animé d'une ferme intention", "Pas d'adhésion. Pas de cotisation.")},
+               'fr': ("Un laboratoire d'idées animé d'une ferme intention", "Pas d'adhésion. Pas de cotisation."),
+               'ja': ('シンクタンク 強い意志とともに', '会員制はありません。会費もありません。')},
     '/faq': {'nl': ('Veelgestelde vragen', 'Wat is Global Union?'),
              'en': ('What is Global Union?', 'What is the difference between Global Union and the Global Union Forum?'),
              'de': ('Häufige Fragen', 'Was ist der Unterschied zwischen Global Union und dem Global Union Forum?'),
              'es': ('Preguntas frecuentes', '¿Qué diferencia hay entre Global Union y el Global Union Forum?'),
-             'fr': ('Questions fréquentes', 'Quelle est la différence entre Global Union et le Global Union Forum ?')},
+             'fr': ('Questions fréquentes', 'Quelle est la différence entre Global Union et le Global Union Forum ?'),
+             'ja': ('よくある質問', 'Global UnionとGlobal Union Forumの違いは何ですか？')},
 }
 
 
@@ -173,7 +182,7 @@ def smoke(db, make_user):
     _cleanup(issue.id)
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_core_pages_render_with_their_core_sentences(app, db, smoke, lang):
     for key, sentences in CORE.items():
         path = smoke.get(key, key)

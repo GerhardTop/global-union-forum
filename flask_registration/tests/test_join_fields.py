@@ -15,16 +15,19 @@ import uuid
 
 import pytest
 
+import config
 from app import db
 from app.models import User
 from tests.test_forum_fixes import _client, _req
 from tests.test_mobile_overflow import HERE, demo_server  # noqa: F401  (fixture)
 
 EMPTY = {'en': 'Choose a username.', 'nl': 'Kies een gebruikersnaam.', 'de': 'Wähle einen Benutzernamen.',
-         'es': 'Elige un nombre de usuario.', 'fr': "Choisissez un nom d'utilisateur."}
+         'es': 'Elige un nombre de usuario.', 'fr': "Choisissez un nom d'utilisateur.",
+         'ja': 'ユーザー名を選んでください。'}
 FORMAT = {'en': '3-20 characters: letters, numbers, - and _', 'nl': '3-20 tekens: letters, cijfers, - en _'}
 REPEAT = {'en': 'Repeat your password.', 'nl': 'Herhaal je wachtwoord.', 'de': 'Wiederhole dein Passwort.',
-          'es': 'Repite tu contraseña.', 'fr': 'Répétez votre mot de passe.'}
+          'es': 'Repite tu contraseña.', 'fr': 'Répétez votre mot de passe.',
+          'ja': 'パスワードをもう一度入力.'}
 MISMATCH = {'en': 'Passwords do not match.', 'nl': 'Wachtwoorden komen niet overeen.'}
 
 
@@ -73,7 +76,7 @@ def test_without_an_error_the_hint_shows(app):
     assert _confirm_error(html) is None
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_an_empty_name_has_its_own_message(app, lang):
     assert _under_username(_signup_after(app, lang, username='')) == (False, EMPTY[lang])
 
@@ -88,7 +91,7 @@ def test_a_taken_name_hides_the_hint_too(app, google_user):
     assert _under_username(_signup_after(app, 'nl', username=taken)) == (False, 'Deze gebruikersnaam is al in gebruik.')
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_an_empty_confirm_field_asks_to_repeat(app, lang):
     html = _signup_after(app, lang, password_confirm='')
     assert _confirm_error(html) == REPEAT[lang]
@@ -106,7 +109,7 @@ def test_the_browser_check_has_both_confirm_messages(app):
     assert 'data-msg-empty="Choose a username."' in html and 'window.guUsername.check(u)' in html
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_after_google_an_empty_name(app, google_user, lang):
     client = _client(app, google_user(), lang)
     _req(client, 'POST', '/kies-gebruikersnaam', data={'username': '', 'accept_rules': '1', 'confirm_age': '1'})

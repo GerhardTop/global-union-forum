@@ -467,3 +467,31 @@ msgstr "提言ごとの結果を見る"
 msgid "Vote on the summary proposal later"
 msgstr "後でまとめの提言に投票する"
 
+
+msgid "Direction relative to the statement"
+msgstr "提言の要旨に対する立場"
+
+msgid "Facts that are relevant to the statement, each with a direction and a source."
+msgstr "提言の要旨に関係する事実です。それぞれに立場と出典があります。"
+
+msgid "A statement that goes to a vote in four phases."
+msgstr "4つのフェーズを経て投票にかけられる提言の要旨です。"
+
+#, python-format
+msgid "The statement was revised on %(date)s."
+msgstr "提言の要旨は%(date)sに修正されました。"
+
+msgid "One sentence: what do you propose?"
+msgstr "一文で：何を提言しますか？"
+
+msgid "Write the statement in one sentence of at most 300 characters."
+msgstr "提言の要旨を300文字以内の一文で書いてください。"
+
+msgid "Change the statement or the explanation."
+msgstr "提言の要旨か説明を変更してください。"
+
+msgid "Type the statement to confirm:"
+msgstr "確認のため、提言の要旨を入力してください："
+
+msgid "The button only becomes active when the statement matches exactly."
+msgstr "提言の要旨が完全に一致すると、ボタンが使えるようになります。"
