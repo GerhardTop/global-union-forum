@@ -38,5 +38,21 @@ def test_the_subtitle_under_the_video_follows_the_player(explainer_server):
     assert out['textOpen'] == {'expanded': 'true', 'hidden': False}
     assert out['textClosed'] == {'expanded': 'false', 'hidden': True}
     assert out['textAfterReopen'] == {'expanded': 'false', 'hidden': True}
-    # Picture in picture (iOS): set back to inline once, no loop, and is-fullscreen follows the mode.
-    assert out['pip'] == {'fullscreenClass': True, 'asked': ['inline'], 'after': False}
+    # The top row stays at the top over the written-out text: the cross can be seen and clicked
+    # with the window scrolled to the bottom, on a computer and on a phone upright and on its side.
+    for at in out['sticky']:
+        assert at == {'scrolled': True, 'firstFree': True, 'rowAtTop': True, 'closeOnTop': True,
+                      'bandIsRow': True, 'closeInView': True, 'closed': True}, at
+    pip = out['pip']
+    # (a) Back inline at the first try: one try, and it plays on.
+    assert pip['atOnce'] == {'fullscreenClass': True, 'asked': 1, 'mode': 'inline', 'plays': 1,
+                             'paused': False, 'after': False}
+    # (b) The first two tries ignored: the third works and the video plays on.
+    assert pip['third'] == {'fullscreenClass': True, 'asked': 3, 'mode': 'inline', 'plays': 1,
+                            'paused': False, 'after': False}
+    # (c) Never works: exactly five tries, and after that nothing.
+    assert pip['never']['asked'] == 5 and pip['never']['mode'] == 'picture-in-picture'
+    assert pip['neverLater']['asked'] == 5 and pip['never']['plays'] == 0
+    # (d) The window closed during the tries: they go on until it is back, and the video stays still.
+    assert pip['closed'] == {'fullscreenClass': True, 'asked': 3, 'mode': 'inline', 'plays': 0,
+                             'paused': True, 'after': False}

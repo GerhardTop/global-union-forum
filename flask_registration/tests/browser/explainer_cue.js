@@ -6,9 +6,13 @@
 // sentence. 1) The sentence appears under the video. 2) Mode 'disabled' hides
 // the block. 3) After closing and opening again it stays off. 4) Mode
 // 'showing' brings the sentence back. 5) The small button opens and closes the
-// written-out text (aria-expanded follows); closing the window folds it. 6) A
-// change to picture in picture (webkitpresentationmodechanged, as on iOS) asks
-// for 'inline' once and takes is-fullscreen away.
+// written-out text (aria-expanded follows); closing the window folds it. 6) With
+// the text open and the window scrolled to the bottom, the top row stays at the
+// top: the cross is visible and can be clicked, the first line was not behind
+// the row (desktop, an upright and a sideways phone). 7) Picture in picture as
+// on iOS, with a stand-in webkitSetPresentationMode that (a) works at once, (b)
+// ignores the first two calls, (c) never works, and (d) the window closed while
+// the tries run.
 const { launch } = require('./launch');
 const [base] = process.argv.slice(2);
 const SENTENCE = 'De wereld verandert snel.';
@@ -79,18 +83,68 @@ const SENTENCE = 'De wereld verandert snel.';
   await page.click('.gu-hero__video');
   out.textAfterReopen = await textState();
 
-  out.pip = await page.evaluate(() => {
+  const sticky = async (width, height) => {
+    await page.setViewportSize({ width, height });
+    await page.click('#guExplainer .gu-video__textbtn');
+    await page.waitForTimeout(900);   // the smooth scroll
+    const r = await page.evaluate(() => {
+      const modal = document.querySelector('#guExplainer .gu-modal');
+      const row = modal.querySelector('.gu-video__top').getBoundingClientRect();
+      const first = document.querySelector('#guExplainerText p').getBoundingClientRect();
+      const firstFree = first.top >= row.bottom;
+      modal.scrollTop = modal.scrollHeight;
+      const close = modal.querySelector('.gu-modal__close'), c = close.getBoundingClientRect();
+      const m = modal.getBoundingClientRect(), top = modal.querySelector('.gu-video__top').getBoundingClientRect();
+      return {
+        scrolled: modal.scrollTop > 0, firstFree, rowAtTop: Math.abs(top.top - m.top) < 1,
+        closeOnTop: document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2) === close,
+        bandIsRow: modal.querySelector('.gu-video__top').contains(document.elementFromPoint(m.left + m.width / 2, m.top + 1)),
+        closeInView: c.top >= m.top && c.bottom <= m.bottom,
+      };
+    });
+    await page.click('#guExplainer .gu-modal__close');
+    r.closed = await page.evaluate(() => document.getElementById('guExplainer').hidden);
+    await page.click('.gu-hero__video');
+    return r;
+  };
+  out.sticky = [await sticky(1440, 900), await sticky(390, 664), await sticky(844, 340)];
+  await page.setViewportSize({ width: 1440, height: 900 });
+
+  // ignore: how many calls the stand-in ignores before it works. Returns a function that reads
+  // what happened.
+  const pip = (ignore, closeDuring) => page.evaluate(([ignore, closeDuring]) => {
     const video = document.querySelector('#guExplainer video');
-    let mode = 'fullscreen'; const asked = [];
+    let mode = 'fullscreen', paused = false, plays = 0; const asked = [];
     Object.defineProperty(video, 'webkitPresentationMode', { configurable: true, get: () => mode });
-    video.webkitSetPresentationMode = m => { asked.push(m); };   // the browser keeps it: no loop
+    Object.defineProperty(video, 'paused', { configurable: true, get: () => paused });
+    video.play = () => { plays++; paused = false; return Promise.resolve(); };
+    video.pause = () => { paused = true; };
+    video.webkitSetPresentationMode = m => {
+      asked.push(m);
+      if (asked.length <= ignore) return;
+      setTimeout(() => {   // back inline; iOS pauses the video on the way
+        mode = m; paused = true; video.dispatchEvent(new Event('webkitpresentationmodechanged'));
+      }, 0);
+    };
     video.dispatchEvent(new Event('webkitpresentationmodechanged'));
     const fullscreenClass = video.classList.contains('is-fullscreen');
     mode = 'picture-in-picture';
     video.dispatchEvent(new Event('webkitpresentationmodechanged'));
-    video.dispatchEvent(new Event('webkitpresentationmodechanged'));
-    return { fullscreenClass, asked, after: video.classList.contains('is-fullscreen') };
-  });
+    video.dispatchEvent(new Event('webkitpresentationmodechanged'));   // no second series
+    if (closeDuring) document.querySelector('#guExplainer .gu-modal__close').click();
+    window.__pipRead = () => ({
+      fullscreenClass, asked: asked.length, mode, plays, paused,
+      after: video.classList.contains('is-fullscreen'),
+    });
+  }, [ignore, closeDuring]);
+  const read = () => page.evaluate(() => window.__pipRead());
+
+  out.pip = {};
+  await pip(0, false); await page.waitForTimeout(4000); out.pip.atOnce = await read();
+  await pip(2, false); await page.waitForTimeout(4000); out.pip.third = await read();
+  await pip(Infinity, false); await page.waitForTimeout(4000); out.pip.never = await read();
+  await page.waitForTimeout(2000); out.pip.neverLater = await read();
+  await pip(2, true); await page.waitForTimeout(4000); out.pip.closed = await read();
 
   console.log(JSON.stringify(out));
   await browser.close();

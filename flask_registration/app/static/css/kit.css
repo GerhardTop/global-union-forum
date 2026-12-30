@@ -529,12 +529,20 @@ select[size="0"]:not([multiple]) {
 .gu-hero__videotext { display: flex; flex-direction: column; gap: 2px; }
 .gu-hero__videohead { font-size: 1.125rem; font-weight: 600; }
 .gu-hero__videomin { font-size: .875rem; color: var(--gu-fg-3); }
-.gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 180px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 8px 20px; padding-inline: 24px; text-align: start; }
-/* The top row: the small button for the written-out text on the left, the cross on the right. */
-.gu-video__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; }
+.gu-modal.gu-modal--video { max-inline-size: min(960px, calc((100vh - 180px) * 16 / 9 + 48px)); max-block-size: calc(100vh - 24px); overflow-y: auto; padding-block: 0 20px; padding-inline: 24px; text-align: start; }
+/* The top row: the small button for the written-out text on the left, the cross on the right. It
+   stays at the top of the window over the video and the text (sticky, white, also the 8px above it
+   that used to be the window's padding). The focus line of its two buttons lies inside them: the
+   video right under the row and the edge of the window would hide a line around them. */
+.gu-video__top {
+  position: sticky; inset-block-start: 0; z-index: 2; background: #fff;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-block-start: 8px; min-block-size: 52px;
+}
 .gu-video__top .gu-modal__close { position: static; flex: none; min-block-size: 44px; min-inline-size: 44px; margin-inline-end: -10px; }
+.gu-video__top button:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 3px var(--gu-action); }
 .gu-video__textbtn {
-  min-block-size: 44px; margin-inline-start: -4px; padding: 0 4px; border: 0; border-radius: 4px; background: none;
+  min-block-size: 44px; margin-inline-start: -8px; padding: 0 8px; border: 0; border-radius: 4px; background: none;
   font: inherit; font-size: 13px; color: var(--gu-fg-3); cursor: pointer;
   text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
 }
@@ -569,6 +577,7 @@ select[size="0"]:not([multiple]) {
     max-block-size: 100vh; max-block-size: 100dvh;
   }
   .gu-video__top, .gu-video__cue, .gu-video__transcript { padding-inline: 12px; }
+  .gu-video__top { padding-block-start: 0; min-block-size: 44px; }
   .gu-video__top .gu-modal__close { margin-inline-end: -10px; }
   .gu-modal--video .gu-videoplayer { border-radius: 0; }
   /* Room for the longest cue (de, 132 characters): 3 lines from 360px, 4 below. */
@@ -587,6 +596,7 @@ select[size="0"]:not([multiple]) {
   .gu-video__top, .gu-video__cue, .gu-video__transcript {
     padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
   }
+  .gu-video__top { padding-block-start: 0; }
   .gu-video__top, .gu-video__top .gu-modal__close, .gu-video__textbtn { min-block-size: 36px; }
   .gu-modal--video .gu-videoplayer {
     margin-inline: auto; border-radius: 0;

@@ -17,8 +17,14 @@
    the video and scrolls it into view within the window; closing the window
    folds it again.
    No picture in picture (disablepictureinpicture). iOS can still float the
-   video after full screen: then it is set back to inline once, without a loop
-   if that fails. Closing the window always stops the video, also a floating one. */
+   video after full screen. WebKit ignores webkitSetPresentationMode while a
+   change of mode runs (HTMLVideoElement::webkitSetPresentationMode), and
+   webkitpresentationmodechanged comes at the start of that change; the change
+   is over when enterpictureinpicture comes. So: try at once, then at about 300,
+   800, 1500 and 3000 ms, at most five tries each time it starts floating, and
+   enterpictureinpicture brings the next try forward. Stop as soon as it no
+   longer floats. If it played when it started floating, it plays on after.
+   Closing the window always stops the video; the tries go on. */
 (function () {
   var box = document.getElementById('guExplainer');
   if (!box) return;
@@ -31,7 +37,8 @@
   var modal = box.querySelector('.gu-modal');
   var textBtn = box.querySelector('.gu-video__textbtn');
   var text = document.getElementById('guExplainerText');
-  var pipTries = 0;
+  var RETRY_AT = [0, 300, 800, 1500, 3000];
+  var tries = 0, retryTimer = null, floatStart = 0, playOn = false;
 
   function showCue() {
     if (!cue) return;
@@ -61,7 +68,10 @@
   video.addEventListener('webkitbeginfullscreen', fullscreen(true));
   video.addEventListener('webkitendfullscreen', fullscreen(false));
 
-  function leaveFloating() {
+  function floating() {
+    return video.webkitPresentationMode === 'picture-in-picture' || document.pictureInPictureElement === video;
+  }
+  function setInline() {
     if (video.webkitPresentationMode === 'picture-in-picture' && typeof video.webkitSetPresentationMode === 'function') {
       try { video.webkitSetPresentationMode('inline'); } catch (e) { /* the browser keeps it */ }
     }
@@ -69,15 +79,41 @@
       document.exitPictureInPicture().catch(function () {});
     }
   }
+  // One try; the next one waits until its moment, never more than five.
+  function tryInline() {
+    clearTimeout(retryTimer); retryTimer = null;
+    if (!floating()) { if (tries) stoppedFloating(); return; }
+    tries++;
+    setInline();
+    if (tries < RETRY_AT.length) {
+      retryTimer = setTimeout(tryInline, Math.max(0, floatStart + RETRY_AT[tries] - Date.now()));
+    }
+  }
+  // settled: enterpictureinpicture, the change of mode is over; a running series then tries now.
+  function startedFloating(settled) {
+    if (tries) {                       // a series runs: never a second one
+      if (settled === true && retryTimer) tryInline();
+      return;
+    }
+    floatStart = Date.now();
+    playOn = !video.paused && !box.hidden;
+    tryInline();
+  }
+  function stoppedFloating() {
+    clearTimeout(retryTimer); retryTimer = null;
+    tries = 0;
+    var again = playOn && !box.hidden && video.paused;
+    playOn = false;
+    if (again) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  }
   video.addEventListener('webkitpresentationmodechanged', function () {
     var mode = video.webkitPresentationMode;
     video.classList.toggle('is-fullscreen', mode === 'fullscreen');
-    if (mode !== 'picture-in-picture') { pipTries = 0; return; }
-    if (pipTries) return;   // set back once; if that failed, no loop
-    pipTries = 1;
-    leaveFloating();
+    if (mode === 'picture-in-picture') startedFloating(false);
+    else stoppedFloating();
   });
-  video.addEventListener('enterpictureinpicture', leaveFloating);
+  video.addEventListener('enterpictureinpicture', function () { startedFloating(true); });
+  video.addEventListener('leavepictureinpicture', function () { if (!floating()) stoppedFloating(); });
 
   function showText(on) {
     if (!text || !textBtn) return;
@@ -85,7 +121,8 @@
     textBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
     if (!on) return;
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var top = text.offsetTop - 12;
+    var row = box.querySelector('.gu-video__top');
+    var top = text.offsetTop - (row ? row.offsetHeight : 0) - 12;   // the first line not behind the top row
     if (modal.scrollTo) modal.scrollTo({ top: top, behavior: still ? 'auto' : 'smooth' });
     else modal.scrollTop = top;
   }
@@ -119,8 +156,9 @@
 
   function shut() {
     if (box.hidden) return;
+    playOn = false;
     video.pause();
-    leaveFloating();
+    if (floating() && !tries) setInline();   // a running series goes on by itself
     showText(false);
     box.hidden = true;
     if (opener) opener.focus();
