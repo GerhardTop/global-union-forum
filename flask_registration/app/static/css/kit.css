@@ -5311,6 +5311,8 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
   border-block-start: 1px solid var(--gu-n-100); }
 .gu-eventfase__move { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .gu-eventfase__move p { margin: 0; }
+/* K28 (EVENT_MANUAL_CLOSE): "Close event" next to the button to the next phase. */
+.gu-eventfase__move--row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 /* Step 1o3 (F-3): the line per state is plain text, no frame. */
 .gu-eventstate { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--gu-fg-2); }
 .gu-eventform__ruleshint { margin: 0 0 16px; }

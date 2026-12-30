@@ -54,7 +54,7 @@
     </p>
     <p class="gu-vote__original" id="voteOriginal-{{ proposal.id }}" lang="{{ sv.source }}" hidden>{{ sv.original }}</p>
     {% endif %}
-    {% if proposal.is_final %}<p class="gu-composer__hint">{{ _('Voting open until %(date)s', date=vote.final_end | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after() }}</p>{% endif %}
+    {% if proposal.is_final %}<p class="gu-composer__hint">{% if vote.final_end %}{{ _('Voting open until %(date)s', date=vote.final_end | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after() }}{% else %}{{ _('Voting open') }}{% endif %}</p>{% endif %}
     {% if vote.can_vote %}
     <form method="POST" action="{{ url_for('issues.proposal_vote', issue_id=issue.id, proposal_id=proposal.id) }}" class="gu-vote__choices">
       {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}

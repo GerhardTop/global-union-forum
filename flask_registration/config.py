@@ -177,6 +177,10 @@ class Config:
     # issue (replies, branches, Best or Time) and notifies who reacted or supports
     # when a proposal gets a new version. Off by default.
     PROPOSAL_DIALOGUE = os.environ.get("PROPOSAL_DIALOGUE", "") == "1"
+    # Events, decision K28 (docs/events.md): "1" opens an event at the start of
+    # its first day until the organiser closes it by hand (and may open it
+    # again until it is public). Off: open during the days, as before.
+    EVENT_MANUAL_CLOSE = os.environ.get("EVENT_MANUAL_CLOSE", "") == "1"
     # Step 1t2 (B1): the discussion refreshes by itself, for a signed in reader,
     # only while the tab is visible: every LIVE_DISCUSSION_ACTIVE_SECONDS when the
     # reader scrolled, typed or clicked in the last LIVE_DISCUSSION_ACTIVE_WINDOW

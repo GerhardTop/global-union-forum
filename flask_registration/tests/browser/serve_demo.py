@@ -162,4 +162,86 @@ def _discussion():
     return redirect(url_for('forum.forum_thread', thread_id=best.thread_id, **request.args))
 
 
+_DIALOGUE = {}
+
+
+@app.route('/_dialogue')
+def _dialogue():
+    """PROPOSAL_DIALOGUE and EVENT_MANUAL_CLOSE (tests/test_dialogue_browser.py):
+    once per server a proposal of browser_admin with two versions, a reaction
+    with a reply on version 1 and a branch of five levels on version 2, and two
+    events of browser_admin that began (one in the voting phase). JSON."""
+    import json as _j
+    from datetime import datetime as _dt, timedelta as _td
+    from flask import Response
+    from app import events, issue_lifecycle, issue_proposals as ip, issues
+    from app.models import EventDay, Post
+    if not _DIALOGUE:
+        admin = User.query.filter_by(username='browser_admin').first()
+        admin.can_organise_events = True
+        people = []
+        for n in range(3):
+            u = User(username=f'dialoog_{n}', email=f'dialoog_{n}@example.com', verified=True,
+                     password_hash=bcrypt.generate_password_hash('Sterk1!ww').decode())
+            u.accept_rules()
+            db.session.add(u)
+            people.append(u)
+        db.session.commit()
+        issue = issues.create({'title': 'Dialoog bij een voorstel', 'intro': 'Uitleg.', 'kind': 'online'},
+                              admin, lang='nl')
+        db.session.commit()
+        proposal = ip.create(issue, admin, 'Een stelling over bomen')
+        db.session.commit()
+
+        def post(user, body, parent=None, version=None):
+            row = Post(thread_id=issue.thread_id, user_id=user.id, author_name='', author_username=user.username,
+                       body=body, source_lang='nl', issue_proposal_id=proposal.id,
+                       proposal_version=version or ip.current_version(proposal),
+                       parent_id=parent.id if parent else None)
+            db.session.add(row)
+            db.session.commit()
+            return row
+        old_top = post(people[0], 'Reactie op de eerste versie')
+        old_reply = post(people[1], 'Antwoord onder de eerste versie', parent=old_top)
+        ip.revise(proposal, 'Een stelling over bomen en struiken', 'Nieuwe toelichting.')
+        issue.phase = 'bijstellen'
+        db.session.commit()
+        chain, parent = [], None
+        for level in range(5):
+            parent = post(people[level % 3], f'Niveau {level + 1} van de tak', parent=parent)
+            chain.append(parent.id)
+
+        def event(code, voting):
+            values, errors = events.parse_form(_Form({
+                'name': f'Avond {code}', 'note': '', 'format': 'location', 'location': 'Forum', 'online_url': '',
+                'event_day': '2027-01-15', 'event_from': '19:00', 'event_to': '22:00', 'everyone_votes': '1'}))
+            ev = events.create(values, admin, lang='nl')
+            ev.code = code
+            now = _dt.utcnow()
+            ev.days = [EventDay(starts_at=now - _td(hours=2), ends_at=now + _td(hours=2))]
+            db.session.commit()
+            i = issues.create({'title': f'Vraag bij {code}', 'intro': 'Uitleg.', 'kind': 'event', 'event_id': ev.id},
+                              admin, lang='nl')
+            db.session.commit()
+            if voting:
+                i.support_threshold = 1
+                p = ip.create(i, admin, 'Stelling om over te stemmen')
+                db.session.flush()
+                ip.support(p, people[0])
+                issue_lifecycle.set_phase(i, 'stemmen', now - _td(minutes=30))
+                ev.phase = 'stemmen'
+                db.session.commit()
+            return code
+        _DIALOGUE.update(proposal=f'/vraagstuk/{issue.id}/voorstel/{proposal.id}', old_reply=old_reply.id,
+                         old_top=old_top.id, chain=chain, thread=issue.thread_id,
+                         plain=event('DLGPLAN2', False), voting=event('DLGVOTE2', True))
+    return Response(_j.dumps(_DIALOGUE), mimetype='application/json')
+
+
+class _Form(dict):
+    def getlist(self, key):
+        value = self.get(key)
+        return value if isinstance(value, list) else ([] if value is None else [value])
+
+
 app.run(port=port, use_reloader=False, threaded=True)

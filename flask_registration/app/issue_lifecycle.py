@@ -302,7 +302,8 @@ def migrate_summary_phase():
     now, moved = datetime.utcnow(), 0
     for issue in Issue.query.filter(Issue.phase == 'vervolg', Issue.is_closed.is_(False)).all():
         final = ip.final_proposal(issue) if issue.final_vote else None
-        if final is not None and now < ip.final_voting_end(final):
+        end = ip.final_voting_end(final) if final is not None else None
+        if final is not None and (end is None or now < end):
             issue.phase = 'samenvatten'
             issue.phase_deadline = ip.final_voting_end(final) if issue.kind == 'online' else None
             moved += 1
@@ -531,7 +532,7 @@ def changes(issue, since, now=None, lang=None):
         end = ip.final_voting_end(final)
         if final.created_at and since < final.created_at <= now:
             out.append({'type': 'ultiem_open', 'statement': statement(final), 'until': _iso(end)})
-        if since < end <= now:
+        if end is not None and since < end <= now:
             res = ip.result(final)
             out.append({'type': 'ultiem_uitslag', 'statement': statement(final), 'adopted': res['adopted'],
                         'pct': res['pct_for']})

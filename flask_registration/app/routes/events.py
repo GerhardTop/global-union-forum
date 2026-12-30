@@ -108,7 +108,7 @@ def _render(event, errors, data, back=None):
                            if event is not None else False, timezones=events.timezone_choices(),
                            default_timezone=events.DEFAULT_TIMEZONE,
                            can_delete=events.can_delete(event, current_user) if event is not None else False,
-                           cancel_url=back, **_inject_phase_labels())
+                           cancel_url=back, manual_close=events.manual_close(), **_inject_phase_labels())
 
 
 @events_bp.route('/events/nieuw', methods=['GET', 'POST'])
@@ -357,6 +357,8 @@ def share(code):
     action = request.form.get('action')
     if action == 'share' and not events.may_be_shared(event):
         abort(403)   # step 1r (K27): "Only for participants" was promised beforehand
+    if action == 'share' and events.manual_close() and event.closed_at is None:
+        abort(403)   # K28: public only once the event is closed
     if action == 'share' and event.shared_at is None:
         events.share(event, current_user)
     elif action == 'later':
@@ -401,6 +403,40 @@ def next_phase(code):
                            current=events.current_phase(event), to_voting=upcoming == 'stemmen')
 
 
+# ── K28 (EVENT_MANUAL_CLOSE): closing an event by hand, and opening it again ──
+
+@events_bp.route('/events/<code>/sluiten', methods=['GET', 'POST'])
+@login_required
+def close(code):
+    """GET the confirmation (its own page, as the next phase), POST closes.
+    Whoever manages the event, from the start of the first day; a 404
+    otherwise. A second click changes nothing and goes back to Manage."""
+    event = _managed_event(code)
+    if request.method == 'POST':
+        _require_csrf()
+        if events.close(event, current_user):
+            db.session.commit()
+        return redirect(_manage_or_page(event), code=303)
+    if not events.can_close(event, current_user):
+        abort(404)
+    content_i18n.preload([event], 'name')
+    from app import event_manage
+    return render_template('events/close.html', event=event, stops_vote=events.closing_stops_vote(event),
+                           manage_back=event_manage.can_open(event, current_user))
+
+
+@events_bp.route('/events/<code>/weer-openen', methods=['POST'])
+@login_required
+def reopen(code):
+    """Open the event again at once (no confirmation, no message), in the same
+    phase; not once it is public. A second click changes nothing."""
+    event = _managed_event(code)
+    _require_csrf()
+    if events.reopen(event, current_user):
+        db.session.commit()
+    return redirect(_manage_or_page(event), code=303)
+
+
 # ── Step 1q2: the manage page of an event (K26, docs/design/event-beheer.html) ──
 
 def _manage_event(code):
@@ -443,7 +479,9 @@ def manage(code):
     labels = _inject_phase_labels()
     archived = event.archived_at is not None
     share_card = events.share_card(event, current_user)
-    unfinished = [i for i in issue_list if not issues.is_finished(i)] if share_card else []
+    # K28: a public event stays closed, so no line that everyone can still take part.
+    unfinished = ([i for i in issue_list if not issues.is_finished(i)]
+                  if share_card and not events.manual_close() else [])
     phases = []
     for issue in unfinished:
         label = labels['phase_labels'].get(issue.phase, issue.phase)
@@ -469,6 +507,7 @@ def manage(code):
         event_phase=events.current_phase(event), event_phases=event.phases,
         next_phase=events.next_phase(event),
         can_step=events.can_step(event, current_user) and bool(issue_list) and not archived,
+        can_close=events.can_close(event, current_user), can_reopen=events.can_reopen(event, current_user),
         settings=events.can_manage(event, current_user) and not archived, **labels)
 
 

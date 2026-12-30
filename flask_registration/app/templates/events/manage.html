@@ -137,11 +137,12 @@
       <div class="gu-eventfase" role="group" aria-labelledby="eventPhaseTitle">
         <h2 id="eventPhaseTitle" class="gu-eventpage__h2">{{ _('Phase') }}</h2>
         {% include 'events/_phasebar.html' %}
-        {% if can_step %}
+        {% if can_reopen %}{# K28 (EVENT_MANUAL_CLOSE): closed, so only "Open again" (at once, no confirmation). #}<form method="POST" action="{{ url_for('events.reopen', code=event.code) }}" class="gu-eventfase__move">{% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}{# TRANSLATORS: button on the manage page of a closed event (EVENT_MANUAL_CLOSE): participants can take part again, in the same phase. #}<button type="submit" class="gu-btn gu-btn--ghost">{{ _('Open again') }}</button></form>{% elif can_step or can_close %}
         {% set next_label = phase_labels.get(next_phase, next_phase) %}
-        <div class="gu-eventfase__move">
+        <div class="gu-eventfase__move{% if can_close %} gu-eventfase__move--row{% endif %}">
           {# TRANSLATORS: button on the manage page of an event; %(phase)s is the name of the next phase, in quotes (T11): All issues to "Adjust the proposals". #}
-          <a href="{{ url_for('events.next_phase', code=event.code) }}" class="gu-btn gu-btn--primary">{{ _('All issues to %(phase)s', phase=quoted(next_label)) }} <span class="gu-arrow"></span></a>
+          {% if can_step %}<a href="{{ url_for('events.next_phase', code=event.code) }}" class="gu-btn gu-btn--primary">{{ _('All issues to %(phase)s', phase=quoted(next_label)) }} <span class="gu-arrow"></span></a>{% endif %}{% if can_close %}
+          {# TRANSLATORS: button on the manage page of an event (EVENT_MANUAL_CLOSE), and the title and button of its confirmation: participants can no longer take part. #}<a href="{{ url_for('events.close', code=event.code) }}" class="gu-btn gu-btn--ghost">{{ _('Close event') }}</a>{% endif %}
         </div>
         {% endif %}
       </div>

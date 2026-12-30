@@ -360,8 +360,41 @@ def _phase_index(issue, phase):
     return issue.phases.index(phase) if phase in issue.phases else 0
 
 
+def vote_stopped(issue):
+    """K28 (EVENT_MANUAL_CLOSE): closing the event stopped the vote of the
+    phase the issue is in now (vote_stopped_at in this phase). A next phase
+    with a new vote starts later, so the stop does not apply there."""
+    stop = issue.vote_stopped_at
+    return stop is not None and (issue.phase_started_at is None or stop >= issue.phase_started_at)
+
+
+def _manual_final(proposal):
+    """K28: the vote on a summary proposal of an event has no end date of its
+    own; it closes at the next phase or when the event closes. Not for one
+    made before the transition (it keeps its end date)."""
+    from app import events
+    issue = proposal.issue
+    return (issue.event_id is not None and events.manual_close()
+            and not events.before_transition(proposal.created_at))
+
+
 def final_voting_end(proposal):
-    return (proposal.created_at or datetime.utcnow()) + timedelta(days=proposal.issue.days_vote or 7)
+    """When the vote on the summary proposal ends. K28 at an event: the
+    moment it stopped (closing the event, or the next phase), or None while
+    it runs."""
+    issue = proposal.issue
+    stop = issue.vote_stopped_at
+    stopped = stop if stop is not None and proposal.created_at is not None and stop >= proposal.created_at else None
+    if not _manual_final(proposal):
+        planned = (proposal.created_at or datetime.utcnow()) + timedelta(days=issue.days_vote or 7)
+        return min(planned, stopped) if stopped is not None else planned
+    if stopped is not None:
+        return stopped
+    phases = issue.phases
+    if ('samenvatten' in phases and issue.phase in phases
+            and phases.index(issue.phase) > phases.index('samenvatten')):
+        return issue.phase_started_at
+    return None
 
 
 def voting_open(proposal, count=None, now=None):
@@ -371,11 +404,13 @@ def voting_open(proposal, count=None, now=None):
         return False
     if proposal.is_final:
         # Polijstronde P6: de stemming over het samenvattende voorstel hoort bij de fase samenvatten.
-        return issue.phase == 'samenvatten' and (now or datetime.utcnow()) < final_voting_end(proposal)
+        end = final_voting_end(proposal)
+        return issue.phase == 'samenvatten' and (end is None or (now or datetime.utcnow()) < end)
     if count is None:
         count = support_counts([proposal.id]).get(proposal.id, 0)
     from app import issues
-    return issue.phase == 'stemmen' and on_list(proposal, count) and issues.is_open_now(issue, now)
+    return (issue.phase == 'stemmen' and on_list(proposal, count) and not vote_stopped(issue)
+            and issues.is_open_now(issue, now))
 
 
 def voting_over(proposal, now=None):
@@ -384,11 +419,13 @@ def voting_over(proposal, now=None):
     if not issue.has_voting:
         return False   # step 3b (E)
     if proposal.is_final:
+        end = final_voting_end(proposal)
         return (issue.is_closed or issue.phase == 'vervolg'
-                or (now or datetime.utcnow()) >= final_voting_end(proposal))
+                or (end is not None and (now or datetime.utcnow()) >= end))
     stemmen = _phase_index(issue, 'stemmen')
     here = _phase_index(issue, issue.phase)
-    return here > stemmen or (issue.is_closed and here == stemmen)
+    # K28: closing the event during the vote fixes the result, also after opening it again.
+    return here > stemmen or (here == stemmen and (issue.is_closed or vote_stopped(issue)))
 
 
 def can_vote(proposal, user, count=None):
@@ -471,9 +508,10 @@ def final_proposal(issue, include_hidden=False):
 
 def can_make_final(issue, user):
     """The initiator; inside an event also its organiser and moderators (events step 1l)."""
-    from app import issue_lifecycle
+    from app import events, issue_lifecycle
     return (getattr(user, 'is_authenticated', False) and bool(issue.final_vote) and not issue.is_closed
             and issue.phase == 'samenvatten'
+            and not (issue.event_id is not None and events.is_closed(issue.event))   # K28
             and (issue.created_by_id == user.id or issue_lifecycle.is_event_host(issue, user))
             and final_proposal(issue, include_hidden=True) is None)
 

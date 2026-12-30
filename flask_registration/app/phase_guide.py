@@ -78,7 +78,9 @@ def _actions(issue, user, rights):
     signed_in = getattr(user, 'is_authenticated', False)
     out = []
     if not signed_in:
-        if key in ('feiten', 'bijstellen', 'stemmen', 'samenvatten') and not issue.is_closed:
+        from app import events
+        closed_event = issue.event_id is not None and events.is_closed(issue.event)   # K28: nothing to take part in
+        if key in ('feiten', 'bijstellen', 'stemmen', 'samenvatten') and not issue.is_closed and not closed_event:
             # TRANSLATORS: in the block "What can you do?" of an issue, for a visitor.
             out.append((_('Read the facts and the discussion'), None))
             # TRANSLATORS: in the block "What can you do?" of an issue, for a visitor: a link to signing up.

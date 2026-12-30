@@ -484,3 +484,7 @@ msgstr "The recommendation %(statement)s has been changed."
 
 msgid "A proposal has been changed"
 msgstr "A recommendation has been changed"
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "Summary recommendation %(statement)s: voting open"

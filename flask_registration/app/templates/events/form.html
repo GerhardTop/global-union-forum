@@ -95,11 +95,11 @@
         <div class="gu-forum__newfield gu-schedule">
           {{ event_days(fd, errs, event_days_max, timezones=timezones, tz_hint=not event) }}
         </div>
-        <label class="gu-join__check gu-eventform__between" id="evBetween">
+        {% if not manual_close %}<label class="gu-join__check gu-eventform__between" id="evBetween">
           <input type="checkbox" name="online_between" value="1"{% if fd.get('online_between') == '1' %} checked{% endif %}>
           {# TRANSLATORS: setting of an event with two or more days. #}
           <span>{{ _('The platform stays open between the first and the last day, so participants can continue online.') }}</span>
-        </label>
+        </label>{% endif %}
       </div>
 
       <div class="gu-newissue__section">
@@ -295,7 +295,7 @@
     // Step 1h: "open between the days" only with two or more days; without JavaScript always in view.
     var between = document.getElementById('evBetween');
     var days = window.guEventDays(syncBetween);
-    function syncBetween() { if (days) between.hidden = days.rows().length < 2; }
+    function syncBetween() { if ({% if manual_close %}days && between{% else %}days{% endif %}) between.hidden = days.rows().length < 2; }
     syncBetween();
     // Step 1h (K16): the form "New event" picks the time zone of the browser when it is in the list.
     var tz = document.getElementById('evTz');

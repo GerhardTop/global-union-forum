@@ -484,3 +484,7 @@ msgstr "De aanbeveling %(statement)s is aangepast."
 
 msgid "A proposal has been changed"
 msgstr "Een aanbeveling is aangepast"
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "Samenvattende aanbeveling %(statement)s: stemmen open"

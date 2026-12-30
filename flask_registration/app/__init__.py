@@ -212,6 +212,11 @@ def _migrate_columns():
     left = events.remove_staff_participations()
     if left:
         events.log.info('Participations of moderators and admins by opening removed: %d', left)
+    # K28 (EVENT_MANUAL_CLOSE): once per brand, with the switch on, every event
+    # whose last day is over is closed at the end of that day (remembered in app_settings).
+    closed = events.migrate_manual_close()
+    if closed is not None:
+        events.log.info('Closing by hand on; ended events closed: %d', closed)
     # Polijstronde P6: een lopende stemming over een samenvattend voorstel
     # uit de vervolgfase naar de eigen fase samenvatten (idempotent).
     from app import issue_lifecycle
@@ -382,7 +387,9 @@ _POLISH_COLUMNS = {
                # Step 1r (K27): the choice "After the event" (filled by _backfill_after_end).
                ('after_end', 'VARCHAR(10) NULL'),
                # Step 3b (E): the phases of its brand when it was made (app/phases.py); empty: all five.
-               ('phase_set', 'VARCHAR(60) NULL')),
+               ('phase_set', 'VARCHAR(60) NULL'),
+               # K28 (EVENT_MANUAL_CLOSE): when the organiser closed the event; empty: open.
+               ('closed_at', 'TIMESTAMP NULL')),
     # User moderation step 1: suspension end and the anonymising fields (the
     # tables user_warnings and user_suspensions come from db.create_all()).
     'users': (('suspended_until', 'TIMESTAMP NULL'), ('deleted_at', 'TIMESTAMP NULL'),
@@ -428,6 +435,8 @@ _POLISH_COLUMNS = {
                ('vote_starts_at', 'TIMESTAMP NULL'), ('vote_ends_at', 'TIMESTAMP NULL'),
                ('event_name', 'VARCHAR(200) NULL'), ('event_note', 'TEXT NULL'),
                ('event_online_between', 'BOOLEAN NULL'),
+               # K28 (EVENT_MANUAL_CLOSE): the vote of the current phase was stopped by closing the event.
+               ('vote_stopped_at', 'TIMESTAMP NULL'),
                # Archiving (delete flow step 1). Production already has it
                # (added by hand); this is a no-op there, but covers other DBs.
                ('archived_at', 'TIMESTAMP NULL'),

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 17:06+0100\n"
+"POT-Creation-Date: 2026-12-30 17:21+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -23,7 +23,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Melde dich an, um diese Seite zu sehen."
 
-#: app/__init__.py:1013
+#: app/__init__.py:1022
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Zu viele Versuche. Bitte versuche es in einer Minute noch einmal."
 
@@ -135,43 +135,43 @@ msgstr "Deine tägliche Zusammenfassung"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:616
+#: app/events.py:618
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "Diese Fragestellung gehört zu einer Veranstaltung. Öffne den Link der Veranstaltung, um mitzumachen."
 
 #. TRANSLATORS: small state on the event page after "Organiser: <name>": the
 #. issues become public after the event.
-#: app/events.py:776
+#: app/events.py:930
 msgid "Public after the event"
 msgstr "Nach dem Ende öffentlich"
 
 #. TRANSLATORS: small state on the event page, and a choice in the event form:
 #. the issues stay only for the participants.
-#: app/events.py:779 app/templates/events/form.html:194
+#: app/events.py:933 app/templates/events/form.html:194
 msgid "Only for participants"
 msgstr "Nur für Teilnehmende"
 
 #. TRANSLATORS: small state on the event page: the organiser decides after the
 #. event whether the issues become public.
-#: app/events.py:781
+#: app/events.py:935
 msgid "Possibly public after the event"
 msgstr "Nach dem Ende vielleicht öffentlich"
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:820
+#: app/events.py:974
 msgid "online"
 msgstr "online"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
 #. online", without a comma before "and" ("Forum, Groningen and online"; a
 #. comma inside the location stays).
-#: app/events.py:823
+#: app/events.py:977
 #, python-format
 msgid "%(place)s and online"
 msgstr "%(place)s und online"
 
-#: app/events.py:832 app/templates/events/form.html:74
+#: app/events.py:986 app/templates/events/form.html:74
 #: app/templates/issues/_kind.html:27 app/templates/issues/new.html:64
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/dashboard.html:462
@@ -179,14 +179,14 @@ msgid "Online"
 msgstr "Online"
 
 #. TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
-#: app/events.py:881
+#: app/events.py:1035
 #, python-format
 msgid "%(day)s, %(start)s to %(end)s"
 msgstr "%(day)s, %(start)s bis %(end)s"
 
 #. TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan
 #. 2027".
-#: app/events.py:890
+#: app/events.py:1044
 #, python-format
 msgid "%(first)s to %(last)s"
 msgstr "%(first)s bis %(last)s"
@@ -194,14 +194,14 @@ msgstr "%(first)s bis %(last)s"
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its
 #. own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
-#: app/events.py:1128 app/templates/events/page.html:38
+#: app/events.py:1282 app/templates/events/page.html:38
 #, python-format
 msgid "time in %(city)s"
 msgstr "Zeit in %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1181
+#: app/events.py:1335
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Einladung: %(name)s"
@@ -209,7 +209,7 @@ msgstr "Einladung: %(name)s"
 #. TRANSLATORS: line in the invitation text when the organiser chose "Make
 #. public" for after the event. %(short)s is the short name of the platform; it
 #. may be followed by "forum" or "Forum".
-#: app/events.py:1192
+#: app/events.py:1346
 #, python-format
 msgid "After the event the issues become public in the %(short)s forum."
 msgstr "Nach dem Ende werden die Fragestellungen im %(short)s Forum öffentlich."
@@ -217,32 +217,32 @@ msgstr "Nach dem Ende werden die Fragestellungen im %(short)s Forum öffentlich.
 #. TRANSLATORS: line in the invitation text when the organiser decides after
 #. the event. %(short)s is the short name of the platform; it may be followed
 #. by "forum" or "Forum".
-#: app/events.py:1195
+#: app/events.py:1349
 #, python-format
 msgid "After the event the organiser can make the issues public in the %(short)s forum."
 msgstr "Nach dem Ende können die Veranstaltenden die Fragestellungen im %(short)s Forum öffentlich machen."
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1198
+#: app/events.py:1352
 msgid "Join via this link:"
 msgstr "Mach mit über diesen Link:"
 
 #. TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3:
 #. no reference to a page).
-#: app/events.py:1200
+#: app/events.py:1354
 #, python-format
 msgid "Event code: %(code)s"
 msgstr "Veranstaltungscode: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1202
+#: app/events.py:1356
 msgid "No account yet? You create one via the link."
 msgstr "Noch kein Konto? Das erstellst du über den Link."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1205 app/templates/events/page.html:46
+#: app/events.py:1359 app/templates/events/page.html:46
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Veranstaltet von: %(name)s"
@@ -250,20 +250,27 @@ msgstr "Veranstaltet von: %(name)s"
 #. TRANSLATORS: small, after the maker under the title of an issue before it
 #. opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon
 #. follows it).
-#: app/events.py:1366
+#: app/events.py:1521
 #, python-format
 msgid "Open from %(day)s at %(time)s"
 msgstr "Offen ab %(day)s um %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. after its last day.
-#: app/events.py:1396
+#: app/events.py:1537 app/events.py:1553 app/events.py:1562
 msgid "The event has ended"
 msgstr "Die Veranstaltung ist vorbei"
 
+#. TRANSLATORS: small, after the maker under the title of an issue of an event
+#. that is open until its organiser closes it (EVENT_MANUAL_CLOSE).
+#: app/events.py:1557
+msgctxt "event state"
+msgid "Open"
+msgstr "Offen"
+
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open; %(time)s the time it closes (a globe icon follows it).
-#: app/events.py:1403
+#: app/events.py:1569
 #, python-format
 msgid "Open until %(time)s"
 msgstr "Offen bis %(time)s"
@@ -271,7 +278,7 @@ msgstr "Offen bis %(time)s"
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open until another day; %(day)s a weekday (or a date), %(time)s
 #. a time (a globe icon follows it).
-#: app/events.py:1405
+#: app/events.py:1571
 #, python-format
 msgid "Open until %(day)s at %(time)s"
 msgstr "Offen bis %(day)s um %(time)s"
@@ -280,21 +287,21 @@ msgstr "Offen bis %(day)s um %(time)s"
 #. between two days; %(day)s a weekday such as "Saturday" (or a date such as
 #. "12 December" when it is more than six days away), %(time)s a time (a globe
 #. icon follows it).
-#: app/events.py:1409
+#: app/events.py:1575
 #, python-format
 msgid "Open again on %(day)s at %(time)s"
 msgstr "Wieder offen am %(day)s um %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an archived issue or
 #. event.
-#: app/events.py:1422 app/templates/events/page.html:44
+#: app/events.py:1588 app/templates/events/page.html:44
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/events.html:33
 msgid "Archived"
 msgstr "Archiviert"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1425 app/templates/events/_issue_list.html:17
+#: app/events.py:1591 app/templates/events/_issue_list.html:17
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
@@ -305,33 +312,33 @@ msgstr "Archiviert"
 msgid "Closed"
 msgstr "Geschlossen"
 
-#. TRANSLATORS: on the event page before the first day; participants can only
-#. read until then.
-#: app/events.py:1448
-msgid "You can take part from the start of the event."
-msgstr "Mitmachen kannst du ab dem Beginn der Veranstaltung."
-
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1451
+#: app/events.py:1610 app/events.py:1625
 msgid "This event is over."
 msgstr "Diese Veranstaltung ist vorbei."
 
+#. TRANSLATORS: on the event page before the first day; participants can only
+#. read until then.
+#: app/events.py:1618 app/events.py:1622
+msgid "You can take part from the start of the event."
+msgstr "Mitmachen kannst du ab dem Beginn der Veranstaltung."
+
 #. TRANSLATORS: on the event page during a day of the event.
-#: app/events.py:1454
+#: app/events.py:1619 app/events.py:1628
 msgid "The event is running."
 msgstr "Die Veranstaltung läuft."
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time. A globe icon for the time
 #. zone and a full stop follow.
-#: app/events.py:1458
+#: app/events.py:1632
 #, python-format
 msgid "The event continues on %(day)s at %(time)s"
 msgstr "Weiter geht es am %(day)s um %(time)s"
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1461
+#: app/events.py:1635
 msgid "Until then you can continue online."
 msgstr "Bis dahin kannst du online weitermachen."
 
@@ -1421,104 +1428,104 @@ msgid "You follow what happens with the outcome."
 msgstr "Du verfolgst, was mit dem Ergebnis geschieht."
 
 #. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor.
-#: app/phase_guide.py:83
+#: app/phase_guide.py:85
 msgid "Read the facts and the discussion"
 msgstr "Lies die Fakten und die Diskussion"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor: a
 #. link to signing up.
-#: app/phase_guide.py:85
+#: app/phase_guide.py:87
 msgid "Sign up to take part"
 msgstr "Melde dich an, um mitzumachen"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
-#: app/phase_guide.py:87 app/phase_guide.py:132
+#: app/phase_guide.py:89 app/phase_guide.py:134
 msgid "Read the latest update"
 msgstr "Lies den neuesten Stand"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:92
+#: app/phase_guide.py:94
 msgid "Add a fact with a source"
 msgstr "Füge einen Fakt mit Quelle hinzu"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:95
+#: app/phase_guide.py:97
 msgid "Take part in the discussion"
 msgstr "Diskutiere mit"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:98
+#: app/phase_guide.py:100
 msgid "Make a proposal or support one"
 msgstr "Mach einen Vorschlag oder unterstütze einen"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue without voting.
-#: app/phase_guide.py:101
+#: app/phase_guide.py:103
 msgid "Make a proposal"
 msgstr "Mach einen Vorschlag"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:104
+#: app/phase_guide.py:106
 msgid "Read the new versions"
 msgstr "Lies die neuen Versionen"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:107
+#: app/phase_guide.py:109
 msgid "Respond to a proposal"
 msgstr "Reagiere auf einen Vorschlag"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:110
+#: app/phase_guide.py:112
 msgid "Adjust your own proposal"
 msgstr "Passe deinen eigenen Vorschlag an"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the voting
 #. phase.
-#: app/phase_guide.py:113
+#: app/phase_guide.py:115
 msgid "Read the proposals and the facts"
 msgstr "Lies die Vorschläge und die Fakten"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the voting
 #. phase.
-#: app/phase_guide.py:116
+#: app/phase_guide.py:118
 msgid "Vote for, against or abstain"
 msgstr "Stimme dafür, dagegen oder enthalte dich"
 
 #. TRANSLATORS: in the block "What can you do?" for the initiator, in the phase
 #. of the summary proposal.
-#: app/phase_guide.py:120 app/templates/issues/_ip_final.html:32
+#: app/phase_guide.py:122 app/templates/issues/_ip_final.html:32
 #: app/templates/issues/final_new.html:2 app/templates/issues/final_new.html:22
 msgid "Make the summary proposal"
 msgstr "Den zusammenfassenden Vorschlag machen"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:122
+#: app/phase_guide.py:124
 msgid "See the result per proposal"
 msgstr "Sieh dir das Ergebnis je Vorschlag an"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:125
+#: app/phase_guide.py:127
 msgid "Discuss what should go into it"
 msgstr "Diskutiere mit, was hinein soll"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:128
+#: app/phase_guide.py:130
 msgid "Vote on the summary proposal later"
 msgstr "Stimme später über den zusammenfassenden Vorschlag ab"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
-#: app/phase_guide.py:135
+#: app/phase_guide.py:137
 msgid "Follow the issue for news"
 msgstr "Folge der Fragestellung für Neuigkeiten"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase: a link
 #. to a new issue.
-#: app/phase_guide.py:138
+#: app/phase_guide.py:140
 msgid "Start a new issue yourself"
 msgstr "Starte selbst eine neue Fragestellung"
 
@@ -2048,7 +2055,7 @@ msgid "Share of contributions with a quality mark"
 msgstr "Anteil der Beiträge mit Gütesiegel"
 
 #. TRANSLATORS: figures page: reports by people in the month.
-#: app/routes/admin.py:870 app/templates/events/manage.html:155
+#: app/routes/admin.py:870 app/templates/events/manage.html:156
 #: app/templates/moderator/dashboard.html:58
 #: app/templates/moderator/dashboard.html:75
 msgid "Reports"
@@ -2104,7 +2111,7 @@ msgstr "Fixkosten gelöscht."
 
 #. heading of the list of issues on the event page (the number follows).
 #: app/routes/admin.py:1074 app/templates/events/form.html:106
-#: app/templates/events/manage.html:298 app/templates/events/page.html:94
+#: app/templates/events/manage.html:299 app/templates/events/page.html:94
 #: app/templates/issues/index.html:31 app/templates/issues/index.html:32
 #: app/templates/moderator/events.html:32
 #: app/templates/moderator/regios.html:25
@@ -2828,8 +2835,8 @@ msgstr "Passwort anzeigen"
 msgid "Hide password"
 msgstr "Passwort verbergen"
 
-#: app/templates/_rules_list.html:18 app/templates/events/manage.html:166
-#: app/templates/events/manage.html:215 app/templates/events/manage.html:235
+#: app/templates/_rules_list.html:18 app/templates/events/manage.html:167
+#: app/templates/events/manage.html:216 app/templates/events/manage.html:236
 #: app/templates/moderator/dashboard.html:282
 #: app/templates/moderator/dashboard.html:293
 #: app/templates/moderator/dashboard.html:327
@@ -3667,9 +3674,9 @@ msgid "Delete my account"
 msgstr "Mein Konto löschen"
 
 #: app/templates/admin/dashboard.html:175
-#: app/templates/admin/dashboard.html:184 app/templates/events/delete.html:80
-#: app/templates/events/form.html:254 app/templates/events/index.html:77
-#: app/templates/events/new_link.html:24
+#: app/templates/admin/dashboard.html:184 app/templates/events/close.html:34
+#: app/templates/events/delete.html:80 app/templates/events/form.html:254
+#: app/templates/events/index.html:77 app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:52 app/templates/events/stop.html:19
 #: app/templates/forum/_post.html:235 app/templates/forum/_post.html:268
 #: app/templates/forum/edit_thread.html:50
@@ -4284,7 +4291,7 @@ msgid "No fixed costs yet."
 msgstr "Noch keine Fixkosten."
 
 #: app/templates/admin/metrics.html:136 app/templates/events/delete.html:2
-#: app/templates/events/manage.html:192 app/templates/forum/_facts.html:68
+#: app/templates/events/manage.html:193 app/templates/forum/_facts.html:68
 #: app/templates/forum/_post.html:166 app/templates/issues/_fact_card.html:72
 #: app/templates/issues/_fact_card.html:126
 #: app/templates/issues/_lifecycle.html:63 app/templates/issues/chart.html:123
@@ -5765,12 +5772,12 @@ msgid "Go to the event"
 msgstr "Zur Veranstaltung"
 
 #: app/templates/events/_issue_list.html:22
-#: app/templates/events/manage.html:305 app/templates/issues/_byline.html:19
+#: app/templates/events/manage.html:306 app/templates/issues/_byline.html:19
 msgid "submitted by"
 msgstr "eingebracht von"
 
 #: app/templates/events/_issue_list.html:23
-#: app/templates/events/manage.html:305 app/templates/issues/index.html:162
+#: app/templates/events/manage.html:306 app/templates/issues/index.html:162
 #: app/templates/moderator/beheer.html:48
 #, python-format
 msgid "%(num)d proposal"
@@ -5786,7 +5793,7 @@ msgstr[0] "%(num)d teilnehmende Person"
 msgstr[1] "%(num)d Teilnehmende"
 
 #: app/templates/events/_issue_list.html:32
-#: app/templates/events/manage.html:315
+#: app/templates/events/manage.html:316
 msgid "No issues yet."
 msgstr "Noch keine Fragestellungen."
 
@@ -5819,6 +5826,42 @@ msgstr "Zeit in %(city)s"
 #, python-format
 msgid "Time zone: %(city)s"
 msgstr "Zeitzone: %(city)s"
+
+#. button on the manage page of an event (EVENT_MANUAL_CLOSE), and the title
+#. and button of its confirmation: participants can no longer take part.
+#: app/templates/events/close.html:2 app/templates/events/close.html:17
+#: app/templates/events/close.html:35 app/templates/events/manage.html:145
+msgid "Close event"
+msgstr "Veranstaltung schließen"
+
+#: app/templates/events/close.html:14 app/templates/events/form.html:29
+#: app/templates/events/index.html:64 app/templates/events/manage.html:2
+#: app/templates/events/manage.html:41 app/templates/events/manage.html:310
+#: app/templates/events/new_link.html:13
+#: app/templates/events/next_phase.html:20 app/templates/events/page.html:52
+#: app/templates/moderator/beheer.html:2 app/templates/moderator/beheer.html:26
+#: app/templates/moderator/dashboard.html:434
+msgid "Manage"
+msgstr "Verwalten"
+
+#. the warning before closing an event during a vote (EVENT_MANUAL_CLOSE);
+#. followed by "You cannot undo this."
+#: app/templates/events/close.html:26
+msgid "Voting closes and the result is fixed."
+msgstr "Die Abstimmung schließt und das Ergebnis steht fest."
+
+#. at the end of the confirmation of the next phase of an event; there is no
+#. step back.
+#: app/templates/events/close.html:26 app/templates/events/next_phase.html:32
+#: app/templates/events/next_phase.html:48
+msgid "You cannot undo this."
+msgstr "Das kannst du nicht rückgängig machen."
+
+#. the confirmation before closing an event without a running vote
+#. (EVENT_MANUAL_CLOSE).
+#: app/templates/events/close.html:30
+msgid "Participants can then no longer take part."
+msgstr "Teilnehmende können dann nicht mehr mitmachen."
 
 #. label on the confirmation to delete an event: who deletes it ("Organiser",
 #. "Administrator" or "Senior moderator").
@@ -5910,21 +5953,12 @@ msgstr "Endgültig löschen"
 msgid "New event"
 msgstr "Neue Veranstaltung"
 
-#: app/templates/events/form.html:29 app/templates/events/index.html:64
-#: app/templates/events/manage.html:2 app/templates/events/manage.html:41
-#: app/templates/events/manage.html:309 app/templates/events/new_link.html:13
-#: app/templates/events/next_phase.html:20 app/templates/events/page.html:52
-#: app/templates/moderator/beheer.html:2 app/templates/moderator/beheer.html:26
-#: app/templates/moderator/dashboard.html:434
-msgid "Manage"
-msgstr "Verwalten"
-
 #. error under the name in the form "New event".
 #: app/templates/events/form.html:59
 msgid "Give the event a name of at most 200 characters."
 msgstr "Gib der Veranstaltung einen Namen mit höchstens 200 Zeichen."
 
-#: app/templates/events/form.html:63 app/templates/events/manage.html:262
+#: app/templates/events/form.html:63 app/templates/events/manage.html:263
 #: app/templates/issues/_ip_fields.html:17 app/templates/issues/new.html:163
 #: app/templates/issues/proposal.html:277
 #: app/templates/moderator/dashboard.html:180
@@ -6309,6 +6343,12 @@ msgstr "QR-Code kopiert"
 msgid "Download QR code"
 msgstr "QR-Code herunterladen"
 
+#. button on the manage page of a closed event (EVENT_MANUAL_CLOSE):
+#. participants can take part again, in the same phase.
+#: app/templates/events/manage.html:140
+msgid "Open again"
+msgstr "Wieder öffnen"
+
 #. button on the manage page of an event; %(phase)s is the name of the next
 #. phase, in quotes (T11): All issues to "Adjust the proposals".
 #: app/templates/events/manage.html:144 app/templates/events/next_phase.html:2
@@ -6318,19 +6358,19 @@ msgid "All issues to %(phase)s"
 msgstr "Alle Fragestellungen zu %(phase)s"
 
 #. heading on the manage page of an event, with the number of open reports.
-#: app/templates/events/manage.html:155
+#: app/templates/events/manage.html:156
 #, python-format
 msgid "Reports (%(num)d)"
 msgstr "Meldungen (%(num)d)"
 
-#: app/templates/events/manage.html:164
+#: app/templates/events/manage.html:165
 #: app/templates/moderator/dashboard.html:32
 #: app/templates/moderator/dashboard.html:281
 #: app/templates/moderator/melding_beoordelen.html:88
 msgid "anonymous"
 msgstr "anonyme Person"
 
-#: app/templates/events/manage.html:166 app/templates/events/manage.html:215
+#: app/templates/events/manage.html:167 app/templates/events/manage.html:216
 #: app/templates/moderator/dashboard.html:282
 #: app/templates/moderator/dashboard.html:293
 #: app/templates/moderator/dashboard.html:327
@@ -6339,36 +6379,36 @@ msgstr "KI:"
 
 #. on the manage page of an event: who reported the item, followed by " · " and
 #. the reason.
-#: app/templates/events/manage.html:169
+#: app/templates/events/manage.html:170
 #, python-format
 msgid "Reported by %(name)s"
 msgstr "Gemeldet von %(name)s"
 
-#: app/templates/events/manage.html:177 app/templates/events/manage.html:183
+#: app/templates/events/manage.html:178 app/templates/events/manage.html:184
 msgid "Do nothing"
 msgstr "Nichts tun"
 
-#: app/templates/events/manage.html:188 app/templates/moderator/beheer.html:149
+#: app/templates/events/manage.html:189 app/templates/moderator/beheer.html:149
 #: app/templates/moderator/melding_beoordelen.html:145
 msgid "Hide"
 msgstr "Verbergen"
 
-#: app/templates/events/manage.html:197
+#: app/templates/events/manage.html:198
 #: app/templates/forum/_conduct_mod.html:31
 msgid "No violation"
 msgstr "Kein Verstoß"
 
 #. button on the manage page of an event: close the issue for new
 #. contributions.
-#: app/templates/events/manage.html:199
+#: app/templates/events/manage.html:200
 msgid "Close issue"
 msgstr "Fragestellung schließen"
 
-#: app/templates/events/manage.html:201 app/templates/moderator/beheer.html:68
+#: app/templates/events/manage.html:202 app/templates/moderator/beheer.html:68
 msgid "Delete issue"
 msgstr "Fragestellung löschen"
 
-#: app/templates/events/manage.html:235
+#: app/templates/events/manage.html:236
 #: app/templates/forum/_conduct_notice.html:31
 #: app/templates/forum/achtergrond.html:40
 #: app/templates/moderator/dashboard.html:231
@@ -6376,54 +6416,54 @@ msgstr "Fragestellung löschen"
 msgid "Automatically by the AI"
 msgstr "Automatisch durch die KI"
 
-#: app/templates/events/manage.html:235
+#: app/templates/events/manage.html:236
 #: app/templates/forum/_conduct_notice.html:31
 #: app/templates/forum/achtergrond.html:40
 #: app/templates/moderator/dashboard.html:231
 msgid "By a moderator"
 msgstr "Durch einen Moderator"
 
-#: app/templates/events/manage.html:235
+#: app/templates/events/manage.html:236
 #: app/templates/moderator/dashboard.html:232
 msgid "Objection:"
 msgstr "Einspruch:"
 
-#: app/templates/events/manage.html:245
+#: app/templates/events/manage.html:246
 #: app/templates/forum/_conduct_mod.html:22
 #: app/templates/moderator/dashboard.html:255
 msgid "Restore to the conversation"
 msgstr "Wieder ins Gespräch stellen"
 
-#: app/templates/events/manage.html:246
+#: app/templates/events/manage.html:247
 #: app/templates/moderator/dashboard.html:254
 msgid "Keep the decision"
 msgstr "Entscheidung beibehalten"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "No source"
 msgstr "Keine Quelle"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "Not correct"
 msgstr "Stimmt nicht"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "Not relevant"
 msgstr "Nicht relevant"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "Misleading"
 msgstr "Irreführend"
 
-#: app/templates/events/manage.html:262 app/templates/issues/proposal.html:198
+#: app/templates/events/manage.html:263 app/templates/issues/proposal.html:198
 #: app/templates/moderator/dashboard.html:180
 #: app/templates/moderator/gebruiker.html:93
 msgid "by"
@@ -6431,7 +6471,7 @@ msgstr "von"
 
 #. moderator, a chart that this many different participants disputed as not
 #. relevant (step 1t).
-#: app/templates/events/manage.html:268
+#: app/templates/events/manage.html:269
 #: app/templates/moderator/dashboard.html:190
 #, python-format
 msgid "%(num)d participant: not relevant"
@@ -6441,7 +6481,7 @@ msgstr[1] "%(num)d Teilnehmende: nicht relevant"
 
 #. %(code)s is the code of a Eurostat table (such as tps00203), %(date)s the
 #. date of its last update.
-#: app/templates/events/manage.html:272
+#: app/templates/events/manage.html:273
 #: app/templates/forum/_fact_fields.html:48 app/templates/forum/_facts.html:42
 #: app/templates/issues/_chart_block.html:56
 #: app/templates/issues/_fact_card.html:58
@@ -6451,18 +6491,18 @@ msgstr[1] "%(num)d Teilnehmende: nicht relevant"
 msgid "Source"
 msgstr "Quelle"
 
-#: app/templates/events/manage.html:280
+#: app/templates/events/manage.html:281
 #: app/templates/moderator/dashboard.html:203
 msgid "Mark as handled"
 msgstr "Als erledigt markieren"
 
 #. on the manage page of an event when nothing is open.
-#: app/templates/events/manage.html:291
+#: app/templates/events/manage.html:292
 msgid "No reports yet."
 msgstr "Noch keine Meldungen."
 
 #. heading on the manage page of an event, with the number of its issues.
-#: app/templates/events/manage.html:298
+#: app/templates/events/manage.html:299
 #, python-format
 msgid "Issues (%(num)d)"
 msgstr "Fragestellungen (%(num)d)"
@@ -6480,13 +6520,6 @@ msgstr "Die Vorschläge gehen in die Abstimmung. Die Abstimmungsregeln stehen fe
 #: app/templates/events/next_phase.html:32
 msgid "Everyone may vote."
 msgstr "Alle dürfen abstimmen."
-
-#. at the end of the confirmation of the next phase of an event; there is no
-#. step back.
-#: app/templates/events/next_phase.html:32
-#: app/templates/events/next_phase.html:48
-msgid "You cannot undo this."
-msgstr "Das kannst du nicht rückgängig machen."
 
 #. the confirmation before all issues of an event go to the phase "Adjust the
 #. proposals".
@@ -6725,46 +6758,54 @@ msgstr "abgelehnt mit %(pct)s%% dafür"
 msgid "no proposals were on the voting list."
 msgstr "es standen keine Vorschläge auf der Abstimmungsliste."
 
+#. in the summary of notifications: the vote on the summary proposal of an
+#. event issue is open until the phase ends or the event closes
+#. (EVENT_MANUAL_CLOSE).
 #: app/templates/forum/_digest_items.html:49
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "Zusammenfassender Vorschlag %(statement)s: Abstimmung offen"
+
+#: app/templates/forum/_digest_items.html:50
 #, python-format
 msgid "Summary proposal %(statement)s: voting open until %(date)s"
 msgstr "Zusammenfassender Vorschlag %(statement)s: Abstimmung offen bis %(date)s"
 
-#: app/templates/forum/_digest_items.html:51
+#: app/templates/forum/_digest_items.html:52
 #, python-format
 msgid "Summary proposal %(statement)s: rejected, no valid votes"
 msgstr "Zusammenfassender Vorschlag %(statement)s: abgelehnt, keine gültigen Stimmen"
 
-#: app/templates/forum/_digest_items.html:52
+#: app/templates/forum/_digest_items.html:53
 #, python-format
 msgid "Summary proposal %(statement)s: adopted with %(pct)s%% in favour"
 msgstr "Zusammenfassender Vorschlag %(statement)s: angenommen mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:53
+#: app/templates/forum/_digest_items.html:54
 #, python-format
 msgid "Summary proposal %(statement)s: rejected with %(pct)s%% in favour"
 msgstr "Zusammenfassender Vorschlag %(statement)s: abgelehnt mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:55
+#: app/templates/forum/_digest_items.html:56
 msgid "Result: rejected, no valid votes"
 msgstr "Ergebnis: abgelehnt, keine gültigen Stimmen"
 
-#: app/templates/forum/_digest_items.html:56
+#: app/templates/forum/_digest_items.html:57
 #, python-format
 msgid "Result: adopted with %(pct)s%% in favour"
 msgstr "Ergebnis: angenommen mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:57
+#: app/templates/forum/_digest_items.html:58
 #, python-format
 msgid "Result: rejected with %(pct)s%% in favour"
 msgstr "Ergebnis: abgelehnt mit %(pct)s%% dafür"
 
-#: app/templates/forum/_digest_items.html:61
+#: app/templates/forum/_digest_items.html:62
 #, python-format
 msgid "New replies: %(n)s"
 msgstr "Neue Antworten: %(n)s"
 
-#: app/templates/forum/_digest_items.html:62
+#: app/templates/forum/_digest_items.html:63
 #, python-format
 msgid "New facts: %(n)s"
 msgstr "Neue Fakten: %(n)s"
@@ -7047,7 +7088,8 @@ msgid "Voting open until %(date)s"
 msgstr "Abstimmung offen bis %(date)s"
 
 #: app/templates/forum/_proposal_status.html:12
-#: app/templates/issues/index.html:135
+#: app/templates/issues/_ip_status.html:19
+#: app/templates/issues/_ip_vote.html:57 app/templates/issues/index.html:135
 msgid "Voting open"
 msgstr "Abstimmung offen"
 
@@ -9300,7 +9342,7 @@ msgid "Visible"
 msgstr "Sichtbar"
 
 #: app/templates/moderator/beheer.html:131
-#: app/templates/moderator/beheer.html:215
+#: app/templates/moderator/beheer.html:216
 #: app/templates/moderator/events.html:67
 #: app/templates/moderator/regios.html:95
 msgid "deleted account"
@@ -9386,97 +9428,111 @@ msgstr "Ein Senior-Moderator darf alle Vorschläge löschen. Ein Admin darf alle
 msgid "Log"
 msgstr "Protokoll"
 
-#: app/templates/moderator/beheer.html:215
+#: app/templates/moderator/beheer.html:216
 #: app/templates/moderator/events.html:67
 #: app/templates/moderator/regios.html:95
 msgid "You"
 msgstr "Du"
 
-#: app/templates/moderator/beheer.html:220
+#: app/templates/moderator/beheer.html:221
 #, python-format
 msgid "hid %(snap)s"
 msgstr "· %(snap)s verborgen"
 
-#: app/templates/moderator/beheer.html:221
+#: app/templates/moderator/beheer.html:222
 #, python-format
 msgid "made %(snap)s visible again"
 msgstr "· %(snap)s wieder sichtbar gemacht"
 
-#: app/templates/moderator/beheer.html:222
+#: app/templates/moderator/beheer.html:223
 #, python-format
 msgid "deleted %(snap)s"
 msgstr "· %(snap)s gelöscht"
 
 #. log of the issue management: the organiser chose "Make public" for the event
 #. "snap".
-#: app/templates/moderator/beheer.html:224
+#: app/templates/moderator/beheer.html:225
 #, python-format
 msgid "made the issues of the event %(snap)s publicly accessible"
 msgstr "hat die Fragestellungen der Veranstaltung %(snap)s öffentlich zugänglich gemacht"
 
 #. log of the issue management: the organiser chose "No longer public" for the
 #. event "snap".
-#: app/templates/moderator/beheer.html:226
+#: app/templates/moderator/beheer.html:227
 #, python-format
 msgid "made the event %(snap)s visible only to its participants again"
 msgstr "hat die Veranstaltung %(snap)s wieder nur für ihre Teilnehmenden sichtbar gemacht"
 
 #. log of the issue management: a new link (code) was made for the event
 #. "snap".
-#: app/templates/moderator/beheer.html:228
+#: app/templates/moderator/beheer.html:229
 #, python-format
 msgid "made a new link for the event %(snap)s"
 msgstr "hat einen neuen Link für die Veranstaltung %(snap)s erstellt"
 
 #. log of the issue management (events step 1j): all issues of the event "snap"
 #. went to the next phase.
-#: app/templates/moderator/beheer.html:230
+#: app/templates/moderator/beheer.html:231
 #, python-format
 msgid "moved all issues of the event %(snap)s to the next phase"
 msgstr "hat alle Fragestellungen der Veranstaltung %(snap)s in die nächste Phase gebracht"
 
+#. log of the issue management (EVENT_MANUAL_CLOSE): the event "snap" was
+#. closed by hand.
+#: app/templates/moderator/beheer.html:234
+#, python-format
+msgid "closed the event %(snap)s"
+msgstr "hat die Veranstaltung %(snap)s geschlossen"
+
+#. log of the issue management (EVENT_MANUAL_CLOSE): the event "snap" was
+#. opened again.
+#: app/templates/moderator/beheer.html:236
+#, python-format
+msgid "opened the event %(snap)s again"
+msgstr "hat die Veranstaltung %(snap)s wieder geöffnet"
+
 #. log of the issue management: someone archived the issue "snap".
-#: app/templates/moderator/beheer.html:233
+#: app/templates/moderator/beheer.html:238
 #, python-format
 msgid "archived the issue %(snap)s"
 msgstr "· Fragestellung %(snap)s archiviert"
 
 #. log of the issue management: someone took the issue "snap" out of the
 #. archive.
-#: app/templates/moderator/beheer.html:235
+#: app/templates/moderator/beheer.html:240
 #, python-format
 msgid "took the issue %(snap)s out of the archive"
 msgstr "· Fragestellung %(snap)s aus dem Archiv geholt"
 
 #. log of the issue management: someone closed the issue "snap" for new
 #. contributions.
-#: app/templates/moderator/beheer.html:237
+#: app/templates/moderator/beheer.html:242
 #, python-format
 msgid "closed the issue %(snap)s"
 msgstr "· Fragestellung %(snap)s geschlossen"
 
 #. log of the issue management: someone reopened the issue "snap".
-#: app/templates/moderator/beheer.html:239
+#: app/templates/moderator/beheer.html:244
 #, python-format
 msgid "reopened the issue %(snap)s"
 msgstr "· Fragestellung %(snap)s wieder geöffnet"
 
 #. log of the issue management: someone moved the contribution "snap" to the
 #. public background page.
-#: app/templates/moderator/beheer.html:241
+#: app/templates/moderator/beheer.html:246
 #, python-format
 msgid "moved %(snap)s to the background"
 msgstr "· %(snap)s in den Hintergrund verschoben"
 
 #. log of the issue management: someone hid the contribution "snap" completely.
-#: app/templates/moderator/beheer.html:243
+#: app/templates/moderator/beheer.html:248
 #, python-format
 msgid "hid the contribution %(snap)s"
 msgstr "· Beitrag %(snap)s verborgen"
 
 #. log of the issue management: someone put the contribution "snap" back in the
 #. conversation.
-#: app/templates/moderator/beheer.html:245
+#: app/templates/moderator/beheer.html:250
 #, python-format
 msgid "put %(snap)s back"
 msgstr "· %(snap)s zurückgestellt"
@@ -9484,17 +9540,17 @@ msgstr "· %(snap)s zurückgestellt"
 #. log of the issue management: someone handled the dispute about the fact
 #. "snap". fr: %(snap)s brings its own "de" or "d'" (fr_of), so leave "de" out
 #. before it.
-#: app/templates/moderator/beheer.html:247
+#: app/templates/moderator/beheer.html:252
 #, python-format
 msgid "handled the dispute about %(snap)s"
 msgstr "· Einwand zu %(snap)s bearbeitet"
 
-#: app/templates/moderator/beheer.html:248
+#: app/templates/moderator/beheer.html:253
 #, python-format
 msgid "deleted the issue %(snap)s"
 msgstr "· Fragestellung %(snap)s gelöscht"
 
-#: app/templates/moderator/beheer.html:252
+#: app/templates/moderator/beheer.html:257
 msgid "Nothing hidden or deleted yet."
 msgstr "Noch nichts verborgen oder gelöscht."
 

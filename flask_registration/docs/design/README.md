@@ -35,6 +35,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Eén fase voor het hele event, en een gepland event (events, stap 1j) | /<code> | docs/design/event-fase.html |
 | Nieuw vraagstuk binnen een event (events, stap 1j) | /gesprekken/nieuw?event=<code> | docs/design/event-vraagstuk.html |
 | Bevestiging bij een volgende fase van een event (events, stap 1k) | /events/<code>/volgende-fase | docs/design/event-fase-bevestig.html |
+| Een event met de hand sluiten en weer openen (K28, EVENT_MANUAL_CLOSE, 30 december 2026): Beheer open en gesloten, de twee bevestigingen, de dagen in de instellingen, drie toestanden bij een vraagstuk | /events/<code>/beheer, /events/<code>/sluiten | docs/design/event-sluiten.html |
 | Een event verwijderen (events, stap 1m) | /events/<code>/verwijderen | docs/design/event-verwijderen.html |
 | Vervallen sinds stap 1o3 (K22): Denk mee voor een deelnemer van een niet publiek event (events, stap 1n) | /gesprekken | docs/design/denkmee-deelnemer.html |
 | Events: eventcode, jouw events met tijdzone-icoon, potlood en prullenbakje, niet meer meedoen (events, stap 1g, 1o3) | /events | docs/design/event-events.html |

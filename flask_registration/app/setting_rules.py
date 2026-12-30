@@ -76,6 +76,7 @@ RULES = (
     Rule('PARTICIPANT_PROFILE', 'bool', CONFIG, kind='privacy', privacy_text=True),
     Rule('NEW_MARKERS', 'bool', CONFIG),
     Rule('PROPOSAL_DIALOGUE', 'bool', CONFIG),
+    Rule('EVENT_MANUAL_CLOSE', 'bool', CONFIG),
     Rule('AI_MONTHLY_TOKEN_LIMIT', 'int_or_none', CONFIG),
     Rule('ENABLED_LANGUAGES', 'codes', CONFIG, allowed=_languages),
     Rule('DEMO_CONTENT', 'bool', False),

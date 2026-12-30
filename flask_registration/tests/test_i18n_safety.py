@@ -283,6 +283,7 @@ SAME_IN_DUTCH = {
     '%(place)s, %(country)s': 'plaats en land met een komma, in elke taal gelijk (step 1t)',
     'Hosting': 'leenwoord (vaste kosten op /admin/cijfers)', 'Database': 'leenwoord (vaste kosten op /admin/cijfers)',
     '%(month)s: %(value)s': 'maand en cijfer met een dubbele punt, in het Nederlands gelijk (/admin/cijfers)',
+    'Open': 'in het Nederlands gelijk (de toestand van een event, K28)',
 }
 
 
