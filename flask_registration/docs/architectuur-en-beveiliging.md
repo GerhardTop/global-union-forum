@@ -34,6 +34,7 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 - **Uitrollen.** Render zet een nieuwe versie van main pas live als de checks op GitHub voor die versie groen zijn. Vóór het live zetten werkt een apart commando de databases bij (tabellen en kolommen, per merk, veilig als het twee keer tegelijk draait); lukt dat niet, dan gaat de nieuwe versie niet live. Render controleert bij elke uitrol of de nieuwe versie antwoordt voordat hij live gaat.
 - **Vaste versies.** Elk Python-pakket, ook de pakketten die andere pakketten nodig hebben, ligt vast met versie en hash (gemaakt met pip-tools). Een pakket dat niet precies overeenkomt, wordt niet geïnstalleerd. De Python-versie ligt vast in het bestand `.python-version`; de Mac van de ontwikkelaar, GitHub en Render gebruiken dezelfde versie. Ook de browser-testtool Playwright ligt vast.
 - **Instellingen van Render.** De service op Render is met de hand ingesteld. Het bestand `render.yaml` in de repository leest Render niet; het staat er alleen als naslag voor de build- en startopdracht.
+- **Checks van Cloudflare Pages.** Bij een commit die de site van DemocracyXL raakt, zet Cloudflare Pages ook een check op die commit (zie hoofdstuk 10).
 
 ## 4. In de gaten houden
 
@@ -107,6 +108,18 @@ De antwoorden op de vrijwillige vragen over representativiteit (geboortejaar, ge
 
 De code is openbaar, zodat iedereen kan zien hoe het platform werkt. Alle rechten zijn voorbehouden: gebruiken, kopiëren, aanpassen of verspreiden mag alleen met schriftelijke toestemming vooraf (zie het bestand LICENSE).
 
-## 10. Bijhouden
+## 10. De site van DemocracyXL
 
-Dit document wordt bijgewerkt in dezelfde stap als een wijziging in de hosting, het uitrollen, het in de gaten houden, de tests, de beveiliging, de sessies, de privacy of de licentie.
+Sinds 29 december 2026 staat de site van DemocracyXL (democracyxl.org) live. Ze staat los van de Flask-app.
+
+- **Bron.** De map `democracyxl-site/` in deze repository. De site is statisch: geen database, geen cookies, geen formulieren en geen scripts van buiten.
+- **Hosting.** Cloudflare Pages, project `democracyxl`, vanaf de hoofdlijn (main). Er is geen buildcommando; Cloudflare zet de map `democracyxl-site` zoals hij is online. Alleen een wijziging in `democracyxl-site/` start een nieuwe uitrol (een build watch path); andere commits laten de site met rust.
+- **Domeinen.** democracyxl.org en www.democracyxl.org wijzen met een CNAME naar `democracyxl.pages.dev`, via Cloudflare (proxied). De DNS van democracyxl.org staat bij Cloudflare.
+- **Mail.** Mail van democracyxl.org loopt via Resend (regio Ierland).
+- **Koppeling met GitHub.** De GitHub-app "Cloudflare Workers and Pages" heeft alleen toegang tot deze repository, met lees- en schrijfrechten voor code, checks, deployments en pull requests; die zijn nodig voor de koppeling. Bij een commit in `democracyxl-site/` zet Cloudflare een status op die commit.
+- **Beveiligingskoppen.** Het bestand `democracyxl-site/_headers` geeft elke pagina koppen mee: een Content Security Policy die alleen eigen bestanden toestaat, nosniff, een Referrer-Policy, een Permissions-Policy en X-Frame-Options DENY (de site mag niet in een frame op een andere site).
+- **Gevolg voor het uitrollen van de Flask-app.** Render rolt een commit pas uit als alle checks van die commit groen zijn. Door het build watch path draait Cloudflare Pages niet bij commits buiten `democracyxl-site/`, dus daar speelt het niet. Mislukt de build van Pages bij een commit in `democracyxl-site/`, dan houdt dat ook de uitrol van de Flask-app tegen; die rol je dan in Render met de hand uit.
+
+## 11. Bijhouden
+
+Dit document wordt bijgewerkt in dezelfde stap als een wijziging in de hosting, het uitrollen, het in de gaten houden, de tests, de beveiliging, de sessies, de privacy of de licentie, ook van de site van DemocracyXL.
