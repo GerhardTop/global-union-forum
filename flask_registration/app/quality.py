@@ -449,13 +449,18 @@ def judge_post(post_id):
         verdict = verdict if verdict in ('none', 'violation', 'doubt', 'spam') else 'none'
         conduct_rule = data.get('conduct_rule') if data.get('conduct_rule') in ('respect', 'on_topic') else None
         conduct_text = (data.get('conduct_explanation') or '')[:1000] or None
-        award.conduct_verdict, award.conduct_rule, award.conduct_explanation = verdict, conduct_rule, conduct_text
+        # The opening post of an issue gets no conduct verdict of the AI here: the AI never removes an
+        # issue, and judge_item checks it and reports a doubt (decision Gerhard, 30 December 2026).
+        from app import conduct, event_manage
+        opens_issue = post.is_op and event_manage.issue_of_post(post) is not None
+        if not opens_issue:
+            award.conduct_verdict, award.conduct_rule, award.conduct_explanation = verdict, conduct_rule, conduct_text
         if post.is_fact:
             _apply_fact_mark(award, post, data)
         db.session.add(award)
         # Fase D: het handhavingsoordeel meteen uitvoeren (in dezelfde commit).
-        from app import conduct
-        conduct.apply_ai_verdict(post, verdict, conduct_rule, conduct_text, lang)
+        if not opens_issue:
+            conduct.apply_ai_verdict(post, verdict, conduct_rule, conduct_text, lang)
         db.session.commit()
         _recalc_author(post)  # fase C2: verdiende status van de auteur
         return award
@@ -616,7 +621,8 @@ def judge_item(kind, item_id, client=None):
             current_app.logger.warning('Conduct check refused for %s %s', kind, item_id)
             return None
         data = json.loads(response_text(response))
-        verdict = 'doubt' if data.get('conduct_verdict') == 'doubt' else 'none'
+        # Anything but none is a doubt: an issue or proposal is never removed, a moderator looks at it.
+        verdict = 'none' if data.get('conduct_verdict', 'none') == 'none' else 'doubt'
         if verdict == 'doubt':
             from app import conduct
             rule = conduct.AI_RULES.get(data.get('conduct_rule'))

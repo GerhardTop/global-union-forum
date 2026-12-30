@@ -12,6 +12,9 @@ bevat de handelingen van moderators:
 - spam of grof misbruik: volledig verborgen, niet op de achtergrondpagina.
 - twijfel: niets verbergen, alleen gemarkeerd voor een moderator.
 
+The opening post of an issue gets no verdict of the AI here: the AI never
+removes an issue; quality.judge_item checks it and reports a doubt.
+
 De auteur en moderators blijven een verplaatste of verborgen bijdrage zien,
 gemarkeerd met de reden. De auteur kan binnen zeven dagen één keer bezwaar
 maken; een senior moderator (of admin) beslist, niet degene die het besluit
