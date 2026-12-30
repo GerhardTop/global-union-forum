@@ -79,15 +79,36 @@ def ratelimit_storage_uri(db_uri: str) -> str:
 # its own language, its English name (for AI prompts), its writing direction
 # and whether a native speaker reviewed the translation (reviewed False: a
 # machine translation, the footer says so). app/i18n.py reads it; nothing
-# else keeps its own list of languages.
+# else keeps its own list of languages. "world": the words for "the world" in the
+# language, that make the region of a background figure the world
+# (background_figures.region_for).
 LANGUAGES = [
-    {"code": "nl", "name": "Nederlands", "english": "Dutch", "dir": "ltr", "reviewed": True},
+    {"code": "nl", "name": "Nederlands", "english": "Dutch", "dir": "ltr", "reviewed": True,
+     "world": ("wereld", "wereldwijd", "mondiaal")},
     # Step 1o8 (B): English dates, times and numbers in the British form ("Friday 15 January"):
     # "format" is the locale Babel formats with; the language of the site stays "en".
-    {"code": "en", "name": "English", "english": "English", "dir": "ltr", "reviewed": True, "format": "en_GB"},
-    {"code": "de", "name": "Deutsch", "english": "German", "dir": "ltr", "reviewed": False},
-    {"code": "es", "name": "Español", "english": "Spanish", "dir": "ltr", "reviewed": False},
-    {"code": "fr", "name": "Français", "english": "French", "dir": "ltr", "reviewed": False},
+    {"code": "en", "name": "English", "english": "English", "dir": "ltr", "reviewed": True, "format": "en_GB",
+     "world": ("world", "global", "globally")},
+    {"code": "de", "name": "Deutsch", "english": "German", "dir": "ltr", "reviewed": False,
+     "world": ("welt", "weltweit", "global")},
+    {"code": "es", "name": "Español", "english": "Spanish", "dir": "ltr", "reviewed": False,
+     "world": ("mundo", "mundial", "global")},
+    {"code": "fr", "name": "Français", "english": "French", "dir": "ltr", "reviewed": False,
+     "world": ("monde", "mondial", "mondiale")},
+    {"code": "ja", "name": "日本語", "english": "Japanese", "dir": "ltr", "reviewed": False,
+     "world": ("世界", "グローバル")},
+    # Portuguese of Portugal (tu): Babel's "pt" is Brazilian, so pt_PT formats dates and numbers.
+    {"code": "pt", "name": "Português", "english": "Portuguese", "dir": "ltr", "reviewed": False, "format": "pt_PT",
+     "world": ("mundo", "mundial", "global")},
+    {"code": "it", "name": "Italiano", "english": "Italian", "dir": "ltr", "reviewed": False,
+     "world": ("mondo", "mondiale", "globale")},
+    # "collation": the order of the letters where it differs from the plain alphabet with the
+    # accents left out (Polish: ą after a, ł after l), for sorting names (countries.sort_key).
+    {"code": "pl", "name": "Polski", "english": "Polish", "dir": "ltr", "reviewed": False,
+     "collation": "aąbcćdeęfghijklłmnńoópqrsśtuvwxyzźż",
+     "world": ("świat", "świata", "światowy", "światowa", "globalny", "globalna")},
+    {"code": "ko", "name": "한국어", "english": "Korean", "dir": "ltr", "reviewed": False,
+     "world": ("세계", "글로벌")},
 ]
 
 # The languages that are switched on. Switching a language on is adding its

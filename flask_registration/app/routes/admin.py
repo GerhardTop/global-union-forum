@@ -780,7 +780,7 @@ def language_monitor():
     if period not in status.PERIODS:
         period = '30'
     sample_lang = request.args.get('taal')
-    if sample_lang not in ('nl', 'en'):
+    if not i18n.is_enabled(sample_lang):
         sample_lang = None
     return render_template('admin/language_monitor.html', period=period,
                            stats=status.language_monitor(period),

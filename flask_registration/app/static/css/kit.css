@@ -16,6 +16,11 @@ html, body { margin: 0; padding: 0; }
 :where(a[href]) { color: var(--gu-link); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :where(a[href]):hover { color: var(--gu-link-hover); text-decoration-thickness: 2px; }
 
+/* Japanese and Korean (colors_and_type.css sets their fonts): no letter-spacing
+   and no capitals on any element (eyebrows, section heads, labels, pills); the
+   scripts have neither, and spacing them out makes them harder to read. */
+:lang(ja), :lang(ko) { letter-spacing: normal !important; text-transform: none !important; }
+
 body {
   font-family: var(--gu-font-sans);
   color: var(--gu-fg-1);
@@ -398,8 +403,9 @@ select[size="0"]:not([multiple]) {
 /* Footer language switch */
 .gu-footer__lang {
   display: flex;
+  flex-wrap: wrap;  /* more languages: the codes continue on the next line on narrow screens */
   justify-content: center;
-  gap: 12px;
+  gap: 4px 12px;
   padding: 8px 0 0;
   font-size: 13px;
 }

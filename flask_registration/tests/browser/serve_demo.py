@@ -21,6 +21,13 @@ for key, value in (('SECRET_KEY', 'test-only'), ('RESEND_API_KEY', 'fake'),
 # (a slow answer kept the browser checks from reaching "networkidle").
 os.environ['ANTHROPIC_API_KEY'] = ''
 
+# GUF_ALL_LANGUAGES=1: every language of the register switched on, also those
+# without a catalog yet (their texts in English), for the language choice with
+# ten languages (tests/test_mobile_overflow.py).
+if os.environ.get('GUF_ALL_LANGUAGES') == '1':
+    import config  # noqa: E402
+    config.ENABLED_LANGUAGES = [language['code'] for language in config.LANGUAGES]
+
 import app.quality as quality  # noqa: E402
 quality.schedule_judgement = lambda *a, **k: None   # no AI calls
 

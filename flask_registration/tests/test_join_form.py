@@ -14,6 +14,8 @@ import subprocess
 import uuid
 
 import pytest
+
+import config
 from babel.messages.pofile import read_po
 
 from app import bcrypt, db
@@ -248,7 +250,7 @@ def test_the_privacy_statement(app):
     assert 'die privé blijven tenzij' not in html
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_no_exclamation_marks_in_the_new_texts(lang):
     path = os.path.join(HERE, '..', 'app', 'translations', lang, 'LC_MESSAGES', 'messages.po')
     catalog = read_po(open(path, 'rb'))

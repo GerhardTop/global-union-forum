@@ -35,7 +35,7 @@
             </tr>
           </thead>
           <tbody>
-            {% for code in ['nl', 'en'] %}
+            {% for code in languages | map(attribute='code') %}
             {% set row = stats[code] %}
             <tr>
               <td>{{ code | upper }}</td>
@@ -57,9 +57,11 @@
     <section class="gu-admin__section">
       <p class="gu-eyebrow gu-eyebrow--section">{{ _('Sample: most recent judgements') }}</p>
       <nav class="gu-monitor__periods">
-        {% for code, label in [(None, _('all languages')), ('nl', 'NL'), ('en', 'EN')] %}
-        <a href="{{ url_for('admin.language_monitor', periode=period, taal=code) }}"
-           class="gu-lang-switch__btn{% if sample_lang == code %} is-active{% endif %}">{{ label }}</a>
+        <a href="{{ url_for('admin.language_monitor', periode=period) }}"
+           class="gu-lang-switch__btn{% if sample_lang is none %} is-active{% endif %}">{{ _('all languages') }}</a>
+        {% for language in languages %}
+        <a href="{{ url_for('admin.language_monitor', periode=period, taal=language.code) }}"
+           class="gu-lang-switch__btn{% if sample_lang == language.code %} is-active{% endif %}">{{ language.code | upper }}</a>
         {% endfor %}
       </nav>
       {% if sample %}

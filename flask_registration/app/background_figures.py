@@ -92,9 +92,24 @@ EUROPEAN = frozenset((
     'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU',
     'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'CH', 'GB', 'AL', 'BA', 'ME', 'MK',
     'RS', 'XK', 'MD', 'UA', 'BY', 'AD', 'MC', 'SM', 'VA', 'TR', 'GE', 'AM', 'AZ', 'RU'))
-# Words for "the world" in the five languages: they make the region the world.
-_WORLD_WORDS = re.compile(r'(?<!\w)(?:world|global|globally|wereld|wereldwijd|mondiaal|welt|weltweit|global|'
-                          r'mundo|mundial|monde|mondial|mondiale)(?!\w)', flags=re.I)
+# Kana, kanji and hangul: Japanese and Korean write no spaces, so their words match anywhere.
+_SPACELESS = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]')
+
+
+def _word_pattern(word):
+    """A word to find in a text: whole words, or anywhere for a word in a script without spaces."""
+    if _SPACELESS.search(word):
+        return re.escape(word)
+    return rf'(?<!\w){re.escape(word)}(?!\w)'
+
+
+def _world_words():
+    """The words for "the world" of every language of the register (config.LANGUAGES, "world")."""
+    import config
+    return re.compile('|'.join(_word_pattern(w) for lang in config.LANGUAGES for w in lang.get('world', ())),
+                      flags=re.I)
+
+
 # Names of entities that can serve as an average or total, as OWID writes
 # them (the source supplies them; we never compute one).
 _AVERAGE_NAMES = ('World', 'European Union (27)', 'Europe', 'Africa', 'Asia', 'North America',
@@ -415,13 +430,16 @@ def owid_name(iso2):
 
 
 def _country_names():
-    """{iso2: set of names} for our country list: nl and en from our list,
-    de, es and fr from Babel, and the name OWID uses. Country names only:
-    adjectives ("Duitse", "Polish") are not reliable enough to match."""
+    """{iso2: set of names} for our country list: our own names (nl and en, and
+    where the list has one in another language), Babel's names in every
+    enabled language (with the format locale of the register), and the name OWID
+    uses. Country names only: adjectives ("Duitse", "Polish") are not reliable
+    enough to match."""
     from babel import Locale
+    from app import i18n
     from app.sources import countries
     rows = countries._our_rows()
-    babel = {lang: Locale.parse(lang).territories for lang in ('de', 'es', 'fr')}
+    babel = {lang: Locale.parse(i18n.format_locale(lang)).territories for lang in i18n.enabled_codes()}
     out = {}
     for iso2, names in rows.items():
         found = {n for n in names.values() if n}
@@ -434,11 +452,11 @@ def _country_names():
 
 def named_countries(texts):
     """ISO2 codes of the countries of our list named in the texts: whole
-    words, any case, in nl, en, de, es or fr."""
+    words (anywhere in Japanese and Korean), any case, in any enabled language."""
     blob = ' '.join(t for t in texts if t)
     out = []
     for iso2, names in _country_names().items():
-        if any(re.search(rf'(?<!\w){re.escape(name)}(?!\w)', blob, flags=re.I) for name in names):
+        if any(re.search(_word_pattern(name), blob, flags=re.I) for name in names):
             out.append(iso2)
     return sorted(out)
 
@@ -447,7 +465,7 @@ def region_for(texts, named):
     """'World' when the texts name a country outside Europe or the world
     itself ("wereld", "world", "global" ...); else 'Europe'."""
     blob = ' '.join(t for t in texts if t)
-    if any(code not in EUROPEAN for code in named) or _WORLD_WORDS.search(blob):
+    if any(code not in EUROPEAN for code in named) or _world_words().search(blob):
         return 'World'
     return 'Europe'
 

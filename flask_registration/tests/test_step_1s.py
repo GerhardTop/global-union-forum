@@ -12,13 +12,15 @@ import os
 import re
 
 import pytest
+
+import config
 from babel.messages.pofile import read_po
 
 from tests.test_delete_issue import _clean_session  # noqa: F401  (autouse fixture)
 from tests.test_issue_polish import _client, _req, make_user  # noqa: F401  (fixture)
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'app')
-LANGS = ('nl', 'en', 'de', 'es', 'fr')
+LANGS = config.ENABLED_LANGUAGES
 VARIANTS = ['globe', 'europe', 'asia', 'americas', 'econ', 'africa', 'oceania', 'deep']
 
 

@@ -1,6 +1,6 @@
 // node fonts.js BASE_URL : Inter loads from the site itself (static/fonts),
 // as JSON: the font faces the page uses, the font files it fetched, any
-// request to Google Fonts, and whether text with accents (de, es, fr) is set
+// request to Google Fonts, and whether text with accents (de, es, fr, pl) is set
 // in Inter and not in a system font.
 const { launch } = require('./launch');
 const [base] = process.argv.slice(2);
@@ -16,7 +16,7 @@ const [base] = process.argv.slice(2);
     await page.goto(`${base}/`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     out[lang] = await page.evaluate(async () => {
-      const sample = 'Éléphant à Zürich, ¿Señor? ŒŸ ő ł';
+      const sample = 'Éléphant à Zürich, ¿Señor? ŒŸ ő ą ć ę ł ń ó ś ź ż Ą Ć Ę Ł Ń Ó Ś Ź Ż';
       // Loads the faces for these letters (both files); empty when none is Inter.
       const used = await document.fonts.load('400 16px Inter', sample);
       const faces = Array.from(document.fonts).filter(f => f.family.replace(/['"]/g, '') === 'Inter');

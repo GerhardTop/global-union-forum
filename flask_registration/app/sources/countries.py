@@ -71,6 +71,42 @@ def in_phrase(iso2, lang):
     return (_in_phrases().get(iso2) or {}).get(lang)
 
 
+@lru_cache(maxsize=1)
+def _sort_readings():
+    """{iso2: {lang: reading}}: how a name sorts where its letters do not say it (Japanese
+    names in kanji, 日本 as にほん). Translation data per language, like the names."""
+    with open(os.path.join(_DATA, 'landenlijst_data.json'), encoding='utf-8') as f:
+        return {row['iso']: dict(row['sort']) for row in json.load(f) if row.get('sort')}
+
+
+_KATAKANA = range(0x30A1, 0x30F7)   # ァ to ヶ: the same kana as hiragana, 0x60 higher
+_LONG_VOWEL = '\u30fc'               # ー: no letter of its own in the order
+
+
+def sort_key(text, lang, iso2=None):
+    """The key that sorts names (of countries, of cities) in the order of `lang`:
+    the case and the accents left out (é as e), except where the language has an
+    order of its own letters (register, "collation": Polish ą after a, ł after l,
+    never at the end); katakana as hiragana with the voicing marks left out (the
+    order of the kana); and the reading of our list for a name in kanji."""
+    import unicodedata
+    from app import i18n
+    text = (_sort_readings().get(iso2) or {}).get(lang) or text or ''
+    order = i18n.collation(lang)
+    out = []
+    for char in text.casefold():
+        if char in order:
+            out.append(chr(0x100 + order.index(char)))
+            continue
+        for part in unicodedata.normalize('NFKD', char):
+            if unicodedata.combining(part) or part == _LONG_VOWEL:
+                continue
+            if ord(part) in _KATAKANA:
+                part = chr(ord(part) - 0x60)
+            out.append(chr(0x100 + order.index(part)) if part in order else part)
+    return ''.join(out)
+
+
 def display_name(iso2, lang):
     """The name of one of our countries in `lang`: our own list first (every
     country in nl and en, the sensitive areas in every enabled language),

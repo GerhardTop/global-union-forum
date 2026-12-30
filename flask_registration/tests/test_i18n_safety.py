@@ -47,8 +47,7 @@ PATTERN = re.compile(
 # path -> (count, reason). Lower the count as branches are converted.
 EXCEPTIONS = {
     'app/content_migration.py': (1, 'data: de datamigratie van fase 0 stap 6 leest de oude kolommen per taal (nl, en)'),
-    'app/routes/admin.py': (1, 'data: de taalmonitor filtert op taal (source_lang)'),
-    'app/status.py': (4, 'data: de taalmonitor telt per taal (source_lang)'),
+    'app/status.py': (2, 'data: de taalmonitor telt per taal (source_lang)'),
 }
 
 

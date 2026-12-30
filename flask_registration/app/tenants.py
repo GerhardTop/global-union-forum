@@ -632,8 +632,8 @@ def _wp_settings():
         'SITE_NAME': 'Wikipolitics',
         'SITE_SHORT_NAME': 'Wikipolitics',
         'STATUS': STATUS_PREPARATION,
-        # The five languages of config.py (ENABLED_LANGUAGES not set), as gu; its own words are in
-        # app/brands/wp/translations/ in each of them (27 December 2026).
+        # The enabled languages of config.py (ENABLED_LANGUAGES not set), as gu; its own words are in
+        # app/brands/wp/translations/ in each of them (27 December 2026, 30 December 2026).
         'EVENTS': True,
         # Step 4: no explainer video yet (docs/uitlegvideo.md: a brand without its files has none).
         'EXPLAINER_VIDEO': False,

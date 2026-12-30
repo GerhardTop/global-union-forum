@@ -1086,20 +1086,17 @@ def timezone_city(name, lang):
 
 @lru_cache(maxsize=16)
 def _choices(lang):
-    import unicodedata
     from babel.core import get_global
     from app.sources import countries
     territories = get_global('zone_territories')
-
-    def key(text):
-        return unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().casefold()
     out = []
     for name in _zone_names():
         city = timezone_city(name, lang)
         iso2 = territories.get(name)
         country = countries.display_name(iso2, lang) if iso2 and len(iso2) == 2 else None
         label = f'{country} ({city})' if country else city
-        out.append((key(country or city), key(city), name, label))
+        out.append((countries.sort_key(country or city, lang, iso2 if country else None),
+                    countries.sort_key(city, lang), name, label))
     out.sort()
     return tuple((name, label) for _k1, _k2, name, label in out)
 

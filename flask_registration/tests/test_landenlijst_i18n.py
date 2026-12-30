@@ -64,10 +64,12 @@ def test_the_sensitive_territories_keep_their_names():
     by_iso = {r['iso']: r for r in rows}
     # The current names stay.
     assert {iso: by_iso[iso]['names'] for iso in SENSITIVE} == {
-        'PS': {'en': 'Palestine', 'nl': 'Palestina', 'de': 'Palästina', 'es': 'Palestina', 'fr': 'Palestine'},
-        'HK': {'en': 'Hong Kong', 'nl': 'Hongkong', 'de': 'Hongkong', 'es': 'Hong Kong', 'fr': 'Hong Kong'},
-        'TW': {'en': 'Taiwan', 'nl': 'Taiwan', 'de': 'Taiwan', 'es': 'Taiwán', 'fr': 'Taïwan'},
-        'XK': {'en': 'Kosovo', 'nl': 'Kosovo', 'de': 'Kosovo', 'es': 'Kosovo', 'fr': 'Kosovo'}}
+        'PS': {'en': 'Palestine', 'nl': 'Palestina', 'de': 'Palästina', 'es': 'Palestina', 'fr': 'Palestine',
+               'ja': 'パレスチナ'},
+        'HK': {'en': 'Hong Kong', 'nl': 'Hongkong', 'de': 'Hongkong', 'es': 'Hong Kong', 'fr': 'Hong Kong',
+               'ja': '香港'},
+        'TW': {'en': 'Taiwan', 'nl': 'Taiwan', 'de': 'Taiwan', 'es': 'Taiwán', 'fr': 'Taïwan', 'ja': '台湾'},
+        'XK': {'en': 'Kosovo', 'nl': 'Kosovo', 'de': 'Kosovo', 'es': 'Kosovo', 'fr': 'Kosovo', 'ja': 'コソボ'}}
 
 
 def test_every_country_has_an_own_name_in_dutch_and_english():

@@ -13,6 +13,8 @@ import re
 
 import pytest
 
+import config
+
 from app import status
 from tests.test_delete_issue import _clean_session, _cleanup  # noqa: F401  (autouse fixture)
 from tests.test_issue_polish import _client, _req, make_user  # noqa: F401  (fixture)
@@ -96,7 +98,7 @@ def test_voting_right_answer_uses_the_thresholds(app, monkeypatch):
 PSEUDONYM = re.compile(r'pseudon|seud[oó]nim', re.I)
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_no_pseudonym_in_the_interface(app, db, world, lang):
     admin, pages = world
     content = _content(db)
@@ -112,7 +114,7 @@ def test_no_pseudonym_in_the_interface(app, db, world, lang):
     assert found == {}, found
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_no_pseudonym_in_the_catalog(lang):
     from babel.messages.pofile import read_po
     import os

@@ -181,6 +181,28 @@
   --gu-dur-slow:    420ms;
 }
 
+/* Japanese and Korean (the lang attribute on html, base.html): Inter for the Latin
+   letters and digits, then the system fonts of each script; no web font. Lines
+   break by the rules of the language (ja: strict, by phrase where the browser
+   knows auto-phrase; ko: between words, never inside one), and the browser
+   never fakes a bold or an italic the font does not have. The tracking tokens
+   are normal: Japanese and Korean are not spaced out (kit.css also lifts
+   letter-spacing and capitals on every element). */
+:root:lang(ja) {
+  --gu-font-sans: 'Inter', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', YuGothic, Meiryo, 'Noto Sans JP', sans-serif;
+}
+:root:lang(ko) {
+  --gu-font-sans: 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+}
+:root:lang(ja), :root:lang(ko) {
+  --gu-track-payoff: normal;
+  --gu-track-tight: normal;
+  --gu-track-eyebrow: normal;
+}
+:lang(ja) { line-break: strict; word-break: auto-phrase; }
+:lang(ko) { word-break: keep-all; }
+:lang(ja), :lang(ko) { font-synthesis: none; }
+
 /* ============================================================
    SEMANTIC ELEMENT STYLES
    These apply when you opt into them via a wrapping `.gu` class

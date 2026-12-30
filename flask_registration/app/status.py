@@ -24,7 +24,7 @@ from sqlalchemy import func, or_
 
 from flask_babel import lazy_gettext
 
-from app import db
+from app import db, i18n
 from app.models import (STATUS_LADDER, AppSetting, Post, QualityAward, QualityPromotion,
                         User, status_rank)
 
@@ -161,7 +161,7 @@ PERIODS = {'7': 7, '30': 30, 'alles': None}
 
 
 def language_monitor(period='30'):
-    """Per taal (source_lang van de bijdrage): hoeveel bijdragen de AI
+    """Per ingeschakelde taal (source_lang van de bijdrage): hoeveel bijdragen de AI
     beoordeelde, hoeveel hij toekende (zijn eigen oordeel, ai_criterion, los
     van latere aanpassingen door moderators) en het percentage. Plus het
     verschil nl min en in procentpunten (None als een van beide geen data heeft)."""
@@ -174,7 +174,7 @@ def language_monitor(period='30'):
         q = q.filter(QualityAward.created_at >= datetime.utcnow() - timedelta(days=days))
     rows = {lang: (int(n), int(awarded or 0)) for lang, n, awarded in q.group_by(Post.source_lang).all()}
     result = {}
-    for lang in ('nl', 'en'):
+    for lang in i18n.enabled_codes():
         judged, awarded = rows.get(lang, (0, 0))
         result[lang] = {'judged': judged, 'awarded': awarded,
                         'pct': round(100.0 * awarded / judged, 1) if judged else None}
@@ -187,6 +187,6 @@ def monitor_sample(lang=None, limit=50):
     """De recentste AI-oordelen (voor handmatige controle), filterbaar op taal."""
     q = (QualityAward.query.join(Post, QualityAward.post_id == Post.id)
          .filter(QualityAward.source == 'ai', _not_a_fact()))
-    if lang in ('nl', 'en'):
+    if lang and i18n.is_enabled(lang):
         q = q.filter(Post.source_lang == lang)
     return q.order_by(QualityAward.created_at.desc(), QualityAward.id.desc()).limit(limit).all()

@@ -15,6 +15,8 @@ from types import SimpleNamespace
 
 import pytest
 
+import config
+
 from app import db as _db, events, facts, i18n, issue_lifecycle as lifecycle, issue_proposals as ip
 from app.models import EventDay, Post, PostLike, User
 from tests.test_delete_issue import _clean_session  # noqa: F401  (autouse fixture)
@@ -203,7 +205,7 @@ def test_the_next_phase_button_uses_the_quotes(app, make_user, on):
 def test_no_double_quotes_around_names_in_the_catalogs():
     from babel.messages.pofile import read_po
     keys = 'phase|statement|what|snap|name|section|label|title'
-    for lang in ('nl', 'en', 'de', 'es', 'fr'):
+    for lang in config.ENABLED_LANGUAGES:
         with open(f'app/translations/{lang}/LC_MESSAGES/messages.po', 'rb') as f:
             catalog = read_po(f)
         for m in catalog:

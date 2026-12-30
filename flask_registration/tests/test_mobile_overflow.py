@@ -1,6 +1,6 @@
 """No horizontal overflow at 320px on the nine pages of the step 7 set (home,
 forum, a conversation, an issue with its cockpit, a proposal, profile,
-moderator overview, manifest, country list) and the chart page of a background figure, in nl, en, de, es and fr (long German compounds, longer Spanish and French phrases).
+moderator overview, manifest, country list) and the chart page of a background figure, in every enabled language (long German compounds, longer Spanish and French phrases). And the language choice with every language of the register switched on, at 320 and 1280 pixels.
 
 A real browser lays the pages out: Playwright for Node, against the app on
 its own SQLite database with the demo content (tests/browser/). The check:
@@ -24,6 +24,8 @@ import time
 import urllib.request
 
 import pytest
+
+import config
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
@@ -101,7 +103,7 @@ def start_demo_server(tmp_path_factory, extra_env=None):
         proc.wait(timeout=10)
 
 
-@pytest.mark.parametrize('lang', ['nl', 'en', 'de', 'es', 'fr'])
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
 def test_no_horizontal_overflow_at_320px(demo_server, lang):
     base, node_path = demo_server
     run = subprocess.run(['node', os.path.join(HERE, 'browser', 'overflow.js'), base, lang, *PAGES],
@@ -111,3 +113,26 @@ def test_no_horizontal_overflow_at_320px(demo_server, lang):
     assert {path: r['status'] for path, r in result.items()} == {path: 200 for path in PAGES}
     too_wide = {path: r for path, r in result.items() if r['html'] > 320 or r['body'] > 320}
     assert too_wide == {}
+
+
+# ── The language choice with every language of the register (step T0) ────
+
+@pytest.fixture(scope='module')
+def all_languages_server(tmp_path_factory):
+    yield from start_demo_server(tmp_path_factory, {'GUF_ALL_LANGUAGES': '1'})
+
+
+def test_the_language_choice_with_every_language_fits(all_languages_server):
+    """With the ten languages of the register switched on: header (the dropdown at 1280,
+    the menu at 320), footer and profile list them all, and none sticks out."""
+    import config
+    base, node_path = all_languages_server
+    run = subprocess.run(['node', os.path.join(HERE, 'browser', 'lang_switch.js'), base],
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
+    assert run.returncode == 0, run.stderr
+    result = json.loads(run.stdout)
+    count = len(config.LANGUAGES)
+    for width, row in result.items():
+        assert row['html'] <= int(width) and row['profileHtml'] <= int(width), (width, row)
+        assert (row['menuItems'], row['footerItems'], row['profileItems']) == (count, count, count), (width, row)
+        assert (row['menuOutside'], row['footerOutside'], row['profileOutside']) == (0, 0, 0), (width, row)

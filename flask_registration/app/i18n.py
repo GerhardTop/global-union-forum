@@ -101,6 +101,13 @@ def text_direction(code):
     return entry["dir"] if entry else "ltr"
 
 
+def collation(code):
+    """The order of the letters of a language where it differs from the plain alphabet
+    with the accents left out ("collation" in the register, Polish); '' for the others."""
+    entry = _register().get(code)
+    return (entry or {}).get('collation', '')
+
+
 def normalize(code):
     """An enabled language code: the given one, or else the default language.
     A format locale such as en_GB (format_locale) gives its language, en."""

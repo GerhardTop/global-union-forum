@@ -135,13 +135,9 @@ def education_label(code):
 
 
 def country_choices(lang):
-    """[(iso2, name)] of our country list, sorted by the name in `lang`."""
-    import unicodedata
-
-    def key(item):
-        plain = unicodedata.normalize('NFKD', item[1])
-        return ''.join(c for c in plain if not unicodedata.combining(c)).casefold()
-    return sorted(((code, countries.display_name(code, lang)) for code in countries.all_codes()), key=key)
+    """[(iso2, name)] of our country list, sorted by the name in `lang` (countries.sort_key)."""
+    return sorted(((code, countries.display_name(code, lang)) for code in countries.all_codes()),
+                  key=lambda item: countries.sort_key(item[1], lang, item[0]))
 
 
 def form_context(user, lang, today=None):
