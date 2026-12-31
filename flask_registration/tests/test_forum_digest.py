@@ -91,7 +91,7 @@ class TestEndpoint:
         assert set(data) == {'moved', 'issues_moved', 'digests', 'translations', 'translations_failed',
                              'charts', 'charts_failed', 'eurostat_catalog', 'ai_usage_removed', 'monthly_metrics', 'ai',
                              'judgements', 'judgements_failed', 'judgements_given_up', 'judgements_waiting',
-                             'spam_copies_removed', 'old_deleted_texts'} and data['moved'] >= 1
+                             'spam_copies_removed'} and data['moved'] >= 1
         assert Proposal.query.filter_by(thread_id=t.id).one().phase == 'bijstellen'
         again = _tick(app, f'Bearer {SECRET}').get_json()   # idempotent
         assert again['moved'] == 0

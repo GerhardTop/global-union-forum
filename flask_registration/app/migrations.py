@@ -116,8 +116,6 @@ def migrate_current():
         brand_demo.add_languages()
         from app import judge_queue   # what the AI missed on 31 December 2026, once
         judge_queue.queue_outage_once()
-        from app import old_deleted_texts   # once; to be removed after it has run on every brand
-        old_deleted_texts.run_once()
 
 
 def schema_problems():

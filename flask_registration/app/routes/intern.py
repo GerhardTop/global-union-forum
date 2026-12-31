@@ -176,6 +176,4 @@ def _tick():
     except Exception:   # never the tick itself
         current_app.logger.warning('AI usage: purge failed', exc_info=True)
         result['ai_usage_removed'] = 0
-    from app import old_deleted_texts   # the numbers of the one run; goes with that module
-    result['old_deleted_texts'] = old_deleted_texts.counts()
     return _no_store(jsonify(result), 200 if ai_works else 503)

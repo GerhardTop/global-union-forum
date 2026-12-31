@@ -576,13 +576,12 @@ def _forget_in_log(post_ids):
         {ModerationAction.snapshot: None}, synchronize_session=False)
 
 
-def forget_text(post, others=True):
+def forget_text(post):
     """The author deleted this contribution, but its row stays (there may be
     replies): its text goes everywhere else too. The judgement stays without
     the prompt, the explanations and the notes, because those can quote the
     text; the same for the conduct decision. An objection nobody decided on is
-    about nothing any more and goes. Does not commit. others=False: the prompts
-    of other contributions stay as they are (app/old_deleted_texts.py)."""
+    about nothing any more and goes. Does not commit."""
     from app import content_i18n
     content_i18n.invalidate(post)
     award = QualityAward.query.filter_by(post_id=post.id).first()
@@ -599,8 +598,7 @@ def forget_text(post, others=True):
                 db.session.delete(objection)
             else:
                 objection.text, objection.decision_note = '', None
-    if others:
-        _forget_in_prompts([post.thread_id])
+    _forget_in_prompts([post.thread_id])
     _forget_in_log([post.id])
 
 
