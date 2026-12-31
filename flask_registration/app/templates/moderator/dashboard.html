@@ -4,7 +4,7 @@
 {% block title %}{{ _('Moderator') }} · {{ site_short }}{% endblock %}
 
 {# Fase 2c: compacte rijen (mrow); step 1q2: the macros are shared with the manage page of an event. #}
-{% from 'moderator/_rows.html' import ctx_pill, post_ctx, age_pill, excerpt, review_summary with context %}
+{% from 'moderator/_rows.html' import ctx_pill, post_ctx, age_pill, excerpt, full_text, review_summary with context %}
 
 {% macro show_all_link(key) -%}
 {%- if not show_all and section_total[key] > 10 -%}
@@ -320,8 +320,22 @@
             {% if ai_removed %}
             <div class="gu-mod-rows">
               {% for case in ai_removed %}
-              {% set post = case.post %}
+              {% if case.__tablename__ == 'spam_copies' %}
+              {# The author deleted it; the copy stays 90 days (app/conduct.py). Nothing left to restore. #}
               <div class="gu-mrow">
+                <div class="gu-mrow__body">
+                  <div class="gu-mrow__line"><strong>{{ user_link(case.user_id, case.author.public_name) if case.author else deleted_label() }}</strong> <span class="gu-mrow__dot">·</span> {{ ctx_pill(copy_issues[case.id]) }} <span class="gu-mrow__title">[{{ _('Message deleted') }}]</span></div>
+                  <p class="gu-mrow__reason">{{ _('Conduct rules') }}{% if case.explanation %} · {{ _('AI:') }} {{ case.explanation }}{% endif %}</p>
+                </div>
+                <div class="gu-mrow__side">{{ age_pill(case.created_at) }}</div>
+                <details class="gu-mrow__more">
+                  {{ review_summary() }}
+                  <div class="gu-mrow__panel">{{ full_text(case.title, case.body, case.source, case.source_lang) }}</div>
+                </details>
+              </div>
+              {% else %}
+              {% set post = case.post %}
+              <div class="gu-mrow" id="hidden-{{ post.id }}">
                 <div class="gu-mrow__body">
                   <div class="gu-mrow__line"><strong>{{ user_link(post.user_id, post.public_author_name()) }}</strong> <span class="gu-mrow__dot">·</span> {{ post_ctx(post) }} {{ excerpt(post.shown_body, (url_for('forum.achtergrond') ~ '#zaak-' ~ case.id) if case.on_background else None) }}</div>
                   <p class="gu-mrow__reason">{{ conduct_rule_label(case.rule) if case.rule else _('Conduct rules') }}{% if case.explanation %} · {{ _('AI:') }} {{ case.explanation }}{% endif %}</p>
@@ -334,6 +348,7 @@
                 <details class="gu-mrow__more">
                   {{ review_summary() }}
                   <div class="gu-mrow__panel">
+                    {{ full_text(post.fact_title if post.is_fact else None, post.body, post.fact_source if post.is_fact else None, post.source_lang) }}
                     {% with conduct_next=url_for('admin.moderator_dashboard') ~ '#ai-verwijderd' %}
                     {% include 'forum/_conduct_mod.html' %}
                     {% endwith %}
@@ -341,6 +356,7 @@
                 </details>
                 {% endif %}
               </div>
+              {% endif %}
               {% endfor %}
             </div>
             {{ show_all_link('ai-verwijderd') }}

@@ -133,7 +133,7 @@ def moderator_dashboard():
                     .order_by(QualityReport.created_at).all())
     # Fase 2c: een verplaatste of verborgen bijdrage hoort hier niet (geen
     # publieke context meer, de link liep dood); die staat bij de gedragsregels.
-    from app.models import ConductCase, ConductObjection
+    from app.models import ConductCase, ConductObjection, SpamCopy
     removed = (db.session.query(ConductCase.id)
                .filter(ConductCase.post_id == Post.id,
                        ConductCase.action.in_(('verplaatst', 'verborgen')))
@@ -154,6 +154,9 @@ def moderator_dashboard():
                   .filter(ConductCase.acted_by_id.is_(None),
                           ConductCase.action.in_(('verplaatst', 'verborgen')), live)
                   .order_by(ConductCase.created_at).all())
+    # The copies of hidden spam whose author deleted it (31 December 2026), not your own.
+    from app import conduct
+    ai_removed += [c for c in conduct.copies_of_deleted() if c.user_id != current_user.id]
     open_conduct_objections = (ConductObjection.query.filter(ConductObjection.decision.is_(None))
                                .order_by(ConductObjection.created_at).all())
     # Herontwerp stap 3: betwiste feiten (het feit blijft staan tot een moderator oordeelt).
@@ -206,7 +209,8 @@ def moderator_dashboard():
     from app import content_i18n
     bin_posts = ([m.item for m in meldingen if m.kind == 'post'] + [r.award.post for r in open_reports]
                  + [fd[0].fact for fd in fact_disputes] + [o.case.post for o in open_conduct_objections]
-                 + [c.post for c in doubt_cases + ai_removed] + list(unjudged_posts))
+                 + [c.post for c in doubt_cases + ai_removed if not isinstance(c, SpamCopy)]
+                 + list(unjudged_posts))
     loose_threads = {p.thread for p in bin_posts
                      if p is not None and p.thread is not None and _post_issue(p) is None}
     content_i18n.preload(list(loose_threads), *Thread.TITLE_FIELDS)
@@ -215,6 +219,9 @@ def moderator_dashboard():
         issue_of = issue_of or (lambda item: _post_issue(post_of(item)))
         return _arrange(items, lambda item: _context_title(issue_of(item), post_of(item)), at_of,
                         count_of, zoek, sorteer, show_all)
+
+    def copy_issue(copy):
+        return db.session.get(Issue, copy.issue_id) if copy.issue_id is not None else None
 
     section_total = {}
     meldingen, section_total['meldingen'] = arrange(
@@ -235,7 +242,9 @@ def moderator_dashboard():
                                      issue_of=lambda m: m.issue)
     section_total['twijfel'] += ai_total
     ai_removed, section_total['ai-verwijderd'] = arrange(
-        ai_removed, lambda c: c.post, lambda c: c.created_at)
+        ai_removed, lambda c: None if isinstance(c, SpamCopy) else c.post, lambda c: c.created_at,
+        issue_of=lambda c: copy_issue(c) if isinstance(c, SpamCopy) else _post_issue(c.post))
+    copy_issues = {c.id: copy_issue(c) for c in ai_removed if isinstance(c, SpamCopy)}
     unjudged_posts, section_total['zonder'] = arrange(
         unjudged_posts, lambda p: p, lambda p: p.created_at)
     shown_groups = {'alle': section_total.keys(),
@@ -281,7 +290,7 @@ def moderator_dashboard():
         open_reports=open_reports,
         unjudged_posts=unjudged_posts,
         doubt_cases=doubt_cases, ai_meldingen=ai_meldingen,
-        ai_removed=ai_removed,
+        ai_removed=ai_removed, copy_issues=copy_issues,
         open_conduct_objections=open_conduct_objections,
         fact_disputes=fact_disputes,
         fact_can_resolve=lambda row: facts.can_resolve(row, current_user),
@@ -800,6 +809,8 @@ _AI_PURPOSE_LABELS = {
     'background_figures': lambda: gettext('Background figures'),
     # TRANSLATORS: AI usage page: determining the area (world, region, country, place) of an issue.
     'area': lambda: gettext('Area'),
+    # TRANSLATORS: AI usage page: the check, every hour, whether the AI answers.
+    'check': lambda: gettext('Hourly check'),
 }
 
 

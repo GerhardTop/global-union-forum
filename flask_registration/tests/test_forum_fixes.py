@@ -539,7 +539,7 @@ class TestAcceptanceTextsConsistent:
 # ── Privacyverklaring ────────────────────────────────────────────────────
 
 PRIVACY = {
-    'nl': ['Privacyverklaring Global Union Forum', 'Laatst bijgewerkt: 21 december 2026',
+    'nl': ['Privacyverklaring Global Union Forum', 'Laatst bijgewerkt: 31 december 2026',
            'Stichting Global Union Forum (in oprichting)', 'Welke gegevens we verzamelen',
            'Anthropic (automatische vertaling en het kwaliteitsoordeel)',
            'Neon (database) en Render (hosting), allebei in Frankfurt, binnen de Europese Unie',
@@ -549,7 +549,7 @@ PRIVACY = {
            'Technische loggegevens bewaren we zes maanden.',
            'Je moet minstens 16 jaar zijn om een account aan te maken.',
            'Autoriteit Persoonsgegevens', 'De datum bovenaan laat zien wanneer we dat voor het laatst deden.'],
-    'en': ['Privacy statement Global Union Forum', 'Last updated: 21 December 2026',
+    'en': ['Privacy statement Global Union Forum', 'Last updated: 31 December 2026',
            'Stichting Global Union Forum (in formation)', 'What data we collect',
            'Anthropic (automatic translation and the quality assessment)',
            'both in Frankfurt, inside the European Union', 'Google (signing in with Google)',
@@ -564,14 +564,14 @@ PRIVACY = {
 
 class TestPrivacyPage:
     @pytest.mark.parametrize('lang,expected,later', [
-        ('nl', 'Laatst bijgewerkt: 21 december 2026', 'Laatst bijgewerkt: 5 maart 2027'),
-        ('de', 'Zuletzt aktualisiert: 21. Dezember 2026', 'Zuletzt aktualisiert: 5. März 2027'),
+        ('nl', 'Laatst bijgewerkt: 31 december 2026', 'Laatst bijgewerkt: 5 maart 2027'),
+        ('de', 'Zuletzt aktualisiert: 31. Dezember 2026', 'Zuletzt aktualisiert: 5. März 2027'),
     ])
     def test_the_date_comes_from_the_code_in_the_readers_language(self, app, monkeypatch, lang, expected, later):
         from datetime import date
         import sys
         main_routes = sys.modules["app.routes.main"]   # (app.routes.main is also the blueprint's name)
-        assert main_routes.PRIVACY_UPDATED == date(2026, 12, 21)   # artboard 20 (Google sign-in before)
+        assert main_routes.PRIVACY_UPDATED == date(2026, 12, 31)   # the copy of hidden spam
         html = _req(_client(app, lang=lang), 'GET', '/privacy').get_data(as_text=True)
         assert f'class="gu-legal__updated">{expected}</p>' in html
         # A change in substance: only PRIVACY_UPDATED changes, the sentence follows.

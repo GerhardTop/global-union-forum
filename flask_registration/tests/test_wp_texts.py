@@ -116,7 +116,7 @@ def test_the_privacy_statement(app, wikipolitics):
     order = [page.index(text) for text in ('id="gegevens"', 'Je mening is een gevoelig gegeven', 'id="gebruik"',
                                            'id="fotos"', 'id="rechten"')]
     assert order == sorted(order)
-    assert 'Laatst bijgewerkt: 30 december 2026' in page
+    assert 'Laatst bijgewerkt: 31 december 2026' in page
     assert 'met Google' not in page.split('id="gegevens"')[1].split('id="gebruik"')[0]   # no Google here
     assert f'mailto:{MAIL}' in page
 

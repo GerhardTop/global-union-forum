@@ -143,6 +143,15 @@ def _no_background_translations(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _ai_answers(monkeypatch):
+    """The hourly check whether the AI answers (ai_usage.check, one call per
+    tick) says yes without calling; tests/test_judge_queue.py runs the real one."""
+    from app import ai_usage
+    ORIGINALS.setdefault('ai_usage.check', ai_usage.check)
+    monkeypatch.setattr(ai_usage, 'check', lambda client=None: ai_usage.OK)
+
+
+@pytest.fixture(autouse=True)
 def _no_country_step(request, monkeypatch):
     """The one-time step "Which country do you live in?" (app/user_country.py)
     is off in every test, so a member of Wikipolitics made by a test goes

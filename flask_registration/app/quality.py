@@ -546,8 +546,18 @@ def _schedule(func, arg, name):
     tenants.spawn(_run, name=f'{name}-{arg}')
 
 
+def _schedule_queued(kind, item_id, name):
+    """In the background, with a row in the queue first (app/judge_queue.py):
+    what fails here, the hourly tick does after all."""
+    if current_app.testing and not current_app.config.get('QUALITY_AI_INLINE'):
+        return
+    from app import judge_queue
+    token = judge_queue.add(kind, item_id)
+    _schedule(lambda i: judge_queue.run(kind, i, token), item_id, name)
+
+
 def schedule_judgement(post_id):
-    _schedule(judge_post, post_id, 'quality-judge')
+    _schedule_queued('post', post_id, 'quality-judge')
 
 
 
@@ -683,21 +693,11 @@ def judge_item(kind, item_id, client=None):
         return None
 
 
-def _judge_issue(issue_id):
-    judge_item('issue', issue_id)
-
-
-def _judge_proposal(proposal_id):
-    judge_item('proposal', proposal_id)
-
-
 def schedule_item_judgement(kind, item_id):
     """After the commit of a new or edited issue (kind 'issue') or a new
     proposal or version (kind 'proposal'): the conduct check in the background."""
-    if kind == 'issue':
-        _schedule(_judge_issue, item_id, 'conduct-issue')
-    else:
-        _schedule(_judge_proposal, item_id, 'conduct-proposal')
+    _schedule_queued(kind, item_id, f'conduct-{kind}')
+
 
 # ── Opruimen bij het verwijderen van gebruikers of bijdragen ──────────────
 
@@ -711,6 +711,8 @@ def detach_user(user_id):
     from app.models import District   # step 3b (C): a district stays, without who made it
     District.query.filter_by(created_by_id=user_id).update({District.created_by_id: None},
                                                            synchronize_session=False)
+    from app.models import SpamCopy   # the row of the account goes: its copies of hidden spam too
+    SpamCopy.query.filter_by(user_id=user_id).delete(synchronize_session=False)
     from app import facts
     facts.detach_user(user_id)
     from app import issue_proposals
@@ -795,7 +797,9 @@ def delete_for_posts(post_ids):
     post_ids = list(post_ids)
     if not post_ids:
         return
-    from app import facts, notifications
+    from app import conduct, facts, judge_queue, notifications
+    conduct.detach_copies(post_ids)   # the copy of hidden spam stays its 90 days, without the post
+    judge_queue.delete_for('post', post_ids)
     notifications.delete_for_posts(post_ids)  # first: they may point at a dispute on these facts
     facts.delete_for_posts(post_ids)  # herontwerp stap 3: nuttig en bezwaren bij feiten
     from app.models import ConductCase, ConductObjection

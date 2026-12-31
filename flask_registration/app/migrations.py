@@ -81,6 +81,8 @@ def migrate_current():
         from app import brand_demo
         brand_demo.seed_once()
         brand_demo.add_languages()
+        from app import judge_queue   # what the AI missed on 31 December 2026, once
+        judge_queue.queue_outage_once()
 
 
 def schema_problems():

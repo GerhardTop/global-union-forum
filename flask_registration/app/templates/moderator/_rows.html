@@ -34,3 +34,12 @@
 {% macro review_summary() -%}
 <summary class="gu-btn gu-btn--primary gu-btn--sm">{{ _('Review') }}</summary>
 {%- endmacro %}
+
+{# The whole text of a contribution the AI took away, behind Review; for a fact with its title and source. #}
+{% macro full_text(title, body, source=None, text_lang=None) -%}
+<div class="gu-mrow__full"{% if text_lang %} lang="{{ text_lang }}"{% endif %}>
+  {%- if title %}<strong>{{ title }}</strong>{% endif -%}
+  <p>{{ body }}</p>
+  {%- if source %}<p>{{ source }}</p>{% endif -%}
+</div>
+{%- endmacro %}

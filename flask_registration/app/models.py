@@ -913,6 +913,29 @@ class ConductCase(db.Model):
         return time_ago(self.acted_at or self.created_at)
 
 
+class SpamCopy(db.Model):
+    """The text of a contribution the AI hid as spam, kept for
+    conduct.COPY_DAYS days from that moment, also when its author deletes the
+    contribution (decision Gerhard, 31 December 2026). Only moderators see it
+    (/moderator). Gone at once when the contribution is restored. post_id is
+    empty once the row of the post is gone (a deleted fact); user_id once the
+    account is deleted."""
+    __tablename__ = "spam_copies"
+
+    id          = db.Column(db.Integer, primary_key=True)
+    post_id     = db.Column(db.Integer, nullable=True, unique=True)       # no foreign key: the copy outlives the post
+    issue_id    = db.Column(db.Integer, nullable=True)                    # likewise
+    user_id     = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
+    title       = db.Column(db.String(100), nullable=True)                # of a fact
+    body        = db.Column(db.Text, nullable=False)
+    source      = db.Column(db.Text, nullable=True)                       # of a fact
+    source_lang = db.Column(db.String(5), nullable=True)
+    explanation = db.Column(db.Text, nullable=True)                       # of the AI
+    created_at  = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
+
+    author = db.relationship('User', foreign_keys=[user_id])
+
+
 class ConductObjection(db.Model):
     """Bezwaar van de auteur tegen een verplaatsing of verberging. Een mens
     beslist (handhaven of terugplaatsen); er is geen AI-reactie."""
@@ -1396,6 +1419,20 @@ class RoleChange(db.Model):
     actor_id    = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True)
     actor_label = db.Column(db.String(80), nullable=True)          # the admin's username, or the system user of the command
     created_at  = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
+
+
+class JudgeQueue(db.Model):
+    """A judgement of the AI that still has to be made (app/judge_queue.py):
+    kind 'post', 'issue' or 'proposal' with its id (no foreign key: a row of
+    an item that is gone goes at the next run). No text and no user."""
+    __tablename__ = 'judge_queue'
+    id = db.Column(db.Integer, primary_key=True)
+    kind = db.Column(db.String(10), nullable=False)
+    item_id = db.Column(db.Integer, nullable=False)
+    queued_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, index=True)
+    claimed_at = db.Column(db.DateTime, nullable=True)
+    attempts = db.Column(db.Integer, nullable=False, default=0)
+    __table_args__ = (db.UniqueConstraint('kind', 'item_id', name='uq_judge_queue_item'),)
 
 
 class AiUsage(db.Model):
