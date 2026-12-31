@@ -18,7 +18,7 @@ def test_routes_are_gone(client, path):
 def test_design_2_is_kept():
     folder = ROOT / 'docs' / 'design' / 'wikipolitics'
     pages = ['homepage'] + [f'vraagstuk-fase{n}' for n in range(1, 6)]
-    assert {p.name for p in folder.glob('*.html')} == {f'{name}.html' for name in pages}
+    assert {p.name for p in folder.glob('*.html')} == {f'{name}.html' for name in pages} | {'over-ons.html'}
     assert {p.name for p in (folder / 'schermen').glob('*.png')} == {
         f'{name}-{width}.png' for name in pages for width in (1280, 390)}
     # The photo of the home is the one the site serves.

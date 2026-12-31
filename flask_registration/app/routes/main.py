@@ -209,7 +209,7 @@ def success():
 # The date of the last change in substance to the privacy statement. Update it
 # with every such change (CLAUDE.md, Vertalingen); the page shows it in the
 # reader's language.
-PRIVACY_UPDATED = date(2026, 12, 21)   # artboard 20 (a name at sign-up, the age checkbox); page views counted without personal data
+PRIVACY_UPDATED = date(2026, 12, 31)   # the copy of a contribution the AI hid as spam (90 days)
 # Representativeness 1e: the date of the text about the voluntary questions,
 # which only shows with PARTICIPANT_PROFILE on. Then the page shows the later
 # of the two dates; with the switch off nothing changes.
@@ -247,6 +247,15 @@ def spelregels():
     zonder akkoord: hier staat ook de akkoordknop (zie spelregels_accepteren)."""
     return render_template("spelregels.html", form=RulesAcceptForm(),
                            next=safe_next(request.args.get("next"), ""))
+
+
+@main.route("/ai")
+def ai():
+    """How AI helps: what the AI does, what people decide, and the prompts
+    themselves, straight from the code (app/ai_prompts.py). For every brand."""
+    from app import ai_prompts
+    return render_template("ai.html", tasks=ai_prompts.page(), show_area=ai_prompts.shows_area(),
+                           show_figures=ai_prompts.shows_figures())
 
 
 @main.route("/spelregels/accepteren", methods=["POST"])

@@ -9,15 +9,20 @@ bevat de handelingen van moderators:
 - duidelijke overtreding: de bijdrage gaat uit het gesprek naar de openbare
   achtergrondpagina (/achtergrond), met de regel en de uitleg. Niets wordt
   verwijderd; de tekst wordt als momentopname bewaard.
-- spam of grof misbruik: volledig verborgen, niet op de achtergrondpagina.
+- spam of grof misbruik: volledig verborgen, niet op de achtergrondpagina. The
+  moderators get a notification, and a copy of the text stays COPY_DAYS days
+  for them (SpamCopy), also when the author deletes the contribution.
 - twijfel: niets verbergen, alleen gemarkeerd voor een moderator.
+
+The opening post of an issue gets no verdict of the AI here: the AI never
+removes an issue; quality.judge_item checks it and reports a doubt.
 
 De auteur en moderators blijven een verplaatste of verborgen bijdrage zien,
 gemarkeerd met de reden. De auteur kan binnen zeven dagen één keer bezwaar
 maken; een senior moderator (of admin) beslist, niet degene die het besluit
 nam en niet de auteur.
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from flask_babel import gettext
 
@@ -117,11 +122,65 @@ def _decide_open_objection(case, decision, actor, now, note=None):
             obj.decision_note = note
 
 
+# ── The copy of hidden spam (decision Gerhard, 31 December 2026) ──────────
+
+COPY_DAYS = 90
+
+
+def keep_copy(post, explanation, now=None):
+    """The text the AI hides now. Commit niet zelf."""
+    from app import event_manage
+    from app.models import SpamCopy
+    drop_copy(post.id)
+    issue = event_manage.issue_of_post(post)
+    db.session.add(SpamCopy(
+        post_id=post.id, issue_id=issue.id if issue is not None else None, user_id=post.user_id,
+        title=post.fact_title if post.is_fact else None, body=post.body or '',
+        source=post.fact_source if post.is_fact else None, source_lang=post.source_lang,
+        explanation=explanation, created_at=now or datetime.utcnow()))
+
+
+def drop_copy(post_id):
+    """The decision is reversed: the copy goes at once."""
+    from app.models import SpamCopy
+    SpamCopy.query.filter_by(post_id=post_id).delete(synchronize_session=False)
+
+
+def detach_copies(post_ids):
+    """Before the rows of posts go: their copies stay, without the post."""
+    from app.models import SpamCopy
+    SpamCopy.query.filter(SpamCopy.post_id.in_(list(post_ids))).update({SpamCopy.post_id: None},
+                                                                     synchronize_session=False)
+
+
+def _copy_limit(now=None):
+    return (now or datetime.utcnow()) - timedelta(days=COPY_DAYS)
+
+
+def purge_copies(now=None):
+    """The hourly tick: copies older than COPY_DAYS go. Commits; the number."""
+    from app.models import SpamCopy
+    removed = SpamCopy.query.filter(SpamCopy.created_at <= _copy_limit(now)).delete(synchronize_session=False)
+    db.session.commit()
+    return removed
+
+
+def copies_of_deleted(now=None):
+    """The copies whose contribution its author deleted (a hidden one that is
+    still there shows its own text), never one past its time."""
+    from app.models import SpamCopy
+    return (SpamCopy.query.outerjoin(Post, Post.id == SpamCopy.post_id)
+            .filter(SpamCopy.created_at > _copy_limit(now),
+                    db.or_(Post.id.is_(None), Post.body == Post.DELETED_BODY))
+            .order_by(SpamCopy.created_at).all())
+
+
 def move(post, rule, explanation, lang, actor=None):
     """Verplaats een bijdrage naar de achtergrondpagina (actor None = de AI)."""
     if rule not in CONDUCT_RULES:
         raise ValueError(f'onbekende gedragsregel: {rule}')
     now = datetime.utcnow()
+    drop_copy(post.id)   # not (or no longer) spam
     case = _case(post)
     case.action, case.rule = 'verplaatst', rule
     case.source = 'ai' if actor is None else 'moderator'
@@ -146,6 +205,11 @@ def hide(post, explanation, lang, actor=None):
     case.confirmed_at = case.confirmed_by_id = None
     case.restored_at = case.restored_by_id = None
     _handle_reports(post, 'verborgen', actor)
+    if actor is None:
+        keep_copy(post, explanation, now)
+        from app import notifications
+        notifications.emit('hidden', [m for m in notifications.moderators() if m.id != post.user_id],
+                           thread_id=post.thread_id, post_id=post.id)
     return case
 
 
@@ -174,6 +238,7 @@ def restore(case, actor, note=None):
     """Terug in het gesprek. Een verplaatste bijdrage blijft op de
     achtergrondpagina staan, met de status teruggeplaatst."""
     now = datetime.utcnow()
+    drop_copy(case.post_id)
     _decide_open_objection(case, 'terugplaatsen', actor, now, note)
     case.action = 'teruggeplaatst'
     case.restored_by_id, case.restored_at = actor.id, now

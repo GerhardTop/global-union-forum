@@ -378,3 +378,77 @@ def test_the_migration_fills_the_last_activity_once(app, make_user):
     new_markers.backfill_activity()   # idempotent: a filled value stays
     _db.session.expire_all()
     assert issue.last_activity_at == later
+
+
+# ── The AI never removes an issue (decision Gerhard, 30 December 2026) ───
+
+class _PostClient:
+    """The AI for judge_post: a new argument, and this conduct verdict."""
+    def __init__(self, verdict):
+        self.answer = {'suggested_criterion': 'K1', 'explanation': 'Nieuw.', 'k3_possible': False, 'has_source': False,
+                       'source_is_new': False, 'argument_is_new': True, 'conduct_verdict': verdict,
+                       'conduct_rule': 'none' if verdict == 'spam' else 'respect', 'conduct_explanation': 'Uitleg.'}
+        self.messages = SimpleNamespace(create=lambda **kw: SimpleNamespace(
+            stop_reason='end_turn', content=[SimpleNamespace(type='text', text=json.dumps(self.answer))]))
+
+
+def _judge(monkeypatch, post, verdict):
+    monkeypatch.setattr(quality, '_client', lambda: _PostClient(verdict))
+    monkeypatch.setattr(quality, 'english_text', lambda p, client=None: p.body)
+    award = quality.judge_post(post.id)
+    assert award is not None
+    return award
+
+
+@pytest.mark.parametrize('verdict', ['violation', 'spam', 'doubt'])
+def test_the_ai_never_removes_an_issue(app, make_user, monkeypatch, verdict):
+    from app import issues, reports
+    from app.models import ConductCase
+    author = make_user()
+    issue = issues.create({'title': f'Vraag {_uid()}', 'intro': 'Uitleg.', 'kind': 'online'}, author, lang='nl')
+    _db.session.commit()
+    post = issues.opening_post(issue)
+    award = _judge(monkeypatch, post, verdict)
+    assert award.criterion == 'K1' and award.conduct_verdict is None   # the quality judgement stays
+    assert ConductCase.query.filter_by(post_id=post.id).count() == 0
+    # The check of the issue itself: whatever the AI finds is one report, also after a second time.
+    client = _FakeClient(verdict, 'none')
+    for _ in range(2):
+        assert quality.judge_item('issue', issue.id, client=client) == 'doubt'
+    assert IssueReport.query.filter_by(issue_id=issue.id).count() == 1
+    assert len([m for m in reports.open_ai_meldingen() if m.kind == 'issue' and m.issue.id == issue.id]) == 1
+    visitor = app.test_client()
+    for path in (f'/vraagstuk/{issue.id}', f'/forum/{issue.thread_id}'):
+        assert visitor.get(path, follow_redirects=True).status_code == 200, path
+    IssueReport.query.filter_by(issue_id=issue.id).delete()
+    _db.session.commit()
+
+
+def test_a_moderator_can_still_move_the_opening_post(app, make_user):
+    from app import conduct, issues
+    author, moderator = make_user(), make_user('moderator')
+    issue = issues.create({'title': f'Vraag {_uid()}', 'intro': 'Uitleg.', 'kind': 'online'}, author, lang='nl')
+    _db.session.commit()
+    conduct.move(issues.opening_post(issue), 'respect', 'Uitleg.', 'nl', actor=moderator)
+    _db.session.commit()
+    assert app.test_client().get(f'/vraagstuk/{issue.id}').status_code == 404
+
+
+def test_a_reply_and_a_conversation_without_issue_are_still_moved(app, make_user, monkeypatch):
+    from app import issues
+    from app.models import Post, Thread
+    author = make_user()
+    issue = issues.create({'title': f'Vraag {_uid()}', 'intro': 'Uitleg.', 'kind': 'online'}, author, lang='nl')
+    thread = Thread(title_prefix=f'Gesprek {_uid()}', source_lang='nl')
+    _db.session.add(thread)
+    _db.session.flush()
+    posts = [Post(thread_id=tid, user_id=author.id, author_name='A', author_username=author.username, body='Tekst.',
+                  source_lang='nl', is_op=is_op) for tid, is_op in ((issue.thread_id, False), (thread.id, True))]
+    _db.session.add_all(posts)
+    _db.session.commit()
+    for post in posts:
+        assert _judge(monkeypatch, post, 'violation').conduct_verdict == 'violation'
+        assert post.conduct_case.action == 'verplaatst'
+    from app.routes.forum import _delete_thread
+    _delete_thread(thread)
+    _db.session.commit()

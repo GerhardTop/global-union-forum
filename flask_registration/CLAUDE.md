@@ -65,6 +65,16 @@ Het land waar je woont (`app/user_country.py`, 29 december 2026): `COUNTRY_REQUI
 
 Een merk toevoegen: (1) een `Tenant` in het register met slug, hoofddomein, andere domeinen, eigen `database_env` en `secret_env` (nooit `DATABASE_URL` of `SECRET_KEY`) en zijn instellingen, met `STATUS` `voorbereiding`; (2) zijn pagina's in `app/templates/brands/<slug>/` en bestanden in `app/static/brands/<slug>/` (of de neutrale houden); (3) zijn database, geheim en eventueel Google-client in de omgeving onder de namen die het merk noemt; (4) `flask --app run migreren --tenant <slug>`; (5) de neutraliteitstest draaien met het merk in plaats van test2 als controle; (6) pas live: `STATUS` `live` en `MULTITENANT` aan.
 
+## Hoe AI meehelpt (/ai) en de prompts
+
+`/ai` (`app/templates/ai.html`, voor elk merk) legt uit wat de AI doet en toont de prompts rechtstreeks uit de code: een bewuste uitzondering op T3 en T4 (besluit Gerhard, 30 december 2026). `app/ai_prompts.py` is het register: per taak de naam, het model (de bestaande constante) en de vaste teksten. Een prompt wijzigen:
+
+1. pas de constante aan (`app/quality.py`, `app/areas.py`, `app/background_figures.py`), met `{naam}` voor wat per keer wordt ingevuld (`ai_prompts.fill`);
+2. draai `.venv/bin/python scripts/ai_prompt_history.py`: dat zet de nieuwe versie met de datum van vandaag in `app/data/ai_prompts_history.json` (een eerdere versie blijft staan en is op de pagina te lezen);
+3. neem de verzonden berichten opnieuw op (`GUF_RECORD_PROMPTS=1 .venv/bin/python -m pytest tests/test_ai_prompts.py`) en bekijk het verschil.
+
+Een nieuwe functie die de AI aanroept, krijgt een taak in het register en haar naam in `CALLERS`. Klopt een zin op `/ai` niet meer met de code, pas dan ook de zin aan. tests/test_ai_prompts.py bewaakt dit.
+
 ## Toegankelijkheid
 
 `docs/toegankelijkheid.md` is leidend voor kleuren, focus en toegankelijkheid op de hele site (WCAG 2.2 AA: de tokens voor knoppen, links, secundaire tekst en veldranden, de focuslijn, onderstreepte links, paginatitels, de sprong naar de inhoud, meldingen) en geldt voor elk nieuw artboard en elke bouwstap met schermen. Artboards in `docs/design/` zijn leidend voor de indeling en de teksten; maten en kleuren komen altijd uit de klassen en tokens in `app/static/css/kit.css` en `app/static/css/colors_and_type.css`. tests/test_contrast.py en tests/test_accessibility.py bewaken de regels die automatisch te controleren zijn.
@@ -100,6 +110,26 @@ Besluit Gerhard, 5 december 2026. Deze regels gelden voor elke pagina en elke bo
 
 Wanneer een taak vereist dat de gebruiker zelf iets buiten de chat doet (een wachtwoord of credential aanleveren, een commando met de hand draaien, of iets uitvoeren in een externe omgeving zoals de Neon- of Render-console), zet dat als allereerste zin van je antwoord, duidelijk zichtbaar. De gebruiker leest niet altijd het volledige antwoord.
 
+Een opdracht van Gerhard kan beginnen met [Chat: <titel>]. Dat is de chat in Claude waar de opdracht vandaan komt. Begin en eindig elk antwoord in deze sessie met die regel, precies zo. Komt er een opdracht met een andere titel binnen, meld dat dan eerst en vraag of die in deze sessie hoort. Is er geen titel, vraag er dan één keer om.
+
+## Meer sessies tegelijk
+
+Besluit Gerhard, 31 december 2026: er werken vaak meer chats tegelijk aan deze repo.
+
+- Elke chat werkt in een eigen map (`git worktree`) en op een eigen branch, met een naam die op de chattitel lijkt. In de hoofdmap (`gt_zandbak_mei_2026`) verandert niemand iets. Maak de map vanaf het nieuwste main (`git fetch`, dan `git worktree add ../guf-<chattitel> -b <branch> origin/main`), geef hem een eigen `.venv` (`requirements-dev.txt`) en `npm ci` in `tests/browser`, en ga er met de sessie naartoe (EnterWorktree met `path`).
+- Kijk bij de start welke andere branches en mappen open staan (`git worktree list`, `git branch -a`, en per map `git status`). Raken die dezelfde bestanden, meld dat dan eerst aan Gerhard.
+- Controleer voor elke commit de map, de branch en of alle wijzigingen van jezelf zijn. Voeg bestanden op naam toe.
+- Haal voor elke push het nieuwste main binnen, los conflicten op in je eigen map en draai alle tests (`scripts/check_and_push.sh`). Controleer ook dat er maar één laatste databasemigratie is. Deze app heeft geen genummerde migraties: alles loopt via `app/migrations.py` en `_prepare_database`. Kijk dus na het samenvoegen of de nieuwe tabellen, kolommen en eenmalige stappen van beide kanten er precies één keer in staan.
+- Er pusht maar één sessie tegelijk. `scripts/check_and_push.sh` bewaakt dat met een slot dat voor alle mappen op deze computer geldt en vanzelf vrijkomt als het script stopt; het weigert ook als het nieuwste main niet in je branch zit.
+- Ruim je map pas op als je werk op main staat en de tests op GitHub groen zijn. Gooi nooit werk van een andere sessie weg: geen `git reset --hard`, `git checkout -- .`, `git restore .`, `git clean` of kale `git stash` waar werk van een ander kan staan (de stash is van alle mappen samen).
+- Noem een sessie naar Gerhard toe altijd bij haar titel.
+
+## Iets vinden buiten de opdracht
+
+Besluit Gerhard, 31 december 2026, voor alle sessies:
+
+Vind je tijdens je werk iets buiten de opdracht, bepaal dan eerst hoe erg het is. Gaat het om privacy, veiligheid, verlies van gegevens of iets wat voor bezoekers echt kapot is, meld het dan meteen aan Gerhard. Zet al het andere in één regel in docs/later.md en ga door, zonder het uit te zoeken of te bouwen. Noem in je eindverslag alleen hoeveel punten je daar hebt bijgezet. Houd het verslag kort: wat is klaar, wat staat live, welke beslissing is nodig (hoogstens drie vragen, elk met je advies).
+
 ## Werkregels
 
 Tijdens het werk draai je alleen de tests die bij je wijziging horen: de nieuwe en aangepaste testbestanden en de bestaande tests van de modules die je raakt. De volledige suite draai je alleen via `scripts/check_and_push.sh`, dat hem vóór het pushen draait op precies de gecommitte code. Wordt het script rood, dan los je het op (ook als de oorzaak buiten de wijziging lijkt te liggen) en draai je het script opnieuw. Wijzig geen code terwijl het script draait.
@@ -124,7 +154,7 @@ Pakketten en Python liggen overal vast (de Mac, GitHub en Render): Python in `.p
 
 `docs/architectuur-en-beveiliging.md` is het openbare overzicht van architectuur en beveiliging: werk het bij in dezelfde stap als een wijziging in de hosting, het uitrollen, de tests, de beveiliging, de sessies of de privacy, zonder open punten of zwakke plekken, geheimen, persoonlijke e-mailadressen of interne namen en adressen bij Render of Neon.
 
-Pushen gaat altijd via `scripts/check_and_push.sh`, nooit met een losse `git push`. Het script draait de volledige suite op de gecommitte code (het stopt bij niet-gecommitte wijzigingen in `flask_registration/`), schrijft de uitvoer naar `.check_and_push.log`, toont de laatste regels en pusht alleen als pytest met 0 eindigt en de code tijdens de run niet veranderde. Draai pytest nooit via een pipe zonder `set -o pipefail` (zoals `pytest | tail`): dan is de afsluitcode die van het laatste commando en lijkt een rode run groen. Lees bij een losse run de afsluitcode van pytest zelf, of schrijf naar een bestand en lees dat.
+Pushen gaat altijd via `scripts/check_and_push.sh`, nooit met een losse `git push`. Het script draait de volledige suite op de gecommitte code (het stopt bij niet-gecommitte wijzigingen in `flask_registration/`), schrijft de uitvoer naar `.check_and_push.log`, toont de laatste regels en pusht precies die commit naar main, nooit geforceerd, alleen als pytest met 0 eindigt, de code tijdens de run niet veranderde en het nieuwste main erin zit. Draai pytest nooit via een pipe zonder `set -o pipefail` (zoals `pytest | tail`): dan is de afsluitcode die van het laatste commando en lijkt een rode run groen. Lees bij een losse run de afsluitcode van pytest zelf, of schrijf naar een bestand en lees dat.
 
 ## Sessies
 
@@ -168,7 +198,10 @@ Een taal aanzetten (voorbeeld de), vanuit `flask_registration/`:
 3. Vertaal alles in `app/translations/de/LC_MESSAGES/messages.po`: geen lege of fuzzy items. Teksten die gelijk mogen blijven aan de msgid krijgen een eigen lijst in `SAME_AS_MSGID['de']`, met reden.
    Landnamen in `app/data/landenlijst_data.json`: verplicht een eigen naam onder `names` in de nieuwe taal voor de vier politiek gevoelige gebieden (`"sensitive": true`: PS, HK, TW, XK); zij vallen nooit terug op Babel (tests/test_landenlijst_i18n.py faalt anders). Loop daarna eenmalig de Babel-namen van de overige landen in de nieuwe taal na; waar die informeel of fout zijn, neem een eigen naam op. Een naam die niet sorteert zoals hij geschreven wordt (Japans in kanji), krijgt een leesvorm onder `sort` (tests/test_language_lists.py).
 4. `pybabel compile -d app/translations` en commit de .po en .mo.
-5. Zet `"de"` in `ENABLED_LANGUAGES`. De catalogustests gelden dan vanzelf ook voor de; draai de volledige suite.
+5. Geef de taal een regel voor de aanspreekvorm in `_TRANSLATE_ADDRESS` (app/quality.py), in het Engels en volgens de woordenlijst; een lege regel alleen als de taal geen keuze heeft, zoals Engels (tests/test_translation_rule.py faalt anders).
+6. Zet `"de"` in `ENABLED_LANGUAGES`. De catalogustests gelden dan vanzelf ook voor de; draai `scripts/ai_prompt_history.py` (de vertaalregel van de taal komt per merk in de geschiedenis) en de volledige suite.
+
+De vertaalprompt noemt de woorden voor vraagstuk, voorstel, samenvattend voorstel, stelling en bijdrage uit de catalogus van het merk (`i18n.core_terms`: de msgids `Issue`, `Proposal`, `Summary proposal`, `Statement` en `Contribution`). Verandert een van die vijf in een catalogus, gedeeld of van een merk, draai dan na het compileren `scripts/ai_prompt_history.py` opnieuw en neem de verzonden berichten opnieuw op.
 
 Een machinevertaling staat in het register met `"reviewed": False`; de footer zegt dan in die taal dat de pagina automatisch vertaald is. Geef de AI-taalregel voor de kwaliteitsprompt zo nodig een eigen regel in `_OWN_LANGUAGE_RULES` (app/quality.py), zoals voor nl, de, es en fr (je/jij, du, tú, vous). Naleesbestand: `python i18n_review.py export de` schrijft `docs/i18n/review_de.csv` (bron, translator-comment, EN, NL, vertaling; manifest en spelregels bovenaan); na correcties door een moedertaalspreker zet `python i18n_review.py apply de` ze terug in de .po en .mo (met controle op placeholders en streepjes). Exporteer opnieuw na elke wijziging in de catalogus (tests/test_i18n_review.py bewaakt dat het bestand actueel is); zet `reviewed` op `True` als de taal helemaal is nagelezen.
 

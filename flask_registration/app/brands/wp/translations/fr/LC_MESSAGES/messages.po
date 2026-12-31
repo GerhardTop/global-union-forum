@@ -463,6 +463,17 @@ msgstr "Parlez de ce qu’elle doit contenir"
 msgid "Young people standing outside, talking and laughing together"
 msgstr "Des jeunes debout dehors, qui parlent et rient ensemble"
 
+msgctxt "ai prompt"
+msgid "Issues and proposals"
+msgstr "Dossiers et recommandations"
+
+msgctxt "ai prompt"
+msgid "With a proposal"
+msgstr "Avec une recommandation"
+
+msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
+msgstr "Un modérateur peut modifier un label de qualité ou un déplacement décidé par l’IA. Votre contribution a été déplacée ? Vous pouvez alors faire un recours dans un délai de sept jours, et une personne décide. L’IA ne vote pas et ne fait pas de recommandations."
+
 msgid "A proposal you reacted to or support has been changed"
 msgstr "Une recommandation à laquelle vous avez réagi ou que vous soutenez a été modifiée"
 

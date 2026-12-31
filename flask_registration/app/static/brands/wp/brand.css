@@ -101,6 +101,7 @@ body { color: var(--gu-fg-1); }
 .wp-stroke-paper { stroke: var(--gu-paper); }
 .wp-stroke-yellow { stroke: var(--gu-highlight); }
 .wp-stroke-blue { stroke: var(--gu-action); }
+.wp-stroke-red { stroke: var(--gu-globe-deep); }
 
 /* ── Home page (design 2, compact: 27 December 2026) ─────────────────────
    Everything within --wp-wide; the themes on a rounded light blue surface,
@@ -356,9 +357,124 @@ body { color: var(--gu-fg-1); }
 /* Eyebrows in sentence case, as in the design. */
 .gu-eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 500; }
 
-/* ── About (part E): one column of text, the title as large as on the home page. ── */
-.wp-about__title { font-size: clamp(40px, 6vw, 72px); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
-.wp-about__lead { margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: var(--gu-fg-1); }
-.wp-about__part { margin-block-start: 40px; }
-.wp-about__part h2 { margin: 0 0 10px; font-size: 24px; font-weight: 600; letter-spacing: -0.015em; color: var(--gu-fg-1); }
-.wp-about__part p { margin: 0 0 12px; font-size: 18px; line-height: 1.6; color: var(--gu-fg-1); }
+/* ── About (docs/design/wikipolitics/over-ons.html, 30 December 2026) ───────
+   As wide as the home page (--wp-wide). The vw in the sizes stands for the
+   cqi of the artboard. */
+.wp-about {
+  max-width: var(--wp-wide); margin-inline: auto; padding-inline: var(--wp-gutter); box-sizing: content-box;
+  padding-block: clamp(20px, 3vw, 40px) 40px; display: flex; flex-direction: column; gap: clamp(52px, 6.2vw, 88px);
+}
+.wp-about :is(h1, h2, h3, p) { margin: 0; color: inherit; }
+.wp-about p, .wp-about li { hyphens: manual; }
+.wp-about__title { font-size: clamp(38px, 4.8vw, 64px); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+.wp-about__h2 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.wp-about h3 { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
+
+/* The title with the photos: next to each other and equally high, on a narrow
+   screen the photos in the middle under the text, larger and further apart. */
+.wp-about__hero { display: flex; flex-wrap: wrap; align-items: center; gap: 32px clamp(32px, 6vw, 88px); }
+.wp-about__herotext { flex: 999 1 420px; min-inline-size: min(100%, 280px); display: flex; flex-direction: column; gap: 24px; }
+.wp-about__lead { max-inline-size: 760px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; }
+.wp-about__photos {
+  flex: 0 1 max(254px, calc(330px - 5.3vw)); margin-inline: auto; display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: max(8px, calc(28px - 1.6vw)) max(14px, calc(40px - 2vw));
+}
+/* A photo in a speech bubble; the four points go to the middle of the block. */
+.wp-about__bubble { position: relative; padding-block-end: 12px; }
+.wp-about__bubble img {
+  display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1 / 0.88; box-sizing: border-box; object-fit: cover;
+  object-position: 50% 20%; border: 4px solid var(--gu-action); border-radius: 24px; background: var(--gu-paper);
+}
+.wp-about__bubble--red img { border-color: var(--gu-globe-deep); }
+.wp-about__bubble--yellow img { border-color: var(--gu-highlight); }
+.wp-about__bubble svg { position: absolute; inset-block-end: 0; inset-inline-end: 6px; }
+.wp-about__bubble:nth-child(even) svg { inset-inline: 6px auto; transform: scale(-1, 1); }
+.wp-about__bubble:nth-child(n+3) { padding-block: 12px 0; }
+.wp-about__bubble:nth-child(n+3) svg { inset-block: 0 auto; transform: scale(1, -1); }
+.wp-about__bubble:nth-child(4) svg { transform: scale(-1, -1); }
+/* Next to the text the photos are exactly as high as the title and the
+   introduction, in every language: the block takes over that height and the
+   photos follow it (cqb). Below 840px they are under the text. */
+@media (min-width: 840px) {
+  .wp-about__hero { flex-wrap: nowrap; align-items: stretch; }
+  .wp-about__herotext { flex: 1 1 0; }
+  .wp-about__photos {
+    flex: 0 0 254px; container-type: size; grid-template: repeat(2, minmax(0, 1fr)) / auto auto;
+    justify-content: end; gap: 8px 14px;
+  }
+  .wp-about__bubble { inline-size: clamp(92px, 47cqb, 120px); }
+  .wp-about__bubble img { block-size: 100%; aspect-ratio: auto; }
+}
+
+/* The blue block. */
+.wp-about__why {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 36px 64px; padding: clamp(28px, 5vw, 64px);
+  border-radius: 24px; background: var(--gu-action); color: var(--gu-paper);
+}
+.wp-about__whytext { flex: 999 1 480px; min-inline-size: min(100%, 260px); display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.55; }
+.wp-about__whytitle { font-size: clamp(28px, 3.4vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+.wp-about__motto { flex: 1 1 260px; min-inline-size: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.wp-about__motto svg { display: block; inline-size: 100%; max-inline-size: 330px; block-size: auto; }
+.wp-about__motto p { font-size: 20px; font-weight: 600; line-height: 1.3; text-align: center; text-wrap: balance; }
+
+/* The five steps: one under the other, three and two, or five in a row; never one alone. */
+.wp-about__steps {
+  display: flex; flex-direction: column; gap: 32px; padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px);
+  border-radius: 24px; background: var(--gu-surface);
+}
+.wp-about__steps .wp-about__h2 { text-align: center; }
+.wp-about__steplist {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 20px; margin: 0; padding: 0; list-style: none;
+}
+.wp-about__step { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 14px 18px; }
+.wp-about__stepicon {
+  flex: none; display: flex; align-items: center; justify-content: center; inline-size: 68px; block-size: 68px;
+  border-radius: 20px; background: var(--gu-paper);
+}
+.wp-about__steptext { flex: 1 1 150px; min-inline-size: min-content; }
+.wp-about__steptext p { margin-block-start: 6px; font-size: 16px; line-height: 1.5; }
+@media (min-width: 700px) {
+  .wp-about__steplist { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wp-about__step { grid-column: span 2; flex-flow: column; }
+  .wp-about__steptext { flex: none; }
+  .wp-about__step:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (min-width: 1180px) {
+  .wp-about__steplist { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .wp-about__step, .wp-about__step:nth-child(4) { grid-column: auto; }
+}
+
+/* Three columns: everyone can take part. */
+.wp-about__everyone { display: flex; flex-direction: column; gap: 28px; }
+.wp-about__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 32px 28px; }
+.wp-about__columns h3 { font-size: 22px; }
+.wp-about__columns p { margin-block-start: 8px; font-size: 17px; line-height: 1.5; }
+
+/* Who we are, next to where we stand. */
+.wp-about__two {
+  display: flex; flex-wrap: wrap; gap: 40px 72px; padding-block-start: clamp(40px, 5vw, 64px);
+  border-block-start: 1px solid color-mix(in srgb, var(--gu-action) 12%, var(--gu-surface));
+}
+.wp-about__who, .wp-about__where { flex: 1 1 320px; min-inline-size: 0; display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.55; }
+.wp-about__where { gap: 20px; line-height: 1.5; }
+.wp-about__timeline { margin: 0; padding: 0; list-style: none; }
+.wp-about__moment { position: relative; padding-inline-start: 46px; }
+.wp-about__moment h3 { margin-block-end: 4px; line-height: 28px; }
+.wp-about__moment::before {
+  content: ''; position: absolute; inset-block-start: 4px; inset-inline-start: 4px; inline-size: 20px; block-size: 20px;
+  border-radius: 50%; background: var(--gu-action);
+}
+.wp-about__moment--now { padding-block-end: 26px; }
+.wp-about__moment--now::before { background: var(--gu-highlight); }
+.wp-about__moment--now::after {
+  content: ''; position: absolute; inset-block: 28px 0; inset-inline-start: 12px; inline-size: 4px; background: var(--gu-fg-1);
+}
+.wp-about__moment ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-inline-start: 20px; list-style: disc; }
+
+/* Will you help build it. */
+.wp-about__join {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px;
+  padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: var(--gu-surface);
+}
+.wp-about__jointext { flex: 1 1 320px; min-inline-size: 0; display: flex; flex-direction: column; gap: 10px; font-size: 18px; line-height: 1.5; }
+.wp-about__actions { display: flex; flex-wrap: wrap; gap: 12px; }

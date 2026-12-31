@@ -53,7 +53,7 @@ def test_stored_values_stay_codes(app):
     assert set(status.STATUS_LABELS) == {'reader', 'contributor', 'voter', 'moderator', 'senior'}
     assert set(quality.CRITERIA_LABELS) == {'K1', 'K2', 'K3'}
     # 'versie': a new version of a proposal (PROPOSAL_DIALOGUE, step 2, 30 December 2026).
-    assert notifications.CATEGORY_KEYS == ('reactie', 'voorstel', 'gevolgd', 'uitslag', 'feit', 'versie', 'event', 'eventmelding', 'grafiek', 'melding',
+    assert notifications.CATEGORY_KEYS == ('reactie', 'voorstel', 'gevolgd', 'uitslag', 'feit', 'versie', 'event', 'eventmelding', 'grafiek', 'melding', 'hidden',
                                            'bezwaar', 'betwist')
     assert {section for _k, section, *_r in notifications.CATEGORIES} == {'deelname', 'moderatie'}
     with app.test_request_context('/'):

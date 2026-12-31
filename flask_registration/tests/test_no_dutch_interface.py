@@ -52,7 +52,7 @@ TRANSLATIONS = os.path.join(os.path.dirname(__file__), '..', 'app', 'translation
 
 PAGES = [
     # public
-    '/', '/about', '/faq', '/manifest', '/manifest/landen', '/spelregels', '/privacy', '/gerhardtop',
+    '/', '/about', '/faq', '/ai', '/manifest', '/manifest/landen', '/spelregels', '/privacy', '/gerhardtop',
     '/achtergrond',
     # forum and issue
     '/forum', '/forum/gesloten', '{thread}', '/gesprekken', '{issue}', '{issue}?vergroot=feiten', '{issue}?vergroot=voorstellen',
@@ -89,13 +89,13 @@ class _Visible(HTMLParser):
             self.texts.append(a['value'])
         if tag == 'script':
             self._script = True
-        elif tag in ('style', 'template'):
+        elif tag in ('style', 'template') or a.get('translate') == 'no' and tag == 'pre':   # a prompt on /ai
             self._skip += 1
 
     def handle_endtag(self, tag):
         if tag == 'script':
             self._script = False
-        elif tag in ('style', 'template') and self._skip:
+        elif tag in ('style', 'template', 'pre') and self._skip:
             self._skip -= 1
 
     def handle_data(self, data):

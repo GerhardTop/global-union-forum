@@ -475,6 +475,17 @@ msgstr "Bekijk de uitslag per aanbeveling"
 msgid "Vote on the summary proposal later"
 msgstr "Stem straks over de samenvattende aanbeveling"
 
+msgctxt "ai prompt"
+msgid "Issues and proposals"
+msgstr "Vraagstukken en aanbevelingen"
+
+msgctxt "ai prompt"
+msgid "With a proposal"
+msgstr "Bij een aanbeveling"
+
+msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
+msgstr "Een moderator kan een keurmerk of verplaatsing van de AI aanpassen. Is je bijdrage verplaatst? Dan kun je binnen zeven dagen bezwaar maken, en een mens beslist. De AI stemt niet en doet geen aanbevelingen."
+
 msgid "A proposal you reacted to or support has been changed"
 msgstr "Een aanbeveling waarop je reageerde of die je steunt, is aangepast"
 

@@ -460,6 +460,17 @@ msgstr "Vota después la recomendación de síntesis"
 msgid "Discuss what should go into it"
 msgstr "Habla sobre lo que debe incluir"
 
+msgctxt "ai prompt"
+msgid "Issues and proposals"
+msgstr "Cuestiones y recomendaciones"
+
+msgctxt "ai prompt"
+msgid "With a proposal"
+msgstr "Con una recomendación"
+
+msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
+msgstr "Un moderador puede cambiar un sello de calidad o un traslado hecho por la IA. ¿Se ha movido tu contribución? Entonces puedes presentar una objeción en un plazo de siete días, y decide una persona. La IA no vota ni hace recomendaciones."
+
 msgid "A proposal you reacted to or support has been changed"
 msgstr "Se ha modificado una recomendación a la que respondiste o que apoyas"
 

@@ -29,7 +29,8 @@ QUALITY = 'quality'
 ENFORCEMENT = 'enforcement'
 BACKGROUND_FIGURES = 'background_figures'
 AREA = 'area'
-PURPOSES = (TRANSLATION, QUALITY, ENFORCEMENT, BACKGROUND_FIGURES, AREA)
+CHECK = 'check'
+PURPOSES = (TRANSLATION, QUALITY, ENFORCEMENT, BACKGROUND_FIGURES, AREA, CHECK)
 # The tasks that can wait: skipped above the monthly limit.
 OPTIONAL = frozenset({BACKGROUND_FIGURES, AREA})
 
@@ -177,3 +178,44 @@ def purge(now=None):
     t = _table()
     with db.engine.begin() as conn:
         return conn.execute(t.delete().where(t.c.created_at < cutoff)).rowcount or 0
+
+
+# ── The hourly check (the tick) ──────────────────────────────────────────────
+
+OK, TEMPORARY, ACCOUNT = 'ok', 'temporary problem', 'no credit or key not working'
+# This request is always the same and always valid, so a refusal is about the
+# account: 400 no credit or the own spend limit, 401 key, 402 billing, 403
+# permission, 404 no access to the model.
+_ACCOUNT_STATUS = frozenset({400, 401, 402, 403, 404})
+_SPEND_LIMIT = 'enforced_spend_limit_reached'   # a 429 that waiting does not solve
+
+
+def problem(exc):
+    """ACCOUNT or TEMPORARY, for an exception of the check."""
+    if getattr(exc, 'status_code', None) in _ACCOUNT_STATUS:
+        return ACCOUNT
+    body = getattr(exc, 'body', None)
+    error = body.get('error', body) if isinstance(body, dict) else {}
+    details = error.get('details') if isinstance(error, dict) else None
+    if isinstance(details, dict) and details.get('error_code') == _SPEND_LIMIT:
+        return ACCOUNT
+    return TEMPORARY
+
+
+def check(client=None):
+    """Does the AI answer? One call of one token, without any text of a
+    participant (so no task on the page How AI helps); about a quarter of a
+    dollar a year for two brands. Returns OK, TEMPORARY (a fault, busy, no connection) or ACCOUNT:
+    somebody has to do something. Never raises."""
+    from app import quality
+    try:
+        client = client or quality._client()
+        if client is None:
+            log.error('AI check: there is no key')
+            return ACCOUNT
+        create(client, CHECK, model=quality.JUDGE_MODEL, max_tokens=1, messages=[{'role': 'user', 'content': 'ok'}])
+        return OK
+    except Exception as exc:  # noqa: BLE001
+        found = problem(exc)
+        log.error('AI check: %s: %s: %s', found, type(exc).__name__, exc)
+        return found

@@ -245,7 +245,7 @@ def test_the_faq_says_why_16(app, lang, question):
 
 def test_the_privacy_statement(app):
     html = _req(_client(app), 'GET', '/privacy').get_data(as_text=True)
-    assert 'Laatst bijgewerkt: 21 december 2026' in html
+    assert 'Laatst bijgewerkt: 31 december 2026' in html
     assert 'Als je ze zelf invult, bij het aanmelden of in je profiel' in html
     assert 'Dat je hebt bevestigd dat je 16 jaar of ouder bent, en wanneer.' in html
     assert 'je echte naam en LinkedIn ook als je onder je eigen naam meedoet' in html

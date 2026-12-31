@@ -1783,7 +1783,7 @@ def forum_post_verwijderen(post_id):
     # branch of it), worked out before the delete takes the author away.
     back = post_url(post) if dialogue_on() and _proposal_of(post) is not None else None
     post.body = Post.DELETED_BODY
-    content_i18n.invalidate(post)
+    quality.forget_text(post)
     post.user_id = None
     # Gedeelde placeholder i.p.v. per-post gok — zelfde principe als de
     # migratie-backfill van bestaande tombstones (zie _migrate_username_and_backfill).
@@ -1846,7 +1846,7 @@ def _quality_page_visible(post, award):
     bijdrage die wegens de gedragsregels uit het gesprek is, heeft geen
     keurmerk (fase D), dus ook geen pagina."""
     case = post.conduct_case
-    return (award is not None and award.status == 'toegekend' and not post.is_fact
+    return (award is not None and award.status == 'toegekend' and not post.is_fact and not post.is_deleted_body
             and not (case is not None and case.removes_from_thread))
 
 
@@ -1861,6 +1861,7 @@ def forum_quality_page(post_id):
     if not _quality_page_visible(post, award):
         abort(404)
     return render_template('forum/quality.html', post=post, award=award,
+                           prompt=quality.without_earlier(award.prompt_text),
                            auto_translate=_auto_translate())
 
 

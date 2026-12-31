@@ -3848,6 +3848,29 @@ select[size="0"]:not([multiple]) {
 .gu-faq__answer { padding: 0 18px 16px; color: var(--gu-fg-2); line-height: 1.6; }
 .gu-faq__answer p { margin: 0; }
 .gu-faq__answer a { color: var(--gu-link); }
+.gu-faq__answer ul { margin: 8px 0 0; padding-inline-start: 20px; }
+
+/* How AI helps (/ai): the tasks, and the prompts in the list of the FAQ. */
+.gu-ai section { margin-block-start: 36px; }
+.gu-ai h2 { margin: 0 0 12px; font-size: 1.25rem; font-weight: 600; color: var(--gu-fg-1); }
+.gu-ai p, .gu-ai dd { margin: 0; line-height: 1.6; color: var(--gu-fg-1); }
+.gu-ai .gu-ai__lead { margin-block-start: 12px; }
+.gu-ai__list { display: grid; gap: 14px; margin: 0; }
+.gu-ai__list dt { font-weight: 600; color: var(--gu-fg-1); }
+.gu-ai .gu-faq__list { margin-block-start: 16px; }
+.gu-ai__task { padding: 0 18px 18px; }
+.gu-ai .gu-ai__meta { font-size: 0.875rem; color: var(--gu-fg-2); }
+.gu-ai__task h3 { margin: 16px 0 6px; font-size: 0.875rem; font-weight: 600; color: var(--gu-fg-1); }
+.gu-ai__prompt {
+  margin: 0; padding: 12px; max-block-size: 360px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  border-radius: 6px; background: var(--gu-bg-soft); color: var(--gu-fg-1); font-family: var(--gu-font-mono);
+  font-size: 0.8125rem; line-height: 1.5;
+}
+.gu-ai__earlier { margin-block-start: 8px; font-size: 0.875rem; }
+.gu-ai__earlier summary { cursor: pointer; color: var(--gu-link); }
+.gu-ai__earlier .gu-ai__prompt { margin-block-start: 8px; }
+.gu-qthread__ai { margin-block-start: 6px; font-size: 0.8125rem; }
+.gu-rules__more { color: var(--gu-fg-2); }
 
 /* ── Herontwerp stap 5: feiten koppelen aan een voorstel ────────────────── */
 .gu-factchoices { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -4438,6 +4461,9 @@ select[size="0"]:not([multiple]) {
 .gu-mrow__more[open] { flex-basis:100%; }
 .gu-mrow__more[open] > summary { margin-inline-start:auto; width:max-content; }
 .gu-mrow__panel { margin-top:12px; padding:14px 16px; background:var(--mod-n50); border:1px solid var(--mod-border); border-radius:10px; }
+/* The whole text the AI took away, behind Review. */
+.gu-mrow__full { margin:0 0 14px; font-size:14px; line-height:1.55; color:var(--mod-ink); }
+.gu-mrow__full p { margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
 .gu-pill--ctx { max-width:260px; overflow:hidden; text-overflow:ellipsis; color:var(--mod-ink); }
 .gu-pill--ctx .gu-arrow { flex:0 0 auto; color:var(--mod-accent); width:10px; height:6px; }
 .gu-mod-group { margin:0 0 26px; }

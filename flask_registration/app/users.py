@@ -185,6 +185,9 @@ def anonymise(user, actor, reason):
     user.can_organise_events = False
     user.organise_granted_by_id = None
     user.organise_granted_at = None
+    # The copies of hidden spam stay their 90 days, like their contributions, without the account.
+    from app.models import SpamCopy
+    SpamCopy.query.filter_by(user_id=user.id).update({SpamCopy.user_id: None}, synchronize_session=False)
     # The name snapshots on their posts (the fallback display) go too.
     Post.query.filter(Post.user_id == user.id).update(
         {Post.author_name: '', Post.author_username: DELETED_HANDLE}, synchronize_session=False)

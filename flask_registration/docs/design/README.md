@@ -86,6 +86,7 @@ In de repo heten deze tokens --gu-* (colors_and_type.css); ze komen grotendeels 
 
 - `homepage.html`: de home (`app/templates/brands/wp/index.html`);
 - `vraagstuk-fase1.html` tot en met `vraagstuk-fase5.html`: de pagina van een vraagstuk in elke fase, met de fasebalk en het blok "Nu, Wat kun jij doen?, Daarna" (`issues/_phase_guide.html`, instelling `PHASE_GUIDE`);
-- `schermen/`: schermafdrukken van elk ontwerp op 1280 en 390 pixels.
+- `over-ons.html`: Over ons (`app/templates/brands/wp/about.html`, 30 december 2026), met de foto's uit `app/static/brands/wp/assets/`. De `cqi`-maten komen van het ontwerpprogramma; de site gebruikt `vw` met `clamp`;
+- `schermen/`: schermafdrukken van de home en de vijf fasen op 1280 en 390 pixels.
 
 Open de pagina's los in een browser; ze laden Inter van Google, de site doet dat niet. Maten en kleuren komen uit `kit.css`, de tokens van het merk (`COLORS` in `app/tenants.py`) en `app/static/brands/wp/brand.css`. Waar de site afwijkt en waarom, staat in `docs/multitenant-plan.md` (16). De drie voorbeeldpagina's van stap 3 (B13) zijn vervangen.

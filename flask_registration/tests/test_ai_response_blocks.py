@@ -136,7 +136,7 @@ def test_the_choice_of_background_figures_after_a_thinking_block(app, db, make_u
     assert len(_charts(issue)) == 1
 
 
-def test_the_figures_ask_reads_text_blocks_only():
+def test_the_figures_ask_reads_text_blocks_only(app):
     class Only:
         messages = None
 

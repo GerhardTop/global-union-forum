@@ -22,7 +22,7 @@
       {% for question, answer in questions %}
       <details class="gu-faq__item" id="{{ (anchors or {}).get(question) or 'faq-%d-%d' | format(t, loop.index) }}">
         <summary class="gu-faq__question">{{ question }}</summary>
-        <div class="gu-faq__answer"><p>{{ answer }}</p></div>
+        <div class="gu-faq__answer"><p>{{ answer }}</p>{% if answer.items_list %}<ul>{% for item in answer.items_list %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}</div>
       </details>
       {% endfor %}
     </div>

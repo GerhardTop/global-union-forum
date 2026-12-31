@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{#
+  How AI helps (/ai): what the AI does, what people decide, and the prompts
+  as the code sends them (app/ai_prompts.py). One page for every brand. It
+  explains how the system works on purpose: an exception to T3 and T4
+  (decision Gerhard, 30 December 2026). Context: tasks, show_area, show_figures.
+#}
+{% block title %}{{ _('How AI helps') }} · {{ site_short }}{% endblock %}
+
+{% macro prompt(text, lang) %}<pre class="gu-ai__prompt" lang="{{ lang }}" translate="no" tabindex="0">{{ text }}</pre>{% endmacro %}
+
+{% block content %}
+{% from '_back.html' import back with context %}
+{% set mail %}<a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a>{% endset %}
+<div class="gu-profile gu-ai">
+  {{ back(_('Ground rules'), url_for('main.spelregels')) }}
+  <div class="gu-profile__head">
+    <h1 class="gu-profile__title">{# TRANSLATORS: the title of the page about what the AI does. #}{{ _('How AI helps') }}</h1>
+    <p class="gu-ai__lead">{# TRANSLATORS: page How AI helps, the introduction; %(site)s is the name of the platform. #}{{ _('On %(site)s, AI reads along. Here you can see what the AI does, what people decide and which instructions (prompts) the AI gets.', site=site_name) }}</p>
+  </div>
+
+  <section>
+    <h2>{# TRANSLATORS: page How AI helps, a heading. #}{{ _('What the AI does') }}</h2>
+    <dl class="gu-ai__list">
+      <div><dt>{# TRANSLATORS: page How AI helps, a task: the quality mark of a contribution. #}{{ pgettext('ai', 'Quality mark') }}</dt>
+        <dd>{# TRANSLATORS: page How AI helps, about the quality mark. #}{{ _('The AI checks whether a contribution gives a new argument, or a new fact with a source. Style and spelling do not count.') }}</dd></div>
+      <div><dt>{# TRANSLATORS: page How AI helps, a task. #}{{ pgettext('ai', 'Facts') }}</dt>
+        <dd>{# TRANSLATORS: page How AI helps, about facts. #}{{ _('The AI checks whether there is a source, whether it can be found, whether it says where in the source the fact is, and whether the fact is new and on topic. The AI does not say whether a source is reliable.') }}</dd></div>
+      <div><dt>{{ _('Conduct rules') }}</dt>
+        <dd>{# TRANSLATORS: page How AI helps, about the conduct rules. #}{{ _('When a rule is clearly broken, the AI moves a contribution to the public background page at once. The AI hides spam and gross abuse. When in doubt, a moderator decides.') }}</dd></div>
+      <div><dt>{# TRANSLATORS: page How AI helps, a task. #}{{ pgettext('ai prompt', 'Issues and proposals') }}</dt>
+        <dd>{# TRANSLATORS: page How AI helps, about issues and proposals ("these"). #}{{ _('The AI never removes these. When in doubt, a moderator gets a notification.') }}</dd></div>
+      <div><dt>{# TRANSLATORS: page How AI helps, a task. #}{{ pgettext('ai', 'Translating') }}</dt>
+        <dd>{# TRANSLATORS: page How AI helps, about translating. #}{{ _('The AI translates texts. You can always see the original.') }}</dd></div>
+      {%- if show_area %}
+      <div><dt>{# TRANSLATORS: page How AI helps, a task: the area an issue is about. #}{{ pgettext('ai', 'Area') }}</dt>
+        <dd>{# TRANSLATORS: page How AI helps, about the area of an issue (a town, a country, the world). #}{{ _('If an older issue has no area yet, the AI can work it out.') }}</dd></div>
+      {%- endif %}
+      {%- if show_figures %}
+      <div><dt>{# TRANSLATORS: page How AI helps, a task: charts with figures from open sources. #}{{ pgettext('ai', 'Background figures') }}</dt>
+        <dd>{# TRANSLATORS: page How AI helps, about the background figures. #}{{ _('The AI chooses charts for an issue; the figures come straight from open sources.') }}</dd></div>
+      {%- endif %}
+    </dl>
+  </section>
+
+  <section>
+    <h2>{# TRANSLATORS: page How AI helps, a heading. #}{{ _('What people decide') }}</h2>
+    <p>{# TRANSLATORS: page How AI helps. #}{{ _('A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals.') }}</p>
+  </section>
+
+  <section>
+    <h2>{# TRANSLATORS: page How AI helps, a heading. #}{{ _('When it goes wrong') }}</h2>
+    <p>{# TRANSLATORS: page How AI helps; {{ mail }} is an email address. #}{% trans mail=mail %}AI makes mistakes. If you see one, report it at the contribution or email {{ mail }}.{% endtrans %}</p>
+  </section>
+
+  <section>
+    <h2 id="opdrachten">{# TRANSLATORS: page How AI helps, the heading above the prompts. #}{{ _('The instructions') }}</h2>
+    <p>{# TRANSLATORS: page How AI helps, above the prompts. #}{{ _('The instructions are in English. Only the rule about the language of the answer is in that language. The text of the conversation is added each time.') }}</p>
+    <div class="gu-faq__list">
+      {%- for task in tasks %}
+      <details class="gu-faq__item" id="opdracht-{{ task.key }}">
+        <summary class="gu-faq__question">{{ task.label }}</summary>
+        <div class="gu-ai__task">
+          <p class="gu-ai__meta">{# TRANSLATORS: page How AI helps, under a task: the AI model and the date of the last change of the prompt. #}{{ _('Model: %(model)s. Last changed: %(date)s.', model=task.model, date=task.changed | dateformat('long')) }}</p>
+          {%- for part in task.parts %}
+          <h3>{{ part.label }}</h3>
+          {{ prompt(part.text, part.lang) }}
+          {%- for version in part.earlier %}
+          <details class="gu-ai__earlier">
+            <summary>{# TRANSLATORS: page How AI helps: an earlier version of a prompt, with the date from which it was used. #}{{ _('Earlier version of %(date)s', date=version.date | dateformat('long')) }}</summary>
+            {{ prompt(version.text, part.lang) }}
+          </details>
+          {%- endfor %}
+          {%- endfor %}
+        </div>
+      </details>
+      {%- endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

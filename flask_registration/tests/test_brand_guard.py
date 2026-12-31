@@ -18,6 +18,8 @@ TEXT = {'.py', '.html', '.js', '.css', '.json', '.svg', '.txt', '.vtt', '.webman
 ALLOWED = {
     'app/tenants.py': (13, 'the settings of gu (its names, addresses and sender) in the register'),
     'app/faq.py': (8, 'the FAQ themes of gu (the platform and its manifesto), shown only with FAQ_THEMES gu'),
+    'app/templates/brands/wp/about.html': (2, 'the other initiative of DemocracyXL, its name and address once each, on the page '
+                                              'About of Wikipolitics (decision Gerhard, 30 December 2026)'),
     'app/routes/forum.py': (15, 'the demo content and demo accounts of gu, made only with DEMO_CONTENT'),
 }
 

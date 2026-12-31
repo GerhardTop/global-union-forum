@@ -258,6 +258,7 @@ def test_every_extracted_msgid_is_in_the_catalog(lang):
 # NL translations identical to their msgid, on purpose. Anything else that
 # stays identical is a Dutch msgid or an untranslated English text.
 SAME_IN_DUTCH = {
+    'Student': 'een foto in de FAQ van Wikipolitics: hetzelfde woord (30 december 2026)',
     'in %(name)s': 'het gebied van een filter na "een vraagstuk": "in" is ook Nederlands (27 december 2026)',
     '%(min)s min': 'afkorting van minuten is gelijk (stap 1u, uitlegvideo)',
     '‘%(text)s’': 'de aanhalingstekens rond een naam of titel zijn in het Nederlands dezelfde als in het Engels (T11)',
@@ -290,6 +291,7 @@ SAME_IN_DUTCH = {
 # German translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_de.md).
 SAME_IN_GERMAN = {
+    'Student': 'a photo in the FAQ of Wikipolitics: the same word (30 December 2026)',
     'in %(name)s': 'das Gebiet eines Filters nach "eine Fragestellung": "in" ist auch Deutsch',
     'Definition': 'gleich im Deutschen',
     'Freedom for all': 'Slogan, nicht übersetzen',
@@ -334,6 +336,7 @@ SAME_IN_SPANISH = {
 # French translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_fr.md).
 SAME_IN_FRENCH = {
+    'Dialogue': 'step 2 on the page About of Wikipolitics: the same word (30 December 2026)',
     '%(min)s min': 'l’abréviation de minutes est identique (étape 1u, vidéo explicative)',
     'https://… p. 12': 'exemple dans le champ de la source : p. abrège page',
     'Licence': 'identique en français',

@@ -12,7 +12,7 @@ rendered as Markup; the rest is plain text that the template escapes.
 Extract with: pybabel extract -F babel.cfg -k lazy_gettext -c TRANSLATORS: -o messages.pot app
 """
 from flask_babel import lazy_gettext
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
 # TRANSLATORS: faq, antwoord met een link naar de privacy-pagina
 _PRIVACY = lazy_gettext('As little as possible. Your username, your email address for recovery and what you post '
@@ -53,6 +53,19 @@ _EVENT_ORGANISE_Q = lazy_gettext('How do I organise an event?')
 # Step 1o3: no request any more; a moderator gives the right.
 _EVENT_ORGANISE = lazy_gettext('You need permission from a moderator for this. With it, you make an event on the '
                                'page <a href="%(url)s">Events</a>.')
+# 30 December 2026: added to the answers about the quality mark and about the ground rules.
+# TRANSLATORS: faq, added to two answers; the link opens the page How AI helps. Keep the <a> tag.
+_AI_MORE = lazy_gettext('Read also <a href="%(url)s">how AI helps</a>.')
+# TRANSLATORS: faq, antwoord 3.4
+_QUALITY_MARK = lazy_gettext('A medal that is given automatically to a contribution that moves the discussion forward. '
+                             'That can be a new argument or support with a source. No quality mark is not a '
+                             'punishment. Style and language skills do not count.')
+# TRANSLATORS: faq, antwoord 3.6
+_RULES = lazy_gettext('There are conduct rules: stay respectful, stay on topic and one account per person. These are '
+                      'enforced. There are also quality guidelines, such as well-founded and concrete. These are '
+                      'rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public '
+                      'background page with an explanation. You can object to that there. Nothing is removed for good. '
+                      'Only pure spam and gross abuse are hidden completely.')
 _DOUBLE_VOTING = lazy_gettext('It cannot be prevented completely. A new account starts at zero and has to earn the '
                               'right to vote first, with quality contributions. One account per person is a rule, and '
                               'moderation steps in when there is abuse. This makes mass fake voting a lot of work for '
@@ -68,6 +81,41 @@ _AGE = lazy_gettext('In the Netherlands and much of Europe you can give consent 
 # A brand's own themes come first on its page; their texts may name the
 # platform (%(site)s) and its address (%(mail)s).
 BRAND_THEMES = {}
+
+# The photos on the page About of Wikipolitics, with their makers and licences (30 December 2026).
+# TRANSLATORS: faq of Wikipolitics; a list of the photos comes after this.
+_PHOTOS = lazy_gettext('The photos on the page About come from Wikimedia Commons and are free to use. We cropped them and '
+                       'made the background white.')
+_COMMONS = 'https://commons.wikimedia.org/wiki/File:'
+_CC_BY = ('CC BY 2.0', 'https://creativecommons.org/licenses/by/2.0/')
+_CC0 = ('CC0', None)
+_PHOTO_LIST = (
+    # TRANSLATORS: faq of Wikipolitics: a photo in the list, before its maker.
+    (lazy_gettext('Woman in the kitchen'), 'Shixart1985', _CC_BY,
+     'Woman_working_on_a_laptop_in_a_modern_kitchen,_focusing_on_tasks.jpg'),
+    # TRANSLATORS: faq of Wikipolitics: a photo in the list (a student), before its maker.
+    (lazy_gettext('Student'), 'waketechcc', _CC0, 'WTC02396_(53115976635).jpg'),
+    # TRANSLATORS: faq of Wikipolitics: a photo in the list, before its maker.
+    (lazy_gettext('Woman on the sofa'), 'Christina Morillo', _CC0, 'Pexels-christina-morillo-1181498.jpg'),
+    # TRANSLATORS: faq of Wikipolitics: a photo in the list, before its maker.
+    (lazy_gettext('Woman with a pencil'), 'Jan Vašek', _CC0, 'Laptop_and_girl_biting_pencil-pixabay.jpg'),
+)
+
+
+class _WithList(str):
+    """An answer with a list under it (faq.html)."""
+    items_list = ()
+
+
+def _photos():
+    answer, rows = _WithList(_PHOTOS), []
+    for name, maker, (licence, url), file in _PHOTO_LIST:
+        shown = Markup('<a href="{}" rel="noopener">{}</a>').format(url, licence) if url else licence
+        rows.append(Markup('<a href="{}" rel="noopener">{}</a>, {}, {}').format(_COMMONS + file, str(name), maker,
+                                                                                shown))
+    answer.items_list = tuple(rows)
+    return answer
+
 
 # Step 4 (E, teksten.md): the theme of Wikipolitics, About Wikipolitics.
 # TRANSLATORS: the title of a FAQ theme and of the page About; %(site)s is the name of the platform.
@@ -107,13 +155,19 @@ _WP_THEME = (_ABOUT_SITE, [
                   'see how it works.')),
     # TRANSLATORS: faq of Wikipolitics.
     (lazy_gettext('Who is behind it?'),
-     # TRANSLATORS: faq of Wikipolitics.
-     lazy_gettext('Gerhard Top took the initiative. We are setting up a non-profit foundation and are looking for '
-                  'people who want to help build it.')),
+     # TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform, DemocracyXL that of the foundation.
+     lazy_gettext('Gerhard Top took the initiative. %(site)s belongs to DemocracyXL, a foundation being set up. We are '
+                  'looking for people who want to help build it.')),
     # TRANSLATORS: faq of Wikipolitics.
     (lazy_gettext('How can I help?'),
      # TRANSLATORS: faq of Wikipolitics; %(mail)s is an email address.
      lazy_gettext('Take part in an issue, invite someone who thinks differently about it, or email %(mail)s.')),
+    # TRANSLATORS: faq of Wikipolitics.
+    (lazy_gettext('Where do the photos come from?'), _PHOTOS),
+    # TRANSLATORS: faq of Wikipolitics.
+    (lazy_gettext('I am in a photo and do not want that. What can I do?'),
+     # TRANSLATORS: faq of Wikipolitics; %(mail)s is an email address.
+     lazy_gettext('Email %(mail)s. Then we will replace the photo.')),
 ])
 
 FAQ = [
@@ -194,19 +248,13 @@ FAQ = [
                        'The participants can then vote on that again.')),
         # TRANSLATORS: faq, vraag 3.4 en antwoord 3.4
         (lazy_gettext('What is the quality mark?'),
-         lazy_gettext('A medal that is given automatically to a contribution that moves the discussion forward. That '
-                       'can be a new argument or support with a source. No quality mark is not a punishment. Style and '
-                       'language skills do not count.')),
+         _QUALITY_MARK),
         # TRANSLATORS: faq, vraag 3.5 en antwoord 3.5
         (lazy_gettext('How do I earn the right to vote?'),
          _VOTING_RIGHT),
         # TRANSLATORS: faq, vraag 3.6 en antwoord 3.6
         (lazy_gettext('Which ground rules apply, and what happens when they are broken?'),
-         lazy_gettext('There are conduct rules: stay respectful, stay on topic and one account per person. These are '
-                       'enforced. There are also quality guidelines, such as well-founded and concrete. These are '
-                       'rewarded and not enforced. When a rule is clearly broken, a contribution moves to a public '
-                       'background page with an explanation. You can object to that there. Nothing is removed for good. '
-                       'Only pure spam and gross abuse are hidden completely.')),
+         _RULES),
         # TRANSLATORS: faq, vraag 3.7 en antwoord 3.7
         (lazy_gettext('How do you prevent double voting or fake accounts?'),
          _DOUBLE_VOTING),
@@ -288,7 +336,8 @@ def themes(participants=False, events=False):
         rows = []
         if index in BRAND_THEMES:
             # A brand's own theme: first, its texts with the name and address of the platform.
-            first.append((_named(theme, names), [(_named(q, names), _named(a, names)) for q, a in questions]))
+            first.append((_named(theme, names), [(_named(q, names), _photos() if a is _PHOTOS else _named(a, names))
+                                                for q, a in questions]))
             continue
         for question, answer in questions:
             if answer is _PARTICIPANTS and not participants:
@@ -297,6 +346,9 @@ def themes(participants=False, events=False):
                 continue
             if answer is _PRIVACY:
                 answer = Markup(str(answer) % {'url': '/privacy'})
+            elif answer is _QUALITY_MARK or answer is _RULES:
+                from flask import url_for
+                answer = escape(str(answer)) + ' ' + Markup(str(_AI_MORE) % {'url': url_for('main.ai')})
             elif answer is _VOTING_RIGHT:
                 from app import status
                 answer = str(answer) % status.get_thresholds()

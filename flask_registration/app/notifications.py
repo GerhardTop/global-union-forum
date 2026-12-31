@@ -61,6 +61,9 @@ CATEGORIES = (
     # TRANSLATORS: notification setting: the chart you asked for with "Other chart" or "Ask for a chart".
     ('grafiek', 'deelname', lazy_gettext('The chart you asked for'), None, False),
     ('melding', 'moderatie', lazy_pgettext('notification setting', 'A new report to handle'), None, False),
+    # 31 December 2026: the AI hid a contribution as spam (app/conduct.hide).
+    # TRANSLATORS: notification setting for moderators: the AI hid a contribution as spam or abuse.
+    ('hidden', 'moderatie', lazy_gettext('A contribution the AI hid as spam'), None, False),
     ('bezwaar', 'moderatie', lazy_pgettext('notification setting', 'A new objection to a decision'),
      lazy_gettext('Senior moderators'), True),
     ('betwist', 'moderatie', lazy_gettext('A challenged fact'), lazy_gettext('Senior moderators'), True),
@@ -77,7 +80,7 @@ def dialogue_enabled():
 # Defaults per category: (app, email).
 DEFAULTS = {
     'reactie': (True, False), 'voorstel': (True, True), 'gevolgd': (True, False), 'uitslag': (True, True),
-    'feit': (True, False), 'versie': (True, False), 'event': (True, False), 'eventmelding': (True, False), 'grafiek': (True, False), 'melding': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
+    'feit': (True, False), 'versie': (True, False), 'event': (True, False), 'eventmelding': (True, False), 'grafiek': (True, False), 'melding': (True, False), 'hidden': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
 }
 
 
@@ -433,6 +436,8 @@ _LINES = {
     'feit': lazy_gettext('Your fact is being challenged.'),
     'feit_resolved': lazy_gettext('Your challenged fact has been resolved.'),
     'melding': lazy_gettext('A new report to handle.'),
+    # TRANSLATORS: notification for moderators, also the subject of its email without the full stop.
+    'hidden': lazy_gettext('The AI hid a contribution as spam.'),
     'bezwaar': lazy_gettext('A new objection to a decision.'),
     'betwist': lazy_gettext('A fact is being challenged.'),
     # TRANSLATORS: notification for the organiser of an event: something new on the manage page of their event.
@@ -488,6 +493,9 @@ def _notification_line(n, lang):
             url = url_for('issues.show', issue_id=issue.id)
         else:
             url = url_for('profile.meldingen')
+    elif n.category == 'hidden':
+        url = url_for('admin.moderator_dashboard', stroom='ai', alle=1) + (
+            f'#hidden-{n.post_id}' if n.post_id is not None else '#ai-verwijderd')
     elif n.category == 'bezwaar':
         url = dashboard + '#bezwaren'
     elif n.category == 'betwist':
@@ -738,6 +746,8 @@ _SUBJECTS = {
     'versie': lazy_gettext('A proposal has been changed'),
     'event': lazy_gettext('News about an event you take part in'),
     'melding': lazy_pgettext('email subject', 'A new report to handle'),
+    # TRANSLATORS: email subject for moderators.
+    'hidden': lazy_gettext('The AI hid a contribution as spam'),
     'bezwaar': lazy_pgettext('email subject', 'A new objection to a decision'),
     'betwist': lazy_gettext('A fact is being challenged'),
     'grafiek': lazy_gettext('The chart you asked for'),

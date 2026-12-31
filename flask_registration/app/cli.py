@@ -372,9 +372,9 @@ RESET_DELETE_TABLES = (
     'fact_charts', 'fact_disputes', 'fact_useful_votes', 'issue_event_days', 'issue_follows',
     'issue_followups', 'issue_participation_stats', 'issue_proposal_facts', 'issue_proposal_reads',
     'issue_proposal_supports', 'issue_proposal_versions', 'issue_proposal_votes', 'issue_proposals',
-    'issue_reads', 'issue_reports', 'issues', 'moderation_actions', 'notifications', 'post_likes',
+    'issue_reads', 'issue_reports', 'issues', 'judge_queue', 'moderation_actions', 'notifications', 'post_likes',
     'post_reports', 'posts', 'proposal_follows', 'proposal_reports', 'proposal_rounds', 'proposal_votes',
-    'proposals', 'quality_awards', 'quality_objections', 'quality_reports', 'round_votes', 'threads',
+    'proposals', 'quality_awards', 'quality_objections', 'quality_reports', 'round_votes', 'spam_copies', 'threads',
     'user_suspensions', 'user_warnings')
 # Columns of kept rows that may point at a deleted account: set to NULL.
 RESET_DETACH = (('users', 'deleted_by_id'), ('users', 'organise_granted_by_id'),
