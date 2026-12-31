@@ -447,6 +447,8 @@ def translate(obj, field, lang, client=None):
         return reused.text
     from app import quality
     translated = quality.translate_text(source, lang, client=client, kind=field_kind(obj, field))
+    if object_type(obj) == 'posts' and field == 'body' and quality._stored_body(obj.id) != source:
+        raise RuntimeError('the text changed or was deleted during the translation')
     set_translation(obj, field, lang, translated, is_machine=True)
     db.session.commit()
     return translated

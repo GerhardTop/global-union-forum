@@ -105,7 +105,7 @@
           <li>{{ _('Language of the contribution') }}: {{ (award.post_lang or '?') | upper }}</li>
         </ul>
         <p class="gu-quality__meta">{{ _('The AI judges the English (translated) text and leaves style, spelling and fluency out of consideration.') }}</p>
-        {{ prompt_block(award.prompt_text) }}
+        {{ prompt_block(prompt) }}
         {% endif %}
         {% if award.decided_by and award.source != 'ai' %}<p class="gu-quality__meta">{{ _('Confirmed by %(name)s', name=award.decided_by.public_name) }}</p>{% endif %}
       </li>

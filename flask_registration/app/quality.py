@@ -383,7 +383,7 @@ def translate_text(source, target_lang, client=None, kind='text'):
             # Why it failed, without the content: the stop reason and the kinds of blocks.
             log.warning('Translation refused (%s): model %s, stop_reason %s, blocks %s', problem, model, stop,
                         [getattr(block, 'type', '?') for block in (getattr(message, 'content', None) or [])])
-        raise TranslationRejected(f'{problem}: {answer[:80]!r}')
+        raise TranslationRejected(problem)   # without the text: this ends up in the log
     return answer
 
 
@@ -414,8 +414,9 @@ def judge_post(post_id):
     een oordeel is of de AI faalt. Gooit nooit."""
     try:
         post = db.session.get(Post, post_id)
-        if post is None or post.is_demo or post.quality_award is not None:
+        if post is None or post.is_demo or post.is_deleted_body or post.quality_award is not None:
             return None
+        judged_body = post.body
         client = _client()
         if client is None:
             return None
@@ -463,6 +464,9 @@ def judge_post(post_id):
         if response.stop_reason == 'refusal':
             current_app.logger.warning('Kwaliteitsbeoordeling geweigerd voor post %s', post_id)
             return None
+        # Deleted or edited while the AI was judging: this judgement is about a text that is gone.
+        if _stored_body(post_id) != judged_body:
+            return None
         data = json.loads(response_text(response))
         criterion = data['suggested_criterion'] if data['suggested_criterion'] in ('K1', 'K2') else None
         if post.is_fact:
@@ -476,7 +480,7 @@ def judge_post(post_id):
             # Alleen in de taal van de bijdrage (het origineel); lezers in een
             # andere taal zien dezelfde tekst, of een vertaling op verzoek.
             explanation=data['explanation'][:400],
-            prompt_text=_prompt_record(system, user_msg), model=JUDGE_MODEL,
+            prompt_text=without_earlier(_prompt_record(system, user_msg)), model=JUDGE_MODEL,
             decided_at=datetime.utcnow(),
         )
         verdict = data.get('conduct_verdict', 'none')
@@ -527,6 +531,75 @@ def _recalc_author(post):
 def _prompt_record(system, user_msg):
     """De prompt zoals hij naar de AI ging, leesbaar voor de discussiepagina."""
     return f'[system]\n{system}\n\n[user]\n{user_msg}'
+
+
+# What stands in a stored prompt instead of the contributions of others.
+EARLIER_LEFT_OUT = '(the earlier contributions of this conversation, not kept here)'
+
+
+def without_earlier(prompt):
+    """A stored prompt without the texts of the earlier contributions: those
+    are of other people, who can delete them. A prompt in another shape gives
+    None: then nobody knows what is in it. The last end marker counts, so a
+    contribution with that marker in its text cannot hide the rest."""
+    if not prompt:
+        return None
+    start_mark, end_mark = '<earlier>\n', '\n</earlier>\n\nNew contribution to assess:'
+    start, end = prompt.find(start_mark), prompt.rfind(end_mark)
+    if start == -1 or end < start:
+        return None
+    start += len(start_mark)
+    if prompt[start:end] == '(none)':
+        return prompt
+    return prompt[:start] + EARLIER_LEFT_OUT + prompt[end:]
+
+
+def _stored_body(post_id):
+    """The body as it is in the database now (None: the contribution is gone)."""
+    return db.session.query(Post.body).filter(Post.id == post_id).scalar()
+
+
+def _forget_in_prompts(thread_ids):
+    """The stored prompts of the other contributions in these conversations,
+    without the texts of earlier contributions."""
+    awards = (QualityAward.query.join(Post, QualityAward.post_id == Post.id)
+              .filter(Post.thread_id.in_(list(thread_ids)), QualityAward.prompt_text.isnot(None)))
+    for award in awards:
+        award.prompt_text = without_earlier(award.prompt_text)
+
+
+def _forget_in_log(post_ids):
+    """The start of the text that the log of moderators keeps with an action."""
+    from app.models import ModerationAction
+    ModerationAction.query.filter(ModerationAction.target_type == 'post',
+                                  ModerationAction.target_id.in_(list(post_ids))).update(
+        {ModerationAction.snapshot: None}, synchronize_session=False)
+
+
+def forget_text(post):
+    """The author deleted this contribution, but its row stays (there may be
+    replies): its text goes everywhere else too. The judgement stays without
+    the prompt, the explanations and the notes, because those can quote the
+    text; the same for the conduct decision. An objection nobody decided on is
+    about nothing any more and goes. Does not commit."""
+    from app import content_i18n
+    content_i18n.invalidate(post)
+    award = QualityAward.query.filter_by(post_id=post.id).first()
+    if award is not None:
+        content_i18n.invalidate(award)
+        award.prompt_text = award.explanation = award.moderator_note = award.conduct_explanation = None
+        for objection in list(award.objections):
+            db.session.delete(objection)
+    case = post.conduct_case
+    if case is not None:
+        case.body_snapshot = case.explanation = None
+        for objection in list(case.objections):
+            if objection.decision is None:
+                db.session.delete(objection)
+            else:
+                objection.text, objection.decision_note = '', None
+    _forget_in_prompts([post.thread_id])
+    _forget_in_log([post.id])
 
 
 def _schedule(func, arg, name):
@@ -817,6 +890,10 @@ def delete_for_posts(post_ids):
     # a bulk delete of the posts afterwards passes the ORM cleanup listener.
     from app import content_i18n
     content_i18n.delete_for('posts', post_ids)
+    # Their text also stands in the prompts of later contributions and in the log.
+    thread_ids = {tid for (tid,) in db.session.query(Post.thread_id).filter(Post.id.in_(post_ids))}
+    _forget_in_prompts(thread_ids)
+    _forget_in_log(post_ids)
 
 
 # ── Democontent ──────────────────────────────────────────────────────────
