@@ -392,6 +392,19 @@ body { color: var(--gu-fg-1); }
 .wp-about__bubble:nth-child(n+3) { padding-block: 12px 0; }
 .wp-about__bubble:nth-child(n+3) svg { inset-block: 0 auto; transform: scale(1, -1); }
 .wp-about__bubble:nth-child(4) svg { transform: scale(-1, -1); }
+/* Next to the text the photos are exactly as high as the title and the
+   introduction, in every language: the block takes over that height and the
+   photos follow it (cqb). Below 840px they are under the text. */
+@media (min-width: 840px) {
+  .wp-about__hero { flex-wrap: nowrap; align-items: stretch; }
+  .wp-about__herotext { flex: 1 1 0; }
+  .wp-about__photos {
+    flex: 0 0 254px; container-type: size; grid-template: repeat(2, minmax(0, 1fr)) / auto auto;
+    justify-content: end; gap: 8px 14px;
+  }
+  .wp-about__bubble { inline-size: clamp(92px, 47cqb, 120px); }
+  .wp-about__bubble img { block-size: 100%; aspect-ratio: auto; }
+}
 
 /* The blue block. */
 .wp-about__why {

@@ -205,3 +205,21 @@ def test_no_page_of_wikipolitics_is_wider_than_320px(local_view, lang):
     assert {path: r['status'] for path, r in result.items()} == {path: 200 for path in WP_PAGES}
     too_wide = {path: r for path, r in result.items() if r['html'] > 320 or r['body'] > 320}
     assert too_wide == {}
+
+
+@pytest.mark.parametrize('lang', ['nl', 'de', 'ja'])
+def test_the_photos_on_about_are_as_high_as_the_text(local_view, lang):
+    """Next to each other (from 840px) the photos are as high as the title and
+    the introduction, however the text wraps; on a narrow screen they are
+    under the text at their own size."""
+    base, node_path = local_view
+    run = subprocess.run(['node', os.path.join(HERE, 'browser', 'about_hero.js'), base, lang,
+                          '390', '768', '840', '1024', '1100', '1280', '1440'],
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=120)
+    assert run.returncode == 0, run.stderr
+    for width, r in json.loads(run.stdout).items():
+        assert r['beside'] == (int(width) >= 840), (width, r)
+        if r['beside']:
+            assert abs(r['photos'] - r['text']) <= 1, (width, r)
+        else:
+            assert r['photos'] > 240, (width, r)
