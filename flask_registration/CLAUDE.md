@@ -120,7 +120,7 @@ Besluit Gerhard, 31 december 2026: er werken vaak meer chats tegelijk aan deze r
 - Kijk bij de start welke andere branches en mappen open staan (`git worktree list`, `git branch -a`, en per map `git status`). Raken die dezelfde bestanden, meld dat dan eerst aan Gerhard.
 - Controleer voor elke commit de map, de branch en of alle wijzigingen van jezelf zijn. Voeg bestanden op naam toe.
 - Haal voor elke push het nieuwste main binnen, los conflicten op in je eigen map en draai alle tests (`scripts/check_and_push.sh`). Controleer ook dat er maar één laatste databasemigratie is. Deze app heeft geen genummerde migraties: alles loopt via `app/migrations.py` en `_prepare_database`. Kijk dus na het samenvoegen of de nieuwe tabellen, kolommen en eenmalige stappen van beide kanten er precies één keer in staan.
-- Er pusht maar één sessie tegelijk.
+- Er pusht maar één sessie tegelijk. `scripts/check_and_push.sh` bewaakt dat met een slot dat voor alle mappen op deze computer geldt en vanzelf vrijkomt als het script stopt; het weigert ook als het nieuwste main niet in je branch zit.
 - Ruim je map pas op als je werk op main staat en de tests op GitHub groen zijn. Gooi nooit werk van een andere sessie weg: geen `git reset --hard`, `git checkout -- .`, `git restore .`, `git clean` of kale `git stash` waar werk van een ander kan staan (de stash is van alle mappen samen).
 - Noem een sessie naar Gerhard toe altijd bij haar titel.
 
@@ -154,7 +154,7 @@ Pakketten en Python liggen overal vast (de Mac, GitHub en Render): Python in `.p
 
 `docs/architectuur-en-beveiliging.md` is het openbare overzicht van architectuur en beveiliging: werk het bij in dezelfde stap als een wijziging in de hosting, het uitrollen, de tests, de beveiliging, de sessies of de privacy, zonder open punten of zwakke plekken, geheimen, persoonlijke e-mailadressen of interne namen en adressen bij Render of Neon.
 
-Pushen gaat altijd via `scripts/check_and_push.sh`, nooit met een losse `git push`. Het script draait de volledige suite op de gecommitte code (het stopt bij niet-gecommitte wijzigingen in `flask_registration/`), schrijft de uitvoer naar `.check_and_push.log`, toont de laatste regels en pusht alleen als pytest met 0 eindigt en de code tijdens de run niet veranderde. Draai pytest nooit via een pipe zonder `set -o pipefail` (zoals `pytest | tail`): dan is de afsluitcode die van het laatste commando en lijkt een rode run groen. Lees bij een losse run de afsluitcode van pytest zelf, of schrijf naar een bestand en lees dat.
+Pushen gaat altijd via `scripts/check_and_push.sh`, nooit met een losse `git push`. Het script draait de volledige suite op de gecommitte code (het stopt bij niet-gecommitte wijzigingen in `flask_registration/`), schrijft de uitvoer naar `.check_and_push.log`, toont de laatste regels en pusht precies die commit naar main, nooit geforceerd, alleen als pytest met 0 eindigt, de code tijdens de run niet veranderde en het nieuwste main erin zit. Draai pytest nooit via een pipe zonder `set -o pipefail` (zoals `pytest | tail`): dan is de afsluitcode die van het laatste commando en lijkt een rode run groen. Lees bij een losse run de afsluitcode van pytest zelf, of schrijf naar een bestand en lees dat.
 
 ## Sessies
 
