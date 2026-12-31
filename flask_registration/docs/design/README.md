@@ -16,7 +16,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Gebruiker (gepland) | (gebruikersmoderatie) | docs/design/gebruiker.html |
 | Meldingen instellen | /profiel/meldingen | docs/design/notificaties.html |
 | Meldingen: het belletje in de kop (met en zonder aantal), de pagina Meldingen met ongelezen en gelezen regels, de lege pagina en de samenvattingen (meldingen, stap M1) | kop, /meldingen, /meldingen/samenvatting | docs/design/meldingen.html |
-| Voorstel bekijken en aanpassen | /vraagstuk/<id>/voorstel/<pid> | docs/design/voorstel.html |
+| Voorstel bekijken en aanpassen, met de dialoog per versie (PROPOSAL_DIALOGUE, 30 december 2026) | /vraagstuk/<id>/voorstel/<pid> | docs/design/voorstel.html |
 | Voorstellen vergroot (in-pagina) | /vraagstuk/<id>/voorstel/<pid> (vergroot) en /vraagstuk/<id> (vergroot) | docs/design/voorstel-vergroot.html |
 | Feit toevoegen (in-pagina) | /vraagstuk/<id> (feitenkolom vergroot, invoervak) | docs/design/feit-toevoegen.html |
 | Feitacties op de kaart | /vraagstuk/<id> (feitenkolom vergroot) | docs/design/feit-acties.html |
@@ -35,6 +35,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Eén fase voor het hele event, en een gepland event (events, stap 1j) | /<code> | docs/design/event-fase.html |
 | Nieuw vraagstuk binnen een event (events, stap 1j) | /gesprekken/nieuw?event=<code> | docs/design/event-vraagstuk.html |
 | Bevestiging bij een volgende fase van een event (events, stap 1k) | /events/<code>/volgende-fase | docs/design/event-fase-bevestig.html |
+| Een event met de hand sluiten en weer openen (K28, EVENT_MANUAL_CLOSE, 30 december 2026): Beheer open en gesloten, de twee bevestigingen, de dagen in de instellingen, drie toestanden bij een vraagstuk | /events/<code>/beheer, /events/<code>/sluiten | docs/design/event-sluiten.html |
 | Een event verwijderen (events, stap 1m) | /events/<code>/verwijderen | docs/design/event-verwijderen.html |
 | Vervallen sinds stap 1o3 (K22): Denk mee voor een deelnemer van een niet publiek event (events, stap 1n) | /gesprekken | docs/design/denkmee-deelnemer.html |
 | Events: eventcode, jouw events met tijdzone-icoon, potlood en prullenbakje, niet meer meedoen (events, stap 1g, 1o3) | /events | docs/design/event-events.html |

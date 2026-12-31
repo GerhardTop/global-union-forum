@@ -302,7 +302,8 @@ def migrate_summary_phase():
     now, moved = datetime.utcnow(), 0
     for issue in Issue.query.filter(Issue.phase == 'vervolg', Issue.is_closed.is_(False)).all():
         final = ip.final_proposal(issue) if issue.final_vote else None
-        if final is not None and now < ip.final_voting_end(final):
+        end = ip.final_voting_end(final) if final is not None else None
+        if final is not None and (end is None or now < end):
             issue.phase = 'samenvatten'
             issue.phase_deadline = ip.final_voting_end(final) if issue.kind == 'online' else None
             moved += 1
@@ -531,10 +532,24 @@ def changes(issue, since, now=None, lang=None):
         end = ip.final_voting_end(final)
         if final.created_at and since < final.created_at <= now:
             out.append({'type': 'ultiem_open', 'statement': statement(final), 'until': _iso(end)})
-        if since < end <= now:
+        if end is not None and since < end <= now:
             res = ip.result(final)
             out.append({'type': 'ultiem_uitslag', 'statement': statement(final), 'adopted': res['adopted'],
                         'pct': res['pct_for']})
+    # PROPOSAL_DIALOGUE (step 2): the proposals that got a new version, each
+    # once however many versions, oldest change first; a hidden one not.
+    from app import notifications
+    if notifications.dialogue_enabled() and issue.id is not None:
+        from app.models import IssueProposalVersion
+        rows = (db.session.query(IssueProposal, func.min(IssueProposalVersion.created_at))
+                .join(IssueProposalVersion, IssueProposalVersion.proposal_id == IssueProposal.id)
+                .filter(IssueProposal.issue_id == issue.id, IssueProposal.hidden_at.is_(None),
+                        IssueProposalVersion.number > 1, IssueProposalVersion.created_at > since,
+                        IssueProposalVersion.created_at <= now)
+                .group_by(IssueProposal.id).all())
+        if rows:
+            rows.sort(key=lambda r: (r[1], r[0].id))
+            out.append({'type': 'voorstel_aangepast', 'statements': [statement(p) for p, _at in rows]})
     latest = issue.followups[0] if issue.followups else None
     if latest is not None and since < latest.created_at <= now:
         out.append(dict({'type': 'issue_vervolgtekst'}, **({'event': True} if in_event(issue) else {})))

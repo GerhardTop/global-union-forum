@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Close event') }} · {{ content_i18n.text_for(event, 'name', lang) or event.name }} · {{ site_short }}{% endblock %}
+{#
+  K28 (EVENT_MANUAL_CLOSE; docs/design/event-sluiten.html): confirm closing
+  the event, its own page as the next phase. Without a running vote one
+  line; with one the warning (gu-alert--warn, role note), since the result
+  is fixed for good. Context: event, stops_vote, manage_back.
+#}
+{% block content_outer %}{% block content %}
+{% from '_back.html' import back with context %}
+{% from '_mt.html' import mt_inline with context %}
+<div class="gu-forum gu-forum--soft" lang="{{ lang }}">
+  <div class="gu-forum__inner">
+    {% if manage_back %}{{ back(_('Manage'), url_for('events.manage', code=event.code)) }}
+    {% else %}{{ back(mt_inline(event, 'name'), url_for('events.page', code=event.code), title=content_i18n.text_for(event, 'name', lang) or event.name) }}{% endif %}
+    <header class="gu-forum__threadhead">
+      <h1 class="gu-forum__title">{{ _('Close event') }}</h1>
+    </header>
+    <form method="POST" action="{{ url_for('events.close', code=event.code) }}" class="gu-forum__newform gu-newissue">
+      {% if forum_action_form.meta.csrf %}{{ forum_action_form.csrf_token(id=False) }}{% endif %}
+      <div class="gu-newissue__section">
+        {% if stops_vote %}
+        <div class="gu-alert gu-alert--warn" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          {# TRANSLATORS: the warning before closing an event during a vote (EVENT_MANUAL_CLOSE); followed by "You cannot undo this." #}
+          <p>{{ _('Voting closes and the result is fixed.') }} {{ _('You cannot undo this.') }}</p>
+        </div>
+        {% else %}
+        {# TRANSLATORS: the confirmation before closing an event without a running vote (EVENT_MANUAL_CLOSE). #}
+        <p>{{ _('Participants can then no longer take part.') }}</p>
+        {% endif %}
+      </div>
+      <div class="gu-forum__newactions">
+        <a href="{{ url_for('events.manage', code=event.code) if manage_back else url_for('events.page', code=event.code) }}" class="gu-btn gu-btn--ghost">{{ _('Cancel') }}</a>
+        <button type="submit" class="gu-btn gu-btn--primary">{{ _('Close event') }}</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}{% endblock %}

@@ -1935,7 +1935,7 @@ select[size="0"]:not([multiple]) {
 .gu-background__status { font-size: 0.8125rem; color: var(--gu-fg-2); }
 .gu-background__status--teruggeplaatst_bezwaar, .gu-background__status--teruggeplaatst { color: var(--gu-link); }
 .gu-background__meta { margin: 8px 0 0; font-size: 0.8125rem; color: var(--gu-fg-3); }
-.gu-background__text { margin: 12px 0 0; padding: 10px 14px; border-inline-start: 3px solid var(--gu-border); color: var(--gu-fg-1); overflow-wrap: anywhere; }
+.gu-background__text { margin: 12px 0 0; padding: 10px 14px; border-inline-start: 3px solid var(--gu-border); color: var(--gu-fg-1); }
 .gu-background__text p { margin: 0 0 8px; }
 .gu-background__text p:last-child { margin-bottom: 0; }
 .gu-background__why { margin-top: 12px; }
@@ -2040,8 +2040,8 @@ select[size="0"]:not([multiple]) {
 .gu-fact { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 8px; background: var(--gu-bg-soft); }
 .gu-fact--moved { background: none; padding: 4px 0; }
 .gu-fact__main { flex: 1; min-width: 0; }
-.gu-fact__text { margin: 0; font-size: 0.9375rem; color: var(--gu-fg-1); line-height: 1.55; overflow-wrap: anywhere; }
-.gu-fact__source { margin: 6px 0 0; font-size: 0.8125rem; color: var(--gu-fg-3); overflow-wrap: anywhere; }
+.gu-fact__text { margin: 0; font-size: 0.9375rem; color: var(--gu-fg-1); line-height: 1.55; }
+.gu-fact__source { margin: 6px 0 0; font-size: 0.8125rem; color: var(--gu-fg-3); }
 .gu-fact__source a { color: var(--gu-link); }
 .gu-fact__dir { flex-shrink: 0; display: inline-flex; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
 .gu-fact__dir--voor { background: #e3f3ea; color: #11633d; }
@@ -3752,15 +3752,14 @@ select[size="0"]:not([multiple]) {
   padding: 16px 18px; border: 1px solid var(--gu-border); border-radius: 12px; background: var(--gu-paper);
 }
 .gu-cockpit__title { margin: 0 0 12px; font-size: 1rem; font-weight: 600; color: var(--gu-fg-1); }
-.gu-cockpit__intro { white-space: pre-line; color: var(--gu-fg-1); line-height: 1.6; overflow-wrap: anywhere; }
+.gu-cockpit__intro { white-space: pre-line; color: var(--gu-fg-1); line-height: 1.6; }
 .gu-cockpit__factlist { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
 .gu-cockpit__factlist .gu-fact { flex-direction: column; gap: 6px; }
-.gu-cockpit__factlist .gu-fact__source { overflow-wrap: anywhere; }
 .gu-cockpit__more { display: inline-flex; gap: 6px; align-items: center; font-size: 0.875rem; }
 .gu-cockpit__proposallist { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
 .gu-cockpit__proposal { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--gu-border); }
 .gu-cockpit__proposal:last-child { border-bottom: 0; padding-bottom: 0; }
-.gu-cockpit__proposal a { font-weight: 400; color: var(--gu-fg-1); text-decoration: none; overflow-wrap: anywhere; }
+.gu-cockpit__proposal a { font-weight: 400; color: var(--gu-fg-1); text-decoration: none; }
 .gu-cockpit__proposal a:hover { color: var(--gu-link); }
 /* Reaction count per proposal (issue page and proposal page): calm grey. */
 .gu-rcount { font-size: 0.75rem; color: var(--gu-fg-3); white-space: nowrap; }
@@ -3892,7 +3891,7 @@ select[size="0"]:not([multiple]) {
 .gu-factchoices__item { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--gu-bg-soft); cursor: pointer; }
 .gu-factchoices__item input { margin-top: 3px; flex-shrink: 0; }
 .gu-factchoices__item .gu-fact__dir { flex-shrink: 0; }
-.gu-factchoices__text { font-weight: 400; font-size: 0.875rem; color: var(--gu-fg-1); line-height: 1.45; overflow-wrap: anywhere; min-width: 0; }
+.gu-factchoices__text { font-weight: 400; font-size: 0.875rem; color: var(--gu-fg-1); line-height: 1.45; min-width: 0; }
 .gu-newproposal__facts { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--gu-border); border-radius: 12px; }
 .gu-newproposal__newfact summary { cursor: pointer; font-size: 0.875rem; color: var(--gu-link); }
 .gu-newproposal__newfact[open] summary { margin-bottom: 8px; }
@@ -3907,7 +3906,7 @@ select[size="0"]:not([multiple]) {
 .gu-ip-final { color: var(--gu-link); font-weight: 600; }
 .gu-ip-finalbox { display: grid; gap: 8px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid var(--gu-globe); border-radius: 12px; background: color-mix(in srgb, var(--gu-globe) 6%, var(--gu-paper)); }
 .gu-ip-finalbox .gu-eyebrow { margin: 0; }
-.gu-ip-finalbox__statement { font-weight: 600; color: var(--gu-fg-1); text-decoration: none; line-height: 1.45; overflow-wrap: anywhere; }
+.gu-ip-finalbox__statement { font-weight: 600; color: var(--gu-fg-1); text-decoration: none; line-height: 1.45; }
 .gu-ip-finalbox__statement:hover { color: var(--gu-link); }
 .gu-ip-finalbox .gu-ip-status, .gu-ip-finalbox .gu-btn { justify-self: start; }
 .gu-ip-finalbox--todo { border-style: dashed; }
@@ -3988,7 +3987,7 @@ select[size="0"]:not([multiple]) {
 
 /* ── Polijstronde P3: cockpit (kop, toelichting, volgen, vergroten, +) ──── */
 .gu-cockpit__titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.gu-cockpit__titlerow .gu-forum__title { margin-bottom: 8px; flex: 1 1 20rem; min-width: 0; overflow-wrap: anywhere; }
+.gu-cockpit__titlerow .gu-forum__title { margin-bottom: 8px; flex: 1 1 20rem; min-width: 0; }
 .gu-cockpit__followform { margin: 0; }
 /* Toegang.dc.html: één Beheer-dropdown rechtsboven in de cockpitkop. Step 1r2 (3): the items centred
    on the height of the buttons, so the flag of an issue sits in the middle next to Follow; the 4px
@@ -4494,7 +4493,7 @@ select[size="0"]:not([multiple]) {
 .gu-mrow__fact { margin:6px 0 0; font-size:14px; line-height:1.45; }
 .gu-mrow__fact .gu-fact__title { font-weight:500; font-size:14px; }
 .gu-mrow__fact .gu-fact__text { font-size:14px; }
-.gu-mrow__notetext { margin:2px 0 0; font-size:12.5px; color:var(--mod-n600); overflow-wrap:anywhere; }
+.gu-mrow__notetext { margin:2px 0 0; font-size:12.5px; color:var(--mod-n600); }
 .gu-mrow__note { margin:8px 0 0; font-size:12.5px; color:var(--mod-n500); font-style:italic; }
 .gu-mrow__form { display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
 
@@ -4550,8 +4549,7 @@ select[size="0"]:not([multiple]) {
 .gu-modrev__msg--reported { background:#fdf6ee; border-inline-start:3px solid #e09400; }
 .gu-modrev__who { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13.5px; }
 .gu-modrev__rep { margin-top:3px; font-size:12px; color:var(--mod-n500); overflow-wrap:anywhere; }
-.gu-modrev__body { margin:8px 0 0; font-size:14.5px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
-.gu-modrev__reports .gu-mrow__reason { overflow-wrap:anywhere; }
+.gu-modrev__body { margin:8px 0 0; font-size:14.5px; line-height:1.55; white-space:pre-wrap; }
 .gu-modrev__side .gu-mod-decide { padding:0 18px 18px; }
 .gu-modrev__side .gu-mrow__note { padding:14px 18px; margin:0; }
 .gu-modrev__intro { margin:0; padding:14px 18px 12px; font-size:13.5px; color:var(--mod-n600); }
@@ -4651,7 +4649,7 @@ select[size="0"]:not([multiple]) {
 .gu-user__logbody, .gu-user__browbody { flex:1; min-width:0; }
 .gu-user__logtitle { font-size:13.5px; font-weight:500; }
 .gu-user__logmeta { font-size:12.5px; color:var(--mod-n500); margin-top:3px; overflow-wrap:anywhere; }
-.gu-user__browtitle { font-size:13.5px; font-weight:500; color:var(--mod-ink); overflow-wrap:anywhere; }
+.gu-user__browtitle { font-size:13.5px; font-weight:500; color:var(--mod-ink); }
 a.gu-user__browtitle { text-decoration:none; }
 a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-user__browmeta { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; font-size:12px; color:var(--mod-n500); }
@@ -4884,18 +4882,22 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-pv__version[open] .gu-pv__vsum { visibility: hidden; }
 .gu-pv__vrc { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--gu-fg-3); white-space: nowrap; }
 .gu-pv__vbody { padding-block: 4px 14px; padding-inline: 41px 15px; border-top: 1px solid var(--gu-n-100); }
-.gu-pv__vstatement { margin: 12px 0 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--gu-fg-1); overflow-wrap: anywhere; }
+.gu-pv__vstatement { margin: 12px 0 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--gu-fg-1); }
 
 .gu-pv__curhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 22px 0 0; font-size: 0.8125rem; color: var(--gu-fg-3); }
 .gu-pv__vcur { padding: 2px 10px; border: 1px solid var(--gu-border-invite); border-radius: 999px; background: var(--gu-bg-invite); font-size: 0.75rem; font-weight: 600; color: var(--gu-link); white-space: nowrap; }
-.gu-pv__statement { margin: 9px 0 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--gu-fg-1); overflow-wrap: anywhere; }
+.gu-pv__statement { margin: 9px 0 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--gu-fg-1); }
 
 .gu-pv__section { margin-top: 26px; }
 .gu-pv__disc { padding-top: 16px; border-top: 1px solid var(--gu-n-100); }
+/* PROPOSAL_DIALOGUE: the heading of the discussion of the current version with Best or Time on the right. */
+.gu-pv__dischead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 12px; }
+.gu-pv__dischead .gu-pv__h { margin: 0; }
+.gu-pv__disc .gu-composer { margin-top: 16px; }
 .gu-pv__h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 0.9375rem; font-weight: 600; color: var(--gu-fg-1); }
 .gu-pv__h--sub { margin-top: 16px; font-size: 0.875rem; }
 .gu-pv__n { font-size: 0.8125rem; font-weight: 500; color: var(--gu-fg-3); }
-.gu-pv__prose { margin-top: 8px; font-size: 0.90625rem; line-height: 1.6; color: var(--gu-n-700); white-space: pre-line; overflow-wrap: anywhere; }
+.gu-pv__prose { margin-top: 8px; font-size: 0.90625rem; line-height: 1.6; color: var(--gu-n-700); white-space: pre-line; }
 .gu-pv__section .gu-ipdetail__section { margin: 0; }
 
 .gu-pv__composer { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--gu-border); border-radius: 10px; background: var(--gu-n-50); }
@@ -4912,7 +4914,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-pv__av--europe { background: var(--gu-globe-deep); }
 .gu-pv__cmtname { font-size: 0.875rem; font-weight: 600; color: var(--gu-fg-1); }
 .gu-pv__cmttime { font-size: 0.75rem; color: var(--gu-fg-3); }
-.gu-pv__cmttxt { margin: 9px 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--gu-n-700); white-space: pre-line; overflow-wrap: anywhere; }
+.gu-pv__cmttxt { margin: 9px 0 0; font-size: 0.875rem; line-height: 1.55; color: var(--gu-n-700); white-space: pre-line; }
 .gu-pv #beheer-admin { margin-top: 26px; }
 
 /* Phone: the cockpit's tabs and stacking (see .gu-cockpit__grid); only the
@@ -4930,7 +4932,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-mgmt__ico { flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
 .gu-mgmt .gu-eyebrow { margin:0; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--mod-n500); }
 .gu-mgmt__head { padding:24px 0 16px; }
-.gu-mgmt__title { margin:7px 0 0; font-size:25px; font-weight:600; letter-spacing:-.02em; overflow-wrap:anywhere; }
+.gu-mgmt__title { margin:7px 0 0; font-size:25px; font-weight:600; letter-spacing:-.02em; }
 .gu-mgmt__pills { display:flex; align-items:center; gap:8px; margin-top:11px; flex-wrap:wrap; }
 .gu-mgmt__pill--phase { background:var(--gu-bg-invite); border-color:var(--gu-border-invite); color:var(--gu-accent-ink-strong); font-weight:600; }
 .gu-mgmt__pill--count { background:var(--gu-bg-tint-3); border-color:var(--gu-border-invite); color:var(--gu-accent-ink-strong); font-weight:600; }
@@ -4946,7 +4948,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-mgmt__issue { padding:20px 22px; }
 .gu-mgmt__issuerow { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-top:12px; }
 .gu-mgmt__issuebody { min-width:0; }
-.gu-mgmt__issuetitle { font-size:15px; font-weight:600; overflow-wrap:anywhere; }
+.gu-mgmt__issuetitle { font-size:15px; font-weight:600; }
 .gu-mgmt__actions { display:flex; gap:9px; flex:0 0 auto; flex-wrap:wrap; }
 .gu-mgmt__actions form, .gu-mgmt__prowact form { margin:0; }
 .gu-mgmt .gu-btn { display:inline-flex; align-items:center; gap:7px; }
@@ -4968,7 +4970,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-mgmt__prow.is-off { background:var(--mod-n50); }
 .gu-mgmt__prowbody { min-width:0; flex:1; }
 .gu-mgmt__prowstatus { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
-.gu-mgmt__prowtext { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; line-height:1.5; color:var(--mod-ink); text-decoration:none; overflow-wrap:anywhere; }
+.gu-mgmt__prowtext { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14px; line-height:1.5; color:var(--mod-ink); text-decoration:none; }
 .gu-mgmt__prowtext:hover { color:var(--mod-accent); }
 .gu-mgmt__prow.is-off .gu-mgmt__prowtext { color:var(--mod-n600); }
 .gu-mgmt__prowact { display:flex; align-items:center; gap:8px; flex:0 0 auto; padding-top:1px; }
@@ -5049,7 +5051,7 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
 .gu-bigp__row:hover .gu-bigp__txt { color: var(--gu-link); }
 .gu-bigp__row.is-current { background: var(--gu-bg-tint); border-radius: 8px; }
 .gu-bigp__body { flex: 1; min-width: 0; display: block; }
-.gu-bigp__txt { display: block; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--gu-fg-1); overflow-wrap: anywhere; }
+.gu-bigp__txt { display: block; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--gu-fg-1); }
 .gu-bigp__meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 6px; font-size: 0.75rem; color: var(--gu-fg-3); }
 .gu-bigp__meta .gu-ip-status { padding: 1px 8px; font-size: 0.75rem; }
 .gu-bigp__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gu-n-400); flex: none; }
@@ -5345,6 +5347,8 @@ a.gu-user__browtitle:hover { color:var(--mod-accent); }
   border-block-start: 1px solid var(--gu-n-100); }
 .gu-eventfase__move { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .gu-eventfase__move p { margin: 0; }
+/* K28 (EVENT_MANUAL_CLOSE): "Close event" next to the button to the next phase. */
+.gu-eventfase__move--row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 /* Step 1o3 (F-3): the line per state is plain text, no frame. */
 .gu-eventstate { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--gu-fg-2); }
 .gu-eventform__ruleshint { margin: 0 0 16px; }
@@ -5664,3 +5668,24 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 .gu-supportbar { display: flex; gap: 4px; width: 100%; margin-top: 6px; }
 .gu-supportbar span { flex: 1; height: 8px; border-radius: 4px; background: var(--gu-border); }
 .gu-supportbar span.is-on { background: var(--gu-action); }
+
+/* Text that users write (contributions, reactions, proposals, explanations,
+   facts, titles, the name and note of an event, the reason of a report): a
+   long word or a link without spaces breaks, instead of making the page wider
+   than the screen or running out of its column. overflow-wrap only breaks a
+   word that does not fit on a line of its own, so ordinary words break as
+   before, and the rules for Japanese and Korean (:lang in colors_and_type.css)
+   still apply. tests/test_mobile_overflow.py checks it with a word of 120
+   letters at 320 pixels. */
+.gu-post__body, .gu-pv__cmttxt, .gu-conduct__why,
+.gu-pv__statement, .gu-pv__vstatement, .gu-vote__statement, .gu-cockpit__proposal a,
+.gu-ip-finalbox__statement, .gu-bigp__txt, .gu-mgmt__prowtext,
+.gu-pv__prose, .gu-cockpit__intro, .gu-followup__body, .gu-chartpage__why,
+.gu-fact__title, .gu-fact__text, .gu-fact__source, .gu-factchoices__text, .gu-background__text,
+.gu-forum__title, .gu-threadlist__title, .gu-issuelist__titlelink, .gu-chartpage__title,
+.gu-cockpit__eventname, .gu-mgmt__title, .gu-mgmt__issuetitle,
+.gu-eventpage__title, .gu-eventpage__note, .gu-eventpage__issuetitle, .gu-yourevents__name,
+.gu-mrow__reason, .gu-mrow__notetext, .gu-modrev__body, .gu-user__browtitle,
+.gu-mgmt-entry__body > a, .gu-modissue > div:first-child > a {
+  overflow-wrap: anywhere;
+}

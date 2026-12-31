@@ -1048,6 +1048,8 @@ class Issue(db.Model):
     event_name             = db.Column(db.String(200), nullable=True)
     event_note             = db.Column(db.Text, nullable=True)
     event_online_between   = db.Column(db.Boolean, nullable=True)
+    # K28 (EVENT_MANUAL_CLOSE): closing the event stopped the vote of the phase it was in then.
+    vote_stopped_at        = db.Column(db.DateTime, nullable=True)
     # Events step 1b (docs/events.md, K1): the event this issue belongs to
     # (none for an issue for everyone) and its place in the event's list.
     event_id               = db.Column(db.Integer, db.ForeignKey('events.id'), nullable=True, index=True)
@@ -1175,6 +1177,8 @@ class Event(db.Model):
     # (Make public), 'private' (Only for participants) or 'later' (I decide
     # after the event). Existing events: 'public' when shared, else 'later'.
     after_end                = db.Column(db.String(10), nullable=True, default='later')
+    # K28 (EVENT_MANUAL_CLOSE): closed by hand by the organiser; None while open.
+    closed_at                = db.Column(db.DateTime, nullable=True)
     created_by_id            = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=True, index=True)
     created_at               = db.Column(db.DateTime, default=datetime.utcnow)
     lang                     = db.Column(db.String(5), nullable=True)
@@ -1390,6 +1394,8 @@ MODERATION_ACTIONS = ('hide', 'unhide', 'delete_proposal', 'delete_issue', 'dele
                       'share_event', 'unshare_event', 'event_new_link',
                       # Events step 1j (K19): all issues of the event to the next phase.
                       'event_next_phase',
+                      # K28 (EVENT_MANUAL_CLOSE): the event closed by hand, and opened again.
+                      'event_close', 'event_reopen',
                       # Events step 1m (K21): an event deleted with its issues (target_type 'event').
                       'delete_event',
                       # Events step 1g (K14): the right to organise events (target_type 'user').

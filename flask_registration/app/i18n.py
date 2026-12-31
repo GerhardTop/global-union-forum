@@ -226,6 +226,27 @@ def quoted(text):
     return f'{before}{text}{after}'
 
 
+def quoted_list(texts, limit=3):
+    """Names or titles in quotes (quoted), as one list in the current language:
+    "‘A’, ‘B’ en ‘C’" (Babel joins them with the word of the language); more
+    than `limit`: the first `limit` and how many more ("‘A’, ‘B’, ‘C’ en nog 2")."""
+    from babel import Locale
+    from babel.lists import format_list
+    from flask_babel import ngettext
+    names = [quoted(t) for t in texts]
+    lang = current() or 'en'
+    if len(names) <= limit:
+        return format_list(names, locale=lang) if names else ''
+    rest = len(names) - limit
+    # The first ones with the separator of the language (", " and in Japanese "、").
+    middle = Locale.parse(lang).list_patterns['standard']['middle']
+    first = names[0]
+    for name in names[1:limit]:
+        first = middle.format(first, name)
+    # TRANSLATORS: a list of quoted titles that goes on: %(names)s are the first three, separated by commas, %(num)d how many more.
+    return ngettext('%(names)s and %(num)d more', '%(names)s and %(num)d more', rest, names=first)
+
+
 # ── A catalogue of its own per brand (step 3b) ─────────────────────────────
 # A brand can have, per language, a small catalogue with only the texts that
 # differ: app/brands/<slug>/translations/<lang>/LC_MESSAGES/messages.mo. The

@@ -16,7 +16,7 @@
   {%- else -%}{{ _('Rejected with %(pct)s%% in favour', pct=st[1].pct_for | decimalformat('0.#')) }}{%- endif -%}
 </span>
 {% elif st[0] == 'ultiem_stemmen' %}
-<span class="gu-ip-status gu-ip-status--list">{{ _('Voting open until %(date)s', date=st[1] | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after(static=(in_link | default(false))) }}</span>
+<span class="gu-ip-status gu-ip-status--list">{% if st[1] %}{{ _('Voting open until %(date)s', date=st[1] | local | datetimeformat('d MMMM y HH:mm')) }} {{ tz_after(static=(in_link | default(false))) }}{% else %}{{ _('Voting open') }}{% endif %}</span>
 {% elif st[0] == 'stemlijst' %}
 <span class="gu-ip-status gu-ip-status--list">{{ _('On the voting list') }}</span>
 {% elif st[0] == 'niet_op_lijst' %}

@@ -1,6 +1,8 @@
 """No horizontal overflow at 320px on the nine pages of the step 7 set (home,
 forum, a conversation, an issue with its cockpit, a proposal, profile,
 moderator overview, manifest, country list) and the chart page of a background figure, in every enabled language (long German compounds, longer Spanish and French phrases). And the language choice with every language of the register switched on, at 320 and 1280 pixels.
+And a word of 120 letters and a link without spaces in everything users write (/_long in
+tests/browser/serve_demo.py): they break and stay inside their column, in every enabled language.
 
 A real browser lays the pages out: Playwright for Node, against the app on
 its own SQLite database with the demo content (tests/browser/). The check:
@@ -136,3 +138,21 @@ def test_the_language_choice_with_every_language_fits(all_languages_server):
         assert row['html'] <= int(width) and row['profileHtml'] <= int(width), (width, row)
         assert (row['menuItems'], row['footerItems'], row['profileItems']) == (count, count, count), (width, row)
         assert (row['menuOutside'], row['footerOutside'], row['profileOutside']) == (0, 0, 0), (width, row)
+
+
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
+def test_a_long_word_or_link_breaks_at_320px(demo_server, lang):
+    """A word of 120 letters and a link without spaces (tests/browser/serve_demo.py,
+    /_long) in a title, an introduction, a fact, a contribution, a proposal, a
+    reaction, a conversation and an event: they break and stay inside their
+    column (kit.css, the rule for text that users write), in every enabled language."""
+    base, node_path = demo_server
+    with urllib.request.urlopen(base + '/_long', timeout=60) as resp:
+        paths = json.loads(resp.read())
+    run = subprocess.run(['node', os.path.join(HERE, 'browser', 'long_word.js'), base, lang, '320', *paths],
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
+    assert run.returncode == 0, run.stderr
+    result = json.loads(run.stdout)
+    assert {path: r['status'] for path, r in result.items()} == {path: 200 for path in paths}
+    wrong = {path: r for path, r in result.items() if r['html'] > 320 or r['wide']}
+    assert wrong == {}

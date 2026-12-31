@@ -7,3 +7,4 @@ Punten die een sessie tijdens ander werk vond, elk in één regel (regel in CLAU
 - 31 december 2026: bijdragen zonder AI-oordeel van vóór de wachtrij worden niet ingehaald; ze staan bij /moderator onder "Zonder oordeel".
 - 31 december 2026: de organisator van een besloten event krijgt geen melding als de AI daar iets als spam verbergt.
 - 31 december 2026: de legenda op /manifest/landen (niveau en drempels) is op een telefoon breder dan het scherm en scrolt in haar eigen kader.
+- 31 december 2026: de kaart "Vraagstukken publiek maken?" bij het beheer van een event zegt bij Wikipolitics "lezen in Denk mee", maar daar heet het menu-item Vraagstukken.

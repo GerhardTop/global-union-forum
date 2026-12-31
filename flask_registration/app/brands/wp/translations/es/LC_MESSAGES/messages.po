@@ -470,3 +470,17 @@ msgstr "Con una recomendación"
 
 msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
 msgstr "Un moderador puede cambiar un sello de calidad o un traslado hecho por la IA. ¿Se ha movido tu contribución? Entonces puedes presentar una objeción en un plazo de siete días, y decide una persona. La IA no vota ni hace recomendaciones."
+
+msgid "A proposal you reacted to or support has been changed"
+msgstr "Se ha modificado una recomendación a la que respondiste o que apoyas"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "Se ha modificado la recomendación %(statement)s."
+
+msgid "A proposal has been changed"
+msgstr "Se ha modificado una recomendación"
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "Recomendación de síntesis %(statement)s: votación abierta"

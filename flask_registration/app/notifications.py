@@ -49,6 +49,9 @@ CATEGORIES = (
     ('gevolgd', 'deelname', lazy_gettext('An issue you follow changes phase or voting is about to close'), None, False),
     ('uitslag', 'deelname', lazy_pgettext('notification setting', 'The outcome of an issue you follow'), None, False),
     ('feit', 'deelname', lazy_gettext('Your fact is challenged or resolved'), None, False),
+    # PROPOSAL_DIALOGUE (step 2 of 30 December 2026): a new version of a proposal you reacted to or support.
+    # TRANSLATORS: notification setting: a proposal you reacted to (also with a reply) or that you support got a new version.
+    ('versie', 'deelname', lazy_gettext('A proposal you reacted to or support has been changed'), None, False),
     # Events step 1o3 (K24): news of an event you take part in (a new issue, the next phase); only with EVENTS on.
     ('event', 'deelname', lazy_gettext('News about an event you take part in'), None, False),
     # Step 1q2 (K26): for the organiser of a non-public event, something to handle on its manage page.
@@ -67,11 +70,17 @@ CATEGORIES = (
 )
 CATEGORY_KEYS = tuple(c[0] for c in CATEGORIES)
 EVENT_REPORT = 'eventmelding'
+VERSION = 'versie'
+
+
+def dialogue_enabled():
+    """PROPOSAL_DIALOGUE: the dialogue at a proposal and the notification of a new version."""
+    return bool(tenants.setting('PROPOSAL_DIALOGUE'))
 
 # Defaults per category: (app, email).
 DEFAULTS = {
     'reactie': (True, False), 'voorstel': (True, True), 'gevolgd': (True, False), 'uitslag': (True, True),
-    'feit': (True, False), 'event': (True, False), 'eventmelding': (True, False), 'grafiek': (True, False), 'melding': (True, False), 'hidden': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
+    'feit': (True, False), 'versie': (True, False), 'event': (True, False), 'eventmelding': (True, False), 'grafiek': (True, False), 'melding': (True, False), 'hidden': (True, False), 'bezwaar': (True, False), 'betwist': (True, False),
 }
 
 
@@ -115,6 +124,8 @@ def allowed_categories(user):
         if section == 'moderatie' and not user.can_moderate():
             continue
         if key == 'event' and not events.enabled():
+            continue
+        if key == VERSION and not dialogue_enabled():
             continue
         if key == EVENT_REPORT and not (events.enabled() and events.has_right(user)):
             continue   # step 1q2: only for who may organise events
@@ -199,6 +210,71 @@ def notify(user, category, *, thread_id=None, issue_id=None, post_id=None, actor
     if email_on and user.verified and user.email:
         send_notification_email(user, row)
     return row
+
+
+VERSION_EMAIL_GAP = timedelta(days=1)
+
+
+def version_key(proposal_id, number=None):
+    """The event_key of a new version of a proposal: issueproposal:<id>:version:<n>
+    (the prefix alone without a number, for finding the rows of that proposal)."""
+    base = f'issueproposal:{int(proposal_id)}:version:'
+    return base if number is None else f'{base}{int(number)}'
+
+
+def version_recipients(proposal):
+    """Who hears of a new version: who reacted to the proposal (also with a
+    reply in its discussion) or supports it. A hidden proposal only for who may
+    still see it (whoever may hide it)."""
+    from app import issues
+    from app.models import IssueProposalSupport, Post
+    ids = {uid for (uid,) in db.session.query(Post.user_id).filter(Post.issue_proposal_id == proposal.id,
+                                                                   Post.user_id.isnot(None)).distinct()}
+    ids |= {uid for (uid,) in db.session.query(IssueProposalSupport.user_id)
+            .filter(IssueProposalSupport.proposal_id == proposal.id)}
+    people = _users(ids)
+    if proposal.is_hidden:
+        people = [u for u in people if issues.can_hide_proposal(u, proposal)]
+    return people
+
+
+def notify_new_version(proposal, actor_id, now=None):
+    """PROPOSAL_DIALOGUE (step 2): after proposal_revise, a notification to who
+    reacted to the proposal or supports it, not to who changed it. Bundled: per
+    proposal at most one unread notification per person; another version gives
+    the unread one the new time (and the new number), after reading the next
+    version makes a new one. The email, for who switched it on: at most one per
+    proposal a day, also with the notification in the app off. Commit niet zelf.
+    Returns the rows made or moved."""
+    from app import issue_proposals
+    from app.models import Notification
+    if not dialogue_enabled() or proposal.is_final:
+        return []
+    now = now or datetime.utcnow()
+    number = issue_proposals.current_version(proposal)
+    prefix = version_key(proposal.id)
+    out = []
+    for user in version_recipients(proposal):
+        if not _may_receive(user, VERSION, actor_id):
+            continue
+        pref = effective_prefs(user)[VERSION]
+        if not pref['app'] and not pref['email']:
+            continue
+        with db.session.no_autoflush:
+            mine = Notification.query.filter(Notification.user_id == user.id, Notification.category == VERSION,
+                                             Notification.event_key.like(prefix + '%'))
+            row = mine.filter(Notification.read_at.is_(None)).order_by(Notification.id.desc()).first()
+            mailed = mine.filter(Notification.emailed_at >= now - VERSION_EMAIL_GAP).first() is not None
+        if row is None:
+            row = Notification(user_id=user.id, category=VERSION, issue_id=proposal.issue_id,
+                               thread_id=proposal.issue.thread_id if proposal.issue else None)
+            db.session.add(row)
+        row.event_key, row.created_at, row.actor_id, row.in_app = version_key(proposal.id, number), now, actor_id, pref['app']
+        _forget_total()
+        if pref['email'] and not mailed and user.verified and user.email:
+            send_notification_email(user, row)
+        out.append(row)
+    return out
 
 
 def emit(category, users, **refs):
@@ -598,6 +674,12 @@ def _tick_line(n, lang):
         ip = db.session.get(IssueProposal, int(parts[1])) if parts[1].isdigit() else None
         if ip is not None:
             url = url_for('issues.proposal', issue_id=ip.issue_id, proposal_id=ip.id)
+        if len(parts) > 2 and parts[2] == 'version':
+            # PROPOSAL_DIALOGUE (step 2): a new version of a proposal you reacted to or support.
+            statement = (i18n.quoted(content_i18n.display(ip, 'statement', i18n.normalize(lang))) if ip is not None
+                         else pgettext('notification subject', 'a proposal'))
+            # TRANSLATORS: notification: a proposal you reacted to or support got a new version; %(statement)s is its statement, in quotes.
+            return gettext('The proposal %(statement)s has been changed.', statement=statement), url
         return gettext('Your proposal on %(title)s has enough support and is on the voting list.', title=t), url
     kind = parts[2]
     if kind == 'ultiem_open':
@@ -660,6 +742,8 @@ _SUBJECTS = {
     'gevolgd': lazy_gettext('News about an issue you follow'),
     'uitslag': lazy_pgettext('email subject', 'The outcome of an issue you follow'),
     'feit': lazy_gettext('News about your fact'),
+    # TRANSLATORS: email subject: a proposal you reacted to or support got a new version.
+    'versie': lazy_gettext('A proposal has been changed'),
     'event': lazy_gettext('News about an event you take part in'),
     'melding': lazy_pgettext('email subject', 'A new report to handle'),
     # TRANSLATORS: email subject for moderators.

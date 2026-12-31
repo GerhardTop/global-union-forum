@@ -485,3 +485,17 @@ msgstr "With a recommendation"
 
 msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
 msgstr "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make recommendations."
+
+msgid "A proposal you reacted to or support has been changed"
+msgstr "A recommendation you reacted to or support has been changed"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "The recommendation %(statement)s has been changed."
+
+msgid "A proposal has been changed"
+msgstr "A recommendation has been changed"
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "Summary recommendation %(statement)s: voting open"

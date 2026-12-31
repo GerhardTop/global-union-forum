@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (artboard Event sluiten). Statisch, alleen om naar te kijken
+  en naartoe te bouwen; geen app-code. VOORBEELDDATA. Besluit K28 in
+  docs/events.md (besluit Gerhard, 30 december 2026; schakelaar
+  EVENT_MANUAL_CLOSE). Gemaakt uit de gebouwde pagina's met de echte klassen
+  van kit.css; maten en kleuren komen uit kit.css en colors_and_type.css, niet
+  uit dit bestand.
+
+  Leidend:
+  - Beheer, open: in de kaart "Fase" een witte knop "Event sluiten" (gu-btn--ghost)
+    naast "Alle vraagstukken naar ‘...’" (gu-eventfase__move--row). In de laatste
+    fase alleen "Event sluiten"; vóór de eerste dag geen van beide om te sluiten.
+  - De bevestiging is een eigen pagina zoals bij de volgende fase: link terug
+    "Beheer", titel "Event sluiten", knoppen "Annuleren" en "Event sluiten".
+    Zonder stemming één zin; tijdens een stemming de waarschuwing in
+    gu-alert--warn: "De stemming sluit en de uitslag staat vast. Dit kun je niet
+    terugdraaien."
+  - Beheer, gesloten: bovenaan de bestaande kaart "Vraagstukken publiek
+    maken?", en in "Fase" alleen de witte knop "Weer openen" (meteen, zonder
+    bevestiging of melding). Niet als het event publiek is.
+  - Instellingen en Nieuw event: het vinkje "Het platform blijft open tussen de
+    eerste en de laatste dag" vervalt; de dagen zijn altijd te wijzigen.
+  - De toestand klein achter de maker van een vraagstuk: vóór de eerste dag
+    "Open vanaf ...", daarna "Open", na het sluiten "Het event is afgelopen".
+    Op de eventpagina "Het event loopt." tot het sluiten, daarna "Dit event is
+    afgelopen."
+  Schakelaar uit: alles zoals in docs/design/event-beheer.html en
+  docs/design/event-fase-bevestig.html.
+-->
+<head>
+<meta charset="utf-8">
+<title>Event sluiten</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<link rel="stylesheet" href="inter.css">
+<style>body{margin:0}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}.ab-page{margin:0 24px 24px;border:1px solid #d8dde4;border-radius:10px;overflow:hidden;background:#f1f4f7}</style>
+</head>
+<body>
+<p class="ab-label">Beheer, het event is open (kaart Fase: "Event sluiten" naast "Alle vraagstukken naar ‘...’")</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner">
+    
+<p class="gu-back"><a href="/K7M3QX9P" class="gu-back__link" title="Wijkavond Oosterpark"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label"><span lang="nl">Wijkavond Oosterpark</span></span></a></p>
+    <div class="gu-eventmanage__titlerow">
+      <h1 class="gu-forum__title">Beheer</h1>
+      <a href="/events/K7M3QX9P/instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a>
+    </div>
+    <div class="gu-eventpage gu-eventmanage__stack">
+
+    
+
+    
+    <details class="gu-eventpage__card gu-eventmanage__invite" id="organiserStrip">
+      
+      <summary class="gu-eventmanage__invitehead"><h2 class="gu-eventpage__h2">Uitnodigen</h2></summary>
+      <div class="gu-eventpage__stripbody">
+          <div class="gu-eventpage__linkcol">
+            
+            <label for="eventLink" class="gu-eventpage__label">Link naar dit event</label>
+            <div class="gu-eventpage__linkrow">
+              <input id="eventLink" type="text" readonly value="https://localhost/K7M3QX9P" class="gu-input gu-eventpage__link">
+              
+              <button type="button" class="gu-eventpage__iconbtn" id="copyLink" hidden
+                      aria-label="Link kopiëren" title="Link kopiëren"
+                      
+                      data-copied="Link gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+            </div>
+            <p class="gu-sr-only" id="copyStatus" aria-live="polite"></p>
+            
+            
+            <p class="gu-composer__hint">Deel de link of de QR-code met de deelnemers.</p>
+            
+            
+            <p class="gu-eventpage__code">Eventcode: <strong>K7M3QX9P</strong></p>
+            
+            
+            
+            <p class="gu-eventpage__invite" id="copyInviteRow" hidden><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite"
+                 
+                 data-copied="Uitnodiging gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> <span class="gu-eventpage__invitelabel">Uitnodiging kopiëren</span></button></p>
+            <details class="gu-eventpage__invitedetails" id="inviteDetails">
+              
+              <summary>Uitnodiging bekijken</summary>
+              
+              <label for="inviteText" class="gu-eventpage__label">Tekst van de uitnodiging</label>
+              <textarea id="inviteText" class="gu-composer__input gu-eventpage__invitetext" rows="12" readonly>Uitnodiging: Wijkavond Oosterpark
+
+Woensdag 30 december 2026, 15:25 tot 19:25 (tijd in Amsterdam)
+Forum
+
+Na afloop kan de organisator de vraagstukken openbaar maken in het Global Union forum.
+
+Doe mee via deze link:
+https://localhost/K7M3QX9P
+
+Eventcode: K7M3QX9P
+
+Nog geen account? Die maak je via de link.
+
+Organisator: @ab_org</textarea>
+            </details>
+            
+            <div id="inviteCopied" role="status" class="gu-eventpage__invitecopied" data-intro="Gekopieerd. Dit is de tekst die je plakt:"></div>
+            
+            <p class="gu-eventpage__small"><a href="/events/K7M3QX9P/nieuwe-link">Nieuwe link maken</a></p>
+          </div>
+          <div class="gu-eventpage__qrcol">
+            
+            <img src="/events/K7M3QX9P/qr.svg" width="132" height="132" class="gu-eventpage__qr"
+                 alt="QR-code van de link naar dit event">
+            
+            <span class="gu-eventpage__muted">Scan om mee te doen</span>
+            <div class="gu-eventpage__qrbtns">
+              
+              <button type="button" class="gu-eventpage__iconbtn" id="copyQr" hidden data-src="/events/K7M3QX9P/qr.png"
+                      aria-label="QR-code kopiëren" title="QR-code kopiëren"
+                      
+                      data-copied="QR-code gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+              
+              <a href="/events/K7M3QX9P/qr.png" download="event-K7M3QX9P.png" class="gu-eventpage__iconbtn"
+                 aria-label="QR-code downloaden" title="QR-code downloaden"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+            </div>
+          </div>
+        </div>
+    </details>
+    
+
+    <section class="gu-eventpage__card" aria-labelledby="eventPhaseTitle">
+      
+      <div class="gu-eventfase" role="group" aria-labelledby="eventPhaseTitle">
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>
+        
+
+
+
+<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="Fasen van het event" style="--steps: 4">
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="1">Voorstellen maken<span class="gu-sr-only"> (huidige fase)</span></span>
+    </span>
+  </li>
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="2">Voorstellen aanpassen</span>
+    </span>
+  </li>
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="3">Stemmen</span>
+    </span>
+  </li>
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="4">Vervolg</span>
+    </span>
+  </li>
+  
+</ol>
+        
+        
+        <div class="gu-eventfase__move gu-eventfase__move--row">
+          
+          <a href="/events/K7M3QX9P/volgende-fase" class="gu-btn gu-btn--primary">Alle vraagstukken naar ‘Voorstellen aanpassen’ <span class="gu-arrow"></span></a>
+          <a href="/events/K7M3QX9P/sluiten" class="gu-btn gu-btn--ghost">Event sluiten</a>
+        </div>
+        
+      </div>
+    </section>
+
+    <div class="gu-mod gu-eventmanage">
+
+      
+      <section class="gu-mod-group" id="meldingen" aria-labelledby="mgMeld">
+        
+        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgMeld">Meldingen</h2>
+        
+        
+        <p class="gu-mod-bin__empty">Nog geen meldingen.</p>
+        
+      </section>
+      
+
+      <section class="gu-mod-group" id="vraagstukken" aria-labelledby="mgIssues">
+        
+        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgIssues">Vraagstukken (1)</h2>
+        
+        <div class="gu-mod-rows">
+          
+          <div class="gu-mrow">
+            <div class="gu-mrow__body">
+              <div class="gu-mrow__line"><a class="gu-mrow__title" href="/vraagstuk/1"><span lang="nl">Meer groen in de wijk</span></a></div>
+              <p class="gu-mrow__reason">ingebracht door @ab_org · 0 voorstellen</p>
+            </div>
+            
+            
+            <div class="gu-mrow__side"><a href="/events/K7M3QX9P/beheer/1" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer<span class="gu-sr-only">: Meer groen in de wijk</span></a></div>
+            
+          </div>
+          
+        </div>
+        
+      </section>
+
+    </div>
+    </div>
+  </div>
+</div>
+</div>
+<p class="ab-label">Bevestiging zonder stemming</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner">
+    
+<p class="gu-back"><a href="/events/K7M3QX9P/beheer" class="gu-back__link" title="Beheer"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Beheer</span></a></p>
+    
+    <header class="gu-forum__threadhead">
+      <h1 class="gu-forum__title">Event sluiten</h1>
+    </header>
+    <form method="POST" action="/events/K7M3QX9P/sluiten" class="gu-forum__newform gu-newissue">
+      
+      <div class="gu-newissue__section">
+        
+        
+        <p>Deelnemers kunnen dan niet meer meedoen.</p>
+        
+      </div>
+      <div class="gu-forum__newactions">
+        <a href="/events/K7M3QX9P/beheer" class="gu-btn gu-btn--ghost">Annuleren</a>
+        <button type="submit" class="gu-btn gu-btn--primary">Event sluiten</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+<p class="ab-label">Bevestiging tijdens een stemming (gu-alert--warn)</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner">
+    
+<p class="gu-back"><a href="/events/K7M3QX9P/beheer" class="gu-back__link" title="Beheer"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label">Beheer</span></a></p>
+    
+    <header class="gu-forum__threadhead">
+      <h1 class="gu-forum__title">Event sluiten</h1>
+    </header>
+    <form method="POST" action="/events/K7M3QX9P/sluiten" class="gu-forum__newform gu-newissue">
+      
+      <div class="gu-newissue__section">
+        
+        <div class="gu-alert gu-alert--warn" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          
+          <p>De stemming sluit en de uitslag staat vast. Dit kun je niet terugdraaien.</p>
+        </div>
+        
+      </div>
+      <div class="gu-forum__newactions">
+        <a href="/events/K7M3QX9P/beheer" class="gu-btn gu-btn--ghost">Annuleren</a>
+        <button type="submit" class="gu-btn gu-btn--primary">Event sluiten</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+<p class="ab-label">Beheer, het event is gesloten (de deelkaart bovenaan, in Fase alleen "Weer openen")</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft" lang="nl">
+  <div class="gu-forum__inner">
+    
+<p class="gu-back"><a href="/K7M3QX9P" class="gu-back__link" title="Wijkavond Oosterpark"><span class="gu-back__arrow" aria-hidden="true">‹</span> <span class="gu-back__label"><span lang="nl">Wijkavond Oosterpark</span></span></a></p>
+    <div class="gu-eventmanage__titlerow">
+      <h1 class="gu-forum__title">Beheer</h1>
+      <a href="/events/K7M3QX9P/instellingen" class="gu-btn gu-btn--ghost gu-btn--sm">Instellingen</a>
+    </div>
+    <div class="gu-eventpage gu-eventmanage__stack">
+
+    
+    <section class="gu-eventpage__card gu-eventpage__share" aria-labelledby="shareTitle">
+      
+      <h2 id="shareTitle" class="gu-eventpage__h2">Vraagstukken publiek maken?</h2>
+      
+      <p>Iedereen kan ze dan lezen in Denk mee.</p>
+      
+      <form method="POST" action="/events/K7M3QX9P/delen" class="gu-eventpage__sharebtns">
+        
+        
+        <button type="submit" name="action" value="share" class="gu-btn gu-btn--primary">Publiek maken</button>
+        
+        
+        <button type="submit" name="action" value="later" class="gu-btn gu-btn--ghost">Nu niet</button>
+        
+      </form>
+    </section>
+    
+
+    
+    <details class="gu-eventpage__card gu-eventmanage__invite" id="organiserStrip">
+      
+      <summary class="gu-eventmanage__invitehead"><h2 class="gu-eventpage__h2">Uitnodigen</h2></summary>
+      <div class="gu-eventpage__stripbody">
+          <div class="gu-eventpage__linkcol">
+            
+            <label for="eventLink" class="gu-eventpage__label">Link naar dit event</label>
+            <div class="gu-eventpage__linkrow">
+              <input id="eventLink" type="text" readonly value="https://localhost/K7M3QX9P" class="gu-input gu-eventpage__link">
+              
+              <button type="button" class="gu-eventpage__iconbtn" id="copyLink" hidden
+                      aria-label="Link kopiëren" title="Link kopiëren"
+                      
+                      data-copied="Link gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+            </div>
+            <p class="gu-sr-only" id="copyStatus" aria-live="polite"></p>
+            
+            
+            <p class="gu-composer__hint">Deel de link of de QR-code met de deelnemers.</p>
+            
+            
+            <p class="gu-eventpage__code">Eventcode: <strong>K7M3QX9P</strong></p>
+            
+            
+            
+            <p class="gu-eventpage__invite" id="copyInviteRow" hidden><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm" id="copyInvite"
+                 
+                 data-copied="Uitnodiging gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span> <span class="gu-eventpage__invitelabel">Uitnodiging kopiëren</span></button></p>
+            <details class="gu-eventpage__invitedetails" id="inviteDetails">
+              
+              <summary>Uitnodiging bekijken</summary>
+              
+              <label for="inviteText" class="gu-eventpage__label">Tekst van de uitnodiging</label>
+              <textarea id="inviteText" class="gu-composer__input gu-eventpage__invitetext" rows="12" readonly>Uitnodiging: Wijkavond Oosterpark
+
+Woensdag 30 december 2026, 15:25 tot 19:25 (tijd in Amsterdam)
+Forum
+
+Na afloop kan de organisator de vraagstukken openbaar maken in het Global Union forum.
+
+Doe mee via deze link:
+https://localhost/K7M3QX9P
+
+Eventcode: K7M3QX9P
+
+Nog geen account? Die maak je via de link.
+
+Organisator: @ab_org</textarea>
+            </details>
+            
+            <div id="inviteCopied" role="status" class="gu-eventpage__invitecopied" data-intro="Gekopieerd. Dit is de tekst die je plakt:"></div>
+            
+            <p class="gu-eventpage__small"><a href="/events/K7M3QX9P/nieuwe-link">Nieuwe link maken</a></p>
+          </div>
+          <div class="gu-eventpage__qrcol">
+            
+            <img src="/events/K7M3QX9P/qr.svg" width="132" height="132" class="gu-eventpage__qr"
+                 alt="QR-code van de link naar dit event">
+            
+            <span class="gu-eventpage__muted">Scan om mee te doen</span>
+            <div class="gu-eventpage__qrbtns">
+              
+              <button type="button" class="gu-eventpage__iconbtn" id="copyQr" hidden data-src="/events/K7M3QX9P/qr.png"
+                      aria-label="QR-code kopiëren" title="QR-code kopiëren"
+                      
+                      data-copied="QR-code gekopieerd"><span class="gu-eventpage__ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span><span class="gu-eventpage__check" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg></span></button>
+              
+              <a href="/events/K7M3QX9P/qr.png" download="event-K7M3QX9P.png" class="gu-eventpage__iconbtn"
+                 aria-label="QR-code downloaden" title="QR-code downloaden"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></a>
+            </div>
+          </div>
+        </div>
+    </details>
+    
+
+    <section class="gu-eventpage__card" aria-labelledby="eventPhaseTitle">
+      
+      <div class="gu-eventfase" role="group" aria-labelledby="eventPhaseTitle">
+        <h2 id="eventPhaseTitle" class="gu-eventpage__h2">Fase</h2>
+        
+
+
+
+<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="Fasen van het event" style="--steps: 4">
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M15 15l4.5 4.5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="1">Voorstellen maken<span class="gu-sr-only"> (huidige fase)</span></span>
+    </span>
+  </li>
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="2">Voorstellen aanpassen</span>
+    </span>
+  </li>
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="3">Stemmen</span>
+    </span>
+  </li>
+  
+  
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>
+    </span>
+    <span class="gu-phasebar__label">
+      <span class="gu-proposal-steps__title" data-step="4">Vervolg</span>
+    </span>
+  </li>
+  
+</ol>
+        <form method="POST" action="/events/K7M3QX9P/weer-openen" class="gu-eventfase__move"><button type="submit" class="gu-btn gu-btn--ghost">Weer openen</button></form>
+      </div>
+    </section>
+
+    <div class="gu-mod gu-eventmanage">
+
+      
+      <section class="gu-mod-group" id="meldingen" aria-labelledby="mgMeld">
+        
+        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgMeld">Meldingen</h2>
+        
+        
+        <p class="gu-mod-bin__empty">Nog geen meldingen.</p>
+        
+      </section>
+      
+
+      <section class="gu-mod-group" id="vraagstukken" aria-labelledby="mgIssues">
+        
+        <h2 class="gu-eyebrow gu-eyebrow--section" id="mgIssues">Vraagstukken (1)</h2>
+        
+        <div class="gu-mod-rows">
+          
+          <div class="gu-mrow">
+            <div class="gu-mrow__body">
+              <div class="gu-mrow__line"><a class="gu-mrow__title" href="/vraagstuk/1"><span lang="nl">Meer groen in de wijk</span></a></div>
+              <p class="gu-mrow__reason">ingebracht door @ab_org · 0 voorstellen</p>
+            </div>
+            
+            
+            <div class="gu-mrow__side"><a href="/events/K7M3QX9P/beheer/1" class="gu-btn gu-btn--ghost gu-btn--sm">Beheer<span class="gu-sr-only">: Meer groen in de wijk</span></a></div>
+            
+          </div>
+          
+        </div>
+        
+      </section>
+
+    </div>
+    </div>
+  </div>
+</div>
+</div>
+<p class="ab-label">Instellingen: de dagen, zonder het vinkje "Het platform blijft open tussen de eerste en de laatste dag"</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft"><div class="gu-forum__inner"><form class="gu-forum__newform gu-newissue"><div class="gu-newissue__section"><div class="gu-forum__newfield gu-schedule">
+          
+          <span class="gu-newissue__label">Dagen</span>
+          
+          <div class="gu-forum__newfield gu-eventdays__tz">
+            
+            <label for="evTz">Tijdzone</label>
+            
+            
+            <select id="evTz" name="timezone" class="gu-input gu-eventdays__tzselect">
+              
+              
+              <option value="Europe/Amsterdam" selected>Nederland (Amsterdam)</option>
+              
+              </select>
+            
+            
+            
+          </div>
+          
+          <ol class="gu-eventdays gu-eventdays--event" id="eventDays">
+            
+            <li class="gu-eventdays__row">
+              <label><span>Datum</span><input type="date" name="event_day" class="gu-input" value="2026-12-30"></label>
+              <label><span>van</span><input type="time" name="event_from" class="gu-input" value="15:25"></label>
+              <label><span>tot</span><input type="time" name="event_to" class="gu-input" value="19:25"></label>
+              <button type="button" class="gu-iconbtn gu-eventdays__remove" title="Deze dag weghalen" aria-label="Deze dag weghalen" hidden>&times;</button>
+            </li>
+            
+            <li class="gu-eventdays__addrow"><button type="button" class="gu-btn gu-btn--ghost gu-btn--sm gu-eventdays__add" id="addEventDay" hidden data-max="14"><span aria-hidden="true">+</span> Dag toevoegen</button></li>
+          </ol>
+          
+
+        </div></div></form></div></div>
+</div>
+<p class="ab-label">De toestand bij een vraagstuk: vóór de eerste dag, open, na het sluiten</p>
+<div class="ab-page">
+<div class="gu-forum gu-forum--soft"><div class="gu-forum__inner"><p class="gu-cockpit__by">@ab_org <span aria-hidden="true">·</span> <span class="gu-cockpit__state">Open vanaf donderdag 31 december om 23:25 <span class="gu-tz">
+  
+  <button type="button" class="gu-tz__btn" aria-label="Tijdzone: Amsterdam" title="Tijd in Amsterdam"
+          aria-expanded="false" aria-controls="tzi1" data-tz-toggle><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
+  <span class="gu-tz__tip" id="tzi1" role="tooltip" hidden>Tijd in Amsterdam</span>
+</span></span></p><p class="gu-cockpit__by">@ab_org <span aria-hidden="true">·</span> <span class="gu-cockpit__state">Open</span></p><p class="gu-cockpit__by">@ab_org <span aria-hidden="true">·</span> <span class="gu-cockpit__state">Het event is afgelopen</span></p></div></div>
+</div>
+</body>
+</html>

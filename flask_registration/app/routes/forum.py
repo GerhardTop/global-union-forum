@@ -701,10 +701,25 @@ def forum_thread(thread_id):
         # thread wijzen (geen IDOR, alle posts zijn al publiek, maar wel een
         # corrupte reply-boomstructuur).
         parent = Post.query.filter_by(id=parent_id, thread_id=thread_id).first() if parent_id is not None else None
-        if parent is not None and (parent.is_fact or conduct.is_removed_for(parent, current_user)
-                                   or _proposal_of(parent) is not None):
-            # een feit, uit het gesprek voor deze lezer, of een reactie bij een
-            # voorstel (die staat niet in de discussie): alsof hij niet bestaat
+        dialogue = dialogue_on()
+        # PROPOSAL_DIALOGUE: the proposal of the parent's branch (worked out
+        # from the parent, never from the form), and the proposal page the
+        # form says it comes from; they must be the same proposal.
+        parent_proposal = _proposal_of(parent) if parent is not None else None
+        from_proposal = (_reply_proposal(thread, request.form.get('issue_proposal_id', type=int))
+                         if dialogue else None)
+        if dialogue and from_proposal is not None and not _proposal_visible(from_proposal):
+            abort(404)
+        if parent is not None and (parent.is_fact or conduct.is_removed_for(parent, current_user)):
+            # een feit, of uit het gesprek voor deze lezer: alsof hij niet bestaat
+            parent = None
+        elif parent is not None and not dialogue and parent_proposal is not None:
+            # een reactie bij een voorstel (die staat niet in de discussie)
+            parent = None
+        elif parent is not None and dialogue and (
+                (parent_proposal.id if parent_proposal else None) != (from_proposal.id if from_proposal else None)):
+            # a reply in the discussion of a proposal only from the page of that
+            # proposal; one in the discussion of the issue only from there
             parent = None
         if parent is not None and parent.user_id == current_user.id:
             # Punt 7: niet reageren op je eigen bericht (de knop is ook verborgen).
@@ -712,6 +727,8 @@ def forum_thread(thread_id):
                 gettext('You cannot reply to your own post.'),
                 'error'
             )
+            if dialogue and parent_proposal is not None:
+                return redirect(post_url(parent))
             # Polijststap P7: vanuit de cockpit terug naar de cockpit.
             return redirect(_issue_post_url(request.form.get('return_to', type=int), thread, parent)
                             or url_for('forum.forum_thread', thread_id=thread_id) + f'#post-{parent.id}')
@@ -720,6 +737,9 @@ def forum_thread(thread_id):
                 gettext('Invalid reply: the post you are replying to does not exist in this conversation.'),
                 'error'
             )
+            if from_proposal is not None:
+                return redirect(url_for('issues.proposal', issue_id=from_proposal.issue_id,
+                                        proposal_id=from_proposal.id) + '#reacties')
             return redirect(url_for('forum.forum_thread', thread_id=thread_id) + '#composer')
         # Afbeeldingen bijvoegen kan niet meer (testronde punt 5); bestaande
         # afbeeldingen bij oude berichten blijven zichtbaar.
@@ -737,11 +757,21 @@ def forum_thread(thread_id):
             )
             # Polijstronde P5: een reactie bij een voorstel van het vraagstuk
             # van dit gesprek, met de versie waarop ze slaat.
-            linked = _reply_proposal(thread, request.form.get('issue_proposal_id', type=int))
-            if linked is not None:
-                from app import issue_proposals
-                post.issue_proposal_id = linked.id
-                post.proposal_version = issue_proposals.current_version(linked)
+            if dialogue and parent is not None:
+                # A reply goes with the proposal and the version of the top
+                # reaction of its branch: it stays with the version where the
+                # conversation began (none in old data: then the current one).
+                linked = parent_proposal
+                top = _proposal_top(parent) if linked is not None else None
+                if top is not None:
+                    post.issue_proposal_id = top.issue_proposal_id
+                    post.proposal_version = top.proposal_version
+            else:
+                linked = _reply_proposal(thread, request.form.get('issue_proposal_id', type=int))
+                if linked is not None:
+                    from app import issue_proposals
+                    post.issue_proposal_id = linked.id
+                    post.proposal_version = issue_proposals.current_version(linked)
             db.session.add(post)
             # Notifications step 3a-1: the author of the post replied to hears
             # about it (in the app). A top-level post notifies nobody.
@@ -761,6 +791,8 @@ def forum_thread(thread_id):
             # Naar de weergave waar de nieuwe reactie staat (ook voorbij niveau 4);
             # vanuit de cockpit van een vraagstuk terug naar de cockpit, vanaf
             # een voorstel terug naar het voorstel.
+            if linked is not None and dialogue:
+                return redirect(post_url(post))   # the proposal page, or the branch view past level 4
             if linked is not None and request.form.get('return_proposal') == '1':
                 return redirect(url_for('issues.proposal', issue_id=linked.issue_id, proposal_id=linked.id)
                                 + f'#post-{post.id}')
@@ -814,12 +846,25 @@ def post_url(post):
     niveau 1 is, zodat de bijdrage op niveau 2 tot 4 valt)."""
     if not post.is_op and not post.is_fact:
         proposal = _proposal_of(post)
+        if proposal is not None and dialogue_on():
+            # PROPOSAL_DIALOGUE: the reactions at a proposal are replies to the
+            # proposal (level 2), as those to an opening post; past level 4 the
+            # branch view, as in the discussion of the issue.
+            level, chain = _full_level(post)
+            if level > MAX_LEVEL:
+                return _branch_url(post, level, chain)
         if proposal is not None:
             return (url_for('issues.proposal', issue_id=proposal.issue_id, proposal_id=proposal.id)
                     + f'#post-{post.id}')
     level, chain = _full_level(post)
     if post.is_op or level <= MAX_LEVEL:
         return url_for('forum.forum_thread', thread_id=post.thread_id) + f'#post-{post.id}'
+    return _branch_url(post, level, chain)
+
+
+def _branch_url(post, level, chain):
+    """The branch view of the ancestor of a post on level 4, 7, 10, ... (that is
+    level 1 there, so the post falls on level 2 to 4)."""
     root_level = MAX_LEVEL + (MAX_LEVEL - 1) * ((level - MAX_LEVEL - 1) // (MAX_LEVEL - 1))
     root = chain[level - root_level]
     return url_for('forum.forum_branch', thread_id=post.thread_id, post_id=root.id) + f'#post-{post.id}'
@@ -870,6 +915,29 @@ def _reply_proposal(thread, proposal_id):
     if proposal is None or proposal.issue is None or proposal.issue.thread_id != thread.id:
         return None
     return proposal
+
+
+def _proposal_top(post):
+    """The top-most post with an issue_proposal_id in the branch of this post
+    (the reaction where the conversation at the proposal began), or None."""
+    top, seen = None, set()
+    while post is not None and post.id not in seen:
+        if post.issue_proposal_id is not None:
+            top = post
+        seen.add(post.id)
+        post = db.session.get(Post, post.parent_id) if post.parent_id is not None else None
+    return top
+
+
+def _proposal_visible(proposal):
+    """May the reader see this proposal (and so its discussion)? The issue
+    (an event the reader may not see: 404 from events.check_view) and a hidden
+    proposal, only for whoever may hide it, as on the proposal page."""
+    from app import events, issues
+    if proposal.issue is None:
+        return False
+    events.check_view(proposal.issue, current_user)
+    return not proposal.is_hidden or issues.can_hide_proposal(current_user, proposal)
 
 
 def _issue_post_url(issue_id, thread, post):
@@ -931,6 +999,11 @@ def forum_branch(thread_id, post_id):
     """Doorlinkweergave: een bijdrage (in de volledige weergave op niveau 4)
     als nieuwe bovenkant, met de telling weer vanaf 1."""
     thread = Thread.query.get_or_404(thread_id)
+    if dialogue_on():
+        root = Post.query.filter_by(id=post_id, thread_id=thread.id).first()
+        proposal = _proposal_of(root) if root is not None and not root.is_fact else None
+        if proposal is not None:
+            return _render_proposal_branch(thread, proposal, root.id)
     return _render_thread(thread, branch_root_id=post_id)
 
 
@@ -940,6 +1013,17 @@ def _render_thread(thread, branch_root_id=None):
     issue = thread_issue(thread)
     own = issue if issue is not None and issue.thread_id == thread.id else None
     return render_template('forum/thread.html', page_issue=issue, **_thread_context(thread, branch_root_id, issue=own))
+
+
+def _render_proposal_branch(thread, proposal, root_id):
+    """PROPOSAL_DIALOGUE: a branch of the discussion of a proposal past level 4,
+    with one link back, to the proposal. Not for whoever may not see the
+    proposal (an event the reader may not see, a hidden proposal)."""
+    if not _proposal_visible(proposal):
+        abort(404)
+    _abort_if_thread_removed(thread)
+    ctx = _thread_context(thread, root_id, proposal=proposal)
+    return render_template('forum/thread.html', page_issue=proposal.issue, back_proposal=proposal, **ctx)
 
 
 def _contrib_open(issue):
@@ -977,39 +1061,48 @@ def best_order(posts, quality_awards, conduct_cases, stance_counts, viewer):
     return sorted(posts, key=key)
 
 
-def _thread_context(thread, branch_root_id=None, issue=None):
-    """De templatecontext van de discussie (de gesprekspagina, een tak of de
-    cockpit van een vraagstuk). De berichten en de handhavingsgegevens worden
-    hier één keer opgehaald en overal hergebruikt."""
-    # Fase E: een publiek voorstel waarvan de fase is afgelopen schuift door
-    # (het voorstel is al met het gesprek geladen, dus normaal geen query).
-    if thread.proposal is not None:
-        from app import proposals
-        proposals.advance_loaded([thread.proposal])
-    reply_form = ForumReplyForm()
-    # Eén query voor alle bijdragen; de feiten (fase E) staan in een eigen
-    # blok en buiten de discussieboom, de tellingen en eens/oneens.
-    everything = Post.query.filter_by(thread_id=thread.id).order_by(Post.created_at).all()
-    content_i18n.preload(everything, 'body', 'fact_title')  # one query for the translations on this page
-    # Discussie stap 2: reacties bij een voorstel (en wat eronder hangt) staan
-    # alleen bij dat voorstel, niet in de gedeelde discussie van het vraagstuk.
-    everything = without_proposal_branches(everything)
-    facts = [p for p in everything if p.is_fact]
-    all_posts = [p for p in everything if not p.is_fact]
-    posts_by_id = {p.id: p for p in everything}
-    op, tree_children = _tree(all_posts)
-    branch_root = None
-    if branch_root_id is not None:
-        branch_root = posts_by_id.get(branch_root_id)
-        if branch_root is None or branch_root.is_fact:
-            abort(404)
+def dialogue_on():
+    """The dialogue at a proposal (PROPOSAL_DIALOGUE): replies, branches and
+    Best or Time at a proposal, as in the discussion of the issue."""
+    from app import tenants
+    return bool(tenants.setting('PROPOSAL_DIALOGUE'))
 
-    # Kwaliteit is alleen een beloning: niets wordt op kwaliteit verborgen.
+
+def proposal_branches(posts, proposal_id):
+    """The posts of the discussion of one proposal: a post with this
+    issue_proposal_id and everything under it, on every level (the
+    complement of without_proposal_branches for one proposal)."""
+    by_id = {p.id: p for p in posts}
+    owner = {}
+
+    def of(post):
+        chain = []
+        while post is not None and post.id not in owner:
+            if post.issue_proposal_id is not None:
+                owner[post.id] = post.issue_proposal_id
+                break
+            chain.append(post)
+            post = by_id.get(post.parent_id) if post.parent_id is not None else None
+        result = owner.get(post.id) if post is not None else None
+        for p in chain:
+            owner[p.id] = result
+        return result
+
+    return [p for p in posts if not p.is_fact and of(p) == proposal_id]
+
+
+def _discussion_lookups(everything, all_posts):
+    """What a discussion shows next to its posts, in a fixed number of queries
+    whatever its size: the marks of quality, the conduct cases (and so what is
+    moved or hidden for this reader), agree and disagree, the reader's own
+    choices and open reports, and the own fresh posts that wait for a judgement.
+    One place for the discussion of an issue and for that of a proposal."""
     all_ids = [p.id for p in all_posts]
     every_id = [p.id for p in everything]
+    posts_by_id = {p.id: p for p in everything}
+    # Kwaliteit is alleen een beloning: niets wordt op kwaliteit verborgen.
     quality_awards = {a.post_id: a for a in
                       QualityAward.query.filter(QualityAward.post_id.in_(every_id)).all()} if every_id else {}
-
     # Fase D: gedragsregels. Voor anderen is een verplaatste bijdrage een
     # verwijzing naar de achtergrondpagina en een verborgen bijdrage weg (of
     # een neutrale placeholder als er zichtbare reacties onder staan). De
@@ -1017,79 +1110,17 @@ def _thread_context(thread, branch_root_id=None, issue=None):
     conduct_cases = conduct.cases_for(every_id)
     removed_ids = {pid for pid, case in conduct_cases.items()
                    if conduct.removed_for(posts_by_id[pid], case, current_user)}
-    # Een verplaatst of verborgen openingsbericht verbergt het hele gesprek
-    # voor anderen (zelfde regel als _abort_if_thread_removed, zonder extra query's).
-    if op is not None and op.id in removed_ids:
-        abort(404)
     moved_ids = {pid for pid in removed_ids if conduct_cases[pid].action == 'verplaatst'}
-    hidden_ids = removed_ids - moved_ids
+    return dict(all_ids=all_ids, every_id=every_id, posts_by_id=posts_by_id, quality_awards=quality_awards,
+                conduct_cases=conduct_cases, removed_ids=removed_ids, moved_ids=moved_ids,
+                hidden_ids=removed_ids - moved_ids)
 
-    # Step 1r (F): the discussion of an issue (the cockpit, the enlarged
-    # conversation and the conversation page) starts with the replies: the
-    # opening post is the intro, which stays only under the title. Replies to
-    # it stay; they keep their level (level_offset) for the link "Continue".
-    drop_op = op is not None and branch_root is None and issue is not None
-    if branch_root is not None:
-        top_posts = [branch_root]
-    elif drop_op:
-        top_posts = list(tree_children.get(op.id, []))
-    elif op is not None:
-        top_posts = [op]
-    else:  # geen openingsbericht (oude data): de hoofdberichten zelf bovenaan
-        top_posts = [p for p in all_posts if p.parent_id is None]
 
-    # Step 1t (D, docs/design/discussie-sorteren.html): the order of the first
-    # replies, Best or Time; replies to them stay in the order of posting.
-    stance_counts = _stance_counts(all_ids)
-    discussion_count = sum(1 for p in all_posts if p.id not in removed_ids and not p.is_op)
-    discussion_order = discussion_sort(request.args.get('sorteer'), discussion_count)
-    if branch_root is None and discussion_order == 'beste':
-        firsts = top_posts if (drop_op or op is None) else tree_children.get(op.id, [])
-        ranked = best_order(firsts, quality_awards, conduct_cases, stance_counts, current_user)
-        if drop_op or op is None:
-            top_posts = ranked
-        else:
-            tree_children = dict(tree_children)
-            tree_children[op.id] = ranked
-
-    # Aantal zichtbare onderliggende reacties per bericht (alle niveaus), voor
-    # "n reacties verborgen" en de doorlink. Breedte-eerst, zonder recursie.
-    order, queue = [], deque(top_posts)
-    while queue:
-        p = queue.popleft()
-        order.append(p)
-        queue.extend(tree_children.get(p.id, []))
-    descendant_counts = {}
-    for p in reversed(order):
-        descendant_counts[p.id] = sum((0 if c.id in removed_ids else 1) + descendant_counts.get(c.id, 0)
-                                      for c in tree_children.get(p.id, []))
-    if branch_root is not None and branch_root.id in hidden_ids and not descendant_counts.get(branch_root.id):
-        abort(404)
-    # Onderliggende berichten die iets tonen: zichtbaar, of een verwijzing naar
-    # de achtergrondpagina, of een placeholder boven zichtbare reacties.
-    shown_counts = {}
-    for p in reversed(order):
-        shown_counts[p.id] = sum(
-            (0 if (c.id in hidden_ids and not descendant_counts.get(c.id)) else 1) + shown_counts.get(c.id, 0)
-            for c in tree_children.get(p.id, []))
-
-    # Stemmen (fase E, stap 4): alleen in de stemfase de tussenstand en je eigen stem.
-    # Stap 5c: loopt er een extra publieke ronde, dan gaat het stemmen daarover.
-    vote_tally, vote_mine, vote_round = None, None, None
-    if thread.proposal is not None:
-        from app import proposals
-        vote_round = thread.proposal.open_round
-        if vote_round is not None:
-            vote_tally = proposals.round_tally(vote_round)
-            vote_mine = proposals.my_round_vote(vote_round, current_user)
-        elif thread.proposal.phase == 'stemmen':
-            vote_tally = proposals.tally(thread.proposal)
-            vote_mine = proposals.my_vote(thread.proposal, current_user)
-    # Feitenblok (fase E): fouten en ingevulde waarden van een geweigerd feit (PRG).
-    fact_errors, fact_data = _pop_form_state(f'feit-{thread.id}') if thread.proposal else ({}, {})
-    # Herontwerp stap 3: nuttig en betwisten op de feiten.
-    from app import facts as fact_signals
-    fact_ids = [f.id for f in facts]
+def _reader_lookups(everything, lk):
+    """The reader's own side of a discussion (after the tree is known): open
+    reports on contributions and marks, agree or disagree, and the own fresh
+    contributions that wait for their judgement (point 8)."""
+    quality_awards, every_id, all_ids = lk['quality_awards'], lk['every_id'], lk['all_ids']
     my_quality_reports = set()
     if current_user.is_authenticated and quality_awards:
         my_quality_reports = {r.award_id for r in QualityReport.query.filter(
@@ -1111,7 +1142,6 @@ def _thread_context(thread, branch_root_id=None, issue=None):
                 PostLike.user_id == current_user.id
             ).all()
         }
-
     # Punt 8: eigen, verse bijdragen zonder oordeel worden gepold tot het
     # (best-effort) oordeel er is. Ouder dan 2 minuten: niet meer wachten.
     poll_ids = set()
@@ -1122,11 +1152,140 @@ def _thread_context(thread, branch_root_id=None, issue=None):
                     if p.user_id == current_user.id and p.id not in quality_awards and not p.is_demo
                     and not p.is_deleted_body
                     and (p.edited_at or p.created_at) and (p.edited_at or p.created_at) >= fresh}
+    return dict(my_quality_reports=my_quality_reports, my_reported_ids=my_reported_ids,
+                my_stances=my_stances, poll_ids=poll_ids)
+
+
+def _branch_counts(top_posts, tree_children, removed_ids, hidden_ids):
+    """Aantal zichtbare onderliggende reacties per bericht (alle niveaus), voor
+    "n reacties verborgen" en de doorlink, en het aantal dat iets toont: zichtbaar,
+    of een verwijzing naar de achtergrondpagina, of een placeholder boven
+    zichtbare reacties. Breedte-eerst, zonder recursie."""
+    order, queue = [], deque(top_posts)
+    while queue:
+        p = queue.popleft()
+        order.append(p)
+        queue.extend(tree_children.get(p.id, []))
+    descendant_counts = {}
+    for p in reversed(order):
+        descendant_counts[p.id] = sum((0 if c.id in removed_ids else 1) + descendant_counts.get(c.id, 0)
+                                      for c in tree_children.get(p.id, []))
+    shown_counts = {}
+    for p in reversed(order):
+        shown_counts[p.id] = sum(
+            (0 if (c.id in hidden_ids and not descendant_counts.get(c.id)) else 1) + shown_counts.get(c.id, 0)
+            for c in tree_children.get(p.id, []))
+    return descendant_counts, shown_counts
+
+
+def _thread_context(thread, branch_root_id=None, issue=None, proposal=None, version_numbers=None):
+    """De templatecontext van de discussie (de gesprekspagina, een tak of de
+    cockpit van een vraagstuk). De berichten en de handhavingsgegevens worden
+    hier één keer opgehaald en overal hergebruikt.
+
+    With a proposal (PROPOSAL_DIALOGUE): the discussion of that proposal
+    instead, with the same rules (levels, counts, marks, conduct, agree and
+    disagree, the order). On its page (no branch_root_id) the top reactions are
+    split per version (version_numbers, oldest first): proposal_versions, each
+    with its own top posts, order and count; the current (last) version sorts
+    on Best or Time, earlier ones on Time."""
+    # Fase E: een publiek voorstel waarvan de fase is afgelopen schuift door
+    # (het voorstel is al met het gesprek geladen, dus normaal geen query).
+    if thread.proposal is not None:
+        from app import proposals
+        proposals.advance_loaded([thread.proposal])
+    reply_form = ForumReplyForm()
+    # Eén query voor alle bijdragen; de feiten (fase E) staan in een eigen
+    # blok en buiten de discussieboom, de tellingen en eens/oneens.
+    everything = Post.query.filter_by(thread_id=thread.id).order_by(Post.created_at).all()
+    content_i18n.preload(everything, 'body', 'fact_title')  # one query for the translations on this page
+    if proposal is None:
+        # Discussie stap 2: reacties bij een voorstel (en wat eronder hangt) staan
+        # alleen bij dat voorstel, niet in de gedeelde discussie van het vraagstuk.
+        everything = without_proposal_branches(everything)
+    else:
+        everything = proposal_branches(everything, proposal.id)
+    facts = [p for p in everything if p.is_fact]
+    all_posts = [p for p in everything if not p.is_fact]
+    op, tree_children = _tree(all_posts)
+    lk = _discussion_lookups(everything, all_posts)
+    posts_by_id, quality_awards, conduct_cases = lk['posts_by_id'], lk['quality_awards'], lk['conduct_cases']
+    removed_ids, moved_ids, hidden_ids = lk['removed_ids'], lk['moved_ids'], lk['hidden_ids']
+    branch_root = None
+    if branch_root_id is not None:
+        branch_root = posts_by_id.get(branch_root_id)
+        if branch_root is None or branch_root.is_fact:
+            abort(404)
+
+    # Een verplaatst of verborgen openingsbericht verbergt het hele gesprek
+    # voor anderen (zelfde regel als _abort_if_thread_removed, zonder extra query's).
+    if op is not None and op.id in removed_ids:
+        abort(404)
+
+    # Step 1r (F): the discussion of an issue (the cockpit, the enlarged
+    # conversation and the conversation page) starts with the replies: the
+    # opening post is the intro, which stays only under the title. Replies to
+    # it stay; they keep their level (level_offset) for the link "Continue".
+    # The reactions at a proposal are replies to the proposal, so they start at
+    # level 2 as well.
+    drop_op = op is not None and branch_root is None and issue is not None
+    if branch_root is not None:
+        top_posts = [branch_root]
+    elif drop_op:
+        top_posts = list(tree_children.get(op.id, []))
+    elif op is not None:
+        top_posts = [op]
+    else:  # geen openingsbericht (oude data, of een voorstel): de hoofdberichten zelf bovenaan
+        top_posts = [p for p in all_posts if p.parent_id is None]
+
+    # Step 1t (D, docs/design/discussie-sorteren.html): the order of the first
+    # replies, Best or Time; replies to them stay in the order of posting.
+    stance_counts = _stance_counts(lk['all_ids'])
+    proposal_versions = None
+    if proposal is not None and branch_root is None:
+        proposal_versions = _proposal_version_rows(top_posts, tree_children, version_numbers or [1],
+                                                   lk, stance_counts)
+        discussion_order = proposal_versions[-1]['order']
+    else:
+        discussion_count = sum(1 for p in all_posts if p.id not in removed_ids and not p.is_op)
+        discussion_order = discussion_sort(request.args.get('sorteer'), discussion_count)
+    if branch_root is None and proposal is None and discussion_order == 'beste':
+        firsts = top_posts if (drop_op or op is None) else tree_children.get(op.id, [])
+        ranked = best_order(firsts, quality_awards, conduct_cases, stance_counts, current_user)
+        if drop_op or op is None:
+            top_posts = ranked
+        else:
+            tree_children = dict(tree_children)
+            tree_children[op.id] = ranked
+
+    descendant_counts, shown_counts = _branch_counts(top_posts, tree_children, removed_ids, hidden_ids)
+    if branch_root is not None and branch_root.id in hidden_ids and not descendant_counts.get(branch_root.id):
+        abort(404)
+
+    # Stemmen (fase E, stap 4): alleen in de stemfase de tussenstand en je eigen stem.
+    # Stap 5c: loopt er een extra publieke ronde, dan gaat het stemmen daarover.
+    vote_tally, vote_mine, vote_round = None, None, None
+    if thread.proposal is not None and proposal is None:
+        from app import proposals
+        vote_round = thread.proposal.open_round
+        if vote_round is not None:
+            vote_tally = proposals.round_tally(vote_round)
+            vote_mine = proposals.my_round_vote(vote_round, current_user)
+        elif thread.proposal.phase == 'stemmen':
+            vote_tally = proposals.tally(thread.proposal)
+            vote_mine = proposals.my_vote(thread.proposal, current_user)
+    # Feitenblok (fase E): fouten en ingevulde waarden van een geweigerd feit (PRG).
+    fact_errors, fact_data = (_pop_form_state(f'feit-{thread.id}') if thread.proposal and proposal is None
+                              else ({}, {}))
+    # Herontwerp stap 3: nuttig en betwisten op de feiten.
+    from app import facts as fact_signals
+    fact_ids = [f.id for f in facts]
+    reader = _reader_lookups(everything, lk)
     return dict(
         thread=thread,
         reply_form=reply_form,
         posts=[p for p in all_posts if p.id not in removed_ids],  # zichtbare tellingen
-        poll_ids=poll_ids,
+        poll_ids=reader['poll_ids'],
         facts=facts,
         vote_tally=vote_tally,
         vote_mine=vote_mine,
@@ -1135,15 +1294,15 @@ def _thread_context(thread, branch_root_id=None, issue=None):
         visible_fact_count=sum(1 for f in facts if f.id not in removed_ids),
         fact_errors=fact_errors,
         fact_data=fact_data,
-        fact_marks=fact_signals.marked_ids(fact_ids),  # polijstronde P2: het kwaliteitsmerk
-        fact_my_disputed=fact_signals.my_disputed(fact_ids, current_user),
+        fact_marks=fact_signals.marked_ids(fact_ids) if proposal is None else set(),  # polijstronde P2: het kwaliteitsmerk
+        fact_my_disputed=fact_signals.my_disputed(fact_ids, current_user) if proposal is None else set(),
         conduct_cases=conduct_cases,
         moved_ids=moved_ids,
         hidden_ids=hidden_ids,
         top_posts=top_posts,
         discussion_order=discussion_order,
         discussion_sortable=branch_root is None,
-        level_offset=1 if drop_op else 0,
+        level_offset=1 if (drop_op or (proposal is not None and branch_root is None)) else 0,
         tree_children=tree_children,
         branch_root=branch_root,
         posts_by_id=posts_by_id,
@@ -1151,16 +1310,46 @@ def _thread_context(thread, branch_root_id=None, issue=None):
         shown_counts=shown_counts,
         max_level=MAX_LEVEL,
         stance_counts=stance_counts,
-        my_stances=my_stances,
+        my_stances=reader['my_stances'],
         quality_awards=quality_awards,
-        my_quality_reports=my_quality_reports,
-        my_reported_ids=my_reported_ids,
+        my_quality_reports=reader['my_quality_reports'],
+        my_reported_ids=reader['my_reported_ids'],
         auto_translate=_auto_translate(),
         # Step 1o5 (T13, R5): while the platform of the issue is closed (an event
         # between its days, an online issue before its start) no buttons to contribute.
-        contrib_open=_contrib_open(issue),
-        **_live_context(thread, branch_root, discussion_order),
+        contrib_open=_contrib_open(issue if proposal is None else proposal.issue),
+        proposal_versions=proposal_versions,
+        reply_proposal=proposal.id if proposal is not None else None,
+        **(_live_context(thread, branch_root, discussion_order) if proposal is None else {'live_url': None}),
     )
+
+
+def _proposal_version_rows(top_posts, tree_children, numbers, lk, stance_counts):
+    """The discussion of a proposal per version, oldest first: each top
+    reaction goes with the version it was made on (a reaction without a known
+    version, from older data, with the current one), and its replies with it.
+    [{'number', 'top_posts', 'order', 'count'}]; count is every visible
+    contribution in it, replies included. The current version sorts on Best or
+    Time (the reader's choice, else the default of the discussion), earlier
+    versions always on Time."""
+    newest = numbers[-1]
+    groups = {n: [] for n in numbers}
+    for post in top_posts:
+        groups[post.proposal_version if post.proposal_version in groups else newest].append(post)
+    removed_ids = lk['removed_ids']
+    rows = []
+    for n in numbers:
+        tops = groups[n]
+        count, queue = 0, deque(tops)
+        while queue:
+            p = queue.popleft()
+            count += 0 if p.id in removed_ids else 1
+            queue.extend(tree_children.get(p.id, []))
+        order = discussion_sort(request.args.get('sorteer'), count) if n == newest else 'tijd'
+        if order == 'beste':
+            tops = best_order(tops, lk['quality_awards'], lk['conduct_cases'], stance_counts, current_user)
+        rows.append({'number': n, 'top_posts': tops, 'order': order, 'count': count})
+    return rows
 
 
 # ── Step 1t2 (B): the discussion refreshes by itself ──────────────────────────
@@ -1590,6 +1779,9 @@ def forum_post_verwijderen(post_id):
     if post.is_op:
         _delete_thread(post.thread)
         return redirect(url_for('forum.forum'))
+    # PROPOSAL_DIALOGUE: back to where the post is (the proposal page or a
+    # branch of it), worked out before the delete takes the author away.
+    back = post_url(post) if dialogue_on() and _proposal_of(post) is not None else None
     post.body = Post.DELETED_BODY
     quality.forget_text(post)
     post.user_id = None
@@ -1597,7 +1789,7 @@ def forum_post_verwijderen(post_id):
     # migratie-backfill van bestaande tombstones (zie _migrate_username_and_backfill).
     post.author_username = 'deleted_user'
     db.session.commit()
-    return redirect(url_for('forum.forum_thread', thread_id=thread_id))
+    return redirect(back or url_for('forum.forum_thread', thread_id=thread_id))
 
 
 # ── Kwaliteit (forum fase C1) ─────────────────────────────────────────────

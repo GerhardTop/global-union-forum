@@ -206,6 +206,7 @@
                                 'share_event': (i_eye, 'gu-mgmt__logico--show'), 'unshare_event': (i_eyeoff, 'gu-mgmt__logico--hide'),
                                 'event_new_link': (i_eye, 'gu-mgmt__logico--show'),
                                 'event_next_phase': (i_eye, 'gu-mgmt__logico--show'),
+                                'event_close': (i_eyeoff, 'gu-mgmt__logico--hide'), 'event_reopen': (i_eye, 'gu-mgmt__logico--show'),
                                 'archive_issue': (i_eyeoff, 'gu-mgmt__logico--hide'), 'unarchive_issue': (i_eye, 'gu-mgmt__logico--show'),
                                 'close_issue': (i_eyeoff, 'gu-mgmt__logico--hide'), 'reopen_issue': (i_eye, 'gu-mgmt__logico--show'),
                                 'move_post': (i_eyeoff, 'gu-mgmt__logico--hide'), 'hide_post': (i_eyeoff, 'gu-mgmt__logico--hide'),
@@ -229,6 +230,10 @@
                 {# TRANSLATORS: log of the issue management (events step 1j): all issues of the event "snap" went to the next phase. #}
                 {% elif a.action == 'event_next_phase' %}{% trans snap=quoted(snap) %}moved all issues of the event {{ snap }} to the next phase{% endtrans %}
                 {#- Step 1q (F, K26): the content actions on an issue, also by the organiser of its event. #}
+                {# TRANSLATORS: log of the issue management (EVENT_MANUAL_CLOSE): the event "snap" was closed by hand. #}
+                {% elif a.action == 'event_close' %}{% trans snap=quoted(snap) %}closed the event {{ snap }}{% endtrans %}{#- #}
+                {# TRANSLATORS: log of the issue management (EVENT_MANUAL_CLOSE): the event "snap" was opened again. #}
+                {% elif a.action == 'event_reopen' %}{% trans snap=quoted(snap) %}opened the event {{ snap }} again{% endtrans %}{#- #}
                 {# TRANSLATORS: log of the issue management: someone archived the issue "snap". #}
                 {% elif a.action == 'archive_issue' %}{% trans snap=quoted(snap) %}archived the issue {{ snap }}{% endtrans %}
                 {# TRANSLATORS: log of the issue management: someone took the issue "snap" out of the archive. #}

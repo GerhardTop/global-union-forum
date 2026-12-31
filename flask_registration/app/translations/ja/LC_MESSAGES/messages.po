@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:30+0100\n"
+"POT-Creation-Date: 2026-12-31 18:31+0100\n"
 "PO-Revision-Date: 2026-12-30 17:57+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -23,7 +23,7 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "このページを見るにはログインしてください。"
 
-#: app/__init__.py:1016
+#: app/__init__.py:1025
 msgid "Too many attempts. Please try again in a minute."
 msgstr "試行回数が多すぎます。1分後にもう一度お試しください。"
 
@@ -249,43 +249,43 @@ msgstr "毎日のまとめ"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:616
+#: app/events.py:618
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "この課題はイベントに属しています。参加するには、イベントのリンクを開いてください。"
 
 #. TRANSLATORS: small state on the event page after "Organiser: <name>": the
 #. issues become public after the event.
-#: app/events.py:776
+#: app/events.py:930
 msgid "Public after the event"
 msgstr "終了後に公開"
 
 #. TRANSLATORS: small state on the event page, and a choice in the event form:
 #. the issues stay only for the participants.
-#: app/events.py:779 app/templates/events/form.html:194
+#: app/events.py:933 app/templates/events/form.html:194
 msgid "Only for participants"
 msgstr "参加者のみ"
 
 #. TRANSLATORS: small state on the event page: the organiser decides after the
 #. event whether the issues become public.
-#: app/events.py:781
+#: app/events.py:935
 msgid "Possibly public after the event"
 msgstr "終了後に公開の可能性あり"
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:820
+#: app/events.py:974
 msgid "online"
 msgstr "オンライン"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
 #. online", without a comma before "and" ("Forum, Groningen and online"; a
 #. comma inside the location stays).
-#: app/events.py:823
+#: app/events.py:977
 #, python-format
 msgid "%(place)s and online"
 msgstr "%(place)sとオンライン"
 
-#: app/events.py:832 app/templates/events/form.html:74
+#: app/events.py:986 app/templates/events/form.html:74
 #: app/templates/issues/_kind.html:27 app/templates/issues/new.html:64
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/dashboard.html:478
@@ -293,14 +293,14 @@ msgid "Online"
 msgstr "オンライン"
 
 #. TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
-#: app/events.py:882
+#: app/events.py:1036
 #, python-format
 msgid "%(day)s, %(start)s to %(end)s"
 msgstr "%(day)s %(start)s〜%(end)s"
 
 #. TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan
 #. 2027".
-#: app/events.py:891
+#: app/events.py:1045
 #, python-format
 msgid "%(first)s to %(last)s"
 msgstr "%(first)s〜%(last)s"
@@ -308,14 +308,14 @@ msgstr "%(first)s〜%(last)s"
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its
 #. own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
-#: app/events.py:1126 app/templates/events/page.html:38
+#: app/events.py:1280 app/templates/events/page.html:38
 #, python-format
 msgid "time in %(city)s"
 msgstr "%(city)sの時間"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1180
+#: app/events.py:1334
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "招待：%(name)s"
@@ -323,7 +323,7 @@ msgstr "招待：%(name)s"
 #. TRANSLATORS: line in the invitation text when the organiser chose "Make
 #. public" for after the event. %(short)s is the short name of the platform; it
 #. may be followed by "forum" or "Forum".
-#: app/events.py:1191
+#: app/events.py:1345
 #, python-format
 msgid "After the event the issues become public in the %(short)s forum."
 msgstr "イベント終了後、課題は%(short)sフォーラムで公開されます。"
@@ -331,32 +331,32 @@ msgstr "イベント終了後、課題は%(short)sフォーラムで公開され
 #. TRANSLATORS: line in the invitation text when the organiser decides after
 #. the event. %(short)s is the short name of the platform; it may be followed
 #. by "forum" or "Forum".
-#: app/events.py:1194
+#: app/events.py:1348
 #, python-format
 msgid "After the event the organiser can make the issues public in the %(short)s forum."
 msgstr "イベント終了後、主催者は課題を%(short)sフォーラムで公開できます。"
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1197
+#: app/events.py:1351
 msgid "Join via this link:"
 msgstr "こちらのリンクから参加できます："
 
 #. TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3:
 #. no reference to a page).
-#: app/events.py:1199
+#: app/events.py:1353
 #, python-format
 msgid "Event code: %(code)s"
 msgstr "イベントコード：%(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1201
+#: app/events.py:1355
 msgid "No account yet? You create one via the link."
 msgstr "アカウントをお持ちでない方は、リンクから作成できます。"
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1204 app/templates/events/page.html:46
+#: app/events.py:1358 app/templates/events/page.html:46
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "主催者：%(name)s"
@@ -364,20 +364,27 @@ msgstr "主催者：%(name)s"
 #. TRANSLATORS: small, after the maker under the title of an issue before it
 #. opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon
 #. follows it).
-#: app/events.py:1368
+#: app/events.py:1523
 #, python-format
 msgid "Open from %(day)s at %(time)s"
 msgstr "%(day)s %(time)sから開始"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. after its last day.
-#: app/events.py:1399
+#: app/events.py:1540 app/events.py:1556 app/events.py:1565
 msgid "The event has ended"
 msgstr "イベントは終了しました"
 
+#. TRANSLATORS: small, after the maker under the title of an issue of an event
+#. that is open until its organiser closes it (EVENT_MANUAL_CLOSE).
+#: app/events.py:1560
+msgctxt "event state"
+msgid "Open"
+msgstr "開催中"
+
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open; %(time)s the time it closes (a globe icon follows it).
-#: app/events.py:1406
+#: app/events.py:1572
 #, python-format
 msgid "Open until %(time)s"
 msgstr "%(time)sまで開催中"
@@ -385,7 +392,7 @@ msgstr "%(time)sまで開催中"
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open until another day; %(day)s a weekday (or a date), %(time)s
 #. a time (a globe icon follows it).
-#: app/events.py:1408
+#: app/events.py:1574
 #, python-format
 msgid "Open until %(day)s at %(time)s"
 msgstr "%(day)s %(time)sまで開催中"
@@ -394,58 +401,58 @@ msgstr "%(day)s %(time)sまで開催中"
 #. between two days; %(day)s a weekday such as "Saturday" (or a date such as
 #. "12 December" when it is more than six days away), %(time)s a time (a globe
 #. icon follows it).
-#: app/events.py:1412
+#: app/events.py:1578
 #, python-format
 msgid "Open again on %(day)s at %(time)s"
 msgstr "%(day)s %(time)sに再開"
 
 #. TRANSLATORS: small, after the maker under the title of an archived issue or
 #. event.
-#: app/events.py:1425 app/templates/events/page.html:44
+#: app/events.py:1591 app/templates/events/page.html:44
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/events.html:33
 msgid "Archived"
 msgstr "アーカイブ済み"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1428 app/templates/events/_issue_list.html:17
+#: app/events.py:1594 app/templates/events/_issue_list.html:17
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
-#: app/templates/forum/thread.html:54 app/templates/issues/index.html:157
+#: app/templates/forum/thread.html:55 app/templates/issues/index.html:157
 #: app/templates/moderator/beheer.html:29
 #: app/templates/moderator/dashboard.html:446
 #: app/templates/moderator/dashboard.html:477
 msgid "Closed"
 msgstr "終了"
 
-#. TRANSLATORS: on the event page before the first day; participants can only
-#. read until then.
-#: app/events.py:1452
-msgid "You can take part from the start of the event."
-msgstr "イベントの開始から参加できます。"
-
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1455
+#: app/events.py:1614 app/events.py:1629
 msgid "This event is over."
 msgstr "このイベントは終了しました。"
 
+#. TRANSLATORS: on the event page before the first day; participants can only
+#. read until then.
+#: app/events.py:1622 app/events.py:1626
+msgid "You can take part from the start of the event."
+msgstr "イベントの開始から参加できます。"
+
 #. TRANSLATORS: on the event page during a day of the event.
-#: app/events.py:1458
+#: app/events.py:1623 app/events.py:1632
 msgid "The event is running."
 msgstr "イベントは開催中です。"
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time. A globe icon for the time
 #. zone and a full stop follow.
-#: app/events.py:1462
+#: app/events.py:1636
 #, python-format
 msgid "The event continues on %(day)s at %(time)s"
 msgstr "イベントは%(day)s %(time)sに再開します"
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1465
+#: app/events.py:1639
 msgid "Until then you can continue online."
 msgstr "それまではオンラインで続けられます。"
 
@@ -927,49 +934,57 @@ msgctxt "quotes"
 msgid "‘%(text)s’"
 msgstr "「%(text)s」"
 
-#: app/i18n.py:288 app/i18n.py:289 app/templates/events/delete.html:48
+#. TRANSLATORS: a list of quoted titles that goes on: %(names)s are the first
+#. three, separated by commas, %(num)d how many more.
+#: app/i18n.py:247
+#, python-format
+msgid "%(names)s and %(num)d more"
+msgid_plural "%(names)s and %(num)d more"
+msgstr[0] "%(names)sほか%(num)d件"
+
+#: app/i18n.py:309 app/i18n.py:310 app/templates/events/delete.html:48
 #: app/templates/issues/verwijderen.html:44
 msgctxt "delete count"
 msgid "proposal"
 msgid_plural "proposals"
 msgstr[0] "提案"
 
-#: app/i18n.py:290 app/templates/issues/show.html:99
+#: app/i18n.py:311 app/templates/issues/show.html:99
 #: app/templates/issues/show.html:143 app/templates/issues/show.html:146
 #: app/templates/issues/show.html:147
 msgid "Discussion"
 msgstr "議論"
 
-#: app/i18n.py:301 app/models.py:306 app/templates/forum/thread.html:34
+#: app/i18n.py:322 app/models.py:306 app/templates/forum/thread.html:35
 #: app/templates/issues/proposal_new.html:15 app/templates/issues/show.html:97
 #: app/templates/moderator/melding_beoordelen.html:19
 #: app/templates/moderator/melding_beoordelen.html:72
 msgid "Issue"
 msgstr "課題"
 
-#: app/i18n.py:301 app/templates/forum/thread.html:61
-#: app/templates/issues/proposal.html:46 app/templates/issues/proposal.html:56
-#: app/templates/issues/proposal.html:58 app/templates/issues/proposal.html:173
-#: app/templates/issues/proposal.html:174
+#: app/i18n.py:322 app/templates/forum/thread.html:62
+#: app/templates/issues/proposal.html:48 app/templates/issues/proposal.html:58
+#: app/templates/issues/proposal.html:60 app/templates/issues/proposal.html:175
+#: app/templates/issues/proposal.html:176
 #: app/templates/moderator/melding_beoordelen.html:24
 msgid "Proposal"
 msgstr "提案"
 
-#: app/i18n.py:302 app/issue_lifecycle.py:55 app/phase_guide.py:30
+#: app/i18n.py:323 app/issue_lifecycle.py:55 app/phase_guide.py:30
 #: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
 #: app/templates/issues/_ip_final.html:25
 #: app/templates/issues/_proposals_big.html:43
-#: app/templates/issues/_steps.html:16 app/templates/issues/proposal.html:46
+#: app/templates/issues/_steps.html:16 app/templates/issues/proposal.html:48
 #: app/templates/moderator/beheer.html:127
 msgid "Summary proposal"
 msgstr "まとめ提案"
 
-#: app/i18n.py:302 app/templates/forum/new_thread.html:39
-#: app/templates/forum/thread.html:107 app/templates/issues/_ip_fields.html:10
+#: app/i18n.py:323 app/templates/forum/new_thread.html:39
+#: app/templates/forum/thread.html:108 app/templates/issues/_ip_fields.html:10
 msgid "Statement"
 msgstr "要旨"
 
-#: app/i18n.py:303 app/templates/admin/language_monitor.html:75
+#: app/i18n.py:324 app/templates/admin/language_monitor.html:75
 #: app/templates/moderator/melding_beoordelen.html:34
 msgid "Contribution"
 msgstr "投稿"
@@ -986,27 +1001,27 @@ msgstr "提案の修正"
 #: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62 app/phase_guide.py:28
 #: app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:12
-#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
+#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:123
 #: app/templates/issues/_steps.html:15 app/templates/issues/new.html:113
 msgid "Voting"
 msgstr "投票"
 
 #: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63 app/phase_guide.py:31
 #: app/templates/forum/_proposal_steps.html:13
-#: app/templates/forum/thread.html:122 app/templates/issues/_steps.html:17
+#: app/templates/forum/thread.html:123 app/templates/issues/_steps.html:17
 #: app/templates/issues/new.html:113
 msgid "Follow-up"
 msgstr "フォローアップ"
 
 #: app/issue_lifecycle.py:60 app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:10
-#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
+#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:123
 msgid "Facts and discussion"
 msgstr "事実と議論"
 
 #: app/issue_lifecycle.py:61 app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:11
-#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:122
+#: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:123
 msgid "Revise the proposal"
 msgstr "提案の修正"
 
@@ -1061,7 +1076,7 @@ msgstr "すべての地域"
 msgid "Former account"
 msgstr "以前のアカウント"
 
-#: app/models.py:304 app/templates/forum/thread.html:34
+#: app/models.py:304 app/templates/forum/thread.html:35
 msgid "Forum · conversation"
 msgstr "フォーラム・話し合い"
 
@@ -1118,124 +1133,137 @@ msgstr "フォロー中の課題の結果"
 msgid "Your fact is challenged or resolved"
 msgstr "事実に異議が唱えられた、または解決したとき"
 
-#: app/notifications.py:53 app/notifications.py:663
+#. TRANSLATORS: notification setting: a proposal you reacted to (also with a
+#. reply) or that you support got a new version.
+#: app/notifications.py:54
+msgid "A proposal you reacted to or support has been changed"
+msgstr "コメントした提案や支持している提案が変更されたとき"
+
+#: app/notifications.py:56 app/notifications.py:747
 msgid "News about an event you take part in"
 msgstr "参加中のイベントのお知らせ"
 
 #. TRANSLATORS: notification setting for the organiser of an event: a report,
 #. an AI doubt, an objection or a disputed fact in their event.
-#: app/notifications.py:56
+#: app/notifications.py:59
 msgid "Reports about your event"
 msgstr "あなたのイベントに関する通報"
 
 #. TRANSLATORS: notification setting: the chart you asked for with "Other
 #. chart" or "Ask for a chart".
-#: app/notifications.py:59 app/notifications.py:669
+#: app/notifications.py:62 app/notifications.py:753
 msgid "The chart you asked for"
 msgstr "リクエストしたグラフ"
 
-#: app/notifications.py:60
+#: app/notifications.py:63
 msgctxt "notification setting"
 msgid "A new report to handle"
 msgstr "対応が必要な新しい通報"
 
 #. TRANSLATORS: notification setting for moderators: the AI hid a contribution
 #. as spam or abuse.
-#: app/notifications.py:63
+#: app/notifications.py:66
 msgid "A contribution the AI hid as spam"
 msgstr "AIがスパムとして非表示にした投稿"
 
-#: app/notifications.py:64
+#: app/notifications.py:67
 msgctxt "notification setting"
 msgid "A new objection to a decision"
 msgstr "判断に対する新しい異議"
 
-#: app/notifications.py:65 app/notifications.py:66
+#: app/notifications.py:68 app/notifications.py:69
 msgid "Senior moderators"
 msgstr "シニアモデレーター"
 
-#: app/notifications.py:66
+#: app/notifications.py:69
 msgid "A challenged fact"
 msgstr "異議のある事実"
 
-#: app/notifications.py:359
+#: app/notifications.py:435
 msgid "Someone replied to your contribution."
 msgstr "あなたの投稿に返信がありました。"
 
-#: app/notifications.py:360
+#: app/notifications.py:436
 msgid "Your fact is being challenged."
 msgstr "あなたの事実に異議が唱えられています。"
 
-#: app/notifications.py:361
+#: app/notifications.py:437
 msgid "Your challenged fact has been resolved."
 msgstr "異議が唱えられたあなたの事実は解決しました。"
 
-#: app/notifications.py:362
+#: app/notifications.py:438
 msgid "A new report to handle."
 msgstr "対応が必要な新しい通報があります。"
 
 #. TRANSLATORS: notification for moderators, also the subject of its email
 #. without the full stop.
-#: app/notifications.py:364
+#: app/notifications.py:440
 msgid "The AI hid a contribution as spam."
 msgstr "AIが投稿をスパムとして非表示にしました。"
 
-#: app/notifications.py:365
+#: app/notifications.py:441
 msgid "A new objection to a decision."
 msgstr "判断に対する新しい異議があります。"
 
-#: app/notifications.py:366
+#: app/notifications.py:442
 msgid "A fact is being challenged."
 msgstr "事実に異議が唱えられています。"
 
 #. TRANSLATORS: notification for the organiser of an event: something new on
 #. the manage page of their event.
-#: app/notifications.py:368
+#: app/notifications.py:444
 msgid "A new report about your event."
 msgstr "あなたのイベントに関する新しい通報があります。"
 
 #. TRANSLATORS: notification: the chart you asked for has been found and added
 #. to the issue.
-#: app/notifications.py:370
+#: app/notifications.py:446
 msgid "The chart you asked for is ready."
 msgstr "リクエストしたグラフの準備ができました。"
 
 #. TRANSLATORS: notification: no chart was found for your request ("Other
 #. chart" or "Ask for a chart").
-#: app/notifications.py:372
+#: app/notifications.py:448
 msgid "No suitable chart found."
 msgstr "適切なグラフが見つかりませんでした。"
 
-#: app/notifications.py:394
+#: app/notifications.py:470
 msgid "New notification."
 msgstr "新しい通知があります。"
 
-#: app/notifications.py:594
+#: app/notifications.py:670
 msgctxt "notification subject"
 msgid "an issue"
 msgstr "課題"
 
-#: app/notifications.py:596
+#: app/notifications.py:672 app/notifications.py:680
 msgctxt "notification subject"
 msgid "a proposal"
 msgstr "提案"
 
-#: app/notifications.py:601
+#. TRANSLATORS: notification: a proposal you reacted to or support got a new
+#. version; %(statement)s is its statement, in quotes.
+#: app/notifications.py:682
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "提案%(statement)sが変更されました。"
+
+#: app/notifications.py:683
 #, python-format
 msgid "Your proposal on %(title)s has enough support and is on the voting list."
 msgstr "%(title)sへのあなたの提案が十分な支持を集め、投票リストに載りました。"
 
-#: app/notifications.py:604
+#: app/notifications.py:686
 #, python-format
 msgid "The final vote on %(title)s has started."
 msgstr "%(title)sの最終投票が始まりました。"
 
-#: app/notifications.py:606
+#: app/notifications.py:688
 #, python-format
 msgid "The final vote on %(title)s has concluded."
 msgstr "%(title)sの最終投票が終了しました。"
 
-#: app/notifications.py:608
+#: app/notifications.py:690
 #, python-format
 msgid "Voting on %(title)s closes within 24 hours."
 msgstr "%(title)sの投票は24時間以内に締め切られます。"
@@ -1243,175 +1271,181 @@ msgstr "%(title)sの投票は24時間以内に締め切られます。"
 #. TRANSLATORS: a notification: the vote on an issue is over; %(title)s is its
 #. quoted title. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave
 #. "de" out before it.
-#: app/notifications.py:611
+#: app/notifications.py:693
 #, python-format
 msgid "The outcome of %(title)s is in."
 msgstr "%(title)sの結果が出ました。"
 
-#: app/notifications.py:615
+#: app/notifications.py:697
 #, python-format
 msgid "A new voting round on your proposal %(title)s has opened."
 msgstr "あなたの提案%(title)sについて、新しい投票ラウンドが始まりました。"
 
-#: app/notifications.py:616
+#: app/notifications.py:698
 #, python-format
 msgid "A new voting round on your issue %(title)s has opened."
 msgstr "あなたの課題%(title)sについて、新しい投票ラウンドが始まりました。"
 
-#: app/notifications.py:617
+#: app/notifications.py:699
 #, python-format
 msgid "A new voting round on %(title)s has opened."
 msgstr "%(title)sについて、新しい投票ラウンドが始まりました。"
 
-#: app/notifications.py:622
+#: app/notifications.py:704
 #, python-format
 msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
 msgstr "あなたの提案%(title)sが次のフェーズ%(phase)sに進みました。"
 
-#: app/notifications.py:623
+#: app/notifications.py:705
 #, python-format
 msgid "Your issue %(title)s moves on to the next phase: %(phase)s."
 msgstr "あなたの課題%(title)sが次のフェーズ%(phase)sに進みました。"
 
-#: app/notifications.py:624
+#: app/notifications.py:706
 #, python-format
 msgid "%(title)s has moved to a new phase: %(phase)s."
 msgstr "%(title)sが新しいフェーズ%(phase)sに進みました。"
 
 #. TRANSLATORS: in a notification, when the event no longer exists: "an event"
 #. instead of its name.
-#: app/notifications.py:637
+#: app/notifications.py:719
 msgctxt "notification subject"
 msgid "an event"
 msgstr "イベント"
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event, %(title)s the new issue, both in quotes.
-#: app/notifications.py:644
+#: app/notifications.py:726
 #, python-format
 msgid "A new issue in the event %(name)s: %(title)s."
 msgstr "イベント%(name)sに新しい課題が追加されました：%(title)s。"
 
 #. TRANSLATORS: notification to a participant of an event when the new issue is
 #. gone again.
-#: app/notifications.py:647
+#: app/notifications.py:729
 #, python-format
 msgid "A new issue was added to the event %(name)s."
 msgstr "イベント%(name)sに課題が追加されました。"
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event in quotes, %(phase)s the name of the phase.
-#: app/notifications.py:651
+#: app/notifications.py:733
 #, python-format
 msgid "All issues of the event %(name)s have moved to a new phase: %(phase)s."
 msgstr "イベント%(name)sのすべての課題が新しいフェーズ%(phase)sに進みました。"
 
-#: app/notifications.py:658
+#: app/notifications.py:740
 msgctxt "email subject"
 msgid "A reply to your contribution"
 msgstr "あなたの投稿に返信がありました"
 
-#: app/notifications.py:659
+#: app/notifications.py:741
 msgid "News about your proposal"
 msgstr "あなたの提案に関するお知らせ"
 
-#: app/notifications.py:660
+#: app/notifications.py:742
 msgid "News about an issue you follow"
 msgstr "フォロー中の課題に関するお知らせ"
 
-#: app/notifications.py:661
+#: app/notifications.py:743
 msgctxt "email subject"
 msgid "The outcome of an issue you follow"
 msgstr "フォロー中の課題の結果"
 
-#: app/notifications.py:662
+#: app/notifications.py:744
 msgid "News about your fact"
 msgstr "あなたの事実に関するお知らせ"
 
-#: app/notifications.py:664
+#. TRANSLATORS: email subject: a proposal you reacted to or support got a new
+#. version.
+#: app/notifications.py:746
+msgid "A proposal has been changed"
+msgstr "提案が変更されました"
+
+#: app/notifications.py:748
 msgctxt "email subject"
 msgid "A new report to handle"
 msgstr "対応が必要な新しい通報"
 
 #. TRANSLATORS: email subject for moderators.
-#: app/notifications.py:666
+#: app/notifications.py:750
 msgid "The AI hid a contribution as spam"
 msgstr "AIが投稿をスパムとして非表示にしました"
 
-#: app/notifications.py:667
+#: app/notifications.py:751
 msgctxt "email subject"
 msgid "A new objection to a decision"
 msgstr "判断に対する新しい異議"
 
-#: app/notifications.py:668
+#: app/notifications.py:752
 msgid "A fact is being challenged"
 msgstr "事実に異議が唱えられています"
 
-#: app/notifications.py:716
+#: app/notifications.py:800
 msgid "You have received a warning"
 msgstr "警告が届いています"
 
-#: app/notifications.py:717
+#: app/notifications.py:801
 msgid "You have been suspended"
 msgstr "アカウントが一時停止されました"
 
 #. TRANSLATORS: email subject: a moderator allowed your request to organise
 #. events.
-#: app/notifications.py:719
+#: app/notifications.py:803
 msgid "You may organise events"
 msgstr "イベントを主催できるようになりました"
 
 #. TRANSLATORS: email subject: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:721
+#: app/notifications.py:805
 msgid "Your request to organise events"
 msgstr "イベント主催の申請について"
 
-#: app/notifications.py:724
+#: app/notifications.py:808
 msgid "This warning is about the forum rules."
 msgstr "この警告はフォーラムの参加ルールに関するものです。"
 
-#: app/notifications.py:725
+#: app/notifications.py:809
 msgid "Until then you can still read, but not contribute or vote."
 msgstr "それまでは閲覧はできますが、投稿や投票はできません。"
 
 #. TRANSLATORS: email, under the line that you may organise events now.
-#: app/notifications.py:727
+#: app/notifications.py:811
 msgid "You can make a new event on the page Events."
 msgstr "イベントのページで新しいイベントを作成できます。"
 
-#: app/notifications.py:765
+#: app/notifications.py:849
 msgid "A moderator has sent you a warning."
 msgstr "モデレーターから警告が届きました。"
 
-#: app/notifications.py:766
+#: app/notifications.py:850
 #, python-format
 msgid "A moderator has sent you a warning: “%(message)s”"
 msgstr "モデレーターから警告が届きました：「%(message)s」"
 
-#: app/notifications.py:769
+#: app/notifications.py:853
 msgid "You have been suspended."
 msgstr "アカウントが一時停止されました。"
 
-#: app/notifications.py:770 app/notifications.py:782
+#: app/notifications.py:854 app/notifications.py:866
 #, python-format
 msgid "Reason: %(reason)s"
 msgstr "理由：%(reason)s"
 
-#: app/notifications.py:771
+#: app/notifications.py:855
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "%(until)sまでアカウントが一時停止されています。"
 
 #. TRANSLATORS: notification: a moderator allowed your request; "Events" is the
 #. page /events.
-#: app/notifications.py:777
+#: app/notifications.py:861
 msgid "Your request has been allowed: you may organise events now."
 msgstr "申請が承認されました。これからイベントを主催できます。"
 
 #. TRANSLATORS: notification: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:780
+#: app/notifications.py:864
 msgid "Your request to organise events has been rejected."
 msgstr "イベント主催の申請は却下されました。"
 
@@ -1590,104 +1624,104 @@ msgid "You follow what happens with the outcome."
 msgstr "結果がその後どうなるかを見守ります。"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor.
-#: app/phase_guide.py:83
+#: app/phase_guide.py:85
 msgid "Read the facts and the discussion"
 msgstr "事実と議論を読む"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor: a
 #. link to signing up.
-#: app/phase_guide.py:85
+#: app/phase_guide.py:87
 msgid "Sign up to take part"
 msgstr "登録して参加する"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
-#: app/phase_guide.py:87 app/phase_guide.py:132
+#: app/phase_guide.py:89 app/phase_guide.py:134
 msgid "Read the latest update"
 msgstr "最新の状況を読む"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:92
+#: app/phase_guide.py:94
 msgid "Add a fact with a source"
 msgstr "出典付きで事実を追加する"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:95
+#: app/phase_guide.py:97
 msgid "Take part in the discussion"
 msgstr "議論に参加する"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:98
+#: app/phase_guide.py:100
 msgid "Make a proposal or support one"
 msgstr "提案するか、提案を支持する"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue without voting.
-#: app/phase_guide.py:101
+#: app/phase_guide.py:103
 msgid "Make a proposal"
 msgstr "提案する"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:104
+#: app/phase_guide.py:106
 msgid "Read the new versions"
 msgstr "新しい版を読む"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:107
+#: app/phase_guide.py:109
 msgid "Respond to a proposal"
 msgstr "提案にコメントする"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:110
+#: app/phase_guide.py:112
 msgid "Adjust your own proposal"
 msgstr "自分の提案を修正する"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the voting
 #. phase.
-#: app/phase_guide.py:113
+#: app/phase_guide.py:115
 msgid "Read the proposals and the facts"
 msgstr "提案と事実を読む"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the voting
 #. phase.
-#: app/phase_guide.py:116
+#: app/phase_guide.py:118
 msgid "Vote for, against or abstain"
 msgstr "賛成、反対、棄権で投票する"
 
 #. TRANSLATORS: in the block "What can you do?" for the initiator, in the phase
 #. of the summary proposal.
-#: app/phase_guide.py:120 app/templates/issues/_ip_final.html:32
+#: app/phase_guide.py:122 app/templates/issues/_ip_final.html:32
 #: app/templates/issues/final_new.html:2 app/templates/issues/final_new.html:22
 msgid "Make the summary proposal"
 msgstr "まとめ提案を作る"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:122
+#: app/phase_guide.py:124
 msgid "See the result per proposal"
 msgstr "提案ごとの結果を見る"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:125
+#: app/phase_guide.py:127
 msgid "Discuss what should go into it"
 msgstr "何を盛り込むべきか話し合う"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:128
+#: app/phase_guide.py:130
 msgid "Vote on the summary proposal later"
 msgstr "後でまとめ提案に投票する"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
-#: app/phase_guide.py:135
+#: app/phase_guide.py:137
 msgid "Follow the issue for news"
 msgstr "課題をフォローして最新情報を受け取る"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase: a link
 #. to a new issue.
-#: app/phase_guide.py:138
+#: app/phase_guide.py:140
 msgid "Start a new issue yourself"
 msgstr "自分で新しい課題を始める"
 
@@ -2174,8 +2208,8 @@ msgstr "事実"
 
 #. TRANSLATORS: figures page: proposals made in the month.
 #: app/routes/admin.py:869 app/routes/admin.py:1086
-#: app/templates/issues/proposal.html:59 app/templates/issues/proposal.html:321
-#: app/templates/issues/proposal.html:323 app/templates/issues/show.html:100
+#: app/templates/issues/proposal.html:61 app/templates/issues/proposal.html:341
+#: app/templates/issues/proposal.html:343 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
 #: app/templates/issues/show.html:164 app/templates/issues/show.html:206
 #: app/templates/moderator/beheer.html:107
@@ -2219,7 +2253,7 @@ msgid "Share of contributions with a quality mark"
 msgstr "品質マーク付き投稿の割合"
 
 #. TRANSLATORS: figures page: reports by people in the month.
-#: app/routes/admin.py:881 app/templates/events/manage.html:155
+#: app/routes/admin.py:881 app/templates/events/manage.html:156
 #: app/templates/moderator/dashboard.html:58
 #: app/templates/moderator/dashboard.html:75
 msgid "Reports"
@@ -2275,7 +2309,7 @@ msgstr "固定費を削除しました。"
 
 #. heading of the list of issues on the event page (the number follows).
 #: app/routes/admin.py:1085 app/templates/events/form.html:106
-#: app/templates/events/manage.html:298 app/templates/events/page.html:94
+#: app/templates/events/manage.html:299 app/templates/events/page.html:94
 #: app/templates/issues/index.html:31 app/templates/issues/index.html:32
 #: app/templates/moderator/events.html:32
 #: app/templates/moderator/regios.html:25
@@ -2414,59 +2448,59 @@ msgstr "参加するには、先に行動規範に同意してください。"
 msgid "The platform is not open for contributions to this issue right now."
 msgstr "この課題には現在、投稿を受け付けていません。"
 
-#: app/routes/forum.py:712
+#: app/routes/forum.py:727
 msgid "You cannot reply to your own post."
 msgstr "自分の投稿には返信できません。"
 
-#: app/routes/forum.py:720
+#: app/routes/forum.py:737
 msgid "Invalid reply: the post you are replying to does not exist in this conversation."
 msgstr "無効な返信です：返信先の投稿はこの話し合いにありません。"
 
 #. TRANSLATORS: for screen readers, once, when contributions of others appear
 #. in the discussion by themselves.
-#: app/routes/forum.py:1245
+#: app/routes/forum.py:1434
 #, python-format
 msgid "%(num)d new reaction"
 msgid_plural "%(num)d new reactions"
 msgstr[0] "新しい返信%(num)d件"
 
-#: app/routes/forum.py:1488
+#: app/routes/forum.py:1677
 msgid "The statement of a proposal can only be changed in the revision phase."
 msgstr "提案の要旨は、修正フェーズでのみ変更できます。"
 
-#: app/routes/forum.py:1490
+#: app/routes/forum.py:1679
 msgid "This post already has replies, so it can no longer be edited."
 msgstr "この投稿にはすでに返信があるため、編集できません。"
 
-#: app/routes/forum.py:1491
+#: app/routes/forum.py:1680
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "移動または非表示にされた投稿は編集できません。代わりに異議を申し立てることができます。"
 
-#: app/routes/forum.py:1570 app/templates/forum/_post.html:75
+#: app/routes/forum.py:1759 app/templates/forum/_post.html:75
 #, python-format
 msgid "edited %(when)s"
 msgstr "%(when)sに編集"
 
-#: app/routes/forum.py:1763 app/routes/issues.py:475 app/routes/issues.py:503
+#: app/routes/forum.py:1955 app/routes/issues.py:475 app/routes/issues.py:503
 msgid "Give a reason for your report."
 msgstr "通報の理由を書いてください。"
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1776 app/routes/issues.py:484 app/routes/issues.py:512
+#: app/routes/forum.py:1968 app/routes/issues.py:484 app/routes/issues.py:512
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "ありがとうございます。モデレーターが確認し、必要であれば削除します。"
 
-#: app/routes/forum.py:2202
+#: app/routes/forum.py:2394
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "理由を選んでください（説明は500文字未満にしてください）。"
 
-#: app/routes/forum.py:2204
+#: app/routes/forum.py:2396
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "この事実にはすでに異議を唱えています。モデレーターが確認します。"
 
-#: app/routes/forum.py:2208
+#: app/routes/forum.py:2400
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "ありがとうございます。モデレーターが異議を確認します。その間、事実は表示されたままです。"
 
@@ -2476,43 +2510,43 @@ msgstr "ありがとうございます。モデレーターが異議を確認し
 msgid "This event has ended. You can no longer add new issues."
 msgstr "このイベントは終了しました。新しい課題は追加できません。"
 
-#: app/routes/issues.py:765
+#: app/routes/issues.py:780
 msgid "You already support this proposal."
 msgstr "この提案はすでに支持しています。"
 
-#: app/routes/issues.py:835
+#: app/routes/issues.py:851
 msgid "Choose at least one fact that is not linked yet."
 msgstr "まだリンクされていない事実を一つ以上選んでください。"
 
-#: app/routes/issues.py:992 app/routes/issues.py:1012
+#: app/routes/issues.py:1008 app/routes/issues.py:1028
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "テキストは%(n)s文字以内にしてください。"
 
-#: app/routes/issues.py:1044
+#: app/routes/issues.py:1060
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "課題を再開することを確認するため、チェックボックスにチェックを入れてください。"
 
 #. TRANSLATORS: error under the field "Which chart do you want?" (Other chart,
 #. Ask for a chart).
-#: app/routes/issues.py:1132
+#: app/routes/issues.py:1148
 #, python-format
 msgid "Write which chart you want, in at most %(num)d characters."
 msgstr "希望するグラフを%(num)d文字以内で書いてください。"
 
-#: app/routes/issues.py:1212
+#: app/routes/issues.py:1228
 msgid "Type the exact title to confirm."
 msgstr "確認のため、タイトルを正確に入力してください。"
 
-#: app/routes/issues.py:1225
+#: app/routes/issues.py:1241
 msgid "The issue has been deleted."
 msgstr "課題を削除しました。"
 
-#: app/routes/issues.py:1254
+#: app/routes/issues.py:1270
 msgid "Type the exact text to confirm."
 msgstr "確認のため、テキストを正確に入力してください。"
 
-#: app/routes/issues.py:1261
+#: app/routes/issues.py:1277
 msgid "The proposal has been deleted."
 msgstr "提案を削除しました。"
 
@@ -2884,7 +2918,7 @@ msgstr "一緒に考える"
 #. the page Events.
 #. hint under the choice Event in the issue form (events step 1j).
 #: app/templates/_header.html:19 app/templates/events/notice.html:2
-#: app/templates/forum/new_thread.html:63 app/templates/forum/thread.html:64
+#: app/templates/forum/new_thread.html:63 app/templates/forum/thread.html:65
 #: app/templates/issues/_kind.html:21 app/templates/issues/_kind.html:25
 #: app/templates/issues/new.html:70 app/templates/issues/new.html:72
 #: app/templates/issues/new.html:135 app/templates/issues/new.html:155
@@ -3030,8 +3064,8 @@ msgid "Hide password"
 msgstr "パスワードを隠す"
 
 #: app/templates/_rules_list.html:18 app/templates/ai.html:29
-#: app/templates/events/manage.html:166 app/templates/events/manage.html:215
-#: app/templates/events/manage.html:235
+#: app/templates/events/manage.html:167 app/templates/events/manage.html:216
+#: app/templates/events/manage.html:236
 #: app/templates/moderator/dashboard.html:282
 #: app/templates/moderator/dashboard.html:293
 #: app/templates/moderator/dashboard.html:328
@@ -4002,17 +4036,17 @@ msgid "Delete my account"
 msgstr "アカウントを削除する"
 
 #: app/templates/admin/dashboard.html:175
-#: app/templates/admin/dashboard.html:184 app/templates/events/delete.html:80
-#: app/templates/events/form.html:254 app/templates/events/index.html:77
-#: app/templates/events/new_link.html:24
+#: app/templates/admin/dashboard.html:184 app/templates/events/close.html:34
+#: app/templates/events/delete.html:80 app/templates/events/form.html:254
+#: app/templates/events/index.html:77 app/templates/events/new_link.html:24
 #: app/templates/events/next_phase.html:52 app/templates/events/stop.html:19
-#: app/templates/forum/_post.html:235 app/templates/forum/_post.html:266
+#: app/templates/forum/_post.html:235 app/templates/forum/_post.html:268
 #: app/templates/forum/edit_thread.html:50
 #: app/templates/forum/new_thread.html:126
 #: app/templates/issues/_chart_ask.html:24
 #: app/templates/issues/_facts_big.html:41
 #: app/templates/issues/final_new.html:61 app/templates/issues/new.html:236
-#: app/templates/issues/proposal.html:215
+#: app/templates/issues/proposal.html:217
 #: app/templates/issues/proposal_new.html:48
 #: app/templates/issues/verwijderen.html:76
 #: app/templates/moderator/gebruiker_verwijderen.html:68
@@ -4621,7 +4655,7 @@ msgid "No fixed costs yet."
 msgstr "まだ固定費はありません。"
 
 #: app/templates/admin/metrics.html:136 app/templates/events/delete.html:2
-#: app/templates/events/manage.html:192 app/templates/forum/_facts.html:68
+#: app/templates/events/manage.html:193 app/templates/forum/_facts.html:68
 #: app/templates/forum/_post.html:166 app/templates/issues/_fact_card.html:72
 #: app/templates/issues/_fact_card.html:126
 #: app/templates/issues/_lifecycle.html:63 app/templates/issues/chart.html:123
@@ -6385,12 +6419,12 @@ msgid "Go to the event"
 msgstr "イベントへ"
 
 #: app/templates/events/_issue_list.html:22
-#: app/templates/events/manage.html:305 app/templates/issues/_byline.html:19
+#: app/templates/events/manage.html:306 app/templates/issues/_byline.html:19
 msgid "submitted by"
 msgstr "提出者："
 
 #: app/templates/events/_issue_list.html:23
-#: app/templates/events/manage.html:305 app/templates/issues/index.html:162
+#: app/templates/events/manage.html:306 app/templates/issues/index.html:162
 #: app/templates/moderator/beheer.html:48
 #, python-format
 msgid "%(num)d proposal"
@@ -6404,7 +6438,7 @@ msgid_plural "%(num)d participants"
 msgstr[0] "%(num)d人の参加者"
 
 #: app/templates/events/_issue_list.html:32
-#: app/templates/events/manage.html:315
+#: app/templates/events/manage.html:316
 msgid "No issues yet."
 msgstr "まだ課題はありません。"
 
@@ -6437,6 +6471,42 @@ msgstr "%(city)sの時間"
 #, python-format
 msgid "Time zone: %(city)s"
 msgstr "タイムゾーン：%(city)s"
+
+#. button on the manage page of an event (EVENT_MANUAL_CLOSE), and the title
+#. and button of its confirmation: participants can no longer take part.
+#: app/templates/events/close.html:2 app/templates/events/close.html:17
+#: app/templates/events/close.html:35 app/templates/events/manage.html:145
+msgid "Close event"
+msgstr "イベントを終了"
+
+#: app/templates/events/close.html:14 app/templates/events/form.html:29
+#: app/templates/events/index.html:64 app/templates/events/manage.html:2
+#: app/templates/events/manage.html:41 app/templates/events/manage.html:310
+#: app/templates/events/new_link.html:13
+#: app/templates/events/next_phase.html:20 app/templates/events/page.html:52
+#: app/templates/moderator/beheer.html:2 app/templates/moderator/beheer.html:26
+#: app/templates/moderator/dashboard.html:450
+msgid "Manage"
+msgstr "管理"
+
+#. the warning before closing an event during a vote (EVENT_MANUAL_CLOSE);
+#. followed by "You cannot undo this."
+#: app/templates/events/close.html:26
+msgid "Voting closes and the result is fixed."
+msgstr "投票が締め切られ、結果が確定します。"
+
+#. at the end of the confirmation of the next phase of an event; there is no
+#. step back.
+#: app/templates/events/close.html:26 app/templates/events/next_phase.html:32
+#: app/templates/events/next_phase.html:48
+msgid "You cannot undo this."
+msgstr "この操作は元に戻せません。"
+
+#. the confirmation before closing an event without a running vote
+#. (EVENT_MANUAL_CLOSE).
+#: app/templates/events/close.html:30
+msgid "Participants can then no longer take part."
+msgstr "参加者はその後、参加できなくなります。"
 
 #. label on the confirmation to delete an event: who deletes it ("Organiser",
 #. "Administrator" or "Senior moderator").
@@ -6523,23 +6593,14 @@ msgstr "完全に削除"
 msgid "New event"
 msgstr "新しいイベント"
 
-#: app/templates/events/form.html:29 app/templates/events/index.html:64
-#: app/templates/events/manage.html:2 app/templates/events/manage.html:41
-#: app/templates/events/manage.html:309 app/templates/events/new_link.html:13
-#: app/templates/events/next_phase.html:20 app/templates/events/page.html:52
-#: app/templates/moderator/beheer.html:2 app/templates/moderator/beheer.html:26
-#: app/templates/moderator/dashboard.html:450
-msgid "Manage"
-msgstr "管理"
-
 #. error under the name in the form "New event".
 #: app/templates/events/form.html:59
 msgid "Give the event a name of at most 200 characters."
 msgstr "イベント名は200文字以内で入力してください。"
 
-#: app/templates/events/form.html:63 app/templates/events/manage.html:262
+#: app/templates/events/form.html:63 app/templates/events/manage.html:263
 #: app/templates/issues/_ip_fields.html:17 app/templates/issues/new.html:163
-#: app/templates/issues/proposal.html:270
+#: app/templates/issues/proposal.html:277
 #: app/templates/moderator/dashboard.html:180
 msgid "Explanation"
 msgstr "説明"
@@ -6920,6 +6981,12 @@ msgstr "QRコードをコピーしました"
 msgid "Download QR code"
 msgstr "QRコードをダウンロード"
 
+#. button on the manage page of a closed event (EVENT_MANUAL_CLOSE):
+#. participants can take part again, in the same phase.
+#: app/templates/events/manage.html:140
+msgid "Open again"
+msgstr "再開する"
+
 #. button on the manage page of an event; %(phase)s is the name of the next
 #. phase, in quotes (T11): All issues to "Adjust the proposals".
 #: app/templates/events/manage.html:144 app/templates/events/next_phase.html:2
@@ -6929,19 +6996,19 @@ msgid "All issues to %(phase)s"
 msgstr "すべての課題を%(phase)sへ"
 
 #. heading on the manage page of an event, with the number of open reports.
-#: app/templates/events/manage.html:155
+#: app/templates/events/manage.html:156
 #, python-format
 msgid "Reports (%(num)d)"
 msgstr "通報（%(num)d）"
 
-#: app/templates/events/manage.html:164
+#: app/templates/events/manage.html:165
 #: app/templates/moderator/dashboard.html:32
 #: app/templates/moderator/dashboard.html:281
 #: app/templates/moderator/melding_beoordelen.html:88
 msgid "anonymous"
 msgstr "匿名の参加者"
 
-#: app/templates/events/manage.html:166 app/templates/events/manage.html:215
+#: app/templates/events/manage.html:167 app/templates/events/manage.html:216
 #: app/templates/moderator/dashboard.html:282
 #: app/templates/moderator/dashboard.html:293
 #: app/templates/moderator/dashboard.html:328
@@ -6951,36 +7018,36 @@ msgstr "AI："
 
 #. on the manage page of an event: who reported the item, followed by " · " and
 #. the reason.
-#: app/templates/events/manage.html:169
+#: app/templates/events/manage.html:170
 #, python-format
 msgid "Reported by %(name)s"
 msgstr "通報者：%(name)s"
 
-#: app/templates/events/manage.html:177 app/templates/events/manage.html:183
+#: app/templates/events/manage.html:178 app/templates/events/manage.html:184
 msgid "Do nothing"
 msgstr "何もしない"
 
-#: app/templates/events/manage.html:188 app/templates/moderator/beheer.html:149
+#: app/templates/events/manage.html:189 app/templates/moderator/beheer.html:149
 #: app/templates/moderator/melding_beoordelen.html:145
 msgid "Hide"
 msgstr "非表示にする"
 
-#: app/templates/events/manage.html:197
+#: app/templates/events/manage.html:198
 #: app/templates/forum/_conduct_mod.html:31
 msgid "No violation"
 msgstr "違反なし"
 
 #. button on the manage page of an event: close the issue for new
 #. contributions.
-#: app/templates/events/manage.html:199
+#: app/templates/events/manage.html:200
 msgid "Close issue"
 msgstr "課題を締め切る"
 
-#: app/templates/events/manage.html:201 app/templates/moderator/beheer.html:68
+#: app/templates/events/manage.html:202 app/templates/moderator/beheer.html:68
 msgid "Delete issue"
 msgstr "課題を削除"
 
-#: app/templates/events/manage.html:235
+#: app/templates/events/manage.html:236
 #: app/templates/forum/_conduct_notice.html:31
 #: app/templates/forum/achtergrond.html:40
 #: app/templates/moderator/dashboard.html:231
@@ -6988,54 +7055,54 @@ msgstr "課題を削除"
 msgid "Automatically by the AI"
 msgstr "AIによる自動判断"
 
-#: app/templates/events/manage.html:235
+#: app/templates/events/manage.html:236
 #: app/templates/forum/_conduct_notice.html:31
 #: app/templates/forum/achtergrond.html:40
 #: app/templates/moderator/dashboard.html:231
 msgid "By a moderator"
 msgstr "モデレーターによる判断"
 
-#: app/templates/events/manage.html:235
+#: app/templates/events/manage.html:236
 #: app/templates/moderator/dashboard.html:232
 msgid "Objection:"
 msgstr "異議："
 
-#: app/templates/events/manage.html:245
+#: app/templates/events/manage.html:246
 #: app/templates/forum/_conduct_mod.html:22
 #: app/templates/moderator/dashboard.html:255
 msgid "Restore to the conversation"
 msgstr "話し合いに戻す"
 
-#: app/templates/events/manage.html:246
+#: app/templates/events/manage.html:247
 #: app/templates/moderator/dashboard.html:254
 msgid "Keep the decision"
 msgstr "判断を維持する"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "No source"
 msgstr "出典なし"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "Not correct"
 msgstr "正しくない"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "Not relevant"
 msgstr "関係がない"
 
-#: app/templates/events/manage.html:257
+#: app/templates/events/manage.html:258
 #: app/templates/forum/_fact_signals.html:24
 #: app/templates/moderator/dashboard.html:170
 msgid "Misleading"
 msgstr "誤解を招く"
 
-#: app/templates/events/manage.html:262 app/templates/issues/proposal.html:196
+#: app/templates/events/manage.html:263 app/templates/issues/proposal.html:198
 #: app/templates/moderator/dashboard.html:180
 #: app/templates/moderator/gebruiker.html:93
 msgid "by"
@@ -7043,7 +7110,7 @@ msgstr "投稿者："
 
 #. moderator, a chart that this many different participants disputed as not
 #. relevant (step 1t).
-#: app/templates/events/manage.html:268
+#: app/templates/events/manage.html:269
 #: app/templates/moderator/dashboard.html:190
 #, python-format
 msgid "%(num)d participant: not relevant"
@@ -7052,7 +7119,7 @@ msgstr[0] "%(num)d人の参加者：関係がない"
 
 #. %(code)s is the code of a Eurostat table (such as tps00203), %(date)s the
 #. date of its last update.
-#: app/templates/events/manage.html:272
+#: app/templates/events/manage.html:273
 #: app/templates/forum/_fact_fields.html:48 app/templates/forum/_facts.html:42
 #: app/templates/issues/_chart_block.html:56
 #: app/templates/issues/_fact_card.html:58
@@ -7062,18 +7129,18 @@ msgstr[0] "%(num)d人の参加者：関係がない"
 msgid "Source"
 msgstr "出典"
 
-#: app/templates/events/manage.html:280
+#: app/templates/events/manage.html:281
 #: app/templates/moderator/dashboard.html:203
 msgid "Mark as handled"
 msgstr "対応済みにする"
 
 #. on the manage page of an event when nothing is open.
-#: app/templates/events/manage.html:291
+#: app/templates/events/manage.html:292
 msgid "No reports yet."
 msgstr "まだ通報はありません。"
 
 #. heading on the manage page of an event, with the number of its issues.
-#: app/templates/events/manage.html:298
+#: app/templates/events/manage.html:299
 #, python-format
 msgid "Issues (%(num)d)"
 msgstr "課題（%(num)d）"
@@ -7091,13 +7158,6 @@ msgstr "提案は投票に進みます。投票ルールは確定します。"
 #: app/templates/events/next_phase.html:32
 msgid "Everyone may vote."
 msgstr "誰でも投票できます。"
-
-#. at the end of the confirmation of the next phase of an event; there is no
-#. step back.
-#: app/templates/events/next_phase.html:32
-#: app/templates/events/next_phase.html:48
-msgid "You cannot undo this."
-msgstr "この操作は元に戻せません。"
 
 #. the confirmation before all issues of an event go to the phase "Adjust the
 #. proposals".
@@ -7145,6 +7205,22 @@ msgstr "参加するにはアカウントが必要です。"
 #: app/templates/issues/new.html:2
 msgid "New issue"
 msgstr "新しい課題"
+
+#. visible label above the field for a new contribution in the discussion (two
+#. words).
+#. visible label above the field when you edit your own contribution (two
+#: app/templates/forum/_composer.html:15 app/templates/forum/_post.html:229
+msgid "Your contribution"
+msgstr "あなたの投稿"
+
+#: app/templates/forum/_composer.html:22
+msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
+msgstr "返信を書いてください。具体的に書きましょう（考え、質問、反論など）。"
+
+#: app/templates/forum/_composer.html:27 app/templates/forum/_post.html:271
+#: app/templates/issues/proposal.html:313
+msgid "Post"
+msgstr "投稿する"
 
 #: app/templates/forum/_conduct_mod.html:18
 #: app/templates/forum/_conduct_mod.html:58
@@ -7289,68 +7365,84 @@ msgstr "今後の進め方について新しいお知らせがあります"
 msgid "The initiator has described what happens next"
 msgstr "発起人が今後の進め方を説明しました"
 
-#: app/templates/forum/_digest_items.html:39
+#. in the summary of notifications (PROPOSAL_DIALOGUE): the proposals of this
+#. issue that got a new version; %(titles)s is a list of their statements in
+#. quotes.
+#: app/templates/forum/_digest_items.html:40
+#, python-format
+msgid "Changed: %(titles)s"
+msgstr "変更：%(titles)s"
+
+#: app/templates/forum/_digest_items.html:41
 msgid "Voting has closed. The results:"
 msgstr "投票が締め切られました。結果："
 
-#: app/templates/forum/_digest_items.html:43
+#: app/templates/forum/_digest_items.html:45
 msgid "rejected, no valid votes"
 msgstr "否決（有効票なし）"
 
-#: app/templates/forum/_digest_items.html:43
+#: app/templates/forum/_digest_items.html:45
 #, python-format
 msgid "adopted with %(pct)s%% in favour"
 msgstr "賛成%(pct)s%%で可決"
 
-#: app/templates/forum/_digest_items.html:43
+#: app/templates/forum/_digest_items.html:45
 #, python-format
 msgid "rejected with %(pct)s%% in favour"
 msgstr "賛成%(pct)s%%で否決"
 
-#: app/templates/forum/_digest_items.html:46
+#: app/templates/forum/_digest_items.html:48
 msgid "no proposals were on the voting list."
 msgstr "投票リストに提案がありませんでした。"
 
-#: app/templates/forum/_digest_items.html:47
+#. in the summary of notifications: the vote on the summary proposal of an
+#. event issue is open until the phase ends or the event closes
+#. (EVENT_MANUAL_CLOSE).
+#: app/templates/forum/_digest_items.html:49
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "まとめ提案%(statement)s：投票受付中"
+
+#: app/templates/forum/_digest_items.html:50
 #, python-format
 msgid "Summary proposal %(statement)s: voting open until %(date)s"
 msgstr "まとめ提案%(statement)s：%(date)sまで投票受付中"
 
-#: app/templates/forum/_digest_items.html:49
+#: app/templates/forum/_digest_items.html:52
 #, python-format
 msgid "Summary proposal %(statement)s: rejected, no valid votes"
 msgstr "まとめ提案%(statement)s：否決（有効票なし）"
 
-#: app/templates/forum/_digest_items.html:50
+#: app/templates/forum/_digest_items.html:53
 #, python-format
 msgid "Summary proposal %(statement)s: adopted with %(pct)s%% in favour"
 msgstr "まとめ提案%(statement)s：賛成%(pct)s%%で可決"
 
-#: app/templates/forum/_digest_items.html:51
+#: app/templates/forum/_digest_items.html:54
 #, python-format
 msgid "Summary proposal %(statement)s: rejected with %(pct)s%% in favour"
 msgstr "まとめ提案%(statement)s：賛成%(pct)s%%で否決"
 
-#: app/templates/forum/_digest_items.html:53
+#: app/templates/forum/_digest_items.html:56
 msgid "Result: rejected, no valid votes"
 msgstr "結果：否決（有効票なし）"
 
-#: app/templates/forum/_digest_items.html:54
+#: app/templates/forum/_digest_items.html:57
 #, python-format
 msgid "Result: adopted with %(pct)s%% in favour"
 msgstr "結果：賛成%(pct)s%%で可決"
 
-#: app/templates/forum/_digest_items.html:55
+#: app/templates/forum/_digest_items.html:58
 #, python-format
 msgid "Result: rejected with %(pct)s%% in favour"
 msgstr "結果：賛成%(pct)s%%で否決"
 
-#: app/templates/forum/_digest_items.html:59
+#: app/templates/forum/_digest_items.html:62
 #, python-format
 msgid "New replies: %(n)s"
 msgstr "新しい返信：%(n)s"
 
-#: app/templates/forum/_digest_items.html:60
+#: app/templates/forum/_digest_items.html:63
 #, python-format
 msgid "New facts: %(n)s"
 msgstr "新しい事実：%(n)s"
@@ -7386,34 +7478,18 @@ msgstr "おすすめ順の仕組み"
 msgid "First contributions with a mark of quality, then the rest. In both groups: most agree minus disagree on top."
 msgstr "品質マークのある投稿が先、その後にほかの投稿が並びます。どちらのグループでも、「同意」から「同意しない」を引いた数が多い順です。"
 
-#. visible label above the field for a new contribution in the discussion (two
-#. words).
-#. visible label above the field when you edit your own contribution (two
-#: app/templates/forum/_discussion.html:23 app/templates/forum/_post.html:229
-msgid "Your contribution"
-msgstr "あなたの投稿"
-
-#: app/templates/forum/_discussion.html:30
-msgid "Write your reply. Be concrete (a thought, a question, a pushback)."
-msgstr "返信を書いてください。具体的に書きましょう（考え、質問、反論など）。"
-
-#: app/templates/forum/_discussion.html:35 app/templates/forum/_post.html:269
-#: app/templates/issues/proposal.html:294
-msgid "Post"
-msgstr "投稿する"
-
-#: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:23 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
 #: app/templates/issues/index.html:43
 msgid "You are suspended and cannot contribute right now"
 msgstr "利用停止中のため、現在は投稿できません"
 
-#: app/templates/forum/_discussion.html:43 app/templates/forum/_facts.html:94
+#: app/templates/forum/_discussion.html:23 app/templates/forum/_facts.html:94
 #: app/templates/forum/index.html:24 app/templates/issues/index.html:46
 msgid "Accept the conduct rules to join in"
 msgstr "参加するには行動規範に同意してください"
 
-#: app/templates/forum/_discussion.html:49 app/templates/forum/index.html:74
+#: app/templates/forum/_discussion.html:29 app/templates/forum/index.html:74
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to join the conversation."
 msgstr "話し合いに参加するには<a href=\"%(url)s\">ログイン</a>してください。"
@@ -7435,7 +7511,7 @@ msgstr "反対"
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23
 #: app/templates/issues/_facts_big.html:48 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:71 app/templates/issues/show.html:111
+#: app/templates/issues/proposal.html:73 app/templates/issues/show.html:111
 msgid "Neutral"
 msgstr "中立"
 
@@ -7627,7 +7703,7 @@ msgid "Send report"
 msgstr "通報を送信"
 
 #. visible label above the field for a reply to a contribution (two words).
-#: app/templates/forum/_post.html:255
+#: app/templates/forum/_post.html:257
 msgid "Your reply"
 msgstr "あなたの返信"
 
@@ -7649,7 +7725,8 @@ msgid "Voting open until %(date)s"
 msgstr "%(date)sまで投票受付中"
 
 #: app/templates/forum/_proposal_status.html:12
-#: app/templates/issues/index.html:135
+#: app/templates/issues/_ip_status.html:19
+#: app/templates/issues/_ip_vote.html:57 app/templates/issues/index.html:135
 msgid "Voting open"
 msgstr "投票受付中"
 
@@ -7948,7 +8025,7 @@ msgid "Delete this post?"
 msgstr "この投稿を削除しますか？"
 
 #: app/templates/forum/_tree.html:23 app/templates/forum/closed.html:35
-#: app/templates/forum/index.html:55 app/templates/forum/thread.html:42
+#: app/templates/forum/index.html:55 app/templates/forum/thread.html:43
 #, python-format
 msgid "%(num)d reply"
 msgid_plural "%(num)d replies"
@@ -8013,7 +8090,7 @@ msgstr "明らかなスパムやひどい迷惑行為はここに掲載されず
 
 #: app/templates/forum/closed.html:11 app/templates/forum/index.html:2
 #: app/templates/forum/index.html:11 app/templates/forum/new_thread.html:9
-#: app/templates/forum/thread.html:18
+#: app/templates/forum/thread.html:19
 msgid "The conversation"
 msgstr "話し合い"
 
@@ -8022,7 +8099,7 @@ msgid "← Back"
 msgstr "← 戻る"
 
 #: app/templates/forum/closed.html:38 app/templates/forum/index.html:58
-#: app/templates/forum/thread.html:45
+#: app/templates/forum/thread.html:46
 msgid "last"
 msgstr "最終"
 
@@ -8063,7 +8140,7 @@ msgid "Save changes"
 msgstr "変更を保存"
 
 #: app/templates/forum/index.html:18 app/templates/forum/new_thread.html:2
-#: app/templates/forum/thread.html:22
+#: app/templates/forum/thread.html:23
 msgid "New conversation"
 msgstr "新しい話し合い"
 
@@ -8103,7 +8180,7 @@ msgstr "問いや主張を書いてください…"
 msgid "Kind of proposal"
 msgstr "提案の種類"
 
-#: app/templates/forum/new_thread.html:59 app/templates/forum/thread.html:64
+#: app/templates/forum/new_thread.html:59 app/templates/forum/thread.html:65
 msgid "Public proposal"
 msgstr "公開提案"
 
@@ -8205,94 +8282,94 @@ msgstr "投稿の言語"
 msgid "The AI judges the English (translated) text and leaves style, spelling and fluency out of consideration."
 msgstr "AIは英語の（翻訳された）テキストをもとに評価し、文体、つづり、読みやすさは考慮しません。"
 
-#: app/templates/forum/thread.html:68
+#: app/templates/forum/thread.html:69
 #, python-format
 msgid "Adopted with more than %(pct)s%% in favour"
 msgstr "賛成%(pct)s%%超で可決"
 
-#: app/templates/forum/thread.html:69
+#: app/templates/forum/thread.html:70
 msgid "Running tally visible during voting"
 msgstr "投票中も途中経過を表示"
 
-#: app/templates/forum/thread.html:69
+#: app/templates/forum/thread.html:70
 msgid "Tally hidden until voting closes"
 msgstr "投票終了まで途中経過を非表示"
 
-#: app/templates/forum/thread.html:79
+#: app/templates/forum/thread.html:80
 msgid "You follow this proposal. You get at most one summary a day."
 msgstr "この提案をフォローしています。まとめは1日に最大1回届きます。"
 
-#: app/templates/forum/thread.html:80
+#: app/templates/forum/thread.html:81
 msgid "Unfollow"
 msgstr "フォローをやめる"
 
-#: app/templates/forum/thread.html:82
+#: app/templates/forum/thread.html:83
 msgid "Follow this proposal"
 msgstr "この提案をフォローする"
 
-#: app/templates/forum/thread.html:93
+#: app/templates/forum/thread.html:94
 msgid "Revised"
 msgstr "修正済み"
 
-#: app/templates/forum/thread.html:94
+#: app/templates/forum/thread.html:95
 #, python-format
 msgid "The statement was revised on %(date)s."
 msgstr "提案の要旨は%(date)sに修正されました。"
 
-#: app/templates/forum/thread.html:95
+#: app/templates/forum/thread.html:96
 msgid "Original statement:"
 msgstr "元の要旨："
 
-#: app/templates/forum/thread.html:103 app/templates/forum/thread.html:114
+#: app/templates/forum/thread.html:104 app/templates/forum/thread.html:115
 msgid "Revise the statement"
 msgstr "要旨を修正"
 
-#: app/templates/forum/thread.html:111
+#: app/templates/forum/thread.html:112
 msgid "You can revise the statement once. After that it is fixed."
 msgstr "要旨の修正は1回だけできます。その後は変更できません。"
 
-#: app/templates/forum/thread.html:112
+#: app/templates/forum/thread.html:113
 msgid "Enter a statement (at most 300 characters) that differs from the current one."
 msgstr "現在のものと異なる要旨を入力してください（300文字以内）。"
 
-#: app/templates/forum/thread.html:121
+#: app/templates/forum/thread.html:122
 msgid "Close facts and open revision"
 msgstr "事実を締め切り、修正を開始"
 
-#: app/templates/forum/thread.html:121
+#: app/templates/forum/thread.html:122
 msgid "Close revision and open voting"
 msgstr "修正を締め切り、投票を開始"
 
-#: app/templates/forum/thread.html:121
+#: app/templates/forum/thread.html:122
 msgid "Close voting and go to the follow-up"
 msgstr "投票を締め切り、フォローアップへ"
 
-#: app/templates/forum/thread.html:124
+#: app/templates/forum/thread.html:125
 msgid "You host this event: you move it through the phases."
 msgstr "このイベントのホストです。フェーズを進めるのはあなたです。"
 
-#: app/templates/forum/thread.html:137
+#: app/templates/forum/thread.html:138
 #, python-format
 msgid "Back to %(phase)s"
 msgstr "%(phase)sに戻る"
 
-#: app/templates/forum/thread.html:153
+#: app/templates/forum/thread.html:154
 msgid "Reopen conversation"
 msgstr "話し合いを再開"
 
-#: app/templates/forum/thread.html:160
+#: app/templates/forum/thread.html:161
 msgid "Close conversation"
 msgstr "話し合いを終了"
 
-#: app/templates/forum/thread.html:171
+#: app/templates/forum/thread.html:172
 msgid "You are viewing part of this conversation."
 msgstr "この話し合いの一部を表示しています。"
 
-#: app/templates/forum/thread.html:172
+#: app/templates/forum/thread.html:173
 msgid "Back to the previous level"
 msgstr "前の階層に戻る"
 
-#: app/templates/forum/thread.html:173
+#: app/templates/forum/thread.html:174
 msgid "To the whole conversation"
 msgstr "話し合い全体へ"
 
@@ -8595,13 +8672,13 @@ msgstr "閉じる"
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23
 #: app/templates/issues/_facts_big.html:47 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:71 app/templates/issues/show.html:111
+#: app/templates/issues/proposal.html:73 app/templates/issues/show.html:111
 msgid "Argues for"
 msgstr "賛成の根拠"
 
 #: app/templates/issues/_fact_choices.html:9
 #: app/templates/issues/_facts_big.html:23 app/templates/issues/chart.html:24
-#: app/templates/issues/proposal.html:71 app/templates/issues/show.html:111
+#: app/templates/issues/proposal.html:73 app/templates/issues/show.html:111
 msgid "Argues against"
 msgstr "反対の根拠"
 
@@ -8616,7 +8693,7 @@ msgstr "事実と背景に追加"
 #. a status filter in Have your say: the issues in the voting phase.
 #: app/templates/issues/_facts_big.html:47
 #: app/templates/issues/_proposals_big.html:22
-#: app/templates/issues/index.html:135 app/templates/issues/proposal.html:78
+#: app/templates/issues/index.html:135 app/templates/issues/proposal.html:80
 #: app/templates/moderator/dashboard.html:74
 msgid "All"
 msgstr "すべて"
@@ -8640,7 +8717,7 @@ msgid "No facts with this direction."
 msgstr "この方向の事実はありません。"
 
 #: app/templates/issues/_facts_big.html:77
-#: app/templates/issues/proposal.html:136 app/templates/issues/show.html:121
+#: app/templates/issues/proposal.html:138 app/templates/issues/show.html:121
 msgid "No facts yet."
 msgstr "まだ事実はありません。"
 
@@ -8970,9 +9047,9 @@ msgid "Most support"
 msgstr "支持が多い順"
 
 #: app/templates/issues/_proposals_big.html:52
-#: app/templates/issues/proposal.html:247
-#: app/templates/issues/proposal.html:266
-#: app/templates/issues/proposal.html:331
+#: app/templates/issues/proposal.html:249
+#: app/templates/issues/proposal.html:273
+#: app/templates/issues/proposal.html:351
 #, python-format
 msgid "Version %(n)s"
 msgstr "バージョン%(n)s"
@@ -9013,7 +9090,7 @@ msgstr "投票の対象になるのは、十分な支持を集めた提案だけ
 msgid "At the end, the initiator can make a summary proposal, which is voted on again."
 msgstr "最後に、発起人がまとめ提案を作成でき、それについてもう一度投票が行われます。"
 
-#: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:48
+#: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:50
 msgid "Phases of the issue"
 msgstr "課題のフェーズ"
 
@@ -9158,8 +9235,8 @@ msgstr "%(date)sにAIが選択"
 msgid "Link to a proposal"
 msgstr "提案に関連付ける"
 
-#: app/templates/issues/chart.html:114 app/templates/issues/proposal.html:126
-#: app/templates/issues/proposal.html:148
+#: app/templates/issues/chart.html:114 app/templates/issues/proposal.html:128
+#: app/templates/issues/proposal.html:150
 msgid "Link"
 msgstr "関連付ける"
 
@@ -9275,9 +9352,9 @@ msgstr "活動が多い順"
 msgid "Closing soon"
 msgstr "締め切りが近い順"
 
-#: app/templates/issues/index.html:171 app/templates/issues/proposal.html:100
-#: app/templates/issues/proposal.html:134
-#: app/templates/issues/proposal.html:336 app/templates/issues/show.html:125
+#: app/templates/issues/index.html:171 app/templates/issues/proposal.html:102
+#: app/templates/issues/proposal.html:136
+#: app/templates/issues/proposal.html:356 app/templates/issues/show.html:125
 #: app/templates/issues/show.html:126 app/templates/issues/show.html:206
 #: app/templates/issues/show.html:207
 msgid "Show more"
@@ -9479,162 +9556,165 @@ msgstr "事実をさらに追加"
 msgid "Start issue"
 msgstr "課題を始める"
 
-#: app/templates/issues/proposal.html:36 app/templates/issues/show.html:107
+#: app/templates/issues/proposal.html:38 app/templates/issues/show.html:107
 #: app/templates/issues/show.html:146 app/templates/issues/show.html:163
 msgid "Enlarge"
 msgstr "拡大"
 
-#: app/templates/issues/proposal.html:37 app/templates/issues/show.html:108
+#: app/templates/issues/proposal.html:39 app/templates/issues/show.html:108
 #: app/templates/issues/show.html:147 app/templates/issues/show.html:164
 msgid "Reduce"
 msgstr "縮小"
 
-#: app/templates/issues/proposal.html:57 app/templates/issues/proposal.html:65
-#: app/templates/issues/proposal.html:67 app/templates/issues/show.html:98
+#: app/templates/issues/proposal.html:59 app/templates/issues/proposal.html:67
+#: app/templates/issues/proposal.html:69 app/templates/issues/show.html:98
 #: app/templates/issues/show.html:105 app/templates/issues/show.html:107
 #: app/templates/issues/show.html:108 app/templates/issues/show.html:125
 msgid "Facts and background"
 msgstr "事実と背景"
 
-#: app/templates/issues/proposal.html:76
+#: app/templates/issues/proposal.html:78
 msgid "Which facts"
 msgstr "表示する事実"
 
-#: app/templates/issues/proposal.html:77 app/templates/issues/proposal.html:82
+#: app/templates/issues/proposal.html:79 app/templates/issues/proposal.html:84
 msgid "With this proposal"
 msgstr "この提案の事実"
 
-#: app/templates/issues/proposal.html:89
+#: app/templates/issues/proposal.html:91
 msgid "Linked by AI"
 msgstr "AIによる関連付け"
 
-#: app/templates/issues/proposal.html:89
+#: app/templates/issues/proposal.html:91
 msgid "Linked by"
 msgstr "関連付けた人"
 
-#: app/templates/issues/proposal.html:93 app/templates/issues/proposal.html:120
+#: app/templates/issues/proposal.html:95 app/templates/issues/proposal.html:122
 msgid "Unlink"
 msgstr "関連付けを解除"
 
-#: app/templates/issues/proposal.html:102
+#: app/templates/issues/proposal.html:104
 msgid "No facts linked yet."
 msgstr "まだ関連付けられた事実はありません。"
 
-#: app/templates/issues/proposal.html:107
+#: app/templates/issues/proposal.html:109
 msgid "All facts"
 msgstr "すべての事実"
 
-#: app/templates/issues/proposal.html:116
+#: app/templates/issues/proposal.html:118
 msgid "Linked"
 msgstr "関連付け済み"
 
-#: app/templates/issues/proposal.html:142
+#: app/templates/issues/proposal.html:144
 msgid "Link facts"
 msgstr "事実を関連付ける"
 
-#: app/templates/issues/proposal.html:143
+#: app/templates/issues/proposal.html:145
 msgid "Anyone can link facts, also facts that argue against the proposal. The direction stays visible."
 msgstr "提案に反対する事実も含め、誰でも事実を関連付けられます。賛否の方向は表示されたままです。"
 
-#: app/templates/issues/proposal.html:151
+#: app/templates/issues/proposal.html:153
 msgid "There are no other facts in this issue to link."
 msgstr "この課題には、関連付けられるほかの事実がありません。"
 
-#: app/templates/issues/proposal.html:156
+#: app/templates/issues/proposal.html:158
 msgid "Or add a new fact"
 msgstr "または新しい事実を追加"
 
-#: app/templates/issues/proposal.html:159
+#: app/templates/issues/proposal.html:161
 msgid "Add and link"
 msgstr "追加して関連付ける"
 
-#: app/templates/issues/proposal.html:181
+#: app/templates/issues/proposal.html:183
 msgid "This proposal is hidden. Only moderators can still see it."
 msgstr "この提案は非表示です。見られるのはモデレーターだけです。"
 
-#: app/templates/issues/proposal.html:183
+#: app/templates/issues/proposal.html:185
 msgid "Manage issue"
 msgstr "課題の管理"
 
-#: app/templates/issues/proposal.html:188
-#: app/templates/issues/proposal.html:207
+#: app/templates/issues/proposal.html:190
+#: app/templates/issues/proposal.html:209
 msgid "Adjust proposal"
 msgstr "提案を修正"
 
-#: app/templates/issues/proposal.html:199
+#: app/templates/issues/proposal.html:201
 #, python-format
 msgid "%(num)d supporter"
 msgid_plural "%(num)d supporters"
 msgstr[0] "支持%(num)d件"
 
-#: app/templates/issues/proposal.html:211
+#: app/templates/issues/proposal.html:213
 msgid "Change the statement or the explanation."
 msgstr "提案の要旨か説明を変更してください。"
 
-#: app/templates/issues/proposal.html:212
+#: app/templates/issues/proposal.html:214
 msgid "Each revision becomes a new version. Earlier versions stay visible."
 msgstr "修正するたびに新しいバージョンになります。以前のバージョンも表示されたままです。"
 
-#: app/templates/issues/proposal.html:214
+#: app/templates/issues/proposal.html:216
 msgid "Save the revision"
 msgstr "修正を保存"
 
-#: app/templates/issues/proposal.html:241
+#: app/templates/issues/proposal.html:243
 msgid "Earlier versions"
 msgstr "以前のバージョン"
 
-#: app/templates/issues/proposal.html:251
+#: app/templates/issues/proposal.html:254
 msgid "Reactions"
 msgstr "コメント"
 
-#: app/templates/issues/proposal.html:251
+#: app/templates/issues/proposal.html:254
 msgid "reactions"
 msgstr "コメント"
 
-#: app/templates/issues/proposal.html:256
+#: app/templates/issues/proposal.html:259
 #, python-format
 msgid "Reactions to version %(number)s"
 msgstr "バージョン%(number)sへのコメント"
 
-#: app/templates/issues/proposal.html:258
+#: app/templates/issues/proposal.html:263
+#: app/templates/issues/proposal.html:265
 msgid "No reactions to this version."
 msgstr "このバージョンへのコメントはありません。"
 
-#: app/templates/issues/proposal.html:266
+#: app/templates/issues/proposal.html:273
 msgid "Current version"
 msgstr "現在のバージョン"
 
-#: app/templates/issues/proposal.html:274
+#: app/templates/issues/proposal.html:281
 msgid "No explanation."
 msgstr "説明はありません。"
 
-#: app/templates/issues/proposal.html:285
+#: app/templates/issues/proposal.html:297
+#: app/templates/issues/proposal.html:304
 #, python-format
 msgid "Reactions to version %(current_version)s"
 msgstr "バージョン%(current_version)sへのコメント"
 
-#: app/templates/issues/proposal.html:291
+#: app/templates/issues/proposal.html:301
+#: app/templates/issues/proposal.html:320
+msgid "No reactions to this version yet."
+msgstr "まだこのバージョンへのコメントはありません。"
+
+#: app/templates/issues/proposal.html:310
 #, python-format
 msgid "Your reaction to version %(n)s"
 msgstr "バージョン%(n)sへのあなたのコメント"
 
-#: app/templates/issues/proposal.html:292
+#: app/templates/issues/proposal.html:311
 msgid "Write a reaction…"
 msgstr "コメントを書く…"
 
-#: app/templates/issues/proposal.html:301
-msgid "No reactions to this version yet."
-msgstr "まだこのバージョンへのコメントはありません。"
-
-#: app/templates/issues/proposal.html:309
+#: app/templates/issues/proposal.html:329
 msgid "Withdraw proposal"
 msgstr "提案を取り下げる"
 
-#: app/templates/issues/proposal.html:310
+#: app/templates/issues/proposal.html:330
 msgid "You can withdraw your own proposal as long as nobody has reacted yet."
 msgstr "まだ誰も反応していなければ、自分の提案を取り下げることができます。"
 
-#: app/templates/issues/proposal.html:322 app/templates/issues/show.html:162
+#: app/templates/issues/proposal.html:342 app/templates/issues/show.html:162
 msgid "New proposal"
 msgstr "新しい提案"
 
@@ -9865,7 +9945,7 @@ msgid "Visible"
 msgstr "表示中"
 
 #: app/templates/moderator/beheer.html:131
-#: app/templates/moderator/beheer.html:215
+#: app/templates/moderator/beheer.html:216
 #: app/templates/moderator/events.html:67
 #: app/templates/moderator/regios.html:95
 msgid "deleted account"
@@ -9951,97 +10031,111 @@ msgstr "シニアモデレーターはすべての提案を削除できます。
 msgid "Log"
 msgstr "記録"
 
-#: app/templates/moderator/beheer.html:215
+#: app/templates/moderator/beheer.html:216
 #: app/templates/moderator/events.html:67
 #: app/templates/moderator/regios.html:95
 msgid "You"
 msgstr "あなた"
 
-#: app/templates/moderator/beheer.html:220
+#: app/templates/moderator/beheer.html:221
 #, python-format
 msgid "hid %(snap)s"
 msgstr "が%(snap)sを非表示にしました"
 
-#: app/templates/moderator/beheer.html:221
+#: app/templates/moderator/beheer.html:222
 #, python-format
 msgid "made %(snap)s visible again"
 msgstr "が%(snap)sを再び表示しました"
 
-#: app/templates/moderator/beheer.html:222
+#: app/templates/moderator/beheer.html:223
 #, python-format
 msgid "deleted %(snap)s"
 msgstr "が%(snap)sを削除しました"
 
 #. log of the issue management: the organiser chose "Make public" for the event
 #. "snap".
-#: app/templates/moderator/beheer.html:224
+#: app/templates/moderator/beheer.html:225
 #, python-format
 msgid "made the issues of the event %(snap)s publicly accessible"
 msgstr "がイベント%(snap)sの課題を公開しました"
 
 #. log of the issue management: the organiser chose "No longer public" for the
 #. event "snap".
-#: app/templates/moderator/beheer.html:226
+#: app/templates/moderator/beheer.html:227
 #, python-format
 msgid "made the event %(snap)s visible only to its participants again"
 msgstr "がイベント%(snap)sを再び参加者だけに表示するようにしました"
 
 #. log of the issue management: a new link (code) was made for the event
 #. "snap".
-#: app/templates/moderator/beheer.html:228
+#: app/templates/moderator/beheer.html:229
 #, python-format
 msgid "made a new link for the event %(snap)s"
 msgstr "がイベント%(snap)sの新しいリンクを作成しました"
 
 #. log of the issue management (events step 1j): all issues of the event "snap"
 #. went to the next phase.
-#: app/templates/moderator/beheer.html:230
+#: app/templates/moderator/beheer.html:231
 #, python-format
 msgid "moved all issues of the event %(snap)s to the next phase"
 msgstr "がイベント%(snap)sのすべての課題を次のフェーズに進めました"
 
+#. log of the issue management (EVENT_MANUAL_CLOSE): the event "snap" was
+#. closed by hand.
+#: app/templates/moderator/beheer.html:234
+#, python-format
+msgid "closed the event %(snap)s"
+msgstr "がイベント%(snap)sを終了しました"
+
+#. log of the issue management (EVENT_MANUAL_CLOSE): the event "snap" was
+#. opened again.
+#: app/templates/moderator/beheer.html:236
+#, python-format
+msgid "opened the event %(snap)s again"
+msgstr "がイベント%(snap)sを再開しました"
+
 #. log of the issue management: someone archived the issue "snap".
-#: app/templates/moderator/beheer.html:233
+#: app/templates/moderator/beheer.html:238
 #, python-format
 msgid "archived the issue %(snap)s"
 msgstr "が課題%(snap)sをアーカイブしました"
 
 #. log of the issue management: someone took the issue "snap" out of the
 #. archive.
-#: app/templates/moderator/beheer.html:235
+#: app/templates/moderator/beheer.html:240
 #, python-format
 msgid "took the issue %(snap)s out of the archive"
 msgstr "が課題%(snap)sをアーカイブから戻しました"
 
 #. log of the issue management: someone closed the issue "snap" for new
 #. contributions.
-#: app/templates/moderator/beheer.html:237
+#: app/templates/moderator/beheer.html:242
 #, python-format
 msgid "closed the issue %(snap)s"
 msgstr "が課題%(snap)sを締め切りました"
 
 #. log of the issue management: someone reopened the issue "snap".
-#: app/templates/moderator/beheer.html:239
+#: app/templates/moderator/beheer.html:244
 #, python-format
 msgid "reopened the issue %(snap)s"
 msgstr "が課題%(snap)sを再開しました"
 
 #. log of the issue management: someone moved the contribution "snap" to the
 #. public background page.
-#: app/templates/moderator/beheer.html:241
+#: app/templates/moderator/beheer.html:246
 #, python-format
 msgid "moved %(snap)s to the background"
 msgstr "が%(snap)sを背景ページに移動しました"
 
 #. log of the issue management: someone hid the contribution "snap" completely.
-#: app/templates/moderator/beheer.html:243
+#: app/templates/moderator/beheer.html:248
 #, python-format
 msgid "hid the contribution %(snap)s"
 msgstr "が投稿%(snap)sを非表示にしました"
 
 #. log of the issue management: someone put the contribution "snap" back in the
 #. conversation.
-#: app/templates/moderator/beheer.html:245
+#: app/templates/moderator/beheer.html:250
 #, python-format
 msgid "put %(snap)s back"
 msgstr "が%(snap)sを元に戻しました"
@@ -10049,17 +10143,17 @@ msgstr "が%(snap)sを元に戻しました"
 #. log of the issue management: someone handled the dispute about the fact
 #. "snap". fr: %(snap)s brings its own "de" or "d'" (fr_of), so leave "de" out
 #. before it.
-#: app/templates/moderator/beheer.html:247
+#: app/templates/moderator/beheer.html:252
 #, python-format
 msgid "handled the dispute about %(snap)s"
 msgstr "が%(snap)sへの異議を処理しました"
 
-#: app/templates/moderator/beheer.html:248
+#: app/templates/moderator/beheer.html:253
 #, python-format
 msgid "deleted the issue %(snap)s"
 msgstr "が課題%(snap)sを削除しました"
 
-#: app/templates/moderator/beheer.html:252
+#: app/templates/moderator/beheer.html:257
 msgid "Nothing hidden or deleted yet."
 msgstr "まだ非表示や削除にしたものはありません。"
 

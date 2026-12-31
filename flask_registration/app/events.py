@@ -384,6 +384,8 @@ def parse_form(form):
     values['timezone'] = tz
     values['days'] = issues.parse_event_days(form, errors, tz=ZoneInfo(tz))
     values['online_between'] = form.get('online_between') == '1' and len(values['days']) >= 2
+    if manual_close():
+        values.pop('online_between')   # K28: not in the form; the stored value stays as it was
     values['open_for_issues'] = form.get('open_for_issues') == '1'
     from app import phases as _phases
     # Step 3b (E): without voting there is nothing to allow everyone; the summary only with its phase.
@@ -671,11 +673,153 @@ def hidden_thread_ids():
                                                                    Issue.thread_id.isnot(None))}
 
 
+# ── K28 (EVENT_MANUAL_CLOSE): the organiser closes the event by hand ─────
+
+# In app_settings, per brand: the moment of the transition (seconds since
+# 1970, UTC). Its presence is what turns the switch on: until the migration
+# ran, every event keeps the days of before (no gap where an ended event is
+# open again).
+MANUAL_CLOSE_KEY = 'events_k28_manual_close'
+_MANUAL_CACHE = 'guf_events_manual_close'
+
+
+def _transition_moment():
+    """The moment of the transition of this brand, or None (once per request)."""
+    from flask import g, has_app_context
+    from app.models import AppSetting
+    if has_app_context() and _MANUAL_CACHE in g:
+        return g.get(_MANUAL_CACHE)
+    row = db.session.get(AppSetting, MANUAL_CLOSE_KEY)
+    moment = datetime.utcfromtimestamp(row.value) if row is not None else None
+    if has_app_context():
+        setattr(g, _MANUAL_CACHE, moment)
+    return moment
+
+
+def manual_close():
+    """K28: is closing by hand on for this brand (the switch, and the
+    transition done)? Off: the days decide, as before."""
+    if not tenants.setting('EVENT_MANUAL_CLOSE'):
+        return False
+    return _transition_moment() is not None
+
+
+def before_transition(moment):
+    """Was `moment` before the transition of this brand (a summary vote that
+    keeps its own end date)? False without a transition."""
+    done = _transition_moment()
+    return done is not None and moment is not None and moment < done
+
+
+def migrate_manual_close(now=None):
+    """K28, once per brand and only with EVENT_MANUAL_CLOSE on: every event
+    whose last day is over is closed at the end of that day; a planned or
+    running event stays open (until its organiser closes it). A running
+    summary vote keeps its own end date (no vote_stopped_at). Remembered in
+    app_settings, so a second run, or an event that ends after it, changes
+    nothing. Returns the number closed, or None when it did not run."""
+    from flask import g, has_app_context
+    from sqlalchemy.orm import selectinload
+    from app.models import AppSetting, Event
+    if not tenants.setting('EVENT_MANUAL_CLOSE'):
+        return None
+    if db.session.get(AppSetting, MANUAL_CLOSE_KEY) is not None:
+        return None
+    now = (now or datetime.utcnow()).replace(microsecond=0)
+    closed = 0
+    for event in Event.query.options(selectinload(Event.days)).filter(Event.closed_at.is_(None)).all():
+        end = last_end(event)
+        if end is not None and end < now:
+            event.closed_at = end
+            closed += 1
+    db.session.add(AppSetting(key=MANUAL_CLOSE_KEY, value=int(now.replace(tzinfo=_utc_tz.utc).timestamp())))
+    db.session.commit()
+    if has_app_context():
+        g.pop(_MANUAL_CACHE, None)
+    return closed
+
+
+def _vote_running(issue, now):
+    """Is a vote running on this issue now: the phase Voting, or the vote on
+    its summary proposal (the phase Summarising with that proposal made)."""
+    from app import issue_proposals as ip
+    if issue.phase == 'stemmen':
+        return not ip.vote_stopped(issue)
+    if issue.phase == 'samenvatten':
+        final = ip.final_proposal(issue)
+        return final is not None and ip.voting_open(final, now=now)
+    return False
+
+
+def closing_stops_vote(event, now=None):
+    """Does closing the event now stop a vote (for the confirmation)?"""
+    now = now or datetime.utcnow()
+    return any(_movable(i) and _vote_running(i, now) for i in event.issues)
+
+
+def can_close(event, user, now=None):
+    """K28: "Close event": whoever manages it, not archived, open, from the
+    start of the first day."""
+    return (manual_close() and event is not None and event.archived_at is None and event.closed_at is None
+            and can_manage(event, user) and not has_not_begun(event, now))
+
+
+def can_reopen(event, user):
+    """K28: "Open again": whoever manages it, closed, not archived, never once public."""
+    return (manual_close() and event is not None and event.archived_at is None and event.closed_at is not None
+            and event.shared_at is None and can_manage(event, user))
+
+
+def close(event, user, now=None):
+    """Close the event: no more contributions, new issues or next phase. A
+    running vote stops (vote_stopped_at): the result is fixed, also after
+    opening again; in the phase Voting "Who voted" is frozen now (once).
+    Logged. Returns False when user may not (a second click). Does not commit."""
+    from app import participants
+    if not can_close(event, user, now):
+        return False
+    now = now or datetime.utcnow()
+    for issue in event.issues:
+        if _movable(issue) and _vote_running(issue, now):
+            issue.vote_stopped_at = now
+            if issue.phase == 'stemmen':
+                participants.freeze_for_issue(issue, now=now)
+    event.closed_at = now
+    _log(event, user, 'event_close')
+    return True
+
+
+def reopen(event, user):
+    """Open the event again, in the same phase; a stopped vote stays stopped.
+    Returns False when user may not. Does not commit."""
+    if not can_reopen(event, user):
+        return False
+    event.closed_at = None
+    _log(event, user, 'event_reopen')
+    return True
+
+
+def is_closed(event):
+    """K28: closed by hand (only with the switch on)."""
+    return event is not None and event.closed_at is not None and manual_close()
+
+
+def end_moment(event):
+    """When the event ended: with K28 the moment it was closed (None while
+    open), otherwise the end of its last day (None without days)."""
+    if manual_close():
+        return event.closed_at
+    return last_end(event)
+
+
 def open_now(event, now=None):
     """Is the platform open for contributions to this event now: during a
-    day, between the first and the last day when that is on; without days always."""
+    day, between the first and the last day when that is on; without days always.
+    K28: from the start of the first day until it is closed."""
     now = now or datetime.utcnow()
     days = list(event.days)
+    if manual_close():
+        return event.closed_at is None and (not days or now >= days[0].starts_at)
     if not days:
         return True
     if event.online_between and days[0].starts_at <= now <= days[-1].ends_at:
@@ -700,7 +844,9 @@ def has_not_begun(event, now=None):
 def has_ended(event, now=None):
     """Step 1o: is the last day of the event over? The days are stored in
     UTC, so this is the end in the time zone of the event. Without days
-    never."""
+    never. K28: it is closed."""
+    if event is not None and manual_close():
+        return event.closed_at is not None
     end = last_end(event) if event is not None else None
     return end is not None and (now or datetime.utcnow()) > end
 
@@ -711,7 +857,15 @@ def state(event, issues=None, now=None):
     days every issue is finished. Otherwise running."""
     from app import issues as issues_mod
     now = now or datetime.utcnow()
-    if event.days:
+    if manual_close():
+        # K28: planned before the first day, finished once closed.
+        if event.closed_at is not None:
+            return 'finished'
+        if event.days and now < first_start(event):
+            return 'planned'
+        if event.days:
+            return 'running'
+    elif event.days:
         if now < first_start(event):
             return 'planned'
         if now > last_end(event):
@@ -734,7 +888,7 @@ def share_card(event, user, now=None):
     "Only for participants" beforehand."""
     now = now or datetime.utcnow()
     return (can_share(event, user) and event.shared_at is None and event.share_dismissed_at is None
-            and event.after_end != 'private' and bool(event.days) and now > last_end(event))
+            and event.after_end != 'private' and has_ended(event, now) and bool(event.days or manual_close()))
 
 
 def may_be_shared(event):
@@ -1259,7 +1413,8 @@ def can_step(event, user):
     """The button "All issues to <next phase>": whoever manages the event,
     not archived, with a next phase and at least one issue."""
     return (event is not None and event.archived_at is None and can_manage(event, user)
-            and next_phase(event) is not None and bool(event.issues))
+            and next_phase(event) is not None and bool(event.issues)
+            and not (event.closed_at is not None and manual_close()))   # K28: not while closed
 
 
 def step_forward(event, user, now=None):
@@ -1378,9 +1533,11 @@ def issue_state(event, now=None):
     Saturday at 10:00" (the date when it is more than six days away). Before
     the first day: "Open from Saturday 12 December at 19:00". After the last
     day: "The event has ended"."""
-    from flask_babel import gettext
+    from flask_babel import gettext, pgettext
     from app.i18n import format_datetime
     if event is None or not event.days:
+        if event is not None and event.closed_at is not None and manual_close():
+            return State(gettext('The event has ended'))
         return None
     now = now or datetime.utcnow()
     days = list(event.days)
@@ -1392,6 +1549,15 @@ def issue_state(event, now=None):
             return format_datetime(local, 'EEEE')
         return date_only(local)
 
+    if manual_close():
+        # K28: before the first day "Open from ...", then "Open" until it is closed.
+        if event.closed_at is not None:
+            # TRANSLATORS: small, after the maker under the title of an issue of an event, after its last day.
+            return State(gettext('The event has ended'))
+        if now < days[0].starts_at:
+            return opens_from(to_event_time(event, days[0].starts_at), zone)
+        # TRANSLATORS: small, after the maker under the title of an issue of an event that is open until its organiser closes it (EVENT_MANUAL_CLOSE).
+        return State(pgettext('event state', 'Open'))
     if now < days[0].starts_at:
         return opens_from(to_event_time(event, days[0].starts_at), zone)
     if now > last_end(event):
@@ -1443,10 +1609,18 @@ def state_line(event, now=None):
     Before the first day, running, between two days (the next day), finished."""
     from flask_babel import gettext
     from app.i18n import format_datetime
+    if manual_close() and event.closed_at is not None:
+        # TRANSLATORS: on the event page after the last day of the event.
+        return State(gettext('This event is over.'))
     if not event.days:
         return None
     now = now or datetime.utcnow()
     days = list(event.days)
+    if manual_close():
+        # K28: the event runs from the start of the first day until it is closed.
+        if now < days[0].starts_at:
+            return State(gettext('You can take part from the start of the event.'))
+        return State(gettext('The event is running.'))
     if now < days[0].starts_at:
         # TRANSLATORS: on the event page before the first day; participants can only read until then.
         return State(gettext('You can take part from the start of the event.'))
@@ -1611,7 +1785,8 @@ def menu_entry(user, now=None):
     joined = db.session.query(EventParticipant.event_id).filter(EventParticipant.user_id == user.id)
     found = (Event.query.options(selectinload(Event.days))
              .filter(Event.archived_at.is_(None), db.or_(Event.created_by_id == user.id, Event.id.in_(joined))).all())
-    recent = [e for e in found if not e.days or last_end(e) >= now - timedelta(days=MENU_DAYS)]
+    # K28: the 30 days count from closing; an open event stays.
+    recent = [e for e in found if end_moment(e) is None or end_moment(e) >= now - timedelta(days=MENU_DAYS)]
     entry = None
     if len(recent) == 1:
         entry = ('event', url_for('events.page', code=recent[0].code), recent[0].id)

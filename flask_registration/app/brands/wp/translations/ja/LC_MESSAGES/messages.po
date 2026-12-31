@@ -506,3 +506,17 @@ msgstr "提言の場合"
 
 msgid "A moderator can change a quality mark or a move by the AI. Has your contribution been moved? Then you can object within seven days, and a person decides. The AI does not vote and does not make proposals."
 msgstr "モデレーターは、AIによる品質マークや移動を変更できます。投稿が移された場合は、7日以内に異議を申し立てることができ、人が判断します。AIは投票せず、提言もしません。"
+
+msgid "A proposal you reacted to or support has been changed"
+msgstr "コメントした提言や支持している提言が変更されたとき"
+
+#, python-format
+msgid "The proposal %(statement)s has been changed."
+msgstr "提言%(statement)sが変更されました。"
+
+msgid "A proposal has been changed"
+msgstr "提言が変更されました"
+
+#, python-format
+msgid "Summary proposal %(statement)s: voting open"
+msgstr "まとめの提言%(statement)s：投票受付中"

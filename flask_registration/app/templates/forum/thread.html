@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block content_outer %}{% block content %}
-{% from '_back.html' import back, back_issue, back_event with context %}
+{% from '_back.html' import back, back_issue, back_event with context %}{% from '_mt.html' import mt_inline with context %}
 {# Sjabloon voor het kwaliteitskeurmerk, gebruikt door de statuspoll (punt 8). #}
 <template id="gu-quality-mark-template">{% include 'forum/_quality_mark.html' %}</template>
 <div class="gu-forum" lang="{{ lang }}">
@@ -15,7 +15,8 @@
     <div class="gu-forum__topbar">
       {# Step 1o3 (B1, C-2): the issue the conversation belongs to, else The conversation. #}
       {% set back_issue_obj = page_issue if page_issue is defined else thread_issue(thread) %}
-      {% if back_issue_obj %}{{ back_issue(back_issue_obj) }}{% else %}{{ back(_('The conversation'), url_for('forum.forum')) }}{% endif %}
+      {#- PROPOSAL_DIALOGUE: a branch of the discussion of a proposal goes back to the proposal. #}
+      {% if back_proposal is defined and back_proposal %}{{ back(mt_inline(back_proposal, 'statement'), url_for('issues.proposal', issue_id=back_proposal.issue_id, proposal_id=back_proposal.id), title=content_i18n.text_for(back_proposal, 'statement', lang) or back_proposal.statement) }}{% elif back_issue_obj %}{{ back_issue(back_issue_obj) }}{% else %}{{ back(_('The conversation'), url_for('forum.forum')) }}{% endif %}
       {% if current_user.can_contribute() %}
       <a href="{{ url_for('forum.forum_nieuw') }}" class="gu-btn gu-btn--ghost gu-forum__newbtn">
         <span style="font-size:1.1em;line-height:1">+</span>
