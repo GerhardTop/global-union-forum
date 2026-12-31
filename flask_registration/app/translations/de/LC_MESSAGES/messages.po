@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:17+0100\n"
+"POT-Creation-Date: 2026-12-31 18:30+0100\n"
 "PO-Revision-Date: 2026-11-20 22:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -4903,8 +4903,8 @@ msgid "Open to every country with a strong democracy. From Canada and Japan to C
 msgstr "Offen für jedes Land mit einer starken Demokratie. Von Kanada und Japan bis Chile, Uruguay, Kap Verde, Botswana und Ghana."
 
 #: app/templates/brands/gu/index.html:43
-msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that produce cleanly and treat people fairly pay lower tariffs."
-msgstr "Zusammen machen diese Länder mehr als ein Drittel der Weltwirtschaft aus, mehr als die USA. Wenn wir unsere Kräfte bündeln, werden wir weniger abhängig von Großmächten bei Energie, Rohstoffen und Technologie. Und wir können Bedingungen für den Handel stellen: Länder, die sauber produzieren und Menschen fair behandeln, zahlen niedrigere Zölle."
+msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that are democratic, respect human rights and honour international agreements pay lower tariffs."
+msgstr "Zusammen machen diese Länder mehr als ein Drittel der Weltwirtschaft aus, mehr als die USA. Wenn wir unsere Kräfte bündeln, werden wir weniger abhängig von Großmächten bei Energie, Rohstoffen und Technologie. Und wir können Bedingungen für den Handel stellen: Länder, die demokratisch sind, die Menschenrechte achten und internationale Vereinbarungen einhalten, zahlen niedrigere Zölle."
 
 #. home page, short title of the fifth block next to the paragraph "Together,
 #. these countries make up more than a third of the world economy..." (an
@@ -5000,8 +5000,8 @@ msgstr "Nach Verhalten handeln"
 
 #: app/templates/brands/gu/index.html:151
 #, python-format
-msgid "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
-msgstr "Ein einziges Zollsystem pro Land, nach Werten, die wir teilen: für Freiheit, Korruptionsbekämpfung, die internationale Rechtsordnung, Menschenrechte und Nachhaltigkeit. Hältst du alles ein? Dann zahlst du %(rate)s Einfuhrzölle. Übst du Aggression aus? Ausgeschlossen."
+msgid "A single tariff system with a score per country, based on values we share: democracy, anti-corruption, human rights, climate and the international rule of law. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
+msgstr "Ein einziges Zollsystem mit einer Punktzahl pro Land, nach Werten, die wir teilen: Demokratie, Korruptionsbekämpfung, Menschenrechte, Klima und die internationale Rechtsordnung. Hältst du alles ein? Dann zahlst du %(rate)s Einfuhrzölle. Übst du Aggression aus? Ausgeschlossen."
 
 #: app/templates/brands/gu/index.html:160
 msgid "Peaceful, but not naive"

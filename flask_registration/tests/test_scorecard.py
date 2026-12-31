@@ -95,6 +95,23 @@ def test_the_texts_of_the_manifesto(client, lang):
         assert gone not in html, gone
 
 
+HOME = {
+    'nl': ('landen die democratisch zijn, mensenrechten respecteren en internationale afspraken nakomen, betalen lagere tarieven.',
+           'Eén tarievensysteem met een score per land, op basis van waarden die wij delen: democratie, corruptiebestrijding, mensenrechten, klimaat en de internationale rechtsorde.',
+           'landen die schoon produceren'),
+    'en': ('countries that are democratic, respect human rights and honour international agreements pay lower tariffs.',
+           'A single tariff system with a score per country, based on values we share: democracy, anti-corruption, human rights, climate and the international rule of law.',
+           'countries that produce cleanly'),
+}
+
+
+@pytest.mark.parametrize('lang', ['nl', 'en'])
+def test_the_homepage_says_what_the_scorecard_measures(client, lang):
+    html = _page(client, '/', lang)
+    trade, system, gone = HOME[lang]
+    assert trade in html and system in html and gone not in html
+
+
 # ── The country overview ────────────────────────────────────────────────────
 
 def _cells(html, name):
@@ -165,13 +182,12 @@ def test_the_excel_file_has_the_same_tariffs(app, lang, name):
     path = os.path.join(DOWNLOADS, name)
     sheet = openpyxl.load_workbook(path).worksheets[0]
     stored = openpyxl.load_workbook(path, data_only=True).worksheets[0]
-    by_name = {row['names']['en']: row for row in ROWS.values()}
     with app.test_request_context(), force_locale(lang):
         climate = {code: str(label) for code, label in main_routes.CLIMATE_LABELS.items()}
         icc = {code: str(label) for code, label in main_routes.ICC_LABELS.items()}
     seen = 0
-    for n in range(6, 6 + len(ROWS)):
-        row = by_name[sheet[f'A{n}'].value]
+    for n, row in enumerate(ROWS.values(), 6):   # the order of the site
+        assert sheet[f'A{n}'].value == main_routes.country_name(row, lang)
         assert [sheet[f'{c}{n}'].value for c in 'BCD'] == [row['di'], row['cpi'], row['hri']]
         assert (sheet[f'I{n}'].value, sheet[f'J{n}'].value) == (climate[row['climate']], icc[row['icc']])
         expected = climate['na'] if row['tariff'] is None else row['tariff'] / 100

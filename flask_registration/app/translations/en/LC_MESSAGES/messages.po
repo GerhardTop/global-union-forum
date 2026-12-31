@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-31 18:17+0100\n"
+"POT-Creation-Date: 2026-12-31 18:30+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -4907,8 +4907,8 @@ msgid "Open to every country with a strong democracy. From Canada and Japan to C
 msgstr "Open to every country with a strong democracy. From Canada and Japan to Chile, Uruguay, Cape Verde, Botswana and Ghana."
 
 #: app/templates/brands/gu/index.html:43
-msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that produce cleanly and treat people fairly pay lower tariffs."
-msgstr "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that produce cleanly and treat people fairly pay lower tariffs."
+msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that are democratic, respect human rights and honour international agreements pay lower tariffs."
+msgstr "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that are democratic, respect human rights and honour international agreements pay lower tariffs."
 
 #. home page, short title of the fifth block next to the paragraph "Together,
 #. these countries make up more than a third of the world economy..." (an
@@ -5004,8 +5004,8 @@ msgstr "Act on behaviour"
 
 #: app/templates/brands/gu/index.html:151
 #, python-format
-msgid "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
-msgstr "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
+msgid "A single tariff system with a score per country, based on values we share: democracy, anti-corruption, human rights, climate and the international rule of law. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
+msgstr "A single tariff system with a score per country, based on values we share: democracy, anti-corruption, human rights, climate and the international rule of law. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
 
 #: app/templates/brands/gu/index.html:160
 msgid "Peaceful, but not naive"

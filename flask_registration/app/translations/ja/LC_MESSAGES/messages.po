@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:17+0100\n"
+"POT-Creation-Date: 2026-12-31 18:30+0100\n"
 "PO-Revision-Date: 2026-12-30 17:57+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -4890,8 +4890,8 @@ msgid "Open to every country with a strong democracy. From Canada and Japan to C
 msgstr "強い民主主義を持つすべての国に開かれています。カナダや日本から、チリ、ウルグアイ、カーボベルデ、ボツワナ、ガーナまで。"
 
 #: app/templates/brands/gu/index.html:43
-msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that produce cleanly and treat people fairly pay lower tariffs."
-msgstr "これらの国々を合わせると、世界経済の3分の1を超え、米国を上回ります。力を合わせることで、エネルギー、原材料、技術で大国に頼る度合いが下がります。また、貿易に条件をつけることもできます。環境に配慮して生産し、人を公正に扱う国は、関税が低くなります。"
+msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that are democratic, respect human rights and honour international agreements pay lower tariffs."
+msgstr "これらの国々を合わせると、世界経済の3分の1を超え、米国を上回ります。力を合わせることで、エネルギー、原材料、技術で大国に頼る度合いが下がります。また、貿易に条件をつけることもできます。民主的で、人権を尊重し、国際的な取り決めを守る国は、関税が低くなります。"
 
 #. home page, short title of the fifth block next to the paragraph "Together,
 #. these countries make up more than a third of the world economy..." (an
@@ -4987,8 +4987,8 @@ msgstr "行動に応じて対応する"
 
 #: app/templates/brands/gu/index.html:151
 #, python-format
-msgid "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
-msgstr "共通の価値観に基づく、国ごとの一つの関税制度。自由、汚職対策、国際的な法の秩序、人権、持続可能性のために。すべて満たしていれば？関税は%(rate)s。侵略をすれば？排除されます。"
+msgid "A single tariff system with a score per country, based on values we share: democracy, anti-corruption, human rights, climate and the international rule of law. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
+msgstr "国ごとに点数をつける、一つの関税制度。民主主義、汚職対策、人権、気候、国際的な法の秩序という、共通の価値観に基づきます。すべて満たしていれば？関税は%(rate)s。侵略をすれば？排除されます。"
 
 #: app/templates/brands/gu/index.html:160
 msgid "Peaceful, but not naive"

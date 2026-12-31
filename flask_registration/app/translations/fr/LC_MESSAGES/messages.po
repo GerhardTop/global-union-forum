@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:17+0100\n"
+"POT-Creation-Date: 2026-12-31 18:30+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -4903,8 +4903,8 @@ msgid "Open to every country with a strong democracy. From Canada and Japan to C
 msgstr "Ouvert à tout pays doté d'une démocratie solide. Du Canada et du Japon au Chili, à l'Uruguay, au Cap-Vert, au Botswana et au Ghana."
 
 #: app/templates/brands/gu/index.html:43
-msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that produce cleanly and treat people fairly pay lower tariffs."
-msgstr "Ensemble, ces pays représentent plus d'un tiers de l'économie mondiale, plus que les États-Unis. En unissant nos forces, nous devenons moins dépendants des grandes puissances pour l'énergie, les matières premières et la technologie. Et nous pouvons fixer des conditions au commerce : les pays qui produisent proprement et traitent les gens équitablement paient des droits de douane moins élevés."
+msgid "Together, these countries make up more than a third of the world economy, more than the US. By joining forces, we become less dependent on great powers for energy, raw materials and technology. And we can set conditions for trade: countries that are democratic, respect human rights and honour international agreements pay lower tariffs."
+msgstr "Ensemble, ces pays représentent plus d'un tiers de l'économie mondiale, plus que les États-Unis. En unissant nos forces, nous devenons moins dépendants des grandes puissances pour l'énergie, les matières premières et la technologie. Et nous pouvons fixer des conditions au commerce : les pays qui sont démocratiques, respectent les droits humains et tiennent leurs engagements internationaux paient des droits de douane moins élevés."
 
 #. home page, short title of the fifth block next to the paragraph "Together,
 #. these countries make up more than a third of the world economy..." (an
@@ -5000,8 +5000,8 @@ msgstr "Agir selon le comportement"
 
 #: app/templates/brands/gu/index.html:151
 #, python-format
-msgid "A single tariff system per country, based on values we share: for freedom, anti-corruption, the international rule of law, human rights and sustainability. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
-msgstr "Un système tarifaire unique par pays, fondé sur des valeurs que nous partageons : la liberté, la lutte contre la corruption, l'ordre juridique international, les droits humains et la durabilité. Conformité totale ? %(rate)s de droits de douane. Agression ? Exclusion."
+msgid "A single tariff system with a score per country, based on values we share: democracy, anti-corruption, human rights, climate and the international rule of law. Full compliance? %(rate)s import duties. Commit aggression? Excluded."
+msgstr "Un système tarifaire unique avec un score par pays, fondé sur des valeurs que nous partageons : la démocratie, la lutte contre la corruption, les droits humains, le climat et l'ordre juridique international. Conformité totale ? %(rate)s de droits de douane. Agression ? Exclusion."
 
 #: app/templates/brands/gu/index.html:160
 msgid "Peaceful, but not naive"

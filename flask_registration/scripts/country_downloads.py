@@ -3,7 +3,8 @@
     .venv/bin/python scripts/country_downloads.py
 
 - Excel (nl, en): the columns Climate, Criminal Court and Tariff (I, J and K)
-  after the existing ones, from app/data/landenlijst_data.json. The tariff is
+  after the existing ones, from app/data/landenlijst_data.json, and the names
+  of the countries in the language of the file. The tariff is
   a formula on the scores, the thresholds in rows 3 and 4 and columns I and J.
   The rest of the file (scores, formulas, notes, colours) stays as it is. The
   results of all formulas are stored too, so a preview that does not calculate
@@ -127,8 +128,9 @@ def make_excel(rows, lang, labels, headings, date_text):
         _style(sheet[f'{column}5'], sheet['G5'])
         sheet.column_dimensions[column].width = width
     for n, row in enumerate(rows, FIRST_ROW):
-        if sheet[f'A{n}'].value != row['names']['en']:
-            raise SystemExit(f'{texts["xlsx"]} row {n}: {sheet[f"A{n}"].value} is not {row["names"]["en"]}')
+        if sheet[f'A{n}'].value not in (row['names']['en'], row['name']):
+            raise SystemExit(f'{texts["xlsx"]} row {n}: {sheet[f"A{n}"].value} is not {row["name"]}')
+        sheet[f'A{n}'] = row['name']
         sheet[f'I{n}'] = labels[row['climate']]
         sheet[f'J{n}'] = labels[row['icc']]
         sheet[f'K{n}'] = tariff_formula(n, labels, labels['na'])
@@ -192,7 +194,6 @@ def _store_results(path, results):
 
 
 def make_pdf(rows, lang, page_text, headings, note, month, folder):
-    from app.routes.main import country_name
     from babel.numbers import format_decimal
     from app import i18n
     texts = TEXTS[lang]
@@ -204,7 +205,7 @@ def make_pdf(rows, lang, page_text, headings, note, month, folder):
     e = html_lib.escape
     lines = []
     for row in rows:
-        cells = [country_name(row, lang), number(row['di'], '0.00'), number(row['cpi'], '0'),
+        cells = [row['name'], number(row['di'], '0.00'), number(row['cpi'], '0'),
                  number(row['hri'], '0.000'), row['climate_text'], row['icc_text'], row['tariff_text'],
                  row['level_text'], row['invite_text']]
         lines.append(f'<tr class="{row["level_class"]}"><th scope="row">{e(cells[0])}</th>'
@@ -259,6 +260,7 @@ def main():
                 rows = [dict(row) for row in main_routes._LANDEN_DATA]
                 percent = app.jinja_env.filters['percent']
                 for row in rows:
+                    row['name'] = main_routes.country_name(row, lang)
                     row['climate_text'], row['icc_text'] = labels[row['climate']], labels[row['icc']]
                     row['level_text'] = labels[row['level_class']]
                     row['tariff_text'] = labels['na'] if row['tariff'] is None else percent(row['tariff'])
