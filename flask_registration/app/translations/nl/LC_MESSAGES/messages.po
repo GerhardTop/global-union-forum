@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-31 14:01+0100\n"
+"POT-Creation-Date: 2026-12-31 18:17+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -190,7 +190,7 @@ msgstr "Regio"
 #. representativeness, the label of the country field (step 1r2, T1: one word,
 #. the country where you live).
 #: app/areas.py:101 app/participants.py:374
-#: app/templates/brands/gu/landenlijst.html:64
+#: app/templates/brands/gu/landenlijst.html:68
 #: app/templates/issues/_area_fields.html:40
 #: app/templates/issues/index.html:108
 #: app/templates/participants/_questions.html:44 app/templates/profile.html:111
@@ -2459,26 +2459,26 @@ msgid "edited %(when)s"
 msgstr "bewerkt %(when)s"
 
 # Polijststap P7: volledige pagina vanuit de grote weergave
-#: app/routes/forum.py:1762 app/routes/issues.py:475 app/routes/issues.py:503
+#: app/routes/forum.py:1763 app/routes/issues.py:475 app/routes/issues.py:503
 msgid "Give a reason for your report."
 msgstr "Geef een reden voor je melding."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1775 app/routes/issues.py:484 app/routes/issues.py:512
+#: app/routes/forum.py:1776 app/routes/issues.py:484 app/routes/issues.py:512
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Bedankt. Een moderator kijkt ernaar en haalt het weg als dat nodig is."
 
-#: app/routes/forum.py:2201
+#: app/routes/forum.py:2202
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Kies een reden (en houd de toelichting onder 500 tekens)."
 
-#: app/routes/forum.py:2203
+#: app/routes/forum.py:2204
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Je hebt dit feit al betwist; een moderator kijkt ernaar."
 
-#: app/routes/forum.py:2207
+#: app/routes/forum.py:2208
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Dank je. Een moderator kijkt naar je bezwaar; het feit blijft zolang zichtbaar."
 
@@ -2564,7 +2564,39 @@ msgstr "n.v.t."
 msgid "separate status"
 msgstr "aparte status"
 
-#: app/routes/main.py:271
+#. TRANSLATORS: country overview, column Climate: member of the Paris Agreement
+#. with a climate plan (NDC) of the current round. Keep it short.
+#: app/routes/main.py:46
+msgid "Current plan"
+msgstr "Actueel plan"
+
+#. TRANSLATORS: country overview, column Climate: member of the Paris Agreement
+#. without a climate plan (NDC) of the current round. Keep it short.
+#: app/routes/main.py:48
+msgid "No current plan"
+msgstr "Geen actueel plan"
+
+#. TRANSLATORS: country overview, columns Climate and Criminal Court: the
+#. country is not a member of the Paris Agreement or of the Court.
+#. manifest, scorecard table: not a member of the Paris Agreement
+#: app/routes/main.py:50 app/templates/brands/gu/manifest.html:147
+msgid "Not a member"
+msgstr "Geen lid"
+
+#. TRANSLATORS: country overview, column Criminal Court: the country is a
+#. member of the International Criminal Court.
+#. manifest, scorecard table: a member of the International Criminal Court
+#: app/routes/main.py:55 app/templates/brands/gu/manifest.html:151
+msgid "Member"
+msgstr "Lid"
+
+#. TRANSLATORS: country overview, column Criminal Court: the country signed the
+#. treaty of the Court but did not ratify it.
+#: app/routes/main.py:57
+msgid "Signed"
+msgstr "Getekend"
+
+#: app/routes/main.py:319
 msgid "Thank you. You can now join the conversation."
 msgstr "Bedankt. Je kunt nu meedoen aan het gesprek."
 
@@ -2818,7 +2850,7 @@ msgstr "Meedoen"
 #: app/templates/brands/gu/about.html:105 app/templates/brands/gu/index.html:71
 #: app/templates/brands/gu/index.html:105
 #: app/templates/brands/gu/index.html:223
-#: app/templates/brands/gu/manifest.html:344 app/templates/spelregels.html:27
+#: app/templates/brands/gu/manifest.html:403 app/templates/spelregels.html:27
 msgid "Join the thinking"
 msgstr "Denk mee"
 
@@ -4993,7 +5025,7 @@ msgstr "Onafhankelijke journalistiek in lokale talen, naar het model van de BBC.
 
 #. manifest, tekst 22
 #: app/templates/brands/gu/index.html:182
-#: app/templates/brands/gu/manifest.html:140
+#: app/templates/brands/gu/manifest.html:199
 msgid "A single trade zone, limited free movement of people"
 msgstr "Eén handelszone, beperkt vrij verkeer van personen"
 
@@ -5136,8 +5168,35 @@ msgstr "≥ 6,0"
 msgid "≥ 0.70"
 msgstr "≥ 0,70"
 
+#. country overview, the line under the legend. Criminal Court is the short
+#. name of the International Criminal Court, as in the column.
+#: app/templates/brands/gu/landenlijst.html:52
+#, python-format
+msgid "Tariff according to the scorecard, for countries that are not members. Surcharges and exclusions are not included. Climate and Criminal Court: as of %(date)s."
+msgstr "Tarief volgens de scorecard, voor landen die geen lid zijn. Toeslagen en uitsluitingen tellen hierin niet mee. Klimaat en Strafhof: stand %(date)s."
+
+#. country overview, column: climate cooperation (the Paris Agreement)
+#. manifest, tabelkop 66
+#: app/templates/brands/gu/landenlijst.html:72
+#: app/templates/brands/gu/landenlijst.html:148
+#: app/templates/brands/gu/manifest.html:342
+msgid "Climate"
+msgstr "Klimaat"
+
+#. country overview, column: the International Criminal Court. Keep it short.
+#: app/templates/brands/gu/landenlijst.html:73
+#: app/templates/brands/gu/landenlijst.html:152
+msgid "Criminal Court"
+msgstr "Strafhof"
+
+#. country overview, column: the import duty in percent. Keep it short.
+#: app/templates/brands/gu/landenlijst.html:74
+#: app/templates/brands/gu/landenlijst.html:156
+msgid "Tariff"
+msgstr "Tarief"
+
 #. landenlijst, tekst 12
-#: app/templates/brands/gu/landenlijst.html:68
+#: app/templates/brands/gu/landenlijst.html:75
 msgid "Global Union level"
 msgstr "Global Union niveau"
 
@@ -5188,28 +5247,28 @@ msgstr "Kernprincipes"
 #. manifest, tekst 10
 #. manifest, tekst 23
 #: app/templates/brands/gu/manifest.html:56
-#: app/templates/brands/gu/manifest.html:151
+#: app/templates/brands/gu/manifest.html:210
 msgid "Countries"
 msgstr "Landen"
 
 #. manifest, tekst 11
 #. manifest, tekst 25
 #: app/templates/brands/gu/manifest.html:62
-#: app/templates/brands/gu/manifest.html:168
+#: app/templates/brands/gu/manifest.html:227
 msgid "Phased legislation"
 msgstr "Gefaseerde wetgeving"
 
 #. manifest, tekst 12
 #. manifest, tekst 30
 #: app/templates/brands/gu/manifest.html:68
-#: app/templates/brands/gu/manifest.html:216
+#: app/templates/brands/gu/manifest.html:275
 msgid "Aligning with global standards"
 msgstr "Aansluiten op mondiale standaarden"
 
 #. manifest, tekst 13
 #. manifest, tekst 34
 #: app/templates/brands/gu/manifest.html:74
-#: app/templates/brands/gu/manifest.html:309
+#: app/templates/brands/gu/manifest.html:368
 msgid "Organisation"
 msgstr "Organisatie"
 
@@ -5225,8 +5284,8 @@ msgstr "Grootmachten trekken zich te weinig aan van internationaal recht. De Glo
 
 #. manifest, alinea 2
 #: app/templates/brands/gu/manifest.html:95
-msgid "Any country that scores well on democracy, the rule of law, human rights and anti-corruption can join. A solid foundation already exists. In October 2026, the EU and Canada formed an alliance for the future. Like-minded countries have been invited to join. Together, our economy is more than one third of the world's and larger than that of the US."
-msgstr "Meedoen kan elk land dat goed scoort op democratie, rechtsstaat, mensenrechten en corruptiebestrijding. Er ligt al een stevige basis. In oktober 2026 sloten de EU en Canada een alliantie voor de toekomst. Gelijkgezinde landen zijn uitgenodigd mee te doen. Gezamenlijk is onze economie ruim een derde van de wereld en groter dan de VS."
+msgid "Any country that scores well on democracy, the rule of law, human rights, anti-corruption and honouring international agreements can join. A solid foundation already exists. In October 2026, the EU and Canada formed an alliance for the future. Like-minded countries have been invited to join. Together, our economy is more than one third of the world's and larger than that of the US."
+msgstr "Meedoen kan elk land dat goed scoort op democratie, rechtsstaat, mensenrechten, corruptiebestrijding en het nakomen van internationale afspraken. Er ligt al een stevige basis. In oktober 2026 sloten de EU en Canada een alliantie voor de toekomst. Gelijkgezinde landen zijn uitgenodigd mee te doen. Gezamenlijk is onze economie ruim een derde van de wereld en groter dan de VS."
 
 #. manifest, alinea 3
 #: app/templates/brands/gu/manifest.html:96
@@ -5248,119 +5307,230 @@ msgstr "Kernprincipes van de Globale Unie"
 msgid "A values-driven trade system"
 msgstr "Een waarden-gedreven handelsstelsel"
 
-#. manifest, tekst 18
+#. manifest, principle 01, paragraph 1. The placeholders are percentages, such
+#. as 2%.
 #: app/templates/brands/gu/manifest.html:109
-msgid "The GU operates with a single system of trade tariffs based on a scorecard per country, measured on:"
-msgstr "De GU werkt met één systeem van handelstarieven op basis van een scorecard per land, gemeten op:"
-
-#. manifest, lijstitem 5
-#. manifest, tabelkop 63
-#: app/templates/brands/gu/manifest.html:112
-#: app/templates/brands/gu/manifest.html:278
-msgid "Anti-corruption"
-msgstr "Corruptiebestrijding"
-
-#. manifest, lijstitem 6
-#: app/templates/brands/gu/manifest.html:113
-msgid "Freedom: rule of law, democracy, free press"
-msgstr "Vrijheid: rechtsstaat, democratie, vrije pers"
-
-#. manifest, lijstitem 7
-#. manifest, tabelkop 60
-#: app/templates/brands/gu/manifest.html:114
-#: app/templates/brands/gu/manifest.html:273
-msgid "Human rights"
-msgstr "Mensenrechten"
-
-#. manifest, lijstitem 8
-#: app/templates/brands/gu/manifest.html:115
-msgid "Sustainability: climate accords, respect for nature"
-msgstr "Duurzaamheid: klimaatakkoorden, respect voor natuur"
-
-#. manifest, lijstitem 9
-#: app/templates/brands/gu/manifest.html:116
-msgid "Conduct within the international legal order: IP protection, no espionage, no dumping, contribution to the International Court of Justice"
-msgstr "Gedrag binnen de internationale rechtsorde: IP-bescherming, geen spionage, geen dumping, bijdrage aan het Internationaal Gerechtshof"
-
-#. manifest, alinea 10
-#: app/templates/brands/gu/manifest.html:120
 #, python-format
-msgid "Countries that fully comply pay %(rate)s import duties. Countries that partially comply pay based on their score, with yearly measurement and adjustment. Countries that commit aggression or murder their own people are fully excluded, and countries that continue to trade with them face higher tariffs."
-msgstr "Landen die volledig voldoen betalen %(rate)s invoerrechten. Landen die gedeeltelijk voldoen betalen op basis van hun score, met jaarlijkse meting en aanpassing. Landen die agressie plegen of hun eigen bevolking vermoorden worden volledig uitgesloten, en landen die wél handel met hen drijven krijgen hogere tarieven."
+msgid "The GU operates with a single system of trade tariffs based on a scorecard per country. Five criteria count equally. For each criterion a country pays %(none)s, %(half)s or %(full)s import duties, up to %(max)s in total. Countries that support an aggressor pay a surcharge of %(one)s or %(both)s on top of that."
+msgstr "De GU werkt met één systeem van handelstarieven op basis van een scorecard per land. Vijf criteria tellen even zwaar mee. Per criterium betaalt een land %(none)s, %(half)s of %(full)s invoerrechten, samen maximaal %(max)s. Landen die een agressor steunen betalen daar bovenop een toeslag van %(one)s of %(both)s."
+
+#. manifest, scorecard table: the first column
+#. manifest, tekst 28
+#. manifest, tabelcel 23
+#. manifest, tabelcel 27
+#. manifest, tabelcel 31
+#: app/templates/brands/gu/manifest.html:118
+#: app/templates/brands/gu/manifest.html:238
+#: app/templates/brands/gu/manifest.html:247
+#: app/templates/brands/gu/manifest.html:253
+#: app/templates/brands/gu/manifest.html:259
+#: app/templates/forum/_quality_mod.html:27
+msgid "Criterion"
+msgstr "Criterium"
+
+#. manifest, scorecard table: the first criterion; keep the English name of the
+#. index
+#: app/templates/brands/gu/manifest.html:126
+msgid "Democracy (Democracy Index)"
+msgstr "Democratie (Democracy Index)"
+
+#. manifest, scorecard table: a score, such as 8.0 or higher
+#: app/templates/brands/gu/manifest.html:127
+#: app/templates/brands/gu/manifest.html:133
+#: app/templates/brands/gu/manifest.html:139
+#, python-format
+msgid "%(score)s or higher"
+msgstr "%(score)s of hoger"
+
+#. manifest, scorecard table: a range of scores, such as 6.0 to 8.0
+#: app/templates/brands/gu/manifest.html:128
+#: app/templates/brands/gu/manifest.html:134
+#: app/templates/brands/gu/manifest.html:140
+#, python-format
+msgctxt "scorecard"
+msgid "%(low)s to %(high)s"
+msgstr "%(low)s tot %(high)s"
+
+#. manifest, scorecard table: a score, such as Below 6.0
+#: app/templates/brands/gu/manifest.html:129
+#: app/templates/brands/gu/manifest.html:135
+#: app/templates/brands/gu/manifest.html:141
+#, python-format
+msgid "Below %(score)s"
+msgstr "Lager dan %(score)s"
+
+#. manifest, scorecard table: the second criterion; keep the English name of
+#. the index
+#: app/templates/brands/gu/manifest.html:132
+msgid "Anti-corruption (Corruption Perceptions Index)"
+msgstr "Corruptiebestrijding (Corruption Perceptions Index)"
+
+#. manifest, scorecard table: the third criterion; keep the English name of the
+#. index
+#: app/templates/brands/gu/manifest.html:138
+msgid "Human rights (Human Rights Index)"
+msgstr "Mensenrechten (Human Rights Index)"
+
+#. manifest, scorecard table: the fourth criterion
+#: app/templates/brands/gu/manifest.html:144
+msgid "Climate cooperation (Paris Agreement)"
+msgstr "Klimaatoverleg (Akkoord van Parijs)"
+
+#. manifest, scorecard table: a member of the Paris Agreement
+#: app/templates/brands/gu/manifest.html:145
+msgid "Member, with a current climate plan"
+msgstr "Lid, met actueel klimaatplan"
+
+#. manifest, scorecard table: a member of the Paris Agreement
+#: app/templates/brands/gu/manifest.html:146
+msgid "Member, without a current climate plan"
+msgstr "Lid, zonder actueel klimaatplan"
+
+#. manifest, scorecard table: the fifth criterion
+#: app/templates/brands/gu/manifest.html:150
+msgid "International Criminal Court (ICC)"
+msgstr "Internationaal Strafhof (ICC)"
+
+#. manifest, scorecard table: the treaty of the International Criminal Court
+#: app/templates/brands/gu/manifest.html:152
+msgid "Treaty signed, not ratified"
+msgstr "Verdrag getekend, niet bekrachtigd"
+
+#. manifest, scorecard table: the International Criminal Court
+#: app/templates/brands/gu/manifest.html:153
+msgid "Not a member or withdrawn"
+msgstr "Geen lid of teruggetrokken"
+
+#. manifest, scorecard table: the heading above the two rows of the surcharge
+#: app/templates/brands/gu/manifest.html:158
+msgid "Surcharge for supporting an aggressor"
+msgstr "Toeslag bij steun aan een agressor"
+
+#. manifest, scorecard table: the first row of the surcharge
+#: app/templates/brands/gu/manifest.html:163
+msgid "Energy"
+msgstr "Energie"
+
+#. manifest, scorecard table: buying energy from an aggressor
+#: app/templates/brands/gu/manifest.html:164
+msgid "No large purchases, or a plan to phase them out"
+msgstr "Geen grote inkoop, of een afbouwplan"
+
+#. manifest, scorecard table: buying energy from an aggressor
+#: app/templates/brands/gu/manifest.html:165
+msgid "Large purchases, without a plan to phase them out"
+msgstr "Grote inkoop, zonder afbouwplan"
+
+#. manifest, scorecard table: the second row of the surcharge
+#: app/templates/brands/gu/manifest.html:168
+msgid "Military goods"
+msgstr "Militaire goederen"
+
+#. manifest, scorecard table: supplying military goods to an aggressor
+#: app/templates/brands/gu/manifest.html:169
+msgid "No supply"
+msgstr "Geen levering"
+
+#. manifest, scorecard table: supplying military goods to an aggressor
+#: app/templates/brands/gu/manifest.html:170
+msgid "Supplies them, or allows this on a large scale"
+msgstr "Levert, of laat dat op grote schaal toe"
+
+#. manifest, principle 01, paragraph 2
+#: app/templates/brands/gu/manifest.html:176
+#, python-format
+msgid "Countries that fully comply pay %(rate)s. We measure again every year and introduce the tariffs step by step. GU members pay no import duties among themselves. Their scores are public, because the same yardstick applies to us."
+msgstr "Landen die volledig voldoen betalen %(rate)s. We meten elk jaar opnieuw en voeren de tarieven stap voor stap in. Leden van de GU betalen onderling geen invoerrechten. Hun scores zijn wel openbaar, want de meetlat geldt ook voor onszelf."
+
+#. manifest, principle 01, paragraph 3
+#: app/templates/brands/gu/manifest.html:177
+msgid "We also expect respect for nature, protection of intellectual property, no espionage, no dumping and a contribution to the International Court of Justice. These points do not count towards the tariff yet, because a sound measurement per country is lacking."
+msgstr "We verwachten ook respect voor de natuur, bescherming van intellectueel eigendom, geen spionage, geen dumping en een bijdrage aan het Internationaal Gerechtshof. Deze punten tellen nog niet mee in het tarief, omdat een goede meting per land ontbreekt."
+
+#. manifest, principle 01, paragraph 4
+#: app/templates/brands/gu/manifest.html:178
+#, python-format
+msgid "Countries that commit aggression or murder their own people are fully excluded. The GU decides on the surcharge with %(pct)s of the votes, based on public evidence. When the support stops, the surcharge ends."
+msgstr "Landen die agressie plegen of hun eigen bevolking vermoorden worden volledig uitgesloten. Over de toeslag besluit de GU met %(pct)s van de stemmen, op basis van openbaar bewijs. Stopt de steun, dan vervalt de toeslag."
+
+#. manifest, principle 01, paragraph 5
+#: app/templates/brands/gu/manifest.html:179
+msgid "The scorecard assesses countries, not products. For fair competition, three targeted rules also apply, equal for every country: a carbon levy on products made in a polluting way, a ban on products made with forced labour or child labour, and temporary duties when an investigation shows unfair subsidies or dumping. This prevents a race to the bottom, without punishing countries for being poorer."
+msgstr "De scorecard beoordeelt landen, niet producten. Voor eerlijke concurrentie gelden daarnaast drie gerichte regels, voor elk land gelijk: een CO2-heffing op vervuilend gemaakte producten, een verbod op producten die met dwangarbeid of kinderarbeid zijn gemaakt, en tijdelijke heffingen als een onderzoek oneerlijke subsidies of dumping aantoont. Zo voorkomen we een race naar de bodem, zonder landen te straffen omdat ze armer zijn."
 
 #. manifest, tekst 19
-#: app/templates/brands/gu/manifest.html:125
+#: app/templates/brands/gu/manifest.html:184
 msgid "Peaceful but firm foreign policy"
 msgstr "Vreedzame maar krachtige buitenlandse politiek"
 
 #. manifest, alinea 11
-#: app/templates/brands/gu/manifest.html:128
+#: app/templates/brands/gu/manifest.html:187
 msgid "The GU invests in strategic independence for all members: raw materials, energy, defence and its own AI capabilities. The GU must urgently stand on its own two feet in these areas."
 msgstr "De GU investeert in strategische onafhankelijkheid voor alle leden: grondstoffen, energie, defensie en eigen AI-capaciteit. De GU moet op deze gebieden urgent op eigen benen staan."
 
 #. manifest, alinea 12
-#: app/templates/brands/gu/manifest.html:129
+#: app/templates/brands/gu/manifest.html:188
 msgid "The GU does not pursue assertive military action, unless a broad majority of GU members judges intervention necessary because of crimes against a country's own population. Democratisation in autocratic countries happens through uprising from within the population itself. If regimes misbehave, we support the opposition."
 msgstr "De GU voert geen assertieve militaire acties, tenzij een brede meerderheid van de GU-landen oordeelt dat ingrijpen noodzakelijk is vanwege misdaden tegen de eigen bevolking. Democratisering in autocratische landen gebeurt door opstand vanuit de eigen bevolking. Als regimes zich misdragen ondersteunen wij de oppositie."
 
 #. manifest, tekst 20
-#: app/templates/brands/gu/manifest.html:134
+#: app/templates/brands/gu/manifest.html:193
 msgid "Information freedom as a strategic instrument"
 msgstr "Informatievrijheid als strategisch instrument"
 
 #. manifest, tekst 21
-#: app/templates/brands/gu/manifest.html:136
+#: app/templates/brands/gu/manifest.html:195
 msgid "The GU extends its influence through high-quality independent journalism in all local languages - by analogy to the BBC, reinforced with GU resources - and by making protected technology available that frees people from state-controlled internet access."
 msgstr "De GU vergroot haar invloed door kwalitatief hoogwaardige en onafhankelijke journalistiek in alle lokale talen - naar analogie van de BBC, versterkt met GU-middelen - en door het beschikbaar stellen van beschermde technologie die burgers onafhankelijk maakt van staatsgecontroleerde internettoegang."
 
 #. manifest, alinea 13
-#: app/templates/brands/gu/manifest.html:143
+#: app/templates/brands/gu/manifest.html:202
 msgid "The GU does not function as a single market with full free movement of people, to avoid unwanted migration flows toward wealthier areas. Uniform trade tariffs based on the scorecard do apply."
 msgstr "De GU functioneert niet als één markt met volledig vrij personenverkeer, om ongewenste migratiestromen naar welvarende gebieden te voorkomen. Wel gelden uniforme handelstarieven op basis van de scorecard."
 
 #. manifest, alinea 14
-#: app/templates/brands/gu/manifest.html:144
+#: app/templates/brands/gu/manifest.html:203
 msgid "For high-value work, we issue temporary work visas to scarce talent from GU countries as well as from non-GU countries. The principle is circular: those who work abroad temporarily bring knowledge, experience and networks back to their home country."
 msgstr "Voor hoogwaardig werk verstrekken we tijdelijke werkvisa aan schaars talent uit GU-landen én uit andere landen. De gedachte is circulair: wie tijdelijk elders werkt, brengt kennis, ervaring en netwerken terug naar het eigen land."
 
 #. manifest, alinea 15
-#: app/templates/brands/gu/manifest.html:145
+#: app/templates/brands/gu/manifest.html:204
 msgid "The GU also invests in training programmes through which people in non-GU countries can develop to the level needed to make a valuable contribution. Once back home, they can continue to contribute to the GU economy remotely. This way prosperity grows on both sides."
 msgstr "De GU investeert daarnaast in opleidingsprogramma's waarmee mensen in niet-GU-landen zich kunnen ontwikkelen tot het niveau dat nodig is om een waardevolle bijdrage te leveren. Eenmaal terug in eigen land kunnen zij ook op afstand blijven bijdragen aan de GU-economie. Zo groeit de welvaart aan beide kanten."
 
 #. manifest, alinea 16
-#: app/templates/brands/gu/manifest.html:153
-msgid "Accession is tied to three existing, independent indices: the Democracy Index, the Corruption Perceptions Index, and the Human Rights Index. For each index, a 'sufficient' level and a 'minimum' level have been chosen. The minimum level is chosen so that the EU can join as a bloc."
-msgstr "Toetreding is gekoppeld aan drie bestaande, onafhankelijke indices: de Democracy Index, de Corruption Perceptions Index en de Human Rights Index. Voor iedere index is een 'voldoende' niveau en een 'minimum' niveau gekozen. Het minimumniveau is zo gekozen dat de EU als blok kan toetreden."
+#: app/templates/brands/gu/manifest.html:212
+msgid "Accession is tied to the same five criteria. For the three indices (democracy, corruption and human rights), a 'sufficient' level and a 'minimum' level have been chosen. The minimum level is chosen so that the EU can join as a bloc. In addition, a country takes an active part in climate cooperation and is a member of the International Criminal Court."
+msgstr "Toetreding is gekoppeld aan dezelfde vijf criteria. Voor de drie indices (democratie, corruptie en mensenrechten) is een 'voldoende' niveau en een 'minimum' niveau gekozen. Het minimumniveau is zo gekozen dat de EU als blok kan toetreden. Daarnaast doet een land actief mee aan het klimaatoverleg en is het lid van het Internationaal Strafhof."
 
 #. manifest, alinea 17
-#: app/templates/brands/gu/manifest.html:154
-msgid "Countries above the minimum level are invited to join."
-msgstr "Landen boven het minimumniveau worden uitgenodigd mee te doen."
+#: app/templates/brands/gu/manifest.html:213
+msgid "Countries above the minimum level are invited to join. A country that is not yet a member of the Criminal Court, or has no current climate plan yet, can join if it commits to arranging this within five years."
+msgstr "Landen boven het minimumniveau worden uitgenodigd mee te doen. Een land dat nog geen lid is van het Strafhof of nog geen actueel klimaatplan heeft, kan toetreden als het toezegt dit binnen vijf jaar te regelen."
 
 #. manifest, alinea 18
-#: app/templates/brands/gu/manifest.html:155
-msgid "Three countries receive separate treatment. The United States and Israel are not invited for now. These countries do numerically meet the standard, but it cannot be expected that, under their current administrations, they would want to commit to the rules of the Global Union. Taiwan also qualifies, but lacks UN-recognised status. For this we can work with a separate status, as is already the case at the WTO."
-msgstr "Drie landen krijgen een aparte behandeling. De Verenigde Staten en Israël worden voorlopig niet uitgenodigd. De landen voldoen cijfermatig weliswaar aan de norm, maar het valt niet te verwachten dat deze landen onder de huidige regeringen zich zouden willen committeren aan de regels van de Globale Unie. Taiwan voldoet eveneens, maar heeft geen VN-erkende status. Hiervoor kunnen we werken met een aparte status, zoals dat nu ook gebeurt bij de WTO."
+#: app/templates/brands/gu/manifest.html:214
+msgid "Three countries receive separate treatment. The United States and Israel are not invited for now. They reach the minimum level of the three indices, but are not members of the Criminal Court. The United States has also left the Paris Agreement. It cannot be expected that the current administrations would want to commit to the rules of the Global Union. Taiwan also reaches the minimum level, but lacks UN-recognised status and therefore cannot become a member of the Paris Agreement or the Criminal Court. We assess Taiwan on its own policies and work with a separate status, as is already the case at the WTO."
+msgstr "Drie landen krijgen een aparte behandeling. De Verenigde Staten en Israël worden voorlopig niet uitgenodigd. Ze halen het minimumniveau van de drie indices, maar zijn geen lid van het Strafhof. De Verenigde Staten zijn ook uit het Akkoord van Parijs gestapt. Het valt niet te verwachten dat de huidige regeringen zich aan de regels van de Globale Unie willen committeren. Taiwan haalt het minimumniveau ook, maar heeft geen VN-erkende status en kan daardoor geen lid worden van Parijs of het Strafhof. We beoordelen Taiwan op zijn eigen beleid en werken met een aparte status, zoals nu ook bij de WTO."
 
 #. manifest, alinea 19
-#: app/templates/brands/gu/manifest.html:156
+#: app/templates/brands/gu/manifest.html:215
 msgid "The indices carry a limited margin of error. Countries that fall just short of the threshold can still be assessed on request."
 msgstr "De indices hebben een beperkte foutmarge. Landen die net onder de drempel zitten, kunnen op aanvraag alsnog worden beoordeeld."
 
 #. manifest, tekst 24
-#: app/templates/brands/gu/manifest.html:160
+#: app/templates/brands/gu/manifest.html:219
 msgid "View the full list of all 183 countries and their scores"
 msgstr "Bekijk de volledige lijst met alle 183 landen en hun scores"
 
 #. manifest, alinea 20
-#: app/templates/brands/gu/manifest.html:170
+#: app/templates/brands/gu/manifest.html:229
 msgid "We adopt legislation in phases. Simple, technical rules come first; politically sensitive matters follow later and require a broader majority."
 msgstr "Wetgeving nemen we gefaseerd over. Eenvoudige, technische regels komen eerst; politiek gevoelige onderwerpen volgen later en vragen een bredere meerderheid."
 
 #. manifest, tekst 26
 #. heading on the event page above the phase all its issues are in.
-#: app/templates/brands/gu/manifest.html:177
+#: app/templates/brands/gu/manifest.html:236
 #: app/templates/events/manage.html:138 app/templates/events/page.html:85
 #: app/templates/issues/show.html:83 app/templates/moderator/beheer.html:29
 msgid "Phase"
@@ -5370,102 +5540,90 @@ msgstr "Fase"
 #. manifest, tabelcel 22
 #. manifest, tabelcel 26
 #. manifest, tabelcel 30
-#: app/templates/brands/gu/manifest.html:178
-#: app/templates/brands/gu/manifest.html:187
-#: app/templates/brands/gu/manifest.html:193
-#: app/templates/brands/gu/manifest.html:199
+#: app/templates/brands/gu/manifest.html:237
+#: app/templates/brands/gu/manifest.html:246
+#: app/templates/brands/gu/manifest.html:252
+#: app/templates/brands/gu/manifest.html:258
 msgid "Examples"
 msgstr "Voorbeelden"
-
-#. manifest, tekst 28
-#. manifest, tabelcel 23
-#. manifest, tabelcel 27
-#. manifest, tabelcel 31
-#: app/templates/brands/gu/manifest.html:179
-#: app/templates/brands/gu/manifest.html:188
-#: app/templates/brands/gu/manifest.html:194
-#: app/templates/brands/gu/manifest.html:200
-#: app/templates/forum/_quality_mod.html:27
-msgid "Criterion"
-msgstr "Criterium"
 
 #. manifest, tekst 29
 #. manifest, tabelcel 24
 #. manifest, tabelcel 28
 #. manifest, tabelcel 32
-#: app/templates/brands/gu/manifest.html:180
-#: app/templates/brands/gu/manifest.html:189
-#: app/templates/brands/gu/manifest.html:195
-#: app/templates/brands/gu/manifest.html:201
+#: app/templates/brands/gu/manifest.html:239
+#: app/templates/brands/gu/manifest.html:248
+#: app/templates/brands/gu/manifest.html:254
+#: app/templates/brands/gu/manifest.html:260
 msgid "Threshold"
 msgstr "Drempel"
 
 #. manifest, tabelkop 21
-#: app/templates/brands/gu/manifest.html:186
+#: app/templates/brands/gu/manifest.html:245
 msgid "Foundation"
 msgstr "Fundament"
 
-#: app/templates/brands/gu/manifest.html:187
+#: app/templates/brands/gu/manifest.html:246
 msgid "Technical product standards; customs procedures; the scorecard's verification method and external tariff system; data protection; food and product safety"
 msgstr "Technische productnormen; douaneprocedures; verificatiemethode en extern tarievenstelsel van de scorecard; gegevensbescherming; voedsel- en productveiligheid"
 
-#: app/templates/brands/gu/manifest.html:188
+#: app/templates/brands/gu/manifest.html:247
 msgid "Technical or directly needed to function"
 msgstr "Technisch of direct nodig om te functioneren"
 
-#: app/templates/brands/gu/manifest.html:189
-#: app/templates/brands/gu/manifest.html:195
+#: app/templates/brands/gu/manifest.html:248
+#: app/templates/brands/gu/manifest.html:254
 msgid "Ordinary rules"
 msgstr "Gewone regels"
 
 #. manifest, tabelkop 25
-#: app/templates/brands/gu/manifest.html:192
+#: app/templates/brands/gu/manifest.html:251
 msgid "Deepening"
 msgstr "Verdieping"
 
-#: app/templates/brands/gu/manifest.html:193
+#: app/templates/brands/gu/manifest.html:252
 msgid "Competition and state aid; procurement; digital markets; professional qualifications; financial oversight"
 msgstr "Mededinging en staatssteun; aanbestedingen; digitale markten; beroepskwalificaties; financieel toezicht"
 
-#: app/templates/brands/gu/manifest.html:194
+#: app/templates/brands/gu/manifest.html:253
 msgid "Moderate sovereignty cost, strengthens cooperation"
 msgstr "Matige soevereiniteitskosten, versterkt de samenwerking"
 
 #. manifest, tabelkop 29
-#: app/templates/brands/gu/manifest.html:198
+#: app/templates/brands/gu/manifest.html:257
 msgid "Politically sensitive"
 msgstr "Politiek gevoelig"
 
-#: app/templates/brands/gu/manifest.html:199
+#: app/templates/brands/gu/manifest.html:258
 msgid "Rule-of-law conditionality; environmental and labour standards; tax coordination; sanctions against aggressive states"
 msgstr "Rechtsstaatconditionaliteit; milieu- en arbeidsnormen; fiscale afstemming; sancties tegen agressieve landen"
 
-#: app/templates/brands/gu/manifest.html:200
+#: app/templates/brands/gu/manifest.html:259
 msgid "Politically sensitive, high sovereignty cost"
 msgstr "Politiek gevoelig, hoge soevereiniteitskosten"
 
-#: app/templates/brands/gu/manifest.html:201
+#: app/templates/brands/gu/manifest.html:260
 #, python-format
 msgid "%(pct)s threshold"
 msgstr "%(pct)s-drempel"
 
 #. manifest, alinea 33
-#: app/templates/brands/gu/manifest.html:209
+#: app/templates/brands/gu/manifest.html:268
 msgid "The Global Union does not apply a single external tariff, but different tariffs per country, based on the score on the values scorecard. This appears to conflict with the World Trade Organization's principle that all countries should receive equal tariffs. Under Article XX GATT, protection of public morals, we expect to be able to make an exception here. Because this judgement is carried by the whole Global Union, and applied using fixed criteria equal for every country, this claim stands on firmer ground than if a single country made it alone."
 msgstr "De Global Union werkt niet met één extern tarief, maar met verschillende tarieven per land, gebaseerd op de score op de waarden-scorecard. Dit lijkt strijdig met het principe van de wereldhandelsorganisatie dat alle landen gelijke tarieven dienen te krijgen. Op basis van artikel XX GATT, bescherming van de publieke moraal, verwachten we hier een uitzondering op te kunnen maken. Omdat dit oordeel gedragen wordt door de hele Global Union, en volgens vaste, voor elk land gelijke criteria wordt toegepast, staat dit beroep steviger dan wanneer een enkel land het alleen zou doen."
 
 #. manifest, alinea 34
-#: app/templates/brands/gu/manifest.html:210
+#: app/templates/brands/gu/manifest.html:269
 msgid "We do not adopt agricultural policy, cohesion funds, or the monetary union; these are inseparably tied to the EU's own territory and budget."
 msgstr "Landbouwbeleid, cohesiefondsen en de muntunie nemen we niet over; die zijn onlosmakelijk verbonden met het grondgebied en de begroting van de EU zelf."
 
 #. manifest, alinea 35
-#: app/templates/brands/gu/manifest.html:218
+#: app/templates/brands/gu/manifest.html:277
 msgid "We only choose our own rule where no global alternative exists or the existing one is too weak to enforce."
 msgstr "We kiezen alleen voor een eigen regel als er geen mondiaal alternatief is of het bestaande te vrijblijvend is."
 
 #. manifest, tekst 31
-#: app/templates/brands/gu/manifest.html:225
+#: app/templates/brands/gu/manifest.html:284
 msgid "Domain"
 msgstr "Domein"
 
@@ -5483,20 +5641,20 @@ msgstr "Domein"
 #. manifest, tabelcel 67
 #. manifest, tabelcel 70
 #. manifest, tabelcel 73
-#: app/templates/brands/gu/manifest.html:226
-#: app/templates/brands/gu/manifest.html:234
-#: app/templates/brands/gu/manifest.html:239
-#: app/templates/brands/gu/manifest.html:244
-#: app/templates/brands/gu/manifest.html:249
-#: app/templates/brands/gu/manifest.html:254
-#: app/templates/brands/gu/manifest.html:259
-#: app/templates/brands/gu/manifest.html:264
-#: app/templates/brands/gu/manifest.html:269
-#: app/templates/brands/gu/manifest.html:274
-#: app/templates/brands/gu/manifest.html:279
-#: app/templates/brands/gu/manifest.html:284
-#: app/templates/brands/gu/manifest.html:289
-#: app/templates/brands/gu/manifest.html:294
+#: app/templates/brands/gu/manifest.html:285
+#: app/templates/brands/gu/manifest.html:293
+#: app/templates/brands/gu/manifest.html:298
+#: app/templates/brands/gu/manifest.html:303
+#: app/templates/brands/gu/manifest.html:308
+#: app/templates/brands/gu/manifest.html:313
+#: app/templates/brands/gu/manifest.html:318
+#: app/templates/brands/gu/manifest.html:323
+#: app/templates/brands/gu/manifest.html:328
+#: app/templates/brands/gu/manifest.html:333
+#: app/templates/brands/gu/manifest.html:338
+#: app/templates/brands/gu/manifest.html:343
+#: app/templates/brands/gu/manifest.html:348
+#: app/templates/brands/gu/manifest.html:353
 msgid "Leading standard"
 msgstr "Leidende standaard"
 
@@ -5514,220 +5672,225 @@ msgstr "Leidende standaard"
 #. manifest, tabelcel 68
 #. manifest, tabelcel 71
 #. manifest, tabelcel 74
-#: app/templates/brands/gu/manifest.html:227
-#: app/templates/brands/gu/manifest.html:235
-#: app/templates/brands/gu/manifest.html:240
-#: app/templates/brands/gu/manifest.html:245
-#: app/templates/brands/gu/manifest.html:250
-#: app/templates/brands/gu/manifest.html:255
-#: app/templates/brands/gu/manifest.html:260
-#: app/templates/brands/gu/manifest.html:265
-#: app/templates/brands/gu/manifest.html:270
-#: app/templates/brands/gu/manifest.html:275
-#: app/templates/brands/gu/manifest.html:280
-#: app/templates/brands/gu/manifest.html:285
-#: app/templates/brands/gu/manifest.html:290
-#: app/templates/brands/gu/manifest.html:295
+#: app/templates/brands/gu/manifest.html:286
+#: app/templates/brands/gu/manifest.html:294
+#: app/templates/brands/gu/manifest.html:299
+#: app/templates/brands/gu/manifest.html:304
+#: app/templates/brands/gu/manifest.html:309
+#: app/templates/brands/gu/manifest.html:314
+#: app/templates/brands/gu/manifest.html:319
+#: app/templates/brands/gu/manifest.html:324
+#: app/templates/brands/gu/manifest.html:329
+#: app/templates/brands/gu/manifest.html:334
+#: app/templates/brands/gu/manifest.html:339
+#: app/templates/brands/gu/manifest.html:344
+#: app/templates/brands/gu/manifest.html:349
+#: app/templates/brands/gu/manifest.html:354
 msgid "Body"
 msgstr "Orgaan"
 
 #. manifest, tabelkop 36
-#: app/templates/brands/gu/manifest.html:233
+#: app/templates/brands/gu/manifest.html:292
 msgid "Trade rules"
 msgstr "Handelsregels"
 
-#: app/templates/brands/gu/manifest.html:234
+#: app/templates/brands/gu/manifest.html:293
 msgid "GATT/GATS, TBT and SPS agreements"
 msgstr "GATT/GATS, TBT- en SPS-akkoorden"
 
-#: app/templates/brands/gu/manifest.html:235
+#: app/templates/brands/gu/manifest.html:294
 msgid "WTO"
 msgstr "WTO"
 
 #. manifest, tabelkop 39
-#: app/templates/brands/gu/manifest.html:238
+#: app/templates/brands/gu/manifest.html:297
 msgid "Customs and classification"
 msgstr "Douane en indeling"
 
-#: app/templates/brands/gu/manifest.html:239
+#: app/templates/brands/gu/manifest.html:298
 msgid "Harmonized System, Revised Kyoto Convention"
 msgstr "Geharmoniseerd Systeem, Herzien Verdrag van Kyoto"
 
-#: app/templates/brands/gu/manifest.html:240
+#: app/templates/brands/gu/manifest.html:299
 msgid "WCO"
 msgstr "WCO"
 
 #. manifest, tabelkop 42
-#: app/templates/brands/gu/manifest.html:243
+#: app/templates/brands/gu/manifest.html:302
 msgid "Product standards"
 msgstr "Productnormen"
 
-#: app/templates/brands/gu/manifest.html:244
+#: app/templates/brands/gu/manifest.html:303
 msgid "ISO, IEC, ITU"
 msgstr "ISO, IEC, ITU"
 
-#: app/templates/brands/gu/manifest.html:245
+#: app/templates/brands/gu/manifest.html:304
 msgid "International, non-state"
 msgstr "Internationaal, niet-statelijk"
 
 #. manifest, tabelkop 45
-#: app/templates/brands/gu/manifest.html:248
+#: app/templates/brands/gu/manifest.html:307
 msgid "Food safety"
 msgstr "Voedselveiligheid"
 
-#: app/templates/brands/gu/manifest.html:249
+#: app/templates/brands/gu/manifest.html:308
 msgid "Codex Alimentarius"
 msgstr "Codex Alimentarius"
 
-#: app/templates/brands/gu/manifest.html:250
+#: app/templates/brands/gu/manifest.html:309
 msgid "FAO/WHO"
 msgstr "FAO/WHO"
 
 #. manifest, tabelkop 48
-#: app/templates/brands/gu/manifest.html:253
+#: app/templates/brands/gu/manifest.html:312
 msgid "Taxation"
 msgstr "Belastingen"
 
-#: app/templates/brands/gu/manifest.html:254
+#: app/templates/brands/gu/manifest.html:313
 msgid "Pillar Two (minimum rate), BEPS"
 msgstr "Pillar Two (minimumtarief), BEPS"
 
-#: app/templates/brands/gu/manifest.html:255
+#: app/templates/brands/gu/manifest.html:314
 msgid "OECD/G20 Inclusive Framework"
 msgstr "OESO/G20 Inclusive Framework"
 
 #. manifest, tabelkop 51
-#: app/templates/brands/gu/manifest.html:258
+#: app/templates/brands/gu/manifest.html:317
 msgid "Banking supervision"
 msgstr "Bankentoezicht"
 
-#: app/templates/brands/gu/manifest.html:259
+#: app/templates/brands/gu/manifest.html:318
 msgid "Basel III"
 msgstr "Basel III"
 
-#: app/templates/brands/gu/manifest.html:260
+#: app/templates/brands/gu/manifest.html:319
 msgid "Basel Committee"
 msgstr "Bazels Comité"
 
 #. manifest, tabelkop 54
-#: app/templates/brands/gu/manifest.html:263
+#: app/templates/brands/gu/manifest.html:322
 msgid "Anti-money laundering"
 msgstr "Witwasbestrijding"
 
-#: app/templates/brands/gu/manifest.html:264
+#: app/templates/brands/gu/manifest.html:323
 msgid "40 Recommendations"
 msgstr "40 aanbevelingen"
 
-#: app/templates/brands/gu/manifest.html:265
+#: app/templates/brands/gu/manifest.html:324
 msgid "FATF"
 msgstr "FATF"
 
 #. manifest, tabelkop 57
-#: app/templates/brands/gu/manifest.html:268
+#: app/templates/brands/gu/manifest.html:327
 msgid "Reporting"
 msgstr "Verslaggeving"
 
-#: app/templates/brands/gu/manifest.html:269
+#: app/templates/brands/gu/manifest.html:328
 msgid "IFRS"
 msgstr "IFRS"
 
-#: app/templates/brands/gu/manifest.html:270
+#: app/templates/brands/gu/manifest.html:329
 msgid "IASB"
 msgstr "IASB"
 
-#: app/templates/brands/gu/manifest.html:274
+#. manifest, tabelkop 60
+#: app/templates/brands/gu/manifest.html:332
+msgid "Human rights"
+msgstr "Mensenrechten"
+
+#: app/templates/brands/gu/manifest.html:333
 msgid "UDHR, ICCPR, ICESCR, eight fundamental ILO conventions"
 msgstr "UVRM, IVBPR, IVESCR, acht fundamentele ILO-verdragen"
 
-#: app/templates/brands/gu/manifest.html:275
+#: app/templates/brands/gu/manifest.html:334
 msgid "UN, ILO"
 msgstr "VN, ILO"
 
-#: app/templates/brands/gu/manifest.html:279
+#. manifest, tabelkop 63
+#: app/templates/brands/gu/manifest.html:337
+msgid "Anti-corruption"
+msgstr "Corruptiebestrijding"
+
+#: app/templates/brands/gu/manifest.html:338
 msgid "UNCAC"
 msgstr "UNCAC"
 
-#: app/templates/brands/gu/manifest.html:280
+#: app/templates/brands/gu/manifest.html:339
 msgid "UN"
 msgstr "VN"
 
-#. manifest, tabelkop 66
-#: app/templates/brands/gu/manifest.html:283
-msgid "Climate"
-msgstr "Klimaat"
-
-#: app/templates/brands/gu/manifest.html:284
+#: app/templates/brands/gu/manifest.html:343
 msgid "Paris Agreement"
 msgstr "Akkoord van Parijs"
 
-#: app/templates/brands/gu/manifest.html:285
+#: app/templates/brands/gu/manifest.html:344
 msgid "UNFCCC"
 msgstr "UNFCCC"
 
 #. manifest, tabelkop 69
-#: app/templates/brands/gu/manifest.html:288
+#: app/templates/brands/gu/manifest.html:347
 msgid "Aviation, shipping"
 msgstr "Luchtvaart, scheepvaart"
 
-#: app/templates/brands/gu/manifest.html:289
+#: app/templates/brands/gu/manifest.html:348
 msgid "ICAO, IMO"
 msgstr "ICAO, IMO"
 
-#: app/templates/brands/gu/manifest.html:290
+#: app/templates/brands/gu/manifest.html:349
 msgid "UN agencies"
 msgstr "VN-organisaties"
 
 #. manifest, tabelkop 72
-#: app/templates/brands/gu/manifest.html:293
+#: app/templates/brands/gu/manifest.html:352
 msgid "Data protection"
 msgstr "Gegevensbescherming"
 
-#: app/templates/brands/gu/manifest.html:294
+#: app/templates/brands/gu/manifest.html:353
 msgid "Convention 108+"
 msgstr "Verdrag 108+"
 
-#: app/templates/brands/gu/manifest.html:295
+#: app/templates/brands/gu/manifest.html:354
 msgid "Council of Europe, open to non-European states"
 msgstr "Raad van Europa, open voor niet-Europese staten"
 
 #. manifest, alinea 75
-#: app/templates/brands/gu/manifest.html:303
+#: app/templates/brands/gu/manifest.html:362
 msgid "For data protection, we choose the supranational Convention 108+ over the GDPR: the same protection, but without an EU label, and already open to countries such as Uruguay, Mexico, and Senegal. For AI, an authoritative global standard is still missing. This will need to be shaped as a priority."
 msgstr "Bij gegevensbescherming kiezen we het supranationale Verdrag 108+ in plaats van de AVG: dezelfde bescherming, maar zonder EU-label, en al opengesteld voor landen als Uruguay, Mexico en Senegal. Bij AI ontbreekt nog een gezaghebbende mondiale standaard. Deze zal met prioriteit vormgegeven moeten worden."
 
 #. manifest, alinea 76
-#: app/templates/brands/gu/manifest.html:311
+#: app/templates/brands/gu/manifest.html:370
 msgid "The Global Union operates with a minimal organisation: a small commission and a limited civil service, supported by existing national and international institutions. The budget stays limited, since the union starts with a limited set of competences and does not take on large transfers such as agricultural or cohesion funds. Yet the union is effective: decisions are taken by a clear majority rather than unanimity. Implementation takes place within the countries themselves. Oversight of that implementation is carried out by the Global Union. There is, however, budget for international student exchange and for independent online news media and education programmes."
 msgstr "De Global Union werkt met een minimale organisatie: een kleine commissie en een beperkt ambtenarenapparaat, ondersteund door bestaande nationale en internationale instellingen. Het budget blijft beperkt, want de unie begint met een beperkte set bevoegdheden en neemt geen grote overdrachten over zoals landbouw- of cohesiefondsen. Toch is de unie daadkrachtig: besluiten vallen met een heldere meerderheid in plaats van unanimiteit. Uitvoering vindt plaats in de landen zelf. Toezicht op de uitvoering wordt wel door de Global Union verzorgd. Wel is er budget voor internationale uitwisseling van studenten en voor onafhankelijke online nieuwsmedia en opleidingen."
 
 #. manifest, alinea 77
-#: app/templates/brands/gu/manifest.html:312
+#: app/templates/brands/gu/manifest.html:371
 msgid "Discussions and votes take place online. This effectiveness is strengthened by democratic innovation. Decision-making is transparent, including the underlying facts and considerations, explained at both expert and layperson level. Citizens worldwide can take part and exert influence in their own language."
 msgstr "Discussies en stemmingen vinden online plaats. De slagkracht wordt versterkt door democratische innovatie. Besluitvorming is transparant, inclusief de onderliggende feiten en overwegingen, uitgelegd op zowel expert- als lekenniveau. Burgers wereldwijd kunnen in hun eigen taal meepraten en invloed uitoefenen."
 
 #. manifest, kop
-#: app/templates/brands/gu/manifest.html:318
+#: app/templates/brands/gu/manifest.html:377
 msgctxt "manifest heading"
 msgid "Long-term perspective"
 msgstr "Perspectief op de lange termijn"
 
 #. manifest, tekst 35
-#: app/templates/brands/gu/manifest.html:319
+#: app/templates/brands/gu/manifest.html:378
 msgid "The Global Union encompasses countries from across the world, grows strongly, and is a driving force for a growing number of functioning democracies. The GU works constructively together with other countries that want to keep the world safe and clean for future generations."
 msgstr "De Globale Unie omvat landen uit de gehele wereld, groeit sterk en is een drijvende kracht voor steeds meer functionerende democratieën. De GU werkt constructief samen met andere landen die de wereld veilig en schoon willen houden voor komende generaties."
 
 #. manifest, tekst 36
-#: app/templates/brands/gu/manifest.html:322
+#: app/templates/brands/gu/manifest.html:381
 msgid "20 January 2026"
 msgstr "20 januari 2026"
 
 #. manifest, tekst 37
-#: app/templates/brands/gu/manifest.html:340
+#: app/templates/brands/gu/manifest.html:399
 msgid "That's the manifesto."
 msgstr "Tot zover dit manifest."
 
 #. manifest, tekst 38
-#: app/templates/brands/gu/manifest.html:341
+#: app/templates/brands/gu/manifest.html:400
 msgid "This is a writing exercise, a first attempt. Not a blueprint, not a party programme. But a direction. Have your say. Improve the manifesto, write your own counter-position, or carry it further in a working session."
 msgstr "Dit is een schrijfoefening, een eerste aanzet. Geen blauwdruk, geen partijprogramma. Wel een richting. Denk mee. Verbeter het manifest, schrijf een eigen tegenpositie, of breng het verder in een werksessie."
 

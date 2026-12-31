@@ -92,7 +92,7 @@
           <h2>{# TRANSLATORS: manifest, tekst 15 #}{{ _('Like-minded countries as a positive force') }}</h2>
           
             <p>{# TRANSLATORS: manifest, alinea 1 #}{% trans %}Major powers pay too little attention to international law. The Global Union (GU) offers an alternative: a permanent cooperation between functioning democracies, as a complement to the EU and the UN. Together we want to use our market power for prosperity, social security, a liveable planet, security and the enforcement of international agreements.{% endtrans %}</p>
-            <p>{# TRANSLATORS: manifest, alinea 2 #}{% trans %}Any country that scores well on democracy, the rule of law, human rights and anti-corruption can join. A solid foundation already exists. In October 2026, the EU and Canada formed an alliance for the future. Like-minded countries have been invited to join. Together, our economy is more than one third of the world's and larger than that of the US.{% endtrans %}</p>
+            <p>{# TRANSLATORS: manifest, alinea 2 #}{% trans %}Any country that scores well on democracy, the rule of law, human rights, anti-corruption and honouring international agreements can join. A solid foundation already exists. In October 2026, the EU and Canada formed an alliance for the future. Like-minded countries have been invited to join. Together, our economy is more than one third of the world's and larger than that of the US.{% endtrans %}</p>
             <p>{# TRANSLATORS: manifest, alinea 3 #}{% trans %}The GU is principled and pragmatic. Principled, because trade tariffs depend on how a country scores on honouring international agreements and shared values. Countries that meet all criteria pay no import duties. Countries that commit aggression are excluded. Pragmatic, because we start small, with limited tariffs. We want to be attractive and avoid unnecessary escalation. This gives us time to become strategically independent together.{% endtrans %}</p>
             <p>{# TRANSLATORS: manifest, alinea 4 #}{% trans %}Those who join benefit. That gives countries a reason to reform, as happened earlier with the EU. This is how the union grows: through attraction.{% endtrans %}</p>
           
@@ -106,18 +106,77 @@
             <span class="gu-manifest__numberedN">01</span>
             <h3 class="gu-manifest__numberedTitle">{# TRANSLATORS: manifest, tekst 17 #}{{ _('A values-driven trade system') }}</h3>
           </div>
-          <p>{# TRANSLATORS: manifest, tekst 18 #}{{ _('The GU operates with a single system of trade tariffs based on a scorecard per country, measured on:') }}</p>
-          <ul>
-            
-              <li>{# TRANSLATORS: manifest, lijstitem 5 #}{% trans %}Anti-corruption{% endtrans %}</li>
-              <li>{# TRANSLATORS: manifest, lijstitem 6 #}{% trans %}Freedom: rule of law, democracy, free press{% endtrans %}</li>
-              <li>{# TRANSLATORS: manifest, lijstitem 7 #}{% trans %}Human rights{% endtrans %}</li>
-              <li>{# TRANSLATORS: manifest, lijstitem 8 #}{% trans %}Sustainability: climate accords, respect for nature{% endtrans %}</li>
-              <li>{# TRANSLATORS: manifest, lijstitem 9 #}{% trans %}Conduct within the international legal order: IP protection, no espionage, no dumping, contribution to the International Court of Justice{% endtrans %}</li>
-            
-          </ul>
-          
-            <p>{# TRANSLATORS: manifest, alinea 10 #}{{ _('Countries that fully comply pay %(rate)s import duties. Countries that partially comply pay based on their score, with yearly measurement and adjustment. Countries that commit aggression or murder their own people are fully excluded, and countries that continue to trade with them face higher tariffs.', rate='0%') }}</p>
+          <p>{# TRANSLATORS: manifest, principle 01, paragraph 1. The placeholders are percentages, such as 2%. #}{{ _('The GU operates with a single system of trade tariffs based on a scorecard per country. Five criteria count equally. For each criterion a country pays %(none)s, %(half)s or %(full)s import duties, up to %(max)s in total. Countries that support an aggressor pay a surcharge of %(one)s or %(both)s on top of that.', none=0|percent, half=2|percent, full=4|percent, max=20|percent, one=5|percent, both=10|percent) }}</p>
+
+          {# The scorecard: the five criteria, and in its own tbody the surcharge. The
+             surcharge has its own columns (0% and 5%), so its cells name their
+             headers: a screen reader never reads 5% as 2% or 4%. #}
+          <div class="gu-wet-table-wrap">
+            <table class="gu-wet-table">
+              <thead>
+                <tr>
+                  <th scope="col">{# TRANSLATORS: manifest, scorecard table: the first column #}{{ _('Criterion') }}</th>
+                  <th scope="col">{{ 0|percent }}</th>
+                  <th scope="col">{{ 2|percent }}</th>
+                  <th scope="col">{{ 4|percent }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="gu-wet-table__phase" scope="row">{# TRANSLATORS: manifest, scorecard table: the first criterion; keep the English name of the index #}{{ _('Democracy (Democracy Index)') }}</th>
+                  <td data-label="{{ 0|percent }}">{# TRANSLATORS: manifest, scorecard table: a score, such as 8.0 or higher #}{{ _('%(score)s or higher', score=sufficient.di|decimal(1)) }}</td>
+                  <td data-label="{{ 2|percent }}">{# TRANSLATORS: manifest, scorecard table: a range of scores, such as 6.0 to 8.0 #}{{ pgettext('scorecard', '%(low)s to %(high)s', low=minimum.di|decimal(1), high=sufficient.di|decimal(1)) }}</td>
+                  <td data-label="{{ 4|percent }}">{# TRANSLATORS: manifest, scorecard table: a score, such as Below 6.0 #}{{ _('Below %(score)s', score=minimum.di|decimal(1)) }}</td>
+                </tr>
+                <tr>
+                  <th class="gu-wet-table__phase" scope="row">{# TRANSLATORS: manifest, scorecard table: the second criterion; keep the English name of the index #}{{ _('Anti-corruption (Corruption Perceptions Index)') }}</th>
+                  <td data-label="{{ 0|percent }}">{# TRANSLATORS: manifest, scorecard table: a score, such as 8.0 or higher #}{{ _('%(score)s or higher', score=sufficient.cpi|decimal(0)) }}</td>
+                  <td data-label="{{ 2|percent }}">{# TRANSLATORS: manifest, scorecard table: a range of scores, such as 6.0 to 8.0 #}{{ pgettext('scorecard', '%(low)s to %(high)s', low=minimum.cpi|decimal(0), high=sufficient.cpi|decimal(0)) }}</td>
+                  <td data-label="{{ 4|percent }}">{# TRANSLATORS: manifest, scorecard table: a score, such as Below 6.0 #}{{ _('Below %(score)s', score=minimum.cpi|decimal(0)) }}</td>
+                </tr>
+                <tr>
+                  <th class="gu-wet-table__phase" scope="row">{# TRANSLATORS: manifest, scorecard table: the third criterion; keep the English name of the index #}{{ _('Human rights (Human Rights Index)') }}</th>
+                  <td data-label="{{ 0|percent }}">{# TRANSLATORS: manifest, scorecard table: a score, such as 8.0 or higher #}{{ _('%(score)s or higher', score=sufficient.hri|decimal(2)) }}</td>
+                  <td data-label="{{ 2|percent }}">{# TRANSLATORS: manifest, scorecard table: a range of scores, such as 6.0 to 8.0 #}{{ pgettext('scorecard', '%(low)s to %(high)s', low=minimum.hri|decimal(2), high=sufficient.hri|decimal(2)) }}</td>
+                  <td data-label="{{ 4|percent }}">{# TRANSLATORS: manifest, scorecard table: a score, such as Below 6.0 #}{{ _('Below %(score)s', score=minimum.hri|decimal(2)) }}</td>
+                </tr>
+                <tr>
+                  <th class="gu-wet-table__phase" scope="row">{# TRANSLATORS: manifest, scorecard table: the fourth criterion #}{{ _('Climate cooperation (Paris Agreement)') }}</th>
+                  <td data-label="{{ 0|percent }}">{# TRANSLATORS: manifest, scorecard table: a member of the Paris Agreement #}{{ _('Member, with a current climate plan') }}</td>
+                  <td data-label="{{ 2|percent }}">{# TRANSLATORS: manifest, scorecard table: a member of the Paris Agreement #}{{ _('Member, without a current climate plan') }}</td>
+                  <td data-label="{{ 4|percent }}">{# TRANSLATORS: manifest, scorecard table: not a member of the Paris Agreement #}{{ _('Not a member') }}</td>
+                </tr>
+                <tr>
+                  <th class="gu-wet-table__phase" scope="row">{# TRANSLATORS: manifest, scorecard table: the fifth criterion #}{{ _('International Criminal Court (ICC)') }}</th>
+                  <td data-label="{{ 0|percent }}">{# TRANSLATORS: manifest, scorecard table: a member of the International Criminal Court #}{{ _('Member') }}</td>
+                  <td data-label="{{ 2|percent }}">{# TRANSLATORS: manifest, scorecard table: the treaty of the International Criminal Court #}{{ _('Treaty signed, not ratified') }}</td>
+                  <td data-label="{{ 4|percent }}">{# TRANSLATORS: manifest, scorecard table: the International Criminal Court #}{{ _('Not a member or withdrawn') }}</td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="gu-wet-table__group">
+                  <th id="surcharge" scope="col">{# TRANSLATORS: manifest, scorecard table: the heading above the two rows of the surcharge #}{{ _('Surcharge for supporting an aggressor') }}</th>
+                  <th id="surcharge-none" scope="col">{{ 0|percent }}</th>
+                  <th id="surcharge-full" scope="col" colspan="2">{{ 5|percent }}</th>
+                </tr>
+                <tr>
+                  <th class="gu-wet-table__phase" id="surcharge-energy" scope="row" headers="surcharge">{# TRANSLATORS: manifest, scorecard table: the first row of the surcharge #}{{ _('Energy') }}</th>
+                  <td headers="surcharge surcharge-none surcharge-energy" data-label="{{ 0|percent }}">{# TRANSLATORS: manifest, scorecard table: buying energy from an aggressor #}{{ _('No large purchases, or a plan to phase them out') }}</td>
+                  <td headers="surcharge surcharge-full surcharge-energy" data-label="{{ 5|percent }}" colspan="2">{# TRANSLATORS: manifest, scorecard table: buying energy from an aggressor #}{{ _('Large purchases, without a plan to phase them out') }}</td>
+                </tr>
+                <tr>
+                  <th class="gu-wet-table__phase" id="surcharge-military" scope="row" headers="surcharge">{# TRANSLATORS: manifest, scorecard table: the second row of the surcharge #}{{ _('Military goods') }}</th>
+                  <td headers="surcharge surcharge-none surcharge-military" data-label="{{ 0|percent }}">{# TRANSLATORS: manifest, scorecard table: supplying military goods to an aggressor #}{{ _('No supply') }}</td>
+                  <td headers="surcharge surcharge-full surcharge-military" data-label="{{ 5|percent }}" colspan="2">{# TRANSLATORS: manifest, scorecard table: supplying military goods to an aggressor #}{{ _('Supplies them, or allows this on a large scale') }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>{# TRANSLATORS: manifest, principle 01, paragraph 2 #}{{ _('Countries that fully comply pay %(rate)s. We measure again every year and introduce the tariffs step by step. GU members pay no import duties among themselves. Their scores are public, because the same yardstick applies to us.', rate=0|percent) }}</p>
+          <p>{# TRANSLATORS: manifest, principle 01, paragraph 3 #}{{ _('We also expect respect for nature, protection of intellectual property, no espionage, no dumping and a contribution to the International Court of Justice. These points do not count towards the tariff yet, because a sound measurement per country is lacking.') }}</p>
+          <p>{# TRANSLATORS: manifest, principle 01, paragraph 4 #}{{ _('Countries that commit aggression or murder their own people are fully excluded. The GU decides on the surcharge with %(pct)s of the votes, based on public evidence. When the support stops, the surcharge ends.', pct=80|percent) }}</p>
+          <p>{# TRANSLATORS: manifest, principle 01, paragraph 5 #}{{ _('The scorecard assesses countries, not products. For fair competition, three targeted rules also apply, equal for every country: a carbon levy on products made in a polluting way, a ban on products made with forced labour or child labour, and temporary duties when an investigation shows unfair subsidies or dumping. This prevents a race to the bottom, without punishing countries for being poorer.') }}</p>
           
 
           <div class="gu-manifest__numbered">
@@ -150,9 +209,9 @@
         <section id="landen" class="gu-manifest__section">
           <h2>{# TRANSLATORS: manifest, tekst 23 #}{{ _('Countries') }}</h2>
           
-            <p>{# TRANSLATORS: manifest, alinea 16 #}{% trans %}Accession is tied to three existing, independent indices: the Democracy Index, the Corruption Perceptions Index, and the Human Rights Index. For each index, a 'sufficient' level and a 'minimum' level have been chosen. The minimum level is chosen so that the EU can join as a bloc.{% endtrans %}</p>
-            <p>{# TRANSLATORS: manifest, alinea 17 #}{% trans %}Countries above the minimum level are invited to join.{% endtrans %}</p>
-            <p>{# TRANSLATORS: manifest, alinea 18 #}{% trans %}Three countries receive separate treatment. The United States and Israel are not invited for now. These countries do numerically meet the standard, but it cannot be expected that, under their current administrations, they would want to commit to the rules of the Global Union. Taiwan also qualifies, but lacks UN-recognised status. For this we can work with a separate status, as is already the case at the WTO.{% endtrans %}</p>
+            <p>{# TRANSLATORS: manifest, alinea 16 #}{% trans %}Accession is tied to the same five criteria. For the three indices (democracy, corruption and human rights), a 'sufficient' level and a 'minimum' level have been chosen. The minimum level is chosen so that the EU can join as a bloc. In addition, a country takes an active part in climate cooperation and is a member of the International Criminal Court.{% endtrans %}</p>
+            <p>{# TRANSLATORS: manifest, alinea 17 #}{% trans %}Countries above the minimum level are invited to join. A country that is not yet a member of the Criminal Court, or has no current climate plan yet, can join if it commits to arranging this within five years.{% endtrans %}</p>
+            <p>{# TRANSLATORS: manifest, alinea 18 #}{% trans %}Three countries receive separate treatment. The United States and Israel are not invited for now. They reach the minimum level of the three indices, but are not members of the Criminal Court. The United States has also left the Paris Agreement. It cannot be expected that the current administrations would want to commit to the rules of the Global Union. Taiwan also reaches the minimum level, but lacks UN-recognised status and therefore cannot become a member of the Paris Agreement or the Criminal Court. We assess Taiwan on its own policies and work with a separate status, as is already the case at the WTO.{% endtrans %}</p>
             <p>{# TRANSLATORS: manifest, alinea 19 #}{% trans %}The indices carry a limited margin of error. Countries that fall just short of the threshold can still be assessed on request.{% endtrans %}</p>
           
           <p>
@@ -198,7 +257,7 @@
                   <th class="gu-wet-table__phase" scope="row">{# TRANSLATORS: manifest, tabelkop 29 #}{% trans %}Politically sensitive{% endtrans %}</th>
                   <td data-label="{{ _('Examples') }}">{# TRANSLATORS: manifest, tabelcel 30 #}{% trans %}Rule-of-law conditionality; environmental and labour standards; tax coordination; sanctions against aggressive states{% endtrans %}</td>
                   <td data-label="{{ _('Criterion') }}">{# TRANSLATORS: manifest, tabelcel 31 #}{% trans %}Politically sensitive, high sovereignty cost{% endtrans %}</td>
-                  <td data-label="{{ _('Threshold') }}">{# TRANSLATORS: manifest, tabelcel 32 #}{{ _('%(pct)s threshold', pct='80%') }}</td>
+                  <td data-label="{{ _('Threshold') }}">{# TRANSLATORS: manifest, tabelcel 32 #}{{ _('%(pct)s threshold', pct=80|percent) }}</td>
                 </tr>
               </tbody>
               

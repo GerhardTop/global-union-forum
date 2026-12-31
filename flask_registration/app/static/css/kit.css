@@ -1726,14 +1726,15 @@ select[size="0"]:not([multiple]) {
    standaarden', die dezelfde .gu-wet-table-klasse hergebruikt): echte
    rasters-tabel vanaf 601px, dezelfde visuele taal als .gu-landen-table
    (grijze kopregel, cel-rand onderaan). Onder het mobiele breakpoint
-   (max-width: 600px, hetzelfde breakpoint als .gu-landen-table verderop)
+   (max-width: 600px)
    wordt dezelfde <table>-opmaak zonder markup-wijziging naar gestapelde
    kaarten omgezet, via display:block op elk tabel-onderdeel: geen aparte
    kaarten-markup zoals bij .gu-landen-cards, want deze tabel heeft geen
    uitklap-interactie nodig die dat zou rechtvaardigen. */
 .gu-wet-table-wrap { margin: 24px 0 32px; overflow-x: auto; }
 .gu-wet-table { width: 100%; border-collapse: collapse; }
-.gu-wet-table thead tr {
+.gu-wet-table thead tr,
+.gu-wet-table__group {
   background: var(--gu-bg-soft);
   border-bottom: 1px solid var(--gu-border);
 }
@@ -1761,6 +1762,11 @@ select[size="0"]:not([multiple]) {
   text-transform: none;
   letter-spacing: normal;
   vertical-align: top;
+}
+/* Next to the contents column there is less room for four columns. */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .gu-wet-table th,
+  .gu-wet-table td { padding-inline: 8px; }
 }
 
 @media (max-width: 600px) {
@@ -1807,6 +1813,11 @@ select[size="0"]:not([multiple]) {
     font-weight: 700;
     color: var(--gu-fg-1);
   }
+  /* A heading row inside the table (the surcharge of the scorecard): on a
+     phone a heading above its cards; the cards carry the rates as labels. */
+  .gu-wet-table tr.gu-wet-table__group { border: 0; padding: 0; margin: 24px 0 8px; background: none; }
+  .gu-wet-table .gu-wet-table__group th { border: 0; padding: 0; font-weight: 600; color: var(--gu-fg-1); }
+  .gu-wet-table .gu-wet-table__group th + th { display: none; }
 }
 
 .gu-manifest__section ul {
@@ -2159,6 +2170,8 @@ select[size="0"]:not([multiple]) {
 }
 .gu-landen-legend td:first-child { text-align: start; }
 
+.gu-landen__note { margin: 0 0 20px; font-size: 0.8125rem; line-height: 1.5; color: var(--gu-fg-3); }
+
 /* Index-dot: per-index (DI/CPI/HRI) 3-standen-indicatie: 'below' (onder
    Boven-minimum), 'above' (Boven minimum maar niet Op niveau) of 'meets'
    (Op niveau). Zelfde semantische tokens als .gu-level-badge hieronder
@@ -2190,6 +2203,10 @@ select[size="0"]:not([multiple]) {
   gap: 6px;
 }
 .gu-index-group .gu-index-dot { margin-inline-end: 0; }
+/* A dot with a text next to it (Climate, Criminal Court): a long text wraps
+   beside the dot, not under it. */
+.gu-landen-status { display: flex; align-items: baseline; }
+.gu-landen-status .gu-index-dot { flex-shrink: 0; }
 
 /* Level badge: zelfde pil-vorm als .gu-post__role, met de bestaande
    semantische tokens (--gu-success groen, --gu-info lichtblauw) i.p.v.
@@ -2257,7 +2274,7 @@ select[size="0"]:not([multiple]) {
    visuele scheiding: er is geen betrouwbare cross-browser manier om CSS
    alléén op de 'vastgeplakte' toestand te richten zonder JS. */
 .gu-landen-table th {
-  padding: 12px 16px;
+  padding: 12px 8px;
   text-align: start;
   font-size: 0.75rem;
   font-weight: 600;
@@ -2272,7 +2289,7 @@ select[size="0"]:not([multiple]) {
   box-shadow: var(--gu-shadow-sm);
 }
 .gu-landen-table td {
-  padding: 12px 16px;
+  padding: 12px 8px;
   vertical-align: middle;
   border-bottom: 1px solid var(--gu-border);
   color: var(--gu-fg-2);
@@ -2281,7 +2298,7 @@ select[size="0"]:not([multiple]) {
 /* Centrering van de DI/CPI/HRI-kolommen (wijziging 5): kop én waarde,
    zodat het kleurpuntje + getal visueel onder de kolomnaam vallen. Land en
    Niveau blijven links uitgelijnd zoals voorheen. */
-.gu-landen-table__th--center,
+.gu-landen-table th.gu-landen-table__th--center,
 .gu-landen-table td.gu-landen-table__td--center { text-align: center; }
 .gu-landen-table__td--center .gu-index-dot { margin-inline-end: 6px; }
 
@@ -2292,16 +2309,19 @@ select[size="0"]:not([multiple]) {
    de kop daadwerkelijk gesorteerd is (data-sort-dir aanwezig). */
 .gu-landen-table__th--sortable { cursor: pointer; user-select: none; }
 .gu-landen-table__th--sortable:hover { color: var(--gu-fg-1); }
+/* Out of the flow: an arrow never widens a heading or takes a line of its own. */
 .gu-landen-table__sortIcon {
-  display: inline-block;
-  width: 10px;
-  margin-inline-start: 4px;
+  position: absolute;
+  margin-inline-start: 2px;
 }
 .gu-landen-table__th--sortable[data-sort-dir] {
   color: var(--gu-link);
 }
 .gu-landen-table__th--sortable[data-sort-dir="asc"] .gu-landen-table__sortIcon::after { content: '\2191'; }
 .gu-landen-table__th--sortable[data-sort-dir="desc"] .gu-landen-table__sortIcon::after { content: '\2193'; }
+/* Eight columns: narrow cells, with the room at the edges of the table. */
+.gu-landen-table tr > :first-child { padding-inline-start: 16px; }
+.gu-landen-table tr > :last-child { padding-inline-end: 16px; }
 .gu-landen-table__country { font-weight: 600; color: var(--gu-fg-1); }
 /* Oranje naam voor de uitzonderingslanden (Taiwan/Israël/VS): enige
    overgebleven visuele signaal dat dit landen met een aparte behandeling
@@ -2309,7 +2329,7 @@ select[size="0"]:not([multiple]) {
    remark zijn hier bewust verwijderd om duplicatie te voorkomen). */
 .gu-landen-exception-name { color: var(--gu-warning); }
 
-/* Landen cards: mobiele weergave (<600px), los van .gu-landen-table.
+/* Landen cards: mobiele weergave (tot 1000px, acht kolommen), los van .gu-landen-table.
    Native <details>/<summary> i.p.v. een JS-toggle per rij: bij 183 landen
    scheelt dat 183 addEventListener-registraties, werkt zonder JS (progressive
    enhancement), en <details> is van zichzelf al onafhankelijk per element,
@@ -2358,30 +2378,22 @@ select[size="0"]:not([multiple]) {
 }
 .gu-landen-card[open] .gu-landen-card__chevron { transform: rotate(-135deg); }
 .gu-landen-card__details {
-  padding: 4px 16px 12px;
+  padding: 12px 16px;
   border-top: 1px solid var(--gu-border);
 }
-/* Links uitgelijnd i.p.v. space-between: het label krijgt een vaste
-   minimumbreedte zodat de waarde erna (dot + getal) bij DI/CPI/HRI steeds op
-   dezelfde x-positie begint: de getallen komen zo in een rechte verticale
-   lijn te staan i.p.v. rechts te verspringen met de labelbreedte mee. */
-.gu-landen-card__field {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-}
+/* Two columns for all fields of a card together: the labels as wide as the
+   longest one in the reader's language, so every value starts at the same x. */
+.gu-landen-card__details { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px 16px; align-items: baseline; }
+.gu-landen-card__field { display: contents; }
 .gu-landen-card__label {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--gu-fg-3);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  min-width: 34px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1000px) {
   .gu-landen-table-wrap { display: none; }
   .gu-landen-cards { display: block; }
 }

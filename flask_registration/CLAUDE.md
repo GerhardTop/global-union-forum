@@ -24,6 +24,10 @@
 
 `docs/uitlegvideo.md` beschrijft de uitlegvideo (de videokaart onder de titel van de startpagina, de link bij de fasebalk van een vraagstuk, het venster; schakelaar EXPLAINER_VIDEO; een taal toevoegen door alleen bestanden in `app/static/brands/<slug>/video/uitleg/` te zetten; de video van gu staat in `app/static/brands/gu/video/uitleg/`, een merk zonder eigen video heeft er geen) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/uitlegvideo.html`.
 
+## Scorecard
+
+`docs/scorecard.md` beschrijft de scorecard met tarieven per land (alleen gu: de tabel in het manifest, de kolommen Klimaat, Strafhof en Tarief op /manifest/landen, de downloads): de criteria, de rekenregel, de toeslag, de bronnen en het jaarlijks bijwerken. Het is bij elke bouwstap van dat spoor leidend. Na een wijziging van de landdata, de labels of de tekst onder Landen in het manifest: draai `.venv/bin/python scripts/country_downloads.py`.
+
 ## Open Democracy Platform (multi-tenant)
 
 `docs/open-democracy-platform.md` is leidend voor de besluiten over het Open Democracy Platform (één installatie voor meerdere merken, zoals Global Union Forum en Wikipolitics); `docs/multitenant-plan.md` en `docs/multitenant-inventaris.md` zijn leidend voor de techniek. Bij verschil gelden de besluiten. Spelregel B12 geldt voor alles wat in de tussentijd in GU wordt gebouwd: geen nieuwe vaste GU-teksten, -namen of losse schakelaars in de code; nieuwe instellingen via één centrale plek, zodat ze later per merk instelbaar worden.

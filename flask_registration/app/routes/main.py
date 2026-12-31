@@ -36,6 +36,34 @@ INVITE_LABELS = {
     "na": lazy_gettext("n/a"),
     "separate": lazy_gettext("separate status"),
 }
+# The scorecard (docs/scorecard.md): climate cooperation (the Paris Agreement)
+# and the International Criminal Court, as codes in the data with their state
+# on SCORECARD_DATE. Per code: the points (percent import duty), the dot and
+# the rank for sorting.
+SCORECARD_DATE = date(2026, 12, 31)
+CLIMATE_LABELS = {
+    # TRANSLATORS: country overview, column Climate: member of the Paris Agreement with a climate plan (NDC) of the current round. Keep it short.
+    "current": lazy_gettext("Current plan"),
+    # TRANSLATORS: country overview, column Climate: member of the Paris Agreement without a climate plan (NDC) of the current round. Keep it short.
+    "outdated": lazy_gettext("No current plan"),
+    # TRANSLATORS: country overview, columns Climate and Criminal Court: the country is not a member of the Paris Agreement or of the Court.
+    "none": lazy_gettext("Not a member"),
+    "na": INVITE_LABELS["na"],
+}
+ICC_LABELS = {
+    # TRANSLATORS: country overview, column Criminal Court: the country is a member of the International Criminal Court.
+    "member": lazy_gettext("Member"),
+    # TRANSLATORS: country overview, column Criminal Court: the country signed the treaty of the Court but did not ratify it.
+    "signed": lazy_gettext("Signed"),
+    "none": CLIMATE_LABELS["none"],
+    "na": INVITE_LABELS["na"],
+}
+_CODE_LEVELS = {"current": "meets", "outdated": "above", "member": "meets", "signed": "above",
+                "none": "below", "na": "unknown"}
+_LEVEL_POINTS = {"meets": 0, "above": 2, "below": 4, "unknown": 0}
+_CODE_SORT_RANK = {"unknown": -1, "below": 1, "above": 2, "meets": 3}
+
+
 # The downloads per language (Excel, PDF), with the English files as the
 # fallback for a language without its own.
 _LANDEN_DOWNLOADS = (
@@ -96,6 +124,18 @@ def _index_level_class(value, key):
     return "below"
 
 
+def tariff(row):
+    """The import duty in percent according to the scorecard: 0, 2 or 4 for
+    each of the five criteria, without the surcharge. None when one of the
+    three indices is missing; "na" (a country that cannot be a member of the
+    Paris Agreement or the Court) counts as 0."""
+    if any(row[key] is None for key in _INDEX_THRESHOLDS_ABOVE):
+        return None
+    levels = [_index_level_class(row[key], key) for key in _INDEX_THRESHOLDS_ABOVE]
+    levels += [_CODE_LEVELS[row["climate"]], _CODE_LEVELS[row["icc"]]]
+    return sum(_LEVEL_POINTS[level] for level in levels)
+
+
 def _load_landen_data():
     with open(_LANDEN_DATA_PATH, encoding="utf-8") as f:
         rows = json.load(f)
@@ -105,6 +145,10 @@ def _load_landen_data():
         row["di_level"] = _index_level_class(row["di"], "di")
         row["cpi_level"] = _index_level_class(row["cpi"], "cpi")
         row["hri_level"] = _index_level_class(row["hri"], "hri")
+        for key in ("climate", "icc"):
+            row[key + "_level"] = _CODE_LEVELS[row[key]]
+            row[key + "_sort"] = _CODE_SORT_RANK[row[key + "_level"]]
+        row["tariff"] = tariff(row)
     return rows
 
 
@@ -132,7 +176,8 @@ def index():
 @main.route("/manifest")
 @tenants.feature_required('manifest')
 def manifest():
-    return render_template(tenants.page("manifest.html"))
+    return render_template(tenants.page("manifest.html"), minimum=_INDEX_THRESHOLDS_ABOVE,
+                           sufficient=_INDEX_THRESHOLDS_MEETS)
 
 
 @main.route("/manifest/landen")
@@ -140,9 +185,12 @@ def manifest():
 def landenlijst():
     lang = i18n.normalize(str(get_locale()))
     countries = [dict(row, name=country_name(row, lang), remark=country_remark(row, lang),
-                      level_label=LEVEL_LABELS[row["level_class"]]) for row in _LANDEN_DATA]
+                      level_label=LEVEL_LABELS[row["level_class"]],
+                      climate_label=CLIMATE_LABELS[row["climate"]],
+                      icc_label=ICC_LABELS[row["icc"]]) for row in _LANDEN_DATA]
     xlsx, pdf = landen_downloads(lang)
     return render_template(tenants.page("landenlijst.html"), countries=countries,
+                           scorecard_date=SCORECARD_DATE, not_applicable=INVITE_LABELS["na"],
                            download_xlsx=tenants.asset_path(xlsx), download_pdf=tenants.asset_path(pdf))
 
 

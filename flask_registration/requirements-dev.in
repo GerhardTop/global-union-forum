@@ -13,3 +13,6 @@ pytest-randomly==5.1.0
 # The suite in parallel: pytest -n auto (one worker per core, each with its own
 # database, temporary folders and demo server); scripts/check_and_push.sh does so.
 pytest-xdist==3.8.0
+# Makes the downloads of the country overview (scripts/country_downloads.py: the
+# Excel files; the PDFs come from the Chromium of Playwright) and reads them in the tests.
+openpyxl==3.1.5

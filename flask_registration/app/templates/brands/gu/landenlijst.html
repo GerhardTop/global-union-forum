@@ -49,15 +49,19 @@
       </tbody>
     </table>
   </div>
+  <p class="gu-landen__note">{# TRANSLATORS: country overview, the line under the legend. Criminal Court is the short name of the International Criminal Court, as in the column. #}{{ _('Tariff according to the scorecard, for countries that are not members. Surcharges and exclusions are not included. Climate and Criminal Court: as of %(date)s.', date=scorecard_date | dateformat('long')) }}</p>
 
   <div class="gu-landen-table-wrap">
     <table class="gu-landen-table">
       <colgroup>
-        <col style="width: 30%">
+        <col style="width: 15%">
+        <col style="width: 11%">
+        <col style="width: 13%">
+        <col style="width: 10%">
+        <col style="width: 12%">
         <col style="width: 17%">
-        <col style="width: 19%">
-        <col style="width: 17%">
-        <col style="width: 17%">
+        <col style="width: 9%">
+        <col style="width: 13%">
       </colgroup>
       <thead>
         <tr>
@@ -65,6 +69,9 @@
           <th class="gu-landen-table__th--sortable gu-landen-table__th--center" data-sort-key="di">Democracy Index<span class="gu-landen-table__sortIcon" aria-hidden="true"></span></th>
           <th class="gu-landen-table__th--sortable gu-landen-table__th--center" data-sort-key="cpi">Corruption Perceptions Index<span class="gu-landen-table__sortIcon" aria-hidden="true"></span></th>
           <th class="gu-landen-table__th--sortable gu-landen-table__th--center" data-sort-key="hri">Human Rights Index<span class="gu-landen-table__sortIcon" aria-hidden="true"></span></th>
+          <th class="gu-landen-table__th--sortable" data-sort-key="climate">{# TRANSLATORS: country overview, column: climate cooperation (the Paris Agreement) #}{{ _('Climate') }}<span class="gu-landen-table__sortIcon" aria-hidden="true"></span></th>
+          <th class="gu-landen-table__th--sortable" data-sort-key="icc">{# TRANSLATORS: country overview, column: the International Criminal Court. Keep it short. #}{{ _('Criminal Court') }}<span class="gu-landen-table__sortIcon" aria-hidden="true"></span></th>
+          <th class="gu-landen-table__th--sortable gu-landen-table__th--center" data-sort-key="tariff">{# TRANSLATORS: country overview, column: the import duty in percent. Keep it short. #}{{ _('Tariff') }}<span class="gu-landen-table__sortIcon" aria-hidden="true"></span></th>
           <th class="gu-landen-table__th--sortable" data-sort-key="niveau">{# TRANSLATORS: landenlijst, tekst 12 #}{{ _('Global Union level') }}<span class="gu-landen-table__sortIcon" aria-hidden="true"></span></th>
         </tr>
       </thead>
@@ -86,6 +93,9 @@
           <td class="gu-landen-table__td--center" data-sort-cell="di" data-sort-value="{{ c.di if c.di is not none else -1 }}"><span class="gu-index-dot gu-index-dot--{{ c.di_level }}"></span>{{ di_str }}</td>
           <td class="gu-landen-table__td--center" data-sort-cell="cpi" data-sort-value="{{ c.cpi if c.cpi is not none else -1 }}"><span class="gu-index-dot gu-index-dot--{{ c.cpi_level }}"></span>{{ cpi_str }}</td>
           <td class="gu-landen-table__td--center" data-sort-cell="hri" data-sort-value="{{ c.hri if c.hri is not none else -1 }}"><span class="gu-index-dot gu-index-dot--{{ c.hri_level }}"></span>{{ hri_str }}</td>
+          <td data-sort-cell="climate" data-sort-value="{{ c.climate_sort }}"><span class="gu-landen-status"><span class="gu-index-dot gu-index-dot--{{ c.climate_level }}"></span><span>{{ c.climate_label }}</span></span></td>
+          <td data-sort-cell="icc" data-sort-value="{{ c.icc_sort }}"><span class="gu-landen-status"><span class="gu-index-dot gu-index-dot--{{ c.icc_level }}"></span><span>{{ c.icc_label }}</span></span></td>
+          <td class="gu-landen-table__td--center" data-sort-cell="tariff" data-sort-value="{{ c.tariff if c.tariff is not none else -1 }}">{{ c.tariff|percent if c.tariff is not none else not_applicable }}</td>
           <td data-sort-cell="niveau" data-sort-value="{{ c.level_sort }}">
             <span class="gu-level-badge gu-level-badge--{{ c.level_class }}">{{ c.level_label }}</span>
           </td>
@@ -95,7 +105,7 @@
     </table>
   </div>
 
-  {# Mobiele weergave (<600px): uitklapbare kaarten i.p.v. de tabel hierboven.
+  {# Mobiele weergave (tot 1000px): uitklapbare kaarten i.p.v. de tabel hierboven.
      Losse markup (geen hergebruik van de <table>-rijen) omdat <details> niet
      geldig binnen <tr>/<td> genest kan worden — zie toelichting bij
      .gu-landen-cards in kit.css. #}
@@ -133,6 +143,18 @@
         <div class="gu-landen-card__field">
           <span class="gu-landen-card__label">HRI</span>
           <span><span class="gu-index-dot gu-index-dot--{{ c.hri_level }}"></span>{{ hri_str }}</span>
+        </div>
+        <div class="gu-landen-card__field">
+          <span class="gu-landen-card__label">{{ _('Climate') }}</span>
+          <span><span class="gu-index-dot gu-index-dot--{{ c.climate_level }}"></span>{{ c.climate_label }}</span>
+        </div>
+        <div class="gu-landen-card__field">
+          <span class="gu-landen-card__label">{{ _('Criminal Court') }}</span>
+          <span><span class="gu-index-dot gu-index-dot--{{ c.icc_level }}"></span>{{ c.icc_label }}</span>
+        </div>
+        <div class="gu-landen-card__field">
+          <span class="gu-landen-card__label">{{ _('Tariff') }}</span>
+          <span>{{ c.tariff|percent if c.tariff is not none else not_applicable }}</span>
         </div>
       </div>
     </details>

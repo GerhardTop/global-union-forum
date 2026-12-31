@@ -6,3 +6,4 @@ Punten die een sessie tijdens ander werk vond, elk in één regel (regel in CLAU
 - 31 december 2026: de stelling van een verwijderd voorstel blijft staan in het moderatorlogboek en in bewaarde opdrachten voor grafieken.
 - 31 december 2026: bijdragen zonder AI-oordeel van vóór de wachtrij worden niet ingehaald; ze staan bij /moderator onder "Zonder oordeel".
 - 31 december 2026: de organisator van een besloten event krijgt geen melding als de AI daar iets als spam verbergt.
+- 31 december 2026: de legenda op /manifest/landen (niveau en drempels) is op een telefoon breder dan het scherm en scrolt in haar eigen kader.

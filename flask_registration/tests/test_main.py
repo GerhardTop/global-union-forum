@@ -41,7 +41,7 @@ class TestLandenlijst:
         refresh()  # Flask-Babel caches the locale in the shared test app context
         response = client.get("/manifest/landen")
         html = response.get_data(as_text=True)
-        assert "Toetreding is gekoppeld aan drie bestaande" not in html
+        assert "Toetreding is gekoppeld aan dezelfde vijf criteria" not in html
         assert "gu-landen__intro" not in html
 
         client.get("/lang/en")
@@ -49,7 +49,7 @@ class TestLandenlijst:
         refresh()  # Flask-Babel caches the locale in the shared test app context
         response = client.get("/manifest/landen")
         html = response.get_data(as_text=True)
-        assert "Accession is tied to three existing" not in html
+        assert "Accession is tied to the same five criteria" not in html
 
     def test_uitnodigen_badge_removed_entirely(self, client):
         # De Uitnodigen-badge is verwijderd uit zowel desktop als mobiel
@@ -171,18 +171,18 @@ class TestLandenlijst:
         assert 'GU level' not in thead
 
     def test_index_columns_centered(self, client):
-        # Wijziging 5: alleen DI/CPI/HRI-kolommen (kop én waarde) gecentreerd.
+        # Wijziging 5: alleen DI/CPI/HRI en Tarief (kop én waarde) gecentreerd.
         client.get("/lang/en")
         refresh()  # Flask-Babel caches the locale in the shared test app context
         response = client.get("/manifest/landen")
         html = response.get_data(as_text=True)
         wrap_start = html.find('class="gu-landen-table-wrap"')
         thead = html[wrap_start:html.find('</thead>', wrap_start)]
-        assert thead.count('gu-landen-table__th--center') == 3
+        assert thead.count('gu-landen-table__th--center') == 4   # and the tariff
         table_start = html.find('gu-landen-table__country')
         idx = html.find('Norway', table_start)
         row = html[idx:html.find('</tr>', idx)]
-        assert row.count('gu-landen-table__td--center') == 3
+        assert row.count('gu-landen-table__td--center') == 4
         # De land-cel zelf krijgt geen center-klasse (blijft links uitgelijnd).
         country_cell_end = row.find('</td>')
         assert 'gu-landen-table__td--center' not in row[:country_cell_end]
@@ -199,7 +199,7 @@ class TestLandenlijst:
         colgroup = html[colgroup_start:colgroup_end]
         # '<col ' met spatie: '<colgroup>' zelf begint ook met de substring
         # '<col' en zou anders dubbel meetellen.
-        assert colgroup.count('<col ') == 5
+        assert colgroup.count('<col ') == 8
 
     def test_sort_attributes_present_for_norway(self, client):
         # Wijziging 3: elke cel draagt data-sort-value zodat de client-side
@@ -242,7 +242,7 @@ class TestLandenlijst:
         assert idx != -1
         row = html[idx:html.find('</tr>', idx)]
         assert 'gu-index-group' not in row
-        assert row.count('class="gu-index-dot gu-index-dot--meets"') == 3
+        assert row.count('class="gu-index-dot gu-index-dot--meets"') == 5   # with Climate and Criminal Court
 
     def test_index_dots_mixed_states_for_taiwan_main_row(self, client):
         # Taiwan: DI 8.78 (Op niveau), CPI 68 (Boven minimum, niet Op
@@ -423,7 +423,7 @@ class TestManifestLandenSection:
         section_end = html.find('id="wetgeving"')
         assert section_start != -1 and section_end != -1
         section = html[section_start:section_end]
-        assert "Toetreding is gekoppeld aan drie bestaande" in section
+        assert "Toetreding is gekoppeld aan dezelfde vijf criteria" in section
         assert "Landen boven het minimumniveau worden uitgenodigd mee te doen." in section
         assert "beperkte foutmarge" in section
 
@@ -436,7 +436,7 @@ class TestManifestLandenSection:
         section_end = html.find('id="wetgeving"')
         assert section_start != -1 and section_end != -1
         section = html[section_start:section_end]
-        assert "Accession is tied to three existing" in section
+        assert "Accession is tied to the same five criteria" in section
         assert "Countries above the minimum level are invited to join." in section
         assert "limited margin of error" in section
 

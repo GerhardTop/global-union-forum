@@ -1122,6 +1122,12 @@ def create_app():
         return format_decimal(value, format=pattern, locale=i18n.format_locale(i18n.current()))
     app.jinja_env.filters['decimal'] = decimal_filter
 
+    def percent_filter(value):
+        """A whole percentage in the reader's language (2 is 2% in nl, 2 % in de)."""
+        from app.charts import format_value
+        return format_value(value, i18n.format_locale(i18n.current()), '%', decimals=0)
+    app.jinja_env.filters['percent'] = percent_filter
+
     def unread_notifications():
         """Step M1: the number on the bell in the header (notifications.unread_total:
         one COUNT per request, an unread summary counts as one)."""
