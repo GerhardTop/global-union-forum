@@ -88,7 +88,8 @@ def test_the_only_exception_is_the_copy_of_hidden_spam(app, db, make_user, threa
     assert f'Koop nu {word}' in page
     assert _req(_client(app, anna), 'GET', '/moderator?stroom=ai&alle=1').status_code == 403
     from app.models import SpamCopy
-    SpamCopy.query.filter_by(post_id=post.id).delete()
+    quality.delete_for_posts([post.id])   # with the notifications of the moderators; the copy stays
+    SpamCopy.query.filter(SpamCopy.body.contains(word)).delete(synchronize_session=False)
     db.session.commit()
 
 
