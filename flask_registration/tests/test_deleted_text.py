@@ -77,6 +77,21 @@ def test_moved_contribution_and_objection(app, db, make_user, thread):
         assert page.status_code == 200 and word not in page.get_data(as_text=True)
 
 
+def test_the_only_exception_is_the_copy_of_hidden_spam(app, db, make_user, thread, fake_ai):
+    word, anna, moderator = _secret(), make_user(), make_user('moderator')
+    fake_ai['verdict'].update(conduct_verdict='spam', conduct_explanation=f'Reclame: {word}.')
+    post = _reply(app, anna, thread, f'Koop nu {word}')
+    assert post.conduct_case.action == 'verborgen'
+    _delete(app, anna, post)
+    assert set(_everywhere(db, word)) == {'spam_copies.body', 'spam_copies.explanation'}
+    page = _req(_client(app, moderator), 'GET', '/moderator?stroom=ai&alle=1').get_data(as_text=True)
+    assert f'Koop nu {word}' in page
+    assert _req(_client(app, anna), 'GET', '/moderator?stroom=ai&alle=1').status_code == 403
+    from app.models import SpamCopy
+    SpamCopy.query.filter_by(post_id=post.id).delete()
+    db.session.commit()
+
+
 def test_a_whole_conversation(app, db, make_user):
     word, anna = _secret(), make_user()
     from app.models import Thread
