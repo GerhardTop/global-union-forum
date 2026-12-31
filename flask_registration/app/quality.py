@@ -249,6 +249,32 @@ _TRANSLATE_SYSTEM = {
               "(such as CO\u2082) as they are. Return only the translation."),
 }
 
+# The form of address per language (code, sentence), after its glossary in
+# docs/i18n/. Every enabled language has a choice here, also when it is none:
+# English has one form (tests/test_translation_rule.py).
+_TRANSLATE_ADDRESS = (
+    ('nl', 'When the text addresses the reader, use the informal "je" and "jij", never "u".'),
+    ('en', ''),
+    ('de', 'When the text addresses the reader, use the informal "du", never "Sie".'),
+    ('es', 'When the text addresses the reader, use the informal "tú", never "usted"; in the plural use '
+           '"ustedes", never "vosotros".'),
+    ('fr', 'When the text addresses the reader, use "vous", never "tu".'),
+    ('ja', 'Write sentences in the polite です/ます form. Keep titles and labels short, without です/ます.'),
+)
+# The core terms in the words of the brand (i18n.core_terms).
+_TRANSLATE_TERMS = (
+    'This platform has its own {language} words for its parts. Give them the capitals, plural and endings '
+    'the sentence needs:\n'
+    '- "{term_issue}": an issue, the question or problem that participants work on together.\n'
+    '- "{term_proposal}": a {proposal}, an answer to an issue that participants discuss and vote on.\n'
+    '- "{term_summary}": a summary {proposal}, the {proposal} that sums up the outcome of the {discussion}.\n'
+    '- "{term_statement}": a statement, the short text of a {proposal} that people vote on.\n'
+    '- "{term_contribution}": a contribution, a message of a participant in the {discussion}.\n'
+    'Use these words only when the text means that part of the platform. In every other case, translate as usual.')
+
+# The most tokens of an answer. An explanation or a follow-up has up to 5000 characters.
+TRANSLATE_MAX_TOKENS = {'text': 8192, 'short': 200}
+
 _TRANSLATE_TASK = '<source>\n{source}\n</source>'
 
 # Openings of a reply instead of a translation (also in the target languages).
@@ -318,6 +344,14 @@ class TranslationRejected(ValueError):
     """The AI answered, but not with a usable translation (translation_problem)."""
 
 
+def translation_rule(code):
+    """What follows the fixed instruction of every translation into `code`: the
+    form of address and the core terms in the words of the current brand."""
+    terms = {f'term_{name}': word for name, word in i18n.core_terms(code).items()}
+    text = fill(tenants.named(_TRANSLATE_TERMS), language=i18n.english_name(code), **terms)
+    return '\n'.join(part for part in (dict(_TRANSLATE_ADDRESS).get(code), text) if part)
+
+
 def translate_text(source, target_lang, client=None, kind='text'):
     """Translate a text into the language with code `target_lang` (a code
     from the language register, e.g. 'nl' or 'de'). kind 'short' for titles,
@@ -335,8 +369,8 @@ def translate_text(source, target_lang, client=None, kind='text'):
     message = ai_usage.create(
         client, ai_usage.TRANSLATION,
         model=model,
-        max_tokens=1024 if kind == 'text' else 200,
-        system=fill(_TRANSLATE_SYSTEM[kind], language=language),
+        max_tokens=TRANSLATE_MAX_TOKENS[kind],
+        system=fill(_TRANSLATE_SYSTEM[kind], language=language) + '\n\n' + translation_rule(target_lang),
         messages=[{'role': 'user', 'content': fill(_TRANSLATE_TASK, source=source)}],
         **extra,
     )

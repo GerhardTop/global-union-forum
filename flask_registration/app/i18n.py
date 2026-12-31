@@ -290,3 +290,14 @@ def prompt_words():
         discussion = str(gettext('Discussion')).lower()
     return {'{proposals}': many, '{proposal}': one, '{Proposals}': many[:1].upper() + many[1:],
             '{Proposal}': one[:1].upper() + one[1:], '{discussion}': discussion}
+
+
+def core_terms(code):
+    """The words of the brand in language `code` for the core terms of the
+    platform, for the translation prompts (quality.translation_rule): the
+    labels in its catalogue, with the capital of a label."""
+    from flask_babel import gettext
+    with force(code):
+        return {'issue': str(gettext('Issue')), 'proposal': str(gettext('Proposal')),
+                'summary': str(gettext('Summary proposal')), 'statement': str(gettext('Statement')),
+                'contribution': str(gettext('Contribution'))}

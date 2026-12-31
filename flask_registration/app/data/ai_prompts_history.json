@@ -399,6 +399,184 @@
    ]
   }
  ],
+ "translate_rule:gu:de": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use the informal \"du\", never \"Sie\".",
+    "This platform has its own German words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Fragestellung\": an issue, the question or problem that participants work on together.",
+    "- \"Vorschlag\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"Zusammenfassender Vorschlag\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"These\": a statement, the short text of a proposal that people vote on.",
+    "- \"Beitrag\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:gu:en": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "This platform has its own English words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Issue\": an issue, the question or problem that participants work on together.",
+    "- \"Proposal\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"Summary proposal\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"Statement\": a statement, the short text of a proposal that people vote on.",
+    "- \"Contribution\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:gu:es": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use the informal \"tú\", never \"usted\"; in the plural use \"ustedes\", never \"vosotros\".",
+    "This platform has its own Spanish words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Cuestión\": an issue, the question or problem that participants work on together.",
+    "- \"Propuesta\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"Propuesta de síntesis\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"Afirmación\": a statement, the short text of a proposal that people vote on.",
+    "- \"Contribución\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:gu:fr": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use \"vous\", never \"tu\".",
+    "This platform has its own French words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Dossier\": an issue, the question or problem that participants work on together.",
+    "- \"Proposition\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"Proposition de synthèse\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"Affirmation\": a statement, the short text of a proposal that people vote on.",
+    "- \"Contribution\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:gu:ja": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "Write sentences in the polite です/ます form. Keep titles and labels short, without です/ます.",
+    "This platform has its own Japanese words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"課題\": an issue, the question or problem that participants work on together.",
+    "- \"提案\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"まとめ提案\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"要旨\": a statement, the short text of a proposal that people vote on.",
+    "- \"投稿\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:gu:nl": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use the informal \"je\" and \"jij\", never \"u\".",
+    "This platform has its own Dutch words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Vraagstuk\": an issue, the question or problem that participants work on together.",
+    "- \"Voorstel\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"Samenvattend voorstel\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"Stelling\": a statement, the short text of a proposal that people vote on.",
+    "- \"Bijdrage\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:de": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use the informal \"du\", never \"Sie\".",
+    "This platform has its own German words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Fragestellung\": an issue, the question or problem that participants work on together.",
+    "- \"Empfehlung\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Zusammenfassende Empfehlung\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"These\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Beitrag\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:en": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "This platform has its own English words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Issue\": an issue, the question or problem that participants work on together.",
+    "- \"Recommendation\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Summary recommendation\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"Statement\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Contribution\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:es": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use the informal \"tú\", never \"usted\"; in the plural use \"ustedes\", never \"vosotros\".",
+    "This platform has its own Spanish words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Cuestión\": an issue, the question or problem that participants work on together.",
+    "- \"Recomendación\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Recomendación de síntesis\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"Afirmación\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Contribución\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:fr": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use \"vous\", never \"tu\".",
+    "This platform has its own French words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Dossier\": an issue, the question or problem that participants work on together.",
+    "- \"Recommandation\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Recommandation de synthèse\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"Affirmation\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Contribution\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:ja": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "Write sentences in the polite です/ます form. Keep titles and labels short, without です/ます.",
+    "This platform has its own Japanese words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"課題\": an issue, the question or problem that participants work on together.",
+    "- \"提言\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"まとめの提言\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"要旨\": a statement, the short text of a recommendation that people vote on.",
+    "- \"投稿\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:nl": [
+  {
+   "date": "2026-12-31",
+   "text": [
+    "When the text addresses the reader, use the informal \"je\" and \"jij\", never \"u\".",
+    "This platform has its own Dutch words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Vraagstuk\": an issue, the question or problem that participants work on together.",
+    "- \"Aanbeveling\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Samenvattende aanbeveling\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"Stelling\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Bijdrage\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
  "translate_short": [
   {
    "date": "2026-11-25",

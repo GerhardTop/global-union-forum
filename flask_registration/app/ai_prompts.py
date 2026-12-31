@@ -88,7 +88,10 @@ def _languages():
 
 
 def _translations():
-    from app import quality
+    from app import i18n, quality, tenants
+    # The form of address and the core terms per language. The words are those of the brand: its slug is in the key.
+    rules = tuple(Part(f'translate_rule:{tenants.slug()}:{code}', i18n.language_name(code),
+                       quality.translation_rule(code)) for code in i18n.enabled_codes())
     # TRANSLATORS: page How AI helps: a task of the AI.
     for kind, label, model in (('text', lazy_pgettext('ai prompt', 'Translating texts'), quality.TRANSLATION_MODEL),
                                # TRANSLATORS: page How AI helps: a task of the AI.
@@ -96,6 +99,7 @@ def _translations():
                                 quality.SHORT_TRANSLATION_MODEL)):
         yield Task(f'translate_{kind}', label, model, (
             Part(f'translate_{kind}', _FIXED, quality._TRANSLATE_SYSTEM[kind]),
+            *rules,
             Part('translate_task', _EACH, quality._TRANSLATE_TASK)))
 
 
