@@ -112,6 +112,18 @@ Wanneer een taak vereist dat de gebruiker zelf iets buiten de chat doet (een wac
 
 Een opdracht van Gerhard kan beginnen met [Chat: <titel>]. Dat is de chat in Claude waar de opdracht vandaan komt. Begin en eindig elk antwoord in deze sessie met die regel, precies zo. Komt er een opdracht met een andere titel binnen, meld dat dan eerst en vraag of die in deze sessie hoort. Is er geen titel, vraag er dan één keer om.
 
+## Meer sessies tegelijk
+
+Besluit Gerhard, 31 december 2026: er werken vaak meer chats tegelijk aan deze repo.
+
+- Elke chat werkt in een eigen map (`git worktree`) en op een eigen branch, met een naam die op de chattitel lijkt. In de hoofdmap (`gt_zandbak_mei_2026`) verandert niemand iets. Maak de map vanaf het nieuwste main (`git fetch`, dan `git worktree add ../guf-<chattitel> -b <branch> origin/main`), geef hem een eigen `.venv` (`requirements-dev.txt`) en `npm ci` in `tests/browser`, en ga er met de sessie naartoe (EnterWorktree met `path`).
+- Kijk bij de start welke andere branches en mappen open staan (`git worktree list`, `git branch -a`, en per map `git status`). Raken die dezelfde bestanden, meld dat dan eerst aan Gerhard.
+- Controleer voor elke commit de map, de branch en of alle wijzigingen van jezelf zijn. Voeg bestanden op naam toe.
+- Haal voor elke push het nieuwste main binnen, los conflicten op in je eigen map en draai alle tests (`scripts/check_and_push.sh`). Controleer ook dat er maar één laatste databasemigratie is. Deze app heeft geen genummerde migraties: alles loopt via `app/migrations.py` en `_prepare_database`. Kijk dus na het samenvoegen of de nieuwe tabellen, kolommen en eenmalige stappen van beide kanten er precies één keer in staan.
+- Er pusht maar één sessie tegelijk.
+- Ruim je map pas op als je werk op main staat en de tests op GitHub groen zijn. Gooi nooit werk van een andere sessie weg: geen `git reset --hard`, `git checkout -- .`, `git restore .`, `git clean` of kale `git stash` waar werk van een ander kan staan (de stash is van alle mappen samen).
+- Noem een sessie naar Gerhard toe altijd bij haar titel.
+
 ## Werkregels
 
 Tijdens het werk draai je alleen de tests die bij je wijziging horen: de nieuwe en aangepaste testbestanden en de bestaande tests van de modules die je raakt. De volledige suite draai je alleen via `scripts/check_and_push.sh`, dat hem vóór het pushen draait op precies de gecommitte code. Wordt het script rood, dan los je het op (ook als de oorzaak buiten de wijziging lijkt te liggen) en draai je het script opnieuw. Wijzig geen code terwijl het script draait.
