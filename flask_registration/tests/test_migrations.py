@@ -9,7 +9,10 @@ stops. On PostgreSQL an advisory lock per brand makes two runs at once safe.
 """
 import dataclasses
 import pathlib
+import subprocess
+import sys
 import threading
+import time
 
 import pytest
 import sqlalchemy as sa
@@ -170,3 +173,89 @@ def test_postgresql_holds_an_advisory_lock_per_brand_while_migrating(app, db, tw
         conn.execute(sa.text('SELECT pg_advisory_unlock(:k)'), {'k': migrations.lock_key('test2')})
         conn.commit()
     assert got is True
+
+
+# ── a lock of another connection (31 December 2026: a deploy hung until it was broken off) ──
+
+@pytest.fixture
+def pg_engine(app, db, two_brands, monkeypatch):
+    """The engine of test2 on PostgreSQL, with a short wait; None on SQLite, which has no such
+    locks (the second job on GitHub runs these tests on PostgreSQL)."""
+    monkeypatch.setattr(migrations, 'LOCK_WAIT_SECONDS', 0.5)
+    with tenants.activate('test2'):
+        engine = db.engine
+    return engine if engine.dialect.name == 'postgresql' else None
+
+
+def _blocked_run(app):
+    """migreren for test2: (exit code, output, seconds)."""
+    start = time.monotonic()
+    result = _cli(app, '--tenant', 'test2')
+    return result.exit_code, result.output, time.monotonic() - start
+
+
+@pytest.mark.parametrize('statement', ['SELECT pg_advisory_lock({key})', 'SELECT pg_advisory_xact_lock({key})'])
+def test_waiting_for_the_lock_of_a_brand_stops_soon_with_a_clear_error(app, pg_engine, statement):
+    if pg_engine is None:
+        return
+    other = sa.create_engine(pg_engine.url, poolclass=sa.pool.NullPool)
+    with other.connect() as conn:
+        conn.execute(sa.text(statement.format(key=migrations.lock_key('test2'))))
+        code, output, seconds = _blocked_run(app)
+        assert code != 0 and 'test2: FAILED (brand test2: another connection kept a lock' in output
+        assert seconds < 20
+    assert _blocked_run(app)[0] == 0   # released: the next run succeeds
+
+
+def test_waiting_for_a_table_stops_soon_too(app, pg_engine, monkeypatch):
+    if pg_engine is None:
+        return
+    import app as app_module
+
+    def prepare():
+        with pg_engine.begin() as conn:
+            conn.execute(sa.text('ALTER TABLE users ALTER COLUMN lang DROP DEFAULT'))
+
+    monkeypatch.setattr(app_module, '_prepare_database', prepare)
+    other = sa.create_engine(pg_engine.url, poolclass=sa.pool.NullPool)
+    with other.connect() as conn:
+        conn.execute(sa.text('SELECT COUNT(*) FROM users'))   # an open transaction
+        code, output, seconds = _blocked_run(app)
+    assert code != 0 and 'another connection kept a lock' in output and seconds < 20
+
+
+def test_a_killed_migration_leaves_no_lock(app, pg_engine):
+    """The deploy is broken off while it migrates: the lock goes with the process."""
+    if pg_engine is None:
+        return
+    script = ('import sys, time, sqlalchemy as sa\nfrom app import migrations\n'
+              'engine = sa.create_engine(sys.argv[1])\n'
+              'with migrations.brand_lock(engine, "test2"):\n'
+              '    print("locked", flush=True)\n    time.sleep(60)\n')
+    url = pg_engine.url.render_as_string(hide_password=False)
+    process = subprocess.Popen([sys.executable, '-c', script, url], cwd=ROOT, stdout=subprocess.PIPE, text=True)
+    try:
+        assert process.stdout.readline().strip() == 'locked'
+        assert _blocked_run(app)[0] != 0
+    finally:
+        process.kill()
+        process.wait(10)
+        process.stdout.close()
+    assert _blocked_run(app)[0] == 0
+
+
+def test_the_limit_stays_within_the_transactions_of_the_migration(app, pg_engine):
+    """Nothing stays behind on a connection, which a pooler can give to another; and the lock
+    is one of a transaction, not of a session (pg_advisory_unlock finds nothing)."""
+    if pg_engine is None:
+        return
+    with pg_engine.connect() as conn:
+        before = conn.execute(sa.text('SHOW lock_timeout')).scalar()
+    with migrations.brand_lock(pg_engine, 'test2'):
+        with pg_engine.connect() as conn:
+            assert conn.execute(sa.text('SHOW lock_timeout')).scalar() == '500ms'
+    with pg_engine.connect() as conn:
+        assert conn.execute(sa.text('SHOW lock_timeout')).scalar() == before
+        held = conn.execute(sa.text("SELECT COUNT(*) FROM pg_locks WHERE locktype = 'advisory' AND pid = "
+                                    'pg_backend_pid()')).scalar()
+    assert held == 0
