@@ -110,6 +110,8 @@ Besluit Gerhard, 5 december 2026. Deze regels gelden voor elke pagina en elke bo
 
 Wanneer een taak vereist dat de gebruiker zelf iets buiten de chat doet (een wachtwoord of credential aanleveren, een commando met de hand draaien, of iets uitvoeren in een externe omgeving zoals de Neon- of Render-console), zet dat als allereerste zin van je antwoord, duidelijk zichtbaar. De gebruiker leest niet altijd het volledige antwoord.
 
+Een opdracht van Gerhard kan beginnen met [Chat: <titel>]. Dat is de chat in Claude waar de opdracht vandaan komt. Begin en eindig elk antwoord in deze sessie met die regel, precies zo. Komt er een opdracht met een andere titel binnen, meld dat dan eerst en vraag of die in deze sessie hoort. Is er geen titel, vraag er dan één keer om.
+
 ## Werkregels
 
 Tijdens het werk draai je alleen de tests die bij je wijziging horen: de nieuwe en aangepaste testbestanden en de bestaande tests van de modules die je raakt. De volledige suite draai je alleen via `scripts/check_and_push.sh`, dat hem vóór het pushen draait op precies de gecommitte code. Wordt het script rood, dan los je het op (ook als de oorzaak buiten de wijziging lijkt te liggen) en draai je het script opnieuw. Wijzig geen code terwijl het script draait.
