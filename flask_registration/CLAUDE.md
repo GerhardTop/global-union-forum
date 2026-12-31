@@ -124,6 +124,12 @@ Besluit Gerhard, 31 december 2026: er werken vaak meer chats tegelijk aan deze r
 - Ruim je map pas op als je werk op main staat en de tests op GitHub groen zijn. Gooi nooit werk van een andere sessie weg: geen `git reset --hard`, `git checkout -- .`, `git restore .`, `git clean` of kale `git stash` waar werk van een ander kan staan (de stash is van alle mappen samen).
 - Noem een sessie naar Gerhard toe altijd bij haar titel.
 
+## Iets vinden buiten de opdracht
+
+Besluit Gerhard, 31 december 2026, voor alle sessies:
+
+Vind je tijdens je werk iets buiten de opdracht, bepaal dan eerst hoe erg het is. Gaat het om privacy, veiligheid, verlies van gegevens of iets wat voor bezoekers echt kapot is, meld het dan meteen aan Gerhard. Zet al het andere in één regel in docs/later.md en ga door, zonder het uit te zoeken of te bouwen. Noem in je eindverslag alleen hoeveel punten je daar hebt bijgezet. Houd het verslag kort: wat is klaar, wat staat live, welke beslissing is nodig (hoogstens drie vragen, elk met je advies).
+
 ## Werkregels
 
 Tijdens het werk draai je alleen de tests die bij je wijziging horen: de nieuwe en aangepaste testbestanden en de bestaande tests van de modules die je raakt. De volledige suite draai je alleen via `scripts/check_and_push.sh`, dat hem vóór het pushen draait op precies de gecommitte code. Wordt het script rood, dan los je het op (ook als de oorzaak buiten de wijziging lijkt te liggen) en draai je het script opnieuw. Wijzig geen code terwijl het script draait.
