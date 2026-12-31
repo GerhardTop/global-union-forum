@@ -139,6 +139,8 @@ Vereiste environment variabelen in Render dashboard:
 
 Elk uur roept de GitHub Actions-workflow `.github/workflows/tik.yml` het beschermde endpoint `POST /intern/tik` aan. Dat schuift publieke voorstellen door naar hun volgende fase en verstuurt de dagelijkse samenvatting (hoogstens één per kalenderdag per gebruiker, in het forum en per e-mail). Het endpoint werkt alleen met het juiste geheim in de header `Authorization: Bearer <geheim>`; zonder `TICK_SECRET` staat het uit (403). Sinds stap 4 vraagt de workflow eerst welke merken aan staan (`GET /intern/merken`, met hetzelfde geheim) en roept hij de tik per merk aan (`POST /intern/tik?merk=<slug>`); een fout bij het ene merk houdt het andere niet tegen. Met `MULTITENANT` uit is dat alleen gu.
 
+De tik controleert ook of de AI antwoordt (één aanroep van één token per merk, `ai_usage.check`). Is het tegoed bij Anthropic op of werkt de sleutel niet, dan doet de tik al het werk dat zonder AI kan en antwoordt hij daarna 503: de run op GitHub wordt rood en GitHub mailt de eigenaar. Een tijdelijke storing geeft geen rode run. Oordelen die de AI miste, haalt de tik in (`app/judge_queue.py`): hoogstens 20 per merk per keer, ook in besloten events; `judgements_waiting` in het antwoord is wat nog wacht.
+
 Instellen:
 
 1. Kies een lange willekeurige waarde.

@@ -1,19 +1,19 @@
 """31 December 2026: a judgement of the AI never gets lost (app/judge_queue.py),
 the tick turns red without credit or a working key (ai_usage.check), and the
 queue of the outage of that day."""
-import json
 import uuid
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
 
-from app import ai_usage, conduct, judge_queue, quality
-from app.models import (AppSetting, ConductCase, Issue, IssueReport, JudgeQueue, Post, QualityAward)
-from tests.conftest import ORIGINALS, WP
-from tests.test_forum_conduct import (DOUBT, SPAM, VIOLATION, _reply, _verdict, fake_ai,  # noqa: F401  (fixtures)
+from app import ai_usage, conduct, judge_queue, quality, tenants
+from app.models import (AppSetting, ConductCase, IssueReport, JudgeQueue, Notification, Post, QualityAward)
+from tests.conftest import ORIGINALS
+from tests.test_forum_conduct import (DOUBT, VIOLATION, _reply, _verdict, fake_ai,  # noqa: F401  (fixtures)
                                       make_thread, make_user, thread)
 from tests.test_forum_conduct import _fresh_rate_limits  # noqa: F401
+from tests.test_issue_polish import make_user as make_member  # noqa: F401  (removes the events too)
 
 SECRET = 'tik-geheim-oordelen'
 AUTH = {'Authorization': f'Bearer {SECRET}'}
@@ -32,9 +32,10 @@ def empty_queue(db):
     JudgeQueue.query.delete()
     db.session.commit()
     yield
-    db.session.rollback()
-    JudgeQueue.query.delete()
-    db.session.commit()
+    with tenants.activate('gu'):
+        db.session.rollback()
+        JudgeQueue.query.delete()
+        db.session.commit()
 
 
 @pytest.fixture
@@ -150,18 +151,20 @@ def test_an_issue_that_was_missed(app, db, make_user, fake_ai):  # noqa: F811
         issues.purge(issue)
 
 
-def test_an_event_that_is_not_public(app, db, make_user, fake_ai, monkeypatch):  # noqa: F811
-    """The queue does not look at who may see an issue: a contribution in a private event is judged too."""
-    from app import events, issues
-    monkeypatch.setattr(events, 'enabled', lambda: True)
-    issue = _issue(db, make_user())
-    try:
-        monkeypatch.setattr(Issue, 'event_id', issue.event_id, raising=False) if False else None
-        post = _missed(app, db, make_user, issue.thread, fake_ai)
-        assert judge_queue.catch_up(now=_later())['judgements'] == 1
-        assert QualityAward.query.filter_by(post_id=post.id).count() == 1
-    finally:
-        issues.purge(issue)
+def test_an_event_that_is_not_public(app, db, make_member, fake_ai, monkeypatch):  # noqa: F811
+    """The queue does not look at who may see an issue: a private event is judged too,
+    and its organiser hears about a doubt."""
+    from tests.test_step_1q import _post
+    from tests.test_step_1q2 import _world
+    monkeypatch.setitem(app.config, 'EVENTS', True)
+    event, issue, organiser, member = _world(app, make_member)
+    assert event.shared_at is None
+    post = _post(issue, member, f'Bijdrage {uuid.uuid4().hex[:8]}')
+    judge_queue.add('post', post.id, now=datetime.utcnow() - LATER)
+    fake_ai['verdict'] = _verdict(**DOUBT)
+    assert judge_queue.catch_up()['judgements'] == 1
+    assert ConductCase.query.filter_by(post_id=post.id).one().action == 'twijfel'
+    assert Notification.query.filter_by(user_id=organiser.id, category='eventmelding', post_id=post.id).count() == 1
 
 
 # ── The outage of 31 December 2026 ───────────────────────────────────────────

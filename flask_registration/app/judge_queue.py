@@ -67,10 +67,10 @@ def _done(kind, item_id, token):
     db.session.commit()
 
 
-def run(kind, item_id, token=None):
+def run(kind, item_id, token=None, now=None):
     """Judge one item. True: judged, or nothing (left) to judge; False: the AI
     failed and the row stays; None: another run has it."""
-    if token is not None and not _claim(kind, item_id, token, datetime.utcnow()):
+    if token is not None and not _claim(kind, item_id, token, now or datetime.utcnow()):
         return None
     settled = _nothing_to_judge(kind, item_id, token) or _judge(kind, item_id)
     if settled and token is not None:
@@ -134,7 +134,7 @@ def catch_up(limit=MAX_PER_TICK, now=None):
     for kind, item_id, token, attempts in rows:
         if time.monotonic() >= deadline or in_a_row >= MAX_FAILED_IN_A_ROW:
             break
-        settled = run(kind, item_id, token)
+        settled = run(kind, item_id, token, now)
         if settled is None:
             continue
         if settled:

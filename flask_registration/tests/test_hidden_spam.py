@@ -7,7 +7,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from app import conduct, notifications, users
+from app import conduct, notifications, tenants, users
 from app.models import ConductCase, Notification, Post, SpamCopy
 from tests.test_forum_conduct import (SPAM, VIOLATION, _client, _get, _reply, _req, _verdict, fake_ai,  # noqa: F401
                                       make_thread, make_user, thread)
@@ -19,9 +19,10 @@ LIST = '/moderator?stroom=ai&alle=1'
 @pytest.fixture(autouse=True)
 def no_copies(db):
     yield
-    db.session.rollback()
-    SpamCopy.query.delete()
-    db.session.commit()
+    with tenants.activate('gu'):
+        db.session.rollback()
+        SpamCopy.query.delete()
+        db.session.commit()
 
 
 @pytest.fixture

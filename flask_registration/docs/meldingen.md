@@ -42,6 +42,12 @@ Besluit Gerhard, 5 december 2026 (bouwstap M1). De meldingen zelf (de soorten, d
 - "Alles gelezen" leest alles, ook de samenvatting en de meldingen die alleen per e-mail kwamen.
 - Het aantal in het belletje klopt daarna meteen (geen cache tussen verzoeken).
 
+## De AI verborg een bijdrage als spam (31 december 2026)
+
+- Verbergt de AI een bijdrage als spam of misbruik, dan krijgen alle moderatoren de melding "De AI heeft een bijdrage als spam verborgen." (soort `hidden`, onder Moderatie; standaard in de app aan en per e-mail uit). Niet de schrijver, ook niet als die zelf moderator is, en niet de organisator van een besloten event.
+- De link gaat naar de rij in /moderator, tab "Door de AI". Achter "Beoordelen" staat de volledige tekst.
+- Een kopie van de tekst (tabel `spam_copies`) blijft 90 dagen vanaf het verbergen, ook als de schrijver de bijdrage verwijdert; alleen moderatoren zien hem. Terugplaatsen of verplaatsen verwijdert de kopie meteen, de uurtik na 90 dagen (`app/conduct.py`).
+
 ## De link in de e-mail
 
 - De e-mail per melding houdt één korte regel over wat er gebeurde en een knop. De knop gaat niet meer direct naar het doel, maar naar /m/<token>: een code ondertekend met itsdangerous (eigen salt `notification-open`, geldig 30 dagen) met het nummer van de melding. Die zet de melding op gelezen, ook zonder dat je bent ingelogd, en stuurt door naar het doel; het doel vraagt daarna zoals altijd om in te loggen als dat nodig is.
