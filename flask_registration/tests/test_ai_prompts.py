@@ -53,10 +53,12 @@ def test_a_change_adds_a_version_and_keeps_the_old_one(app, wikipolitics, monkey
     copy.write_text(ai_prompts.HISTORY.read_text(encoding='utf-8'), encoding='utf-8')
     monkeypatch.setattr(ai_prompts, 'HISTORY', copy)
     old = quality._JUDGE_SYSTEM
+    before = [v.text for v in ai_prompts.history()['judge']]
+    assert before[-1] == old
     monkeypatch.setattr(quality, '_JUDGE_SYSTEM', old + '\nA new rule.')
     try:
         assert ai_prompt_history.add(app, date(2027, 1, 5)) == ['judge']
-        assert [v.text for v in ai_prompts.history()['judge']] == [old, old + '\nA new rule.']
+        assert [v.text for v in ai_prompts.history()['judge']] == [*before, old + '\nA new rule.']
         page = html.unescape(_get(_client(app, base=GU), '/ai', base=GU))
         assert 'Eerdere versie van 8 december 2026' in page and 'A new rule.' in page
         assert page.index('A new rule.') < page.index('Eerdere versie van')

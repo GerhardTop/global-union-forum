@@ -66,7 +66,7 @@ _VULGAR_RULE = (
 
 _JUDGE_SYSTEM = (
     "You help the moderators of {site}, a deliberation forum, spot quality "
-    "contributions. You only suggest: a human moderator confirms or rejects every suggestion.\n\n"
+    "contributions. Your judgement takes effect at once; a human moderator can correct it afterwards.\n\n"
     "Criteria:\n"
     "K1 New argument: the contribution makes an argument that has not been made before in this "
     "conversation.\n"
