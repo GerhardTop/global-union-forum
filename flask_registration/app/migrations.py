@@ -4,7 +4,7 @@
 what the start used to do: create_all, _migrate_columns, the backfills, the
 demo content for brands with DEMO_CONTENT, and the table of the rate limit.
 On PostgreSQL an advisory lock per brand makes two runs at the same time
-safe: the second waits, then finds nothing left to do.
+safe: the second waits (at most LOCK_WAIT_SECONDS), then finds nothing left to do.
 
 MIGRATE_AT_START (default on) keeps migrating at the start. Off, the start
 only checks that the schema of every brand is complete: a brand whose schema
@@ -56,16 +56,49 @@ def brand_lock(engine, slug):
             yield
 
 
+class MigrationBlocked(RuntimeError):
+    """Another connection kept a lock longer than LOCK_WAIT_SECONDS."""
+
+
+# How long a migration waits for any lock (that of the brand, or a table that
+# another connection holds). After that it stops with a clear error, instead
+# of hanging until the host breaks off the deploy (31 December 2026).
+LOCK_WAIT_SECONDS = 60
+_LOCK_NOT_AVAILABLE = '55P03'   # the code of PostgreSQL for a lock_timeout
+
+
+def _is_lock_timeout(exc):
+    return getattr(getattr(exc, 'orig', None), 'pgcode', None) == _LOCK_NOT_AVAILABLE
+
+
+def _limit_lock_wait(conn):
+    """At the start of a transaction. SET LOCAL: only for this transaction, so
+    nothing stays behind on a connection that a pooler gives to another."""
+    conn.exec_driver_sql(f"SET LOCAL lock_timeout = '{int(LOCK_WAIT_SECONDS * 1000)}ms'")
+
+
 @contextlib.contextmanager
 def _advisory_lock(engine, slug):
-    with engine.connect() as conn:
-        conn.execute(sa.text('SELECT pg_advisory_lock(:key)'), {'key': lock_key(slug)})
-        conn.commit()
-        try:
+    """The lock lives in one open transaction (pg_advisory_xact_lock), not in
+    the session: PostgreSQL releases it when the transaction ends, also when
+    the process is killed. A session lock can stay behind on a connection of a
+    pooler (Neon, transaction mode), where the unlock may arrive on another."""
+    sa.event.listen(engine, 'begin', _limit_lock_wait)
+    try:
+        with engine.connect() as conn, conn.begin():
+            # This transaction only waits while the migration runs on other connections.
+            conn.exec_driver_sql('SET LOCAL idle_in_transaction_session_timeout = 0')
+            conn.execute(sa.text('SELECT pg_advisory_xact_lock(:key)'), {'key': lock_key(slug)})
             yield
-        finally:
-            conn.execute(sa.text('SELECT pg_advisory_unlock(:key)'), {'key': lock_key(slug)})
-            conn.commit()
+    except sa.exc.DBAPIError as exc:
+        if not _is_lock_timeout(exc):
+            raise
+        raise MigrationBlocked(
+            f'brand {slug}: another connection kept a lock on the database for more than '
+            f'{LOCK_WAIT_SECONDS} seconds (another migration, or an open transaction); '
+            'this migration stopped and can run again') from exc
+    finally:
+        sa.event.remove(engine, 'begin', _limit_lock_wait)
 
 
 def migrate_current():
@@ -149,6 +182,7 @@ def run(slugs, echo=print):
             except Exception as exc:  # noqa: BLE001  report it and go on with the next brand
                 db.session.rollback()
                 log.exception('Brand %s: migrating failed', slug_)
-                echo(f'{slug_}: FAILED ({type(exc).__name__})')
+                reason = str(exc) if isinstance(exc, MigrationBlocked) else type(exc).__name__
+                echo(f'{slug_}: FAILED ({reason})')
                 failed.append(slug_)
     return failed
