@@ -238,6 +238,63 @@ def _dialogue():
     return Response(_j.dumps(_DIALOGUE), mimetype='application/json')
 
 
+_FINAL = {}
+
+
+@app.route('/_final_vote')
+def _final_vote():
+    """FINAL_VOTE_PHASE (tests/test_final_vote_browser.py): once per server an
+    issue of browser_admin in the phase of the summary proposal and one in the
+    final vote, each with its summary proposal, and an event before the step to
+    the final vote with two issues, one without a summary proposal. JSON."""
+    import json as _j
+    from datetime import datetime as _dt, timedelta as _td
+    from flask import Response
+    from app import events, issue_lifecycle, issue_proposals as ip, issues
+    from app.models import EventDay
+    if not _FINAL:
+        admin = User.query.filter_by(username='browser_admin').first()
+        admin.can_organise_events = True
+        now = _dt.utcnow().replace(microsecond=0)
+
+        def planned(title, start, phase):
+            issue = issues.create({
+                'title': title, 'intro': 'Uitleg.', 'kind': 'online', 'final_vote': True,
+                'starts_at': start - _td(days=21), 'adjust_starts_at': start - _td(days=14),
+                'vote_starts_at': start - _td(days=7), 'vote_ends_at': start,
+                'final_vote_starts_at': start + _td(days=7), 'final_vote_ends_at': start + _td(days=14)}, admin, lang='nl')
+            db.session.commit()
+            issue_lifecycle.set_phase(issue, 'samenvatten', start)
+            final = ip.create_final(issue, admin, 'Plant in elke straat bomen', 'De toelichting.')
+            db.session.flush()
+            if phase == 'eindstemming':
+                issue_lifecycle.set_phase(issue, phase, start + _td(days=7))
+            db.session.commit()
+            return {'issue': f'/vraagstuk/{issue.id}', 'proposal': f'/vraagstuk/{issue.id}/voorstel/{final.id}'}
+        _FINAL['summary'] = planned('Hoe wordt de straat groener?', now - _td(days=2), 'samenvatten')
+        _FINAL['vote'] = planned('Hoe wordt het plein groener?', now - _td(days=9), 'eindstemming')
+        values, errors = events.parse_form(_Form({
+            'name': 'Avond over bomen', 'note': '', 'format': 'location', 'location': 'Forum', 'online_url': '',
+            'event_day': '2027-01-15', 'event_from': '19:00', 'event_to': '22:00', 'everyone_votes': '1',
+            'final_vote': '1'}))
+        ev = events.create(values, admin, lang='nl')
+        ev.code = 'FNLVTE22'
+        ev.days = [EventDay(starts_at=now - _td(hours=2), ends_at=now + _td(hours=2))]
+        db.session.commit()
+        for n in range(2):
+            i = issues.create({'title': f'Vraag {n} over bomen', 'intro': 'Uitleg.', 'kind': 'event', 'event_id': ev.id},
+                              admin, lang='nl')
+            db.session.commit()
+            issue_lifecycle.set_phase(i, 'samenvatten', now - _td(minutes=30))
+            if n:
+                ip.create_final(i, admin, 'Plant bomen op het plein')
+        ev.phase = 'samenvatten'
+        db.session.commit()
+        _FINAL['event'] = f'/events/{ev.code}/beheer'
+        _FINAL['confirm'] = f'/events/{ev.code}/volgende-fase'
+    return Response(_j.dumps(_FINAL), mimetype='application/json')
+
+
 # A very long word and a long link without spaces (tests/test_mobile_overflow.py):
 # they must break, not widen the page. 120 letters, longer than 320 pixels in any font.
 LONG_WORD = 'Arbeidsmarktontwikkelingsprogrammaverantwoordelijkheidsbesprekingsvoorbereidingscommissievergaderverslagenarchiefkasten'
