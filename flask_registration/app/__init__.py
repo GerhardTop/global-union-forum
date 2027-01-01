@@ -1240,6 +1240,7 @@ def create_app():
             language_name=i18n.language_name,
             # Step 1u: the explainer video of the reader's language, or None (app/explainer.py).
             explainer_video=_explainer.for_language,
+            explainer_issue=_explainer.for_issue,
             explainer_use=_explainer.use,
             explainer_used=_explainer.used,
             # Content in several languages (multilingual step 6).

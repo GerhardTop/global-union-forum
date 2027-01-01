@@ -1,0 +1,10 @@
+window.BORD=[
+()=>vloer+lap(640,560,250,'#f3f5fb','stroke="#8b95ae" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"')+txt(640,585,'?',C.b,80)+bub(330,170,270,170,20,C.b,-1,woning(285,215,.85,C.r)+woning(378,215,.85,C.b))+bub(950,170,270,170,20,C.r,1,boom(905,218,.95)+boom(990,218,.95))+fig('b',{x:210,look:1,talk:.8,r:[34,-4]})+fig('r',{x:1070,look:-1,talk:.7,l:[-34,-4]}),
+()=>vloer+frame(250,40,780,440)+fasen(310,100,660,0)+R(290,155,700,300,22,'#fff')+half(640,350,1.15)+steun(470,428,340,2)+fig('b',{x:130,look:1,r:[34,-30]})+fig('r',{x:1150,look:-1,query:1,r:[5,-38,-1],rFront:1}),
+()=>vloer+frame(250,40,780,440)+fasen(310,100,660,1)+R(290,155,700,300,22,'#fff')+beter(640,370,1.12)+steun(470,428,340,3)+fig('b',{x:130,look:1,r:[30,-46]})+fig('r',{x:1150,look:-1,l:[-30,-46]})];
+const krans=()=>{const o=[];const n=['wonen','zorg','klimaat','onderwijs','verkeer','natuur'],P=[[150,120,-10],[375,92,6],[905,92,-6],[1130,120,10],[80,300,8],[1200,300,-8]];return P.map(([x,y,r],i)=>`<g transform="rotate(${r} ${x} ${y})">${tegel(n[i],x,y,122)}</g>`).join('')};
+window.POST=[
+()=>vloer+krans()+ring(558,150,190,96,20,C.b,1,-1)+ring(702,150,190,96,20,C.r,1,1)+`<clipPath id="pp"><rect x="596" y="60" width="70" height="90"/></clipPath><g clip-path="url(#pp)">${ring(558,150,190,96,20,C.b,0,-1)}</g>`+fig('k',{x:200,y:680,s:2.1,dash:1,look:1,up:.5,r:[24,-44]})+fig('b',{x:462,y:694,s:1.95,look:1,up:.7,l:[-20,-46]})+fig('r',{x:822,y:694,s:1.95,look:-1,up:.7,r:[20,-46]})+fig('y',{x:1080,y:680,s:2.1,look:-1,up:.5,l:[-28,-42]}),
+()=>{window.POSTER=[5,7];const s=TL.over.scenes[1],c=q=>cz(s,s.text.indexOf(q))+s.voice*0;const o='<rect width="1280" height="720" fill="#e4eafc"/>'+FILM.over[1](3.6,s.D,c);window.POSTER=null;return o},
+()=>vloer+`<circle cx="640" cy="330" r="290" fill="#fff" opacity=".75"/>`+beter(640,580,1.5)+bub(265,150,250,160,20,C.b,-1,woning(222,192,.8,C.r)+woning(308,192,.8,C.b))+bub(1015,150,250,160,20,C.r,1,boom(975,195,.88)+boom(1052,195,.88))+fig('b',{x:130,y:650,s:1.95,look:1,r:[34,-20]})+fig('r',{x:1150,y:650,s:1.95,look:-1,l:[-34,-20]})];
+window.SPEEL=speel;

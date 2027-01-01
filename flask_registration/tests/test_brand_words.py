@@ -207,8 +207,13 @@ def visible_text(html):
 # The one sentence of Wikipolitics with a shared word, on its page About (30 December 2026).
 ALLOWED_SENTENCE = 'We doen voorstellen en verbeteren ze met ieders inbreng.'
 
+# The Spanish video on the home page says "there is soon an argument" (the written-out text of what is
+# spoken, 1 January 2027): a quarrel, not the discussion of the platform.
+SPOKEN_SENTENCE = 'Pero si hablas de política, enseguida hay discusión.'
+
 
 def _hits(text, lang, where):
+    text = text.replace(SPOKEN_SENTENCE, '')
     if where.endswith(' /about'):
         text = text.replace(ALLOWED_SENTENCE, '', 1)
     words = WORDS[('wp', lang)]

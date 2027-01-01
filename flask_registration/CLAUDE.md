@@ -22,7 +22,7 @@
 
 ## Uitlegvideo
 
-`docs/uitlegvideo.md` beschrijft de uitlegvideo (de videokaart onder de titel van de startpagina, de link bij de fasebalk van een vraagstuk, het venster; schakelaar EXPLAINER_VIDEO; een taal toevoegen door alleen bestanden in `app/static/brands/<slug>/video/uitleg/` te zetten; de video van gu staat in `app/static/brands/gu/video/uitleg/`, een merk zonder eigen video heeft er geen) en is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/uitlegvideo.html`.
+`docs/uitlegvideo.md` beschrijft de uitlegvideo (de videokaarten, de link bij de fasebalk van een vraagstuk, het venster; schakelaar EXPLAINER_VIDEO). Een merk heeft één video (gu: de bestanden in `app/static/brands/gu/video/uitleg/`) of meer, elk met een naam en een eigen map (wp: `app/static/brands/wp/video/uitleg/<home|over|vraag>/`, in een template `explainer_video(name='home')`; `EXPLAINER_ISSUE_VIDEO` kiest die bij de fasebalk). Een taal toevoegen: alleen de bestanden van die taal erbij zetten, per video. Zonder bestanden toont een taal of merk niets. Het document is bij elke bouwstap van dat spoor leidend. Het ontwerp staat in `docs/design/uitlegvideo.html`.
 
 ## Scorecard
 

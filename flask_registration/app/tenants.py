@@ -635,8 +635,10 @@ def _wp_settings():
         # The enabled languages of config.py (ENABLED_LANGUAGES not set), as gu; its own words are in
         # app/brands/wp/translations/ in each of them (27 December 2026, 30 December 2026).
         'EVENTS': True,
-        # Step 4: no explainer video yet (docs/uitlegvideo.md: a brand without its files has none).
-        'EXPLAINER_VIDEO': False,
+        # Three explainer videos (1 January 2027, docs/uitlegvideo.md): "home" on the home page, "over"
+        # and "vraag" on About, and "vraag" at the phase bar of an issue. A language without files has none.
+        'EXPLAINER_VIDEO': True,
+        'EXPLAINER_ISSUE_VIDEO': 'vraag',
         'PHASE_GUIDE': True,
         # Step 4 (G): its own monthly AI limit, for about 20 testers. Above it only the tasks that can
         # wait stop (background figures, the area of an issue); translation, the quality assessment

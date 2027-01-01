@@ -196,6 +196,43 @@ body { color: var(--gu-fg-1); }
 .wp-home__slogan {
   margin: 0; font-size: 32px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance;
 }
+/* The explainer videos (1 January 2027, brands/wp/_video.html): a card with the poster left and the text
+   right, the whole card clickable through its one link; narrow: the poster above the text. */
+.wp-home__video { padding-block-start: 20px; }
+.wp-video {
+  position: relative; display: grid; grid-template-columns: minmax(0, 520fr) minmax(0, 532fr); align-items: center; gap: 24px 44px;
+  padding: 28px; border: 1px solid color-mix(in srgb, var(--gu-action) 12%, var(--gu-surface)); border-radius: 24px;
+  background: var(--gu-paper);
+}
+.wp-video__poster { position: relative; display: block; border-radius: 16px; overflow: hidden; background: var(--gu-surface); }
+.wp-video__poster img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.wp-video__play {
+  position: absolute; inset: 0; margin: auto; display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; inline-size: 56px; block-size: 56px; border: 4px solid var(--gu-paper); border-radius: 50%;
+  background: var(--gu-action); color: var(--gu-paper);
+}
+.wp-video__play svg { inline-size: 70%; block-size: 70%; }
+.wp-video__text { min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.wp-video__text .wp-home__h2 { text-align: start; }
+.wp-video__text p { margin: 0; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.wp-video__text .wp-video__action { margin-block-start: 10px; }
+.wp-video__btn { min-height: 48px; padding: 0 24px 0 20px; gap: 6px; font-size: 16px; justify-content: center; }
+.wp-video__btn svg { flex: none; }
+.wp-video__btn::after { content: ''; position: absolute; inset: 0; border-radius: 24px; }
+.wp-video:hover .wp-video__btn { border-color: var(--gu-action); color: var(--gu-action); }
+.wp-video:hover .wp-video__play, .wp-about__video:hover .wp-video__play { background: var(--gu-action-hover); }
+/* The row under the five steps (About): a smaller poster, the button right. */
+.wp-video--row { grid-template-columns: 250px minmax(0, 1fr) auto; gap: 20px 26px; padding: 14px 26px 14px 14px; border: 0; border-radius: 20px; }
+.wp-video--row .wp-video__poster { border-radius: 10px; }
+/* A smaller poster, a smaller button on it. */
+@media (min-width: 901px) { .wp-video--row .wp-video__play { inline-size: 40px; block-size: 40px; border-width: 3px; } }
+.wp-video--row .wp-video__text { gap: 2px; }
+.wp-video--row .wp-video__text p { font-size: 17px; }
+.wp-video--row .wp-video__btn::after { border-radius: 20px; }
+@media (max-width: 900px) {
+  .wp-video, .wp-video--row { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 22px; }
+  .wp-video__btn { justify-self: start; }
+}
 @media (max-width: 900px) {
   .wp-home__hero { grid-template-columns: minmax(0, 1fr); padding-block: 32px 40px; }
   .wp-home__points { grid-template-columns: minmax(0, 1fr); }
@@ -312,6 +349,13 @@ body { color: var(--gu-fg-1); }
   .gu-phasebar__toggle { margin-inline: 62px 0; }
 }
 
+/* The link to the explainer video above the bar on the right, so the bar keeps its full width: the pointer
+   of the block under it (.gu-guide__pointer) stands under the current phase, a share of that width. */
+@media (min-width: 761px) {
+  .gu-phasebar__wrap { position: relative; display: block; }
+  .gu-phasebar__video { position: absolute; inset-block-end: calc(100% + 10px); inset-inline-end: 0; }
+}
+
 /* The panels: white, large corners, no line; the titles in sentence case. */
 .gu-cockpit__grid { gap: 20px; }
 .gu-cockpit__panel { border: 0; border-radius: var(--gu-radius-lg); }
@@ -426,6 +470,16 @@ body { color: var(--gu-fg-1); }
 }
 .wp-about__whytext { flex: 999 1 480px; min-inline-size: min(100%, 260px); display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.55; }
 .wp-about__whytitle { font-size: clamp(28px, 3.4vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; text-wrap: balance; }
+/* The video in the blue block: the poster with a white line; narrow: above the text, over the full width. */
+.wp-about__video {
+  flex: 1 1 260px; min-inline-size: 0; max-inline-size: 320px; box-sizing: border-box; margin-inline: auto;
+  border: 5px solid var(--gu-paper); border-radius: 20px; background: var(--gu-paper);
+}
+.wp-about__video .wp-video__poster { border-radius: 15px; }
+@media (min-width: 1011px) { .wp-about__video .wp-video__play { inline-size: 40px; block-size: 40px; border-width: 3px; } }
+@media (max-width: 1010px) {
+  .wp-about__video { order: -1; flex-basis: 100%; max-inline-size: none; }
+}
 .wp-about__motto { flex: 1 1 260px; min-inline-size: 0; display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .wp-about__motto svg { display: block; inline-size: 100%; max-inline-size: 330px; block-size: auto; }
 .wp-about__motto p { font-size: 20px; font-weight: 600; line-height: 1.3; text-align: center; text-wrap: balance; }

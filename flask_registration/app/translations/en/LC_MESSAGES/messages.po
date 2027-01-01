@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2027-01-01 18:34+0100\n"
+"POT-Creation-Date: 2027-01-01 19:13+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -576,7 +576,7 @@ msgid "About %(site)s"
 msgstr "About %(site)s"
 
 #. TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
-#: app/faq.py:125
+#: app/faq.py:125 app/templates/brands/wp/index.html:78
 #, python-format
 msgid "What is %(site)s?"
 msgstr "What is %(site)s?"
@@ -1901,127 +1901,127 @@ msgid "Senior"
 msgstr "Senior"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:669
+#: app/tenants.py:671
 msgctxt "theme"
 msgid "Housing"
 msgstr "Housing"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:671
+#: app/tenants.py:673
 msgctxt "theme"
 msgid "Education"
 msgstr "Education"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care and wellbeing.
-#: app/tenants.py:673
+#: app/tenants.py:675
 msgctxt "theme"
 msgid "Care and wellbeing"
 msgstr "Care and wellbeing"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate and energy.
-#: app/tenants.py:675
+#: app/tenants.py:677
 msgctxt "theme"
 msgid "Climate and energy"
 msgstr "Climate and energy"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): work and income.
-#: app/tenants.py:677
+#: app/tenants.py:679
 msgctxt "theme"
 msgid "Work and income"
 msgstr "Work and income"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): traffic and transport.
-#: app/tenants.py:679
+#: app/tenants.py:681
 msgctxt "theme"
 msgid "Transport"
 msgstr "Transport"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): safety and security.
-#: app/tenants.py:681
+#: app/tenants.py:683
 msgctxt "theme"
 msgid "Safety"
 msgstr "Safety"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): nature, farming and food.
-#: app/tenants.py:683
+#: app/tenants.py:685
 msgctxt "theme"
 msgid "Nature, farming and food"
 msgstr "Nature, farming and food"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the economy and money.
-#: app/tenants.py:685
+#: app/tenants.py:687
 msgctxt "theme"
 msgid "Economy and money"
 msgstr "Economy and money"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): migration and living
 #. together in society.
-#: app/tenants.py:687
+#: app/tenants.py:689
 msgctxt "theme"
 msgid "Migration and living together"
 msgstr "Migration and living together"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): digital matters and
 #. privacy.
-#: app/tenants.py:689
+#: app/tenants.py:691
 msgctxt "theme"
 msgid "Digital and privacy"
 msgstr "Digital and privacy"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): democracy and government.
-#: app/tenants.py:691
+#: app/tenants.py:693
 msgctxt "theme"
 msgid "Democracy and government"
 msgstr "Democracy and government"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:693
+#: app/tenants.py:695
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "International cooperation"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): public space (streets,
 #. squares, parks).
-#: app/tenants.py:695
+#: app/tenants.py:697
 msgctxt "theme"
 msgid "Public space"
 msgstr "Public space"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): youth and family.
-#: app/tenants.py:697
+#: app/tenants.py:699
 msgctxt "theme"
 msgid "Youth and family"
 msgstr "Youth and family"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): culture and sport.
-#: app/tenants.py:699
+#: app/tenants.py:701
 msgctxt "theme"
 msgid "Culture and sport"
 msgstr "Culture and sport"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): law and justice.
-#: app/tenants.py:701
+#: app/tenants.py:703
 msgctxt "theme"
 msgid "Law and justice"
 msgstr "Law and justice"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): defence.
-#: app/tenants.py:703
+#: app/tenants.py:705
 msgctxt "theme"
 msgid "Defence"
 msgstr "Defence"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): spatial planning and water
 #. management.
-#: app/tenants.py:705
+#: app/tenants.py:707
 msgctxt "theme"
 msgid "Land use and water"
 msgstr "Land use and water"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:707
+#: app/tenants.py:709
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "Something else entirely ..."
@@ -2929,35 +2929,35 @@ msgid "Each day needs a date, and the end time after the start time."
 msgstr "Each day needs a date, and the end time after the start time."
 
 #. heading of the video card on the home page.
-#: app/templates/_explainer.html:13
+#: app/templates/_explainer.html:14
 msgid "How does it work?"
 msgstr "How does it work?"
 
 #. length of the video in minutes, under the heading of the video card.
-#: app/templates/_explainer.html:15
+#: app/templates/_explainer.html:16
 #, python-format
 msgid "%(min)s min"
 msgstr "%(min)s min"
 
 #. link to the explainer video at the phase bar of an issue; %(min)s is the
 #. length in minutes.
-#: app/templates/_explainer.html:22
+#: app/templates/_explainer.html:23
 #, python-format
 msgid "How does it work? (%(min)s min)"
 msgstr "How does it work? (%(min)s min)"
 
 #. name of the window with the explainer video, for screen readers.
-#: app/templates/_explainer.html:27
+#: app/templates/_explainer.html:29
 msgid "Explainer video"
 msgstr "Explainer video"
 
 #. small button above the explainer video that shows or hides the written-out
 #. text of the video.
-#: app/templates/_explainer.html:31
+#: app/templates/_explainer.html:33
 msgid "Transcript"
 msgstr "Transcript"
 
-#: app/templates/_explainer.html:32 app/templates/base.html:54
+#: app/templates/_explainer.html:34 app/templates/base.html:54
 #: app/templates/base.html:95 app/templates/brands/gu/index.html:261
 #: app/templates/brands/gu/index.html:317
 #: app/templates/issues/_facts_big.html:31 app/templates/login.html:22
@@ -6177,168 +6177,194 @@ msgstr "The site shows photos from public sources, with the name of the maker wh
 msgid "%(site)s is an initiative of Gerhard Top. He is responsible for your data on this site until the foundation DemocracyXL has been set up. After that, DemocracyXL takes this over. We will then update this statement and let you know. If you have a question about your data, email %(mail)s."
 msgstr "%(site)s is an initiative of Gerhard Top. He is responsible for your data on this site until the foundation DemocracyXL has been set up. After that, DemocracyXL takes this over. We will then update this statement and let you know. If you have a question about your data, email %(mail)s."
 
+#. Wikipolitics, for screen readers: the link that opens an explainer video;
+#. %(min)s is the length in minutes, %(title)s what the video is about. Begin
+#. exactly like "Watch the video (%(min)s min)".
+#: app/templates/brands/wp/_video.html:9
+#, python-format
+msgid "Watch the video (%(min)s min): %(title)s"
+msgstr "Watch the video (%(min)s min): %(title)s"
+
+#. Wikipolitics: button that opens an explainer video; %(min)s is the length in
+#. minutes.
+#: app/templates/brands/wp/_video.html:18
+#, python-format
+msgid "Watch the video (%(min)s min)"
+msgstr "Watch the video (%(min)s min)"
+
 #. About (Wikipolitics), the title of the page.
-#: app/templates/brands/wp/about.html:34
+#: app/templates/brands/wp/about.html:35
 msgid "An online assembly for everyone"
 msgstr "An online assembly for everyone"
 
 #. About (Wikipolitics), the introduction; %(site)s is the name of the
 #. platform.
-#: app/templates/brands/wp/about.html:35
+#: app/templates/brands/wp/about.html:36
 #, python-format
 msgid "On %(site)s we work out together what works, for issues in your neighbourhood, your region, your country and the world. The participants bring in those issues themselves."
 msgstr "On %(site)s we work out together what works, for issues in your neighbourhood, your region, your country and the world. The participants bring in those issues themselves."
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:39
+#: app/templates/brands/wp/about.html:40
 msgid "Woman with grey curls working on a laptop"
 msgstr "Woman with grey curls working on a laptop"
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:41
+#: app/templates/brands/wp/about.html:42
 msgid "Young man with glasses and curls typing on a laptop"
 msgstr "Young man with glasses and curls typing on a laptop"
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:43
+#: app/templates/brands/wp/about.html:44
 msgid "Woman with long twisted braids smiling at her laptop"
 msgstr "Woman with long twisted braids smiling at her laptop"
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:45
+#: app/templates/brands/wp/about.html:46
 msgid "Woman with glasses biting a pencil behind her laptop"
 msgstr "Woman with glasses biting a pencil behind her laptop"
 
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:51
+#: app/templates/brands/wp/about.html:52 app/templates/brands/wp/about.html:58
 msgid "Politics is too important to leave to politicians alone"
 msgstr "Politics is too important to leave to politicians alone"
 
 #. About (Wikipolitics); a citizens’ assembly is a group of residents who
 #. advise together on an issue.
-#: app/templates/brands/wp/about.html:52
+#: app/templates/brands/wp/about.html:53
 msgid "Many conversations about politics get stuck, because everyone wants to be proven right. It can be different. In citizens’ assemblies, a diverse group of people often arrives at good recommendations together. That takes reliable sources and respect for each other."
 msgstr "Many conversations about politics get stuck, because everyone wants to be proven right. It can be different. In citizens’ assemblies, a diverse group of people often arrives at good recommendations together. That takes reliable sources and respect for each other."
 
 #. About (Wikipolitics); %(site)s is the name of the platform.
-#: app/templates/brands/wp/about.html:53
+#: app/templates/brands/wp/about.html:54
 #, python-format
 msgid "There are more and more citizens’ assemblies, mostly local and sometimes national. Their participants are usually drawn by lot. At %(site)s everyone aged 16 or over can take part, wherever you live. That way we learn from each other and together make a difference for a better world."
 msgstr "There are more and more citizens’ assemblies, mostly local and sometimes national. Their participants are usually drawn by lot. At %(site)s everyone aged 16 or over can take part, wherever you live. That way we learn from each other and together make a difference for a better world."
 
 #. About (Wikipolitics): the description of a drawing, for screen readers.
-#: app/templates/brands/wp/about.html:57
+#: app/templates/brands/wp/about.html:62
 msgid "Two speech bubbles that interlock like links of a chain"
 msgstr "Two speech bubbles that interlock like links of a chain"
 
 #. About (Wikipolitics), a short motto under a drawing.
-#: app/templates/brands/wp/about.html:58
+#: app/templates/brands/wp/about.html:63
 msgid "First understand, then be understood."
 msgstr "First understand, then be understood."
 
 #. About (Wikipolitics), the heading above the five steps; "recommendations" is
 #. the word of Wikipolitics for proposals.
-#: app/templates/brands/wp/about.html:63
+#: app/templates/brands/wp/about.html:69
 msgid "From facts to recommendations"
 msgstr "From facts to recommendations"
 
 #. About (Wikipolitics), step 1 of 5.
-#: app/templates/brands/wp/about.html:66
+#: app/templates/brands/wp/about.html:72
 msgctxt "about step"
 msgid "Facts"
 msgstr "Facts"
 
-#: app/templates/brands/wp/about.html:66
+#: app/templates/brands/wp/about.html:72
 msgid "We set out the facts, with their source."
 msgstr "We set out the facts, with their source."
 
 #. About (Wikipolitics), step 2 of 5.
-#: app/templates/brands/wp/about.html:68
+#: app/templates/brands/wp/about.html:74
 msgctxt "about step"
 msgid "Dialogue"
 msgstr "Dialogue"
 
-#: app/templates/brands/wp/about.html:68
+#: app/templates/brands/wp/about.html:74
 msgid "We ask questions, listen and exchange arguments."
 msgstr "We ask questions, listen and exchange arguments."
 
 #. About (Wikipolitics), step 3 of 5; "suggestions" are ideas for
 #. recommendations.
-#: app/templates/brands/wp/about.html:70
+#: app/templates/brands/wp/about.html:76
 msgctxt "about step"
 msgid "Recommendations"
 msgstr "Recommendations"
 
-#: app/templates/brands/wp/about.html:70
+#: app/templates/brands/wp/about.html:76
 msgid "We make suggestions and improve them with everyone’s input."
 msgstr "We make suggestions and improve them with everyone’s input."
 
 #. About (Wikipolitics), step 4 of 5.
-#: app/templates/brands/wp/about.html:72
+#: app/templates/brands/wp/about.html:78
 msgctxt "about step"
 msgid "Voting"
 msgstr "Voting"
 
-#: app/templates/brands/wp/about.html:72
+#: app/templates/brands/wp/about.html:78
 msgid "We vote on every recommendation. You earn the right to vote with good contributions."
 msgstr "We vote on every recommendation. You earn the right to vote with good contributions."
 
 #. About (Wikipolitics), step 5 of 5.
-#: app/templates/brands/wp/about.html:74
+#: app/templates/brands/wp/about.html:80
 msgctxt "about step"
 msgid "Follow-up"
 msgstr "Follow-up"
 
-#: app/templates/brands/wp/about.html:74
+#: app/templates/brands/wp/about.html:80
 msgid "We keep track of what happens with it. Our ambition: to carry through into policy."
 msgstr "We keep track of what happens with it. Our ambition: to carry through into policy."
 
+#. About (Wikipolitics), heading next to the video that follows one example
+#. from a question to a recommendation.
+#: app/templates/brands/wp/about.html:85
+msgid "From question to recommendation"
+msgstr "From question to recommendation"
+
+#. About (Wikipolitics), under the heading "From question to recommendation".
+#: app/templates/brands/wp/about.html:90
+msgid "An example from beginning to end."
+msgstr "An example from beginning to end."
+
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:79
+#: app/templates/brands/wp/about.html:98
 msgid "Everyone can take part"
 msgstr "Everyone can take part"
 
 #. About (Wikipolitics), a heading under "Everyone can take part".
-#: app/templates/brands/wp/about.html:82
+#: app/templates/brands/wp/about.html:101
 msgid "In your own language"
 msgstr "In your own language"
 
 #. About (Wikipolitics).
-#: app/templates/brands/wp/about.html:83
+#: app/templates/brands/wp/about.html:102
 msgid "The site is available in several languages and contributions are translated automatically. We write as simply as possible."
 msgstr "The site is available in several languages and contributions are translated automatically. We write as simply as possible."
 
 #. About (Wikipolitics), a heading under "Everyone can take part".
-#: app/templates/brands/wp/about.html:86
+#: app/templates/brands/wp/about.html:105
 msgid "With or without an opinion"
 msgstr "With or without an opinion"
 
 #. About (Wikipolitics).
-#: app/templates/brands/wp/about.html:87
+#: app/templates/brands/wp/about.html:106
 msgid "No opinion yet? Then you are just as welcome. A good question helps everyone further."
 msgstr "No opinion yet? Then you are just as welcome. A good question helps everyone further."
 
 #. About (Wikipolitics), a heading under "Everyone can take part".
-#: app/templates/brands/wp/about.html:90
+#: app/templates/brands/wp/about.html:109
 msgid "With the same ground rules"
 msgstr "With the same ground rules"
 
 #. About (Wikipolitics); the first link goes to the ground rules, the second to
 #. the page How AI helps with the prompts. Keep both <a> tags.
-#: app/templates/brands/wp/about.html:91
+#: app/templates/brands/wp/about.html:110
 #, python-format
 msgid "Together we look after the <a href=\"%(rules)s\">ground rules</a>. Moderators keep watch. The AI judges every contribution, and a moderator can change a quality mark or a move. You can <a href=\"%(ai)s\">read which instructions the AI gets</a>."
 msgstr "Together we look after the <a href=\"%(rules)s\">ground rules</a>. Moderators keep watch. The AI judges every contribution, and a moderator can change a quality mark or a move. You can <a href=\"%(ai)s\">read which instructions the AI gets</a>."
 
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:98
+#: app/templates/brands/wp/about.html:117
 msgctxt "about"
 msgid "Who we are"
 msgstr "Who we are"
 
 #. About (Wikipolitics); {{ site }} is the name of the platform, {{ linkedin }}
 #. a link with the text LinkedIn.
-#: app/templates/brands/wp/about.html:99
+#: app/templates/brands/wp/about.html:118
 #, python-format
 msgid "%(site)s is an initiative of Gerhard Top (%(linkedin)s). We are inspired by the success and the way of working of Wikipedia, but not affiliated with it."
 msgstr "%(site)s is an initiative of Gerhard Top (%(linkedin)s). We are inspired by the success and the way of working of Wikipedia, but not affiliated with it."
@@ -6346,145 +6372,151 @@ msgstr "%(site)s is an initiative of Gerhard Top (%(linkedin)s). We are inspired
 #. About (Wikipolitics); {{ foundation }} is a link (DemocracyXL), {{ site }}
 #. the name of the platform, {{ sister }} a link with the name of the other
 #. initiative.
-#: app/templates/brands/wp/about.html:100
+#: app/templates/brands/wp/about.html:119
 #, python-format
 msgid "Gerhard is also the founder of %(foundation)s, a foundation being set up that makes software for online consultation. The foundation starts with two initiatives: %(site)s and %(sister)s. The latter is a new think tank for more cooperation between a growing number of well-functioning democracies. With enough success, each becomes a foundation of its own."
 msgstr "Gerhard is also the founder of %(foundation)s, a foundation being set up that makes software for online consultation. The foundation starts with two initiatives: %(site)s and %(sister)s. The latter is a new think tank for more cooperation between a growing number of well-functioning democracies. With enough success, each becomes a foundation of its own."
 
 #. About (Wikipolitics); {{ sister }} is the name of the other initiative, {{
 #. site }} that of this platform.
-#: app/templates/brands/wp/about.html:101
+#: app/templates/brands/wp/about.html:120
 #, python-format
 msgid "%(sister)s has a mission of its own, %(site)s takes no side. We do not belong to a party, a government or a company. How we improve the platform, we decide together with the participants."
 msgstr "%(sister)s has a mission of its own, %(site)s takes no side. We do not belong to a party, a government or a company. How we improve the platform, we decide together with the participants."
 
 #. About (Wikipolitics), a heading: how far the platform is.
-#: app/templates/brands/wp/about.html:104
+#: app/templates/brands/wp/about.html:123
 msgid "Where we stand"
 msgstr "Where we stand"
 
 #. About (Wikipolitics), the first moment on the timeline.
-#: app/templates/brands/wp/about.html:107
+#: app/templates/brands/wp/about.html:126
 msgctxt "about"
 msgid "Now"
 msgstr "Now"
 
 #. About (Wikipolitics); %(site)s is the name of the platform.
-#: app/templates/brands/wp/about.html:108
+#: app/templates/brands/wp/about.html:127
 #, python-format
 msgid "A small team is testing %(site)s."
 msgstr "A small team is testing %(site)s."
 
 #. About (Wikipolitics), the second moment on the timeline.
-#: app/templates/brands/wp/about.html:111
+#: app/templates/brands/wp/about.html:130
 msgid "First half of 2027"
 msgstr "First half of 2027"
 
 #. About (Wikipolitics), a plan.
-#: app/templates/brands/wp/about.html:113
+#: app/templates/brands/wp/about.html:132
 msgid "More people test and improve the platform"
 msgstr "More people test and improve the platform"
 
 #. About (Wikipolitics), a plan; DemocracyXL is the name of the foundation.
-#: app/templates/brands/wp/about.html:114
+#: app/templates/brands/wp/about.html:133
 msgid "We set up DemocracyXL, with a supervisory board"
 msgstr "We set up DemocracyXL, with a supervisory board"
 
 #. About (Wikipolitics), a plan.
-#: app/templates/brands/wp/about.html:115
+#: app/templates/brands/wp/about.html:134
 msgid "We arrange the funding"
 msgstr "We arrange the funding"
 
 #. About (Wikipolitics), a plan.
-#: app/templates/brands/wp/about.html:116
+#: app/templates/brands/wp/about.html:135
 msgid "We work out how to reach as many people as possible"
 msgstr "We work out how to reach as many people as possible"
 
 #. About (Wikipolitics), a heading: an invitation to help build the platform.
-#: app/templates/brands/wp/about.html:125
+#: app/templates/brands/wp/about.html:144
 msgid "Will you help build it?"
 msgstr "Will you help build it?"
 
 #. About (Wikipolitics); {{ mail }} is an email address.
-#: app/templates/brands/wp/about.html:126
+#: app/templates/brands/wp/about.html:145
 #, python-format
 msgid "Help with testing, share your idea or ask a question. Email %(mail)s."
 msgstr "Help with testing, share your idea or ask a question. Email %(mail)s."
 
 #. button on the home page of Wikipolitics: sign up, or (signed in) start an
 #. issue.
-#: app/templates/brands/wp/about.html:130 app/templates/brands/wp/index.html:30
+#: app/templates/brands/wp/about.html:149 app/templates/brands/wp/index.html:31
 msgid "Join in"
 msgstr "Join in"
 
 #. button on the home page of Wikipolitics: to the overview of all issues.
-#: app/templates/brands/wp/about.html:132 app/templates/brands/wp/index.html:27
+#: app/templates/brands/wp/about.html:151 app/templates/brands/wp/index.html:28
 msgid "See the issues"
 msgstr "See the issues"
 
 #. the title of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:22
+#: app/templates/brands/wp/index.html:23
 msgid "Shaping policy together"
 msgstr "Shaping policy together"
 
 #. the line under the title of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:24
+#: app/templates/brands/wp/index.html:25
 msgid "On issues in your neighbourhood, your region and the world."
 msgstr "On issues in your neighbourhood, your region and the world."
 
 #. the description of the photo on the home page of Wikipolitics, for screen
 #. readers.
-#: app/templates/brands/wp/index.html:35
+#: app/templates/brands/wp/index.html:36
 msgid "Young people standing outside, talking and laughing together"
 msgstr "Young people standing outside, talking and laughing together"
 
 #. heading above the themes on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:41
+#: app/templates/brands/wp/index.html:42
 msgid "What would you like to think about?"
 msgstr "What would you like to think about?"
 
 #. a tile after the first themes on the home page of Wikipolitics: shows the
 #. other themes; keep the three dots.
-#: app/templates/brands/wp/index.html:52
+#: app/templates/brands/wp/index.html:53
 msgid "Other theme ..."
 msgstr "Other theme ..."
 
 #. a text button under all themes on the home page of Wikipolitics: shows only
 #. the first themes again.
-#: app/templates/brands/wp/index.html:58
+#: app/templates/brands/wp/index.html:59
 msgid "Fewer themes"
 msgstr "Fewer themes"
 
 #. the short heading before the kinds of area on the home page of Wikipolitics
 #. (local, region, country, world).
-#: app/templates/brands/wp/index.html:62
+#: app/templates/brands/wp/index.html:63
 msgid "Where?"
 msgstr "Where?"
 
 #. for screen readers: the name of the list of kinds of area on the home page
 #. of Wikipolitics.
-#: app/templates/brands/wp/index.html:64
+#: app/templates/brands/wp/index.html:65
 msgid "Where is the issue happening?"
 msgstr "Where is the issue happening?"
 
+#. under the heading "What is Wikipolitics?" on its home page, next to the
+#. explainer video; simple words.
+#: app/templates/brands/wp/index.html:85
+msgid "Talking about politics together, without arguing. This is how we do it."
+msgstr "Talking about politics together, without arguing. This is how we do it."
+
 #. a statement on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:79
+#: app/templates/brands/wp/index.html:96
 msgid "Respectful conversations based on facts."
 msgstr "Respectful conversations based on facts."
 
 #. a statement on the home page of Wikipolitics; "recommendations" are what
 #. participants make and vote on.
-#: app/templates/brands/wp/index.html:88
+#: app/templates/brands/wp/index.html:105
 msgid "The more people think along critically, the better the recommendations."
 msgstr "The more people think along critically, the better the recommendations."
 
 #. under the statement above, on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:90
+#: app/templates/brands/wp/index.html:107
 msgid "Our ambition: strong recommendations that carry through into policy."
 msgstr "Our ambition: strong recommendations that carry through into policy."
 
 #. the closing line of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:97
+#: app/templates/brands/wp/index.html:114
 msgid "No polarisation, but a growing understanding of each other."
 msgstr "No polarisation, but a growing understanding of each other."
 

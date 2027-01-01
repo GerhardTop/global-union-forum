@@ -257,7 +257,7 @@ Stap 2 en 3 staan live, met `MULTITENANT` uit: globalunionforum.org is niet zich
 - **Geen catalogus per merk** (6.2): niet nodig voor stap 3; de gedeelde teksten noemen het merk met `%(site)s` of `%(short)s`. Komt er een eigen woordenlijst voor Wikipolitics, dan alsnog.
 - **De `<style>` van een merk zonder nonce.** De CSP staat inline stijlen al toe (`style-src 'unsafe-inline'`), de nonce geldt alleen voor scripts; de CSP blijft voor alle merken gelijk.
 - **De foutmail** gaat centraal (de afzender van het eerste merk, `ERROR_MAIL_TO`) en noemt het merk in onderwerp en inhoud.
-- **De uitlegvideo** is een bestand van gu (`app/static/brands/gu/video/uitleg/`): een merk zonder eigen video heeft er geen, ook met `EXPLAINER_VIDEO` aan (open vraag 8).
+- **De uitlegvideo** is een bestand van gu (`app/static/brands/gu/video/uitleg/`): een merk zonder eigen video heeft er geen, ook met `EXPLAINER_VIDEO` aan. Sinds 1 januari 2027 heeft Wikipolitics er drie (`docs/uitlegvideo.md`); daarmee is vraag 8 beantwoord.
 - **De uitnodigingsmail** noemt het platform alleen een denktank bij een merk met de functie `think_tank` (gu); andere merken krijgen een neutrale zin.
 - **Demo-inhoud en FAQ van gu blijven in de code** (`app/routes/forum.py`, `app/faq.py`), alleen voor gu (`DEMO_CONTENT`, `FAQ_THEMES`); `tests/test_brand_guard.py` staat ze toe met een maximum en een reden, en weigert elke nieuwe "Global Union" buiten `brands/gu/`.
 
@@ -362,14 +362,14 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
 
 - **De themablokken en de soorten gebied** komen uit de instellingen van het merk (`themes.choices()`, `areas.scope_choices()`), dus een gewijzigde lijst thema's verschijnt vanzelf; alleen de iconen staan per code in de pagina. Elk blok linkt naar zijn filter op het overzicht (`?thema=<code>`, `?gebied=<soort>`), ook "Iets heel anders ...".
 - **"Doe mee"** gaat voor een bezoeker naar aanmelden en voor een lid naar een nieuw vraagstuk.
-- **Geen video**: de foto `gesprek.jpg` zonder afspeelknop en zonder "Hier komt de video"; `EXPLAINER_VIDEO` staat uit voor wp.
+- **Geen video**: de foto `gesprek.jpg` zonder afspeelknop en zonder "Hier komt de video"; `EXPLAINER_VIDEO` staat uit voor wp. (Sinds 1 januari 2027 aan, met drie video's: `docs/uitlegvideo.md`.)
 - **De tekeningen** (spraakwolken, stippen, schakels) zijn inline SVG met kleuren via klassen van `brand.css`, dus via tokens.
 
 **Deel D, de pagina van een vraagstuk.** Naar `ontwerp/vraagstuk-fase1` tot en met `fase5`: de kop wit, vanaf de fasebalk lichtblauw, witte panelen met grote hoeken, kopjes van de panelen gewoon geschreven in plaats van in hoofdletters, de fasebalk genummerd met witte bollen, alleen de huidige geel met een ring en het driehoekje eronder geel. Alles in `brand.css`, met tokens.
 
 - **Het blok "Nu", "Wat kun jij doen?" en "Daarna"** (`app/phase_guide.py`, `issues/_phase_guide.html`, de opmaak in `kit.css` als `.gu-guide`) is de instelling `PHASE_GUIDE` (aan voor wp, uit voor gu en voor een neutraal merk). De tekst volgt de fase en de fasen van het vraagstuk (stap x van het eigen aantal; geen "Daarna" in de laatste fase; zonder stemmen geen stemlijst), de echte drempel voor steun en het percentage voor aannemen. "Wat kun jij doen?" noemt alleen wat de lezer nu mag, met dezelfde regels als de knoppen (een feit toevoegen, meepraten, een voorstel doen, bijstellen als inbrenger, stemmen met stemrecht, het samenvattende voorstel als initiatiefnemer); een bezoeker krijgt lezen en aanmelden. Gesloten vraagstuk: geen blok.
 - **De steunbalk**: een segment per benodigde steun, onder een voorstel dat steun verzamelt, alleen in de eerste fase en bij een drempel tot 12 (daarboven alleen het label met de aantallen).
-- **Afwijkingen van het ontwerp, omdat de app het anders doet**: de iconen van de fasen blijven die van de app (vergrootglas, potlood, vinkje, lijst, vlag), een voorbije fase toont zijn icoon op blauw en geen vinkje; Volgen staat rechts naast de titel en niet onder de inleiding; de link "Hoe werkt het? (1 min)" ontbreekt omdat wp geen uitlegvideo heeft; op een smal scherm klapt de fasebalk in tot de huidige fase met "Alle fasen", zoals bij gu; de punten van "Wat kun jij doen?" zijn tekst en geen links, behalve aanmelden en een nieuw vraagstuk; het aantal bij een paneel staat tussen haakjes; de steunbalk staat onder de regel met status en reacties.
+- **Afwijkingen van het ontwerp, omdat de app het anders doet**: de iconen van de fasen blijven die van de app (vergrootglas, potlood, vinkje, lijst, vlag), een voorbije fase toont zijn icoon op blauw en geen vinkje; Volgen staat rechts naast de titel en niet onder de inleiding; de link "Hoe werkt het? (1 min)" ontbreekt omdat wp geen uitlegvideo heeft (sinds 1 januari 2027 wel); op een smal scherm klapt de fasebalk in tot de huidige fase met "Alle fasen", zoals bij gu; de punten van "Wat kun jij doen?" zijn tekst en geen links, behalve aanmelden en een nieuw vraagstuk; het aantal bij een paneel staat tussen haakjes; de steunbalk staat onder de regel met status en reacties.
 - **De andere pagina's** (Vraagstukken, Nieuw vraagstuk, Events, inloggen en aanmelden): lichtblauw tot aan de footer, witte kaarten met grote hoeken zonder rand, kopjes en kleine regels boven een titel gewoon geschreven in plaats van in hoofdletters. Het profiel blijft wit: het is één kolom instellingen met lijnen ertussen, waar losse kaarten niet passen; het krijgt wel de letters en knoppen van wp. Er is geen ontwerp van deze pagina's; ze volgen de stijl van de vraagstukpagina.
 - **Sorteren in het overzicht**: bij een merk met thema's of eigen soorten gebied (`gu-issuefilter--wrap`) staat het zoekveld op een eigen regel en delen de keuzes (Thema, Gebied, zo nodig Regio, Sorteren) de regel eronder. Sorteren staat zo nooit alleen op de hele breedte, en een lange naam wordt niet afgekapt. gu gebruikt die variant niet.
 
@@ -405,7 +405,7 @@ Stap 4 (besluit B15) bouwt Wikipolitics naar ontwerp 2 en zet het klaar om live 
 - **Het ontwerp** staat in `docs/design/wikipolitics/` (de zes pagina's en hun schermafdrukken). De drie voorbeeldpagina's van stap 3 zijn weg; niets gebruikte ze nog.
 - **Afwijkingen die blijven**, bovenop die van deel D:
   - het menu heeft FAQ, de taalkeuze, de bel en het profiel in plaats van Events en Profiel;
-  - geen video op de home, en geen link "Hoe werkt het?" bij de fasebalk: er is nog geen uitlegvideo;
+  - geen video op de home, en geen link "Hoe werkt het?" bij de fasebalk: er is nog geen uitlegvideo (sinds 1 januari 2027 wel, `docs/uitlegvideo.md`);
   - een feit toont zijn titel met "meer", niet de hele tekst met de bron;
   - de dialoog heeft geen aantal in de kop;
   - een aanbeveling in de lijst toont geen versienummer;
