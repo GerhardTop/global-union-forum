@@ -116,7 +116,7 @@ LANGUAGES = [
 
 # The languages that are switched on. Switching a language on is adding its
 # code here (after its catalog is translated and compiled, see CLAUDE.md).
-ENABLED_LANGUAGES = ["nl", "en", "de", "es", "fr", "ja", "pt"]
+ENABLED_LANGUAGES = ["nl", "en", "de", "es", "fr", "ja", "pt", "it"]
 
 # The fallback everywhere a language is needed and none is known: emails to
 # a member without a stored language, migrations, the source language of old

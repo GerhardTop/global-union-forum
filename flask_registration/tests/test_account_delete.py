@@ -35,6 +35,7 @@ NEW_TEXT = {
     'fr': 'Cela supprime votre compte et vos données personnelles.',
     'ja': 'アカウントと個人データが削除されます。',
     'pt': 'Isto elimina a tua conta e os teus dados pessoais.',
+    'it': 'Questo elimina il tuo account e i tuoi dati personali.',
 }
 OLD_TEXT = ('This permanently deletes', 'all your forum posts', 'all associated data',
             'al je forumberichten', 'alle bijbehorende gegevens')
@@ -163,7 +164,7 @@ def test_danger_zone_text(app, make_user, lang):
 # ── One translated label for a deleted author ────────────────────────────
 
 LABEL = {'nl': 'Voormalig account', 'en': 'Former account', 'de': 'Ehemaliges Konto', 'es': 'Cuenta antigua',
-         'fr': 'Ancien compte', 'ja': '以前のアカウント', 'pt': 'Antiga conta'}
+         'fr': 'Ancien compte', 'ja': '以前のアカウント', 'pt': 'Antiga conta', 'it': 'Ex account'}
 
 
 @pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
@@ -232,7 +233,8 @@ def test_no_old_labels_for_a_former_account(app, db, world, make_user, lang):
 
 MESSAGE_DELETED = {'nl': '[Bericht verwijderd]', 'en': '[Message deleted]', 'de': '[Beitrag gelöscht]',
                    'es': '[Mensaje eliminado]', 'fr': '[Message supprimé]',
-                   'ja': '[メッセージは削除されました]', 'pt': '[Mensagem eliminada]'}
+                   'ja': '[メッセージは削除されました]', 'pt': '[Mensagem eliminada]',
+                   'it': '[Messaggio eliminato]'}
 
 
 @pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)

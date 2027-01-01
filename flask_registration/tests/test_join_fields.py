@@ -23,11 +23,13 @@ from tests.test_mobile_overflow import HERE, demo_server  # noqa: F401  (fixture
 
 EMPTY = {'en': 'Choose a username.', 'nl': 'Kies een gebruikersnaam.', 'de': 'Wähle einen Benutzernamen.',
          'es': 'Elige un nombre de usuario.', 'fr': "Choisissez un nom d'utilisateur.",
-         'ja': 'ユーザー名を選んでください。', 'pt': 'Escolhe um nome de utilizador.'}
+         'ja': 'ユーザー名を選んでください。', 'pt': 'Escolhe um nome de utilizador.',
+         'it': 'Scegli un nome utente.'}
 FORMAT = {'en': '3-20 characters: letters, numbers, - and _', 'nl': '3-20 tekens: letters, cijfers, - en _'}
 REPEAT = {'en': 'Repeat your password.', 'nl': 'Herhaal je wachtwoord.', 'de': 'Wiederhole dein Passwort.',
           'es': 'Repite tu contraseña.', 'fr': 'Répétez votre mot de passe.',
-          'ja': 'パスワードをもう一度入力してください。', 'pt': 'Repete a tua palavra-passe.'}
+          'ja': 'パスワードをもう一度入力してください。', 'pt': 'Repete a tua palavra-passe.',
+          'it': 'Ripeti la password.'}
 MISMATCH = {'en': 'Passwords do not match.', 'nl': 'Wachtwoorden komen niet overeen.'}
 
 
