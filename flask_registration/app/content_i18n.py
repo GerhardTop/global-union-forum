@@ -426,7 +426,8 @@ def bad_translations():
         for row in rows:
             if row.object_id not in originals:
                 continue
-            problem = quality.translation_problem(originals[row.object_id], row.text, kind_for(kind, field))
+            problem = quality.translation_problem(originals[row.object_id], row.text, kind_for(kind, field),
+                                                  row.lang)
             if problem:
                 out.append((row, problem))
     return out

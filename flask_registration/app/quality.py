@@ -284,19 +284,55 @@ TRANSLATE_MAX_TOKENS = {'text': 8192, 'short': 200}
 
 _TRANSLATE_TASK = '<source>\n{source}\n</source>'
 
-# Openings of a reply instead of a translation (also in the target languages).
-_REPLY_OPENINGS = ('Sorry', 'As an AI', 'Here is', "Here's", 'Here are', 'Translation:',
-                   'Lo siento', 'Hier ist', 'Voici', 'Aqu\u00ed est\u00e1', 'Hier is',
-                   # Japanese and Korean: "I am sorry", "the following is", "translation:".
-                   '\u7533\u3057\u8a33', '\u4ee5\u4e0b\u306f', '\u7ffb\u8a33\uff1a', '\u7ffb\u8a33:',
-                   '\uc8c4\uc1a1\ud569\ub2c8\ub2e4', '\ub2e4\uc74c\uc740', '\ubc88\uc5ed:')
+# Openings of a reply instead of a translation, per target language (1 January
+# 2027: an opening counts only in the language where it is a reply, so that
+# the ordinary start of a sentence in another language is never refused).
+# The English ones count in every target language (the model may answer in
+# English whatever it should write), except where the same letters are an
+# ordinary start in that language: "I " in Italian (an article, "I paesi")
+# and Polish ("and"). "Sorry" stays everywhere: a Dutch or German sentence
+# can start with it, but "Sorry, I cannot." is far more likely there.
+_ENGLISH_REPLY = ('Sorry', 'As an AI', 'Here is', "Here's", 'Here are', 'Translation:')
+_ENGLISH_FIRST_PERSON = ('I ', "I'm")
+_ORDINARY_START = {'it': ('I ',), 'pl': ('I ',)}
+_OWN_REPLY = {
+    'nl': ('Hier is ',),
+    'de': ('Hier ist ',),
+    'es': ('Lo siento', 'Aqu\u00ed est\u00e1'),
+    'fr': ('Voici',),
+    # Japanese and Korean: "I am sorry", "the following is", "translation:".
+    'ja': ('\u7533\u3057\u8a33', '\u4ee5\u4e0b\u306f', '\u7ffb\u8a33\uff1a', '\u7ffb\u8a33:'),
+    'ko': ('\uc8c4\uc1a1\ud569\ub2c8\ub2e4', '\ub2e4\uc74c\uc740', '\ubc88\uc5ed:'),
+}
 # A first person opening: never right for a short field (a title does not
 # start with "I"), but a text often does ("Ik steun ..." is "I support ...").
-_FIRST_PERSON = ('I ', "I'm", 'Ich ', 'Je ')
-# In a text, a first person opening is a reply only with the assistant's phrases.
-_ASSISTANT = re.compile(r"^(?:I|I'm|I am|Ich|Je)\b.{0,60}?(?:appreciate your|notice (?:that )?you|you(?:'ve| have) "
-                        r"(?:only )?provided|would be happy|'d be happy|happy to help|cannot translate|can't "
-                        r"translate|apologi[sz]e|as an AI|the (?:text|post|source) you)", flags=re.I | re.S)
+# The English one in every language but those above, the German and French one
+# only in their own language.
+_FIRST_PERSON = {'de': ('Ich ',), 'fr': ('Je ',)}
+# In a text, a first person opening is a reply only with the assistant's
+# phrases (English phrases: in every language; "Ich" and "Je" only in their own).
+_ASSISTANT_PHRASES = (r"\b.{0,60}?(?:appreciate your|notice (?:that )?you|you(?:'ve| have) "
+                      r"(?:only )?provided|would be happy|'d be happy|happy to help|cannot translate|can't "
+                      r"translate|apologi[sz]e|as an AI|the (?:text|post|source) you)")
+_ASSISTANT_SUBJECT = {'en': r"I|I'm|I am", 'de': 'Ich', 'fr': 'Je'}
+_ASSISTANT = {lang: re.compile(rf"^(?:{subject}){_ASSISTANT_PHRASES}", flags=re.I | re.S)
+              for lang, subject in _ASSISTANT_SUBJECT.items()}
+# Every opening of every language: the source check, and a target language
+# that is not known (the behaviour before 1 January 2027).
+_ALL_REPLY = _ENGLISH_REPLY + tuple(o for own in _OWN_REPLY.values() for o in own)
+_ALL_FIRST_PERSON = _ENGLISH_FIRST_PERSON + tuple(o for own in _FIRST_PERSON.values() for o in own)
+
+
+def _openings(lang):
+    """(reply openings, first person openings, assistant patterns) for target
+    language `lang`; every one of them when the language is not known."""
+    if not lang:
+        return _ALL_REPLY, _ALL_FIRST_PERSON, tuple(_ASSISTANT.values())
+    ordinary = _ORDINARY_START.get(lang, ())
+    replies = tuple(o for o in _ENGLISH_REPLY if o not in ordinary) + _OWN_REPLY.get(lang, ())
+    first_person = tuple(o for o in _ENGLISH_FIRST_PERSON if o not in ordinary) + _FIRST_PERSON.get(lang, ())
+    assistant = (_ASSISTANT['en'],) + ((_ASSISTANT[lang],) if lang in _ASSISTANT and lang != 'en' else ())
+    return replies, first_person, assistant
 _QUOTES = ('"', "'", '\u201c', '\u201d', '\u2018', '\u2019', '\u00ab', '\u00bb', '\u201e')
 
 
@@ -322,7 +358,7 @@ def source_length(text):
     return len(text) + (WEIGHT_CJK - 1) * cjk + (WEIGHT_HANGUL - 1) * hangul
 
 
-def translation_problem(source, answer, kind='text'):
+def translation_problem(source, answer, kind='text', lang=None):
     """Why `answer` is no usable translation of `source`, or None when it is.
     The one place for the checks of the translation route (before saving, and
     flask vertalingen-controleren for what is stored):
@@ -340,18 +376,23 @@ def translation_problem(source, answer, kind='text'):
       like the assistant ("I appreciate your request", "I notice you have only
       provided"): "Ik steun ..." rightly becomes "I support ...". Never when
       the source itself starts with one of those openings ("I think" becomes
-      "Je pense")."""
+      "Je pense").
+    `lang` is the target language: "Ich ", "Je ", "Voici", "Hier ist" and the
+    like count only in their own language; the English openings in every
+    language except where the same letters are an ordinary start ("I paesi"
+    in Italian, "I ..." meaning "and" in Polish). Without it: every opening
+    in every language."""
     source = (source or '').strip()
     answer = (answer or '').strip()
     if not answer:
         return 'empty'
     # The source starting that way itself ("I think ..." becomes "Je pense ...") is fine.
-    openings = _REPLY_OPENINGS + _FIRST_PERSON
-    if not any(source.startswith(opening) for opening in openings):
-        for opening in (openings if kind == 'short' else _REPLY_OPENINGS):
+    if not any(source.startswith(opening) for opening in _ALL_REPLY + _ALL_FIRST_PERSON):
+        replies, first_person, assistant = _openings(lang)
+        for opening in (replies + first_person if kind == 'short' else replies):
             if answer.startswith(opening):
                 return f'starts like a reply ({opening.strip()!r})'
-        if kind != 'short' and _ASSISTANT.match(answer):
+        if kind != 'short' and any(pattern.match(answer) for pattern in assistant):
             return 'starts like a reply (the assistant speaking)'
     length = source_length(source)
     if kind == 'short':
@@ -414,7 +455,7 @@ def translate_text(source, target_lang, client=None, kind='text'):
     answer = response_text(message).strip()
     stop = getattr(message, 'stop_reason', None)
     # Cut off by max_tokens: never a whole translation, even when some text came.
-    problem = 'cut off (max_tokens)' if stop == 'max_tokens' else translation_problem(source, answer, kind)
+    problem = 'cut off (max_tokens)' if stop == 'max_tokens' else translation_problem(source, answer, kind, target_lang)
     if problem:
         if stop == 'max_tokens' or not answer:
             # Why it failed, without the content: the stop reason and the kinds of blocks.
