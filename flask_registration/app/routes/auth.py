@@ -20,7 +20,7 @@ from app.models import User
 from app.utils import (real_client_ip, MAIL_GLOBAL_RATE_LIMIT, MAIL_GLOBAL_SCOPE, _send_verify_email,
                        _password_strong, _stash_form_state, _pop_form_state, mail_global_key,
                        is_username_valid_format, is_username_blacklisted, is_username_available,
-                       pop_return, remember_return, safe_next)
+                       land_on, pop_return, remember_return, safe_next)
 
 auth = Blueprint("auth", __name__)
 
@@ -102,7 +102,7 @@ def login():
                 session.clear()
                 session['lang'] = lang
                 sessions.login(user)
-                return redirect(safe_next(request.args.get("next"), back or url_for("main.index")))
+                return redirect(land_on(safe_next(request.args.get("next"), back)))
         else:
             login_error = True
     return render_template("login.html", form=form, login_error=login_error,
@@ -327,7 +327,7 @@ def auth_google_callback():
         if changed:
             db.session.commit()
         sessions.login(user)
-        return redirect(pop_return() or url_for('main.index'))
+        return redirect(land_on(pop_return()))
 
     pw_hash = bcrypt.generate_password_hash(secrets.token_hex(32)).decode('utf-8')
     reg_lang = lang
@@ -424,7 +424,7 @@ def kies_gebruikersnaam():
             gettext('Username set.'),
             'success'
         )
-        return redirect(pop_return() or url_for('main.index'))
+        return redirect(land_on(pop_return()))
     elif form.is_submitted():
         # An empty name fails the form (DataRequired): its own message (artboard 20).
         empty = not (request.form.get("username") or "").strip()
@@ -523,7 +523,7 @@ def verify_email(token):
         # Step 1o4: a small message at the top of the content, no window (also back at the event, step 1g).
         # TRANSLATORS: message at the top of the page after clicking the confirmation link in the email.
         flash(gettext('Email address confirmed. You are now logged in.'), 'success')
-    return redirect(back or url_for('main.index'))
+    return redirect(land_on(back))
 
 
 @auth.route("/verify/resend", methods=["POST"])

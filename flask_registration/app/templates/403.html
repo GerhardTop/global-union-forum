@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{# TRANSLATORS: title of the page for someone who may not see a page (403). #}
+{% block title %}{{ _('No access') }} · {{ site_short }}{% endblock %}
+
+{% block content_outer %}
+<section class="gu-section gu-errorpage">
+  <div class="gu-container gu-errorpage__inner">
+    <p class="gu-eyebrow">403</p>
+    <h1 class="gu-h2">{{ _('No access') }}</h1>
+    <p class="gu-lead">{{ _('You may not view this page.') }}</p>
+    <a href="{{ url_for('main.index') }}" class="gu-btn gu-btn--primary">
+      {{ _('Back to homepage') }}
+      <span class="gu-arrow"></span>
+    </a>
+  </div>
+</section>
+{% endblock %}

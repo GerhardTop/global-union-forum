@@ -54,6 +54,14 @@ Besluit Gerhard, 30 december 2026 (bouwopdracht dialoog bij voorstellen, stap 2)
 - event_key `issueproposal:<id>:version:<n>`; de melding "genoeg steun" houdt `issueproposal:<id>:threshold`.
 - In de samenvatting: één regel per vraagstuk, "Aangepast: ‘A’, ‘B’ en ‘C’", bij meer dan drie "‘A’, ‘B’, ‘C’ en nog 2" (type `voorstel_aangepast` in issue_lifecycle.changes). Elk voorstel één keer, ook bij meer versies; een verborgen voorstel wordt niet genoemd. Het telt als belangrijke verandering: alleen hierom kan de samenvatting uitgaan, hoogstens zo vaak als iemand koos.
 
+## Een reactie op je voorstel (soort "reactie")
+
+Opdracht Gerhard, 1 januari 2027, achter de schakelaar PROPOSAL_DIALOGUE.
+
+- Een reactie op het eerste niveau bij een voorstel geeft een melding aan wie het voorstel maakte: "Er is op je voorstel ‘...’ gereageerd.", met de link naar die reactie. Niet voor je eigen reactie, en bij een verborgen voorstel alleen als de maker het nog mag zien. Een antwoord op een reactie gaat, zoals altijd, naar wie het antwoord krijgt.
+- De bestaande instelling, met het label "Reactie op je bijdrage of voorstel" (schakelaar uit: "Reactie op je bijdrage").
+- Bundelen zoals bij een nieuwe versie: per voorstel hoogstens één ongelezen melding (een volgende reactie geeft die de nieuwe tijd en link) en hoogstens één e-mail per 24 uur. Het voorstel openen leest de melding. event_key `issueproposal:<id>:reaction:<bijdrage>`.
+
 ## De AI verborg een bijdrage als spam (31 december 2026)
 
 - Verbergt de AI een bijdrage als spam of misbruik, dan krijgen alle moderatoren de melding "De AI heeft een bijdrage als spam verborgen." (soort `hidden`, onder Moderatie; standaard in de app aan en per e-mail uit). Niet de schrijver, ook niet als die zelf moderator is, en niet de organisator van een besloten event.

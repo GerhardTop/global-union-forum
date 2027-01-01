@@ -520,3 +520,10 @@ msgstr "提言が変更されました"
 #, python-format
 msgid "Summary proposal %(statement)s: voting open"
 msgstr "まとめの提言%(statement)s：投票受付中"
+
+msgctxt "notification setting"
+msgid "A reply to your contribution or proposal"
+msgstr "投稿や提言への返信"
+
+msgid "Someone reacted to your proposal %(statement)s."
+msgstr "あなたの提言%(statement)sに返信がありました。"

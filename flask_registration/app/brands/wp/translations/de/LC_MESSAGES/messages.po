@@ -484,3 +484,10 @@ msgstr "Eine Empfehlung wurde geändert"
 #, python-format
 msgid "Summary proposal %(statement)s: voting open"
 msgstr "Zusammenfassende Empfehlung %(statement)s: Abstimmung offen"
+
+msgctxt "notification setting"
+msgid "A reply to your contribution or proposal"
+msgstr "Eine Antwort auf deinen Beitrag oder deine Empfehlung"
+
+msgid "Someone reacted to your proposal %(statement)s."
+msgstr "Jemand hat auf deine Empfehlung %(statement)s reagiert."

@@ -1003,6 +1003,20 @@ def create_app():
         content_security_policy=_csp,
     )
 
+    @app.errorhandler(403)
+    def forbidden(e):
+        """The page "No access"; a request of a script or an address for machines gets no HTML page."""
+        if e.response is not None or request.blueprint == 'intern':
+            return e
+        if (request.headers.get('X-Requested-With') or request.headers.get('X-GU-Background') or request.is_json
+                or request.accept_mimetypes.best == 'application/json'):
+            # TRANSLATORS: the one sentence on the page for someone who may not see it (403).
+            return jsonify({'error': 'forbidden', 'message': gettext('You may not view this page.')}), 403
+        return render_template('403.html'), 403
+
+    from app.utils import landing_refused
+    app.after_request(landing_refused)
+
     @app.errorhandler(404)
     def not_found(e):
         return render_template('404.html'), 404

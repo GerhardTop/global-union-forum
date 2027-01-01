@@ -780,6 +780,11 @@ def forum_thread(thread_id):
                 db.session.flush()
                 notifications.notify(db.session.get(User, parent.user_id), 'reactie', thread_id=thread_id,
                                      post_id=post.id, actor_id=current_user.id)
+            elif parent is None and linked is not None:
+                # PROPOSAL_DIALOGUE: a first-level reaction at a proposal, to its maker.
+                from app import notifications
+                db.session.flush()
+                notifications.notify_reaction(linked, post, current_user.id)
             db.session.commit()
             # Fase E, stap 5b: wie meedoet aan een publiek voorstel gaat het volgen.
             if thread.proposal is not None:

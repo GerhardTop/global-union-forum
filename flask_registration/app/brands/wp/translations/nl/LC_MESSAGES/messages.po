@@ -499,3 +499,10 @@ msgstr "Een aanbeveling is aangepast"
 #, python-format
 msgid "Summary proposal %(statement)s: voting open"
 msgstr "Samenvattende aanbeveling %(statement)s: stemmen open"
+
+msgctxt "notification setting"
+msgid "A reply to your contribution or proposal"
+msgstr "Reactie op je bijdrage of aanbeveling"
+
+msgid "Someone reacted to your proposal %(statement)s."
+msgstr "Er is op je aanbeveling %(statement)s gereageerd."

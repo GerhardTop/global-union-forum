@@ -69,6 +69,9 @@ CATEGORIES = (
     ('betwist', 'moderatie', lazy_gettext('A challenged fact'), lazy_gettext('Senior moderators'), True),
 )
 CATEGORY_KEYS = tuple(c[0] for c in CATEGORIES)
+# PROPOSAL_DIALOGUE: 'reactie' also covers a reaction to your proposal.
+# TRANSLATORS: notification setting: someone replied to your contribution, or reacted to a proposal you made.
+REACTION_LABEL = lazy_pgettext('notification setting', 'A reply to your contribution or proposal')
 EVENT_REPORT = 'eventmelding'
 VERSION = 'versie'
 
@@ -133,6 +136,14 @@ def allowed_categories(user):
             continue
         keys.append(key)
     return keys
+
+
+def shown_categories(user):
+    """The rows of the settings page for this user, as CATEGORIES; with
+    PROPOSAL_DIALOGUE on 'reactie' names the reaction to your proposal too."""
+    allowed = set(allowed_categories(user))
+    return [(row[0], row[1], REACTION_LABEL, *row[3:]) if row[0] == 'reactie' and dialogue_enabled() else row
+            for row in CATEGORIES if row[0] in allowed]
 
 
 def save_from_form(user, form):
@@ -247,34 +258,57 @@ def notify_new_version(proposal, actor_id, now=None):
     proposal a day, also with the notification in the app off. Commit niet zelf.
     Returns the rows made or moved."""
     from app import issue_proposals
-    from app.models import Notification
     if not dialogue_enabled() or proposal.is_final:
         return []
     now = now or datetime.utcnow()
-    number = issue_proposals.current_version(proposal)
-    prefix = version_key(proposal.id)
-    out = []
-    for user in version_recipients(proposal):
-        if not _may_receive(user, VERSION, actor_id):
-            continue
-        pref = effective_prefs(user)[VERSION]
-        if not pref['app'] and not pref['email']:
-            continue
-        with db.session.no_autoflush:
-            mine = Notification.query.filter(Notification.user_id == user.id, Notification.category == VERSION,
-                                             Notification.event_key.like(prefix + '%'))
-            row = mine.filter(Notification.read_at.is_(None)).order_by(Notification.id.desc()).first()
-            mailed = mine.filter(Notification.emailed_at >= now - VERSION_EMAIL_GAP).first() is not None
-        if row is None:
-            row = Notification(user_id=user.id, category=VERSION, issue_id=proposal.issue_id,
-                               thread_id=proposal.issue.thread_id if proposal.issue else None)
-            db.session.add(row)
-        row.event_key, row.created_at, row.actor_id, row.in_app = version_key(proposal.id, number), now, actor_id, pref['app']
-        _forget_total()
-        if pref['email'] and not mailed and user.verified and user.email:
-            send_notification_email(user, row)
-        out.append(row)
-    return out
+    key = version_key(proposal.id, issue_proposals.current_version(proposal))
+    rows = [_bundled(user, VERSION, proposal, version_key(proposal.id), key, actor_id, now)
+            for user in version_recipients(proposal)]
+    return [row for row in rows if row is not None]
+
+
+def _bundled(user, category, proposal, prefix, key, actor_id, now, post_id=None):
+    """One notification about a proposal, bundled: the unread one with this
+    prefix moves to the new moment (and key, and post), otherwise a new one. The
+    email at most once per proposal in VERSION_EMAIL_GAP. Returns the row, or
+    None when the user does not want or may not get it. Commit niet zelf."""
+    from app.models import Notification
+    if not _may_receive(user, category, actor_id):
+        return None
+    pref = effective_prefs(user)[category]
+    if not pref['app'] and not pref['email']:
+        return None
+    with db.session.no_autoflush:
+        mine = Notification.query.filter(Notification.user_id == user.id, Notification.category == category,
+                                         Notification.event_key.like(prefix + '%'))
+        row = mine.filter(Notification.read_at.is_(None)).order_by(Notification.id.desc()).first()
+        mailed = mine.filter(Notification.emailed_at >= now - VERSION_EMAIL_GAP).first() is not None
+    if row is None:
+        row = Notification(user_id=user.id, category=category, issue_id=proposal.issue_id,
+                           thread_id=proposal.issue.thread_id if proposal.issue else None)
+        db.session.add(row)
+    row.event_key, row.created_at, row.actor_id, row.in_app, row.post_id = key, now, actor_id, pref['app'], post_id
+    _forget_total()
+    if pref['email'] and not mailed and user.verified and user.email:
+        send_notification_email(user, row)
+    return row
+
+
+def notify_reaction(proposal, post, actor_id, now=None):
+    """PROPOSAL_DIALOGUE: a new first-level reaction at a proposal, to whoever
+    made the proposal (category 'reactie'): not for your own reaction, and for a
+    hidden proposal only when the maker may still see it. Bundled like a new
+    version, with the link to the latest reaction. Commit niet zelf."""
+    from app import issues
+    from app.models import User
+    if not dialogue_enabled() or proposal.created_by_id is None:
+        return None
+    maker = db.session.get(User, proposal.created_by_id)
+    if maker is None or (proposal.is_hidden and not issues.can_hide_proposal(maker, proposal)):
+        return None
+    prefix = f'issueproposal:{int(proposal.id)}:reaction:'
+    return _bundled(maker, 'reactie', proposal, prefix, f'{prefix}{int(post.id)}', actor_id,
+                    now or datetime.utcnow(), post_id=post.id)
 
 
 def emit(category, users, **refs):
@@ -648,7 +682,7 @@ def _tick_line(n, lang):
     event it was (phase, closing, result, threshold, round, and since step
     3a-3 the final vote: ultiem_open, ultiem_result)."""
     from flask import url_for
-    from app.models import Issue, IssueProposal, Thread
+    from app.models import Issue, IssueProposal, Post, Thread
     parts = n.event_key.split(':')
     source = parts[0]
     if source == 'event':
@@ -680,6 +714,16 @@ def _tick_line(n, lang):
                          else pgettext('notification subject', 'a proposal'))
             # TRANSLATORS: notification: a proposal you reacted to or support got a new version; %(statement)s is its statement, in quotes.
             return gettext('The proposal %(statement)s has been changed.', statement=statement), url
+        if len(parts) > 2 and parts[2] == 'reaction':
+            # PROPOSAL_DIALOGUE: a reaction to your proposal, with the link to that reaction.
+            post = db.session.get(Post, n.post_id) if n.post_id is not None else None
+            if post is not None:
+                from app.routes.forum import post_url
+                url = post_url(post)
+            statement = (i18n.quoted(content_i18n.display(ip, 'statement', i18n.normalize(lang))) if ip is not None
+                         else pgettext('notification subject', 'a proposal'))
+            # TRANSLATORS: notification to whoever made a proposal: someone reacted to it; %(statement)s is its statement, in quotes.
+            return gettext('Someone reacted to your proposal %(statement)s.', statement=statement), url
         return gettext('Your proposal on %(title)s has enough support and is on the voting list.', title=t), url
     kind = parts[2]
     if kind == 'ultiem_open':
@@ -766,6 +810,8 @@ def email_for(user, n):
         url = open_url(notification=n)
         system = n.category in SYSTEM_CATEGORIES
         subject = str((_SYSTEM_SUBJECTS if system else _SUBJECTS)[n.category])
+        if n.category == 'reactie' and n.event_key:
+            subject = str(_SUBJECTS['voorstel'])   # a reaction to your proposal
         note = (str(_SYSTEM_NOTES[n.category]) if n.category in _SYSTEM_NOTES else None) if system else None
         html = render_template('email/notification.html', lang=lang, text=text, url=url, note=note,
                                system=system, settings_url=tenants.external_url('profile.notificaties'))

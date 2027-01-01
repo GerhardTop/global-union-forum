@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 15:00+0100\n"
+"POT-Creation-Date: 2027-01-01 17:07+0100\n"
 "PO-Revision-Date: 2027-01-01 14:30+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt\n"
@@ -23,7 +23,13 @@ msgstr ""
 msgid "Please log in to access this page."
 msgstr "Inicia sessão para aceder a esta página."
 
-#: app/__init__.py:1025
+#. TRANSLATORS: the one sentence on the page for someone who may not see it
+#. (403).
+#: app/__init__.py:1014 app/templates/403.html:10
+msgid "You may not view this page."
+msgstr "Não podes ver esta página."
+
+#: app/__init__.py:1039
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Demasiadas tentativas. Tenta de novo daqui a um minuto."
 
@@ -1143,7 +1149,7 @@ msgstr "O teu facto é contestado ou resolvido"
 msgid "A proposal you reacted to or support has been changed"
 msgstr "Uma proposta a que reagiste ou que apoias foi alterada"
 
-#: app/notifications.py:56 app/notifications.py:747
+#: app/notifications.py:56 app/notifications.py:791
 msgid "News about an event you take part in"
 msgstr "Novidades de um evento em que participas"
 
@@ -1155,7 +1161,7 @@ msgstr "Denúncias sobre o teu evento"
 
 #. TRANSLATORS: notification setting: the chart you asked for with "Other
 #. chart" or "Ask for a chart".
-#: app/notifications.py:62 app/notifications.py:753
+#: app/notifications.py:62 app/notifications.py:797
 msgid "The chart you asked for"
 msgstr "O gráfico que pediste"
 
@@ -1183,91 +1189,105 @@ msgstr "Moderadores sénior"
 msgid "A challenged fact"
 msgstr "Um facto contestado"
 
-#: app/notifications.py:435
+#. TRANSLATORS: notification setting: someone replied to your contribution, or
+#. reacted to a proposal you made.
+#: app/notifications.py:74
+msgctxt "notification setting"
+msgid "A reply to your contribution or proposal"
+msgstr "Uma resposta à tua contribuição ou proposta"
+
+#: app/notifications.py:469
 msgid "Someone replied to your contribution."
 msgstr "Alguém respondeu à tua contribuição."
 
-#: app/notifications.py:436
+#: app/notifications.py:470
 msgid "Your fact is being challenged."
 msgstr "O teu facto está a ser contestado."
 
-#: app/notifications.py:437
+#: app/notifications.py:471
 msgid "Your challenged fact has been resolved."
 msgstr "O teu facto contestado foi resolvido."
 
-#: app/notifications.py:438
+#: app/notifications.py:472
 msgid "A new report to handle."
 msgstr "Uma nova denúncia para tratar."
 
 #. TRANSLATORS: notification for moderators, also the subject of its email
 #. without the full stop.
-#: app/notifications.py:440
+#: app/notifications.py:474
 msgid "The AI hid a contribution as spam."
 msgstr "A IA ocultou uma contribuição como spam."
 
-#: app/notifications.py:441
+#: app/notifications.py:475
 msgid "A new objection to a decision."
 msgstr "Uma nova contestação a uma decisão."
 
-#: app/notifications.py:442
+#: app/notifications.py:476
 msgid "A fact is being challenged."
 msgstr "Um facto está a ser contestado."
 
 #. TRANSLATORS: notification for the organiser of an event: something new on
 #. the manage page of their event.
-#: app/notifications.py:444
+#: app/notifications.py:478
 msgid "A new report about your event."
 msgstr "Uma nova denúncia sobre o teu evento."
 
 #. TRANSLATORS: notification: the chart you asked for has been found and added
 #. to the issue.
-#: app/notifications.py:446
+#: app/notifications.py:480
 msgid "The chart you asked for is ready."
 msgstr "O gráfico que pediste está pronto."
 
 #. TRANSLATORS: notification: no chart was found for your request ("Other
 #. chart" or "Ask for a chart").
-#: app/notifications.py:448
+#: app/notifications.py:482
 msgid "No suitable chart found."
 msgstr "Não foi encontrado nenhum gráfico adequado."
 
-#: app/notifications.py:470
+#: app/notifications.py:504
 msgid "New notification."
 msgstr "Nova notificação."
 
-#: app/notifications.py:670
+#: app/notifications.py:704
 msgctxt "notification subject"
 msgid "an issue"
 msgstr "uma questão"
 
-#: app/notifications.py:672 app/notifications.py:680
+#: app/notifications.py:706 app/notifications.py:714 app/notifications.py:724
 msgctxt "notification subject"
 msgid "a proposal"
 msgstr "uma proposta"
 
 #. TRANSLATORS: notification: a proposal you reacted to or support got a new
 #. version; %(statement)s is its statement, in quotes.
-#: app/notifications.py:682
+#: app/notifications.py:716
 #, python-format
 msgid "The proposal %(statement)s has been changed."
 msgstr "A proposta %(statement)s foi alterada."
 
-#: app/notifications.py:683
+#. TRANSLATORS: notification to whoever made a proposal: someone reacted to it;
+#. %(statement)s is its statement, in quotes.
+#: app/notifications.py:726
+#, python-format
+msgid "Someone reacted to your proposal %(statement)s."
+msgstr "Alguém respondeu à tua proposta %(statement)s."
+
+#: app/notifications.py:727
 #, python-format
 msgid "Your proposal on %(title)s has enough support and is on the voting list."
 msgstr "A tua proposta sobre %(title)s tem apoio suficiente e está na lista de votação."
 
-#: app/notifications.py:686
+#: app/notifications.py:730
 #, python-format
 msgid "The final vote on %(title)s has started."
 msgstr "Começou a votação final sobre %(title)s."
 
-#: app/notifications.py:688
+#: app/notifications.py:732
 #, python-format
 msgid "The final vote on %(title)s has concluded."
 msgstr "Terminou a votação final sobre %(title)s."
 
-#: app/notifications.py:690
+#: app/notifications.py:734
 #, python-format
 msgid "Voting on %(title)s closes within 24 hours."
 msgstr "A votação sobre %(title)s fecha dentro de 24 horas."
@@ -1275,181 +1295,181 @@ msgstr "A votação sobre %(title)s fecha dentro de 24 horas."
 #. TRANSLATORS: a notification: the vote on an issue is over; %(title)s is its
 #. quoted title. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave
 #. "de" out before it.
-#: app/notifications.py:693
+#: app/notifications.py:737
 #, python-format
 msgid "The outcome of %(title)s is in."
 msgstr "Já se conhece o resultado de %(title)s."
 
-#: app/notifications.py:697
+#: app/notifications.py:741
 #, python-format
 msgid "A new voting round on your proposal %(title)s has opened."
 msgstr "Abriu uma nova ronda de votação sobre a tua proposta %(title)s."
 
-#: app/notifications.py:698
+#: app/notifications.py:742
 #, python-format
 msgid "A new voting round on your issue %(title)s has opened."
 msgstr "Abriu uma nova ronda de votação sobre a tua questão %(title)s."
 
-#: app/notifications.py:699
+#: app/notifications.py:743
 #, python-format
 msgid "A new voting round on %(title)s has opened."
 msgstr "Abriu uma nova ronda de votação sobre %(title)s."
 
-#: app/notifications.py:704
+#: app/notifications.py:748
 #, python-format
 msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
 msgstr "A tua proposta %(title)s passa à fase seguinte: %(phase)s."
 
-#: app/notifications.py:705
+#: app/notifications.py:749
 #, python-format
 msgid "Your issue %(title)s moves on to the next phase: %(phase)s."
 msgstr "A tua questão %(title)s passa à fase seguinte: %(phase)s."
 
-#: app/notifications.py:706
+#: app/notifications.py:750
 #, python-format
 msgid "%(title)s has moved to a new phase: %(phase)s."
 msgstr "%(title)s passou a uma nova fase: %(phase)s."
 
 #. TRANSLATORS: in a notification, when the event no longer exists: "an event"
 #. instead of its name.
-#: app/notifications.py:719
+#: app/notifications.py:763
 msgctxt "notification subject"
 msgid "an event"
 msgstr "um evento"
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event, %(title)s the new issue, both in quotes.
-#: app/notifications.py:726
+#: app/notifications.py:770
 #, python-format
 msgid "A new issue in the event %(name)s: %(title)s."
 msgstr "Uma nova questão no evento %(name)s: %(title)s."
 
 #. TRANSLATORS: notification to a participant of an event when the new issue is
 #. gone again.
-#: app/notifications.py:729
+#: app/notifications.py:773
 #, python-format
 msgid "A new issue was added to the event %(name)s."
 msgstr "Foi acrescentada uma nova questão ao evento %(name)s."
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event in quotes, %(phase)s the name of the phase.
-#: app/notifications.py:733
+#: app/notifications.py:777
 #, python-format
 msgid "All issues of the event %(name)s have moved to a new phase: %(phase)s."
 msgstr "Todas as questões do evento %(name)s passaram a uma nova fase: %(phase)s."
 
-#: app/notifications.py:740
+#: app/notifications.py:784
 msgctxt "email subject"
 msgid "A reply to your contribution"
 msgstr "Uma resposta à tua contribuição"
 
-#: app/notifications.py:741
+#: app/notifications.py:785
 msgid "News about your proposal"
 msgstr "Novidades sobre a tua proposta"
 
-#: app/notifications.py:742
+#: app/notifications.py:786
 msgid "News about an issue you follow"
 msgstr "Novidades sobre uma questão que segues"
 
-#: app/notifications.py:743
+#: app/notifications.py:787
 msgctxt "email subject"
 msgid "The outcome of an issue you follow"
 msgstr "O resultado de uma questão que segues"
 
-#: app/notifications.py:744
+#: app/notifications.py:788
 msgid "News about your fact"
 msgstr "Novidades sobre o teu facto"
 
 #. TRANSLATORS: email subject: a proposal you reacted to or support got a new
 #. version.
-#: app/notifications.py:746
+#: app/notifications.py:790
 msgid "A proposal has been changed"
 msgstr "Uma proposta foi alterada"
 
-#: app/notifications.py:748
+#: app/notifications.py:792
 msgctxt "email subject"
 msgid "A new report to handle"
 msgstr "Uma nova denúncia para tratar"
 
 #. TRANSLATORS: email subject for moderators.
-#: app/notifications.py:750
+#: app/notifications.py:794
 msgid "The AI hid a contribution as spam"
 msgstr "A IA ocultou uma contribuição como spam"
 
-#: app/notifications.py:751
+#: app/notifications.py:795
 msgctxt "email subject"
 msgid "A new objection to a decision"
 msgstr "Uma nova contestação a uma decisão"
 
-#: app/notifications.py:752
+#: app/notifications.py:796
 msgid "A fact is being challenged"
 msgstr "Um facto está a ser contestado"
 
-#: app/notifications.py:800
+#: app/notifications.py:846
 msgid "You have received a warning"
 msgstr "Recebeste um aviso"
 
-#: app/notifications.py:801
+#: app/notifications.py:847
 msgid "You have been suspended"
 msgstr "A tua conta foi suspensa"
 
 #. TRANSLATORS: email subject: a moderator allowed your request to organise
 #. events.
-#: app/notifications.py:803
+#: app/notifications.py:849
 msgid "You may organise events"
 msgstr "Podes organizar eventos"
 
 #. TRANSLATORS: email subject: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:805
+#: app/notifications.py:851
 msgid "Your request to organise events"
 msgstr "O teu pedido para organizar eventos"
 
-#: app/notifications.py:808
+#: app/notifications.py:854
 msgid "This warning is about the forum rules."
 msgstr "Este aviso diz respeito às regras do fórum."
 
-#: app/notifications.py:809
+#: app/notifications.py:855
 msgid "Until then you can still read, but not contribute or vote."
 msgstr "Até lá podes continuar a ler, mas não contribuir nem votar."
 
 #. TRANSLATORS: email, under the line that you may organise events now.
-#: app/notifications.py:811
+#: app/notifications.py:857
 msgid "You can make a new event on the page Events."
 msgstr "Podes criar um novo evento na página Eventos."
 
-#: app/notifications.py:849
+#: app/notifications.py:895
 msgid "A moderator has sent you a warning."
 msgstr "A moderação enviou-te um aviso."
 
-#: app/notifications.py:850
+#: app/notifications.py:896
 #, python-format
 msgid "A moderator has sent you a warning: “%(message)s”"
 msgstr "A moderação enviou-te um aviso: «%(message)s»"
 
-#: app/notifications.py:853
+#: app/notifications.py:899
 msgid "You have been suspended."
 msgstr "A tua conta foi suspensa."
 
-#: app/notifications.py:854 app/notifications.py:866
+#: app/notifications.py:900 app/notifications.py:912
 #, python-format
 msgid "Reason: %(reason)s"
 msgstr "Motivo: %(reason)s"
 
-#: app/notifications.py:855 app/templates/base.html:76
+#: app/notifications.py:901 app/templates/base.html:76
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "A tua conta está suspensa até %(until)s."
 
 #. TRANSLATORS: notification: a moderator allowed your request; "Events" is the
 #. page /events.
-#: app/notifications.py:861
+#: app/notifications.py:907
 msgid "Your request has been allowed: you may organise events now."
 msgstr "O teu pedido foi aceite: já podes organizar eventos."
 
 #. TRANSLATORS: notification: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:864
+#: app/notifications.py:910
 msgid "Your request to organise events has been rejected."
 msgstr "O teu pedido para organizar eventos foi recusado."
 
@@ -2467,50 +2487,50 @@ msgstr "Resposta inválida: a contribuição a que estás a responder não exist
 
 #. TRANSLATORS: for screen readers, once, when contributions of others appear
 #. in the discussion by themselves.
-#: app/routes/forum.py:1434
+#: app/routes/forum.py:1439
 #, python-format
 msgid "%(num)d new reaction"
 msgid_plural "%(num)d new reactions"
 msgstr[0] "%(num)d nova reação"
 msgstr[1] "%(num)d novas reações"
 
-#: app/routes/forum.py:1677
+#: app/routes/forum.py:1682
 msgid "The statement of a proposal can only be changed in the revision phase."
 msgstr "A afirmação de uma proposta só pode ser alterada na fase de revisão."
 
-#: app/routes/forum.py:1679
+#: app/routes/forum.py:1684
 msgid "This post already has replies, so it can no longer be edited."
 msgstr "Esta contribuição já tem respostas, por isso já não pode ser editada."
 
-#: app/routes/forum.py:1680
+#: app/routes/forum.py:1685
 msgid "A moved or hidden post cannot be edited. You can object instead."
 msgstr "Uma contribuição movida ou ocultada não pode ser editada. Em vez disso, podes apresentar uma contestação."
 
-#: app/routes/forum.py:1759 app/templates/forum/_post.html:75
+#: app/routes/forum.py:1764 app/templates/forum/_post.html:75
 #, python-format
 msgid "edited %(when)s"
 msgstr "editado %(when)s"
 
-#: app/routes/forum.py:1955 app/routes/issues.py:475 app/routes/issues.py:503
+#: app/routes/forum.py:1960 app/routes/issues.py:475 app/routes/issues.py:503
 msgid "Give a reason for your report."
 msgstr "Indica um motivo para a tua denúncia."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1968 app/routes/issues.py:484 app/routes/issues.py:512
+#: app/routes/forum.py:1973 app/routes/issues.py:484 app/routes/issues.py:512
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Obrigado. A moderação vai analisar e, se for necessário, remover."
 
-#: app/routes/forum.py:2394
+#: app/routes/forum.py:2399
 msgid "Choose a reason (and keep the note under 500 characters)."
 msgstr "Escolhe um motivo (e mantém a nota abaixo dos 500 caracteres)."
 
-#: app/routes/forum.py:2396
+#: app/routes/forum.py:2401
 msgid "You already disputed this fact; a moderator will look at it."
 msgstr "Já contestaste este facto; a moderação vai analisá-lo."
 
-#: app/routes/forum.py:2400
+#: app/routes/forum.py:2405
 msgid "Thank you. A moderator will look at your objection; the fact stays visible meanwhile."
 msgstr "Obrigado. A moderação vai analisar a tua contestação; entretanto, o facto continua visível."
 
@@ -2636,14 +2656,14 @@ msgstr "Obrigado. Já podes participar na conversa."
 msgid "Current password is incorrect."
 msgstr "A palavra-passe atual está incorreta."
 
-#: app/routes/profile.py:307 app/templates/_header.html:67
+#: app/routes/profile.py:306 app/templates/_header.html:67
 #, python-format
 msgid "Notifications, %(num)d new"
 msgid_plural "Notifications, %(num)d new"
 msgstr[0] "Notificações, %(num)d nova"
 msgstr[1] "Notificações, %(num)d novas"
 
-#: app/routes/profile.py:308 app/templates/_header.html:67
+#: app/routes/profile.py:307 app/templates/_header.html:67
 #: app/templates/meldingen.html:13 app/templates/meldingen.html:18
 #: app/templates/meldingen_samenvatting.html:12
 #: app/templates/notificaties.html:17 app/templates/notificaties.html:18
@@ -2653,7 +2673,7 @@ msgstr "Notificações"
 
 #. TRANSLATORS: for screen readers on the event page, when new issues appear in
 #. the list.
-#: app/routes/profile.py:323
+#: app/routes/profile.py:322
 #, python-format
 msgid "%(num)d new issue"
 msgid_plural "%(num)d new issues"
@@ -2662,11 +2682,11 @@ msgstr[1] "%(num)d novas questões"
 
 #. TRANSLATORS: one row in the list of notifications that opens the latest
 #. summary.
-#: app/routes/profile.py:349
+#: app/routes/profile.py:348
 msgid "Your weekly summary."
 msgstr "O teu resumo semanal."
 
-#: app/routes/profile.py:349
+#: app/routes/profile.py:348
 msgid "Your daily summary."
 msgstr "O teu resumo diário."
 
@@ -2731,6 +2751,16 @@ msgstr "Preenche todos os campos."
 msgid "Check your inbox for a confirmation link."
 msgstr "Consulta a tua caixa de entrada: enviámos-te um link de confirmação."
 
+#. title of the page for someone who may not see a page (403).
+#: app/templates/403.html:3 app/templates/403.html:9
+msgid "No access"
+msgstr "Sem acesso"
+
+#: app/templates/403.html:12 app/templates/404.html:15
+#: app/templates/500.html:15
+msgid "Back to homepage"
+msgstr "Voltar à página inicial"
+
 #: app/templates/404.html:2
 msgid "Page not found"
 msgstr "Página não encontrada"
@@ -2742,10 +2772,6 @@ msgstr "Esta página<br><em>não existe</em>"
 #: app/templates/404.html:12
 msgid "The page you're looking for has been moved, removed, or never existed. Head back to the homepage and try again."
 msgstr "A página que procuras foi movida, removida ou nunca existiu. Volta à página inicial e tenta de novo."
-
-#: app/templates/404.html:15 app/templates/500.html:15
-msgid "Back to homepage"
-msgstr "Voltar à página inicial"
 
 #: app/templates/500.html:2
 msgid "Something went wrong"
