@@ -295,15 +295,15 @@ _TRANSLATE_TASK = '<source>\n{source}\n</source>'
 _ENGLISH_REPLY = ('Sorry', 'As an AI', 'Here is', "Here's", 'Here are', 'Translation:')
 _ENGLISH_FIRST_PERSON = ('I ', "I'm")
 _ORDINARY_START = {'it': ('I ',), 'pl': ('I ',)}
-_OWN_REPLY = {
-    'nl': ('Hier is ',),
-    'de': ('Hier ist ',),
-    'es': ('Lo siento', 'Aqu\u00ed est\u00e1'),
-    'fr': ('Voici',),
+_OWN_REPLY = dict(
+    nl=('Hier is ',),
+    de=('Hier ist ',),
+    es=('Lo siento', 'Aqu\u00ed est\u00e1'),
+    fr=('Voici',),
     # Japanese and Korean: "I am sorry", "the following is", "translation:".
-    'ja': ('\u7533\u3057\u8a33', '\u4ee5\u4e0b\u306f', '\u7ffb\u8a33\uff1a', '\u7ffb\u8a33:'),
-    'ko': ('\uc8c4\uc1a1\ud569\ub2c8\ub2e4', '\ub2e4\uc74c\uc740', '\ubc88\uc5ed:'),
-}
+    ja=('\u7533\u3057\u8a33', '\u4ee5\u4e0b\u306f', '\u7ffb\u8a33\uff1a', '\u7ffb\u8a33:'),
+    ko=('\uc8c4\uc1a1\ud569\ub2c8\ub2e4', '\ub2e4\uc74c\uc740', '\ubc88\uc5ed:'),
+)
 # A first person opening: never right for a short field (a title does not
 # start with "I"), but a text often does ("Ik steun ..." is "I support ...").
 # The English one in every language but those above, the German and French one
@@ -331,7 +331,8 @@ def _openings(lang):
     ordinary = _ORDINARY_START.get(lang, ())
     replies = tuple(o for o in _ENGLISH_REPLY if o not in ordinary) + _OWN_REPLY.get(lang, ())
     first_person = tuple(o for o in _ENGLISH_FIRST_PERSON if o not in ordinary) + _FIRST_PERSON.get(lang, ())
-    assistant = (_ASSISTANT['en'],) + ((_ASSISTANT[lang],) if lang in _ASSISTANT and lang != 'en' else ())
+    own = _ASSISTANT.get(lang)
+    assistant = (_ASSISTANT.get('en'),) + ((own,) if own is not None and own is not _ASSISTANT.get('en') else ())
     return replies, first_person, assistant
 _QUOTES = ('"', "'", '\u201c', '\u201d', '\u2018', '\u2019', '\u00ab', '\u00bb', '\u201e')
 
