@@ -263,7 +263,7 @@ def main():
                     row['name'] = main_routes.country_name(row, lang)
                     row['climate_text'], row['icc_text'] = labels[row['climate']], labels[row['icc']]
                     row['level_text'] = labels[row['level_class']]
-                    row['tariff_text'] = labels['na'] if row['tariff'] is None else percent(row['tariff'])
+                    row['tariff_text'] = labels['na'] if row['tariff'] is None else percent(None, row['tariff'])
                 date_text = i18n.format_date(main_routes.SCORECARD_DATE, 'long')
                 month = i18n.format_date(main_routes.SCORECARD_DATE, 'MMMM y')
                 make_excel(rows, lang, labels, [headings['climate'], headings['icc'], headings['tariff']], date_text)
