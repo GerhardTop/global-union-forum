@@ -118,8 +118,8 @@ def normalize(code):
 
 
 def babel_locale(code):
-    """The locale for Babel's names of countries and languages and its list
-    patterns in language `code`: its "format" in the register (pt: pt_PT, so
+    """The locale for Babel's names of countries and languages in language
+    `code`: its "format" in the register (pt: pt_PT, so
     "Polónia" and not the Brazilian "Polônia"), else the code itself. Unlike
     format_locale, a language that is not enabled keeps its own code."""
     entry = _register().get(str(code)) or {}
@@ -245,10 +245,10 @@ def quoted_list(texts, limit=3):
     names = [quoted(t) for t in texts]
     lang = current() or 'en'
     if len(names) <= limit:
-        return format_list(names, locale=babel_locale(lang)) if names else ''
+        return format_list(names, locale=lang) if names else ''
     rest = len(names) - limit
     # The first ones with the separator of the language (", " and in Japanese "、").
-    middle = Locale.parse(babel_locale(lang)).list_patterns['standard']['middle']
+    middle = Locale.parse(lang).list_patterns['standard']['middle']
     first = names[0]
     for name in names[1:limit]:
         first = middle.format(first, name)

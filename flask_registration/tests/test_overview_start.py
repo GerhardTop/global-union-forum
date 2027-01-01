@@ -125,10 +125,12 @@ def test_a_country_in_a_sentence_takes_its_article_and_preposition(app, people):
     assert countries.in_phrase('NL', 'fr') == 'aux Pays-Bas'
     assert countries.in_phrase('CA', 'fr') == 'au Canada' and countries.in_phrase('CU', 'fr') == 'à Cuba'
     assert countries.in_phrase('IS', 'en') is None and countries.in_phrase('NL', 'nl') is None
+    assert countries.in_phrase('NL', 'pt') == 'nos Países Baixos' and countries.in_phrase('PT', 'pt') is None
     # Every phrase starts with a preposition of its language and names the country.
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'app', 'data',
                         'landenlijst_data.json')
-    starts = {'en': ('in the ',), 'de': ('in ', 'im ', 'auf '), 'es': ('en ',), 'fr': ('en ', 'au ', 'aux ', 'à ')}
+    starts = {'en': ('in the ',), 'de': ('in ', 'im ', 'auf '), 'es': ('en ',), 'fr': ('en ', 'au ', 'aux ', 'à '),
+              'pt': ('em ', 'no ', 'na ', 'nos ', 'nas ')}
     with tenants.activate('wp'), app.test_request_context('/', base_url=WP):
         for row in json.load(open(path, encoding='utf-8')):
             for lang, phrase in (row.get('in') or {}).items():
@@ -138,7 +140,8 @@ def test_a_country_in_a_sentence_takes_its_article_and_preposition(app, people):
                     assert countries.display_name(row['iso'], lang) in phrase, (row['iso'], lang, phrase)
     expected = {'en': 'There is no issue about ‘Defence’ in the United States yet.',
                 'nl': 'Er is nog geen vraagstuk over ‘Defensie’ in Verenigde Staten.',
-                'de': 'in den Vereinigten Staaten', 'es': 'en los Estados Unidos', 'fr': 'aux États-Unis'}
+                'de': 'in den Vereinigten Staaten', 'es': 'en los Estados Unidos', 'fr': 'aux États-Unis',
+                'pt': 'nos Estados Unidos'}
     for lang, text in expected.items():
         page = _get(_client(app, lang=lang), '/gesprekken?thema=defensie&gebied=country&land=US')
         assert text in ' '.join(page.split()), lang
