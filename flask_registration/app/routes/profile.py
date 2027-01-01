@@ -260,10 +260,9 @@ def notificaties():
         notifications.save_from_form(current_user, request.form)
         db.session.commit()
         return redirect(back, code=303)
-    allowed = set(notifications.allowed_categories(current_user))
     return render_template(
         "notificaties.html", back_url=back,
-        categories=[c for c in notifications.CATEGORIES if c[0] in allowed],
+        categories=notifications.shown_categories(current_user),
         prefs=notifications.effective_prefs(current_user),
         frequency=notifications.summary_frequency(current_user),
     )

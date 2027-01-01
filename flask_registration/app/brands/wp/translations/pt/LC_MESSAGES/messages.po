@@ -503,3 +503,9 @@ msgstr "Uma recomendação foi alterada"
 msgid "Summary proposal %(statement)s: voting open"
 msgstr "Recomendação de síntese %(statement)s: votação aberta"
 
+msgctxt "notification setting"
+msgid "A reply to your contribution or proposal"
+msgstr "Uma resposta à tua contribuição ou recomendação"
+
+msgid "Someone reacted to your proposal %(statement)s."
+msgstr "Alguém respondeu à tua recomendação %(statement)s."

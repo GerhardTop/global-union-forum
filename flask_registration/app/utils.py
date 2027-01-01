@@ -282,3 +282,41 @@ def pop_return():
     """The kept path (once), or None."""
     from flask import session
     return safe_next(session.pop(RETURN_KEY, None), None)
+
+
+# After signing in: the path someone is sent back to. When this account may not
+# open it (403), they go to the homepage instead (app/__init__.py).
+LANDING_KEY = 'landing'
+# Steps between signing in and that page; they do not use it up.
+_LANDING_STEPS = {'auth.kies_gebruikersnaam', 'auth.kies_land'}
+
+
+def land_on(path):
+    """Right after signing in: where to, `path` (already safe) or the homepage."""
+    from flask import session, url_for
+    session.pop(LANDING_KEY, None)
+    if not path:
+        return url_for('main.index')
+    session[LANDING_KEY] = path
+    return path
+
+
+def landing_refused(response):
+    """after_request: the first page after signing in that this account may not
+    open (403) becomes a redirect to the homepage. Any other page shown in
+    between uses the kept path up. Only a redirect to our own homepage, never
+    to the kept path."""
+    from flask import redirect, request, session, url_for
+    from app import sessions
+    kept = session.get(LANDING_KEY)
+    if kept is None or request.method != 'GET' or request.endpoint in (None, 'static') or sessions.is_background():
+        return response
+    if request.full_path.rstrip('?') == kept.split('#')[0].rstrip('?'):
+        session.pop(LANDING_KEY)
+        if response.status_code == 403:
+            home = redirect(url_for('main.index'))
+            home.headers['Cache-Control'] = 'no-store'
+            return home
+    elif response.status_code == 200 and request.endpoint not in _LANDING_STEPS:
+        session.pop(LANDING_KEY)
+    return response

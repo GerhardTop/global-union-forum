@@ -1003,6 +1003,20 @@ def create_app():
         content_security_policy=_csp,
     )
 
+    @app.errorhandler(403)
+    def forbidden(e):
+        """The page "No access"; a request of a script or an address for machines gets no HTML page."""
+        if e.response is not None or request.blueprint == 'intern':
+            return e
+        if (request.headers.get('X-Requested-With') or request.headers.get('X-GU-Background') or request.is_json
+                or request.accept_mimetypes.best == 'application/json'):
+            # TRANSLATORS: the one sentence on the page for someone who may not see it (403).
+            return jsonify({'error': 'forbidden', 'message': gettext('You may not view this page.')}), 403
+        return render_template('403.html'), 403
+
+    from app.utils import landing_refused
+    app.after_request(landing_refused)
+
     @app.errorhandler(404)
     def not_found(e):
         return render_template('404.html'), 404
@@ -1121,7 +1135,12 @@ def create_app():
     from app.utils import linkify
     app.jinja_env.filters['linkify'] = linkify
 
-    def decimal_filter(value, digits=0):
+    # pass_context: Jinja works out a filter on a constant (80|percent) when it compiles the
+    # template, so the language of the first reader would stay for everyone.
+    from jinja2 import pass_context
+
+    @pass_context
+    def decimal_filter(_context, value, digits=0):
         """Step 1q: a number in the reader's language with a fixed number of
         decimals (Babel), as on the country overview (2.50 is 2,50 in nl)."""
         if value is None:
@@ -1131,7 +1150,8 @@ def create_app():
         return format_decimal(value, format=pattern, locale=i18n.format_locale(i18n.current()))
     app.jinja_env.filters['decimal'] = decimal_filter
 
-    def percent_filter(value):
+    @pass_context
+    def percent_filter(_context, value):
         """A whole percentage in the reader's language (2 is 2% in nl, 2 % in de)."""
         from app.charts import format_value
         return format_value(value, i18n.format_locale(i18n.current()), '%', decimals=0)

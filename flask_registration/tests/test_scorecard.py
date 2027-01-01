@@ -218,3 +218,18 @@ def test_the_excel_file_has_the_same_tariffs(app, lang, name):
     # The notes and the conditional colours of the earlier columns are still there.
     assert all(sheet[c].comment for c in ('B3', 'C3', 'D3', 'B4', 'C4', 'D4'))
     assert len(sheet.conditional_formatting) == 3
+
+
+def test_a_fixed_number_follows_the_language_of_each_reader(client):
+    """A number that is a constant in the template (80|percent) is worked out per reader,
+    not once in the language of whoever opened the page first after a start."""
+    from flask_babel import refresh
+    client.application.jinja_env.cache.clear()
+    pages = {}
+    for lang in ('de', 'nl', 'en'):
+        client.get(f'/lang/{lang}')
+        refresh()
+        pages[lang] = client.get('/manifest').get_data(as_text=True)
+    client.application.jinja_env.cache.clear()
+    assert '80\xa0%' in pages['de']
+    assert '80%-drempel' in pages['nl'] and '80% threshold' in pages['en']
