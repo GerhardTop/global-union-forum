@@ -400,7 +400,9 @@ def next_phase(code):
     from app import event_manage
     return render_template('events/next_phase.html', event=event, phase_label=label, upcoming=upcoming,
                            manage_back=event_manage.can_open(event, current_user),
-                           current=events.current_phase(event), to_voting=upcoming == 'stemmen')
+                           current=events.current_phase(event), to_voting=upcoming == 'stemmen',
+                           # The final vote: the issues without a summary proposal go to the follow-up.
+                           passed_over=events.without_summary(event) if upcoming == 'eindstemming' else 0)
 
 
 # ── K28 (EVENT_MANUAL_CLOSE): closing an event by hand, and opening it again ──

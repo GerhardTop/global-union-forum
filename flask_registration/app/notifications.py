@@ -258,7 +258,7 @@ def notify_new_version(proposal, actor_id, now=None):
     proposal a day, also with the notification in the app off. Commit niet zelf.
     Returns the rows made or moved."""
     from app import issue_proposals
-    if not dialogue_enabled() or proposal.is_final:
+    if not dialogue_enabled():
         return []
     now = now or datetime.utcnow()
     key = version_key(proposal.id, issue_proposals.current_version(proposal))
@@ -566,6 +566,15 @@ def _users(ids):
             if u is not None]
 
 
+def _told_by_event(issue):
+    """The users with a notification of the event about the phase this issue is in now."""
+    from app.models import Notification
+    if issue.event_id is None or issue.phase_started_at is None:
+        return set()
+    key = f'event:{issue.event_id}:phase:{issue.phase}:{issue.phase_started_at.isoformat(timespec="seconds")}'
+    return {uid for (uid,) in db.session.query(Notification.user_id).filter(Notification.event_key == key)}
+
+
 def _emit_issue(issue, since, now):
     from app import issue_lifecycle
     types = {c['type'] for c in issue_lifecycle.changes(issue, since, now)}
@@ -584,10 +593,23 @@ def _emit_issue(issue, since, now):
         emit('uitslag', _users(followers | {initiator}), event_key=f'issue:{issue.id}:result:{started}', **refs)
     # Step 3a-3: the final vote on the summarizing proposal (de eindstemming),
     # keyed on the same moments changes() detects them by.
-    if types & {'ultiem_open', 'ultiem_uitslag'}:
+    if types & {'ultiem_gedaan', 'ultiem_open', 'ultiem_uitslag'}:
         from app import issue_proposals
         final = issue_proposals.final_proposal(issue)
-        if final is not None and 'ultiem_open' in types and final.created_at:
+        if final is not None and 'ultiem_gedaan' in types:
+            # FINAL_VOTE_PHASE: everyone can react to it now; not to whoever made it.
+            # Opening the proposal reads it, so the key is that of the proposal.
+            emit('gevolgd', _users(followers - {final.created_by_id}),
+                 event_key=f'issueproposal:{final.id}:ultiem_placed', **refs)
+        if final is not None and 'ultiem_open' in types and issue.has_final_phase:
+            # The start of the phase: once per person, also for the initiator, and not
+            # for whoever already heard it from the event (events.notify_phase).
+            told = _told_by_event(issue)
+            emit('gevolgd', _users(followers - {initiator} - told),
+                 event_key=f'issue:{issue.id}:ultiem_open:{started}', **refs)
+            emit('voorstel', _users({initiator} - told),
+                 event_key=f'issue:{issue.id}:voorstel:phase:{issue.phase}:{started}', **refs)
+        elif final is not None and 'ultiem_open' in types and final.created_at:
             emit('gevolgd', others, event_key=f'issue:{issue.id}:ultiem_open:{final.created_at.isoformat()}', **refs)
         if final is not None and 'ultiem_uitslag' in types:
             end = issue_proposals.final_voting_end(final)
@@ -724,6 +746,9 @@ def _tick_line(n, lang):
                          else pgettext('notification subject', 'a proposal'))
             # TRANSLATORS: notification to whoever made a proposal: someone reacted to it; %(statement)s is its statement, in quotes.
             return gettext('Someone reacted to your proposal %(statement)s.', statement=statement), url
+        if len(parts) > 2 and parts[2] == 'ultiem_placed':
+            # TRANSLATORS: notification: the summary proposal of an issue you follow was made and everyone can react to it; %(title)s is the quoted title of the issue.
+            return gettext('The summary proposal on %(title)s is open for reactions.', title=t), url
         return gettext('Your proposal on %(title)s has enough support and is on the voting list.', title=t), url
     kind = parts[2]
     if kind == 'ultiem_open':

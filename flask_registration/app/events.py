@@ -18,6 +18,7 @@ from flask import current_app
 
 from app import db
 from app import tenants
+from app.phases import ALL as phases_all, FINAL
 
 log = logging.getLogger(__name__)
 log.setLevel(logging.INFO)
@@ -27,8 +28,8 @@ CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 CODE_LENGTH = 8
 NAME_MAX = 200
 # The phases in which voting has begun (K7: the setting is then locked).
-_VOTING_BEGUN = ('stemmen', 'samenvatten', 'vervolg')
-_PHASES_ALL = ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg')
+_VOTING_BEGUN = ('stemmen', 'samenvatten', 'eindstemming', 'vervolg')
+_PHASES_ALL = phases_all
 # Step 1j (K19): the voting rules of the event, copied to each of its issues.
 RULE_FIELDS = ('support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote')
 # Step 1r (K27): what happens to the issues after the event, chosen beforehand.
@@ -748,6 +749,9 @@ def _vote_running(issue, now):
     if issue.phase == 'samenvatten':
         final = ip.final_proposal(issue)
         return final is not None and ip.voting_open(final, now=now)
+    if issue.phase == FINAL:
+        # Also with the summary proposal hidden since: the stop then counts when it comes back.
+        return not ip.vote_stopped(issue)
     return False
 
 
@@ -1417,11 +1421,21 @@ def can_step(event, user):
             and not (event.closed_at is not None and manual_close()))   # K28: not while closed
 
 
+def without_summary(event):
+    """How many issues go to the follow-up instead of the final vote: no visible summary proposal."""
+    from app import issue_proposals as ip
+    ids = [i.id for i in event.issues if not i.is_closed and i.archived_at is None and i.has_final_phase
+           and i.phase != 'vervolg']
+    return len(ids) - len(ip.with_summary(ids))
+
+
 def step_forward(event, user, now=None):
     """All issues of the event to the next phase at once (K19): the event's
     phase, and set_phase for every issue that is not closed, archived or an
     old wrapped proposal. Logged; the followers of the event get a
-    notification. Returns the new phase, or None when user may not. Does not
+    notification. An issue without a visible summary proposal goes on to the
+    follow-up at the step to the final vote, and stays there at the next step.
+    Returns the new phase, or None when user may not. Does not
     commit (the caller commits once: one transaction)."""
     from app import issue_lifecycle
     if not can_step(event, user):
@@ -1430,7 +1444,7 @@ def step_forward(event, user, now=None):
     new = next_phase(event)
     event.phase = new
     for issue in event.issues:
-        if _movable(issue) and new in issue.phases:
+        if _movable(issue) and new in issue.phases and not (issue.phase == new == 'vervolg'):
             issue_lifecycle.set_phase(issue, new, now)
     _log(event, user, 'event_next_phase')
     notify_phase(event, new, now, actor_id=user.id)

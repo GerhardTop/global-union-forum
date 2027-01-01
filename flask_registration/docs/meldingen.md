@@ -31,6 +31,8 @@ Besluit Gerhard, 5 december 2026 (bouwstap M1). De meldingen zelf (de soorten, d
 - In de samenvatting is een nieuwe fase één regel: "De fase ‘<naam>’ is begonnen" (bij Stemmen met "tot <datum>").
 - Opgeslagen meldingen bevatten codes, geen tekst: ze tonen vanzelf de nieuwe namen.
 
+- Met FINAL_VOTE_PHASE heet de fase Stemmen overal "Stemmen voorstellen" en is er de fase "Eindstemming" (opdracht Gerhard, 1 januari 2027).
+
 ## Wanneer een melding gelezen is
 
 - Een regel in de lijst linkt via /meldingen/<id>/open: dat zet read_at voor die melding (alleen je eigen; anders 404) en stuurt door naar haar pagina. Werkt zonder JavaScript.
@@ -61,6 +63,15 @@ Opdracht Gerhard, 1 januari 2027, achter de schakelaar PROPOSAL_DIALOGUE.
 - Een reactie op het eerste niveau bij een voorstel geeft een melding aan wie het voorstel maakte: "Er is op je voorstel ‘...’ gereageerd.", met de link naar die reactie. Niet voor je eigen reactie, en bij een verborgen voorstel alleen als de maker het nog mag zien. Een antwoord op een reactie gaat, zoals altijd, naar wie het antwoord krijgt.
 - De bestaande instelling, met het label "Reactie op je bijdrage of voorstel" (schakelaar uit: "Reactie op je bijdrage").
 - Bundelen zoals bij een nieuwe versie: per voorstel hoogstens één ongelezen melding (een volgende reactie geeft die de nieuwe tijd en link) en hoogstens één e-mail per 24 uur. Het voorstel openen leest de melding. event_key `issueproposal:<id>:reaction:<bijdrage>`.
+
+## Het samenvattende voorstel en de eindstemming (1 januari 2027)
+
+Alleen bij een vraagstuk met de fase Eindstemming (FINAL_VOTE_PHASE, docs/vraagstuk-ontwerp.md). Andere vraagstukken houden de meldingen van eerder.
+
+- Geplaatst: de volgers, niet de maker, krijgen "Het samenvattende voorstel bij ‘...’ staat open voor reacties." (soort `gevolgd`), met de link naar het voorstel; dat openen leest de melding. event_key `issueproposal:<id>:ultiem_placed`. In de samenvatting één regel (type `ultiem_gedaan`).
+- Aangepast: dezelfde melding en dezelfde regel als bij een ander voorstel (soort `versie`).
+- "De eindstemming over ‘...’ is begonnen." gaat uit als de fase begint, niet bij het plaatsen. Wie over dezelfde overgang al een andere melding krijgt (de initiatiefnemer over de eigen fase, een deelnemer van het event over de fase van het event), krijgt deze niet.
+- De uitslag komt één keer, bij het sluiten van de eindstemming, ook bij een event. Een vraagstuk dat de eindstemming oversloeg, krijgt geen uitslag van een eindstemming.
 
 ## De AI verborg een bijdrage als spam (31 december 2026)
 

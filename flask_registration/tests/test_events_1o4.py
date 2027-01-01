@@ -143,8 +143,9 @@ def test_a_notification_names_the_phase_as_on_the_phase_bar_in_quotes(app, make_
 def test_the_phase_names_are_those_of_the_phase_bar():
     """One source: the phase bar (issues/_steps.html) and issue_lifecycle.PHASE_LABELS use the same msgids."""
     bar = open('app/templates/issues/_steps.html', encoding='utf-8').read()
-    for msgid in ('Making proposals', 'Adjust the proposals', 'Voting', 'Summary proposal', 'Follow-up'):
+    for msgid in ('Making proposals', 'Adjust the proposals', 'Summary proposal', 'Follow-up'):
         assert f"'{msgid}'" in bar
+    assert "phase_labels['stemmen']" in bar   # its name depends on FINAL_VOTE_PHASE
     assert [str(issue_lifecycle.PHASE_LABELS[code]._args[0]) for code in
             ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg')] == [
         'Making proposals', 'Adjust the proposals', 'Voting', 'Summary proposal', 'Follow-up']
