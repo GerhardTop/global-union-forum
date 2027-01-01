@@ -28,6 +28,16 @@ const check = ([lang, width]) => {
       }
     });
   }
+  const dates = document.querySelector('.gu-manifest__metaDates');
+  if (dates) {
+    const range = document.createRange();
+    range.selectNodeContents(dates);
+    const boxes = [...range.getClientRects()].filter(r => r.width > 0);
+    if (boxes.some(r => r.left < 0 || r.right > width)) problems.push('the dates run outside the screen');
+    const bottoms = boxes.map(r => r.bottom).sort((a, b) => a - b);
+    const lines = bottoms.filter((b, i) => i === 0 || b - bottoms[i - 1] > 8).length;
+    if (lines < 1 || lines > 2) problems.push(`the dates take ${lines} lines`);
+  }
   const surcharge = document.getElementById('surcharge');
   if (surcharge && !visible(surcharge)) problems.push('the heading of the surcharge is not visible');
   const table = document.querySelector('.gu-landen-table');
@@ -57,6 +67,7 @@ const check = ([lang, width]) => {
       const problems = await page.evaluate(check, [lang, width]);
       if (problems.length) out.problems[`${path} ${width}`] = problems;
       if (shots) {
+        if (path === '/manifest') await page.locator('.gu-manifest__hero').screenshot({ path: `${shots}/h-${lang}-${width}.png` });
         if (path === '/manifest') await page.locator('.gu-wet-table-wrap').first().screenshot({ path: `${shots}/m-${lang}-${width}.png` });
         else {
           await page.evaluate(() => window.scrollTo(0, 0));

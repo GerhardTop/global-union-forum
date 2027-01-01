@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 14:28+0100\n"
+"POT-Creation-Date: 2027-01-01 15:00+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -928,7 +928,7 @@ msgstr "Las contraseñas no coinciden."
 
 #. TRANSLATORS: the quotes around a name or a title in running text (a phase,
 #. an issue, an event). Use the usual quotes of your language; keep %(text)s.
-#: app/i18n.py:223
+#: app/i18n.py:232
 #, python-format
 msgctxt "quotes"
 msgid "‘%(text)s’"
@@ -936,14 +936,14 @@ msgstr "«%(text)s»"
 
 #. TRANSLATORS: a list of quoted titles that goes on: %(names)s are the first
 #. three, separated by commas, %(num)d how many more.
-#: app/i18n.py:247
+#: app/i18n.py:256
 #, python-format
 msgid "%(names)s and %(num)d more"
 msgid_plural "%(names)s and %(num)d more"
 msgstr[0] "%(names)s y %(num)d más"
 msgstr[1] "%(names)s y %(num)d más"
 
-#: app/i18n.py:309 app/i18n.py:310 app/templates/events/delete.html:48
+#: app/i18n.py:318 app/i18n.py:319 app/templates/events/delete.html:48
 #: app/templates/issues/verwijderen.html:44
 msgctxt "delete count"
 msgid "proposal"
@@ -951,20 +951,20 @@ msgid_plural "proposals"
 msgstr[0] "propuesta"
 msgstr[1] "propuestas"
 
-#: app/i18n.py:311 app/templates/issues/show.html:99
+#: app/i18n.py:320 app/templates/issues/show.html:99
 #: app/templates/issues/show.html:143 app/templates/issues/show.html:146
 #: app/templates/issues/show.html:147
 msgid "Discussion"
 msgstr "Debate"
 
-#: app/i18n.py:322 app/models.py:306 app/templates/forum/thread.html:35
+#: app/i18n.py:331 app/models.py:306 app/templates/forum/thread.html:35
 #: app/templates/issues/proposal_new.html:15 app/templates/issues/show.html:97
 #: app/templates/moderator/melding_beoordelen.html:19
 #: app/templates/moderator/melding_beoordelen.html:72
 msgid "Issue"
 msgstr "Cuestión"
 
-#: app/i18n.py:322 app/templates/forum/thread.html:62
+#: app/i18n.py:331 app/templates/forum/thread.html:62
 #: app/templates/issues/proposal.html:48 app/templates/issues/proposal.html:58
 #: app/templates/issues/proposal.html:60 app/templates/issues/proposal.html:175
 #: app/templates/issues/proposal.html:176
@@ -972,7 +972,7 @@ msgstr "Cuestión"
 msgid "Proposal"
 msgstr "Propuesta"
 
-#: app/i18n.py:323 app/issue_lifecycle.py:55 app/phase_guide.py:30
+#: app/i18n.py:332 app/issue_lifecycle.py:55 app/phase_guide.py:30
 #: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
 #: app/templates/issues/_ip_final.html:25
 #: app/templates/issues/_proposals_big.html:43
@@ -981,12 +981,12 @@ msgstr "Propuesta"
 msgid "Summary proposal"
 msgstr "Propuesta de síntesis"
 
-#: app/i18n.py:323 app/templates/forum/new_thread.html:39
+#: app/i18n.py:332 app/templates/forum/new_thread.html:39
 #: app/templates/forum/thread.html:108 app/templates/issues/_ip_fields.html:10
 msgid "Statement"
 msgstr "Afirmación"
 
-#: app/i18n.py:324 app/templates/admin/language_monitor.html:75
+#: app/i18n.py:333 app/templates/admin/language_monitor.html:75
 #: app/templates/moderator/melding_beoordelen.html:34
 msgid "Contribution"
 msgstr "Contribución"
@@ -5162,8 +5162,10 @@ msgstr "Panorama de países"
 
 #. landenlijst, tekst 2
 #. manifest, tekst 1
+#. manifest, tekst 2
 #: app/templates/brands/gu/landenlijst.html:8
 #: app/templates/brands/gu/manifest.html:2
+#: app/templates/brands/gu/manifest.html:11
 msgid "The manifesto"
 msgstr "El manifiesto"
 
@@ -5232,11 +5234,6 @@ msgstr "Arancel"
 msgid "Global Union level"
 msgstr "Nivel Global Union"
 
-#. manifest, tekst 2
-#: app/templates/brands/gu/manifest.html:11
-msgid "The manifesto · August 2026"
-msgstr "El manifiesto · agosto de 2026"
-
 #. manifest, titel
 #: app/templates/brands/gu/manifest.html:13
 msgid "A Global Union<br><em>for a growing number of functioning democracies</em>"
@@ -5251,6 +5248,11 @@ msgstr "Un primer manifiesto por una Global Union para la democracia, la liberta
 #: app/templates/brands/gu/manifest.html:23
 msgid "Written August 2026"
 msgstr "Escrito en agosto de 2026"
+
+#. manifest, bijgewerkt
+#: app/templates/brands/gu/manifest.html:24
+msgid "Updated December 2026"
+msgstr "Actualizado en diciembre de 2026"
 
 #. manifest, tekst 5
 #: app/templates/brands/gu/manifest.html:25
