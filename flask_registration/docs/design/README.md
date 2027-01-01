@@ -16,7 +16,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Gebruiker (gepland) | (gebruikersmoderatie) | docs/design/gebruiker.html |
 | Meldingen instellen | /profiel/meldingen | docs/design/notificaties.html |
 | Meldingen: het belletje in de kop (met en zonder aantal), de pagina Meldingen met ongelezen en gelezen regels, de lege pagina en de samenvattingen (meldingen, stap M1) | kop, /meldingen, /meldingen/samenvatting | docs/design/meldingen.html |
-| Voorstel bekijken en aanpassen, met de dialoog per versie (PROPOSAL_DIALOGUE, 30 december 2026) | /vraagstuk/<id>/voorstel/<pid> | docs/design/voorstel.html |
+| Voorstel bekijken en aanpassen, met de dialoog per versie (PROPOSAL_DIALOGUE, 30 december 2026), en het samenvattende voorstel als deelnemer, als maker en in de eindstemming (FINAL_VOTE_PHASE, 1 januari 2027) | /vraagstuk/<id>/voorstel/<pid> | docs/design/voorstel.html |
 | Voorstellen vergroot (in-pagina) | /vraagstuk/<id>/voorstel/<pid> (vergroot) en /vraagstuk/<id> (vergroot) | docs/design/voorstel-vergroot.html |
 | Feit toevoegen (in-pagina) | /vraagstuk/<id> (feitenkolom vergroot, invoervak) | docs/design/feit-toevoegen.html |
 | Feitacties op de kaart | /vraagstuk/<id> (feitenkolom vergroot) | docs/design/feit-acties.html |
@@ -33,6 +33,7 @@ De artboards staan als statische referentie-HTML in deze map (`docs/design/`). B
 | Eventpagina zonder vraagstukken (events, stap 1h) | /<code> | docs/design/event-leeg.html |
 | Eventpagina voor een bezoeker zonder account (events, stap 1i) | /<code> | docs/design/event-geen-account.html |
 | Eén fase voor het hele event, en een gepland event (events, stap 1j) | /<code> | docs/design/event-fase.html |
+| Nieuw vraagstuk: de planning per fase, zonder en met een samenvattend voorstel (FINAL_VOTE_PHASE, 1 januari 2027) | /gesprekken/nieuw | docs/design/nieuw-vraagstuk.html |
 | Nieuw vraagstuk binnen een event (events, stap 1j) | /gesprekken/nieuw?event=<code> | docs/design/event-vraagstuk.html |
 | Bevestiging bij een volgende fase van een event (events, stap 1k) | /events/<code>/volgende-fase | docs/design/event-fase-bevestig.html |
 | Een event met de hand sluiten en weer openen (K28, EVENT_MANUAL_CLOSE, 30 december 2026): Beheer open en gesloten, de twee bevestigingen, de dagen in de instellingen, drie toestanden bij een vraagstuk | /events/<code>/beheer, /events/<code>/sluiten | docs/design/event-sluiten.html |

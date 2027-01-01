@@ -76,7 +76,7 @@ def _end_day(local):
 _FORM_FIELDS = ('title', 'intro', 'kind', 'event_id', 'event_name', 'event_note', 'event_location', 'event_online_between',
                 'support_threshold', 'proposal_threshold_pct', 'show_interim', 'final_vote',
                 'area_scope', 'area_region', 'area_country', 'area_place', 'area_district', 'theme') + tuple(
-                f'{name}_{part}' for name, _t in issues.SCHEDULE_FIELDS for part in ('date', 'time'))
+                f'{name}_{part}' for name, _t in issues.SCHEDULE_FIELDS + issues.SUMMARY_FIELDS for part in ('date', 'time'))
 _FORM_LISTS = ('event_day', 'event_from', 'event_to')
 _NEW_FACT_KEYS = ('text', 'direction', 'source', 'type')
 
@@ -231,7 +231,7 @@ def new():
     return render_template('issues/new.html', errors=errors, form_data=data, form_event=form_event,
                            can_create_event=events.enabled() and events.can_create(current_user),
                            event_choices=event_choices, preselected=preselected,
-                           schedule=issues.default_schedule(), schedule_fields=issues.schedule_fields(),
+                           schedule=issues.default_schedule(), schedule_fields=issues.form_schedule_fields(),
                            new_facts_max=issues.NEW_FACTS_MAX, event_days_max=issues.EVENT_DAYS_MAX,
                            area_countries=participants.country_choices(i18n.current()))
 
@@ -1383,6 +1383,7 @@ def _can_withdraw(proposal):
     and admins delete from the manage screen, not here."""
     return (current_user.is_authenticated and proposal.created_by_id is not None
             and proposal.created_by_id == current_user.id
+            and not issues.summary_is_fixed(proposal)
             and issues.can_delete_proposal(current_user, proposal)
             and not Post.query.filter_by(issue_proposal_id=proposal.id).first())
 

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="nl">
+<!--
+  Design-referentie (FINAL_VOTE_PHASE, 1 januari 2027). Statisch; geen app-code.
+  VOORBEELDDATA. De kaart "Planning per fase" van het formulier Nieuw vraagstuk
+  (/gesprekken/nieuw, een vraagstuk voor iedereen), gemaakt uit de gebouwde
+  pagina met de echte klassen van kit.css.
+
+  Leidend:
+  - Het vinkje "Afsluiten met een samenvattend voorstel" staat bovenaan de kaart
+    en bepaalt welke regels eronder staan. Dat doet kit.css (:has), zonder script.
+  - Uit: vier regels, met "Stemmen sluit" als laatste. Aan: zes regels, met
+    "Samenvattend voorstel", "Eindstemming" en "Eindstemming sluit".
+  - Een fout staat bij het veld zelf.
+  - Een event heeft geen planning: daar staat het vinkje bij de Stemregels
+    (event-formulier.html).
+-->
+<head>
+<meta charset="utf-8">
+<title>Nieuw vraagstuk: de planning per fase</title>
+<link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
+<link rel="stylesheet" href="../../app/static/css/kit.css">
+<link rel="stylesheet" href="inter.css">
+<style>body{margin:0;background:#f1f4f7}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}</style>
+</head>
+<body>
+<p class="ab-label">A. Zonder samenvattend voorstel</p>
+<div class="gu-forum gu-forum--soft" lang="nl"><div class="gu-forum__inner"><form class="gu-forum__newform gu-newissue">
+<div class="gu-newissue__section" id="a_onlineFields">
+        <p class="gu-newissue__sectionhead">Planning per fase</p>
+        <label class="gu-join__check">
+          <input type="checkbox" name="final_vote" value="1">
+          <span>Afsluiten met een samenvattend voorstel</span>
+        </label>
+        <p class="gu-composer__hint">De tijden zijn in Nederlandse tijd.</p>
+        <fieldset class="gu-schedule">
+        <div class="gu-schedule__row">
+          <label for="a_starts_at_date">Voorstellen maken</label>
+          <input type="date" id="a_starts_at_date" name="starts_at_date" class="gu-input" value="2027-01-01">
+          <input type="time" id="a_starts_at_time" name="starts_at_time" class="gu-input" aria-label="Voorstellen maken: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row">
+          <label for="a_adjust_starts_at_date">Voorstellen aanpassen</label>
+          <input type="date" id="a_adjust_starts_at_date" name="adjust_starts_at_date" class="gu-input" value="2027-01-22">
+          <input type="time" id="a_adjust_starts_at_time" name="adjust_starts_at_time" class="gu-input" aria-label="Voorstellen aanpassen: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row">
+          <label for="a_vote_starts_at_date">Stemmen voorstellen</label>
+          <input type="date" id="a_vote_starts_at_date" name="vote_starts_at_date" class="gu-input" value="2027-01-27">
+          <input type="time" id="a_vote_starts_at_time" name="vote_starts_at_time" class="gu-input" aria-label="Stemmen voorstellen: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--plain">
+          <label for="a_vote_ends_at_date">Stemmen sluit</label>
+          <input type="date" id="a_vote_ends_at_date" name="vote_ends_at_date" class="gu-input" value="2027-02-02">
+          <input type="time" id="a_vote_ends_at_time" name="vote_ends_at_time" class="gu-input" aria-label="Stemmen sluit: tijd" value="23:59" placeholder="23:59">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--summary">
+          <label for="a_summary_starts_at_date">Samenvattend voorstel</label>
+          <input type="date" id="a_summary_starts_at_date" name="summary_starts_at_date" class="gu-input" value="2027-02-03">
+          <input type="time" id="a_summary_starts_at_time" name="summary_starts_at_time" class="gu-input" aria-label="Samenvattend voorstel: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--summary">
+          <label for="a_final_vote_starts_at_date">Eindstemming</label>
+          <input type="date" id="a_final_vote_starts_at_date" name="final_vote_starts_at_date" class="gu-input" value="2027-02-10">
+          <input type="time" id="a_final_vote_starts_at_time" name="final_vote_starts_at_time" class="gu-input" aria-label="Eindstemming: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--summary">
+          <label for="a_final_vote_ends_at_date">Eindstemming sluit</label>
+          <input type="date" id="a_final_vote_ends_at_date" name="final_vote_ends_at_date" class="gu-input" value="2027-02-16">
+          <input type="time" id="a_final_vote_ends_at_time" name="final_vote_ends_at_time" class="gu-input" aria-label="Eindstemming sluit: tijd" value="23:59" placeholder="23:59">
+        </div>
+        </fieldset>
+      </div>
+</form></div></div>
+<p class="ab-label">B. Met een samenvattend voorstel</p>
+<div class="gu-forum gu-forum--soft" lang="nl"><div class="gu-forum__inner"><form class="gu-forum__newform gu-newissue">
+<div class="gu-newissue__section" id="onlineFields">
+        <p class="gu-newissue__sectionhead">Planning per fase</p>
+        <label class="gu-join__check">
+          <input type="checkbox" name="final_vote" value="1" checked="">
+          <span>Afsluiten met een samenvattend voorstel</span>
+        </label>
+        <p class="gu-composer__hint">De tijden zijn in Nederlandse tijd.</p>
+        <fieldset class="gu-schedule">
+        <div class="gu-schedule__row">
+          <label for="starts_at_date">Voorstellen maken</label>
+          <input type="date" id="starts_at_date" name="starts_at_date" class="gu-input" value="2027-01-01">
+          <input type="time" id="starts_at_time" name="starts_at_time" class="gu-input" aria-label="Voorstellen maken: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row">
+          <label for="adjust_starts_at_date">Voorstellen aanpassen</label>
+          <input type="date" id="adjust_starts_at_date" name="adjust_starts_at_date" class="gu-input" value="2027-01-22">
+          <input type="time" id="adjust_starts_at_time" name="adjust_starts_at_time" class="gu-input" aria-label="Voorstellen aanpassen: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row">
+          <label for="vote_starts_at_date">Stemmen voorstellen</label>
+          <input type="date" id="vote_starts_at_date" name="vote_starts_at_date" class="gu-input" value="2027-01-27">
+          <input type="time" id="vote_starts_at_time" name="vote_starts_at_time" class="gu-input" aria-label="Stemmen voorstellen: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--plain">
+          <label for="vote_ends_at_date">Stemmen sluit</label>
+          <input type="date" id="vote_ends_at_date" name="vote_ends_at_date" class="gu-input" value="2027-02-02">
+          <input type="time" id="vote_ends_at_time" name="vote_ends_at_time" class="gu-input" aria-label="Stemmen sluit: tijd" value="23:59" placeholder="23:59">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--summary">
+          <label for="summary_starts_at_date">Samenvattend voorstel</label>
+          <input type="date" id="summary_starts_at_date" name="summary_starts_at_date" class="gu-input" value="2027-02-03">
+          <input type="time" id="summary_starts_at_time" name="summary_starts_at_time" class="gu-input" aria-label="Samenvattend voorstel: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--summary">
+          <label for="final_vote_starts_at_date">Eindstemming</label>
+          <input type="date" id="final_vote_starts_at_date" name="final_vote_starts_at_date" class="gu-input" value="2027-02-10">
+          <input type="time" id="final_vote_starts_at_time" name="final_vote_starts_at_time" class="gu-input" aria-label="Eindstemming: tijd" value="00:00" placeholder="00:00">
+        </div>
+        <div class="gu-schedule__row gu-schedule__row--summary">
+          <label for="final_vote_ends_at_date">Eindstemming sluit</label>
+          <input type="date" id="final_vote_ends_at_date" name="final_vote_ends_at_date" class="gu-input" value="2027-02-16">
+          <input type="time" id="final_vote_ends_at_time" name="final_vote_ends_at_time" class="gu-input" aria-label="Eindstemming sluit: tijd" value="23:59" placeholder="23:59">
+        </div>
+        </fieldset>
+      </div>
+</form></div></div>
+</body>
+</html>

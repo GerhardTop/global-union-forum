@@ -3047,6 +3047,7 @@ select[size="0"]:not([multiple]) {
 .gu-forum__newfield .gu-composer__hint { margin-top: 6px; }
 .gu-forum__newactions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-top: 8px;
@@ -4242,6 +4243,18 @@ select[size="0"]:not([multiple]) {
 .gu-phasebar__step .gu-proposal-steps__text,
 .gu-phasebar__step .gu-proposal-steps__left { font-size: 0.75rem; color: var(--gu-fg-3); line-height: 1.25; }
 .gu-phasebar__step.is-current .gu-proposal-steps__left { color: var(--gu-link); font-weight: 600; }
+/* Six phases (FINAL_VOTE_PHASE): a long word (de "Zusammenfassender") gets the width it needs, so
+   the steps are not equally wide and each step draws its own half of the line. */
+@media (min-width: 761px) {
+  .gu-phasebar--long .gu-phasebar__step { min-width: min-content; padding: 0 4px; }
+  .gu-phasebar--long .gu-phasebar__step:not(:last-child)::after { inset-inline-end: 0; border-radius: 0; }
+  .gu-phasebar--long .gu-phasebar__step:not(:first-child)::before {
+    content: ""; position: absolute; top: 17px; inset-inline-start: 0; inset-inline-end: calc(50% + 23px);
+    height: 2px; background: var(--gu-border);
+  }
+  .gu-phasebar--long .gu-phasebar__step.is-done:not(:first-child)::before,
+  .gu-phasebar--long .gu-phasebar__step.is-current:not(:first-child)::before { background: var(--gu-action); }
+}
 /* De uitklapper "Alle fasen" verschijnt alleen op een smal scherm (via JS). */
 .gu-phasebar__toggle { display: none; }
 
@@ -4348,6 +4361,9 @@ select[size="0"]:not([multiple]) {
 }
 .gu-newissue__section .gu-schedule { margin: 0; }
 .gu-newissue__section .gu-schedule__row:last-child { margin-bottom: 0; }
+/* FINAL_VOTE_PHASE: the moments that belong to the choice "End with a summary proposal". */
+.gu-newissue__section:has([name="final_vote"]:checked) .gu-schedule__row--plain { display: none; }
+.gu-newissue__section:has([name="final_vote"]:not(:checked)) .gu-schedule__row--summary { display: none; }
 /* De standaardtijd stond per rij; dat is weg. Leeg is 00:00 (eerste) of 24:00. */
 .gu-schedule__default { display: none; }
 

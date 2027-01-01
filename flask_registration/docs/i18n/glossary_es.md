@@ -55,6 +55,8 @@ De Spaanse vertaling is een machinevertaling (fase 1). `docs/i18n/review_es.csv`
 | phase: facts and discussion | feiten en discussie | Hechos y debate | Volgt de begrippen fact en discussion. |
 | phase: adjusting | bijstellen | Revisión | Het gewone woord voor het bijwerken van een voorstel. |
 | phase: voting | stemmen | Votación | Het zelfstandig naamwoord voor de fase; werkwoord "votar". |
+| phase bar: Voting on proposals | Stemmen voorstellen | Votación de propuestas | De naam van dezelfde fase zodra de eindstemming een eigen fase is (FINAL_VOTE_PHASE); wp: Votación de recomendaciones. |
+| phase bar: Final vote | Eindstemming | Votación final | De fase waarin over het samenvattende voorstel wordt gestemd (FINAL_VOTE_PHASE). |
 | phase: summarising | samenvatten | Síntesis | Volgt summary proposal. |
 | phase: follow-up | vervolg | Seguimiento | Wat er na de stemming met de uitkomst gebeurt. |
 | role: Reader | Lezer | Lector | Vaste label. |
@@ -137,7 +139,7 @@ Niet meer gebruiken: "Volg dit event" (nu meedoen), "Je bent bij" en "Bekijk de 
 
 ## Stap 1o4 (5 december 2026)
 
-- Fasen in meldingen, e-mails en de samenvatting: altijd de naam van de fasebalk (Making proposals, Adjust the proposals, Voting, Summary proposal, Follow-up), door de code tussen de aanhalingstekens van de taal gezet (T11, zie stap 1o5). Vertaal "The phase %(phase)s has started" dus zonder eigen aanhalingstekens, bijvoorbeeld de fase «Hacer propuestas» zonder de tekens. Een oud publiek voorstel in het forum houdt de namen van zijn eigen fasebalk (Facts and discussion, Revise the proposal, Voting, Follow-up).
+- Fasen in meldingen, e-mails en de samenvatting: altijd de naam van de fasebalk (Making proposals, Adjust the proposals, Voting of Voting on proposals, Summary proposal, Final vote, Follow-up), door de code tussen de aanhalingstekens van de taal gezet (T11, zie stap 1o5). Vertaal "The phase %(phase)s has started" dus zonder eigen aanhalingstekens, bijvoorbeeld de fase «Hacer propuestas» zonder de tekens. Een oud publiek voorstel in het forum houdt de namen van zijn eigen fasebalk (Facts and discussion, Revise the proposal, Voting, Follow-up).
 - "Headline" (pgettext "fact field"): het label boven de korte titel van een feit, één woord: Titular.
 - "https://… p. 12": het voorbeeld in het lege bronveld; gebruik de gewone afkorting voor pagina (p.).
 

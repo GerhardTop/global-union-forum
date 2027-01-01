@@ -9,11 +9,12 @@
   'bijstellen': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   'stemmen': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/>',
   'samenvatten': '<path d="M5 6h14M5 11h14M5 16h8"/><path d="M16 15l2 2 3-3.5"/>',
+  'eindstemming': '<path d="M4 13v6h16v-6"/><path d="M8 13h8"/><path d="M9 8.5l2.5 2.5L16 5.5"/>',
   'vervolg': '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
 } %}
 {% set current = event_phases.index(event_phase) %}
 {# TRANSLATORS: label for screen readers of the phase bar on the event page. #}
-<ol class="gu-proposal-steps gu-phasebar gu-eventfase__bar" aria-label="{{ _('Phases of the event') }}" style="--steps: {{ event_phases | length }}">
+<ol class="gu-proposal-steps gu-phasebar{% if event_phases | length > 5 %} gu-phasebar--long{% endif %} gu-eventfase__bar" aria-label="{{ _('Phases of the event') }}" style="--steps: {{ event_phases | length }}">
   {% for key in event_phases %}
   {% set state = 'current' if loop.index0 == current else ('done' if loop.index0 < current else 'todo') %}
   <li class="gu-proposal-steps__step gu-phasebar__step is-{{ state }}"{% if state == 'current' %} aria-current="step"{% endif %}>

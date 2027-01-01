@@ -506,3 +506,41 @@ msgstr "A reply to your contribution or recommendation"
 
 msgid "Someone reacted to your proposal %(statement)s."
 msgstr "Someone reacted to your recommendation %(statement)s."
+
+msgid "Voting on proposals"
+msgstr "Voting on recommendations"
+
+msgid "The summary proposal on %(title)s is open for reactions."
+msgstr "The summary recommendation on %(title)s is open for reactions."
+
+msgid "Summary proposal %(statement)s: open for reactions"
+msgstr "Summary recommendation %(statement)s: open for reactions"
+
+msgid "The text of the summary proposal is then fixed."
+msgstr "The text of the summary recommendation is then fixed."
+
+msgid "%(num)d issue has no summary proposal and goes to %(phase)s."
+msgid_plural "%(num)d issues have no summary proposal and go to %(phase)s."
+msgstr[0] "%(num)d issue has no summary recommendation and goes to %(phase)s."
+msgstr[1] "%(num)d issues have no summary recommendation and go to %(phase)s."
+
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it in the phase %(phase)s, with the same threshold."
+msgstr "Based on all recommendations and the dialogue, you make one summary recommendation. The participants vote on it in the phase %(phase)s, with the same threshold."
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Everyone can respond to it, and the initiator can still adjust it."
+msgstr "The initiator makes one recommendation based on all recommendations and the dialogue. Everyone can respond to it, and the initiator can still adjust it."
+
+msgid "Vote on the summary proposal. It is adopted with more than %(pct)s%% in favour."
+msgstr "Vote on the summary recommendation. It is adopted with more than %(pct)s%% in favour."
+
+msgid "The summary proposal is voted on."
+msgstr "The summary recommendation is voted on."
+
+msgid "Adjust the summary proposal"
+msgstr "Adjust the summary recommendation"
+
+msgid "Read the summary proposal"
+msgstr "Read the summary recommendation"
+
+msgid "Respond to the summary proposal"
+msgstr "Respond to the summary recommendation"

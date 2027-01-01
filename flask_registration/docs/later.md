@@ -8,3 +8,4 @@ Punten die een sessie tijdens ander werk vond, elk in één regel (regel in CLAU
 - 31 december 2026: de organisator van een besloten event krijgt geen melding als de AI daar iets als spam verbergt.
 - 31 december 2026: de legenda op /manifest/landen (niveau en drempels) is op een telefoon breder dan het scherm en scrolt in haar eigen kader.
 - 31 december 2026: de kaart "Vraagstukken publiek maken?" bij het beheer van een event zegt bij Wikipolitics "lezen in Denk mee", maar daar heet het menu-item Vraagstukken.
+- 1 januari 2027: een maker kan zijn eigen gewone voorstel nog intrekken tijdens het stemmen, met de stemmen erop, zolang niemand reageerde; bij de eindstemming kan dat niet.

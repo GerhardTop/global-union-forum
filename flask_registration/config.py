@@ -181,6 +181,10 @@ class Config:
     # its first day until the organiser closes it by hand (and may open it
     # again until it is public). Off: open during the days, as before.
     EVENT_MANUAL_CLOSE = os.environ.get("EVENT_MANUAL_CLOSE", "") == "1"
+    # The final vote as a phase of its own (docs/vraagstuk-ontwerp.md): "1" gives
+    # every new issue and event with a summary proposal the phase 'eindstemming'
+    # after 'samenvatten'. What has the phase keeps it when this goes off. Off by default.
+    FINAL_VOTE_PHASE = os.environ.get("FINAL_VOTE_PHASE", "") == "1"
     # Step 1t2 (B1): the discussion refreshes by itself, for a signed in reader,
     # only while the tab is visible: every LIVE_DISCUSSION_ACTIVE_SECONDS when the
     # reader scrolled, typed or clicked in the last LIVE_DISCUSSION_ACTIVE_WINDOW

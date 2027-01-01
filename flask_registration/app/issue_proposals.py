@@ -49,6 +49,7 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import selectinload
 
 from app import db
+from app.phases import FINAL
 from types import SimpleNamespace
 
 from app.models import (FACT_KIND, VOTE_CHOICES, IssueProposal, IssueProposalFact,
@@ -152,6 +153,9 @@ def status(proposal, count, tallies=None):
     Step 3b (E): 'zonder' for an issue without voting (no status at all)."""
     if not proposal.issue.has_voting:
         return 'zonder', None
+    if proposal.is_final and proposal.issue.has_final_phase and not voting_over(proposal):
+        # Before the phase eindstemming there is no vote, so no status either.
+        return ('ultiem_stemmen', final_voting_end(proposal)) if voting_open(proposal) else ('zonder', None)
     if on_list(proposal, count):
         if voting_over(proposal):
             # tallies: the counts of every proposal on the page, from one query.
@@ -178,10 +182,14 @@ def support(proposal, user):
 # ── Bijstellen en versies (polijstronde P5) ──────────────────────────────
 
 def can_revise(proposal, user):
-    """De inbrenger, in de bijstelfase, zo vaak als nodig."""
+    """De inbrenger, in de bijstelfase, zo vaak als nodig. The summary
+    proposal: whoever may make it, in its own phase, when the final vote is a
+    phase of its own."""
     issue = proposal.issue
+    if proposal.is_final:
+        return issue.has_final_phase and not proposal.is_hidden and _may_summarise(issue, user)
     from app import issues
-    return (not proposal.is_final and getattr(user, 'is_authenticated', False) and proposal.created_by_id == user.id
+    return (getattr(user, 'is_authenticated', False) and proposal.created_by_id == user.id
             and not issue.is_closed and issue.phase == 'bijstellen' and issues.is_open_now(issue))
 
 
@@ -378,11 +386,22 @@ def _manual_final(proposal):
             and not events.before_transition(proposal.created_at))
 
 
+def _final_vote_held(issue):
+    """The phase eindstemming is behind this issue and was not passed over."""
+    return (issue.phase == 'vervolg' and issue.final_vote_starts_at is not None
+            and issue.final_vote_ends_at is not None and issue.final_vote_ends_at > issue.final_vote_starts_at)
+
+
 def final_voting_end(proposal):
     """When the vote on the summary proposal ends. K28 at an event: the
     moment it stopped (closing the event, or the next phase), or None while
     it runs."""
     issue = proposal.issue
+    if issue.has_final_phase:
+        # A phase of its own: the vote runs as long as the phase.
+        if issue.phase == FINAL:
+            return issue.vote_stopped_at if vote_stopped(issue) else issue.phase_deadline
+        return issue.final_vote_ends_at if _final_vote_held(issue) else None
     stop = issue.vote_stopped_at
     stopped = stop if stop is not None and proposal.created_at is not None and stop >= proposal.created_at else None
     if not _manual_final(proposal):
@@ -405,7 +424,7 @@ def voting_open(proposal, count=None, now=None):
     if proposal.is_final:
         # Polijstronde P6: de stemming over het samenvattende voorstel hoort bij de fase samenvatten.
         end = final_voting_end(proposal)
-        return issue.phase == 'samenvatten' and (end is None or (now or datetime.utcnow()) < end)
+        return issue.phase == (FINAL if issue.has_final_phase else 'samenvatten') and (end is None or (now or datetime.utcnow()) < end)
     if count is None:
         count = support_counts([proposal.id]).get(proposal.id, 0)
     from app import issues
@@ -418,6 +437,10 @@ def voting_over(proposal, now=None):
     issue = proposal.issue
     if not issue.has_voting:
         return False   # step 3b (E)
+    if proposal.is_final and issue.has_final_phase:
+        end = final_voting_end(proposal)
+        return _final_vote_held(issue) or (issue.phase == FINAL and (
+            issue.is_closed or (end is not None and (now or datetime.utcnow()) >= end)))
     if proposal.is_final:
         end = final_voting_end(proposal)
         return (issue.is_closed or issue.phase == 'vervolg'
@@ -506,14 +529,27 @@ def final_proposal(issue, include_hidden=False):
     return q.first()
 
 
-def can_make_final(issue, user):
+def with_summary(issue_ids):
+    """The ids of these issues that have a visible summary proposal, in one query."""
+    ids = list(issue_ids)
+    if not ids:
+        return set()
+    return {i for (i,) in db.session.query(IssueProposal.issue_id).filter(
+        IssueProposal.issue_id.in_(ids), IssueProposal.is_final.is_(True), IssueProposal.hidden_at.is_(None))}
+
+
+def _may_summarise(issue, user):
     """The initiator; inside an event also its organiser and moderators (events step 1l)."""
     from app import events, issue_lifecycle
     return (getattr(user, 'is_authenticated', False) and bool(issue.final_vote) and not issue.is_closed
             and issue.phase == 'samenvatten'
             and not (issue.event_id is not None and events.is_closed(issue.event))   # K28
-            and (issue.created_by_id == user.id or issue_lifecycle.is_event_host(issue, user))
-            and final_proposal(issue, include_hidden=True) is None)
+            and (issue.created_by_id == user.id or issue_lifecycle.is_event_host(issue, user)))
+
+
+def can_make_final(issue, user):
+    """Whoever may make the summary proposal, as long as there is none."""
+    return _may_summarise(issue, user) and final_proposal(issue, include_hidden=True) is None
 
 
 def create_final(issue, user, statement, explanation=None, lang=None, title=None, intro=None):

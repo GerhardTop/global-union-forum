@@ -437,6 +437,8 @@ _POLISH_COLUMNS = {
                ('event_online_between', 'BOOLEAN NULL'),
                # K28 (EVENT_MANUAL_CLOSE): the vote of the current phase was stopped by closing the event.
                ('vote_stopped_at', 'TIMESTAMP NULL'),
+               # FINAL_VOTE_PHASE: the phase of the final vote, planned and then as it was.
+               ('final_vote_starts_at', 'TIMESTAMP NULL'), ('final_vote_ends_at', 'TIMESTAMP NULL'),
                # Archiving (delete flow step 1). Production already has it
                # (added by hand); this is a no-op there, but covers other DBs.
                ('archived_at', 'TIMESTAMP NULL'),

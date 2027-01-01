@@ -356,14 +356,15 @@ def test_phases_and_columns_of_wikipolitics(app, wikipolitics):
         _fresh_g()
         with i18n.force('nl'):
             assert [str(issue_lifecycle.PHASE_LABELS[p]) for p in issue_lifecycle.PHASE_LABELS] == [
-                'Aanbevelingen maken', 'Aanbevelingen aanpassen', 'Stemmen', 'Samenvattende aanbeveling', 'Vervolg']
+                'Aanbevelingen maken', 'Aanbevelingen aanpassen', 'Stemmen', 'Samenvattende aanbeveling',
+                'Eindstemming', 'Vervolg']
             assert (gettext('Facts and background'), gettext('Discussion'), gettext('Proposals')) == (
                 'Feiten en achtergrond', 'Dialoog', 'Aanbevelingen')
         _fresh_g()
         with i18n.force('en'):
             assert [str(issue_lifecycle.PHASE_LABELS[p]) for p in issue_lifecycle.PHASE_LABELS] == [
                 'Making recommendations', 'Adjusting the recommendations', 'Voting', 'Summary recommendation',
-                'Follow-up']
+                'Final vote', 'Follow-up']
     with app.app_context(), tenants.activate('gu'):
         _fresh_g()
         with i18n.force('nl'):

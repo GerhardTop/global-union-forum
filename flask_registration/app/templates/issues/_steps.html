@@ -12,8 +12,9 @@
 {% set all_steps = {
   'feiten': ((_('Making proposals')), issue.days_facts),
   'bijstellen': (ngettext('Adjust the proposal', 'Adjust the proposals', n_props), issue.days_adjust),
-  'stemmen': (_('Voting'), issue.days_vote),
+  'stemmen': (phase_labels['stemmen'], issue.days_vote),
   'samenvatten': (_('Summary proposal'), None),
+  'eindstemming': (phase_labels['eindstemming'], None),
   'vervolg': (_('Follow-up'), None),
 } %}
 {% set steps = [] %}
@@ -24,11 +25,12 @@
   'bijstellen': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   'stemmen': '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l3 3 5-6"/>',
   'samenvatten': '<path d="M5 6h14M5 11h14M5 16h8"/><path d="M16 15l2 2 3-3.5"/>',
+  'eindstemming': '<path d="M4 13v6h16v-6"/><path d="M8 13h8"/><path d="M9 8.5l2.5 2.5L16 5.5"/>',
   'vervolg': '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
 } %}
 {#- Step 1u: the bar, its toggle and the link to the explainer video on one row where there is room. #}
 {%- set ex = explainer_video() %}{% if ex %}{% from '_explainer.html' import issue_link with context %}<div class="gu-phasebar__wrap">{% endif %}
-<ol class="gu-proposal-steps gu-phasebar" aria-label="{{ _('Phases of the issue') }}" style="--steps: {{ steps | length }}">
+<ol class="gu-proposal-steps gu-phasebar{% if steps | length > 5 %} gu-phasebar--long{% endif %}" aria-label="{{ _('Phases of the issue') }}" style="--steps: {{ steps | length }}">
   {% for key, title, days in steps %}
   {% set state = 'current' if loop.index0 == issue.phase_index else ('done' if loop.index0 < issue.phase_index else 'todo') %}
   <li class="gu-proposal-steps__step gu-phasebar__step is-{{ state }}"{% if state == 'current' %} aria-current="step"{% endif %}>

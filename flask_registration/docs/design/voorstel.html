@@ -29,6 +29,11 @@
     weergave van de tak, met één link terug naar het voorstel.
   - Is het platform of het gesprek dicht, dan geen knoppen om bij te dragen,
     alleen de tellingen.
+  - Onderaan (1 januari 2027, FINAL_VOTE_PHASE): het samenvattende voorstel. In
+    de fase Samenvattend voorstel reageert iedereen, zonder stemblok en zonder
+    status; wie het mag maken, past het aan met de knop "Voorstel aanpassen". In
+    de fase Eindstemming ligt de tekst vast en staat het stemblok er, met de kop
+    "Eindstemming".
   Schakelaar uit: de reacties staan als platte lijst, met het invoerveld boven
   de lijst (de vorige versie van dit artboard).
 -->
@@ -38,7 +43,7 @@
 <link rel="stylesheet" href="../../app/static/css/colors_and_type.css">
 <link rel="stylesheet" href="../../app/static/css/kit.css">
 <link rel="stylesheet" href="inter.css">
-<style>body{margin:0;background:#f1f4f7}</style>
+<style>body{margin:0;background:#f1f4f7}.ab-label{margin:24px 24px 10px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5e6877}</style>
 </head>
 <body>
 <main class="main-content" id="inhoud" tabindex="-1">
@@ -1585,5 +1590,351 @@
 
 
         </main>
+<p class="ab-label">Het samenvattende voorstel, als deelnemer (fase Samenvattend voorstel)</p>
+<div class="gu-forum gu-cockpit gu-ipdetail gu-pv" lang="nl"><div class="gu-cockpit__inner">
+<section class="gu-pv__phase" aria-label="Fasen van het vraagstuk">
+<ol class="gu-proposal-steps gu-phasebar gu-phasebar--long" aria-label="Fasen van het vraagstuk" style="--steps: 6">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="M15 15l4.5 4.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="1">Voorstellen maken<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">9 dec tot 16 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="2">Voorstellen aanpassen<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">16 dec tot 23 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 12.5l3 3 5-6"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="3">Stemmen voorstellen<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">23 dec tot 30 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 6h14M5 11h14M5 16h8"></path><path d="M16 15l2 2 3-3.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="4">Samenvattend voorstel<span class="gu-sr-only"> (huidige fase)</span></span>
+    <span class="gu-proposal-steps__left">nog 4 dagen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 13v6h16v-6"></path><path d="M8 13h8"></path><path d="M9 8.5l2.5 2.5L16 5.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="5">Eindstemming</span>
+    <span class="gu-proposal-steps__when">6 jan tot 13 jan 2027</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"></path><path d="M5 4h11l-2 4 2 4H5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="6">Vervolg</span>
+    </span>
+  </li>
+</ol>
+<button type="button" class="gu-phasebar__toggle" aria-expanded="false" hidden="">
+  <span class="gu-phasebar__toggle-label">Alle fasen</span>
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+      </section>
+<section class="gu-cockpit__panel gu-cockpit__main gu-pv__main" id="sv0_panel-proposal" data-panel="proposal" role="tabpanel" aria-labelledby="sv0_proposalTitle">
+        <div class="gu-cockpit__panelhead">
+          <h2 class="gu-cockpit__title" id="sv0_proposalTitle">Voorstel</h2>
+          <button type="button" class="gu-iconbtn gu-cockpit__expand" data-expand="proposal" title="Vergroten" aria-label="Vergroten: Voorstel" hidden=""><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></button>
+<button type="button" class="gu-iconbtn gu-cockpit__shrink" data-collapse="" title="Verkleinen" aria-label="Verkleinen: Voorstel"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"></path></svg></button>
+        </div>
+        <div class="gu-cockpit__box gu-pv__body">
+        <div class="gu-pv__statusrow">
+          <span class="gu-pv__metaitem"><span class="gu-pv__by" title="door @initiatief">door @initiatief</span><span class="gu-pv__sep" aria-hidden="true">·</span><span class="gu-pv__steun"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg>0 steunbetuigingen</span></span>
+        </div>
+        <p class="gu-pv__curhead"><span class="gu-pv__vcur">Huidige versie</span> Versie 1 · 1 jan 2027</p>
+        <h1 class="gu-pv__statement" lang="nl">Plant in elke straat bomen</h1>
+        <section class="gu-pv__section" aria-labelledby="sv0_explTitle">
+          <h2 class="gu-pv__h" id="sv0_explTitle">Toelichting</h2>
+          <div class="gu-pv__prose" lang="nl">De toelichting.</div>
+        </section>
+        <section class="gu-pv__section gu-pv__disc" id="sv0_reacties" aria-labelledby="sv0_reactionsTitle">
+          <div class="gu-pv__dischead">
+            <h2 class="gu-pv__h" id="sv0_reactionsTitle">Reacties op versie 1 <span class="gu-pv__n">(0)</span></h2>
+          </div>
+          <p class="gu-composer__hint">Nog geen reacties op deze versie.</p>
+          <form class="gu-composer" id="sv0_composer" method="POST" action="/forum/7" enctype="multipart/form-data">
+  <label class="gu-composer__label" for="sv0_composerBody">Je bijdrage</label>
+  <textarea class="gu-composer__input" name="body" id="sv0_composerBody" data-draft="reaction-6" rows="3" placeholder="Schrijf je reactie. Wees concreet (een gedachte, een vraag, een tegenwerping)."></textarea>
+  <div class="gu-composer__actions">
+    <span class="gu-composer__hint"></span>
+    <button type="submit" class="gu-btn gu-btn--primary" id="sv0_composerSubmit" disabled="">
+      Posten <span class="gu-arrow"></span>
+    </button>
+  </div>
+</form>
+        </section>
+        </div>
+      </section>
+</div></div>
+<p class="ab-label">Het samenvattende voorstel, als maker</p>
+<div class="gu-forum gu-cockpit gu-ipdetail gu-pv" lang="nl"><div class="gu-cockpit__inner">
+<section class="gu-pv__phase" aria-label="Fasen van het vraagstuk">
+<ol class="gu-proposal-steps gu-phasebar gu-phasebar--long" aria-label="Fasen van het vraagstuk" style="--steps: 6">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="M15 15l4.5 4.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="1">Voorstellen maken<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">9 dec tot 16 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="2">Voorstellen aanpassen<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">16 dec tot 23 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 12.5l3 3 5-6"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="3">Stemmen voorstellen<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">23 dec tot 30 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 6h14M5 11h14M5 16h8"></path><path d="M16 15l2 2 3-3.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="4">Samenvattend voorstel<span class="gu-sr-only"> (huidige fase)</span></span>
+    <span class="gu-proposal-steps__left">nog 4 dagen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 13v6h16v-6"></path><path d="M8 13h8"></path><path d="M9 8.5l2.5 2.5L16 5.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="5">Eindstemming</span>
+    <span class="gu-proposal-steps__when">6 jan tot 13 jan 2027</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"></path><path d="M5 4h11l-2 4 2 4H5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="6">Vervolg</span>
+    </span>
+  </li>
+</ol>
+<button type="button" class="gu-phasebar__toggle" aria-expanded="false" hidden="">
+  <span class="gu-phasebar__toggle-label">Alle fasen</span>
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+      </section>
+<section class="gu-cockpit__panel gu-cockpit__main gu-pv__main" id="sv1_panel-proposal" data-panel="proposal" role="tabpanel" aria-labelledby="sv1_proposalTitle">
+        <div class="gu-cockpit__panelhead">
+          <h2 class="gu-cockpit__title" id="sv1_proposalTitle">Voorstel</h2>
+          <button type="button" class="gu-iconbtn gu-cockpit__expand" data-expand="proposal" title="Vergroten" aria-label="Vergroten: Voorstel" hidden=""><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></button>
+<button type="button" class="gu-iconbtn gu-cockpit__shrink" data-collapse="" title="Verkleinen" aria-label="Verkleinen: Voorstel"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"></path></svg></button>
+        </div>
+        <div class="gu-cockpit__box gu-pv__body">
+        <div class="gu-pv__top">
+          <a class="gu-btn gu-btn--primary gu-btn--sm gu-pv__revisebtn" href="#bijstellen">Voorstel aanpassen</a>
+        </div>
+        <div class="gu-pv__statusrow">
+          <span class="gu-pv__metaitem"><span class="gu-pv__by" title="door @initiatief">door @initiatief</span><span class="gu-pv__sep" aria-hidden="true">·</span><span class="gu-pv__steun"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg>0 steunbetuigingen</span></span>
+        </div>
+        <section class="gu-pv__revise" id="sv1_bijstellen" aria-labelledby="sv1_reviseTitle">
+          <h2 class="gu-pv__h" id="sv1_reviseTitle">Voorstel aanpassen</h2>
+          <form method="POST" action="/vraagstuk/3/voorstel/6/bijstellen" class="gu-forum__newform" novalidate="">
+  <div class="gu-forum__newfield">
+    <label for="sv1_revise-statement">Stelling</label>
+    <input type="text" name="statement" id="sv1_revise-statement" data-draft="revise-statement" required="" maxlength="300" autocomplete="off" class="gu-input" value="Plant in elke straat bomen" placeholder="Eén zin: wat stel je voor?">
+  </div>
+  <div class="gu-forum__newfield">
+    <label for="sv1_revise-explanation">Toelichting</label>
+    <textarea name="explanation" id="sv1_revise-explanation" data-draft="revise-explanation" rows="6" maxlength="5000" class="gu-composer__input" placeholder="Waarom dit voorstel? Verwijs naar de discussie en de feiten.">De toelichting.</textarea>
+  </div>
+            <p class="gu-composer__hint">Elke bijstelling wordt een nieuwe versie. Eerdere versies blijven zichtbaar.</p>
+            <div class="gu-pv__reviseactions">
+              <button type="submit" class="gu-btn gu-btn--primary">Bijstelling opslaan</button>
+              <a class="gu-btn gu-btn--ghost" href="#voorstel" data-draft-cancel="">Annuleren</a>
+            </div>
+          </form>
+        </section>
+        <p class="gu-pv__curhead"><span class="gu-pv__vcur">Huidige versie</span> Versie 1 · 1 jan 2027</p>
+        <h1 class="gu-pv__statement" lang="nl">Plant in elke straat bomen</h1>
+        <section class="gu-pv__section" aria-labelledby="sv1_explTitle">
+          <h2 class="gu-pv__h" id="sv1_explTitle">Toelichting</h2>
+          <div class="gu-pv__prose" lang="nl">De toelichting.</div>
+        </section>
+        <section class="gu-pv__section gu-pv__disc" id="sv1_reacties" aria-labelledby="sv1_reactionsTitle">
+          <div class="gu-pv__dischead">
+            <h2 class="gu-pv__h" id="sv1_reactionsTitle">Reacties op versie 1 <span class="gu-pv__n">(0)</span></h2>
+          </div>
+          <p class="gu-composer__hint">Nog geen reacties op deze versie.</p>
+          <form class="gu-composer" id="sv1_composer" method="POST" action="/forum/7" enctype="multipart/form-data">
+  <label class="gu-composer__label" for="sv1_composerBody">Je bijdrage</label>
+  <textarea class="gu-composer__input" name="body" id="sv1_composerBody" data-draft="reaction-6" rows="3" placeholder="Schrijf je reactie. Wees concreet (een gedachte, een vraag, een tegenwerping)."></textarea>
+  <div class="gu-composer__actions">
+    <span class="gu-composer__hint"></span>
+    <button type="submit" class="gu-btn gu-btn--primary" id="sv1_composerSubmit" disabled="">
+      Posten <span class="gu-arrow"></span>
+    </button>
+  </div>
+</form>
+        </section>
+        <p class="gu-pv__withdraw" id="sv1_intrekken">
+          <a href="/vraagstuk/3/voorstel/6/verwijderen">Voorstel intrekken</a>
+          <span>Je kunt je eigen voorstel intrekken zolang er nog geen reacties zijn.</span>
+        </p>
+        </div>
+      </section>
+</div></div>
+<p class="ab-label">Het samenvattende voorstel in de Eindstemming</p>
+<div class="gu-forum gu-cockpit gu-ipdetail gu-pv" lang="nl"><div class="gu-cockpit__inner">
+<section class="gu-pv__phase" aria-label="Fasen van het vraagstuk">
+<ol class="gu-proposal-steps gu-phasebar gu-phasebar--long" aria-label="Fasen van het vraagstuk" style="--steps: 6">
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="M15 15l4.5 4.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="1">Voorstellen maken<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">2 dec tot 9 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="2">Voorstellen aanpassen<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">9 dec tot 16 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 12.5l3 3 5-6"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="3">Stemmen voorstellen<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">16 dec tot 23 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-done">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 6h14M5 11h14M5 16h8"></path><path d="M16 15l2 2 3-3.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="4">Samenvattend voorstel<span class="gu-sr-only"> (afgerond)</span></span>
+    <span class="gu-proposal-steps__when">23 dec tot 30 dec 2026</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-current" aria-current="step">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 13v6h16v-6"></path><path d="M8 13h8"></path><path d="M9 8.5l2.5 2.5L16 5.5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="5">Eindstemming<span class="gu-sr-only"> (huidige fase)</span></span>
+    <span class="gu-proposal-steps__left">nog 4 dagen</span>
+    </span>
+  </li>
+  <li class="gu-proposal-steps__step gu-phasebar__step is-todo">
+    <span class="gu-phasebar__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 21V4"></path><path d="M5 4h11l-2 4 2 4H5"></path></svg>
+    </span>
+    <span class="gu-phasebar__label">
+    <span class="gu-proposal-steps__title" data-step="6">Vervolg</span>
+    </span>
+  </li>
+</ol>
+<button type="button" class="gu-phasebar__toggle" aria-expanded="false" hidden="">
+  <span class="gu-phasebar__toggle-label">Alle fasen</span>
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+      </section>
+<section class="gu-cockpit__panel gu-cockpit__main gu-pv__main" id="sv2_panel-proposal" data-panel="proposal" role="tabpanel" aria-labelledby="sv2_proposalTitle">
+        <div class="gu-cockpit__panelhead">
+          <h2 class="gu-cockpit__title" id="sv2_proposalTitle">Voorstel</h2>
+          <button type="button" class="gu-iconbtn gu-cockpit__expand" data-expand="proposal" title="Vergroten" aria-label="Vergroten: Voorstel" hidden=""><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"></path></svg></button>
+<button type="button" class="gu-iconbtn gu-cockpit__shrink" data-collapse="" title="Verkleinen" aria-label="Verkleinen: Voorstel"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"></path></svg></button>
+        </div>
+        <div class="gu-cockpit__box gu-pv__body">
+        <div class="gu-pv__statusrow">
+<span class="gu-ip-status gu-ip-status--list">Stemmen open tot 6 januari 2027 18:11 <span class="gu-tz">
+  <button type="button" class="gu-tz__btn" aria-label="Tijdzone: Amsterdam" title="Tijd in Amsterdam" aria-expanded="false" aria-controls="sv2_tzi1" data-tz-toggle=""><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"></path></svg></button>
+  <span class="gu-tz__tip" id="sv2_tzi1" role="tooltip" hidden="">Tijd in Amsterdam</span>
+</span></span>
+          <span class="gu-pv__metaitem"><span class="gu-pv__by" title="door @initiatief">door @initiatief</span><span class="gu-pv__sep" aria-hidden="true">·</span><span class="gu-pv__steun"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg>0 steunbetuigingen</span></span>
+        </div>
+        <p class="gu-pv__curhead"><span class="gu-pv__vcur">Huidige versie</span> Versie 1 · 1 jan 2027</p>
+        <h1 class="gu-pv__statement" lang="nl">Plant in elke straat bomen</h1>
+        <section class="gu-pv__section" aria-labelledby="sv2_explTitle">
+          <h2 class="gu-pv__h" id="sv2_explTitle">Toelichting</h2>
+          <div class="gu-pv__prose" lang="nl">De toelichting.</div>
+        </section>
+        <div class="gu-pv__section">
+<section class="gu-ipdetail__section gu-ipdetail__vote is-open" id="sv2_stemming" aria-labelledby="sv2_voteTitle">
+  <h2 class="gu-cockpit__title" id="sv2_voteTitle">Eindstemming</h2>
+    <p class="gu-vote__statement" lang="nl">Plant in elke straat bomen</p>
+    <p class="gu-composer__hint">Stemmen open tot 6 januari 2027 18:11 <span class="gu-tz">
+  <button type="button" class="gu-tz__btn" aria-label="Tijdzone: Amsterdam" title="Tijd in Amsterdam" aria-expanded="false" aria-controls="sv2_tzi2" data-tz-toggle=""><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"></path></svg></button>
+  <span class="gu-tz__tip" id="sv2_tzi2" role="tooltip" hidden="">Tijd in Amsterdam</span>
+</span></p>
+    <form method="POST" action="/vraagstuk/4/voorstel/7/stemmen" class="gu-vote__choices">
+      <button type="submit" name="choice" value="voor" class="gu-vote__btn gu-vote__btn--voor" aria-pressed="false">Voor</button>
+      <button type="submit" name="choice" value="tegen" class="gu-vote__btn gu-vote__btn--tegen" aria-pressed="false">Tegen</button>
+      <button type="submit" name="choice" value="onthouding" class="gu-vote__btn gu-vote__btn--onthouding" aria-pressed="false">Onthouding</button>
+    </form>
+    <div class="gu-vote__tally">
+        <p class="gu-vote__tallytitle">Tussenstand</p>
+        <ul class="gu-vote__counts">
+          <li class="gu-vote__count gu-vote__count--voor"><span>Voor</span> <strong>0</strong></li>
+          <li class="gu-vote__count gu-vote__count--tegen"><span>Tegen</span> <strong>0</strong></li>
+          <li class="gu-vote__count gu-vote__count--onthouding"><span>Onthouding</span> <strong>0</strong></li>
+        </ul>
+    </div>
+</section></div>
+        <section class="gu-pv__section gu-pv__disc" id="sv2_reacties" aria-labelledby="sv2_reactionsTitle">
+          <div class="gu-pv__dischead">
+            <h2 class="gu-pv__h" id="sv2_reactionsTitle">Reacties op versie 1 <span class="gu-pv__n">(0)</span></h2>
+          </div>
+          <p class="gu-composer__hint">Nog geen reacties op deze versie.</p>
+          <form class="gu-composer" id="sv2_composer" method="POST" action="/forum/8" enctype="multipart/form-data">
+  <label class="gu-composer__label" for="sv2_composerBody">Je bijdrage</label>
+  <textarea class="gu-composer__input" name="body" id="sv2_composerBody" data-draft="reaction-7" rows="3" placeholder="Schrijf je reactie. Wees concreet (een gedachte, een vraag, een tegenwerping)."></textarea>
+  <div class="gu-composer__actions">
+    <span class="gu-composer__hint"></span>
+    <button type="submit" class="gu-btn gu-btn--primary" id="sv2_composerSubmit" disabled="">
+      Posten <span class="gu-arrow"></span>
+    </button>
+  </div>
+</form>
+        </section>
+        
+        </div>
+      </section>
+</div></div>
 </body>
 </html>

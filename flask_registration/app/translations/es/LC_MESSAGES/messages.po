@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 17:07+0100\n"
+"POT-Creation-Date: 2027-01-01 18:12+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -25,11 +25,11 @@ msgstr "Inicia sesión para ver esta página."
 
 #. TRANSLATORS: the one sentence on the page for someone who may not see it
 #. (403).
-#: app/__init__.py:1014 app/templates/403.html:10
+#: app/__init__.py:1016 app/templates/403.html:10
 msgid "You may not view this page."
 msgstr "No puedes ver esta página."
 
-#: app/__init__.py:1039
+#: app/__init__.py:1041
 msgid "Too many attempts. Please try again in a minute."
 msgstr "Demasiados intentos. Vuelve a intentarlo dentro de un minuto."
 
@@ -255,43 +255,43 @@ msgstr "Tu resumen diario"
 
 #. TRANSLATORS: shown instead of an issue of an event that is not shared, to
 #. someone without its link.
-#: app/events.py:618
+#: app/events.py:619
 msgid "This issue belongs to an event. Open the link of the event to take part."
 msgstr "Esta cuestión pertenece a un evento. Abre el enlace del evento para participar."
 
 #. TRANSLATORS: small state on the event page after "Organiser: <name>": the
 #. issues become public after the event.
-#: app/events.py:930
+#: app/events.py:934
 msgid "Public after the event"
 msgstr "Pública al terminar"
 
 #. TRANSLATORS: small state on the event page, and a choice in the event form:
 #. the issues stay only for the participants.
-#: app/events.py:933 app/templates/events/form.html:194
+#: app/events.py:937 app/templates/events/form.html:194
 msgid "Only for participants"
 msgstr "Solo para participantes"
 
 #. TRANSLATORS: small state on the event page: the organiser decides after the
 #. event whether the issues become public.
-#: app/events.py:935
+#: app/events.py:939
 msgid "Possibly public after the event"
 msgstr "Quizá pública al terminar"
 
 #. TRANSLATORS: where an online event takes place, in a short label ("Event · 9
 #. Jan 2027 14:00 · online").
-#: app/events.py:974
+#: app/events.py:978
 msgid "online"
 msgstr "en línea"
 
 #. TRANSLATORS: where a hybrid event takes place: the location, then "and
 #. online", without a comma before "and" ("Forum, Groningen and online"; a
 #. comma inside the location stays).
-#: app/events.py:977
+#: app/events.py:981
 #, python-format
 msgid "%(place)s and online"
 msgstr "%(place)s y en línea"
 
-#: app/events.py:986 app/templates/events/form.html:74
+#: app/events.py:990 app/templates/events/form.html:74
 #: app/templates/issues/_kind.html:27 app/templates/issues/new.html:64
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/dashboard.html:478
@@ -299,14 +299,14 @@ msgid "Online"
 msgstr "En línea"
 
 #. TRANSLATORS: one day of an event on /events: "12 Dec 2026, 19:00 to 22:00".
-#: app/events.py:1036
+#: app/events.py:1040
 #, python-format
 msgid "%(day)s, %(start)s to %(end)s"
 msgstr "%(day)s, de %(start)s a %(end)s"
 
 #. TRANSLATORS: the days of an event of more days on /events: "9 to 10 Jan
 #. 2027".
-#: app/events.py:1045
+#: app/events.py:1049
 #, python-format
 msgid "%(first)s to %(last)s"
 msgstr "del %(first)s al %(last)s"
@@ -314,14 +314,14 @@ msgstr "del %(first)s al %(last)s"
 #. TRANSLATORS: after the times of an event, in brackets: the time zone, named
 #. by its city ("19:00 to 22:00 (time in Amsterdam)"). fr: %(city)s brings its
 #. own "de" or "d'" (i18n.fr_of), so write "heure %(city)s".
-#: app/events.py:1280 app/templates/events/page.html:38
+#: app/events.py:1284 app/templates/events/page.html:38
 #, python-format
 msgid "time in %(city)s"
 msgstr "hora de %(city)s"
 
 #. TRANSLATORS: first line of the invitation text an organiser copies; %(name)s
 #. is the name of the event.
-#: app/events.py:1334
+#: app/events.py:1338
 #, python-format
 msgid "Invitation: %(name)s"
 msgstr "Invitación: %(name)s"
@@ -329,7 +329,7 @@ msgstr "Invitación: %(name)s"
 #. TRANSLATORS: line in the invitation text when the organiser chose "Make
 #. public" for after the event. %(short)s is the short name of the platform; it
 #. may be followed by "forum" or "Forum".
-#: app/events.py:1345
+#: app/events.py:1349
 #, python-format
 msgid "After the event the issues become public in the %(short)s forum."
 msgstr "Al terminar, las cuestiones serán públicas en el %(short)s Forum."
@@ -337,32 +337,32 @@ msgstr "Al terminar, las cuestiones serán públicas en el %(short)s Forum."
 #. TRANSLATORS: line in the invitation text when the organiser decides after
 #. the event. %(short)s is the short name of the platform; it may be followed
 #. by "forum" or "Forum".
-#: app/events.py:1348
+#: app/events.py:1352
 #, python-format
 msgid "After the event the organiser can make the issues public in the %(short)s forum."
 msgstr "Al terminar, la persona organizadora puede hacer públicas las cuestiones en el %(short)s Forum."
 
 #. TRANSLATORS: in the invitation text, followed on the next line by the full
 #. link to the event.
-#: app/events.py:1351
+#: app/events.py:1355
 msgid "Join via this link:"
 msgstr "Participa con este enlace:"
 
 #. TRANSLATORS: in the invitation text; %(code)s is the event code (step 1o3:
 #. no reference to a page).
-#: app/events.py:1353
+#: app/events.py:1357
 #, python-format
 msgid "Event code: %(code)s"
 msgstr "Código del evento: %(code)s"
 
 #. TRANSLATORS: in the invitation text, for people without an account.
-#: app/events.py:1355
+#: app/events.py:1359
 msgid "No account yet? You create one via the link."
 msgstr "¿Aún no tienes cuenta? La creas con el enlace."
 
 #. TRANSLATORS: last line of the invitation text: who organises the event.
 #. on the event page: who organises the event.
-#: app/events.py:1358 app/templates/events/page.html:46
+#: app/events.py:1362 app/templates/events/page.html:46
 #, python-format
 msgid "Organiser: %(name)s"
 msgstr "Organiza: %(name)s"
@@ -370,27 +370,27 @@ msgstr "Organiza: %(name)s"
 #. TRANSLATORS: small, after the maker under the title of an issue before it
 #. opens; %(day)s such as "Friday 15 January", %(time)s a time (a globe icon
 #. follows it).
-#: app/events.py:1523
+#: app/events.py:1537
 #, python-format
 msgid "Open from %(day)s at %(time)s"
 msgstr "Abierto desde el %(day)s a las %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. after its last day.
-#: app/events.py:1540 app/events.py:1556 app/events.py:1565
+#: app/events.py:1554 app/events.py:1570 app/events.py:1579
 msgid "The event has ended"
 msgstr "El evento ha terminado"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event
 #. that is open until its organiser closes it (EVENT_MANUAL_CLOSE).
-#: app/events.py:1560
+#: app/events.py:1574
 msgctxt "event state"
 msgid "Open"
 msgstr "Abierto"
 
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open; %(time)s the time it closes (a globe icon follows it).
-#: app/events.py:1572
+#: app/events.py:1586
 #, python-format
 msgid "Open until %(time)s"
 msgstr "Abierto hasta las %(time)s"
@@ -398,7 +398,7 @@ msgstr "Abierto hasta las %(time)s"
 #. TRANSLATORS: small, after the maker under the title of an issue of an event,
 #. while it is open until another day; %(day)s a weekday (or a date), %(time)s
 #. a time (a globe icon follows it).
-#: app/events.py:1574
+#: app/events.py:1588
 #, python-format
 msgid "Open until %(day)s at %(time)s"
 msgstr "Abierto hasta el %(day)s a las %(time)s"
@@ -407,21 +407,21 @@ msgstr "Abierto hasta el %(day)s a las %(time)s"
 #. between two days; %(day)s a weekday such as "Saturday" (or a date such as
 #. "12 December" when it is more than six days away), %(time)s a time (a globe
 #. icon follows it).
-#: app/events.py:1578
+#: app/events.py:1592
 #, python-format
 msgid "Open again on %(day)s at %(time)s"
 msgstr "Abre de nuevo el %(day)s a las %(time)s"
 
 #. TRANSLATORS: small, after the maker under the title of an archived issue or
 #. event.
-#: app/events.py:1591 app/templates/events/page.html:44
+#: app/events.py:1605 app/templates/events/page.html:44
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/events.html:33
 msgid "Archived"
 msgstr "Archivada"
 
 #. TRANSLATORS: small, after the maker under the title of a closed issue.
-#: app/events.py:1594 app/templates/events/_issue_list.html:17
+#: app/events.py:1608 app/templates/events/_issue_list.html:17
 #: app/templates/events/form.html:227
 #: app/templates/forum/_proposal_status.html:16
 #: app/templates/forum/closed.html:33 app/templates/forum/index.html:52
@@ -433,32 +433,32 @@ msgid "Closed"
 msgstr "Cerrado"
 
 #. TRANSLATORS: on the event page after the last day of the event.
-#: app/events.py:1614 app/events.py:1629
+#: app/events.py:1628 app/events.py:1643
 msgid "This event is over."
 msgstr "Este evento ha terminado."
 
 #. TRANSLATORS: on the event page before the first day; participants can only
 #. read until then.
-#: app/events.py:1622 app/events.py:1626
+#: app/events.py:1636 app/events.py:1640
 msgid "You can take part from the start of the event."
 msgstr "Puedes participar desde el inicio del evento."
 
 #. TRANSLATORS: on the event page during a day of the event.
-#: app/events.py:1623 app/events.py:1632
+#: app/events.py:1637 app/events.py:1646
 msgid "The event is running."
 msgstr "El evento está en curso."
 
 #. TRANSLATORS: on the event page between two days of the event; %(day)s is a
 #. day such as "Sunday 13 December", %(time)s a time. A globe icon for the time
 #. zone and a full stop follow.
-#: app/events.py:1636
+#: app/events.py:1650
 #, python-format
 msgid "The event continues on %(day)s at %(time)s"
 msgstr "El evento continúa el %(day)s a las %(time)s"
 
 #. TRANSLATORS: on the event page between two days, when the platform stays
 #. open between the days.
-#: app/events.py:1639
+#: app/events.py:1653
 msgid "Until then you can continue online."
 msgstr "Hasta entonces puedes seguir en línea."
 
@@ -978,7 +978,7 @@ msgstr "Cuestión"
 msgid "Proposal"
 msgstr "Propuesta"
 
-#: app/i18n.py:332 app/issue_lifecycle.py:55 app/phase_guide.py:30
+#: app/i18n.py:332 app/issue_lifecycle.py:56 app/phase_guide.py:31
 #: app/templates/issues/_ip_final.html:8 app/templates/issues/_ip_final.html:15
 #: app/templates/issues/_ip_final.html:25
 #: app/templates/issues/_proposals_big.html:43
@@ -997,37 +997,49 @@ msgstr "Afirmación"
 msgid "Contribution"
 msgstr "Contribución"
 
-#: app/issue_lifecycle.py:52 app/phase_guide.py:23
-#: app/templates/issues/_steps.html:13 app/templates/issues/new.html:112
+#: app/issue_lifecycle.py:53 app/phase_guide.py:23
+#: app/templates/issues/_steps.html:13 app/templates/issues/new.html:118
 msgid "Making proposals"
 msgstr "Hacer propuestas"
 
-#: app/issue_lifecycle.py:53 app/templates/issues/new.html:112
+#: app/issue_lifecycle.py:54 app/templates/issues/new.html:118
 msgid "Adjust the proposals"
 msgstr "Ajustar las propuestas"
 
-#: app/issue_lifecycle.py:54 app/issue_lifecycle.py:62 app/phase_guide.py:28
+#: app/issue_lifecycle.py:55 app/issue_lifecycle.py:68
 #: app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:12
 #: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:123
-#: app/templates/issues/_steps.html:15 app/templates/issues/new.html:113
 msgid "Voting"
 msgstr "Votación"
 
-#: app/issue_lifecycle.py:56 app/issue_lifecycle.py:63 app/phase_guide.py:31
+#. TRANSLATORS: the name of a phase: the vote on the summary proposal, after
+#. the phase "Summary proposal".
+#: app/issue_lifecycle.py:58 app/phase_guide.py:33
+#: app/templates/issues/_ip_vote.html:12
+msgid "Final vote"
+msgstr "Votación final"
+
+#: app/issue_lifecycle.py:59 app/issue_lifecycle.py:69 app/phase_guide.py:34
 #: app/templates/forum/_proposal_steps.html:13
-#: app/templates/forum/thread.html:123 app/templates/issues/_steps.html:17
-#: app/templates/issues/new.html:113
+#: app/templates/forum/thread.html:123 app/templates/issues/_steps.html:18
+#: app/templates/issues/new.html:119
 msgid "Follow-up"
 msgstr "Seguimiento"
 
-#: app/issue_lifecycle.py:60 app/templates/admin/proposal_limits.html:7
+#. TRANSLATORS: the name of a phase: the vote on the proposals on the voting
+#. list, next to the later phase "Final vote".
+#: app/issue_lifecycle.py:62
+msgid "Voting on proposals"
+msgstr "Votación de propuestas"
+
+#: app/issue_lifecycle.py:66 app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:10
 #: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:123
 msgid "Facts and discussion"
 msgstr "Hechos y debate"
 
-#: app/issue_lifecycle.py:61 app/templates/admin/proposal_limits.html:7
+#: app/issue_lifecycle.py:67 app/templates/admin/proposal_limits.html:7
 #: app/templates/forum/_proposal_steps.html:11
 #: app/templates/forum/new_thread.html:70 app/templates/forum/thread.html:123
 msgid "Revise the proposal"
@@ -1036,44 +1048,44 @@ msgstr "Revisar la propuesta"
 #. TRANSLATORS: the area of a filter after "an issue" ("an issue about Defence
 #. in Netherlands"): a country, a region of the world or a region that
 #. participants named.
-#: app/issues.py:577 app/issues.py:606
+#: app/issues.py:607 app/issues.py:636
 #, python-format
 msgid "in %(name)s"
 msgstr "en %(name)s"
 
 #. TRANSLATORS: the area World of a filter after "an issue" ("an issue about
 #. Defence worldwide").
-#: app/issues.py:581 app/issues.py:611
+#: app/issues.py:611 app/issues.py:641
 msgid "worldwide"
 msgstr "en todo el mundo"
 
 #. TRANSLATORS: the area Country of a filter, without a chosen country, after
 #. "an issue".
-#: app/issues.py:584
+#: app/issues.py:614
 msgid "in a country"
 msgstr "en un país"
 
 #. TRANSLATORS: the area Region (a region that participants name) of a filter,
 #. without a chosen region, after "an issue".
-#: app/issues.py:587
+#: app/issues.py:617
 msgid "in a region"
 msgstr "en una región"
 
 #. TRANSLATORS: the area Local of a filter after "an issue" ("an issue about
 #. Housing in a town or city").
-#: app/issues.py:590
+#: app/issues.py:620
 msgid "in a town or city"
 msgstr "en una ciudad o un pueblo"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. with the area Country and every country.
-#: app/issues.py:609
+#: app/issues.py:639
 msgid "in all countries"
 msgstr "en todos los países"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. whatever the area.
-#: app/issues.py:614
+#: app/issues.py:644
 msgid "in all areas"
 msgstr "en todos los ámbitos"
 
@@ -1149,7 +1161,7 @@ msgstr "Tu hecho se pone en duda o se resuelve"
 msgid "A proposal you reacted to or support has been changed"
 msgstr "Se ha modificado una propuesta a la que respondiste o que apoyas"
 
-#: app/notifications.py:56 app/notifications.py:791
+#: app/notifications.py:56 app/notifications.py:816
 msgid "News about an event you take part in"
 msgstr "Novedades de un evento en el que participas"
 
@@ -1161,7 +1173,7 @@ msgstr "Reportes sobre tu evento"
 
 #. TRANSLATORS: notification setting: the chart you asked for with "Other
 #. chart" or "Ask for a chart".
-#: app/notifications.py:62 app/notifications.py:797
+#: app/notifications.py:62 app/notifications.py:822
 msgid "The chart you asked for"
 msgstr "El gráfico que pediste"
 
@@ -1248,46 +1260,54 @@ msgstr "No se encontró ningún gráfico adecuado."
 msgid "New notification."
 msgstr "Nueva notificación."
 
-#: app/notifications.py:704
+#: app/notifications.py:726
 msgctxt "notification subject"
 msgid "an issue"
 msgstr "una cuestión"
 
-#: app/notifications.py:706 app/notifications.py:714 app/notifications.py:724
+#: app/notifications.py:728 app/notifications.py:736 app/notifications.py:746
 msgctxt "notification subject"
 msgid "a proposal"
 msgstr "una propuesta"
 
 #. TRANSLATORS: notification: a proposal you reacted to or support got a new
 #. version; %(statement)s is its statement, in quotes.
-#: app/notifications.py:716
+#: app/notifications.py:738
 #, python-format
 msgid "The proposal %(statement)s has been changed."
 msgstr "Se ha modificado la propuesta %(statement)s."
 
 #. TRANSLATORS: notification to whoever made a proposal: someone reacted to it;
 #. %(statement)s is its statement, in quotes.
-#: app/notifications.py:726
+#: app/notifications.py:748
 #, python-format
 msgid "Someone reacted to your proposal %(statement)s."
 msgstr "Alguien ha respondido a tu propuesta %(statement)s."
 
-#: app/notifications.py:727
+#. TRANSLATORS: notification: the summary proposal of an issue you follow was
+#. made and everyone can react to it; %(title)s is the quoted title of the
+#. issue.
+#: app/notifications.py:751
+#, python-format
+msgid "The summary proposal on %(title)s is open for reactions."
+msgstr "La propuesta de síntesis sobre %(title)s está abierta a reacciones."
+
+#: app/notifications.py:752
 #, python-format
 msgid "Your proposal on %(title)s has enough support and is on the voting list."
 msgstr "Tu propuesta sobre %(title)s tiene suficiente apoyo y está en la lista de votación."
 
-#: app/notifications.py:730
+#: app/notifications.py:755
 #, python-format
 msgid "The final vote on %(title)s has started."
 msgstr "Ha empezado la votación final sobre %(title)s."
 
-#: app/notifications.py:732
+#: app/notifications.py:757
 #, python-format
 msgid "The final vote on %(title)s has concluded."
 msgstr "Ha terminado la votación final sobre %(title)s."
 
-#: app/notifications.py:734
+#: app/notifications.py:759
 #, python-format
 msgid "Voting on %(title)s closes within 24 hours."
 msgstr "La votación sobre %(title)s se cierra en menos de 24 horas."
@@ -1295,181 +1315,181 @@ msgstr "La votación sobre %(title)s se cierra en menos de 24 horas."
 #. TRANSLATORS: a notification: the vote on an issue is over; %(title)s is its
 #. quoted title. fr: %(title)s brings its own "de" or "d'" (fr_of), so leave
 #. "de" out before it.
-#: app/notifications.py:737
+#: app/notifications.py:762
 #, python-format
 msgid "The outcome of %(title)s is in."
 msgstr "Ya se conoce el resultado de %(title)s."
 
-#: app/notifications.py:741
+#: app/notifications.py:766
 #, python-format
 msgid "A new voting round on your proposal %(title)s has opened."
 msgstr "Se ha abierto una nueva ronda de votación sobre tu propuesta %(title)s."
 
-#: app/notifications.py:742
+#: app/notifications.py:767
 #, python-format
 msgid "A new voting round on your issue %(title)s has opened."
 msgstr "Se ha abierto una nueva ronda de votación sobre tu cuestión %(title)s."
 
-#: app/notifications.py:743
+#: app/notifications.py:768
 #, python-format
 msgid "A new voting round on %(title)s has opened."
 msgstr "Se ha abierto una nueva ronda de votación sobre %(title)s."
 
-#: app/notifications.py:748
+#: app/notifications.py:773
 #, python-format
 msgid "Your proposal %(title)s moves on to the next phase: %(phase)s."
 msgstr "Tu propuesta %(title)s pasa a la siguiente fase: %(phase)s."
 
-#: app/notifications.py:749
+#: app/notifications.py:774
 #, python-format
 msgid "Your issue %(title)s moves on to the next phase: %(phase)s."
 msgstr "Tu cuestión %(title)s pasa a la siguiente fase: %(phase)s."
 
-#: app/notifications.py:750
+#: app/notifications.py:775
 #, python-format
 msgid "%(title)s has moved to a new phase: %(phase)s."
 msgstr "%(title)s ha pasado a una nueva fase: %(phase)s."
 
 #. TRANSLATORS: in a notification, when the event no longer exists: "an event"
 #. instead of its name.
-#: app/notifications.py:763
+#: app/notifications.py:788
 msgctxt "notification subject"
 msgid "an event"
 msgstr "un evento"
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event, %(title)s the new issue, both in quotes.
-#: app/notifications.py:770
+#: app/notifications.py:795
 #, python-format
 msgid "A new issue in the event %(name)s: %(title)s."
 msgstr "Una nueva cuestión en el evento %(name)s: %(title)s."
 
 #. TRANSLATORS: notification to a participant of an event when the new issue is
 #. gone again.
-#: app/notifications.py:773
+#: app/notifications.py:798
 #, python-format
 msgid "A new issue was added to the event %(name)s."
 msgstr "Se ha añadido una cuestión al evento %(name)s."
 
 #. TRANSLATORS: notification to a participant of an event; %(name)s is the
 #. event in quotes, %(phase)s the name of the phase.
-#: app/notifications.py:777
+#: app/notifications.py:802
 #, python-format
 msgid "All issues of the event %(name)s have moved to a new phase: %(phase)s."
 msgstr "Todas las cuestiones del evento %(name)s han pasado a una nueva fase: %(phase)s."
 
-#: app/notifications.py:784
+#: app/notifications.py:809
 msgctxt "email subject"
 msgid "A reply to your contribution"
 msgstr "Alguien ha respondido a tu contribución"
 
-#: app/notifications.py:785
+#: app/notifications.py:810
 msgid "News about your proposal"
 msgstr "Novedades sobre tu propuesta"
 
-#: app/notifications.py:786
+#: app/notifications.py:811
 msgid "News about an issue you follow"
 msgstr "Novedades sobre una cuestión que sigues"
 
-#: app/notifications.py:787
+#: app/notifications.py:812
 msgctxt "email subject"
 msgid "The outcome of an issue you follow"
 msgstr "El resultado de una cuestión que sigues"
 
-#: app/notifications.py:788
+#: app/notifications.py:813
 msgid "News about your fact"
 msgstr "Novedades sobre tu hecho"
 
 #. TRANSLATORS: email subject: a proposal you reacted to or support got a new
 #. version.
-#: app/notifications.py:790
+#: app/notifications.py:815
 msgid "A proposal has been changed"
 msgstr "Se ha modificado una propuesta"
 
-#: app/notifications.py:792
+#: app/notifications.py:817
 msgctxt "email subject"
 msgid "A new report to handle"
 msgstr "Un nuevo reporte que gestionar"
 
 #. TRANSLATORS: email subject for moderators.
-#: app/notifications.py:794
+#: app/notifications.py:819
 msgid "The AI hid a contribution as spam"
 msgstr "La IA ha ocultado una contribución como spam"
 
-#: app/notifications.py:795
+#: app/notifications.py:820
 msgctxt "email subject"
 msgid "A new objection to a decision"
 msgstr "Una nueva objeción a una decisión"
 
-#: app/notifications.py:796
+#: app/notifications.py:821
 msgid "A fact is being challenged"
 msgstr "Se está poniendo en duda un hecho"
 
-#: app/notifications.py:846
+#: app/notifications.py:871
 msgid "You have received a warning"
 msgstr "Has recibido una advertencia"
 
-#: app/notifications.py:847
+#: app/notifications.py:872
 msgid "You have been suspended"
 msgstr "Se te ha suspendido"
 
 #. TRANSLATORS: email subject: a moderator allowed your request to organise
 #. events.
-#: app/notifications.py:849
+#: app/notifications.py:874
 msgid "You may organise events"
 msgstr "Puedes organizar eventos"
 
 #. TRANSLATORS: email subject: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:851
+#: app/notifications.py:876
 msgid "Your request to organise events"
 msgstr "Tu solicitud para organizar eventos"
 
-#: app/notifications.py:854
+#: app/notifications.py:879
 msgid "This warning is about the forum rules."
 msgstr "Esta advertencia tiene que ver con las reglas del foro."
 
-#: app/notifications.py:855
+#: app/notifications.py:880
 msgid "Until then you can still read, but not contribute or vote."
 msgstr "Hasta entonces puedes seguir leyendo, pero no contribuir ni votar."
 
 #. TRANSLATORS: email, under the line that you may organise events now.
-#: app/notifications.py:857
+#: app/notifications.py:882
 msgid "You can make a new event on the page Events."
 msgstr "Puedes crear un nuevo evento en la página Eventos."
 
-#: app/notifications.py:895
+#: app/notifications.py:920
 msgid "A moderator has sent you a warning."
 msgstr "Un moderador te ha enviado una advertencia."
 
-#: app/notifications.py:896
+#: app/notifications.py:921
 #, python-format
 msgid "A moderator has sent you a warning: “%(message)s”"
 msgstr "Un moderador te ha enviado una advertencia: “%(message)s”"
 
-#: app/notifications.py:899
+#: app/notifications.py:924
 msgid "You have been suspended."
 msgstr "Se te ha suspendido."
 
-#: app/notifications.py:900 app/notifications.py:912
+#: app/notifications.py:925 app/notifications.py:937
 #, python-format
 msgid "Reason: %(reason)s"
 msgstr "Motivo: %(reason)s"
 
-#: app/notifications.py:901 app/templates/base.html:76
+#: app/notifications.py:926 app/templates/base.html:76
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "Tu cuenta está suspendida hasta el %(until)s."
 
 #. TRANSLATORS: notification: a moderator allowed your request; "Events" is the
 #. page /events.
-#: app/notifications.py:907
+#: app/notifications.py:932
 msgid "Your request has been allowed: you may organise events now."
 msgstr "Tu solicitud ha sido aceptada: ya puedes organizar eventos."
 
 #. TRANSLATORS: notification: a moderator rejected your request to organise
 #. events.
-#: app/notifications.py:910
+#: app/notifications.py:935
 msgid "Your request to organise events has been rejected."
 msgstr "Tu solicitud para organizar eventos ha sido rechazada."
 
@@ -1592,7 +1612,7 @@ msgstr[1] "Ajustar las propuestas"
 
 #. TRANSLATORS: the block "Now" of an issue in its first phase; %(num)d is the
 #. support threshold.
-#: app/phase_guide.py:38
+#: app/phase_guide.py:41
 #, python-format
 msgid "Bring in facts, take part in the discussion and make a proposal. If %(num)d person supports your proposal, it goes on the voting list."
 msgid_plural "Bring in facts, take part in the discussion and make a proposal. If %(num)d people support your proposal, it goes on the voting list."
@@ -1601,153 +1621,194 @@ msgstr[1] "Aporta hechos, participa en el debate y haz una propuesta. Si %(num)d
 
 #. TRANSLATORS: the block "Now" of an issue in its first phase, for an issue
 #. without voting.
-#: app/phase_guide.py:43
+#: app/phase_guide.py:46
 msgid "Bring in facts, take part in the discussion and make a proposal."
 msgstr "Aporta hechos, participa en el debate y haz una propuesta."
 
 #. TRANSLATORS: the block "Now" of an issue in the phase in which proposals are
 #. adjusted.
-#: app/phase_guide.py:46
+#: app/phase_guide.py:49
 msgid "Whoever made a proposal can now improve it. Every change becomes a new version, so you can see what changed."
 msgstr "Quien hizo una propuesta puede mejorarla ahora. Cada cambio es una nueva versión, para que veas qué ha cambiado."
 
 #. TRANSLATORS: the block "Now" in the voting phase; %(pct)s is a percentage
 #. such as 50.
-#: app/phase_guide.py:50
+#: app/phase_guide.py:53
 #, python-format
 msgid "Vote on every proposal on the voting list. A proposal is adopted with more than %(pct)s%% in favour."
 msgstr "Vota cada propuesta de la lista de votación. Una propuesta se aprueba con más del %(pct)s%% a favor."
 
+#. TRANSLATORS: the block "Now" in the phase of the summary proposal, when the
+#. vote on it is the next phase.
+#: app/phase_guide.py:57
+msgid "The initiator makes one proposal based on all proposals and the discussion. Everyone can respond to it, and the initiator can still adjust it."
+msgstr "Quien inició la cuestión hace una propuesta a partir de todas las propuestas y del debate. Todos pueden responder, y quien la hizo todavía puede ajustarla."
+
+#. TRANSLATORS: the block "Now" in the phase of the final vote; %(pct)s is a
+#. percentage such as 50.
+#: app/phase_guide.py:61
+#, python-format
+msgid "Vote on the summary proposal. It is adopted with more than %(pct)s%% in favour."
+msgstr "Vota la propuesta de síntesis. Se aprueba con más del %(pct)s%% a favor."
+
 #. TRANSLATORS: the block "Now" in the phase of the summary proposal.
-#: app/phase_guide.py:54
+#: app/phase_guide.py:65
 msgid "The initiator makes one proposal based on all proposals and the discussion. Then you vote on it once more."
 msgstr "Quien inició la cuestión hace una propuesta a partir de todas las propuestas y del debate. Después la votas una vez más."
 
 #. TRANSLATORS: the block "Now" in the follow-up phase.
-#: app/phase_guide.py:57
+#: app/phase_guide.py:68
 msgid "Here you read what happens with the outcome: conversations, media and implementation."
 msgstr "Aquí lees qué pasa con el resultado: conversaciones, medios y aplicación."
 
 #. TRANSLATORS: the block "Next" of an issue: what the phase of adjusting is.
-#: app/phase_guide.py:63
+#: app/phase_guide.py:74
 msgid "Whoever made a proposal improves it with what they heard."
 msgstr "Quien hizo una propuesta la mejora con lo que se ha dicho."
 
 #. TRANSLATORS: the block "Next" of an issue: what the voting phase is.
-#: app/phase_guide.py:66
+#: app/phase_guide.py:77
 msgid "The proposals on the voting list are voted on."
 msgstr "Se votan las propuestas de la lista de votación."
 
 #. TRANSLATORS: the block "Next" of an issue: what the phase of the summary
 #. proposal is.
-#: app/phase_guide.py:69
+#: app/phase_guide.py:80
 msgid "The initiator combines the best ideas."
 msgstr "Quien inició la cuestión reúne las mejores ideas."
 
+#. TRANSLATORS: the block "Next" of an issue: what the phase of the final vote
+#. is.
+#: app/phase_guide.py:83
+msgid "The summary proposal is voted on."
+msgstr "Se vota la propuesta de síntesis."
+
 #. TRANSLATORS: the block "Next" of an issue: what the follow-up phase is.
-#: app/phase_guide.py:71
+#: app/phase_guide.py:85
 msgid "You follow what happens with the outcome."
 msgstr "Sigues lo que pasa con el resultado."
 
 #. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor.
-#: app/phase_guide.py:85
+#: app/phase_guide.py:99
 msgid "Read the facts and the discussion"
 msgstr "Lee los hechos y el debate"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue, for a visitor: a
 #. link to signing up.
-#: app/phase_guide.py:87
+#: app/phase_guide.py:101
 msgid "Sign up to take part"
 msgstr "Regístrate para participar"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
-#: app/phase_guide.py:89 app/phase_guide.py:134
+#: app/phase_guide.py:103 app/phase_guide.py:169
 msgid "Read the latest update"
 msgstr "Lee la última novedad"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:94
+#: app/phase_guide.py:108
 msgid "Add a fact with a source"
 msgstr "Añade un hecho con fuente"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:97
+#: app/phase_guide.py:111
 msgid "Take part in the discussion"
 msgstr "Participa en el debate"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue.
-#: app/phase_guide.py:100
+#: app/phase_guide.py:114
 msgid "Make a proposal or support one"
 msgstr "Haz una propuesta o apoya una"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue without voting.
-#: app/phase_guide.py:103
+#: app/phase_guide.py:117
 msgid "Make a proposal"
 msgstr "Haz una propuesta"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:106
+#: app/phase_guide.py:120
 msgid "Read the new versions"
 msgstr "Lee las nuevas versiones"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:109
+#: app/phase_guide.py:123
 msgid "Respond to a proposal"
 msgstr "Responde a una propuesta"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the phase of
 #. adjusting.
-#: app/phase_guide.py:112
+#: app/phase_guide.py:126
 msgid "Adjust your own proposal"
 msgstr "Ajusta tu propia propuesta"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the voting
 #. phase.
-#: app/phase_guide.py:115
+#: app/phase_guide.py:129
 msgid "Read the proposals and the facts"
 msgstr "Lee las propuestas y los hechos"
 
 #. TRANSLATORS: in the block "What can you do?" of an issue in the voting
 #. phase.
-#: app/phase_guide.py:118
+#. TRANSLATORS: in the block "What can you do?" of an issue in the phase of the
+#. final vote.
+#: app/phase_guide.py:132 app/phase_guide.py:153
 msgid "Vote for, against or abstain"
 msgstr "Vota a favor, en contra o abstente"
 
 #. TRANSLATORS: in the block "What can you do?" for the initiator, in the phase
 #. of the summary proposal.
-#: app/phase_guide.py:122 app/templates/issues/_ip_final.html:32
-#: app/templates/issues/final_new.html:2 app/templates/issues/final_new.html:22
+#: app/phase_guide.py:135 app/phase_guide.py:157
+#: app/templates/issues/_ip_final.html:32 app/templates/issues/final_new.html:2
+#: app/templates/issues/final_new.html:22
 msgid "Make the summary proposal"
 msgstr "Preparar la propuesta de síntesis"
 
+#. TRANSLATORS: in the block "What can you do?" for whoever may adjust the
+#. summary proposal, in its phase.
+#: app/phase_guide.py:138
+msgid "Adjust the summary proposal"
+msgstr "Ajusta la propuesta de síntesis"
+
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal: of the earlier vote.
 #. proposal.
-#: app/phase_guide.py:124
+#: app/phase_guide.py:140 app/phase_guide.py:159
 msgid "See the result per proposal"
 msgstr "Mira el resultado de cada propuesta"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal and of the final vote.
+#: app/phase_guide.py:143 app/phase_guide.py:150
+msgid "Read the summary proposal"
+msgstr "Lee la propuesta de síntesis"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:127
+#: app/phase_guide.py:146
+msgid "Respond to the summary proposal"
+msgstr "Responde a la propuesta de síntesis"
+
+#. TRANSLATORS: in the block "What can you do?" in the phase of the summary
+#. proposal.
+#: app/phase_guide.py:148 app/phase_guide.py:162
 msgid "Discuss what should go into it"
 msgstr "Debate qué debe incluir"
 
 #. TRANSLATORS: in the block "What can you do?" in the phase of the summary
 #. proposal.
-#: app/phase_guide.py:130
+#: app/phase_guide.py:165
 msgid "Vote on the summary proposal later"
 msgstr "Vota después la propuesta de síntesis"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase.
-#: app/phase_guide.py:137
+#: app/phase_guide.py:172
 msgid "Follow the issue for news"
 msgstr "Sigue la cuestión para recibir novedades"
 
 #. TRANSLATORS: in the block "What can you do?" in the follow-up phase: a link
 #. to a new issue.
-#: app/phase_guide.py:140
+#: app/phase_guide.py:175
 msgid "Start a new issue yourself"
 msgstr "Inicia tú una cuestión nueva"
 
@@ -1763,7 +1824,7 @@ msgstr "Fundamentación con un hecho y una fuente nuevos"
 msgid "Fairness"
 msgstr "Juego limpio"
 
-#: app/reports.py:109 app/templates/issues/_steps.html:55
+#: app/reports.py:109 app/templates/issues/_steps.html:57
 #, python-format
 msgid "%(num)d day"
 msgid_plural "%(num)d days"
@@ -2040,128 +2101,128 @@ msgstr "Este enlace caduca en 24 horas."
 msgid "If you did not create an account, you can ignore this email."
 msgstr "Si no has creado una cuenta, puedes ignorar este correo."
 
-#: app/routes/admin.py:406
+#: app/routes/admin.py:410
 msgctxt "month"
 msgid "Jan"
 msgstr "ene"
 
-#: app/routes/admin.py:406
+#: app/routes/admin.py:410
 msgctxt "month"
 msgid "Feb"
 msgstr "feb"
 
-#: app/routes/admin.py:406
+#: app/routes/admin.py:410
 msgctxt "month"
 msgid "Mar"
 msgstr "mar"
 
-#: app/routes/admin.py:406
+#: app/routes/admin.py:410
 msgctxt "month"
 msgid "Apr"
 msgstr "abr"
 
-#: app/routes/admin.py:407
+#: app/routes/admin.py:411
 msgctxt "month"
 msgid "May"
 msgstr "may"
 
-#: app/routes/admin.py:407
+#: app/routes/admin.py:411
 msgctxt "month"
 msgid "Jun"
 msgstr "jun"
 
-#: app/routes/admin.py:407
+#: app/routes/admin.py:411
 msgctxt "month"
 msgid "Jul"
 msgstr "jul"
 
-#: app/routes/admin.py:407
+#: app/routes/admin.py:411
 msgctxt "month"
 msgid "Aug"
 msgstr "ago"
 
-#: app/routes/admin.py:408
+#: app/routes/admin.py:412
 msgctxt "month"
 msgid "Sep"
 msgstr "sept"
 
-#: app/routes/admin.py:408
+#: app/routes/admin.py:412
 msgctxt "month"
 msgid "Oct"
 msgstr "oct"
 
-#: app/routes/admin.py:408
+#: app/routes/admin.py:412
 msgctxt "month"
 msgid "Nov"
 msgstr "nov"
 
-#: app/routes/admin.py:408
+#: app/routes/admin.py:412
 msgctxt "month"
 msgid "Dec"
 msgstr "dic"
 
-#: app/routes/admin.py:460
+#: app/routes/admin.py:464
 msgid "Write a message to the user first."
 msgstr "Primero escribe un mensaje a esta persona."
 
-#: app/routes/admin.py:469
+#: app/routes/admin.py:473
 msgid "The warning has been sent."
 msgstr "La advertencia se ha enviado."
 
-#: app/routes/admin.py:496
+#: app/routes/admin.py:500
 msgid "Choose 7 or 30 days."
 msgstr "Elige 7 o 30 días."
 
-#: app/routes/admin.py:498
+#: app/routes/admin.py:502
 msgid "Write the reason for the suspension first."
 msgstr "Primero escribe el motivo de la suspensión."
 
-#: app/routes/admin.py:509
+#: app/routes/admin.py:513
 #, python-format
 msgid "@%(username)s has been suspended for %(days)s days."
 msgstr "La cuenta @%(username)s queda suspendida durante %(days)s días."
 
-#: app/routes/admin.py:539
+#: app/routes/admin.py:543
 msgid "The username does not match. Nothing was deleted."
 msgstr "El nombre de usuario no coincide. No se ha eliminado nada."
 
 #. TRANSLATORS: after deleting an account; %(label)s is the label shown instead
 #. of the name ("Former account").
-#: app/routes/admin.py:547
+#: app/routes/admin.py:551
 #, python-format
 msgid "The account @%(username)s has been deleted. Its contributions now show as %(label)s."
 msgstr "La cuenta @%(username)s se ha eliminado. Sus contribuciones aparecen ahora como %(label)s."
 
-#: app/routes/admin.py:597
+#: app/routes/admin.py:601
 msgid "Choose what to do with this report."
 msgstr "Elige qué hacer con este reporte."
 
-#: app/routes/admin.py:600
+#: app/routes/admin.py:604
 msgid "The report has been handled."
 msgstr "El reporte se ha gestionado."
 
-#: app/routes/admin.py:773 app/templates/admin/proposal_limits.html:26
+#: app/routes/admin.py:777 app/templates/admin/proposal_limits.html:26
 msgid "Enter a whole number from 1 to 365."
 msgstr "Introduce un número entero del 1 al 365."
 
 #. TRANSLATORS: AI usage page (admin): what the AI was used for.
-#: app/routes/admin.py:803
+#: app/routes/admin.py:807
 msgid "Translation"
 msgstr "Traducción"
 
 #. TRANSLATORS: AI usage page: the quality assessment of a contribution.
-#: app/routes/admin.py:805
+#: app/routes/admin.py:809
 msgid "Quality assessment"
 msgstr "Evaluación de calidad"
 
 #. TRANSLATORS: AI usage page: the check of issues and proposals against the
 #. conduct rules.
-#: app/routes/admin.py:807
+#: app/routes/admin.py:811
 msgid "Conduct check"
 msgstr "Control de las normas de conducta"
 
 #. TRANSLATORS: AI usage page: the charts the AI selects (background figures).
-#: app/routes/admin.py:809
+#: app/routes/admin.py:813
 msgid "Background figures"
 msgstr "Cifras de contexto"
 
@@ -2169,74 +2230,74 @@ msgstr "Cifras de contexto"
 #. place) of an issue.
 #. legend of the choice of the area of an issue: World, Region, Country or
 #. Local (T1: one word).
-#: app/routes/admin.py:811 app/templates/issues/_area_fields.html:16
+#: app/routes/admin.py:815 app/templates/issues/_area_fields.html:16
 #: app/templates/issues/index.html:75 app/templates/moderator/beheer.html:79
 msgid "Area"
 msgstr "Ámbito"
 
 #. TRANSLATORS: AI usage page: the check, every hour, whether the AI answers.
-#: app/routes/admin.py:813
+#: app/routes/admin.py:817
 msgid "Hourly check"
 msgstr "Control cada hora"
 
 #. TRANSLATORS: figures page (admin), the heading of a block: visitors, new
 #. accounts, active participants.
-#: app/routes/admin.py:846
+#: app/routes/admin.py:850
 msgid "Reach"
 msgstr "Alcance"
 
 #. TRANSLATORS: figures page, the heading of a block: issues, contributions,
 #. facts, proposals, votes and more.
-#: app/routes/admin.py:848 app/templates/landing.html:27
+#: app/routes/admin.py:852 app/templates/landing.html:27
 msgid "Activity"
 msgstr "Actividad"
 
 #. TRANSLATORS: figures page, the heading of a block: quality marks, reports
 #. and enforcement.
-#: app/routes/admin.py:850
+#: app/routes/admin.py:854
 msgid "Quality"
 msgstr "Calidad"
 
 #. TRANSLATORS: figures page, the heading of a block: AI costs and fixed costs.
-#: app/routes/admin.py:852
+#: app/routes/admin.py:856
 msgid "Costs"
 msgstr "Costes"
 
 #. TRANSLATORS: figures page: page views per month, counted on the server.
-#: app/routes/admin.py:857
+#: app/routes/admin.py:861
 msgid "Page views"
 msgstr "Páginas vistas"
 
 #. TRANSLATORS: figures page: accounts created in the month.
-#: app/routes/admin.py:859
+#: app/routes/admin.py:863
 msgid "New accounts"
 msgstr "Cuentas nuevas"
 
 #. TRANSLATORS: figures page: accounts that contributed, voted or supported
 #. something in the month.
-#: app/routes/admin.py:861
+#: app/routes/admin.py:865
 msgid "Active participants"
 msgstr "Participantes activos"
 
 #. TRANSLATORS: figures page: issues started in the month.
-#: app/routes/admin.py:863
+#: app/routes/admin.py:867
 msgid "New issues"
 msgstr "Cuestiones nuevas"
 
 #. TRANSLATORS: figures page: contributions to conversations in the month
 #. (facts not included).
-#: app/routes/admin.py:865 app/templates/moderator/gebruiker.html:67
+#: app/routes/admin.py:869 app/templates/moderator/gebruiker.html:67
 msgid "Contributions"
 msgstr "Contribuciones"
 
 #. TRANSLATORS: figures page: facts added in the month.
-#: app/routes/admin.py:867 app/routes/admin.py:1089
+#: app/routes/admin.py:871 app/routes/admin.py:1093
 #: app/templates/forum/_facts.html:19 app/templates/moderator/gebruiker.html:68
 msgid "Facts"
 msgstr "Hechos"
 
 #. TRANSLATORS: figures page: proposals made in the month.
-#: app/routes/admin.py:869 app/routes/admin.py:1086
+#: app/routes/admin.py:873 app/routes/admin.py:1090
 #: app/templates/issues/proposal.html:61 app/templates/issues/proposal.html:341
 #: app/templates/issues/proposal.html:343 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
@@ -2246,7 +2307,7 @@ msgid "Proposals"
 msgstr "Propuestas"
 
 #. TRANSLATORS: figures page: votes cast in the month.
-#: app/routes/admin.py:871
+#: app/routes/admin.py:875
 msgid "Votes"
 msgstr "Votos"
 
@@ -2255,7 +2316,7 @@ msgstr "Votos"
 #. explanations of events.
 #. the title of the page Events (/events): the event code and your events.
 #. heading in the moderator overview: the link to all events.
-#: app/routes/admin.py:873 app/routes/admin.py:1091
+#: app/routes/admin.py:877 app/routes/admin.py:1095
 #: app/templates/_header.html:19 app/templates/_header.html:81
 #: app/templates/events/form.html:33 app/templates/events/index.html:3
 #: app/templates/events/index.html:23 app/templates/events/notice.html:20
@@ -2265,24 +2326,24 @@ msgstr "Eventos"
 
 #. TRANSLATORS: figures page: follow-up updates of issues (media, politics) in
 #. the month.
-#: app/routes/admin.py:875 app/routes/admin.py:1088
+#: app/routes/admin.py:879 app/routes/admin.py:1092
 msgid "Follow-up updates"
 msgstr "Actualizaciones de seguimiento"
 
 #. TRANSLATORS: figures page: people who voted in the month and answered the
 #. questions about who takes part (only the number).
-#: app/routes/admin.py:877
+#: app/routes/admin.py:881
 msgid "Voters who answered the questions about who takes part"
 msgstr "Votantes que respondieron a las preguntas sobre quién participa"
 
 #. TRANSLATORS: figures page: the percentage of the contributions of the month
 #. with a quality mark.
-#: app/routes/admin.py:879
+#: app/routes/admin.py:883
 msgid "Share of contributions with a quality mark"
 msgstr "Proporción de contribuciones con sello de calidad"
 
 #. TRANSLATORS: figures page: reports by people in the month.
-#: app/routes/admin.py:881 app/templates/events/manage.html:156
+#: app/routes/admin.py:885 app/templates/events/manage.html:156
 #: app/templates/moderator/dashboard.html:58
 #: app/templates/moderator/dashboard.html:75
 msgid "Reports"
@@ -2290,54 +2351,54 @@ msgstr "Reportes"
 
 #. TRANSLATORS: figures page: contributions moved or hidden, issues and
 #. proposals hidden or deleted, warnings and suspensions.
-#: app/routes/admin.py:883
+#: app/routes/admin.py:887
 msgid "Enforcement"
 msgstr "Medidas aplicadas"
 
 #. TRANSLATORS: figures page: the estimated price of the AI, in US dollars.
-#: app/routes/admin.py:885
+#: app/routes/admin.py:889
 msgid "AI costs (USD)"
 msgstr "Costes de IA (USD)"
 
 #. TRANSLATORS: figures page: the fixed costs entered below, in euro.
-#: app/routes/admin.py:887
+#: app/routes/admin.py:891
 msgid "Fixed costs (EUR)"
 msgstr "Costes fijos (EUR)"
 
 #. TRANSLATORS: figures page, a kind of fixed cost.
-#: app/routes/admin.py:892
+#: app/routes/admin.py:896
 msgid "Hosting"
 msgstr "Alojamiento"
 
 #. TRANSLATORS: figures page, a kind of fixed cost.
-#: app/routes/admin.py:894
+#: app/routes/admin.py:898
 msgid "Database"
 msgstr "Base de datos"
 
 #. TRANSLATORS: figures page, a kind of fixed cost.
-#: app/routes/admin.py:896 app/templates/admin/dashboard.html:70
+#: app/routes/admin.py:900 app/templates/admin/dashboard.html:70
 #: app/templates/notificaties.html:29 app/templates/notificaties.html:46
 msgid "Email"
 msgstr "Correo electrónico"
 
 #. TRANSLATORS: figures page, a kind of fixed cost.
-#: app/routes/admin.py:898
+#: app/routes/admin.py:902
 msgid "Domains"
 msgstr "Dominios"
 
 #. TRANSLATORS: figures page, a kind of fixed cost.
-#: app/routes/admin.py:900
+#: app/routes/admin.py:904
 msgid "Other"
 msgstr "Otros"
 
 #. TRANSLATORS: figures page, after deleting a line of fixed costs (the line is
 #. gone, so a short message).
-#: app/routes/admin.py:1078
+#: app/routes/admin.py:1082
 msgid "Fixed cost deleted."
 msgstr "Coste fijo eliminado."
 
 #. heading of the list of issues on the event page (the number follows).
-#: app/routes/admin.py:1085 app/templates/events/form.html:106
+#: app/routes/admin.py:1089 app/templates/events/form.html:106
 #: app/templates/events/manage.html:299 app/templates/events/page.html:94
 #: app/templates/issues/index.html:31 app/templates/issues/index.html:32
 #: app/templates/moderator/events.html:32
@@ -2345,19 +2406,19 @@ msgstr "Coste fijo eliminado."
 msgid "Issues"
 msgstr "Cuestiones"
 
-#: app/routes/admin.py:1087
+#: app/routes/admin.py:1091
 msgid "Versions of a proposal"
 msgstr "Versiones de una propuesta"
 
-#: app/routes/admin.py:1128 app/templates/admin/translations.html:61
+#: app/routes/admin.py:1132 app/templates/admin/translations.html:61
 msgid "There is no AI key here, so nothing can be translated."
 msgstr "Aquí no hay clave de IA, así que no se puede traducir nada."
 
-#: app/routes/admin.py:1130
+#: app/routes/admin.py:1134
 msgid "Started: the backlog is being translated in the background."
 msgstr "Iniciado: el retraso se está traduciendo en segundo plano."
 
-#: app/routes/admin.py:1132
+#: app/routes/admin.py:1136
 msgid "A run is already busy."
 msgstr "Ya hay una ejecución en curso."
 
@@ -2959,7 +3020,7 @@ msgstr "Piensa con nosotros"
 #: app/templates/forum/new_thread.html:63 app/templates/forum/thread.html:65
 #: app/templates/issues/_kind.html:21 app/templates/issues/_kind.html:25
 #: app/templates/issues/new.html:70 app/templates/issues/new.html:72
-#: app/templates/issues/new.html:135 app/templates/issues/new.html:155
+#: app/templates/issues/new.html:143 app/templates/issues/new.html:163
 #: app/templates/moderator/beheer.html:30
 #: app/templates/moderator/dashboard.html:478
 #: app/templates/moderator/melding_beoordelen.html:57
@@ -3935,7 +3996,7 @@ msgctxt "profile field"
 msgid "LinkedIn profile"
 msgstr "Perfil de LinkedIn"
 
-#: app/templates/events/form.html:63 app/templates/issues/new.html:163
+#: app/templates/events/form.html:63 app/templates/issues/new.html:171
 #: app/templates/profile.html:85
 msgid "optional"
 msgstr "opcional"
@@ -3959,7 +4020,7 @@ msgstr "Primero confirma que tu nombre real puede ser visible."
 
 #. profile, the eyebrow of the section with what you may fill in but do not
 #. have to.
-#: app/templates/issues/final_new.html:48 app/templates/issues/new.html:222
+#: app/templates/issues/final_new.html:53 app/templates/issues/new.html:230
 #: app/templates/issues/proposal_new.html:33 app/templates/profile.html:152
 msgid "Optional"
 msgstr "Opcional"
@@ -4075,13 +4136,13 @@ msgstr "Eliminar mi cuenta"
 #: app/templates/admin/dashboard.html:184 app/templates/events/close.html:34
 #: app/templates/events/delete.html:80 app/templates/events/form.html:254
 #: app/templates/events/index.html:77 app/templates/events/new_link.html:24
-#: app/templates/events/next_phase.html:52 app/templates/events/stop.html:19
+#: app/templates/events/next_phase.html:62 app/templates/events/stop.html:19
 #: app/templates/forum/_post.html:235 app/templates/forum/_post.html:268
 #: app/templates/forum/edit_thread.html:50
 #: app/templates/forum/new_thread.html:126
 #: app/templates/issues/_chart_ask.html:24
 #: app/templates/issues/_facts_big.html:41
-#: app/templates/issues/final_new.html:61 app/templates/issues/new.html:236
+#: app/templates/issues/final_new.html:66 app/templates/issues/new.html:244
 #: app/templates/issues/proposal.html:217
 #: app/templates/issues/proposal_new.html:48
 #: app/templates/issues/verwijderen.html:76
@@ -6488,17 +6549,17 @@ msgid "No issues yet."
 msgstr "Todavía no hay cuestiones."
 
 #. label for screen readers of the phase bar on the event page.
-#: app/templates/events/_phasebar.html:16
+#: app/templates/events/_phasebar.html:17
 msgid "Phases of the event"
 msgstr "Fases del evento"
 
-#: app/templates/events/_phasebar.html:24
+#: app/templates/events/_phasebar.html:25
 #: app/templates/forum/_proposal_steps.html:22
-#: app/templates/issues/_steps.html:39
+#: app/templates/issues/_steps.html:41
 msgid "current phase"
 msgstr "fase actual"
 
-#: app/templates/events/_phasebar.html:24 app/templates/issues/_steps.html:39
+#: app/templates/events/_phasebar.html:25 app/templates/issues/_steps.html:41
 msgid "done"
 msgstr "terminada"
 
@@ -6543,7 +6604,7 @@ msgstr "La votación se cierra y el resultado queda fijado."
 #. at the end of the confirmation of the next phase of an event; there is no
 #. step back.
 #: app/templates/events/close.html:26 app/templates/events/next_phase.html:32
-#: app/templates/events/next_phase.html:48
+#: app/templates/events/next_phase.html:54
 msgid "You cannot undo this."
 msgstr "No puedes deshacerlo."
 
@@ -6639,7 +6700,7 @@ msgstr "Eliminar definitivamente"
 
 #. the title of the form to make an event, also the button on the page Events.
 #: app/templates/events/form.html:2 app/templates/events/form.html:41
-#: app/templates/events/index.html:28 app/templates/issues/new.html:147
+#: app/templates/events/index.html:28 app/templates/issues/new.html:155
 msgid "New event"
 msgstr "Nuevo evento"
 
@@ -6649,7 +6710,7 @@ msgid "Give the event a name of at most 200 characters."
 msgstr "Dale al evento un nombre de 200 caracteres como máximo."
 
 #: app/templates/events/form.html:63 app/templates/events/manage.html:263
-#: app/templates/issues/_ip_fields.html:17 app/templates/issues/new.html:163
+#: app/templates/issues/_ip_fields.html:17 app/templates/issues/new.html:171
 #: app/templates/issues/proposal.html:277
 #: app/templates/moderator/dashboard.html:180
 msgid "Explanation"
@@ -6678,7 +6739,7 @@ msgstr "En un lugar y en línea"
 msgid "Choose where the event takes place."
 msgstr "Elige dónde tiene lugar el evento."
 
-#: app/templates/events/form.html:88 app/templates/issues/new.html:174
+#: app/templates/events/form.html:88 app/templates/issues/new.html:182
 msgid "Location"
 msgstr "Lugar"
 
@@ -6726,17 +6787,17 @@ msgid "Fixed since voting began."
 msgstr "Fijado desde que empezó la votación."
 
 #: app/templates/events/form.html:135 app/templates/issues/_rules_card.html:11
-#: app/templates/issues/new.html:183
+#: app/templates/issues/new.html:191
 msgid "Voting rules"
 msgstr "Reglas de votación"
 
-#: app/templates/events/form.html:137 app/templates/issues/new.html:185
+#: app/templates/events/form.html:137 app/templates/issues/new.html:193
 msgid "Support needed for a proposal"
 msgstr "Apoyos necesarios para una propuesta"
 
 #. the unit next to the number of supporters a proposal needs; reads well after
 #. 1 and after more ("1 support", "5 support").
-#: app/templates/events/form.html:143 app/templates/issues/new.html:191
+#: app/templates/events/form.html:143 app/templates/issues/new.html:199
 msgctxt "support unit"
 msgid "support"
 msgstr "apoyo(s)"
@@ -6745,35 +6806,36 @@ msgstr "apoyo(s)"
 msgid "With 0 a proposal goes to the vote straight away."
 msgstr "Con 0, una propuesta pasa a votación directamente."
 
-#: app/templates/events/form.html:146 app/templates/issues/new.html:194
+#: app/templates/events/form.html:146 app/templates/issues/new.html:202
 msgid "Enter a whole number from 0 to 1000."
 msgstr "Escribe un número entero de 0 a 1000."
 
 #: app/templates/events/form.html:149 app/templates/forum/new_thread.html:94
-#: app/templates/issues/new.html:197
+#: app/templates/issues/new.html:205
 msgid "Threshold for adoption"
 msgstr "Umbral de aprobación"
 
 #: app/templates/events/form.html:151 app/templates/forum/new_thread.html:96
-#: app/templates/issues/new.html:199
+#: app/templates/issues/new.html:207
 msgid "more than"
 msgstr "más del"
 
 #: app/templates/events/form.html:155 app/templates/forum/new_thread.html:100
-#: app/templates/issues/new.html:203
+#: app/templates/issues/new.html:211
 msgid "percent in favour"
 msgstr "por ciento a favor"
 
 #: app/templates/events/form.html:157 app/templates/forum/new_thread.html:103
-#: app/templates/issues/new.html:205
+#: app/templates/issues/new.html:213
 msgid "Choose a threshold from 50 to 99 percent."
 msgstr "Elige un umbral entre 50 y 99 por ciento."
 
-#: app/templates/events/form.html:161 app/templates/issues/new.html:209
+#: app/templates/events/form.html:161 app/templates/issues/new.html:217
 msgid "Show the interim result during voting"
 msgstr "Mostrar el resultado provisional durante la votación"
 
-#: app/templates/events/form.html:165 app/templates/issues/new.html:213
+#: app/templates/events/form.html:165 app/templates/issues/new.html:113
+#: app/templates/issues/new.html:221
 msgid "End with a summary proposal"
 msgstr "Terminar con una propuesta de síntesis"
 
@@ -7223,11 +7285,30 @@ msgstr "Los participantes ya no pueden añadir nuevas propuestas ni hechos."
 msgid "Voting closes and the results are fixed."
 msgstr "La votación se cierra y los resultados quedan fijados."
 
+#. the confirmation before all issues of an event go to the phase "Final vote".
+#: app/templates/events/next_phase.html:43
+msgid "The text of the summary proposal is then fixed."
+msgstr "El texto de la propuesta de síntesis queda entonces fijado."
+
+#. the confirmation before all issues of an event leave the phase "Final vote".
+#: app/templates/events/next_phase.html:46
+msgid "The final vote closes and the result is fixed."
+msgstr "La votación final se cierra y el resultado queda fijado."
+
 #. the confirmation before all issues of an event leave the phase "Summary
 #. proposal".
-#: app/templates/events/next_phase.html:43
+#: app/templates/events/next_phase.html:49
 msgid "Voting on the summary proposal closes and the result is fixed."
 msgstr "La votación sobre la propuesta de síntesis se cierra y el resultado queda fijado."
+
+#. in the confirmation of the phase "Final vote" of an event: these issues skip
+#. it; %(phase)s is the quoted name of the phase "Follow-up".
+#: app/templates/events/next_phase.html:57
+#, python-format
+msgid "%(num)d issue has no summary proposal and goes to %(phase)s."
+msgid_plural "%(num)d issues have no summary proposal and go to %(phase)s."
+msgstr[0] "%(num)d cuestión no tiene propuesta de síntesis y pasa a %(phase)s."
+msgstr[1] "%(num)d cuestiones no tienen propuesta de síntesis y pasan a %(phase)s."
 
 #. on the event page, before the times of the event in the reader's own time
 #. zone ("At yours: Saturday 12 December 2026, 13:00 to 16:00 (time in New
@@ -7456,54 +7537,61 @@ msgstr "rechazada con un %(pct)s%% a favor"
 msgid "no proposals were on the voting list."
 msgstr "no había propuestas en la lista de votación."
 
+#. in the summary of notifications: the summary proposal of an issue was made
+#. and everyone can react to it.
+#: app/templates/forum/_digest_items.html:49
+#, python-format
+msgid "Summary proposal %(statement)s: open for reactions"
+msgstr "Propuesta de síntesis %(statement)s: abierta a reacciones"
+
 #. in the summary of notifications: the vote on the summary proposal of an
 #. event issue is open until the phase ends or the event closes
 #. (EVENT_MANUAL_CLOSE).
-#: app/templates/forum/_digest_items.html:49
+#: app/templates/forum/_digest_items.html:50
 #, python-format
 msgid "Summary proposal %(statement)s: voting open"
 msgstr "Propuesta de síntesis %(statement)s: votación abierta"
 
-#: app/templates/forum/_digest_items.html:50
+#: app/templates/forum/_digest_items.html:51
 #, python-format
 msgid "Summary proposal %(statement)s: voting open until %(date)s"
 msgstr "Propuesta de síntesis %(statement)s: votación abierta hasta el %(date)s"
 
-#: app/templates/forum/_digest_items.html:52
+#: app/templates/forum/_digest_items.html:53
 #, python-format
 msgid "Summary proposal %(statement)s: rejected, no valid votes"
 msgstr "Propuesta de síntesis %(statement)s: rechazada, sin votos válidos"
 
-#: app/templates/forum/_digest_items.html:53
+#: app/templates/forum/_digest_items.html:54
 #, python-format
 msgid "Summary proposal %(statement)s: adopted with %(pct)s%% in favour"
 msgstr "Propuesta de síntesis %(statement)s: aprobada con un %(pct)s%% a favor"
 
-#: app/templates/forum/_digest_items.html:54
+#: app/templates/forum/_digest_items.html:55
 #, python-format
 msgid "Summary proposal %(statement)s: rejected with %(pct)s%% in favour"
 msgstr "Propuesta de síntesis %(statement)s: rechazada con un %(pct)s%% a favor"
 
-#: app/templates/forum/_digest_items.html:56
+#: app/templates/forum/_digest_items.html:57
 msgid "Result: rejected, no valid votes"
 msgstr "Resultado: rechazada, sin votos válidos"
 
-#: app/templates/forum/_digest_items.html:57
+#: app/templates/forum/_digest_items.html:58
 #, python-format
 msgid "Result: adopted with %(pct)s%% in favour"
 msgstr "Resultado: aprobada con un %(pct)s%% a favor"
 
-#: app/templates/forum/_digest_items.html:58
+#: app/templates/forum/_digest_items.html:59
 #, python-format
 msgid "Result: rejected with %(pct)s%% in favour"
 msgstr "Resultado: rechazada con un %(pct)s%% a favor"
 
-#: app/templates/forum/_digest_items.html:62
+#: app/templates/forum/_digest_items.html:63
 #, python-format
 msgid "New replies: %(n)s"
 msgstr "Respuestas nuevas: %(n)s"
 
-#: app/templates/forum/_digest_items.html:63
+#: app/templates/forum/_digest_items.html:64
 #, python-format
 msgid "New facts: %(n)s"
 msgstr "Hechos nuevos: %(n)s"
@@ -7831,7 +7919,7 @@ msgid "Phases of the proposal"
 msgstr "Fases de la propuesta"
 
 #: app/templates/forum/_proposal_steps.html:28
-#: app/templates/issues/_steps.html:53
+#: app/templates/issues/_steps.html:55
 #, python-format
 msgid "%(start)s to %(end)s"
 msgstr "%(start)s a %(end)s"
@@ -8862,10 +8950,6 @@ msgid "Support"
 msgstr "Apoyar"
 
 #: app/templates/issues/_ip_vote.html:12
-msgid "Final vote"
-msgstr "Votación final"
-
-#: app/templates/issues/_ip_vote.html:12
 msgid "Vote"
 msgstr "Votación"
 
@@ -9164,31 +9248,31 @@ msgstr "Solo se votan las propuestas con suficientes apoyos. Se aprueba con más
 msgid "At the end, the initiator can make a summary proposal, which is voted on again."
 msgstr "Al final, el promotor puede hacer una propuesta de síntesis, que se vuelve a votar."
 
-#: app/templates/issues/_steps.html:31 app/templates/issues/proposal.html:50
+#: app/templates/issues/_steps.html:33 app/templates/issues/proposal.html:50
 msgid "Phases of the issue"
 msgstr "Fases de la cuestión"
 
-#: app/templates/issues/_steps.html:43
+#: app/templates/issues/_steps.html:45
 msgid "Deadline passed"
 msgstr "Plazo vencido"
 
-#: app/templates/issues/_steps.html:45
+#: app/templates/issues/_steps.html:47
 #, python-format
 msgid "%(num)d day left"
 msgid_plural "%(num)d days left"
 msgstr[0] "queda %(num)d día"
 msgstr[1] "quedan %(num)d días"
 
-#: app/templates/issues/_steps.html:50
+#: app/templates/issues/_steps.html:52
 #, python-format
 msgid "until %(date)s"
 msgstr "hasta el %(date)s"
 
-#: app/templates/issues/_steps.html:62
+#: app/templates/issues/_steps.html:64
 msgid "All phases"
 msgstr "Todas las fases"
 
-#: app/templates/issues/_steps.html:72
+#: app/templates/issues/_steps.html:74
 msgid "'Less'"
 msgstr "'Menos'"
 
@@ -9327,34 +9411,41 @@ msgstr "Otro gráfico"
 msgid "Another chart is being looked for. You will get a notification when it is ready."
 msgstr "Se está buscando otro gráfico. Recibirás una notificación cuando esté listo."
 
-#: app/templates/issues/final_new.html:26
+#. above the form of the summary proposal, when the vote on it is the next
+#. phase; %(phase)s is the quoted name of the phase "Final vote".
+#: app/templates/issues/final_new.html:28
+#, python-format
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it in the phase %(phase)s, with the same threshold."
+msgstr "A partir de todas las propuestas y del debate, haces una sola propuesta de síntesis. Los participantes la votan en la fase %(phase)s, con el mismo umbral."
+
+#: app/templates/issues/final_new.html:30
 #, python-format
 msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it again, for %(days)s days, with the same threshold."
 msgstr "A partir de todas las propuestas y del debate, haces una sola propuesta de síntesis. Los participantes vuelven a votarla durante %(days)s días, con el mismo umbral."
 
-#: app/templates/issues/final_new.html:31
+#: app/templates/issues/final_new.html:36
 msgid "The proposals and their results"
 msgstr "Las propuestas y sus resultados"
 
 #. the heading of the optional block in the form of a summary proposal: change
 #. the issue too.
-#: app/templates/issues/final_new.html:48
+#: app/templates/issues/final_new.html:53
 msgid "Adjust the issue"
 msgstr "Ajustar la cuestión"
 
-#: app/templates/issues/final_new.html:50 app/templates/issues/new.html:81
+#: app/templates/issues/final_new.html:55 app/templates/issues/new.html:81
 msgid "The question"
 msgstr "La pregunta"
 
-#: app/templates/issues/final_new.html:52 app/templates/issues/new.html:85
+#: app/templates/issues/final_new.html:57 app/templates/issues/new.html:85
 msgid "Enter a question of at most 300 characters."
 msgstr "Escribe una pregunta de 300 caracteres como máximo."
 
-#: app/templates/issues/final_new.html:55
+#: app/templates/issues/final_new.html:60
 msgid "What this is about"
 msgstr "De qué se trata"
 
-#: app/templates/issues/final_new.html:62
+#: app/templates/issues/final_new.html:67
 msgid "Submit the summary proposal"
 msgstr "Enviar la propuesta de síntesis"
 
@@ -9562,74 +9653,78 @@ msgstr "Escribe una introducción."
 msgid "Schedule per phase"
 msgstr "Calendario por fase"
 
-#: app/templates/issues/new.html:109
+#: app/templates/issues/new.html:115
 msgid "Times are in Dutch time."
 msgstr "Las horas están en hora de los Países Bajos."
 
-#: app/templates/issues/new.html:113
+#: app/templates/issues/new.html:119
 msgid "Voting closes"
 msgstr "Cierre de la votación"
 
-#: app/templates/issues/new.html:120
+#: app/templates/issues/new.html:121
+msgid "Final vote closes"
+msgstr "Cierre de la votación final"
+
+#: app/templates/issues/new.html:128
 msgid "time"
 msgstr "hora"
 
-#: app/templates/issues/new.html:122
+#: app/templates/issues/new.html:130
 msgid "This moment has to come after the previous one."
 msgstr "Este momento tiene que ser posterior al anterior."
 
-#: app/templates/issues/new.html:123
+#: app/templates/issues/new.html:131
 msgid "Voting has to close in the future."
 msgstr "La votación tiene que cerrar en el futuro."
 
-#: app/templates/issues/new.html:123
+#: app/templates/issues/new.html:131
 msgid "This moment has to be in the future."
 msgstr "Este momento tiene que estar en el futuro."
 
-#: app/templates/issues/new.html:124
+#: app/templates/issues/new.html:132
 msgid "Enter a valid date and time."
 msgstr "Escribe una fecha y una hora válidas."
 
 #. label of the list of events an event issue can belong to.
-#: app/templates/issues/new.html:139
+#: app/templates/issues/new.html:147
 msgid "Which event?"
 msgstr "¿De qué evento?"
 
 #. the empty first option of the list of events.
-#: app/templates/issues/new.html:142
+#: app/templates/issues/new.html:150
 msgid "Choose an event"
 msgstr "Elige un evento"
 
 #. error when no event (or one you may not add to) is chosen.
-#: app/templates/issues/new.html:150
+#: app/templates/issues/new.html:158
 msgid "Choose an event."
 msgstr "Elige un evento."
 
-#: app/templates/issues/new.html:157
+#: app/templates/issues/new.html:165
 msgid "Name of the event"
 msgstr "Nombre del evento"
 
-#: app/templates/issues/new.html:160
+#: app/templates/issues/new.html:168
 msgid "Give the event a name."
 msgstr "Ponle un nombre al evento."
 
-#: app/templates/issues/new.html:171
+#: app/templates/issues/new.html:179
 msgid "Online contributions open between the first and the last day"
 msgstr "Contribuciones en línea abiertas entre el primer y el último día"
 
-#: app/templates/issues/new.html:193
+#: app/templates/issues/new.html:201
 msgid "A proposal goes to the vote once it has this many supporters. With 0 it goes to the vote straight away."
 msgstr "Una propuesta pasa a votación cuando tiene este número de apoyos. Con 0 pasa a votación directamente."
 
-#: app/templates/issues/new.html:222
+#: app/templates/issues/new.html:230
 msgid "Facts, research and media"
 msgstr "Hechos, estudios y medios"
 
-#: app/templates/issues/new.html:232
+#: app/templates/issues/new.html:240
 msgid "Add another fact"
 msgstr "Añadir otro hecho"
 
-#: app/templates/issues/new.html:238
+#: app/templates/issues/new.html:246
 msgid "Start issue"
 msgstr "Iniciar cuestión"
 
