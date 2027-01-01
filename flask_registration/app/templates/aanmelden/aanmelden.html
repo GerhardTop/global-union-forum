@@ -62,7 +62,7 @@
           {{ pw_toggle() }}
         </div>
         <p class="gu-join__formError" id="pwMismatchError"{% if not (errors.password_mismatch or errors.password_confirm_empty) %} style="display:none;"{% endif %}>
-          {%- if errors.password_confirm_empty %}{{ _('Repeat your password') }}.{% else %}{{ _('Passwords do not match.') }}{% endif -%}
+          {%- if errors.password_confirm_empty %}{# TRANSLATORS: sign up, the error under the second password field when it is empty; a whole sentence. #}{{ _('Repeat your password.') }}{% else %}{{ _('Passwords do not match.') }}{% endif -%}
         </p>
       </div>
 
@@ -180,7 +180,7 @@
       return bad;
     }
     // The placeholder of the field, as a sentence.
-    var REPEAT = {{ (_('Repeat your password') ~ '.') | tojson }};
+    var REPEAT = {{ _('Repeat your password.') | tojson }};
     var MISMATCH = {{ _('Passwords do not match.') | tojson }};
     function strong(pw) {
       return pw.length >= 8 && new TextEncoder().encode(pw).length <= 72 &&

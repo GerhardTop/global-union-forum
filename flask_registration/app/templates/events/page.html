@@ -61,7 +61,7 @@
       {% if state_line %}
       {# Step 1o3 (F-3): before the start, running, between two days, finished; a plain line of text. #}
       {#- Step 1o6 (T12): the time zone icon right after the clock time. #}
-      <p class="gu-eventstate">{{ state_line.text }}{% if state_line.zone %} {{ tz_icon(city) }}.{% endif %}{% if state_line.after %} {{ state_line.after }}{% endif %}</p>
+      <p class="gu-eventstate">{% if state_line.zone %}{# TRANSLATORS: the event page, a sentence (%(line)s) with the time zone icon (%(icon)s) after its clock time, then the full stop of the sentence. #}{% trans line=state_line.text, icon=tz_icon(city) %}{{ line }} {{ icon }}.{% endtrans %}{% else %}{{ state_line.text }}{% endif %}{% if state_line.after %} {{ state_line.after }}{% endif %}</p>
       {% endif %}
       {% if not current_user.is_authenticated and not archived and join_open %}
       {# Step 1i (K18, docs/design/event-geen-account.html): reading is open, taking part needs an account; both links come back here (next). #}

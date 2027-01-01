@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-31 18:31+0100\n"
+"POT-Creation-Date: 2027-01-01 14:28+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: nl\n"
@@ -1438,7 +1438,7 @@ msgstr "Je bent geschorst."
 msgid "Reason: %(reason)s"
 msgstr "Reden: %(reason)s"
 
-#: app/notifications.py:855
+#: app/notifications.py:855 app/templates/base.html:76
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "Je bent geschorst tot %(until)s."
@@ -3328,10 +3328,6 @@ msgstr "Bevestig je e-mailadres (check je inbox)."
 msgid "Resend"
 msgstr "Stuur opnieuw"
 
-#: app/templates/base.html:76
-msgid "You are suspended until"
-msgstr "Je bent geschorst tot"
-
 #: app/templates/base.html:77
 msgid "You can read, but not contribute or vote."
 msgstr "Je kunt lezen, maar niet bijdragen of stemmen."
@@ -3853,10 +3849,10 @@ msgstr[1] "%(num)d onderwerpen"
 
 #: app/templates/profile.html:37
 #, python-format
-msgid "%(count)s quality contribution in %(topics)s"
-msgid_plural "%(count)s quality contributions in %(topics)s"
-msgstr[0] "%(count)s kwaliteitsbijdrage in %(topics)s"
-msgstr[1] "%(count)s kwaliteitsbijdragen in %(topics)s"
+msgid "%(count)s quality contribution in %(topics)s."
+msgid_plural "%(count)s quality contributions in %(topics)s."
+msgstr[0] "%(count)s kwaliteitsbijdrage in %(topics)s."
+msgstr[1] "%(count)s kwaliteitsbijdragen in %(topics)s."
 
 #: app/templates/profile.html:37
 msgid "How does this work?"
@@ -4151,8 +4147,6 @@ msgid "Confirm new password"
 msgstr "Bevestig nieuw wachtwoord"
 
 #: app/templates/aanmelden/aanmelden.html:61
-#: app/templates/aanmelden/aanmelden.html:65
-#: app/templates/aanmelden/aanmelden.html:183
 #: app/templates/wachtwoord_reset.html:58
 msgid "Repeat your password"
 msgstr "Herhaal je wachtwoord"
@@ -4208,6 +4202,13 @@ msgstr "Dit e-mailadres is al in gebruik."
 #: app/templates/aanmelden/aanmelden.html:57
 msgid "Confirm password"
 msgstr "Wachtwoord bevestigen"
+
+#. sign up, the error under the second password field when it is empty; a whole
+#. sentence.
+#: app/templates/aanmelden/aanmelden.html:65
+#: app/templates/aanmelden/aanmelden.html:183
+msgid "Repeat your password."
+msgstr "Herhaal je wachtwoord."
 
 #. sign-up, the heading above first name, last name and LinkedIn.
 #: app/templates/aanmelden/aanmelden.html:74
@@ -7220,6 +7221,13 @@ msgid_plural "%(num)d open reports"
 msgstr[0] "%(num)d open melding"
 msgstr[1] "%(num)d open meldingen"
 
+#. the event page, a sentence (%(line)s) with the time zone icon (%(icon)s)
+#. after its clock time, then the full stop of the sentence.
+#: app/templates/events/page.html:64
+#, python-format
+msgid "%(line)s %(icon)s."
+msgstr "%(line)s %(icon)s."
+
 #. heading of the block on the event page for a visitor without an account.
 #: app/templates/events/page.html:71
 msgid "Take part"
@@ -7508,8 +7516,7 @@ msgid "First contributions with a mark of quality, then the rest. In both groups
 msgstr "Eerst bijdragen met een keurmerk, daarna de rest. In beide groepen: meeste eens min oneens bovenaan."
 
 #: app/templates/forum/_discussion.html:23 app/templates/forum/_facts.html:94
-#: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
-#: app/templates/issues/index.html:43
+#: app/templates/forum/index.html:21 app/templates/issues/index.html:43
 msgid "You are suspended and cannot contribute right now"
 msgstr "Je bent geschorst en kunt nu niet bijdragen"
 
@@ -9109,6 +9116,10 @@ msgstr "Nog geen voorstellen."
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to make a proposal."
 msgstr "<a href=\"%(url)s\">Log in</a> om een voorstel te doen."
+
+#: app/templates/issues/_propose_hint.html:12
+msgid "You are suspended and cannot contribute right now."
+msgstr "Je bent geschorst en kunt nu niet bijdragen."
 
 #: app/templates/issues/_propose_hint.html:14
 #, python-format
@@ -10731,9 +10742,12 @@ msgstr "Tijdelijk schorsen"
 msgid "The user cannot contribute or vote for a while, but stays a member."
 msgstr "De gebruiker kan een tijd niet bijdragen of stemmen, maar blijft lid."
 
+#. moderator, the page of a user; %(until)s is a date and time with a time zone
+#. icon.
 #: app/templates/moderator/gebruiker.html:198
-msgid "Suspended now until"
-msgstr "Nu geschorst tot"
+#, python-format
+msgid "Suspended now until %(until)s."
+msgstr "Nu geschorst tot %(until)s."
 
 #: app/templates/moderator/gebruiker.html:198
 msgid "A new suspension counts from now."

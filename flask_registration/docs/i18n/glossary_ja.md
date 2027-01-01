@@ -155,4 +155,3 @@ Eigen Japanse namen in `app/data/landenlijst_data.json` voor de vier gevoelige g
 - Wikipolitics: wie een aanbeveling doet is 提言者; 公開提言 als label (of 公開の提言 zoals in de zin).
 - Voorbeeldvraagstukken van Wikipolitics: middelbare scholen als 中学校や高校, sociale media als SNS, plaatsnamen in katakana (アハテルフック, ナイメーヘン, ワッデン海); Jantje Beton in Latijnse letters.
 - In plaats van een voornaamwoord ("he") staat de naam (Gerhard Top), zonder woord dat een gender noemt.
-- Bekend, ook in de andere talen: in het profiel (na "N kwaliteitsbijdragen in N thema's", profile.html) en bij aanmelden (na "Herhaal je wachtwoord", aanmelden.html) staat de punt vast in de template, buiten de vertaling; in het Japans staat er daardoor een Westerse punt. Op te lossen met een msgid met de hele zin.

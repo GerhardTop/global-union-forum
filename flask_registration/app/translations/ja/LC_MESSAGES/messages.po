@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:31+0100\n"
+"POT-Creation-Date: 2027-01-01 14:28+0100\n"
 "PO-Revision-Date: 2026-12-30 17:57+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -1432,7 +1432,7 @@ msgstr "アカウントが一時停止されました。"
 msgid "Reason: %(reason)s"
 msgstr "理由：%(reason)s"
 
-#: app/notifications.py:855
+#: app/notifications.py:855 app/templates/base.html:76
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "%(until)sまでアカウントが一時停止されています。"
@@ -3312,10 +3312,6 @@ msgstr "メールアドレスを確認してください（受信トレイをご
 msgid "Resend"
 msgstr "再送信"
 
-#: app/templates/base.html:76
-msgid "You are suspended until"
-msgstr "次の日時まで利用停止中です："
-
 #: app/templates/base.html:77
 msgid "You can read, but not contribute or vote."
 msgstr "閲覧はできますが、投稿や投票はできません。"
@@ -3836,9 +3832,9 @@ msgstr[0] "%(num)dテーマ"
 
 #: app/templates/profile.html:37
 #, python-format
-msgid "%(count)s quality contribution in %(topics)s"
-msgid_plural "%(count)s quality contributions in %(topics)s"
-msgstr[0] "%(topics)sで優良投稿%(count)s件"
+msgid "%(count)s quality contribution in %(topics)s."
+msgid_plural "%(count)s quality contributions in %(topics)s."
+msgstr[0] "%(topics)sで優良投稿%(count)s件。"
 
 #: app/templates/profile.html:37
 msgid "How does this work?"
@@ -4133,8 +4129,6 @@ msgid "Confirm new password"
 msgstr "新しいパスワードの確認"
 
 #: app/templates/aanmelden/aanmelden.html:61
-#: app/templates/aanmelden/aanmelden.html:65
-#: app/templates/aanmelden/aanmelden.html:183
 #: app/templates/wachtwoord_reset.html:58
 msgid "Repeat your password"
 msgstr "パスワードをもう一度入力"
@@ -4190,6 +4184,13 @@ msgstr "このメールアドレスはすでに使われています。"
 #: app/templates/aanmelden/aanmelden.html:57
 msgid "Confirm password"
 msgstr "パスワードの確認"
+
+#. sign up, the error under the second password field when it is empty; a whole
+#. sentence.
+#: app/templates/aanmelden/aanmelden.html:65
+#: app/templates/aanmelden/aanmelden.html:183
+msgid "Repeat your password."
+msgstr "パスワードをもう一度入力してください。"
 
 #. sign-up, the heading above first name, last name and LinkedIn.
 #: app/templates/aanmelden/aanmelden.html:74
@@ -7191,6 +7192,13 @@ msgid "%(num)d open report"
 msgid_plural "%(num)d open reports"
 msgstr[0] "未対応の通報%(num)d件"
 
+#. the event page, a sentence (%(line)s) with the time zone icon (%(icon)s)
+#. after its clock time, then the full stop of the sentence.
+#: app/templates/events/page.html:64
+#, python-format
+msgid "%(line)s %(icon)s."
+msgstr "%(line)s %(icon)s。"
+
 #. heading of the block on the event page for a visitor without an account.
 #: app/templates/events/page.html:71
 msgid "Take part"
@@ -7479,8 +7487,7 @@ msgid "First contributions with a mark of quality, then the rest. In both groups
 msgstr "品質マークのある投稿が先、その後にほかの投稿が並びます。どちらのグループでも、「同意」から「同意しない」を引いた数が多い順です。"
 
 #: app/templates/forum/_discussion.html:23 app/templates/forum/_facts.html:94
-#: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
-#: app/templates/issues/index.html:43
+#: app/templates/forum/index.html:21 app/templates/issues/index.html:43
 msgid "You are suspended and cannot contribute right now"
 msgstr "利用停止中のため、現在は投稿できません"
 
@@ -9067,6 +9074,10 @@ msgstr "まだ提案はありません。"
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to make a proposal."
 msgstr "提案するには<a href=\"%(url)s\">ログイン</a>してください。"
+
+#: app/templates/issues/_propose_hint.html:12
+msgid "You are suspended and cannot contribute right now."
+msgstr "利用停止中のため、現在は投稿できません。"
 
 #: app/templates/issues/_propose_hint.html:14
 #, python-format
@@ -10667,9 +10678,12 @@ msgstr "一時的に利用停止"
 msgid "The user cannot contribute or vote for a while, but stays a member."
 msgstr "ユーザーはしばらくの間、投稿や投票ができなくなりますが、会員のままです。"
 
+#. moderator, the page of a user; %(until)s is a date and time with a time zone
+#. icon.
 #: app/templates/moderator/gebruiker.html:198
-msgid "Suspended now until"
-msgstr "現在の利用停止の期限"
+#, python-format
+msgid "Suspended now until %(until)s."
+msgstr "現在、%(until)sまで利用停止中です。"
 
 #: app/templates/moderator/gebruiker.html:198
 msgid "A new suspension counts from now."

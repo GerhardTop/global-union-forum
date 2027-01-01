@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:31+0100\n"
+"POT-Creation-Date: 2027-01-01 14:28+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -1436,7 +1436,7 @@ msgstr "Votre compte est suspendu."
 msgid "Reason: %(reason)s"
 msgstr "Motif : %(reason)s"
 
-#: app/notifications.py:855
+#: app/notifications.py:855 app/templates/base.html:76
 #, python-format
 msgid "You are suspended until %(until)s."
 msgstr "Votre compte est suspendu jusqu'au %(until)s."
@@ -3324,10 +3324,6 @@ msgstr "Confirmez votre adresse e-mail (consultez votre boîte de réception)."
 msgid "Resend"
 msgstr "Renvoyer"
 
-#: app/templates/base.html:76
-msgid "You are suspended until"
-msgstr "Votre compte est suspendu jusqu'au"
-
 #: app/templates/base.html:77
 msgid "You can read, but not contribute or vote."
 msgstr "Vous pouvez lire, mais pas contribuer ni voter."
@@ -3849,10 +3845,10 @@ msgstr[1] "%(num)d sujets"
 
 #: app/templates/profile.html:37
 #, python-format
-msgid "%(count)s quality contribution in %(topics)s"
-msgid_plural "%(count)s quality contributions in %(topics)s"
-msgstr[0] "%(count)s contribution de qualité dans %(topics)s"
-msgstr[1] "%(count)s contributions de qualité dans %(topics)s"
+msgid "%(count)s quality contribution in %(topics)s."
+msgid_plural "%(count)s quality contributions in %(topics)s."
+msgstr[0] "%(count)s contribution de qualité dans %(topics)s."
+msgstr[1] "%(count)s contributions de qualité dans %(topics)s."
 
 #: app/templates/profile.html:37
 msgid "How does this work?"
@@ -4147,8 +4143,6 @@ msgid "Confirm new password"
 msgstr "Confirmer le nouveau mot de passe"
 
 #: app/templates/aanmelden/aanmelden.html:61
-#: app/templates/aanmelden/aanmelden.html:65
-#: app/templates/aanmelden/aanmelden.html:183
 #: app/templates/wachtwoord_reset.html:58
 msgid "Repeat your password"
 msgstr "Répétez votre mot de passe"
@@ -4204,6 +4198,13 @@ msgstr "Cette adresse e-mail est déjà utilisée."
 #: app/templates/aanmelden/aanmelden.html:57
 msgid "Confirm password"
 msgstr "Confirmer le mot de passe"
+
+#. sign up, the error under the second password field when it is empty; a whole
+#. sentence.
+#: app/templates/aanmelden/aanmelden.html:65
+#: app/templates/aanmelden/aanmelden.html:183
+msgid "Repeat your password."
+msgstr "Répétez votre mot de passe."
 
 #. sign-up, the heading above first name, last name and LinkedIn.
 #: app/templates/aanmelden/aanmelden.html:74
@@ -7216,6 +7217,13 @@ msgid_plural "%(num)d open reports"
 msgstr[0] "%(num)d signalement ouvert"
 msgstr[1] "%(num)d signalements ouverts"
 
+#. the event page, a sentence (%(line)s) with the time zone icon (%(icon)s)
+#. after its clock time, then the full stop of the sentence.
+#: app/templates/events/page.html:64
+#, python-format
+msgid "%(line)s %(icon)s."
+msgstr "%(line)s %(icon)s."
+
 #. heading of the block on the event page for a visitor without an account.
 #: app/templates/events/page.html:71
 msgid "Take part"
@@ -7504,8 +7512,7 @@ msgid "First contributions with a mark of quality, then the rest. In both groups
 msgstr "D'abord les contributions avec un label de qualité, puis les autres. Dans les deux groupes : le plus de « d'accord » moins « pas d'accord » en haut."
 
 #: app/templates/forum/_discussion.html:23 app/templates/forum/_facts.html:94
-#: app/templates/forum/index.html:21 app/templates/issues/_propose_hint.html:12
-#: app/templates/issues/index.html:43
+#: app/templates/forum/index.html:21 app/templates/issues/index.html:43
 msgid "You are suspended and cannot contribute right now"
 msgstr "Votre compte est suspendu, vous ne pouvez pas contribuer pour le moment"
 
@@ -9101,6 +9108,10 @@ msgstr "Pas encore de propositions."
 #, python-format
 msgid "<a href=\"%(url)s\">Log in</a> to make a proposal."
 msgstr "<a href=\"%(url)s\">Connectez-vous</a> pour faire une proposition."
+
+#: app/templates/issues/_propose_hint.html:12
+msgid "You are suspended and cannot contribute right now."
+msgstr "Votre compte est suspendu, vous ne pouvez pas contribuer pour le moment."
 
 #: app/templates/issues/_propose_hint.html:14
 #, python-format
@@ -10718,9 +10729,12 @@ msgstr "Suspendre temporairement"
 msgid "The user cannot contribute or vote for a while, but stays a member."
 msgstr "L'utilisateur ne peut plus contribuer ni voter pendant un temps, mais reste membre."
 
+#. moderator, the page of a user; %(until)s is a date and time with a time zone
+#. icon.
 #: app/templates/moderator/gebruiker.html:198
-msgid "Suspended now until"
-msgstr "Actuellement suspendu jusqu'au"
+#, python-format
+msgid "Suspended now until %(until)s."
+msgstr "Suspension en cours jusqu'au %(until)s."
 
 #: app/templates/moderator/gebruiker.html:198
 msgid "A new suspension counts from now."

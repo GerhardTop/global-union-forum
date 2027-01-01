@@ -258,6 +258,7 @@ def test_every_extracted_msgid_is_in_the_catalog(lang):
 # NL translations identical to their msgid, on purpose. Anything else that
 # stays identical is a Dutch msgid or an untranslated English text.
 SAME_IN_DUTCH = {
+    '%(line)s %(icon)s.': 'een zin met het icoon van de tijdzone en de punt: alleen leestekens (1 januari 2027)',
     'Student': 'een foto in de FAQ van Wikipolitics: hetzelfde woord (30 december 2026)',
     'in %(name)s': 'het gebied van een filter na "een vraagstuk": "in" is ook Nederlands (27 december 2026)',
     '%(min)s min': 'afkorting van minuten is gelijk (stap 1u, uitlegvideo)',
@@ -291,6 +292,7 @@ SAME_IN_DUTCH = {
 # German translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_de.md).
 SAME_IN_GERMAN = {
+    '%(line)s %(icon)s.': 'a sentence with the time zone icon and the full stop: only punctuation (1 January 2027)',
     'Student': 'a photo in the FAQ of Wikipolitics: the same word (30 December 2026)',
     'in %(name)s': 'das Gebiet eines Filters nach "eine Fragestellung": "in" ist auch Deutsch',
     'Definition': 'gleich im Deutschen',
@@ -318,6 +320,7 @@ SAME_IN_GERMAN = {
 # Spanish translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_es.md).
 SAME_IN_SPANISH = {
+    '%(line)s %(icon)s.': 'una frase con el icono de la zona horaria y el punto: solo puntuación (1 de enero de 2027)',
     '%(min)s min': 'la abreviatura de minutos es igual (paso 1u, vídeo explicativo)',
     'https://… p. 12': 'ejemplo en el campo de la fuente: p. es la abreviatura de página',
     'Freedom for all': 'eslogan, no se traduce',
@@ -336,6 +339,7 @@ SAME_IN_SPANISH = {
 # French translations identical to their msgid, on purpose (phase 1, see
 # docs/i18n/glossary_fr.md).
 SAME_IN_FRENCH = {
+    '%(line)s %(icon)s.': 'a sentence with the time zone icon and the full stop: only punctuation (1 January 2027)',
     'Dialogue': 'step 2 on the page About of Wikipolitics: the same word (30 December 2026)',
     '%(min)s min': 'l’abréviation de minutes est identique (étape 1u, vidéo explicative)',
     'https://… p. 12': 'exemple dans le champ de la source : p. abrège page',
@@ -379,6 +383,25 @@ SAME_IN_JAPANESE = {
 }
 
 
+SAME_IN_PORTUGUESE = {
+    'Local': 'hetzelfde woord in het Portugees',
+    'Spam': 'gangbaar woord in Portugal',
+    'online': 'gangbaar woord in Portugal (woordenlijst)', 'Online': 'gangbaar woord in Portugal (woordenlijst)',
+    'Manifesto': 'hetzelfde woord in het Portugees (woordenlijst)',
+    '%(num)d min': 'min is ook de Portugese afkorting', '%(min)s min': 'min is ook de Portugese afkorting',
+    'Menu': 'hetzelfde woord in het Portugees', 'Cookies': 'gangbaar woord in Portugal',
+    'Total': 'hetzelfde woord in het Portugees', 'Podcast': 'gangbaar woord in Portugal',
+    'Freedom for all': 'slogan, niet vertaald',
+    'ISO, IEC, ITU': 'afkortingen van organisaties', 'Codex Alimentarius': 'eigennaam',
+    'IFRS': 'afkorting van een standaard', 'IASB': 'afkorting van een organisatie',
+    '%(line)s %(icon)s.': 'een zin met het icoon van de tijdzone en de punt: alleen leestekens',
+    'https://… p. 12': 'voorbeeld in het veld van de bron: p. is ook de Portugese afkorting',
+    '%(citation)s, via Our World in Data': 'naam van de bron; via is ook Portugees',
+    '%(place)s, %(country)s': 'alleen plaatsaanduiders en een komma',
+    '%(month)s: %(value)s': 'alleen plaatsaanduiders en een dubbele punt',
+}
+
+
 # Per language: the msgids whose translation may equal the msgid, with the
 # reason. A newly enabled language gets its own entry here.
 SAME_AS_MSGID = {
@@ -387,6 +410,7 @@ SAME_AS_MSGID = {
     'es': SAME_IN_SPANISH,
     'fr': SAME_IN_FRENCH,
     'ja': SAME_IN_JAPANESE,
+    'pt': SAME_IN_PORTUGUESE,
 }
 
 

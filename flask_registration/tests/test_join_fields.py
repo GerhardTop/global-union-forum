@@ -27,7 +27,7 @@ EMPTY = {'en': 'Choose a username.', 'nl': 'Kies een gebruikersnaam.', 'de': 'W�
 FORMAT = {'en': '3-20 characters: letters, numbers, - and _', 'nl': '3-20 tekens: letters, cijfers, - en _'}
 REPEAT = {'en': 'Repeat your password.', 'nl': 'Herhaal je wachtwoord.', 'de': 'Wiederhole dein Passwort.',
           'es': 'Repite tu contraseña.', 'fr': 'Répétez votre mot de passe.',
-          'ja': 'パスワードをもう一度入力.'}
+          'ja': 'パスワードをもう一度入力してください。'}
 MISMATCH = {'en': 'Passwords do not match.', 'nl': 'Wachtwoorden komen niet overeen.'}
 
 
