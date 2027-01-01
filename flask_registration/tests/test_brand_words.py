@@ -36,6 +36,8 @@ WORDS = {
     ('wp', 'fr'): re.compile(r'proposition|discussion|discut|débat', re.I),
     # 30 December 2026: Japanese (提言 for 提案, 対話 for 議論).
     ('wp', 'ja'): re.compile(r'提案|議論'),
+    # January 2027: Portuguese (recomendação for proposta, diálogo for discussão).
+    ('wp', 'pt'): re.compile(r'propost|discuss|discut|debat', re.I),
 }
 LANGUAGES = list(config.ENABLED_LANGUAGES)
 

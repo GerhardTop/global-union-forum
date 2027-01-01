@@ -146,12 +146,12 @@ def test_no_progress_line_with_the_right_to_vote(app, make_user):
 
 ABOUT_ME = re.compile(r'About me|Over mij|Über mich|Sobre mí|À propos de moi', re.I)
 WHO_VOTES = {'nl': 'Wie stemt er mee?', 'en': 'Who votes?', 'de': 'Wer stimmt mit ab?', 'es': '¿Quién vota?',
-             'fr': 'Qui vote ?', 'ja': '投票に参加するのは誰？'}
+             'fr': 'Qui vote ?', 'ja': '投票に参加するのは誰？', 'pt': 'Quem vota?'}
 QUOTES = {'nl': ('‘', '’'), 'en': ('‘', '’'), 'de': ('‚', '‘'), 'es': ('«', '»'), 'fr': ('«\u00a0', '\u00a0»'),
-          'ja': ('「', '」')}
+          'ja': ('「', '」'), 'pt': ('«', '»')}
 # The privacy statement quotes the name with the quotation marks of the msgid,
-# Japanese with its own corner brackets.
-PRIVACY_QUOTES = {'ja': ('「', '」')}
+# Japanese with its own corner brackets, Portuguese with « ».
+PRIVACY_QUOTES = {'ja': ('「', '」'), 'pt': ('«', '»')}
 
 
 @pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)

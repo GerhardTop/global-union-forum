@@ -65,11 +65,11 @@ def test_the_sensitive_territories_keep_their_names():
     # The current names stay.
     assert {iso: by_iso[iso]['names'] for iso in SENSITIVE} == {
         'PS': {'en': 'Palestine', 'nl': 'Palestina', 'de': 'Palästina', 'es': 'Palestina', 'fr': 'Palestine',
-               'ja': 'パレスチナ'},
+               'ja': 'パレスチナ', 'pt': 'Palestina'},
         'HK': {'en': 'Hong Kong', 'nl': 'Hongkong', 'de': 'Hongkong', 'es': 'Hong Kong', 'fr': 'Hong Kong',
-               'ja': '香港'},
-        'TW': {'en': 'Taiwan', 'nl': 'Taiwan', 'de': 'Taiwan', 'es': 'Taiwán', 'fr': 'Taïwan', 'ja': '台湾'},
-        'XK': {'en': 'Kosovo', 'nl': 'Kosovo', 'de': 'Kosovo', 'es': 'Kosovo', 'fr': 'Kosovo', 'ja': 'コソボ'}}
+               'ja': '香港', 'pt': 'Hong Kong'},
+        'TW': {'en': 'Taiwan', 'nl': 'Taiwan', 'de': 'Taiwan', 'es': 'Taiwán', 'fr': 'Taïwan', 'ja': '台湾', 'pt': 'Taiwan'},
+        'XK': {'en': 'Kosovo', 'nl': 'Kosovo', 'de': 'Kosovo', 'es': 'Kosovo', 'fr': 'Kosovo', 'ja': 'コソボ', 'pt': 'Kosovo'}}
 
 
 def test_every_country_has_an_own_name_in_dutch_and_english():
@@ -113,3 +113,14 @@ def test_page_in_both_languages(app):
         refresh()
         html = client.get('/manifest/landen').get_data(as_text=True)
         assert name in html and level in html and xlsx in html
+
+
+def test_a_babel_name_uses_the_locale_of_the_register():
+    """Portuguese is the Portuguese of Portugal (format pt_PT): Babel's name of
+    a country without an own name is "Polónia", not the Brazilian "Polônia"."""
+    from app import i18n
+    from app.sources import countries
+    assert i18n.babel_locale('pt') == 'pt_PT' and i18n.babel_locale('xx') == 'xx'
+    if 'pt' not in (next(r for r in _rows() if r['iso'] == 'PL').get('names') or {}):
+        assert countries.display_name('PL', 'pt') == 'Polónia'
+    assert i18n.language_name_in('nl', 'pt') == 'neerlandês'

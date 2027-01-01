@@ -93,7 +93,7 @@ def country_name(row, lang):
     if row.get("sensitive"):
         return names["en"]
     try:
-        name = Locale.parse(lang).territories.get(row["iso"])
+        name = Locale.parse(i18n.babel_locale(lang)).territories.get(row["iso"])
     except (UnknownLocaleError, ValueError, TypeError):
         name = None
     return name or names.get("en") or Locale("en").territories.get(row["iso"], row["iso"])

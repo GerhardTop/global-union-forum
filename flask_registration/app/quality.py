@@ -149,6 +149,8 @@ _OWN_LANGUAGE_RULES = (
            "Ne mélangez pas les langues. Vouvoyez la personne, ne la tutoyez jamais."),
     ('ja', '回答はすべて日本語で書いてください。英語の単語や表現は使わないでください。'
            '言語を混ぜないでください。です・ます調の丁寧な言葉で書いてください。'),
+    ('pt', 'Escreve toda a tua resposta em português de Portugal, nunca em português do Brasil. '
+           'Não uses palavras nem expressões em inglês. Não mistures línguas. Trata a pessoa por tu, nunca por você.'),
 )
 # The rule for every other language.
 _LANGUAGE_RULE = ('Write your entire response in {language}. Do not use words or phrases '
@@ -260,6 +262,8 @@ _TRANSLATE_ADDRESS = (
            '"ustedes", never "vosotros".'),
     ('fr', 'When the text addresses the reader, use "vous", never "tu".'),
     ('ja', 'Write sentences in the polite です/ます form. Keep titles and labels short, without です/ます.'),
+    ('pt', 'Write the Portuguese of Portugal, never Brazilian Portuguese. When the text addresses the reader, '
+           'use the informal "tu" (tu podes, a tua conta), never "você".'),
 )
 # The core terms in the words of the brand (i18n.core_terms).
 _TRANSLATE_TERMS = (

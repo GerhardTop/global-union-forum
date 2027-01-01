@@ -399,6 +399,14 @@
    ]
   }
  ],
+ "language:pt": [
+  {
+   "date": "2027-01-01",
+   "text": [
+    "Escreve toda a tua resposta em português de Portugal, nunca em português do Brasil. Não uses palavras nem expressões em inglês. Não mistures línguas. Trata a pessoa por tu, nunca por você."
+   ]
+  }
+ ],
  "translate_rule:gu:de": [
   {
    "date": "2026-12-31",
@@ -488,6 +496,21 @@
    ]
   }
  ],
+ "translate_rule:gu:pt": [
+  {
+   "date": "2027-01-01",
+   "text": [
+    "Write the Portuguese of Portugal, never Brazilian Portuguese. When the text addresses the reader, use the informal \"tu\" (tu podes, a tua conta), never \"você\".",
+    "This platform has its own Portuguese words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Questão\": an issue, the question or problem that participants work on together.",
+    "- \"Proposta\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"Proposta de síntese\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"Afirmação\": a statement, the short text of a proposal that people vote on.",
+    "- \"Contribuição\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
  "translate_rule:wp:de": [
   {
    "date": "2026-12-31",
@@ -573,6 +596,21 @@
     "- \"Samenvattende aanbeveling\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
     "- \"Stelling\": a statement, the short text of a recommendation that people vote on.",
     "- \"Bijdrage\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:pt": [
+  {
+   "date": "2027-01-01",
+   "text": [
+    "Write the Portuguese of Portugal, never Brazilian Portuguese. When the text addresses the reader, use the informal \"tu\" (tu podes, a tua conta), never \"você\".",
+    "This platform has its own Portuguese words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Questão\": an issue, the question or problem that participants work on together.",
+    "- \"Recomendação\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Recomendação de síntese\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"Afirmação\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Contribuição\": a contribution, a message of a participant in the dialogue.",
     "Use these words only when the text means that part of the platform. In every other case, translate as usual."
    ]
   }

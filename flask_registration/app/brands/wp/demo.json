@@ -130,7 +130,8 @@
     "de": "Wie bleibt der Platz für alle angenehm? (demo)",
     "es": "¿Cómo puede la plaza seguir siendo agradable para todos? (demo)",
     "fr": "Comment garder la place agréable pour tout le monde ? (demo)",
-    "ja": "広場をみんなにとって心地よい場所に保つには？ (demo)"
+    "ja": "広場をみんなにとって心地よい場所に保つには？ (demo)",
+    "pt": "Como manter a praça agradável para todas as pessoas? (demo)"
    },
    "inleiding": {
     "nl": "Kinderen en jongeren gebruiken het plein om te voetballen. Buurtbewoners willen 's avonds rust. Hoe houden we het plein fijn voor iedereen? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -138,7 +139,8 @@
     "de": "Kinder und Jugendliche spielen auf dem Platz Fußball. Die Nachbarn wollen abends Ruhe. Wie bleibt der Platz für alle angenehm? Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "Los niños y los jóvenes usan la plaza para jugar al fútbol. Los vecinos quieren tranquilidad por la noche. ¿Cómo hacemos que la plaza siga siendo agradable para todos? Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "Les enfants et les jeunes utilisent la place pour jouer au football. Les habitants du quartier veulent du calme le soir. Comment garder la place agréable pour tout le monde ? Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "子どもや若者が広場でサッカーをしています。近所の住民は夜は静かに過ごしたいと考えています。広場をみんなにとって心地よい場所に保つにはどうすればよいでしょうか。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "子どもや若者が広場でサッカーをしています。近所の住民は夜は静かに過ごしたいと考えています。広場をみんなにとって心地よい場所に保つにはどうすればよいでしょうか。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "Crianças e jovens usam a praça para jogar futebol. Quem vive no bairro quer sossego à noite. Como manter a praça agradável para todas as pessoas? Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "wonen",
    "gebied": {
@@ -158,7 +160,8 @@
       "de": "Kinder spielen weniger draußen",
       "es": "Los niños juegan menos al aire libre",
       "fr": "Les enfants jouent moins dehors",
-      "ja": "外で遊ぶ時間が減っている"
+      "ja": "外で遊ぶ時間が減っている",
+      "pt": "As crianças brincam menos ao ar livre"
      },
      "tekst": {
       "nl": "Kinderen van 6 tot en met 12 jaar speelden in 2024 iets meer dan 7 uur per week buiten. In 2022 was dat 9,5 uur, maar toen is in mei gemeten en nu in maart.",
@@ -166,7 +169,8 @@
       "de": "Kinder von 6 bis 12 Jahren spielten 2024 etwas mehr als 7 Stunden pro Woche draußen. 2022 waren es 9,5 Stunden, aber damals wurde im Mai gemessen und jetzt im März.",
       "es": "En 2024, los niños de 6 a 12 años jugaron al aire libre algo más de 7 horas a la semana. En 2022 eran 9,5 horas, pero entonces se midió en mayo y ahora en marzo.",
       "fr": "En 2024, les enfants de 6 à 12 ans ont joué dehors un peu plus de 7 heures par semaine. En 2022, c’était 9,5 heures, mais la mesure avait été faite en mai, et cette fois en mars.",
-      "ja": "2024年、6歳から12歳の子どもが外で遊んだ時間は週に7時間を少し超える程度でした。2022年は9.5時間でしたが、そのときの調査は5月、今回は3月に行われました。"
+      "ja": "2024年、6歳から12歳の子どもが外で遊んだ時間は週に7時間を少し超える程度でした。2022年は9.5時間でしたが、そのときの調査は5月、今回は3月に行われました。",
+      "pt": "Em 2024, as crianças dos 6 aos 12 anos brincaram ao ar livre pouco mais de 7 horas por semana. Em 2022 eram 9,5 horas, mas nessa altura a medição foi feita em maio e agora em março."
      },
      "bron": "NOS, 3 april 2024, over onderzoek van Verian voor Jantje Beton",
      "link": "https://nos.nl/l/2515314"
@@ -180,7 +184,8 @@
       "de": "Zu wenige andere Kinder",
       "es": "Faltan otros niños",
       "fr": "Trop peu d’autres enfants",
-      "ja": "ほかの子どもが少ない"
+      "ja": "ほかの子どもが少ない",
+      "pt": "Poucas outras crianças"
      },
      "tekst": {
       "nl": "38% van de kinderen noemt te weinig andere kinderen als reden om niet buiten te spelen. Slecht weer is de meest genoemde reden (62%).",
@@ -188,7 +193,8 @@
       "de": "38 % der Kinder nennen zu wenige andere Kinder als Grund, nicht draußen zu spielen. Schlechtes Wetter ist der am häufigsten genannte Grund (62 %).",
       "es": "El 38 % de los niños dice que hay pocos otros niños como motivo para no jugar fuera. El mal tiempo es el motivo que más se menciona (62 %).",
       "fr": "38 % des enfants citent le manque d’autres enfants comme raison de ne pas jouer dehors. Le mauvais temps est la raison la plus citée (62 %).",
-      "ja": "38%の子どもが、外で遊ばない理由として、ほかの子どもが少ないことを挙げています。最も多い理由は悪天候です（62%）。"
+      "ja": "38%の子どもが、外で遊ばない理由として、ほかの子どもが少ないことを挙げています。最も多い理由は悪天候です（62%）。",
+      "pt": "38% das crianças apontam a falta de outras crianças como razão para não brincar ao ar livre. O mau tempo é a razão mais apontada (62%)."
      },
      "bron": "NOS, 3 april 2024",
      "link": "https://nos.nl/l/2515314"
@@ -202,7 +208,8 @@
       "de": "Jantje Beton sieht zu wenig Platz zum Spielen",
       "es": "Jantje Beton ve poco espacio para jugar",
       "fr": "Jantje Beton constate un manque d’espaces de jeu",
-      "ja": "Jantje Betonは遊び場が足りないと見ている"
+      "ja": "Jantje Betonは遊び場が足りないと見ている",
+      "pt": "A Jantje Beton vê pouco espaço para brincar"
      },
      "tekst": {
       "nl": "Jantje Beton, een organisatie die zich inzet voor buitenspelen, ziet een gebrek aan plekken om te spelen.",
@@ -210,7 +217,8 @@
       "de": "Jantje Beton, eine Organisation, die sich für das Spielen im Freien einsetzt, sieht einen Mangel an Orten zum Spielen.",
       "es": "Jantje Beton, una organización que defiende el juego al aire libre, ve que faltan lugares para jugar.",
       "fr": "Jantje Beton, une organisation qui défend le jeu en plein air, constate un manque de lieux pour jouer.",
-      "ja": "外遊びを推進する団体Jantje Betonは、遊べる場所が不足していると見ています。"
+      "ja": "外遊びを推進する団体Jantje Betonは、遊べる場所が不足していると見ています。",
+      "pt": "A Jantje Beton, uma organização que promove as brincadeiras ao ar livre, vê uma falta de sítios para brincar."
      },
      "bron": "NOS, 3 april 2024",
      "link": "https://nos.nl/l/2515314"
@@ -225,7 +233,8 @@
       "de": "Wann stört es dich eigentlich? Tagsüber oder vor allem spät am Abend?",
       "es": "¿Cuándo te molesta, en realidad? ¿De día o sobre todo tarde por la noche?",
       "fr": "Quand est-ce que cela vous gêne, en fait ? Dans la journée, ou surtout tard le soir ?",
-      "ja": "実際に気になるのはいつですか？昼間ですか、それとも主に夜遅くですか？"
+      "ja": "実際に気になるのはいつですか？昼間ですか、それとも主に夜遅くですか？",
+      "pt": "Quando é que isso te incomoda, afinal? Durante o dia ou sobretudo ao fim da noite?"
      },
      "antwoorden": [
       {
@@ -236,7 +245,8 @@
         "de": "Bei mir vor allem nach zehn. Tagsüber finde ich es eigentlich schön lebendig.",
         "es": "En mi caso, sobre todo después de las diez. De día, en cambio, me gusta el ambiente.",
         "fr": "Pour moi, surtout après dix heures. Dans la journée, au contraire, j’aime bien l’animation.",
-        "ja": "私は主に夜10時過ぎです。昼間はむしろにぎやかでいいと思っています。"
+        "ja": "私は主に夜10時過ぎです。昼間はむしろにぎやかでいいと思っています。",
+        "pt": "A mim, sobretudo depois das dez. Durante o dia até gosto do movimento."
        }
       }
      ]
@@ -249,7 +259,8 @@
       "de": "Meine Kinder haben keinen anderen Ort zum Fußballspielen. Bis zum nächsten Platz sind es mit dem Rad eine Viertelstunde.",
       "es": "Mis hijos no tienen otro sitio para jugar al fútbol. El siguiente campo está a un cuarto de hora en bici.",
       "fr": "Mes enfants n’ont pas d’autre endroit pour jouer au foot. Le terrain suivant est à un quart d’heure à vélo.",
-      "ja": "うちの子どもたちには、ほかにサッカーができる場所がありません。いちばん近いグラウンドまで自転車で15分かかります。"
+      "ja": "うちの子どもたちには、ほかにサッカーができる場所がありません。いちばん近いグラウンドまで自転車で15分かかります。",
+      "pt": "Os meus filhos não têm outro sítio para jogar futebol. O campo mais próximo fica a um quarto de hora de bicicleta."
      },
      "antwoorden": [
       {
@@ -260,7 +271,8 @@
         "de": "Das wusste ich nicht. Dann ist es also keine Lösung, ihn wegzunehmen.",
         "es": "No lo sabía. Entonces quitarlo no es una solución.",
         "fr": "Je ne le savais pas. Alors le supprimer n’est pas une solution.",
-        "ja": "それは知りませんでした。それなら、なくしてしまうのは解決にはなりませんね。"
+        "ja": "それは知りませんでした。それなら、なくしてしまうのは解決にはなりませんね。",
+        "pt": "Não sabia. Então acabar com isso não é solução."
        }
       }
      ]
@@ -273,7 +285,8 @@
       "de": "Ich wohne direkt daneben. Mir geht es nicht um die Kinder, sondern um den Ball, der um elf Uhr noch gegen meinen Zaun knallt.",
       "es": "Vivo justo al lado. Para mí no es por los niños, sino por el balón que a las once todavía choca contra mi valla.",
       "fr": "J’habite juste à côté. Pour moi, ce ne sont pas les enfants le problème, mais le ballon qui tape encore contre ma clôture à onze heures.",
-      "ja": "私はすぐ隣に住んでいます。子どもたちが問題なのではなく、夜11時になってもボールがうちの塀にドンとぶつかることが問題なんです。"
+      "ja": "私はすぐ隣に住んでいます。子どもたちが問題なのではなく、夜11時になってもボールがうちの塀にドンとぶつかることが問題なんです。",
+      "pt": "Moro mesmo ao lado. Para mim, o problema não são as crianças, mas a bola que às onze da noite ainda bate com força na minha vedação."
      },
      "antwoorden": [
       {
@@ -284,7 +297,8 @@
         "de": "Verstehe ich. Vielleicht hilft ein Netz oder ein anderer Platz für das Tor schon viel.",
         "es": "Lo entiendo. Quizá una red u otro sitio para la portería ya ayude mucho.",
         "fr": "Je comprends. Un filet ou un autre emplacement pour le but aiderait peut-être déjà beaucoup.",
-        "ja": "わかります。ネットを張るか、ゴールの場所を変えるだけでも、かなり違うかもしれません。"
+        "ja": "わかります。ネットを張るか、ゴールの場所を変えるだけでも、かなり違うかもしれません。",
+        "pt": "Percebo. Talvez uma rede ou mudar a baliza de sítio já ajude muito."
        }
       }
      ]
@@ -297,7 +311,8 @@
       "de": "Hat schon mal jemand die Jugendlichen selbst gefragt?",
       "es": "¿Alguien les ha preguntado ya a los propios jóvenes?",
       "fr": "Quelqu’un a-t-il déjà posé la question aux jeunes eux-mêmes ?",
-      "ja": "若者たち本人に聞いてみた人はいますか？"
+      "ja": "若者たち本人に聞いてみた人はいますか？",
+      "pt": "Alguém já perguntou aos próprios jovens?"
      },
      "antwoorden": []
     }
@@ -311,7 +326,8 @@
       "de": "Fußball ist bis 22 Uhr erlaubt, danach ist der Platz ruhig.",
       "es": "Se puede jugar al fútbol hasta las 22:00, después la plaza queda en silencio.",
       "fr": "On peut jouer au foot jusqu’à 22 h, ensuite la place est calme.",
-      "ja": "サッカーは22時まで。その後の広場は静かにする。"
+      "ja": "サッカーは22時まで。その後の広場は静かにする。",
+      "pt": "Pode jogar-se futebol até às 22h00; depois disso, a praça fica em silêncio."
      },
      "toelichting": {
       "nl": "Zo houden de kinderen hun plek en kan de buurt slapen.",
@@ -319,7 +335,8 @@
       "de": "So behalten die Kinder ihren Platz, und die Nachbarschaft kann schlafen.",
       "es": "Así los niños conservan su sitio y el barrio puede dormir.",
       "fr": "Ainsi, les enfants gardent leur place et le quartier peut dormir.",
-      "ja": "そうすれば子どもたちは自分たちの場所を失わず、近所の人も眠れます。"
+      "ja": "そうすれば子どもたちは自分たちの場所を失わず、近所の人も眠れます。",
+      "pt": "Assim as crianças mantêm o seu espaço e o bairro pode dormir."
      },
      "steun": [
       "dijkwandelaar",
@@ -334,7 +351,8 @@
       "de": "Eine ruhige Ecke mit Bänken und Grün anlegen, weiter weg vom Spielfeld.",
       "es": "Crear un rincón tranquilo con bancos y plantas, más lejos del campo de juego.",
       "fr": "Aménager un coin calme avec des bancs et de la verdure, plus loin du terrain de jeu.",
-      "ja": "ベンチと緑のある静かなコーナーを、グラウンドから離れた場所につくる。"
+      "ja": "ベンチと緑のある静かなコーナーを、グラウンドから離れた場所につくる。",
+      "pt": "Criar um canto sossegado com bancos e verde, mais longe do campo de jogos."
      },
      "toelichting": {
       "nl": "Dan is er voor iedereen een plek op hetzelfde plein.",
@@ -342,7 +360,8 @@
       "de": "Dann gibt es auf demselben Platz für alle einen Ort.",
       "es": "Así hay un sitio para todos en la misma plaza.",
       "fr": "Ainsi, chacun trouve son coin sur la même place.",
-      "ja": "そうすれば、同じ広場にすべての人の居場所ができます。"
+      "ja": "そうすれば、同じ広場にすべての人の居場所ができます。",
+      "pt": "Assim há lugar para todas as pessoas na mesma praça."
      },
      "steun": [
       "koffie_met_koek"
@@ -357,7 +376,8 @@
     "de": "Wie bleibt der Hausarzt im Achterhoek in der Nähe? (demo)",
     "es": "¿Cómo mantenemos al médico de cabecera cerca en el Achterhoek? (demo)",
     "fr": "Comment garder le médecin généraliste à proximité dans l’Achterhoek ? (demo)",
-    "ja": "アハテルフックで、かかりつけ医を身近に保つには？ (demo)"
+    "ja": "アハテルフックで、かかりつけ医を身近に保つには？ (demo)",
+    "pt": "Como manter o médico de família por perto no Achterhoek? (demo)"
    },
    "inleiding": {
     "nl": "Huisartsen stoppen en een opvolger vinden is niet overal makkelijk. Hoe zorgen we dat iedereen een huisarts in de buurt houdt? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -365,7 +385,8 @@
     "de": "Hausärzte hören auf, und einen Nachfolger zu finden, ist nicht überall leicht. Wie sorgen wir dafür, dass alle einen Hausarzt in der Nähe behalten? Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "Hay médicos de cabecera que lo dejan, y encontrar un sucesor no es fácil en todas partes. ¿Cómo hacemos que todos sigan teniendo un médico de cabecera cerca? Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "Des médecins généralistes arrêtent, et trouver un successeur n’est pas facile partout. Comment faire pour que chacun garde un médecin généraliste près de chez lui ? Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "かかりつけ医の引退が続き、後継者を見つけるのはどこでも簡単というわけではありません。すべての人が近くにかかりつけ医を持ち続けられるようにするには、どうすればよいでしょうか。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "かかりつけ医の引退が続き、後継者を見つけるのはどこでも簡単というわけではありません。すべての人が近くにかかりつけ医を持ち続けられるようにするには、どうすればよいでしょうか。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "Há médicos de família a deixar a profissão e encontrar quem continue o consultório não é fácil em todo o lado. Como garantir que todas as pessoas continuam a ter médico de família perto de casa? Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "zorg",
    "gebied": {
@@ -384,7 +405,8 @@
       "de": "Vertretungen sind schwer zu finden",
       "es": "Es difícil encontrar sustitutos",
       "fr": "Les remplaçants sont difficiles à trouver",
-      "ja": "代診医が見つかりにくい"
+      "ja": "代診医が見つかりにくい",
+      "pt": "É difícil encontrar quem substitua"
      },
      "tekst": {
       "nl": "In 2020 had 62% van de praktijken in de Achterhoek grote problemen om een waarnemer te vinden, meer dan gemiddeld in Nederland. Maar 16 praktijken vulden de vragenlijst in, dus het cijfer is onzeker.",
@@ -392,7 +414,8 @@
       "de": "2020 hatten 62 % der Praxen im Achterhoek große Probleme, eine Vertretung zu finden, mehr als im Durchschnitt der Niederlande. Nur 16 Praxen haben den Fragebogen ausgefüllt, deshalb ist die Zahl unsicher.",
       "es": "En 2020, el 62 % de las consultas del Achterhoek tenía grandes problemas para encontrar un sustituto, más que la media de los Países Bajos. Solo 16 consultas respondieron al cuestionario, así que la cifra no es segura.",
       "fr": "En 2020, 62 % des cabinets de l’Achterhoek avaient de grandes difficultés à trouver un remplaçant, plus que la moyenne aux Pays-Bas. Seuls 16 cabinets ont rempli le questionnaire, donc le chiffre est incertain.",
-      "ja": "2020年、アハテルフックの診療所の62%が代診医を見つけるのに大きな困難を抱えており、オランダの平均を上回っていました。ただし回答した診療所は16か所だけなので、この数字は不確かです。"
+      "ja": "2020年、アハテルフックの診療所の62%が代診医を見つけるのに大きな困難を抱えており、オランダの平均を上回っていました。ただし回答した診療所は16か所だけなので、この数字は不確かです。",
+      "pt": "Em 2020, 62% dos consultórios do Achterhoek tinham grandes dificuldades em encontrar quem substituísse o médico, mais do que a média nos Países Baixos. Só 16 consultórios responderam ao questionário, por isso o número é incerto."
      },
      "bron": "Nivel, factsheet arbeidsmarkt huisartsenzorg regio Achterhoek 2020 (vragenlijst van december 2020 tot februari 2021; geen publicatiedatum in de pdf)",
      "link": "https://nivel.nl/sites/default/files/bestanden/1004195.pdf"
@@ -406,7 +429,8 @@
       "de": "Ein Viertel sucht mühsam einen Nachfolger",
       "es": "A una cuarta parte le cuesta encontrar un sucesor",
       "fr": "Un quart peine à trouver un successeur",
-      "ja": "4分の1が後継者探しに苦労"
+      "ja": "4分の1が後継者探しに苦労",
+      "pt": "Um quarto tem dificuldade em encontrar sucessão"
      },
      "tekst": {
       "nl": "Een kwart van diezelfde praktijken had grote problemen om een opvolger of een nieuwe compagnon te vinden. Dat is ongeveer gelijk aan het gemiddelde in Nederland.",
@@ -414,7 +438,8 @@
       "de": "Ein Viertel derselben Praxen hatte große Probleme, einen Nachfolger oder einen neuen Partner zu finden. Das entspricht ungefähr dem Durchschnitt in den Niederlanden.",
       "es": "Una cuarta parte de esas mismas consultas tenía grandes problemas para encontrar un sucesor o un nuevo socio. Eso es más o menos igual que la media de los Países Bajos.",
       "fr": "Un quart de ces mêmes cabinets avaient de grandes difficultés à trouver un successeur ou un nouvel associé. C’est à peu près la moyenne aux Pays-Bas.",
-      "ja": "同じ診療所の4分の1が、後継者や新しい共同経営者を見つけるのに大きな困難を抱えていました。これはオランダの平均とほぼ同じです。"
+      "ja": "同じ診療所の4分の1が、後継者や新しい共同経営者を見つけるのに大きな困難を抱えていました。これはオランダの平均とほぼ同じです。",
+      "pt": "Um quarto desses mesmos consultórios tinha grandes dificuldades em encontrar quem assumisse o consultório ou uma nova sociedade. Isso é mais ou menos igual à média nos Países Baixos."
      },
      "bron": "Nivel, factsheet arbeidsmarkt huisartsenzorg regio Achterhoek 2020",
      "link": "https://nivel.nl/sites/default/files/bestanden/1004195.pdf"
@@ -429,7 +454,8 @@
       "de": "Was ist dir wichtiger: ein fester Hausarzt oder eine Praxis um die Ecke?",
       "es": "¿Qué es más importante para ti: un médico de cabecera fijo o una consulta a la vuelta de la esquina?",
       "fr": "Qu’est-ce qui compte le plus pour vous : un médecin habituel, ou un cabinet au coin de la rue ?",
-      "ja": "あなたにとって大切なのはどちらですか？いつも同じかかりつけ医ですか、それとも近所の診療所ですか？"
+      "ja": "あなたにとって大切なのはどちらですか？いつも同じかかりつけ医ですか、それとも近所の診療所ですか？",
+      "pt": "O que é mais importante para ti: ter sempre o mesmo médico de família ou um consultório ao virar da esquina?"
      },
      "antwoorden": [
       {
@@ -440,7 +466,8 @@
         "de": "Ein fester. Dann muss ich nicht jedes Mal meine Geschichte neu erzählen.",
         "es": "Uno fijo. Así no tengo que contar mi historia desde el principio cada vez.",
         "fr": "Un médecin habituel. Comme ça, je n’ai pas à tout réexpliquer à chaque fois.",
-        "ja": "いつも同じ医師です。そうすれば、毎回一から事情を説明しなくて済みます。"
+        "ja": "いつも同じ医師です。そうすれば、毎回一から事情を説明しなくて済みます。",
+        "pt": "Sempre o mesmo. Assim não tenho de contar a minha história toda outra vez."
        }
       },
       {
@@ -451,7 +478,8 @@
         "de": "Mein Vater kann nicht mehr Auto fahren. Für ihn zählt vor allem die Entfernung.",
         "es": "Mi padre ya no puede conducir. Para él cuenta sobre todo la distancia.",
         "fr": "Mon père ne peut plus conduire. Pour lui, c’est surtout la distance qui compte.",
-        "ja": "父はもう車を運転できません。父にとっては、何より距離が大事です。"
+        "ja": "父はもう車を運転できません。父にとっては、何より距離が大事です。",
+        "pt": "O meu pai já não pode conduzir. Para ele, o que conta mais é a distância."
        }
       }
      ]
@@ -464,7 +492,8 @@
       "de": "Warum arbeiten junge Ärzte lieber nicht hier? Weiß das jemand?",
       "es": "¿Por qué los médicos jóvenes prefieren no trabajar aquí? ¿Alguien lo sabe?",
       "fr": "Pourquoi les jeunes médecins préfèrent-ils ne pas travailler ici ? Quelqu’un le sait ?",
-      "ja": "若い医師がここで働きたがらないのはなぜでしょうか？知っている人はいますか？"
+      "ja": "若い医師がここで働きたがらないのはなぜでしょうか？知っている人はいますか？",
+      "pt": "Porque é que os médicos jovens preferem não trabalhar aqui? Alguém sabe?"
      },
      "antwoorden": [
       {
@@ -475,7 +504,8 @@
         "de": "Eine Freundin von mir ist Hausärztin. Sie sagt, dass Arbeit für ihren Partner mindestens genauso wichtig ist wie die Praxis selbst.",
         "es": "Una amiga mía es médica de cabecera. Dice que el trabajo para su pareja pesa al menos tanto como la propia consulta.",
         "fr": "Une amie à moi est médecin généraliste. Elle dit qu’un travail pour son conjoint compte au moins autant que le cabinet lui-même.",
-        "ja": "友人にかかりつけ医がいます。その友人は、パートナーの仕事が診療所そのものと同じくらい大事だと言っています。"
+        "ja": "友人にかかりつけ医がいます。その友人は、パートナーの仕事が診療所そのものと同じくらい大事だと言っています。",
+        "pt": "Uma amiga minha é médica de família. Diz que haver trabalho para o companheiro pesa pelo menos tanto como o próprio consultório."
        }
       }
      ]
@@ -488,7 +518,8 @@
       "de": "Wenn es keine Vertretung gibt, kann ein Hausarzt nie krank sein oder in Urlaub fahren. Das macht die Arbeit hier schwer.",
       "es": "Si no hay sustituto, un médico de cabecera nunca puede ponerse enfermo ni irse de vacaciones. Eso hace que el trabajo aquí sea duro.",
       "fr": "S’il n’y a pas de remplaçant, un médecin généraliste ne peut jamais être malade ni partir en vacances. Cela rend le travail difficile ici.",
-      "ja": "代診医がいなければ、かかりつけ医は病気になることも休暇を取ることもできません。それがここでの仕事を大変にしています。"
+      "ja": "代診医がいなければ、かかりつけ医は病気になることも休暇を取ることもできません。それがここでの仕事を大変にしています。",
+      "pt": "Se não houver quem substitua, um médico de família nunca pode estar doente nem ir de férias. Isso torna o trabalho aqui pesado."
      },
      "antwoorden": []
     }
@@ -502,7 +533,8 @@
       "de": "Die Gemeinden sollen neuen Hausärzten mit einem bezahlbaren Praxisgebäude helfen.",
       "es": "Que los ayuntamientos ayuden a los nuevos médicos de cabecera con un local asequible para la consulta.",
       "fr": "Que les communes aident les nouveaux médecins généralistes avec un local de cabinet abordable.",
-      "ja": "新しいかかりつけ医が手ごろな診療所の建物を持てるよう、自治体が支援する。"
+      "ja": "新しいかかりつけ医が手ごろな診療所の建物を持てるよう、自治体が支援する。",
+      "pt": "Que os municípios ajudem quem começa na medicina familiar com um espaço acessível para o consultório."
      },
      "toelichting": {
       "nl": "Dan is beginnen minder duur.",
@@ -510,7 +542,8 @@
       "de": "Dann ist der Start weniger teuer.",
       "es": "Así empezar cuesta menos.",
       "fr": "Ainsi, s’installer coûte moins cher.",
-      "ja": "そうすれば開業の費用が抑えられます。"
+      "ja": "そうすれば開業の費用が抑えられます。",
+      "pt": "Assim começar fica mais barato."
      },
      "steun": [
       "koffie_met_koek",
@@ -525,7 +558,8 @@
       "de": "Einfache Termine öfter per Videoanruf machen, damit Zeit für Besuche bleibt.",
       "es": "Hacer más a menudo las citas sencillas por videollamada, para que quede tiempo para las visitas.",
       "fr": "Faire plus souvent les rendez-vous simples en visio, pour qu’il reste du temps pour les visites.",
-      "ja": "簡単な診察はもっとビデオ通話で行い、往診の時間を確保する。"
+      "ja": "簡単な診察はもっとビデオ通話で行い、往診の時間を確保する。",
+      "pt": "Fazer mais vezes as consultas simples por videochamada, para sobrar tempo para visitas."
      },
      "toelichting": {
       "nl": "Niet voor iedereen, wel als keuze.",
@@ -533,7 +567,8 @@
       "de": "Nicht für alle, aber als Wahlmöglichkeit.",
       "es": "No para todos, pero sí como opción.",
       "fr": "Pas pour tout le monde, mais comme un choix possible.",
-      "ja": "すべての人向けではなく、選択肢の一つとしてです。"
+      "ja": "すべての人向けではなく、選択肢の一つとしてです。",
+      "pt": "Não para todas as pessoas, mas como opção."
      },
      "steun": [
       "stille_denker"
@@ -547,7 +582,8 @@
       "de": "Die Praxen in der Region sollen gemeinsam eine feste Gruppe von Vertretungen haben.",
       "es": "Que las consultas de la región compartan un grupo fijo de sustitutos.",
       "fr": "Que les cabinets de la région partagent un groupe fixe de remplaçants.",
-      "ja": "地域の診療所が共同で、決まった代診医のグループを持つ。"
+      "ja": "地域の診療所が共同で、決まった代診医のグループを持つ。",
+      "pt": "Que os consultórios da região partilhem um grupo fixo de médicos substitutos."
      },
      "toelichting": {
       "nl": "Dan hoeft niet elke praktijk zelf te zoeken als iemand ziek is.",
@@ -555,7 +591,8 @@
       "de": "Dann muss nicht jede Praxis selbst suchen, wenn jemand krank ist.",
       "es": "Así no todas las consultas tienen que buscar por su cuenta cuando alguien se pone enfermo.",
       "fr": "Ainsi, un cabinet n’a pas à chercher seul quand quelqu’un est malade.",
-      "ja": "そうすれば、誰かが病気になったときに、診療所ごとに探さなくて済みます。"
+      "ja": "そうすれば、誰かが病気になったときに、診療所ごとに探さなくて済みます。",
+      "pt": "Assim nem todos os consultórios têm de procurar sozinhos quando alguém está doente."
      },
      "steun": []
     }
@@ -568,7 +605,8 @@
     "de": "Soll das Handy den ganzen Schultag weg? (demo)",
     "es": "¿Hay que guardar el móvil durante toda la jornada escolar? (demo)",
     "fr": "Faut-il ranger le téléphone pendant toute la journée de cours ? (demo)",
-    "ja": "スマートフォンは学校にいる間ずっと預けるべき？ (demo)"
+    "ja": "スマートフォンは学校にいる間ずっと預けるべき？ (demo)",
+    "pt": "O telemóvel deve ficar guardado o dia inteiro na escola? (demo)"
    },
    "inleiding": {
     "nl": "In de klas is de telefoon op middelbare scholen meestal al weg. Moet dat ook in de pauze en op het schoolplein? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -576,7 +614,8 @@
     "de": "An weiterführenden Schulen ist das Handy im Unterricht meist schon weg. Soll das auch in der Pause und auf dem Schulhof gelten? Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "En los institutos, el móvil ya suele estar guardado en clase. ¿Debe ser igual en el recreo y en el patio? Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "Dans les collèges et les lycées, le téléphone est en général déjà rangé pendant les cours. Faut-il faire de même à la récréation et dans la cour ? Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "中学校や高校では、授業中のスマートフォンはたいていすでに禁止されています。休み時間や校庭でも同じにするべきでしょうか。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "中学校や高校では、授業中のスマートフォンはたいていすでに禁止されています。休み時間や校庭でも同じにするべきでしょうか。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "Nas escolas secundárias, o telemóvel normalmente já fica guardado durante as aulas. Isso também deve valer para os intervalos e para o recreio? Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "onderwijs",
    "gebied": {
@@ -595,7 +634,8 @@
       "de": "Seit 2024 kein Handy im Unterricht",
       "es": "Sin móvil en clase desde 2024",
       "fr": "Pas de téléphone en classe depuis 2024",
-      "ja": "2024年から授業中はスマートフォンなし"
+      "ja": "2024年から授業中はスマートフォンなし",
+      "pt": "Sem telemóvel nas aulas desde 2024"
      },
      "tekst": {
       "nl": "Sinds januari 2024 is er voor middelbare scholen een landelijke afspraak: geen telefoon tijdens de les. Leraren en schoolleiders van bijna 600 middelbare scholen zeggen dat leerlingen daardoor socialer zijn en zich beter concentreren in de les.",
@@ -603,7 +643,8 @@
       "de": "Seit Januar 2024 gibt es für weiterführende Schulen eine landesweite Vereinbarung: kein Handy im Unterricht. Lehrkräfte und Schulleitungen von fast 600 weiterführenden Schulen sagen, dass die Schülerinnen und Schüler dadurch sozialer sind und sich im Unterricht besser konzentrieren.",
       "es": "Desde enero de 2024, los institutos tienen un acuerdo nacional: nada de móvil durante las clases. Profesores y directores de casi 600 institutos dicen que, gracias a eso, los alumnos son más sociables y se concentran mejor en clase.",
       "fr": "Depuis janvier 2024, il existe un accord national pour les établissements secondaires : pas de téléphone pendant les cours. Des enseignants et des chefs d'établissement de près de 600 établissements secondaires disent que les élèves sont ainsi plus sociables et se concentrent mieux en classe.",
-      "ja": "2024年1月から、中学校と高校には全国的な取り決めがあります。授業中はスマートフォンを使わないというものです。600近くの中学校と高校の教員や校長は、そのおかげで生徒の人付き合いがよくなり、授業に集中できるようになったと話しています。"
+      "ja": "2024年1月から、中学校と高校には全国的な取り決めがあります。授業中はスマートフォンを使わないというものです。600近くの中学校と高校の教員や校長は、そのおかげで生徒の人付き合いがよくなり、授業に集中できるようになったと話しています。",
+      "pt": "Desde janeiro de 2024 existe um acordo nacional para as escolas secundárias: nada de telemóvel durante as aulas. Docentes e direções de quase 600 escolas secundárias dizem que, por isso, a turma convive mais e se concentra melhor nas aulas."
      },
      "bron": "Rijksoverheid (ministerie van OCW), 12 juli 2024",
      "link": "https://www.rijksoverheid.nl/actueel/nieuws/2024/07/12/ocw-onderzoek-leerlingen-socialer-en-geconcentreerder-door-mobieltjesafspraak"
@@ -617,7 +658,8 @@
       "de": "Weniger Mobbing online, mehr in der Schule",
       "es": "Menos acoso en línea, más en el instituto",
       "fr": "Moins de harcèlement en ligne, plus à l'école",
-      "ja": "ネットのいじめは減り、学校でのいじめは増えた"
+      "ja": "ネットのいじめは減り、学校でのいじめは増えた",
+      "pt": "Menos bullying online, mais na escola"
      },
      "tekst": {
       "nl": "Op twee scholen bij Nijmegen zagen leerlingen na het verbod minder online pesten, maar meer pesten op school zelf.",
@@ -625,7 +667,8 @@
       "de": "An zwei Schulen bei Nijmegen erlebten die Schülerinnen und Schüler nach dem Verbot weniger Mobbing online, aber mehr Mobbing in der Schule selbst.",
       "es": "En dos institutos cerca de Nimega, los alumnos vieron menos acoso en línea después de la prohibición, pero más acoso en el propio instituto.",
       "fr": "Dans deux établissements près de Nimègue, les élèves ont vu moins de harcèlement en ligne après l'interdiction, mais plus de harcèlement à l'école même.",
-      "ja": "ナイメーヘン近郊の2つの学校では、禁止の後、生徒たちはネット上のいじめが減ったと感じた一方で、学校そのものでのいじめは増えたと感じていました。"
+      "ja": "ナイメーヘン近郊の2つの学校では、禁止の後、生徒たちはネット上のいじめが減ったと感じた一方で、学校そのものでのいじめは増えたと感じていました。",
+      "pt": "Em duas escolas perto de Nijmegen, estudantes notaram menos bullying online depois da proibição, mas mais bullying na própria escola."
      },
      "bron": "NOS, 23 mei 2024, over onderzoek van de Radboud Universiteit",
      "link": "https://nos.nl/l/2521561"
@@ -639,7 +682,8 @@
       "de": "Die Schülerinnen und Schüler sind bei der Pause geteilter Meinung",
       "es": "Los alumnos están divididos sobre el recreo",
       "fr": "Les élèves sont partagés sur la récréation",
-      "ja": "休み時間について生徒の意見は分かれている"
+      "ja": "休み時間について生徒の意見は分かれている",
+      "pt": "Os estudantes estão divididos quanto ao intervalo"
      },
      "tekst": {
       "nl": "In hetzelfde onderzoek vond 40% de pauze zonder telefoon leuker en 37% juist met telefoon.",
@@ -647,7 +691,8 @@
       "de": "In derselben Studie fanden 40 % die Pause ohne Handy schöner und 37 % gerade mit Handy.",
       "es": "En el mismo estudio, al 40 % le gustaba más el recreo sin móvil y al 37 %, con móvil.",
       "fr": "Dans la même étude, 40 % préféraient la récréation sans téléphone et 37 % avec téléphone.",
-      "ja": "同じ調査では、40%がスマートフォンのない休み時間のほうが楽しいと答え、37%は逆にスマートフォンがあるほうが楽しいと答えました。"
+      "ja": "同じ調査では、40%がスマートフォンのない休み時間のほうが楽しいと答え、37%は逆にスマートフォンがあるほうが楽しいと答えました。",
+      "pt": "No mesmo estudo, 40% preferiam o intervalo sem telemóvel e 37% preferiam-no com telemóvel."
      },
      "bron": "NOS, 23 mei 2024",
      "link": "https://nos.nl/l/2521561"
@@ -662,7 +707,8 @@
       "de": "Was würden die Schülerinnen und Schüler selbst wählen, wenn sie mitentscheiden dürften?",
       "es": "¿Qué elegirían los propios alumnos si pudieran participar en la decisión?",
       "fr": "Que choisiraient les élèves eux-mêmes s'ils pouvaient participer à la décision ?",
-      "ja": "生徒たちが自分で決められるとしたら、何を選ぶでしょうか？"
+      "ja": "生徒たちが自分で決められるとしたら、何を選ぶでしょうか？",
+      "pt": "O que escolheriam os próprios estudantes, se pudessem participar na decisão?"
      },
      "antwoorden": [
       {
@@ -673,7 +719,8 @@
         "de": "Gute Frage. Ich habe zu Hause am Esstisch gefragt. Meine Tochter will es in der Pause behalten, mein Sohn findet es ohne völlig in Ordnung.",
         "es": "Buena pregunta. Lo pregunté en casa, en la mesa. Mi hija quiere tenerlo en el recreo; a mi hijo le parece bien sin él.",
         "fr": "Bonne question. J'ai posé la question à table, à la maison. Ma fille veut le garder à la récréation, mon fils trouve que c'est très bien sans.",
-        "ja": "いい質問ですね。家の食卓で聞いてみました。娘は休み時間もスマートフォンを持っていたいそうで、息子はなくても平気だそうです。"
+        "ja": "いい質問ですね。家の食卓で聞いてみました。娘は休み時間もスマートフォンを持っていたいそうで、息子はなくても平気だそうです。",
+        "pt": "Boa pergunta. Perguntei lá em casa, à mesa. A minha filha quer ficar com o telemóvel no intervalo, o meu filho acha bem sem ele."
        }
       }
      ]
@@ -686,7 +733,8 @@
       "de": "Ohne Handy reden sie wieder miteinander. Das sehe ich an unserer Schule wirklich.",
       "es": "Sin móvil vuelven a hablar entre ellos. En nuestro instituto lo veo de verdad.",
       "fr": "Sans téléphone, ils se reparlent. Je le vois vraiment dans notre établissement.",
-      "ja": "スマートフォンがないと、生徒たちはまたお互いに話すようになります。うちの学校では本当にそれを実感しています。"
+      "ja": "スマートフォンがないと、生徒たちはまたお互いに話すようになります。うちの学校では本当にそれを実感しています。",
+      "pt": "Sem telemóvel voltam a falar uns com os outros. Vejo mesmo isso na nossa escola."
      },
      "antwoorden": [
       {
@@ -697,7 +745,8 @@
         "de": "Aber für alle, denen das Reden nicht so leicht fällt, ist die Pause dann gerade schwierig.",
         "es": "Pero para quien no habla con tanta facilidad, el recreo se vuelve justo más difícil.",
         "fr": "Mais pour ceux qui ont du mal à parler aux autres, la récréation devient alors justement difficile.",
-        "ja": "でも、話すのが得意でない生徒にとっては、休み時間がかえってつらくなります。"
+        "ja": "でも、話すのが得意でない生徒にとっては、休み時間がかえってつらくなります。",
+        "pt": "Mas para quem não tem facilidade em falar, o intervalo fica então mais difícil."
        }
       },
       {
@@ -708,7 +757,8 @@
         "de": "Vielleicht hilft es, wenn es in der Pause etwas zu tun gibt, zum Beispiel eine Tischtennisplatte.",
         "es": "Quizá ayude que haya algo que hacer en el recreo, como una mesa de ping-pong.",
         "fr": "Peut-être que ça aiderait s'il y avait quelque chose à faire pendant la récréation, comme une table de ping-pong.",
-        "ja": "休み時間に卓球台のような、何かできるものがあれば助けになるかもしれません。"
+        "ja": "休み時間に卓球台のような、何かできるものがあれば助けになるかもしれません。",
+        "pt": "Talvez ajude haver alguma coisa para fazer no intervalo, como uma mesa de pingue-pongue."
        }
       }
      ]
@@ -721,7 +771,8 @@
       "de": "Wie läuft das dann mit Änderungen im Stundenplan? Die stehen jetzt nur in der App.",
       "es": "¿Y qué pasa con los cambios de horario? Ahora solo aparecen en la app.",
       "fr": "Et les changements d'emploi du temps ? Pour l'instant, ils sont seulement dans l'appli.",
-      "ja": "時間割の変更はどうするのですか？今はアプリにしか載っていません。"
+      "ja": "時間割の変更はどうするのですか？今はアプリにしか載っていません。",
+      "pt": "E como fazes com as mudanças de horário? Agora só aparecem na aplicação."
      },
      "antwoorden": []
     }
@@ -735,7 +786,8 @@
       "de": "Jede Schule soll die Regeln für die Pause gemeinsam mit den Schülerinnen und Schülern machen.",
       "es": "Que cada instituto haga las normas del recreo junto con los alumnos.",
       "fr": "Que chaque établissement fixe les règles de la récréation avec les élèves.",
-      "ja": "休み時間のルールは、学校ごとに生徒と一緒につくる。"
+      "ja": "休み時間のルールは、学校ごとに生徒と一緒につくる。",
+      "pt": "Que cada escola faça as regras do intervalo em conjunto com os estudantes."
      },
      "toelichting": {
       "nl": "Regels werken beter als je er zelf over mee mocht denken. Bijgesteld: de school legt elk jaar uit wat er is afgesproken en waarom.",
@@ -743,7 +795,8 @@
       "de": "Regeln funktionieren besser, wenn du selbst mitdenken durftest. Überarbeitet: Die Schule erklärt jedes Jahr, was vereinbart wurde und warum.",
       "es": "Las normas funcionan mejor si tú también has podido opinar sobre ellas. Revisado: cada año, el instituto explica qué se ha acordado y por qué.",
       "fr": "Les règles fonctionnent mieux quand vous avez pu y réfléchir vous-même. Révisé : chaque année, l'établissement explique ce qui a été décidé et pourquoi.",
-      "ja": "自分も考えに加われたルールのほうが、うまく機能します。修正：学校は毎年、何を決めたのか、そしてその理由を説明します。"
+      "ja": "自分も考えに加われたルールのほうが、うまく機能します。修正：学校は毎年、何を決めたのか、そしてその理由を説明します。",
+      "pt": "As regras funcionam melhor quando se pôde ajudar a pensá-las. Revisto: todos os anos a escola explica o que foi combinado e porquê."
      },
      "steun": [
       "fietsbel72",
@@ -759,7 +812,8 @@
       "de": "Das Handy bleibt den ganzen Tag weg, mit einer Ausnahme für alle, die es wirklich brauchen.",
       "es": "Guardar el móvil todo el día, con una excepción para quien de verdad lo necesite.",
       "fr": "Ranger le téléphone toute la journée, avec une exception pour ceux qui en ont vraiment besoin.",
-      "ja": "スマートフォンは一日中預ける。本当に必要な人は例外とする。"
+      "ja": "スマートフォンは一日中預ける。本当に必要な人は例外とする。",
+      "pt": "Manter o telemóvel guardado o dia inteiro, com uma exceção para quem precisa mesmo dele."
      },
      "toelichting": {
       "nl": "Eén duidelijke regel is eerlijk en geeft rust. Wie hem nodig heeft voor zijn gezondheid of een beperking, mag hem houden.",
@@ -767,7 +821,8 @@
       "de": "Eine klare Regel ist fair und sorgt für Ruhe. Wer das Handy wegen seiner Gesundheit oder einer Behinderung braucht, darf es behalten.",
       "es": "Una sola norma clara es justa y da tranquilidad. Quien lo necesite por su salud o por una discapacidad puede quedárselo.",
       "fr": "Une seule règle claire est juste et apporte du calme. Ceux qui en ont besoin pour leur santé ou à cause d'un handicap peuvent le garder.",
-      "ja": "はっきりしたルールが一つあれば公平で、落ち着きも生まれます。健康や障害のためにスマートフォンが必要な人は、持っていてかまいません。"
+      "ja": "はっきりしたルールが一つあれば公平で、落ち着きも生まれます。健康や障害のためにスマートフォンが必要な人は、持っていてかまいません。",
+      "pt": "Uma regra clara é justa e traz tranquilidade. Quem precisa do telemóvel por motivos de saúde ou por uma deficiência pode ficar com ele."
      },
      "steun": [
       "regenlaars",
@@ -783,7 +838,8 @@
       "de": "Änderungen im Stundenplan sollen auch auf einem Bildschirm in der Schule stehen.",
       "es": "Poner también los cambios de horario en una pantalla del instituto.",
       "fr": "Afficher aussi les changements d'emploi du temps sur un écran dans l'établissement.",
-      "ja": "時間割の変更を校内の画面にも表示する。"
+      "ja": "時間割の変更を校内の画面にも表示する。",
+      "pt": "Mostrar também as mudanças de horário num ecrã na escola."
      },
      "toelichting": {
       "nl": "Dan mist niemand een wijziging als de telefoon in het kluisje ligt.",
@@ -791,7 +847,8 @@
       "de": "Dann verpasst niemand eine Änderung, wenn das Handy im Schließfach liegt.",
       "es": "Así nadie se pierde un cambio cuando el móvil está en la taquilla.",
       "fr": "Comme ça, personne ne rate un changement quand le téléphone est dans le casier.",
-      "ja": "そうすれば、スマートフォンがロッカーに入っていても、誰も変更を見逃しません。"
+      "ja": "そうすれば、スマートフォンがロッカーに入っていても、誰も変更を見逃しません。",
+      "pt": "Assim ninguém perde uma mudança quando o telemóvel está no cacifo."
      },
      "steun": [
       "koffie_met_koek"
@@ -806,7 +863,8 @@
     "de": "Wie schützen wir das Wattenmeer und die Arbeit, die davon abhängt? (demo)",
     "es": "¿Cómo protegemos el mar de Frisia, y el trabajo que depende de él? (demo)",
     "fr": "Comment protéger la mer des Wadden, et le travail qui en dépend ? (demo)",
-    "ja": "ワッデン海と、それに支えられる仕事をどう守るか？ (demo)"
+    "ja": "ワッデン海と、それに支えられる仕事をどう守るか？ (demo)",
+    "pt": "Como proteger o Mar de Wadden e o trabalho que depende dele? (demo)"
    },
    "inleiding": {
     "nl": "De Waddenzee ligt in Nederland, Duitsland en Denemarken. Er leven bijzondere dieren, en veel mensen verdienen er hun brood met visserij en toerisme. Hoe beschermen de drie landen samen de natuur, en houden ze het werk? Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -814,7 +872,8 @@
     "de": "Das Wattenmeer liegt in den Niederlanden, in Deutschland und in Dänemark. Dort leben besondere Tiere, und viele Menschen verdienen ihr Geld mit Fischerei und Tourismus. Wie schützen die drei Länder gemeinsam die Natur und erhalten die Arbeit? Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "El mar de Frisia está en los Países Bajos, Alemania y Dinamarca. Allí viven animales especiales, y mucha gente se gana la vida con la pesca y el turismo. ¿Cómo protegen juntos los tres países la naturaleza, y mantienen el trabajo? Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "La mer des Wadden se trouve aux Pays-Bas, en Allemagne et au Danemark. Des animaux remarquables y vivent, et beaucoup de gens y gagnent leur vie grâce à la pêche et au tourisme. Comment les trois pays protègent-ils ensemble la nature, tout en gardant les emplois ? Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "ワッデン海はオランダ、ドイツ、デンマークにまたがっています。珍しい生き物が暮らし、多くの人が漁業や観光で生計を立てています。3か国は一緒にどのように自然を守り、仕事も守るのでしょうか。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "ワッデン海はオランダ、ドイツ、デンマークにまたがっています。珍しい生き物が暮らし、多くの人が漁業や観光で生計を立てています。3か国は一緒にどのように自然を守り、仕事も守るのでしょうか。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "O Mar de Wadden fica nos Países Baixos, na Alemanha e na Dinamarca. Lá vivem animais raros, e muitas pessoas ganham a vida com a pesca e o turismo. Como podem os três países proteger juntos a natureza e manter o trabalho? Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "natuur",
    "gebied": {
@@ -833,7 +892,8 @@
       "de": "Ein Wattenmeer, drei Länder",
       "es": "Un mar de Frisia, tres países",
       "fr": "Une mer des Wadden, trois pays",
-      "ja": "一つのワッデン海、三つの国"
+      "ja": "一つのワッデン海、三つの国",
+      "pt": "Um Mar de Wadden, três países"
      },
      "tekst": {
       "nl": "De Waddenzee ligt in Denemarken, Duitsland en Nederland en staat sinds 2009 op de lijst van werelderfgoed. Elk jaar trekken er 10 tot 12 miljoen vogels door.",
@@ -841,7 +901,8 @@
       "de": "Das Wattenmeer liegt in Dänemark, Deutschland und den Niederlanden und steht seit 2009 auf der Liste des Welterbes. Jedes Jahr ziehen 10 bis 12 Millionen Vögel hindurch.",
       "es": "El mar de Frisia está en Dinamarca, Alemania y los Países Bajos, y está en la lista del Patrimonio Mundial desde 2009. Cada año pasan por allí entre 10 y 12 millones de aves.",
       "fr": "La mer des Wadden se trouve au Danemark, en Allemagne et aux Pays-Bas. Elle est inscrite sur la liste du patrimoine mondial depuis 2009. Chaque année, 10 à 12 millions d'oiseaux y passent.",
-      "ja": "ワッデン海はデンマーク、ドイツ、オランダにまたがり、2009年から世界遺産に登録されています。毎年1000万から1200万羽の鳥が通過します。"
+      "ja": "ワッデン海はデンマーク、ドイツ、オランダにまたがり、2009年から世界遺産に登録されています。毎年1000万から1200万羽の鳥が通過します。",
+      "pt": "O Mar de Wadden fica na Dinamarca, na Alemanha e nos Países Baixos e está na lista do Património Mundial desde 2009. Todos os anos passam por lá 10 a 12 milhões de aves."
      },
      "bron": "IUCN World Heritage Outlook, Bewertung abgeschlossen am 11. Oktober 2025",
      "link": "https://worldheritageoutlook.iucn.org/node/1110"
@@ -855,7 +916,8 @@
       "de": "Tourismus ist eine wichtige Quelle für Arbeit",
       "es": "El turismo es una fuente importante de empleo",
       "fr": "Le tourisme est une source importante d'emplois",
-      "ja": "観光は大切な仕事の源"
+      "ja": "観光は大切な仕事の源",
+      "pt": "O turismo é uma fonte importante de trabalho"
      },
      "tekst": {
       "nl": "De Wadden zijn een van de populairste vakantiegebieden van Noord-Europa. Voor het platteland rond de Wadden is toerisme een belangrijke bron van inkomen.",
@@ -863,7 +925,8 @@
       "de": "Das Wattenmeer ist eines der beliebtesten Urlaubsgebiete in Nordeuropa. Für die ländlichen Gebiete rund um das Wattenmeer ist der Tourismus eine wichtige Einnahmequelle.",
       "es": "El mar de Frisia es una de las zonas de vacaciones más populares del norte de Europa. Para las zonas rurales de alrededor, el turismo es una fuente importante de ingresos.",
       "fr": "La région des Wadden est l'une des destinations de vacances les plus populaires d'Europe du Nord. Pour les campagnes autour des Wadden, le tourisme est une source importante de revenus.",
-      "ja": "ワッデン地域は北ヨーロッパで最も人気のある休暇地の一つです。ワッデン海周辺の農村部にとって、観光は大切な収入源です。"
+      "ja": "ワッデン地域は北ヨーロッパで最も人気のある休暇地の一つです。ワッデン海周辺の農村部にとって、観光は大切な収入源です。",
+      "pt": "A região do Mar de Wadden é uma das zonas de férias mais procuradas do Norte da Europa. Para o meio rural à volta do Mar de Wadden, o turismo é uma fonte importante de rendimento."
      },
      "bron": "IUCN World Heritage Outlook, assessment completed on 11 October 2025",
      "link": "https://worldheritageoutlook.iucn.org/node/1110"
@@ -877,7 +940,8 @@
       "de": "Krabbenfischerei fängt viele junge Fische",
       "es": "La pesca de camarón captura muchos peces jóvenes",
       "fr": "La pêche à la crevette capture beaucoup de jeunes poissons",
-      "ja": "エビ漁は多くの稚魚も捕ってしまう"
+      "ja": "エビ漁は多くの稚魚も捕ってしまう",
+      "pt": "A pesca do camarão apanha muito peixe jovem"
      },
      "tekst": {
       "nl": "De garnalenvisserij groeit al jaren en vangt daarbij veel jonge vis mee. In de Duitse nationale parken voldoet die visserij nog niet aan de wettelijke natuurregels.",
@@ -885,7 +949,8 @@
       "de": "Die Krabbenfischerei wächst seit Jahren und fängt dabei viele junge Fische mit. In den deutschen Nationalparks erfüllt diese Fischerei die gesetzlichen Naturschutzregeln noch nicht.",
       "es": "La pesca de camarón lleva años creciendo y también captura muchos peces jóvenes. En los parques nacionales alemanes, esta pesca todavía no cumple las normas legales de protección de la naturaleza.",
       "fr": "La pêche à la crevette se développe depuis des années et capture aussi beaucoup de jeunes poissons. Dans les parcs nationaux allemands, cette pêche ne respecte pas encore les règles légales de protection de la nature.",
-      "ja": "エビ漁は何年も前から拡大しており、その際に多くの稚魚も一緒に捕ってしまいます。ドイツの国立公園では、この漁業はまだ法律で定められた自然保護のルールを満たしていません。"
+      "ja": "エビ漁は何年も前から拡大しており、その際に多くの稚魚も一緒に捕ってしまいます。ドイツの国立公園では、この漁業はまだ法律で定められた自然保護のルールを満たしていません。",
+      "pt": "A pesca do camarão cresce há anos e apanha também muito peixe jovem. Nos parques nacionais alemães, esta pesca ainda não cumpre as regras legais de proteção da natureza."
      },
      "bron": "IUCN World Heritage Outlook, beoordeling afgerond op 11 oktober 2025",
      "link": "https://worldheritageoutlook.iucn.org/node/1110"
@@ -900,7 +965,8 @@
       "de": "Welche Maßnahme hilft der Natur am meisten und trifft die Fischer am wenigsten?",
       "es": "¿Qué medida ayuda más a la naturaleza y perjudica menos a los pescadores?",
       "fr": "Quelle mesure aide le plus la nature et pénalise le moins les pêcheurs ?",
-      "ja": "自然にいちばん役立ち、漁業者への影響がいちばん少ない対策はどれでしょうか？"
+      "ja": "自然にいちばん役立ち、漁業者への影響がいちばん少ない対策はどれでしょうか？",
+      "pt": "Que medida ajuda mais a natureza e afeta menos quem pesca?"
      },
      "antwoorden": [
       {
@@ -911,7 +977,8 @@
         "de": "Frag die Fischer selbst. Wir sehen jeden Tag, wo es gut läuft und wo schlecht.",
         "es": "Pregúntaselo a los propios pescadores. Nosotros vemos cada día dónde van bien las cosas y dónde van mal.",
         "fr": "Demandez aux pêcheurs eux-mêmes. Nous voyons chaque jour où ça va bien et où ça va mal.",
-        "ja": "漁業者本人に聞いてください。私たちは毎日、どこがうまくいっていて、どこがうまくいっていないかを見ています。"
+        "ja": "漁業者本人に聞いてください。私たちは毎日、どこがうまくいっていて、どこがうまくいっていないかを見ています。",
+        "pt": "Pergunta a quem pesca. Vemos todos os dias onde as coisas correm bem e onde correm mal."
        }
       }
      ]
@@ -924,7 +991,8 @@
       "de": "Bei uns in Dänemark leben viele Dörfer von den Besuchern. Schöne Natur zieht auch mehr Menschen an.",
       "es": "Aquí en Dinamarca, muchos pueblos viven de los visitantes. Una naturaleza bonita también atrae a más gente.",
       "fr": "Chez nous, au Danemark, beaucoup de villages vivent des visiteurs. Une belle nature attire aussi plus de monde.",
-      "ja": "私たちのデンマークでは、多くの村が観光客のおかげで成り立っています。美しい自然は、より多くの人を呼び寄せもします。"
+      "ja": "私たちのデンマークでは、多くの村が観光客のおかげで成り立っています。美しい自然は、より多くの人を呼び寄せもします。",
+      "pt": "Aqui na Dinamarca, muitas aldeias vivem dos visitantes. Uma natureza bonita também atrai mais gente."
      },
      "antwoorden": [
       {
@@ -935,7 +1003,8 @@
         "de": "Stimmt, aber zu viele Menschen in der Brutzeit sind nicht gut für die Vögel.",
         "es": "Es verdad, pero demasiada gente en la época de cría no es buena para las aves.",
         "fr": "C'est vrai, mais trop de monde pendant la saison de nidification, ce n'est pas bon pour les oiseaux.",
-        "ja": "そのとおりですが、繁殖期に人が多すぎるのは鳥にとってよくありません。"
+        "ja": "そのとおりですが、繁殖期に人が多すぎるのは鳥にとってよくありません。",
+        "pt": "É verdade, mas gente a mais na época de nidificação não é bom para as aves."
        }
       },
       {
@@ -946,7 +1015,8 @@
         "de": "Dann kann man doch belebte und ruhige Orte deutlich kennzeichnen?",
         "es": "Entonces se pueden señalar bien los sitios concurridos y los tranquilos, ¿no?",
         "fr": "Dans ce cas, on peut bien indiquer clairement les endroits fréquentés et les endroits calmes, non ?",
-        "ja": "それなら、にぎやかな場所と静かな場所をはっきり示せばいいのではないでしょうか？"
+        "ja": "それなら、にぎやかな場所と静かな場所をはっきり示せばいいのではないでしょうか？",
+        "pt": "Então não dá para assinalar bem os sítios movimentados e os sítios sossegados?"
        }
       }
      ]
@@ -959,7 +1029,8 @@
       "de": "Messen die drei Länder eigentlich auf die gleiche Weise?",
       "es": "¿Los tres países miden en realidad de la misma manera?",
       "fr": "Les trois pays mesurent-ils vraiment de la même façon ?",
-      "ja": "そもそも3か国は同じ方法で測定しているのですか？"
+      "ja": "そもそも3か国は同じ方法で測定しているのですか？",
+      "pt": "Os três países medem da mesma forma, afinal?"
      },
      "antwoorden": [
       {
@@ -970,7 +1041,8 @@
         "de": "Sie arbeiten zusammen, aber ich finde, für normale Bürger sind die Zahlen schwer zu finden.",
         "es": "Colaboran, pero creo que para un ciudadano normal los datos son difíciles de encontrar.",
         "fr": "Ils travaillent ensemble, mais je trouve que les chiffres sont difficiles à trouver pour un citoyen ordinaire.",
-        "ja": "協力はしていますが、普通の市民には数字が見つけにくいと思います。"
+        "ja": "協力はしていますが、普通の市民には数字が見つけにくいと思います。",
+        "pt": "Trabalham em conjunto, mas acho que os números são difíceis de encontrar para um cidadão comum."
        }
       }
      ]
@@ -985,7 +1057,8 @@
       "de": "Die drei Länder sollen gemeinsam messen und die Zahlen an einer Stelle veröffentlichen.",
       "es": "Que los tres países midan juntos y publiquen los datos en un solo lugar.",
       "fr": "Que les trois pays mesurent ensemble et publient les chiffres au même endroit.",
-      "ja": "3か国が共同で測定し、数字を一か所で公開する。"
+      "ja": "3か国が共同で測定し、数字を一か所で公開する。",
+      "pt": "Que os três países façam as medições em conjunto e publiquem os números num só sítio."
      },
      "toelichting": {
       "nl": "Dan praat iedereen in de drie landen over dezelfde cijfers.",
@@ -993,7 +1066,8 @@
       "de": "Dann reden alle in den drei Ländern über dieselben Zahlen.",
       "es": "Así todo el mundo en los tres países habla de los mismos datos.",
       "fr": "Ainsi, tout le monde dans les trois pays parle des mêmes chiffres.",
-      "ja": "そうすれば、3か国のすべての人が同じ数字をもとに話せます。"
+      "ja": "そうすれば、3か国のすべての人が同じ数字をもとに話せます。",
+      "pt": "Assim toda a gente nos três países fala dos mesmos números."
      },
      "steun": [
       "wattwanderer",
@@ -1010,7 +1084,8 @@
       "de": "Krabbenfischer mit Geld beim Umstieg auf Netze unterstützen, die weniger junge Fische fangen.",
       "es": "Ayudar con dinero a los pescadores de camarón a cambiar a redes que capturen menos peces jóvenes.",
       "fr": "Aider financièrement les pêcheurs de crevettes à passer à des filets qui capturent moins de jeunes poissons.",
-      "ja": "稚魚をあまり捕らない網に切り替えられるよう、エビ漁の漁業者を資金面で支援する。"
+      "ja": "稚魚をあまり捕らない網に切り替えられるよう、エビ漁の漁業者を資金面で支援する。",
+      "pt": "Dar apoio financeiro a quem pesca camarão para mudar para redes que apanham menos peixe jovem."
      },
      "toelichting": {
       "nl": "Zo helpt het de natuur en blijft er werk in de havens.",
@@ -1018,7 +1093,8 @@
       "de": "So hilft es der Natur, und in den Häfen bleibt Arbeit.",
       "es": "Así se ayuda a la naturaleza y sigue habiendo trabajo en los puertos.",
       "fr": "Cela aide la nature, et il reste du travail dans les ports.",
-      "ja": "そうすれば自然のためになり、港の仕事も残ります。"
+      "ja": "そうすれば自然のためになり、港の仕事も残ります。",
+      "pt": "Assim ajuda a natureza e continua a haver trabalho nos portos."
      },
      "steun": [
       "zeebonk_op_land",
@@ -1034,7 +1110,8 @@
       "de": "Touristen sollen einen kleinen Beitrag für die Pflege des Wattenmeers zahlen, gleich in allen drei Ländern.",
       "es": "Pedir a los turistas una pequeña aportación para la gestión del mar de Frisia, igual en los tres países.",
       "fr": "Demander aux touristes une petite contribution pour la gestion des Wadden, la même dans les trois pays.",
-      "ja": "ワッデン海の管理のため、観光客に少額の負担を求める。金額は3か国で同じにする。"
+      "ja": "ワッデン海の管理のため、観光客に少額の負担を求める。金額は3か国で同じにする。",
+      "pt": "Pedir aos turistas uma pequena contribuição para a gestão do Mar de Wadden, igual nos três países."
      },
      "toelichting": {
       "nl": "Wie geniet van de natuur, helpt haar ook te beschermen.",
@@ -1042,7 +1119,8 @@
       "de": "Wer die Natur genießt, hilft auch, sie zu schützen.",
       "es": "Quien disfruta de la naturaleza también ayuda a protegerla.",
       "fr": "Qui profite de la nature aide aussi à la protéger.",
-      "ja": "自然を楽しむ人は、その保護にも協力します。"
+      "ja": "自然を楽しむ人は、その保護にも協力します。",
+      "pt": "Quem desfruta da natureza também ajuda a protegê-la."
      },
      "steun": [
       "deichschaf",
@@ -1058,7 +1136,8 @@
     "de": "Soll die Uhr weiterhin zweimal im Jahr umgestellt werden? (demo)",
     "es": "¿Hay que seguir cambiando la hora dos veces al año? (demo)",
     "fr": "Faut-il encore changer l'heure deux fois par an ? (demo)",
-    "ja": "時計を年に2回切り替え続けるべき？ (demo)"
+    "ja": "時計を年に2回切り替え続けるべき？ (demo)",
+    "pt": "A hora ainda deve mudar duas vezes por ano? (demo)"
    },
    "inleiding": {
     "nl": "In de hele Europese Unie gaat de klok twee keer per jaar een uur vooruit of achteruit. Al jaren wordt besproken of dat moet stoppen. Moeten we stoppen, en welke tijd houden we dan? Mensen uit Spanje, Polen, Duitsland en Nederland denken mee. Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -1066,7 +1145,8 @@
     "de": "In der ganzen Europäischen Union wird die Uhr zweimal im Jahr um eine Stunde vorgestellt oder zurückgestellt. Seit Jahren wird darüber gesprochen, ob das aufhören soll. Sollen wir damit aufhören, und welche Zeit behalten wir dann? Menschen aus Spanien, Polen, Deutschland und den Niederlanden denken mit. Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "En toda la Unión Europea, los relojes se adelantan o se atrasan una hora dos veces al año. Desde hace años se debate si hay que dejar de hacerlo. ¿Debemos dejarlo, y qué hora mantenemos entonces? Participan personas de España, Polonia, Alemania y los Países Bajos. Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "Dans toute l'Union européenne, les horloges avancent ou reculent d'une heure deux fois par an. Depuis des années, on se demande s'il faut arrêter. Faut-il arrêter, et quelle heure garder alors ? Des personnes d'Espagne, de Pologne, d'Allemagne et des Pays-Bas participent à la réflexion. Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "欧州連合（EU）全体で、時計は年に2回、1時間進められたり戻されたりしています。これをやめるべきかどうかは、何年も前から議論されています。やめるべきでしょうか。やめるなら、どちらの時間にするのでしょうか。スペイン、ポーランド、ドイツ、オランダの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "欧州連合（EU）全体で、時計は年に2回、1時間進められたり戻されたりしています。これをやめるべきかどうかは、何年も前から議論されています。やめるべきでしょうか。やめるなら、どちらの時間にするのでしょうか。スペイン、ポーランド、ドイツ、オランダの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "Em toda a União Europeia, a hora avança ou recua uma hora duas vezes por ano. Há anos que se discute se isso deve acabar. Devemos acabar com a mudança e, nesse caso, que hora mantemos? Participam pessoas de Espanha, da Polónia, da Alemanha e dos Países Baixos. Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "democratie",
    "gebied": {
@@ -1085,7 +1165,8 @@
       "de": "Viele Antworten auf einen europäischen Fragebogen",
       "es": "Muchas respuestas a un cuestionario europeo",
       "fr": "Beaucoup de réponses à un questionnaire européen",
-      "ja": "欧州のアンケートに多くの回答"
+      "ja": "欧州のアンケートに多くの回答",
+      "pt": "Muitas respostas a um questionário europeu"
      },
      "tekst": {
       "nl": "De Europese Commissie vroeg mensen in 2018 wat ze vonden van het verzetten van de klok. Er kwamen ongeveer 4,6 miljoen reacties, en 84 procent wilde ermee stoppen.",
@@ -1093,7 +1174,8 @@
       "de": "Die Europäische Kommission fragte 2018 die Menschen, was sie von der Zeitumstellung halten. Es kamen etwa 4,6 Millionen Antworten, und 84 Prozent wollten damit aufhören.",
       "es": "En 2018, la Comisión Europea preguntó a la gente qué opinaba del cambio de hora. Llegaron unos 4,6 millones de respuestas, y el 84 por ciento quería acabar con él.",
       "fr": "En 2018, la Commission européenne a demandé aux gens ce qu'ils pensaient du changement d'heure. Elle a reçu environ 4,6 millions de réponses, et 84 % voulaient y mettre fin.",
-      "ja": "2018年、欧州委員会は時計の切り替えについての意見を人々に尋ねました。約460万件の回答があり、84パーセントがやめたいと答えました。"
+      "ja": "2018年、欧州委員会は時計の切り替えについての意見を人々に尋ねました。約460万件の回答があり、84パーセントがやめたいと答えました。",
+      "pt": "Em 2018, a Comissão Europeia perguntou às pessoas o que pensavam da mudança da hora. Houve cerca de 4,6 milhões de respostas, e 84 por cento queriam acabar com ela."
      },
      "bron": "Europäische Kommission, Mobility and Transport (Seite ohne Datum)",
      "link": "https://transport.ec.europa.eu/transport-themes/summertime_en"
@@ -1107,7 +1189,8 @@
       "de": "Parlament ja, Mitgliedstaaten noch nicht",
       "es": "El Parlamento sí, los Estados miembros todavía no",
       "fr": "Le Parlement oui, les États membres pas encore",
-      "ja": "議会は賛成、加盟国はまだ"
+      "ja": "議会は賛成、加盟国はまだ",
+      "pt": "Parlamento sim, Estados-Membros ainda não"
      },
      "tekst": {
       "nl": "Het Europees Parlement stemde in 2019 voor stoppen. De lidstaten zijn het nog niet eens over de vraag of zomertijd of wintertijd dan het hele jaar moet gelden, dus de klok wordt nog steeds verzet.",
@@ -1115,7 +1198,8 @@
       "de": "Das Europäische Parlament stimmte 2019 dafür, damit aufzuhören. Die Mitgliedstaaten sind sich noch nicht einig, ob dann das ganze Jahr Sommerzeit oder Winterzeit gelten soll. Deshalb wird die Uhr weiter umgestellt.",
       "es": "En 2019, el Parlamento Europeo votó a favor de acabar con el cambio. Los Estados miembros todavía no se ponen de acuerdo sobre si debe regir todo el año el horario de verano o el de invierno, así que la hora se sigue cambiando.",
       "fr": "En 2019, le Parlement européen a voté pour arrêter. Les États membres ne sont pas encore d'accord pour savoir si l'heure d'été ou l'heure d'hiver doit alors s'appliquer toute l'année. C'est pourquoi on change toujours l'heure.",
-      "ja": "2019年、欧州議会はやめることに賛成しました。加盟国は、その場合に夏時間と冬時間のどちらを一年中適用するかでまだ合意しておらず、時計はいまも切り替えられています。"
+      "ja": "2019年、欧州議会はやめることに賛成しました。加盟国は、その場合に夏時間と冬時間のどちらを一年中適用するかでまだ合意しておらず、時計はいまも切り替えられています。",
+      "pt": "Em 2019, o Parlamento Europeu votou a favor de acabar com a mudança. Os Estados-Membros ainda não estão de acordo sobre se deve valer todo o ano a hora de verão ou a de inverno, por isso a hora continua a mudar."
      },
      "bron": "Euronews, 22 oktober 2026",
      "link": "https://www.euronews.com/2026/10/22/eu-planned-to-scrap-clock-changes-why-are-they-still-happening"
@@ -1129,7 +1213,8 @@
       "de": "Spanien will die Umstellung erneut beenden",
       "es": "España vuelve a querer acabar con el cambio de hora",
       "fr": "L'Espagne veut de nouveau arrêter",
-      "ja": "スペインは改めてやめたい"
+      "ja": "スペインは改めてやめたい",
+      "pt": "Espanha quer voltar a acabar com a mudança"
      },
      "tekst": {
       "nl": "De Spaanse regering zei in oktober 2025 dat ze de Europese Unie zou voorstellen om het verzetten van de klok helemaal te stoppen. Daarvoor is een meerderheid van de lidstaten in de Raad nodig.",
@@ -1137,7 +1222,8 @@
       "de": "Die spanische Regierung sagte im Oktober 2025, sie werde der Europäischen Union vorschlagen, die Zeitumstellung ganz abzuschaffen. Dafür braucht es eine Mehrheit der Mitgliedstaaten im Rat.",
       "es": "En octubre de 2025, el Gobierno de España dijo que pediría a la Unión Europea acabar del todo con el cambio de hora. Para ello hace falta una mayoría de los Estados miembros en el Consejo.",
       "fr": "En octobre 2025, le gouvernement espagnol a dit qu'il demanderait à l'Union européenne de supprimer complètement le changement d'heure. Pour cela, il faut une majorité des États membres au Conseil.",
-      "ja": "スペイン政府は2025年10月、時計の切り替えを完全にやめるよう欧州連合に提案すると述べました。それには理事会で加盟国の過半数が必要です。"
+      "ja": "スペイン政府は2025年10月、時計の切り替えを完全にやめるよう欧州連合に提案すると述べました。それには理事会で加盟国の過半数が必要です。",
+      "pt": "Em outubro de 2025, o Governo espanhol disse que ia propor à União Europeia acabar de vez com a mudança da hora. Para isso é precisa uma maioria dos Estados-Membros no Conselho."
      },
      "bron": "elDiario.es, 20 de octubre de 2025",
      "link": "https://www.eldiario.es/politica/espana-propone-union-europea-acabar-cambio-hora-estacional_1_12697060.html"
@@ -1152,7 +1238,8 @@
       "de": "In Spanien ist es im Winter morgens lange dunkel. Mit Sommerzeit das ganze Jahr wird das noch schlimmer, deshalb bin ich für die Winterzeit.",
       "es": "En España, las mañanas de invierno son oscuras durante mucho rato. Con el horario de verano todo el año, eso empeora aún más, así que yo elijo el horario de invierno.",
       "fr": "En Espagne, en hiver, il fait nuit longtemps le matin. Avec l'heure d'été toute l'année, c'est encore pire, alors je choisis l'heure d'hiver.",
-      "ja": "スペインでは、冬の朝は長い時間暗いままです。一年中夏時間にすると、それがさらにひどくなるので、私は冬時間を選びます。"
+      "ja": "スペインでは、冬の朝は長い時間暗いままです。一年中夏時間にすると、それがさらにひどくなるので、私は冬時間を選びます。",
+      "pt": "Em Espanha, no inverno, as manhãs ficam escuras durante muito tempo. Com a hora de verão sempre, isso ainda fica pior, por isso escolho a hora de inverno."
      },
      "antwoorden": [
       {
@@ -1163,7 +1250,8 @@
         "de": "Aber ich arbeite bis spät. Mit Sommerzeit habe ich nach der Arbeit noch Licht, und das ist mir viel wert.",
         "es": "Pero yo trabajo hasta tarde. Con el horario de verano todavía tengo luz después del trabajo, y eso para mí vale mucho.",
         "fr": "Mais je travaille tard. Avec l'heure d'été, il fait encore jour après le travail, et j'y tiens beaucoup.",
-        "ja": "でも私は遅くまで働いています。夏時間なら仕事の後もまだ明るくて、それが私にはとても大事なんです。"
+        "ja": "でも私は遅くまで働いています。夏時間なら仕事の後もまだ明るくて、それが私にはとても大事なんです。",
+        "pt": "Mas eu trabalho até tarde. Com a hora de verão ainda tenho luz depois do trabalho, e isso vale muito para mim."
        }
       }
      ]
@@ -1176,7 +1264,8 @@
       "de": "In Polen ist der Unterschied zwischen Sommer und Winter groß. Die Umstellung selbst finde ich nicht so schlimm, ich schlafe danach einfach ein paar Tage schlecht.",
       "es": "En Polonia, la diferencia entre verano e invierno es grande. El cambio de hora en sí no me parece tan grave, simplemente duermo mal unos días después.",
       "fr": "En Pologne, la différence entre l'été et l'hiver est grande. Le changement d'heure lui-même ne me gêne pas tant que ça, je dors juste mal pendant quelques jours après.",
-      "ja": "ポーランドでは夏と冬の差が大きいです。切り替えそのものはそれほど気になりませんが、その後の数日はどうしてもよく眠れません。"
+      "ja": "ポーランドでは夏と冬の差が大きいです。切り替えそのものはそれほど気になりませんが、その後の数日はどうしてもよく眠れません。",
+      "pt": "Na Polónia, a diferença entre o verão e o inverno é grande. A mudança em si não me custa muito, só durmo mal durante uns dias a seguir."
      },
      "antwoorden": [
       {
@@ -1187,7 +1276,8 @@
         "de": "Das merke ich auch. Deshalb hätte ich lieber eine feste Zeit, egal welche.",
         "es": "A mí también me pasa. Por eso prefiero una sola hora fija, sea cual sea.",
         "fr": "Je le remarque aussi. C'est pourquoi je préfère une seule heure fixe, peu importe laquelle.",
-        "ja": "私もそう感じます。だから、どちらでもいいので一つの決まった時間のほうがいいです。"
+        "ja": "私もそう感じます。だから、どちらでもいいので一つの決まった時間のほうがいいです。",
+        "pt": "Também noto isso. Por isso prefiro uma hora fixa, seja ela qual for."
        }
       }
      ]
@@ -1200,7 +1290,8 @@
       "de": "Wenn jedes Land eine andere Zeit wählt, gibt es an der Grenze seltsame Unterschiede. Ist eine Regelung für die ganze Union dann nicht besser?",
       "es": "Si cada país elige una hora distinta, en la frontera hay diferencias raras. ¿No es mejor entonces un solo acuerdo para toda la Unión?",
       "fr": "Si chaque pays choisit une heure différente, on a des écarts bizarres à la frontière. Alors, un seul accord pour toute l'Union, ce n'est pas mieux ?",
-      "ja": "国ごとに違う時間を選ぶと、国境でおかしな差が生まれます。それなら連合全体で一つの取り決めにしたほうがよくないですか？"
+      "ja": "国ごとに違う時間を選ぶと、国境でおかしな差が生まれます。それなら連合全体で一つの取り決めにしたほうがよくないですか？",
+      "pt": "Se cada país escolher uma hora diferente, surgem diferenças estranhas na fronteira. Então não é melhor um só acordo para toda a União?"
      },
      "antwoorden": [
       {
@@ -1211,7 +1302,8 @@
         "de": "Stimmt. Ein Flickenteppich aus Zeiten ist schwierig für Züge, Firmen und Menschen, die über die Grenze zur Arbeit fahren.",
         "es": "De acuerdo. Un mosaico de horas complica las cosas a los trenes, a las empresas y a las personas que trabajan al otro lado de la frontera.",
         "fr": "D'accord. Une mosaïque d'heures, c'est compliqué pour les trains, les entreprises et les personnes qui travaillent de l'autre côté de la frontière.",
-        "ja": "賛成です。時間がばらばらだと、列車や企業、国境を越えて働く人にとって不便です。"
+        "ja": "賛成です。時間がばらばらだと、列車や企業、国境を越えて働く人にとって不便です。",
+        "pt": "Concordo. Uma manta de retalhos de horas complica a vida aos comboios, às empresas e a quem trabalha do outro lado da fronteira."
        }
       }
      ]
@@ -1224,7 +1316,8 @@
       "de": "Die meisten Menschen wollen aufhören, aber seit Jahren gibt es keine Entscheidung. Wie können sich die Länder doch noch einigen?",
       "es": "La mayoría de la gente quiere acabar con el cambio, pero desde hace años no hay ninguna decisión. ¿Cómo pueden los países llegar por fin a un acuerdo?",
       "fr": "La plupart des gens veulent arrêter, mais il n'y a pas de décision depuis des années. Comment les pays peuvent-ils quand même trouver un accord ?",
-      "ja": "ほとんどの人はやめたいと思っているのに、何年も決まっていません。それでも国々が合意するにはどうすればよいでしょうか？"
+      "ja": "ほとんどの人はやめたいと思っているのに、何年も決まっていません。それでも国々が合意するにはどうすればよいでしょうか？",
+      "pt": "A maioria das pessoas quer acabar com a mudança, mas há anos que não há decisão. Como é que os países chegam a acordo, afinal?"
      },
      "antwoorden": []
     }
@@ -1238,7 +1331,8 @@
       "de": "Die Zeitumstellung beenden und für die ganze Union eine feste Zeit pro Zeitzone vereinbaren.",
       "es": "Dejar de cambiar la hora y acordar una hora fija por zona horaria para toda la Unión.",
       "fr": "Arrêter de changer l'heure et convenir d'une heure fixe par fuseau horaire pour toute l'Union.",
-      "ja": "時計の切り替えをやめ、連合全体でタイムゾーンごとに一つの決まった時間を取り決める。"
+      "ja": "時計の切り替えをやめ、連合全体でタイムゾーンごとに一つの決まった時間を取り決める。",
+      "pt": "Acabar com a mudança da hora e combinar uma hora fixa por fuso horário para toda a União."
      },
      "toelichting": {
       "nl": "Zo voorkom je dat buurlanden ineens een uur verschillen. Ik heb de tekst aangepast: het gaat om een afspraak per tijdzone, niet één klok voor heel Europa.",
@@ -1246,7 +1340,8 @@
       "de": "So verhinderst du, dass Nachbarländer plötzlich eine Stunde auseinanderliegen. Ich habe den Text angepasst: Es geht um eine Regelung pro Zeitzone, nicht um eine Uhr für ganz Europa.",
       "es": "Así evitas que países vecinos tengan de repente una hora de diferencia. He cambiado el texto: se trata de un acuerdo por zona horaria, no de un solo reloj para toda Europa.",
       "fr": "Ainsi, on évite que des pays voisins aient soudain une heure d'écart. J'ai modifié le texte : il s'agit d'un accord par fuseau horaire, pas d'une seule horloge pour toute l'Europe.",
-      "ja": "こうすれば、隣の国と急に1時間ずれることを防げます。文を修正しました。ヨーロッパ全体で一つの時計にするのではなく、タイムゾーンごとの取り決めです。"
+      "ja": "こうすれば、隣の国と急に1時間ずれることを防げます。文を修正しました。ヨーロッパ全体で一つの時計にするのではなく、タイムゾーンごとの取り決めです。",
+      "pt": "Assim evita-se que países vizinhos passem de repente a ter uma hora de diferença. Alterei o texto: trata-se de um acordo por fuso horário, não de um só relógio para toda a Europa."
      },
      "steun": [
       "dijkwandelaar",
@@ -1262,7 +1357,8 @@
       "de": "Das ganze Jahr die Winterzeit beibehalten.",
       "es": "Mantener el horario de invierno todo el año.",
       "fr": "Garder l'heure d'hiver toute l'année.",
-      "ja": "一年中、冬時間にする。"
+      "ja": "一年中、冬時間にする。",
+      "pt": "Manter a hora de inverno durante todo o ano."
      },
      "toelichting": {
       "nl": "Dan is het 's ochtends eerder licht, voor kinderen op weg naar school en voor mensen die vroeg werken.",
@@ -1270,7 +1366,8 @@
       "de": "Dann wird es morgens früher hell, für Kinder auf dem Schulweg und für Menschen, die früh arbeiten.",
       "es": "Así por la mañana hay luz antes, para los niños que van al colegio y para las personas que trabajan temprano.",
       "fr": "Alors il fait jour plus tôt le matin, pour les enfants qui vont à l'école et pour les personnes qui travaillent tôt.",
-      "ja": "そうすれば朝早く明るくなり、登校する子どもや朝早く働く人のためになります。"
+      "ja": "そうすれば朝早く明るくなり、登校する子どもや朝早く働く人のためになります。",
+      "pt": "Assim fica claro mais cedo de manhã, para as crianças a caminho da escola e para quem começa a trabalhar cedo."
      },
      "steun": [
       "madrugador_77",
@@ -1285,7 +1382,8 @@
       "de": "Jedes Land selbst wählen lassen, aber erst nach Absprache mit den Nachbarländern.",
       "es": "Que cada país elija por sí mismo, pero solo después de hablar con los países vecinos.",
       "fr": "Laisser chaque pays choisir lui-même, mais seulement après concertation avec les pays voisins.",
-      "ja": "各国が自分で選ぶ。ただし隣の国と話し合ってから。"
+      "ja": "各国が自分で選ぶ。ただし隣の国と話し合ってから。",
+      "pt": "Deixar cada país escolher, mas só depois de falar com os países vizinhos."
      },
      "toelichting": {
       "nl": "Elk land weet zelf het best wat bij zijn licht en zijn leven past. Overleg voorkomt grote verschillen aan de grens.",
@@ -1293,7 +1391,8 @@
       "de": "Jedes Land weiß selbst am besten, was zu seinem Licht und seinem Leben passt. Absprachen verhindern große Unterschiede an der Grenze.",
       "es": "Cada país sabe mejor que nadie qué encaja con su luz y su forma de vida. Hablarlo antes evita grandes diferencias en la frontera.",
       "fr": "Chaque pays sait mieux que personne ce qui convient à sa lumière et à son mode de vie. La concertation évite de grands écarts à la frontière.",
-      "ja": "自国の日照と暮らしに何が合うかは、それぞれの国がいちばんよく知っています。話し合えば、国境での大きな差を防げます。"
+      "ja": "自国の日照と暮らしに何が合うかは、それぞれの国がいちばんよく知っています。話し合えば、国境での大きな差を防げます。",
+      "pt": "Cada país sabe melhor o que combina com a sua luz e a sua vida. Falar com os vizinhos evita grandes diferenças na fronteira."
      },
      "steun": [
       "nachtuil_23"
@@ -1308,7 +1407,8 @@
     "de": "Mehr Nachtzüge zwischen europäischen Städten? (demo)",
     "es": "¿Más trenes nocturnos entre ciudades europeas? (demo)",
     "fr": "Plus de trains de nuit entre les villes européennes ? (demo)",
-    "ja": "ヨーロッパの都市を結ぶ夜行列車を増やすべき？ (demo)"
+    "ja": "ヨーロッパの都市を結ぶ夜行列車を増やすべき？ (demo)",
+    "pt": "Mais comboios noturnos entre cidades europeias? (demo)"
    },
    "inleiding": {
     "nl": "Met de nachttrein slaap je onderweg en ben je 's ochtends in een andere stad. Toch verdwijnen er ook lijnen. Moeten er meer nachttreinen komen, en wie betaalt daarvoor? Mensen uit Nederland, Duitsland, Oostenrijk en Frankrijk denken mee. Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -1316,7 +1416,8 @@
     "de": "Im Nachtzug schläfst du unterwegs und bist morgens in einer anderen Stadt. Trotzdem verschwinden auch Verbindungen. Soll es mehr Nachtzüge geben, und wer bezahlt dafür? Menschen aus den Niederlanden, Deutschland, Österreich und Frankreich denken mit. Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "En el tren nocturno duermes durante el viaje y por la mañana estás en otra ciudad. Aun así, también desaparecen líneas. ¿Debe haber más trenes nocturnos, y quién los paga? Participan personas de los Países Bajos, Alemania, Austria y Francia. Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "Dans un train de nuit, vous dormez pendant le trajet et le matin, vous êtes dans une autre ville. Pourtant, des lignes disparaissent aussi. Faut-il plus de trains de nuit, et qui les paie ? Des personnes des Pays-Bas, d'Allemagne, d'Autriche et de France participent à la réflexion. Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "夜行列車なら、移動中に眠って、朝には別の都市に着いています。それでも、なくなる路線もあります。夜行列車を増やすべきでしょうか。その費用は誰が払うのでしょうか。オランダ、ドイツ、オーストリア、フランスの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "夜行列車なら、移動中に眠って、朝には別の都市に着いています。それでも、なくなる路線もあります。夜行列車を増やすべきでしょうか。その費用は誰が払うのでしょうか。オランダ、ドイツ、オーストリア、フランスの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "No comboio noturno dormes durante a viagem e de manhã estás noutra cidade. Mesmo assim, também há linhas a desaparecer. Deve haver mais comboios noturnos, e quem os paga? Participam pessoas dos Países Baixos, da Alemanha, da Áustria e de França. Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "verkeer",
    "gebied": {
@@ -1335,7 +1436,8 @@
       "de": "Nachtzug nach Paris eingestellt",
       "es": "Se acaba el tren nocturno a París",
       "fr": "Train de nuit vers Paris supprimé",
-      "ja": "パリ行きの夜行列車が廃止"
+      "ja": "パリ行きの夜行列車が廃止",
+      "pt": "Acabou o comboio noturno para Paris"
      },
      "tekst": {
       "nl": "De nachttreinen van Parijs naar Wenen en van Parijs naar Berlijn reden vanaf 14 december 2025 niet meer. Volgens de Franse spoorwegen was de lijn zonder geld van de staat niet haalbaar.",
@@ -1343,7 +1445,8 @@
       "de": "Die Nachtzüge von Paris nach Wien und von Paris nach Berlin fuhren ab dem 14. Dezember 2025 nicht mehr. Laut der französischen Bahn war die Verbindung ohne Geld vom Staat nicht machbar.",
       "es": "Los trenes nocturnos de París a Viena y de París a Berlín dejaron de circular a partir del 14 de diciembre de 2025. Según los ferrocarriles franceses, la línea no era viable sin dinero del Estado.",
       "fr": "Les trains de nuit de Paris à Vienne et de Paris à Berlin ne circulent plus depuis le 14 décembre 2025. Selon la SNCF, la ligne n'était pas viable sans argent de l'État.",
-      "ja": "パリとウィーン、パリとベルリンを結ぶ夜行列車は、2025年12月14日から運行されなくなりました。フランス国鉄によると、この路線は国の資金なしでは成り立たないとのことでした。"
+      "ja": "パリとウィーン、パリとベルリンを結ぶ夜行列車は、2025年12月14日から運行されなくなりました。フランス国鉄によると、この路線は国の資金なしでは成り立たないとのことでした。",
+      "pt": "Os comboios noturnos de Paris para Viena e de Paris para Berlim deixaram de circular a 14 de dezembro de 2025. Segundo os caminhos de ferro franceses, a linha não era viável sem dinheiro do Estado."
      },
      "bron": "Toute l'Europe, 29 septembre 2025",
      "link": "https://www.touteleurope.eu/economie-et-social/clap-de-fin-pour-les-trains-de-nuit-paris-berlin-et-paris-vienne-faute-de-subvention-de-l-etat/"
@@ -1357,7 +1460,8 @@
       "de": "Die Züge waren recht voll",
       "es": "Los trenes iban bastante llenos",
       "fr": "Les trains étaient assez pleins",
-      "ja": "列車はかなり埋まっていた"
+      "ja": "列車はかなり埋まっていた",
+      "pt": "Os comboios iam bastante cheios"
      },
      "tekst": {
       "nl": "In 2024 was gemiddeld 70 procent van de plaatsen in deze nachttreinen bezet. Toch kon de lijn volgens de Franse spoorwegen niet uit zonder steun.",
@@ -1365,7 +1469,8 @@
       "de": "2024 waren in diesen Nachtzügen im Durchschnitt 70 Prozent der Plätze belegt. Trotzdem kam die Verbindung laut der französischen Bahn nicht ohne Förderung aus.",
       "es": "En 2024, de media, el 70 por ciento de las plazas de estos trenes nocturnos estaban ocupadas. Aun así, según los ferrocarriles franceses, la línea no podía mantenerse sin ayudas.",
       "fr": "En 2024, 70 % des places de ces trains de nuit étaient occupées en moyenne. Pourtant, selon la SNCF, la ligne ne pouvait pas tenir sans aide.",
-      "ja": "2024年、これらの夜行列車の座席は平均70パーセントが埋まっていました。それでもフランス国鉄によると、この路線は支援なしではやっていけませんでした。"
+      "ja": "2024年、これらの夜行列車の座席は平均70パーセントが埋まっていました。それでもフランス国鉄によると、この路線は支援なしではやっていけませんでした。",
+      "pt": "Em 2024, em média 70 por cento dos lugares nestes comboios noturnos estavam ocupados. Mesmo assim, segundo os caminhos de ferro franceses, a linha não se aguentava sem apoio."
      },
      "bron": "Railway Gazette, 30. September 2025",
      "link": "https://www.railwaygazette.com/passenger/paris-to-wien-and-berlin-night-trains-to-end-after-french-government-withdraws-subsidy/69690.article"
@@ -1379,7 +1484,8 @@
       "de": "Europäischer Plan nennt Nachtzüge",
       "es": "Un plan europeo menciona los trenes nocturnos",
       "fr": "Un plan européen cite les trains de nuit",
-      "ja": "欧州の計画に夜行列車も"
+      "ja": "欧州の計画に夜行列車も",
+      "pt": "Plano europeu menciona comboios noturnos"
      },
      "tekst": {
       "nl": "De Europese Commissie presenteerde op 5 november 2025 een plan voor sneller spoor tussen Europese steden. Volgens de Commissie verbetert het plan ook de diensten voor regionale treinen en nachttreinen.",
@@ -1387,7 +1493,8 @@
       "de": "Die Europäische Kommission stellte am 5. November 2025 einen Plan für schnellere Bahnverbindungen zwischen europäischen Städten vor. Laut der Kommission verbessert der Plan auch das Angebot für Regionalzüge und Nachtzüge.",
       "es": "El 5 de noviembre de 2025, la Comisión Europea presentó un plan para un tren más rápido entre ciudades europeas. Según la Comisión, el plan también mejora los servicios de trenes regionales y trenes nocturnos.",
       "fr": "Le 5 novembre 2025, la Commission européenne a présenté un plan pour des trains plus rapides entre les villes européennes. Selon la Commission, le plan améliore aussi les services des trains régionaux et des trains de nuit.",
-      "ja": "欧州委員会は2025年11月5日、ヨーロッパの都市間を結ぶ高速鉄道の計画を発表しました。欧州委員会によると、この計画は地域列車や夜行列車のサービスも改善します。"
+      "ja": "欧州委員会は2025年11月5日、ヨーロッパの都市間を結ぶ高速鉄道の計画を発表しました。欧州委員会によると、この計画は地域列車や夜行列車のサービスも改善します。",
+      "pt": "A 5 de novembro de 2025, a Comissão Europeia apresentou um plano para uma ferrovia mais rápida entre cidades europeias. Segundo a Comissão, o plano também melhora os serviços de comboios regionais e noturnos."
      },
      "bron": "Europäische Kommission, Mobility and Transport, 5. November 2025",
      "link": "https://transport.ec.europa.eu/news-events/news/commission-launches-plan-accelerate-high-speed-rail-across-europe-2025-11-05_en"
@@ -1402,7 +1509,8 @@
       "de": "Ich bin gern mit dem Nachtzug nach Wien gefahren. Jetzt muss ich fliegen oder zwei Tage reisen.",
       "es": "Me gustaba coger el tren nocturno a Viena. Ahora tengo que ir en avión o viajar dos días.",
       "fr": "J'aimais bien prendre le train de nuit pour Vienne. Maintenant, je dois prendre l'avion ou voyager deux jours.",
-      "ja": "ウィーン行きの夜行列車をよく利用していました。今は飛行機に乗るか、2日かけて移動するしかありません。"
+      "ja": "ウィーン行きの夜行列車をよく利用していました。今は飛行機に乗るか、2日かけて移動するしかありません。",
+      "pt": "Eu gostava de apanhar o comboio noturno para Viena. Agora tenho de ir de avião ou viajar dois dias."
      },
      "antwoorden": [
       {
@@ -1413,7 +1521,8 @@
         "de": "Verstehe ich, aber ein Ticket für den Nachtzug war oft teurer als ein Flug. Das muss sich zuerst ändern.",
         "es": "Lo entiendo, pero un billete del tren nocturno a menudo costaba más que un vuelo. Eso tiene que cambiar primero.",
         "fr": "Je comprends, mais un billet de train de nuit coûtait souvent plus cher qu'un vol. Il faut d'abord changer ça.",
-        "ja": "わかりますが、夜行列車の切符は飛行機より高いことがよくありました。まずそこが変わらないと。"
+        "ja": "わかりますが、夜行列車の切符は飛行機より高いことがよくありました。まずそこが変わらないと。",
+        "pt": "Percebo, mas um bilhete para o comboio noturno era muitas vezes mais caro do que um voo. Isso tem de mudar primeiro."
        }
       }
      ]
@@ -1426,7 +1535,8 @@
       "de": "Ein Nachtzug kostet viel pro Fahrgast, weil in einen Schlafwagen weniger Menschen passen. Soll Steuergeld das bezahlen?",
       "es": "Un tren nocturno cuesta mucho por viajero, porque en un coche cama caben menos personas. ¿Debe pagarlo el dinero de los impuestos?",
       "fr": "Un train de nuit coûte cher par voyageur, car une voiture-lit transporte moins de personnes. Est-ce que l'argent des impôts doit payer ça ?",
-      "ja": "寝台車には乗れる人数が少ないので、夜行列車は乗客一人あたりの費用が高くなります。それを税金で払うべきでしょうか？"
+      "ja": "寝台車には乗れる人数が少ないので、夜行列車は乗客一人あたりの費用が高くなります。それを税金で払うべきでしょうか？",
+      "pt": "Um comboio noturno custa muito por passageiro, porque numa carruagem-cama cabe menos gente. Deve ser o dinheiro dos impostos a pagar isso?"
      },
      "antwoorden": [
       {
@@ -1437,7 +1547,8 @@
         "de": "Fliegen bekommt auch Vorteile, zum Beispiel keine Steuer auf Kerosin. Dann ist etwas Förderung für die Bahn fair.",
         "es": "El avión también tiene ventajas, por ejemplo no paga impuestos por el queroseno. Entonces es justo dar un poco de apoyo al tren.",
         "fr": "L'avion a aussi des avantages, par exemple pas de taxe sur le kérosène. Alors un peu d'aide pour le train, c'est juste.",
-        "ja": "飛行機も優遇されています。たとえば航空燃料には税金がかかりません。それなら列車を少し支援するのは公平です。"
+        "ja": "飛行機も優遇されています。たとえば航空燃料には税金がかかりません。それなら列車を少し支援するのは公平です。",
+        "pt": "A aviação também tem vantagens, por exemplo não há imposto sobre o querosene. Então um pouco de apoio ao comboio é justo."
        }
       },
       {
@@ -1448,7 +1559,8 @@
         "de": "Vielleicht, aber dann will ich schon wissen, was es kostet und wie viele Menschen wirklich damit fahren.",
         "es": "Puede ser, pero entonces quiero saber cuánto cuesta y cuántas personas lo usan de verdad.",
         "fr": "Peut-être, mais alors je veux savoir combien ça coûte et combien de personnes le prennent vraiment.",
-        "ja": "そうかもしれませんが、それならいくらかかって、実際に何人が利用するのかを知りたいです。"
+        "ja": "そうかもしれませんが、それならいくらかかって、実際に何人が利用するのかを知りたいです。",
+        "pt": "Talvez, mas nesse caso quero saber quanto custa e quantas pessoas o usam de facto."
        }
       }
      ]
@@ -1461,7 +1573,8 @@
       "de": "Von Österreich aus fahren noch Nachtzüge. Das Problem ist oft, dass es zu wenige Wagen gibt.",
       "es": "Desde Austria todavía salen trenes nocturnos. El problema suele ser que no hay suficientes vagones.",
       "fr": "Depuis l'Autriche, il y a encore des trains de nuit. Le problème, c'est souvent qu'il n'y a pas assez de voitures.",
-      "ja": "オーストリアからはまだ夜行列車が走っています。問題は、車両が足りないことが多い点です。"
+      "ja": "オーストリアからはまだ夜行列車が走っています。問題は、車両が足りないことが多い点です。",
+      "pt": "A partir da Áustria ainda há comboios noturnos. O problema muitas vezes é haver poucas carruagens."
      },
      "antwoorden": []
     }
@@ -1475,7 +1588,8 @@
       "de": "Die Länder sollen gemeinsam für Nachtzüge zahlen, die durch mehrere Länder fahren.",
       "es": "Que los países paguen juntos los trenes nocturnos que pasan por varios países.",
       "fr": "Que les pays paient ensemble les trains de nuit qui traversent plusieurs pays.",
-      "ja": "複数の国を走る夜行列車は、関係する国が共同で費用を負担する。"
+      "ja": "複数の国を走る夜行列車は、関係する国が共同で費用を負担する。",
+      "pt": "Que os países paguem em conjunto os comboios noturnos que atravessam vários países."
      },
      "toelichting": {
       "nl": "Nu stopt een lijn als één land stopt met betalen.",
@@ -1483,7 +1597,8 @@
       "de": "Jetzt wird eine Verbindung eingestellt, wenn ein Land nicht mehr zahlt.",
       "es": "Ahora una línea desaparece cuando un país deja de pagar.",
       "fr": "Aujourd'hui, une ligne s'arrête quand un pays arrête de payer.",
-      "ja": "今は、ある国が支払いをやめると路線がなくなってしまいます。"
+      "ja": "今は、ある国が支払いをやめると路線がなくなってしまいます。",
+      "pt": "Agora uma linha acaba quando um país deixa de pagar."
      },
      "steun": [
       "velo_du_matin",
@@ -1498,7 +1613,8 @@
       "de": "Zuerst die Zahlen zusammenstellen: Kosten, Fahrgäste und was es dem Klima bringt.",
       "es": "Reunir primero las cifras: costes, viajeros y lo que aporta al clima.",
       "fr": "Rassembler d'abord les chiffres : coûts, voyageurs et ce que cela apporte au climat.",
-      "ja": "まず数字を並べる。費用、乗客数、そして気候にとっての効果。"
+      "ja": "まず数字を並べる。費用、乗客数、そして気候にとっての効果。",
+      "pt": "Reunir primeiro os números: custos, passageiros e o que traz para o clima."
      },
      "toelichting": {
       "nl": "Dan kun je per lijn kiezen of steun de moeite waard is.",
@@ -1506,7 +1622,8 @@
       "de": "Dann kannst du für jede Verbindung entscheiden, ob sich eine Förderung lohnt.",
       "es": "Así puedes decidir en cada línea si merece la pena el apoyo.",
       "fr": "Vous pourrez alors choisir, ligne par ligne, si une aide en vaut la peine.",
-      "ja": "そうすれば、支援する価値があるかどうかを路線ごとに判断できます。"
+      "ja": "そうすれば、支援する価値があるかどうかを路線ごとに判断できます。",
+      "pt": "Assim pode decidir-se, linha a linha, se o apoio vale a pena."
      },
      "steun": [
       "croissant_tiede"
@@ -1521,7 +1638,8 @@
     "de": "Wie kommen Länder zu weniger Plastik im Meer? (demo)",
     "es": "¿Cómo pueden los países lograr menos plástico en el mar? (demo)",
     "fr": "Comment les pays peuvent-ils réduire le plastique dans la mer ? (demo)",
-    "ja": "海のプラスチックを減らすために、国々はどう合意できるか？ (demo)"
+    "ja": "海のプラスチックを減らすために、国々はどう合意できるか？ (demo)",
+    "pt": "Como podem os países chegar a menos plástico no mar? (demo)"
    },
    "inleiding": {
     "nl": "Landen onderhandelen sinds 2022 over een verdrag tegen plasticvervuiling. Een akkoord is er nog niet. Wat kan helpen, wereldwijd en in je eigen land? Mensen uit Kenia, Frankrijk, Indonesië en Nederland denken mee. Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -1529,7 +1647,8 @@
     "de": "Seit 2022 verhandeln Länder über einen Vertrag gegen Plastikverschmutzung. Eine Einigung gibt es noch nicht. Was kann helfen, weltweit und in deinem eigenen Land? Menschen aus Kenia, Frankreich, Indonesien und den Niederlanden denken mit. Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "Desde 2022, los países negocian un tratado contra la contaminación por plástico. Todavía no hay acuerdo. ¿Qué puede ayudar, en todo el mundo y en tu propio país? Participan personas de Kenia, Francia, Indonesia y los Países Bajos. Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "Depuis 2022, les pays négocient un traité contre la pollution plastique. Il n’y a pas encore d’accord. Qu’est-ce qui peut aider, dans le monde et dans votre propre pays ? Des personnes du Kenya, de France, d’Indonésie et des Pays-Bas participent à la réflexion. Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "国々は2022年から、プラスチック汚染に対する条約について交渉しています。まだ合意には至っていません。世界全体で、そして自分の国で、何が役に立つでしょうか。ケニア、フランス、インドネシア、オランダの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "国々は2022年から、プラスチック汚染に対する条約について交渉しています。まだ合意には至っていません。世界全体で、そして自分の国で、何が役に立つでしょうか。ケニア、フランス、インドネシア、オランダの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "Desde 2022, os países negoceiam um tratado contra a poluição por plástico. Ainda não há acordo. O que pode ajudar, no mundo inteiro e no teu próprio país? Participam pessoas do Quénia, de França, da Indonésia e dos Países Baixos. Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "internationaal",
    "gebied": {
@@ -1547,7 +1666,8 @@
       "de": "Wenig Plastik wird recycelt",
       "es": "Se recicla poco plástico",
       "fr": "Peu de plastique est recyclé",
-      "ja": "リサイクルされるプラスチックはわずか"
+      "ja": "リサイクルされるプラスチックはわずか",
+      "pt": "Recicla-se pouco plástico"
      },
      "tekst": {
       "nl": "Volgens de OESO was er in 2019 wereldwijd 353 miljoen ton plastic afval. Maar 9 procent daarvan werd uiteindelijk gerecycled.",
@@ -1555,7 +1675,8 @@
       "de": "Laut der OECD gab es 2019 weltweit 353 Millionen Tonnen Plastikmüll. Nur 9 Prozent davon wurden am Ende recycelt.",
       "es": "Según la OCDE, en 2019 hubo en todo el mundo 353 millones de toneladas de residuos plásticos. Solo el 9 por ciento se recicló al final.",
       "fr": "Selon l’OCDE, il y avait en 2019 dans le monde 353 millions de tonnes de déchets plastiques. Seulement 9 pour cent ont finalement été recyclés.",
-      "ja": "OECDによると、2019年の世界のプラスチックごみは3億5300万トンでした。そのうち最終的にリサイクルされたのは9パーセントにすぎません。"
+      "ja": "OECDによると、2019年の世界のプラスチックごみは3億5300万トンでした。そのうち最終的にリサイクルされたのは9パーセントにすぎません。",
+      "pt": "Segundo a OCDE, em 2019 houve no mundo 353 milhões de toneladas de resíduos de plástico. Só 9 por cento acabaram por ser reciclados."
      },
      "bron": "Africanews (over het rapport van de OESO), 23 februari 2022",
      "link": "https://www.africanews.com/2022/02/23/only-nine-percent-of-plastic-recycled-worldwide-oecd/"
@@ -1569,7 +1690,8 @@
       "de": "Kenia hat Plastiktüten verboten",
       "es": "Kenia prohibió las bolsas de plástico",
       "fr": "Le Kenya a interdit les sacs en plastique",
-      "ja": "ケニアはレジ袋を禁止"
+      "ja": "ケニアはレジ袋を禁止",
+      "pt": "O Quénia proibiu os sacos de plástico"
      },
      "tekst": {
       "nl": "Sinds 28 augustus 2017 verbiedt Kenia het gebruik, het maken en de invoer van plastic tasjes. Wie de regel overtreedt, kan een boete tot 38.000 dollar of vier jaar cel krijgen.",
@@ -1577,7 +1699,8 @@
       "de": "Seit dem 28. August 2017 verbietet Kenia die Nutzung, die Herstellung und die Einfuhr von Plastiktüten. Wer gegen die Regel verstößt, kann eine Geldstrafe von bis zu 38.000 Dollar oder vier Jahre Haft bekommen.",
       "es": "Desde el 28 de agosto de 2017, Kenia prohíbe el uso, la fabricación y la importación de bolsas de plástico. Quien no cumpla la norma puede recibir una multa de hasta 38.000 dólares o cuatro años de cárcel.",
       "fr": "Depuis le 28 août 2017, le Kenya interdit l’utilisation, la fabrication et l’importation de sacs en plastique. Une personne qui ne respecte pas la règle risque une amende allant jusqu’à 38 000 dollars ou quatre ans de prison.",
-      "ja": "ケニアは2017年8月28日から、レジ袋の使用、製造、輸入を禁止しています。違反すると、最高3万8000ドルの罰金か4年の禁錮が科されることがあります。"
+      "ja": "ケニアは2017年8月28日から、レジ袋の使用、製造、輸入を禁止しています。違反すると、最高3万8000ドルの罰金か4年の禁錮が科されることがあります。",
+      "pt": "Desde 28 de agosto de 2017, o Quénia proíbe o uso, o fabrico e a importação de sacos de plástico. Quem infringir a regra pode apanhar uma multa até 38 000 dólares ou quatro anos de prisão."
      },
      "bron": "Al Jazeera, 28 August 2017",
      "link": "https://www.aljazeera.com/news/2017/8/28/kenya-bans-plastic-bags-may-fine-violators-38000"
@@ -1591,7 +1714,8 @@
       "de": "Keine Einigung in Genf",
       "es": "Sin acuerdo en Ginebra",
       "fr": "Pas d’accord à Genève",
-      "ja": "ジュネーブでも合意なし"
+      "ja": "ジュネーブでも合意なし",
+      "pt": "Sem acordo em Genebra"
      },
      "tekst": {
       "nl": "Op 15 augustus 2025 eindigden de onderhandelingen in Genève opnieuw zonder akkoord. Landen waren het vooral oneens over een grens aan het maken van nieuw plastic.",
@@ -1599,7 +1723,8 @@
       "de": "Am 15. August 2025 endeten die Verhandlungen in Genf erneut ohne Einigung. Die Länder waren sich vor allem über eine Grenze für die Herstellung von neuem Plastik uneinig.",
       "es": "El 15 de agosto de 2025, las negociaciones en Ginebra terminaron de nuevo sin acuerdo. Los países no se ponían de acuerdo sobre todo en un límite a la fabricación de plástico nuevo.",
       "fr": "Le 15 août 2025, les négociations à Genève se sont de nouveau terminées sans accord. Les pays étaient surtout en désaccord sur une limite à la fabrication de nouveau plastique.",
-      "ja": "2025年8月15日、ジュネーブでの交渉はまたも合意なしに終わりました。国々の意見が主に分かれたのは、新しいプラスチックの製造に上限を設けるかどうかでした。"
+      "ja": "2025年8月15日、ジュネーブでの交渉はまたも合意なしに終わりました。国々の意見が主に分かれたのは、新しいプラスチックの製造に上限を設けるかどうかでした。",
+      "pt": "A 15 de agosto de 2025, as negociações em Genebra voltaram a terminar sem acordo. Os países discordaram sobretudo sobre um limite ao fabrico de plástico novo."
      },
      "bron": "Al Jazeera, 15 août 2025",
      "link": "https://www.aljazeera.com/news/2025/8/15/geneva-talks-on-global-plastic-pollution-treaty-collapse-without-a-deal"
@@ -1614,7 +1739,8 @@
       "de": "Bei uns in Kenia sieht man seit dem Verbot viel weniger Tüten am Straßenrand. Eine strenge Regel kann also funktionieren.",
       "es": "Aquí en Kenia, desde la prohibición se ven muchas menos bolsas junto a la carretera. Así que una norma estricta puede funcionar.",
       "fr": "Chez nous au Kenya, on voit beaucoup moins de sacs au bord des routes depuis l’interdiction. Une règle stricte peut donc marcher.",
-      "ja": "私たちのケニアでは、禁止以来、道ばたのレジ袋がずっと少なくなりました。厳しいルールは効果があるということです。"
+      "ja": "私たちのケニアでは、禁止以来、道ばたのレジ袋がずっと少なくなりました。厳しいルールは効果があるということです。",
+      "pt": "Aqui no Quénia, desde a proibição, veem-se muito menos sacos à beira da estrada. Portanto, uma regra rigorosa pode funcionar."
      },
      "antwoorden": [
       {
@@ -1625,7 +1751,8 @@
         "de": "Stimmt, aber für kleine Händler war es am Anfang schwer. Sie mussten schnell etwas anderes finden.",
         "es": "Es verdad, pero al principio fue duro para los pequeños vendedores. Tuvieron que encontrar otra cosa rápido.",
         "fr": "C’est vrai, mais au début, c’était dur pour les petits vendeurs. Ils ont dû trouver vite autre chose.",
-        "ja": "そのとおりですが、最初は小さな売り手にとって大変でした。すぐに代わりのものを見つけなければなりませんでした。"
+        "ja": "そのとおりですが、最初は小さな売り手にとって大変でした。すぐに代わりのものを見つけなければなりませんでした。",
+        "pt": "É verdade, mas ao princípio foi duro para quem vende em pequena escala. Tiveram de encontrar outra coisa depressa."
        }
       }
      ]
@@ -1638,7 +1765,8 @@
       "de": "Viel Plastik in unseren Flüssen kommt von weit her oder von Orten, an denen kein Müll abgeholt wird. Abholen ist hier genauso wichtig wie weniger herstellen.",
       "es": "Mucho plástico de nuestros ríos viene de lejos, o de lugares donde no se recoge la basura. Aquí recoger es tan importante como fabricar menos.",
       "fr": "Une grande partie du plastique dans nos rivières vient de loin, ou d’endroits où les déchets ne sont pas collectés. Ici, la collecte est aussi importante que d’en fabriquer moins.",
-      "ja": "私たちの川にあるプラスチックの多くは、遠くから、あるいはごみが回収されない場所から来ています。ここでは、作る量を減らすことと同じくらい回収が大切です。"
+      "ja": "私たちの川にあるプラスチックの多くは、遠くから、あるいはごみが回収されない場所から来ています。ここでは、作る量を減らすことと同じくらい回収が大切です。",
+      "pt": "Muito do plástico nos nossos rios vem de longe, ou de sítios onde ninguém recolhe o lixo. Aqui, recolher é tão importante como produzir menos."
      },
      "antwoorden": [
       {
@@ -1649,7 +1777,8 @@
         "de": "Guter Punkt. Ein Vertrag muss also auch um Geld und Hilfe beim Abholen von Müll gehen.",
         "es": "Buen punto. Entonces un tratado también debe tratar sobre dinero y ayuda para recoger la basura.",
         "fr": "Bonne remarque. Un traité doit donc aussi porter sur l’argent et l’aide pour collecter les déchets.",
-        "ja": "いい指摘です。それなら条約には、ごみを回収するための資金や支援も含める必要がありますね。"
+        "ja": "いい指摘です。それなら条約には、ごみを回収するための資金や支援も含める必要がありますね。",
+        "pt": "Boa observação. Então um tratado também tem de tratar de dinheiro e de ajuda para recolher o lixo."
        }
       }
      ]
@@ -1662,7 +1791,8 @@
       "de": "Müssen alle Länder mitmachen, oder kann eine Gruppe von Ländern schon mal anfangen?",
       "es": "¿Tienen que participar todos los países, o puede empezar ya un grupo de países?",
       "fr": "Tous les pays doivent-ils participer, ou un groupe de pays peut-il déjà commencer ?",
-      "ja": "すべての国が参加しなければならないのでしょうか？それとも一部の国が先に始められるのでしょうか？"
+      "ja": "すべての国が参加しなければならないのでしょうか？それとも一部の国が先に始められるのでしょうか？",
+      "pt": "Todos os países têm de participar, ou um grupo de países pode começar já?"
      },
      "antwoorden": [
       {
@@ -1673,7 +1803,8 @@
         "de": "Mit einer Gruppe anzufangen geht schneller, aber dann machen große Hersteller vielleicht nicht mit.",
         "es": "Empezar con un grupo es más rápido, pero entonces quizá los grandes productores no participen.",
         "fr": "Commencer avec un groupe va plus vite, mais alors les grands producteurs ne participeront peut-être pas.",
-        "ja": "一部の国で始めるほうが早いですが、そうすると大手の生産者が参加しないかもしれません。"
+        "ja": "一部の国で始めるほうが早いですが、そうすると大手の生産者が参加しないかもしれません。",
+        "pt": "Começar com um grupo é mais rápido, mas aí os grandes produtores talvez não participem."
        }
       }
      ]
@@ -1688,7 +1819,8 @@
       "de": "Mit einer Gruppe von Ländern beginnen, die eine Grenze für neues Plastik festlegt.",
       "es": "Empezar con un grupo de países que fije un límite al plástico nuevo.",
       "fr": "Commencer par un groupe de pays qui fixe une limite au nouveau plastique.",
-      "ja": "新しいプラスチックに上限を設ける国々のグループで、まず始める。"
+      "ja": "新しいプラスチックに上限を設ける国々のグループで、まず始める。",
+      "pt": "Começar com um grupo de países que ponha um limite ao plástico novo."
      },
      "toelichting": {
       "nl": "Andere landen kunnen later aansluiten.",
@@ -1696,7 +1828,8 @@
       "de": "Andere Länder können sich später anschließen.",
       "es": "Otros países pueden unirse más tarde.",
       "fr": "D’autres pays peuvent rejoindre le groupe plus tard.",
-      "ja": "ほかの国は後から加われます。"
+      "ja": "ほかの国は後から加われます。",
+      "pt": "Outros países podem juntar-se mais tarde."
      },
      "steun": [
       "regenlaars",
@@ -1711,7 +1844,8 @@
       "de": "Vereinbaren, wie reiche Länder das Abholen von Müll in ärmeren Ländern mitbezahlen.",
       "es": "Acordar cómo los países ricos ayudan a pagar la recogida de basura en los países más pobres.",
       "fr": "Convenir de la manière dont les pays riches participent au financement de la collecte des déchets dans les pays plus pauvres.",
-      "ja": "豊かな国が、より貧しい国のごみ回収費用をどう分担するかを取り決める。"
+      "ja": "豊かな国が、より貧しい国のごみ回収費用をどう分担するかを取り決める。",
+      "pt": "Combinar como os países ricos ajudam a pagar a recolha de lixo nos países mais pobres."
      },
      "toelichting": {
       "nl": "Zonder geld voor ophalen en verwerken blijft een verdrag papier.",
@@ -1719,7 +1853,8 @@
       "de": "Ohne Geld für Abholen und Verarbeiten bleibt ein Vertrag nur Papier.",
       "es": "Sin dinero para recoger y tratar la basura, un tratado se queda en papel.",
       "fr": "Sans argent pour collecter et traiter les déchets, un traité reste sur le papier.",
-      "ja": "回収と処理のための資金がなければ、条約は紙の上だけのものになります。"
+      "ja": "回収と処理のための資金がなければ、条約は紙の上だけのものになります。",
+      "pt": "Sem dinheiro para recolher e tratar o lixo, um tratado fica só no papel."
      },
      "steun": [
       "wolkenkijker"
@@ -1733,7 +1868,8 @@
       "de": "Händler und Hersteller beim Umstieg unterstützen, wenn ein Land Plastik verbietet.",
       "es": "Ayudar a vendedores y fabricantes en el cambio cuando un país prohíbe el plástico.",
       "fr": "Aider les vendeurs et les fabricants à changer quand un pays interdit le plastique.",
-      "ja": "国がプラスチックを禁止するときは、売り手や作り手の切り替えを支援する。"
+      "ja": "国がプラスチックを禁止するときは、売り手や作り手の切り替えを支援する。",
+      "pt": "Ajudar quem vende e quem fabrica a fazer a mudança quando um país proíbe o plástico."
      },
      "toelichting": {
       "nl": "Dan blijft er steun voor de regel en verliezen mensen niet hun werk.",
@@ -1741,7 +1877,8 @@
       "de": "Dann bleibt die Unterstützung für die Regel erhalten, und die Menschen verlieren nicht ihre Arbeit.",
       "es": "Así se mantiene el apoyo a la norma y la gente no pierde su trabajo.",
       "fr": "Ainsi, la règle reste soutenue et les gens ne perdent pas leur travail.",
-      "ja": "そうすればルールへの支持が保たれ、人々が仕事を失うこともありません。"
+      "ja": "そうすればルールへの支持が保たれ、人々が仕事を失うこともありません。",
+      "pt": "Assim a regra continua a ter apoio e as pessoas não perdem o trabalho."
      },
      "steun": []
     }
@@ -1754,7 +1891,8 @@
     "de": "Sollten soziale Medien ein Mindestalter haben? (demo)",
     "es": "¿Deberían las redes sociales tener una edad mínima? (demo)",
     "fr": "Les réseaux sociaux doivent-ils avoir un âge minimum ? (demo)",
-    "ja": "SNSに最低年齢を設けるべき？ (demo)"
+    "ja": "SNSに最低年齢を設けるべき？ (demo)",
+    "pt": "As redes sociais devem ter uma idade mínima? (demo)"
    },
    "inleiding": {
     "nl": "Steeds meer landen willen dat kinderen pas vanaf een bepaalde leeftijd op sociale media mogen. Is dat een goed idee, en hoe controleer je het? Mensen uit Australië, Frankrijk, Spanje en Nederland denken mee. Dit is een voorbeeld: de bijdragen zijn verzonnen, de feiten hebben een bron.",
@@ -1762,7 +1900,8 @@
     "de": "Immer mehr Länder wollen, dass Kinder erst ab einem bestimmten Alter soziale Medien nutzen dürfen. Ist das eine gute Idee, und wie kontrolliert man das? Menschen aus Australien, Frankreich, Spanien und den Niederlanden denken mit. Dies ist ein Beispiel: Die Beiträge sind erfunden, die Fakten haben eine Quelle.",
     "es": "Cada vez más países quieren que los niños solo puedan usar las redes sociales a partir de cierta edad. ¿Es una buena idea, y cómo se controla? Participan personas de Australia, Francia, España y los Países Bajos. Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.",
     "fr": "De plus en plus de pays veulent que les enfants n’aient accès aux réseaux sociaux qu’à partir d’un certain âge. Est-ce une bonne idée, et comment le contrôler ? Des personnes d’Australie, de France, d’Espagne et des Pays-Bas participent à la réflexion. Ceci est un exemple : les contributions sont inventées, les faits ont une source.",
-    "ja": "子どもがSNSを使えるのは一定の年齢になってからにしたいと考える国が増えています。それはよい考えでしょうか。また、どうやって確認するのでしょうか。オーストラリア、フランス、スペイン、オランダの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。"
+    "ja": "子どもがSNSを使えるのは一定の年齢になってからにしたいと考える国が増えています。それはよい考えでしょうか。また、どうやって確認するのでしょうか。オーストラリア、フランス、スペイン、オランダの人たちが一緒に考えます。これは例です。投稿は架空のもので、事実には出典があります。",
+    "pt": "Cada vez mais países querem que as crianças só possam usar redes sociais a partir de uma certa idade. É uma boa ideia, e como se controla? Participam pessoas da Austrália, de França, de Espanha e dos Países Baixos. Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte."
    },
    "thema": "digitaal",
    "gebied": {
@@ -1780,7 +1919,8 @@
       "de": "Australien: erst ab 16",
       "es": "Australia: solo a partir de los 16",
       "fr": "Australie : seulement à partir de 16 ans",
-      "ja": "オーストラリア：16歳から"
+      "ja": "オーストラリア：16歳から",
+      "pt": "Austrália: só a partir dos 16"
      },
      "tekst": {
       "nl": "Sinds 10 december 2025 moeten sociale media in Australië redelijke stappen zetten om te voorkomen dat kinderen onder de 16 een account hebben. Platforms die dat niet doen, kunnen een hoge boete krijgen.",
@@ -1788,7 +1928,8 @@
       "de": "Seit dem 10. Dezember 2025 müssen soziale Medien in Australien angemessene Schritte unternehmen, damit Kinder unter 16 kein Konto haben. Plattformen, die das nicht tun, können eine hohe Geldstrafe bekommen.",
       "es": "Desde el 10 de diciembre de 2025, las redes sociales en Australia deben tomar medidas razonables para evitar que los menores de 16 años tengan una cuenta. Las plataformas que no lo hagan pueden recibir una multa alta.",
       "fr": "Depuis le 10 décembre 2025, les réseaux sociaux en Australie doivent prendre des mesures raisonnables pour empêcher les enfants de moins de 16 ans d’avoir un compte. Les plateformes qui ne le font pas risquent une forte amende.",
-      "ja": "2025年12月10日から、オーストラリアのSNSは、16歳未満の子どもがアカウントを持たないよう合理的な措置を取らなければなりません。そうしないプラットフォームには、高額の罰金が科されることがあります。"
+      "ja": "2025年12月10日から、オーストラリアのSNSは、16歳未満の子どもがアカウントを持たないよう合理的な措置を取らなければなりません。そうしないプラットフォームには、高額の罰金が科されることがあります。",
+      "pt": "Desde 10 de dezembro de 2025, as redes sociais na Austrália têm de tomar medidas razoáveis para impedir que crianças com menos de 16 anos tenham conta. As plataformas que não o fizerem podem apanhar uma multa elevada."
      },
      "bron": "RNZ (republished from ABC News), 10 December 2025",
      "link": "https://www.rnz.co.nz/news/world/581376/australia-s-social-media-ban-for-under-16s-starts-today-here-is-what-you-should-know"
@@ -1802,7 +1943,8 @@
       "de": "Frankreich: erst ab 15",
       "es": "Francia: solo a partir de los 15",
       "fr": "France : seulement à partir de 15 ans",
-      "ja": "フランス：15歳から"
+      "ja": "フランス：15歳から",
+      "pt": "França: só a partir dos 15"
      },
      "tekst": {
       "nl": "Het Franse parlement nam op 21 juli 2026 een wet aan die sociale media verbiedt voor kinderen onder de 15. Volgens de wet geldt dit vanaf 1 september 2026 voor nieuwe accounts, en hebben platforms tot 1 januari 2027 om bestaande accounts weg te halen.",
@@ -1810,7 +1952,8 @@
       "de": "Das französische Parlament hat am 21. Juli 2026 ein Gesetz beschlossen, das soziale Medien für Kinder unter 15 verbietet. Laut dem Gesetz gilt das ab dem 1. September 2026 für neue Konten, und Plattformen haben bis zum 1. Januar 2027 Zeit, bestehende Konten zu entfernen.",
       "es": "El 21 de julio de 2026, el Parlamento francés aprobó una ley que prohíbe las redes sociales a los menores de 15 años. Según la ley, esto se aplica a las cuentas nuevas desde el 1 de septiembre de 2026, y las plataformas tienen hasta el 1 de enero de 2027 para eliminar las cuentas existentes.",
       "fr": "Le 21 juillet 2026, le Parlement français a adopté une loi qui interdit les réseaux sociaux aux enfants de moins de 15 ans. Selon la loi, cela s’applique aux nouveaux comptes à partir du 1er septembre 2026, et les plateformes ont jusqu’au 1er janvier 2027 pour supprimer les comptes existants.",
-      "ja": "フランス議会は2026年7月21日、15歳未満の子どものSNS利用を禁止する法律を可決しました。この法律によると、新しいアカウントには2026年9月1日から適用され、プラットフォームは2027年1月1日までに既存のアカウントを削除しなければなりません。"
+      "ja": "フランス議会は2026年7月21日、15歳未満の子どものSNS利用を禁止する法律を可決しました。この法律によると、新しいアカウントには2026年9月1日から適用され、プラットフォームは2027年1月1日までに既存のアカウントを削除しなければなりません。",
+      "pt": "A 21 de julho de 2026, o Parlamento francês aprovou uma lei que proíbe as redes sociais a crianças com menos de 15 anos. Segundo a lei, isto aplica-se a contas novas a partir de 1 de setembro de 2026, e as plataformas têm até 1 de janeiro de 2027 para eliminar as contas existentes."
      },
      "bron": "Toute l'Europe, 21 juillet 2026",
      "link": "https://www.touteleurope.eu/societe/les-deputes-et-senateurs-francais-approuvent-l-interdiction-de-l-acces-aux-reseaux-sociaux-pour-les-moins-de-15-ans/"
@@ -1824,7 +1967,8 @@
       "de": "Europäisches Parlament fordert eine Altersgrenze",
       "es": "El Parlamento Europeo pide un límite de edad",
       "fr": "Le Parlement européen demande une limite d’âge",
-      "ja": "欧州議会が年齢制限を求める"
+      "ja": "欧州議会が年齢制限を求める",
+      "pt": "Parlamento Europeu pede um limite de idade"
      },
      "tekst": {
       "nl": "Het Europees Parlement vroeg in november 2025 om een Europese minimumleeftijd van 16 jaar voor sociale media, en vanaf 13 jaar met toestemming van ouders. Dit besluit is een oproep en geen wet.",
@@ -1832,7 +1976,8 @@
       "de": "Das Europäische Parlament forderte im November 2025 ein europäisches Mindestalter von 16 Jahren für soziale Medien, und ab 13 Jahren mit Zustimmung der Eltern. Dieser Beschluss ist ein Appell und kein Gesetz.",
       "es": "En noviembre de 2025, el Parlamento Europeo pidió una edad mínima europea de 16 años para las redes sociales, y a partir de 13 años con permiso de los padres. Esta decisión es un llamamiento y no una ley.",
       "fr": "En novembre 2025, le Parlement européen a demandé un âge minimum européen de 16 ans pour les réseaux sociaux, et à partir de 13 ans avec l’accord des parents. Cette décision est un appel et non une loi.",
-      "ja": "欧州議会は2025年11月、SNSについて欧州共通の最低年齢を16歳とし、保護者の同意があれば13歳からとするよう求めました。この決議は呼びかけであり、法律ではありません。"
+      "ja": "欧州議会は2025年11月、SNSについて欧州共通の最低年齢を16歳とし、保護者の同意があれば13歳からとするよう求めました。この決議は呼びかけであり、法律ではありません。",
+      "pt": "Em novembro de 2025, o Parlamento Europeu pediu uma idade mínima europeia de 16 anos para as redes sociais, e a partir dos 13 com autorização dos pais. Esta decisão é um apelo e não uma lei."
      },
      "bron": "DutchNews, 26 november 2025",
      "link": "https://www.dutchnews.nl/2025/11/meps-call-for-a-16-years-age-limit-to-access-social-media/"
@@ -1847,7 +1992,8 @@
       "de": "Bei uns in Australien gilt die Regel jetzt seit einem Jahr. Ich sehe, dass meine Neffen mehr draußen spielen, aber manche umgehen sie einfach.",
       "es": "Aquí en Australia la norma lleva ya un año. Veo que mis sobrinos juegan más fuera, pero algunos simplemente se la saltan.",
       "fr": "Chez nous en Australie, la règle s’applique depuis un an maintenant. Je vois que mes neveux jouent plus dehors, mais certains la contournent tout simplement.",
-      "ja": "私たちのオーストラリアでは、このルールができて1年になります。甥っ子たちは外で遊ぶことが増えましたが、中には平気でルールをすり抜ける子もいます。"
+      "ja": "私たちのオーストラリアでは、このルールができて1年になります。甥っ子たちは外で遊ぶことが増えましたが、中には平気でルールをすり抜ける子もいます。",
+      "pt": "Aqui na Austrália, a regra já está em vigor há um ano. Vejo que os meus sobrinhos brincam mais lá fora, mas alguns simplesmente dão a volta à regra."
      },
      "antwoorden": [
       {
@@ -1858,7 +2004,8 @@
         "de": "Dass man die Regel umgeht, macht mir auch Sorgen. Und junge Menschen, die sich allein fühlen, verlieren so einen Ort, an dem sie Unterstützung gefunden haben.",
         "es": "Que se la salten también me preocupa. Y los jóvenes que se sienten solos pierden así un lugar donde encontraban apoyo.",
         "fr": "Le contournement m’inquiète aussi. Et les jeunes qui se sentent seuls perdent ainsi un endroit où ils trouvaient du soutien.",
-        "ja": "そのすり抜けは私も心配です。それに、孤独を感じている若者は、支えを見つけていた場所を失ってしまいます。"
+        "ja": "そのすり抜けは私も心配です。それに、孤独を感じている若者は、支えを見つけていた場所を失ってしまいます。",
+        "pt": "Isso de dar a volta à regra também me preocupa. E jovens que se sentem sozinhos perdem assim um sítio onde encontravam apoio."
        }
       }
      ]
@@ -1871,7 +2018,8 @@
       "de": "Ich finde, das ist vor allem Aufgabe der Eltern. Aber die Eltern stehen jetzt allein da, gegen sehr große Konzerne.",
       "es": "Creo que es sobre todo tarea de los padres. Pero ahora los padres están solos frente a empresas enormes.",
       "fr": "Pour moi, c’est surtout le rôle des parents. Mais aujourd’hui, les parents sont seuls face à de très grandes entreprises.",
-      "ja": "私は、これは主に親の役目だと思います。でも今は、親が巨大な企業を相手にひとりで立ち向かっている状態です。"
+      "ja": "私は、これは主に親の役目だと思います。でも今は、親が巨大な企業を相手にひとりで立ち向かっている状態です。",
+      "pt": "Acho que é sobretudo uma tarefa dos pais. Mas agora os pais estão sozinhos, contra empresas enormes."
      },
      "antwoorden": [
       {
@@ -1882,7 +2030,8 @@
         "de": "Deshalb ist ein Gesetz gut. Dann heißt es nicht mehr „alle in der Klasse dürfen das, nur ich nicht“.",
         "es": "Por eso una ley está bien. Así ya no es «todos en clase pueden, menos yo».",
         "fr": "C’est pour ça qu’une loi, c’est bien. Ce n’est plus « tout le monde dans la classe a le droit, sauf moi ».",
-        "ja": "だから法律があるのはいいことです。そうすれば「クラスのみんなは使っていいのに、自分だけだめ」ということがなくなります。"
+        "ja": "だから法律があるのはいいことです。そうすれば「クラスのみんなは使っていいのに、自分だけだめ」ということがなくなります。",
+        "pt": "É por isso que uma lei é boa. Deixa de ser «toda a gente na turma pode, menos eu»."
        }
       }
      ]
@@ -1895,7 +2044,8 @@
       "de": "Wie kontrolliert man das Alter, ohne dass alle ihren Pass zeigen müssen? Darüber mache ich mir Sorgen.",
       "es": "¿Cómo se comprueba la edad sin que todo el mundo tenga que enseñar su pasaporte? Eso me preocupa.",
       "fr": "Comment vérifier l’âge sans que tout le monde doive montrer son passeport ? Cela m’inquiète.",
-      "ja": "全員にパスポートを見せてもらわずに、どうやって年齢を確認するのでしょうか？そこが心配です。"
+      "ja": "全員にパスポートを見せてもらわずに、どうやって年齢を確認するのでしょうか？そこが心配です。",
+      "pt": "Como se controla a idade sem que toda a gente tenha de mostrar o passaporte? É isso que me preocupa."
      },
      "antwoorden": [
       {
@@ -1906,7 +2056,8 @@
         "de": "Das ist eine berechtigte Frage. Eine Kontrolle muss die Privatsphäre schützen, sonst tauscht man ein Problem gegen ein anderes.",
         "es": "Es una pregunta justa. Un control debe proteger la privacidad; si no, cambias un problema por otro.",
         "fr": "C’est une question légitime. Un contrôle doit protéger la vie privée, sinon on échange un problème contre un autre.",
-        "ja": "もっともな疑問です。確認の方法はプライバシーを守るものでなければなりません。そうでないと、一つの問題を別の問題に取り替えるだけです。"
+        "ja": "もっともな疑問です。確認の方法はプライバシーを守るものでなければなりません。そうでないと、一つの問題を別の問題に取り替えるだけです。",
+        "pt": "É uma pergunta legítima. Um controlo tem de proteger a privacidade, senão trocas um problema por outro."
        }
       }
      ]
@@ -1921,7 +2072,8 @@
       "de": "In Europa ein gemeinsames Mindestalter für soziale Medien vereinbaren.",
       "es": "Acordar en Europa una sola edad mínima para las redes sociales.",
       "fr": "Fixer en Europe un seul âge minimum pour les réseaux sociaux.",
-      "ja": "SNSの最低年齢をヨーロッパで一つに決める。"
+      "ja": "SNSの最低年齢をヨーロッパで一つに決める。",
+      "pt": "Combinar na Europa uma só idade mínima para as redes sociais."
      },
      "toelichting": {
       "nl": "Een regel per land is makkelijk te omzeilen. Eén grens voor de hele Unie is duidelijker voor ouders en platforms.",
@@ -1929,7 +2081,8 @@
       "de": "Eine Regel pro Land ist leicht zu umgehen. Eine Grenze für die ganze Union ist klarer für Eltern und Plattformen.",
       "es": "Una norma por país es fácil de saltarse. Un solo límite para toda la Unión es más claro para padres y plataformas.",
       "fr": "Une règle par pays est facile à contourner. Une seule limite pour toute l’Union est plus claire pour les parents et les plateformes.",
-      "ja": "国ごとのルールは簡単にすり抜けられます。連合全体で一つの基準にすれば、親にもプラットフォームにもわかりやすくなります。"
+      "ja": "国ごとのルールは簡単にすり抜けられます。連合全体で一つの基準にすれば、親にもプラットフォームにもわかりやすくなります。",
+      "pt": "Uma regra por país é fácil de contornar. Um só limite para toda a União é mais claro para os pais e para as plataformas."
      },
      "steun": [
       "cafe_con_churros",
@@ -1945,7 +2098,8 @@
       "de": "Das Alter nur so kontrollieren, dass keine persönlichen Daten gespeichert werden.",
       "es": "Comprobar la edad solo de una forma que no guarde datos personales.",
       "fr": "Vérifier l’âge uniquement d’une manière qui ne conserve pas de données personnelles.",
-      "ja": "年齢の確認は、個人データを保存しない方法に限る。"
+      "ja": "年齢の確認は、個人データを保存しない方法に限る。",
+      "pt": "Controlar a idade apenas de uma forma que não guarde dados pessoais."
      },
      "toelichting": {
       "nl": "Bescherming van kinderen mag niet ten koste gaan van de privacy van iedereen.",
@@ -1953,7 +2107,8 @@
       "de": "Der Schutz von Kindern darf nicht auf Kosten der Privatsphäre aller gehen.",
       "es": "Proteger a los niños no puede hacerse a costa de la privacidad de todos.",
       "fr": "La protection des enfants ne doit pas se faire aux dépens de la vie privée de tous.",
-      "ja": "子どもを守るために、すべての人のプライバシーが犠牲になってはいけません。"
+      "ja": "子どもを守るために、すべての人のプライバシーが犠牲になってはいけません。",
+      "pt": "Proteger as crianças não pode ser feito à custa da privacidade de todas as pessoas."
      },
      "steun": [
       "kookaburra_laughs",
@@ -1970,7 +2125,8 @@
       "de": "Plattformen für junge Menschen sicherer machen, statt sie ganz auszuschließen.",
       "es": "Hacer las plataformas más seguras para los jóvenes, en lugar de dejarlos fuera del todo.",
       "fr": "Rendre les plateformes plus sûres pour les jeunes, au lieu de les en exclure complètement.",
-      "ja": "若者を完全に締め出すのではなく、プラットフォームを若者にとってより安全にする。"
+      "ja": "若者を完全に締め出すのではなく、プラットフォームを若者にとってより安全にする。",
+      "pt": "Tornar as plataformas mais seguras para jovens, em vez de os afastar por completo."
      },
      "toelichting": {
       "nl": "Denk aan geen eindeloos scrollen en geen meldingen 's nachts. Zo houden jongeren contact met vrienden zonder de slechte kanten.",
@@ -1978,7 +2134,8 @@
       "de": "Zum Beispiel kein endloses Scrollen und keine Benachrichtigungen in der Nacht. So bleiben junge Menschen mit Freunden in Kontakt, ohne die schlechten Seiten.",
       "es": "Por ejemplo, sin scroll infinito y sin notificaciones por la noche. Así los jóvenes siguen en contacto con sus amigos sin la parte mala.",
       "fr": "Par exemple, pas de défilement sans fin et pas de notifications la nuit. Ainsi, les jeunes gardent le contact avec leurs amis sans les mauvais côtés.",
-      "ja": "たとえば、終わりのないスクロールや夜間の通知をなくすことです。そうすれば若者は、悪い面に触れずに友だちとつながり続けられます。"
+      "ja": "たとえば、終わりのないスクロールや夜間の通知をなくすことです。そうすれば若者は、悪い面に触れずに友だちとつながり続けられます。",
+      "pt": "Por exemplo, sem scroll infinito e sem notificações à noite. Assim quem é jovem mantém o contacto com amigos sem os lados maus."
      },
      "steun": [
       "stille_denker",

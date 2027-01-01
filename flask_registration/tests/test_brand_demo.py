@@ -32,6 +32,7 @@ CLOSING = {
     'es': 'Esto es un ejemplo: las aportaciones son inventadas, los hechos tienen una fuente.',
     'fr': 'Ceci est un exemple\u00a0: les contributions sont inventées, les faits ont une source.',
     'ja': 'これは例です。投稿は架空のもので、事実には出典があります。',
+    'pt': 'Isto é um exemplo: as contribuições são inventadas, os factos têm uma fonte.',
 }
 
 

@@ -31,10 +31,11 @@ HINT = {
     'es': 'Todo el mundo puede ver este nombre. De 3 a 20 caracteres: letras, números, - y _',
     'fr': 'Tout le monde peut voir ce nom. 3 à 20 caractères\u00a0: lettres, chiffres, - et _',
     'ja': 'この名前は誰でも見ることができます。3〜20文字：英字、数字、-、_',
+    'pt': 'Qualquer pessoa pode ver este nome. 3 a 20 caracteres: letras, números, - e _',
 }
 AGE = {'en': 'I am 16 or older', 'nl': 'Ik ben 16 jaar of ouder', 'de': 'Ich bin 16 Jahre oder älter',
        'es': 'Tengo 16 años o más', 'fr': "J'ai 16 ans ou plus",
-       'ja': '16歳以上です'}
+       'ja': '16歳以上です', 'pt': 'Tenho 16 anos ou mais'}
 NEW_MSGIDS = ('I am 16 or older', 'Confirm that you are 16 or older to continue.', 'Hide password',
               'Everyone can see this name. 3 to 20 characters: letters, numbers, - and _',
               'Take part under your own name (optional)',

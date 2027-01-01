@@ -117,7 +117,8 @@ def display_name(iso2, lang):
         return own
     try:
         from babel import Locale
-        babel_name = Locale.parse(lang).territories.get(iso2)
+        from app import i18n
+        babel_name = Locale.parse(i18n.babel_locale(lang)).territories.get(iso2)
     except Exception:   # an unknown locale: fall back
         babel_name = None
     return babel_name or names.get('en') or iso2
