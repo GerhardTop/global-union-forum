@@ -1,9 +1,9 @@
 source,comment,context,en,en_plural,nl,nl_plural,translation,translation_plural
-app/templates/brands/gu/landenlijst.html:8 app/templates/brands/gu/manifest.html:2,"landenlijst, tekst 2 manifest, tekst 1",,The manifesto,,Het manifest,,マニフェスト,
-app/templates/brands/gu/manifest.html:11,"manifest, tekst 2",,The manifesto · August 2026,,Het manifest · augustus 2026,,マニフェスト · 2026年8月,
+app/templates/brands/gu/landenlijst.html:8 app/templates/brands/gu/manifest.html:2 app/templates/brands/gu/manifest.html:11,"landenlijst, tekst 2 manifest, tekst 1 manifest, tekst 2",,The manifesto,,Het manifest,,マニフェスト,
 app/templates/brands/gu/manifest.html:13,"manifest, titel",,A Global Union<br><em>for a growing number of functioning democracies</em>,,Een Globale Unie<br><em>voor steeds meer functionerende democratieën</em>,,Global Union<br><em>機能する民主主義国をさらに増やすために</em>,
 app/templates/brands/gu/manifest.html:16,"manifest, tekst 3",,"A first manifesto for a Global Union for democracy, freedom and peace.",,"Een eerste manifest voor een Globale Unie voor democratie, vrijheid en vrede.",,民主主義、自由、平和のためのGlobal Unionに向けた最初のマニフェスト。,
 app/templates/brands/gu/manifest.html:23,"manifest, tekst 4",,Written August 2026,,Geschreven augustus 2026,,2026年8月執筆,
+app/templates/brands/gu/manifest.html:24,"manifest, bijgewerkt",,Updated December 2026,,Bijgewerkt december 2026,,2026年12月更新,
 app/templates/brands/gu/manifest.html:25,"manifest, tekst 5",,8 minute read,,8 minuten lezen,,8分で読めます,
 app/templates/brands/gu/manifest.html:38 app/templates/brands/gu/manifest.html:39,"manifest, tekst 6 manifest, tekst 7",,In this manifesto,,In dit manifest,,このマニフェストの内容,
 app/templates/brands/gu/manifest.html:44 app/templates/brands/gu/manifest.html:92,"manifest, tekst 8 manifest, tekst 15",,Like-minded countries as a positive force,,Gelijkgezinde landen als positieve kracht,,前向きな力としての、価値観を共有する国々,

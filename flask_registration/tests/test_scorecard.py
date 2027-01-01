@@ -95,6 +95,25 @@ def test_the_texts_of_the_manifesto(client, lang):
         assert gone not in html, gone
 
 
+DATES = {
+    'nl': ('Het manifest', 'Geschreven augustus 2026 · Bijgewerkt december 2026 · 8 minuten lezen'),
+    'en': ('The manifesto', 'Written August 2026 · Updated December 2026 · 8 minute read'),
+}
+
+
+@pytest.mark.parametrize('lang', config.ENABLED_LANGUAGES)
+def test_the_dates_of_the_manifesto(client, lang):
+    """The small line above the title has no date; written, updated and the reading time are one line under it."""
+    hero = _page(client, '/manifest', lang).split('gu-manifest__hero"')[1].split('</section>')[0]
+    eyebrow = re.search(r'<p class="gu-eyebrow">(.*?)</p>', hero).group(1)
+    line = ' '.join(re.sub(r'<[^>]+>', ' ', hero.split('gu-manifest__metaDates">')[1]).split())
+    assert '2026' not in eyebrow and '·' not in eyebrow
+    parts = line.split(' · ')
+    assert len(parts) == 3 and '2026' in parts[0] and '2026' in parts[1] and '8' in parts[2]
+    if lang in DATES:
+        assert (eyebrow, line) == DATES[lang]
+
+
 HOME = {
     'nl': ('landen die democratisch zijn, mensenrechten respecteren en internationale afspraken nakomen, betalen lagere tarieven.',
            'Eén tarievensysteem met een score per land, op basis van waarden die wij delen: democratie, corruptiebestrijding, mensenrechten, klimaat en de internationale rechtsorde.',

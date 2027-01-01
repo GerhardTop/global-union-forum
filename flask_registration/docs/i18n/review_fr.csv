@@ -1,9 +1,9 @@
 source,comment,context,en,en_plural,nl,nl_plural,translation,translation_plural
-app/templates/brands/gu/landenlijst.html:8 app/templates/brands/gu/manifest.html:2,"landenlijst, tekst 2 manifest, tekst 1",,The manifesto,,Het manifest,,Le manifeste,
-app/templates/brands/gu/manifest.html:11,"manifest, tekst 2",,The manifesto · August 2026,,Het manifest · augustus 2026,,Le manifeste · août 2026,
+app/templates/brands/gu/landenlijst.html:8 app/templates/brands/gu/manifest.html:2 app/templates/brands/gu/manifest.html:11,"landenlijst, tekst 2 manifest, tekst 1 manifest, tekst 2",,The manifesto,,Het manifest,,Le manifeste,
 app/templates/brands/gu/manifest.html:13,"manifest, titel",,A Global Union<br><em>for a growing number of functioning democracies</em>,,Een Globale Unie<br><em>voor steeds meer functionerende democratieën</em>,,Une Global Union<br><em>pour toujours plus de démocraties qui fonctionnent</em>,
 app/templates/brands/gu/manifest.html:16,"manifest, tekst 3",,"A first manifesto for a Global Union for democracy, freedom and peace.",,"Een eerste manifest voor een Globale Unie voor democratie, vrijheid en vrede.",,"Un premier manifeste pour une Global Union au service de la démocratie, de la liberté et de la paix.",
 app/templates/brands/gu/manifest.html:23,"manifest, tekst 4",,Written August 2026,,Geschreven augustus 2026,,Écrit en août 2026,
+app/templates/brands/gu/manifest.html:24,"manifest, bijgewerkt",,Updated December 2026,,Bijgewerkt december 2026,,Mis à jour en décembre 2026,
 app/templates/brands/gu/manifest.html:25,"manifest, tekst 5",,8 minute read,,8 minuten lezen,,8 minutes de lecture,
 app/templates/brands/gu/manifest.html:38 app/templates/brands/gu/manifest.html:39,"manifest, tekst 6 manifest, tekst 7",,In this manifesto,,In dit manifest,,Dans ce manifeste,
 app/templates/brands/gu/manifest.html:44 app/templates/brands/gu/manifest.html:92,"manifest, tekst 8 manifest, tekst 15",,Like-minded countries as a positive force,,Gelijkgezinde landen als positieve kracht,,"Des pays partageant les mêmes valeurs, une force positive",

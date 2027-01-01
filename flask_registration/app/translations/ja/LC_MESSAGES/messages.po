@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:31+0100\n"
+"POT-Creation-Date: 2027-01-01 14:50+0100\n"
 "PO-Revision-Date: 2026-12-30 17:57+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -5147,8 +5147,10 @@ msgstr "国の一覧"
 
 #. landenlijst, tekst 2
 #. manifest, tekst 1
+#. manifest, tekst 2
 #: app/templates/brands/gu/landenlijst.html:8
 #: app/templates/brands/gu/manifest.html:2
+#: app/templates/brands/gu/manifest.html:11
 msgid "The manifesto"
 msgstr "マニフェスト"
 
@@ -5217,11 +5219,6 @@ msgstr "関税"
 msgid "Global Union level"
 msgstr "Global Unionの水準"
 
-#. manifest, tekst 2
-#: app/templates/brands/gu/manifest.html:11
-msgid "The manifesto · August 2026"
-msgstr "マニフェスト · 2026年8月"
-
 #. manifest, titel
 #: app/templates/brands/gu/manifest.html:13
 msgid "A Global Union<br><em>for a growing number of functioning democracies</em>"
@@ -5236,6 +5233,11 @@ msgstr "民主主義、自由、平和のためのGlobal Unionに向けた最初
 #: app/templates/brands/gu/manifest.html:23
 msgid "Written August 2026"
 msgstr "2026年8月執筆"
+
+#. manifest, bijgewerkt
+#: app/templates/brands/gu/manifest.html:24
+msgid "Updated December 2026"
+msgstr "2026年12月更新"
 
 #. manifest, tekst 5
 #: app/templates/brands/gu/manifest.html:25

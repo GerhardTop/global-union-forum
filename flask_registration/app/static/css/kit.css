@@ -1596,6 +1596,11 @@ select[size="0"]:not([multiple]) {
   align-items: center;
   gap: 12px;
 }
+/* Written, updated, reading time: running text, so that it takes at most two
+   lines on a phone. */
+.gu-manifest__metaDates { display: block; }
+.gu-manifest__metaDot { margin: 0 8px; }
+@media (max-width: 480px) { .gu-manifest__metaDot { margin: 0 1px; } }
 .gu-manifest__metaAuthor {
   font-weight: 600;
   color: var(--gu-fg-2);

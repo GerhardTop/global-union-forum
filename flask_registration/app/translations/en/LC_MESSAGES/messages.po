@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Global Union Forum 1.0\n"
 "Report-Msgid-Bugs-To: info@globalunionforum.org\n"
-"POT-Creation-Date: 2026-12-31 18:31+0100\n"
+"POT-Creation-Date: 2027-01-01 14:50+0100\n"
 "PO-Revision-Date: 2026-06-10 12:00+0000\n"
 "Last-Translator: Gerhard Top <info@globalunionforum.org>\n"
 "Language: en\n"
@@ -5165,8 +5165,10 @@ msgstr "Country overview"
 
 #. landenlijst, tekst 2
 #. manifest, tekst 1
+#. manifest, tekst 2
 #: app/templates/brands/gu/landenlijst.html:8
 #: app/templates/brands/gu/manifest.html:2
+#: app/templates/brands/gu/manifest.html:11
 msgid "The manifesto"
 msgstr "The manifesto"
 
@@ -5235,11 +5237,6 @@ msgstr "Tariff"
 msgid "Global Union level"
 msgstr "Global Union level"
 
-#. manifest, tekst 2
-#: app/templates/brands/gu/manifest.html:11
-msgid "The manifesto · August 2026"
-msgstr "The manifesto · August 2026"
-
 #. manifest, titel
 #: app/templates/brands/gu/manifest.html:13
 msgid "A Global Union<br><em>for a growing number of functioning democracies</em>"
@@ -5254,6 +5251,11 @@ msgstr "A first manifesto for a Global Union for democracy, freedom and peace."
 #: app/templates/brands/gu/manifest.html:23
 msgid "Written August 2026"
 msgstr "Written August 2026"
+
+#. manifest, bijgewerkt
+#: app/templates/brands/gu/manifest.html:24
+msgid "Updated December 2026"
+msgstr "Updated December 2026"
 
 #. manifest, tekst 5
 #: app/templates/brands/gu/manifest.html:25

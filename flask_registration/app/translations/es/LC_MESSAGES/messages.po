@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 18:31+0100\n"
+"POT-Creation-Date: 2027-01-01 14:50+0100\n"
 "PO-Revision-Date: 2026-11-22 14:15+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -5161,8 +5161,10 @@ msgstr "Panorama de países"
 
 #. landenlijst, tekst 2
 #. manifest, tekst 1
+#. manifest, tekst 2
 #: app/templates/brands/gu/landenlijst.html:8
 #: app/templates/brands/gu/manifest.html:2
+#: app/templates/brands/gu/manifest.html:11
 msgid "The manifesto"
 msgstr "El manifiesto"
 
@@ -5231,11 +5233,6 @@ msgstr "Arancel"
 msgid "Global Union level"
 msgstr "Nivel Global Union"
 
-#. manifest, tekst 2
-#: app/templates/brands/gu/manifest.html:11
-msgid "The manifesto · August 2026"
-msgstr "El manifiesto · agosto de 2026"
-
 #. manifest, titel
 #: app/templates/brands/gu/manifest.html:13
 msgid "A Global Union<br><em>for a growing number of functioning democracies</em>"
@@ -5250,6 +5247,11 @@ msgstr "Un primer manifiesto por una Global Union para la democracia, la liberta
 #: app/templates/brands/gu/manifest.html:23
 msgid "Written August 2026"
 msgstr "Escrito en agosto de 2026"
+
+#. manifest, bijgewerkt
+#: app/templates/brands/gu/manifest.html:24
+msgid "Updated December 2026"
+msgstr "Actualizado en diciembre de 2026"
 
 #. manifest, tekst 5
 #: app/templates/brands/gu/manifest.html:25
