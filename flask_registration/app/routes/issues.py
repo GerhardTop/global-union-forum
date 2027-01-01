@@ -644,6 +644,7 @@ def proposal(issue_id, proposal_id):
                            supported=supported, can_support=ip.can_support(proposal, current_user, count, supported),
                            can_revise=ip.can_revise(proposal, current_user), errors=errors, form_data=data,
                            can_withdraw=_can_withdraw(proposal),
+                           withdraw_until_vote=issues.voting_ends_withdrawing(proposal),
                            links=links, can_link=ip.can_link(proposal, current_user),
                            can_unlink=lambda row: ip.can_unlink(row, current_user),
                            candidates=[f for f in issue_facts if f.id not in linked_ids],
@@ -1380,11 +1381,11 @@ def _fact_box(issue, facts, state=None):
 
 def _can_withdraw(proposal):
     """Delete rights step 3: the author's own quiet "withdraw" on the public
-    proposal page, only while the proposal has no reactions at all. Moderators
+    proposal page, only before the vote and while the proposal has no reactions at all. Moderators
     and admins delete from the manage screen, not here."""
     return (current_user.is_authenticated and proposal.created_by_id is not None
             and proposal.created_by_id == current_user.id
-            and not issues.summary_is_fixed(proposal)
+            and not issues.withdrawing_is_over(proposal)
             and issues.can_delete_proposal(current_user, proposal)
             and not Post.query.filter_by(issue_proposal_id=proposal.id).first())
 

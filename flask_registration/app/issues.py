@@ -862,10 +862,22 @@ def can_hide_proposal(user, proposal):
     return False
 
 
-def summary_is_fixed(proposal):
-    """FINAL_VOTE_PHASE: from the final vote on, the summary proposal stays as it
-    is; whoever made it cannot withdraw it with the votes on it."""
-    return proposal.is_final and proposal.issue.has_final_phase and proposal.issue.phase != 'samenvatten'
+def voting_ends_withdrawing(proposal):
+    """Whether whoever made this proposal loses the right to withdraw it when
+    voting on it begins. Not without a voting phase, and not for a summary
+    proposal without a phase of its own for the final vote (voted on from the start)."""
+    return proposal.issue.has_final_phase if proposal.is_final else proposal.issue.has_voting
+
+
+def withdrawing_is_over(proposal):
+    """From the vote on it on, also in the phases after, a proposal stays as it
+    is: whoever made it cannot withdraw it with the votes on it."""
+    issue = proposal.issue
+    if not voting_ends_withdrawing(proposal):
+        return False
+    if proposal.is_final:
+        return issue.phase != 'samenvatten'
+    return issue.phase == 'stemmen' or issue.voting_over
 
 
 def can_delete_proposal(user, proposal):
@@ -876,9 +888,9 @@ def can_delete_proposal(user, proposal):
     if (_is_moderator(user) and _owns_issue(user, proposal.issue)
             and delete_setting('delete.moderator_can_delete_own_issue_proposals')):
         return True
-    # The author, only while nobody has reacted (any reaction counts, also hidden ones).
+    # The author, only before the vote and while nobody has reacted (any reaction counts, also hidden ones).
     if proposal.created_by_id is not None and proposal.created_by_id == user.id:
-        if summary_is_fixed(proposal):
+        if withdrawing_is_over(proposal):
             return False
         return Post.query.filter_by(issue_proposal_id=proposal.id).count() == 0
     return False

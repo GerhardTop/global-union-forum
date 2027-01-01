@@ -322,12 +322,17 @@
           {%- endif %}
         </section>
 
-        {# Delete rights step 3: the author may withdraw their own proposal while
-           nobody has reacted. Moderation (hiding, deleting) is on the manage screen. #}
+        {# Delete rights step 3: the author may withdraw their own proposal until the
+           vote on it begins, while nobody has reacted. Moderation (hiding, deleting) is on the manage screen. #}
         {% if can_withdraw %}
         <p class="gu-pv__withdraw" id="intrekken">
           <a href="{{ url_for('issues.delete_proposal', issue_id=issue.id, proposal_id=proposal.id) }}">{{ _('Withdraw proposal') }}</a>
+          {% if withdraw_until_vote %}
+          {# TRANSLATORS: next to the link "Withdraw proposal"; withdrawing is possible until the voting phase begins, and only while the proposal has no reactions. #}
+          <span>{{ _('You can withdraw your own proposal until voting begins, as long as nobody has reacted yet.') }}</span>
+          {% else %}
           <span>{{ _('You can withdraw your own proposal as long as nobody has reacted yet.') }}</span>
+          {% endif %}
         </p>
         {% endif %}
         </div>

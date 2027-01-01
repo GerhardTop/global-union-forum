@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 19:13+0100\n"
+"POT-Creation-Date: 2027-01-01 19:29+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -2298,8 +2298,8 @@ msgstr "Faits"
 
 #. TRANSLATORS: figures page: proposals made in the month.
 #: app/routes/admin.py:873 app/routes/admin.py:1090
-#: app/templates/issues/proposal.html:61 app/templates/issues/proposal.html:341
-#: app/templates/issues/proposal.html:343 app/templates/issues/show.html:100
+#: app/templates/issues/proposal.html:61 app/templates/issues/proposal.html:346
+#: app/templates/issues/proposal.html:348 app/templates/issues/show.html:100
 #: app/templates/issues/show.html:161 app/templates/issues/show.html:163
 #: app/templates/issues/show.html:164 app/templates/issues/show.html:206
 #: app/templates/moderator/beheer.html:107
@@ -2601,43 +2601,43 @@ msgstr "Merci. Un modérateur va examiner votre recours ; le fait reste visible
 msgid "This event has ended. You can no longer add new issues."
 msgstr "Cet événement est terminé. Vous ne pouvez plus ajouter de nouveaux dossiers."
 
-#: app/routes/issues.py:781
+#: app/routes/issues.py:782
 msgid "You already support this proposal."
 msgstr "Vous soutenez déjà cette proposition."
 
-#: app/routes/issues.py:852
+#: app/routes/issues.py:853
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Choisissez au moins un fait qui n'est pas encore lié."
 
-#: app/routes/issues.py:1009 app/routes/issues.py:1029
+#: app/routes/issues.py:1010 app/routes/issues.py:1030
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "Le texte peut compter au maximum %(n)s caractères."
 
-#: app/routes/issues.py:1061
+#: app/routes/issues.py:1062
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Cochez la case pour confirmer que vous voulez rouvrir le dossier."
 
 #. TRANSLATORS: error under the field "Which chart do you want?" (Other chart,
 #. Ask for a chart).
-#: app/routes/issues.py:1149
+#: app/routes/issues.py:1150
 #, python-format
 msgid "Write which chart you want, in at most %(num)d characters."
 msgstr "Écrivez quel graphique vous voulez, en %(num)d caractères au plus."
 
-#: app/routes/issues.py:1229
+#: app/routes/issues.py:1230
 msgid "Type the exact title to confirm."
 msgstr "Saisissez le titre exact pour confirmer."
 
-#: app/routes/issues.py:1242
+#: app/routes/issues.py:1243
 msgid "The issue has been deleted."
 msgstr "Le dossier a été supprimé."
 
-#: app/routes/issues.py:1271
+#: app/routes/issues.py:1272
 msgid "Type the exact text to confirm."
 msgstr "Saisissez le texte exact pour confirmer."
 
-#: app/routes/issues.py:1278
+#: app/routes/issues.py:1279
 msgid "The proposal has been deleted."
 msgstr "La proposition a été supprimée."
 
@@ -9234,7 +9234,7 @@ msgstr "Plus de soutiens"
 #: app/templates/issues/_proposals_big.html:52
 #: app/templates/issues/proposal.html:249
 #: app/templates/issues/proposal.html:273
-#: app/templates/issues/proposal.html:351
+#: app/templates/issues/proposal.html:356
 #, python-format
 msgid "Version %(n)s"
 msgstr "Version %(n)s"
@@ -9554,7 +9554,7 @@ msgstr "Fin proche"
 
 #: app/templates/issues/index.html:171 app/templates/issues/proposal.html:102
 #: app/templates/issues/proposal.html:136
-#: app/templates/issues/proposal.html:356 app/templates/issues/show.html:125
+#: app/templates/issues/proposal.html:361 app/templates/issues/show.html:125
 #: app/templates/issues/show.html:126 app/templates/issues/show.html:206
 #: app/templates/issues/show.html:207
 msgid "Show more"
@@ -9915,11 +9915,17 @@ msgstr "Écrivez une réaction…"
 msgid "Withdraw proposal"
 msgstr "Retirer la proposition"
 
-#: app/templates/issues/proposal.html:330
+#. next to the link "Withdraw proposal"; withdrawing is possible until the
+#. voting phase begins, and only while the proposal has no reactions.
+#: app/templates/issues/proposal.html:332
+msgid "You can withdraw your own proposal until voting begins, as long as nobody has reacted yet."
+msgstr "Vous pouvez retirer votre propre proposition jusqu'au début du vote, tant que personne n'y a réagi."
+
+#: app/templates/issues/proposal.html:334
 msgid "You can withdraw your own proposal as long as nobody has reacted yet."
 msgstr "Vous pouvez retirer votre propre proposition tant que personne n'y a réagi."
 
-#: app/templates/issues/proposal.html:342 app/templates/issues/show.html:162
+#: app/templates/issues/proposal.html:347 app/templates/issues/show.html:162
 msgid "New proposal"
 msgstr "Nouvelle proposition"
 

@@ -532,3 +532,6 @@ msgstr "Lisez la recommandation de synthèse"
 
 msgid "Respond to the summary proposal"
 msgstr "Réagissez à la recommandation de synthèse"
+
+msgid "You can withdraw your own proposal until voting begins, as long as nobody has reacted yet."
+msgstr "Vous pouvez retirer votre propre recommandation jusqu'au début du vote, tant que personne n'y a réagi."

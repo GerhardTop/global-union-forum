@@ -544,3 +544,6 @@ msgstr "Read the summary recommendation"
 
 msgid "Respond to the summary proposal"
 msgstr "Respond to the summary recommendation"
+
+msgid "You can withdraw your own proposal until voting begins, as long as nobody has reacted yet."
+msgstr "You can withdraw your own recommendation until voting begins, as long as nobody has reacted yet."

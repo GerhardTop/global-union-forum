@@ -564,3 +564,6 @@ msgstr "まとめの提言を読む"
 
 msgid "Respond to the summary proposal"
 msgstr "まとめの提言にコメントする"
+
+msgid "You can withdraw your own proposal until voting begins, as long as nobody has reacted yet."
+msgstr "投票が始まるまでは、まだ誰も反応していなければ、自分の提言を取り下げることができます。"

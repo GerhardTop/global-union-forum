@@ -88,7 +88,7 @@ def test_withdraw_only_for_the_author_without_reactions(app, db, world):
     delete = f'href="/vraagstuk/{w["issue"].id}/voorstel/{proposal.id}/verwijderen"'
     page = _html(app, w['author'], path)
     assert 'Voorstel intrekken' in page and delete in page
-    assert 'Je kunt je eigen voorstel intrekken zolang er nog geen reacties zijn.' in page
+    assert 'Je kunt je eigen voorstel intrekken tot het stemmen begint, zolang er nog geen reacties zijn.' in page
     assert 'Withdraw proposal' in _html(app, w['author'], path, 'en')
     # Moderators and admins delete from the manage screen: nothing here, and the old block is gone.
     for who in ('mod', 'senior', 'admin', 'contributor', None):

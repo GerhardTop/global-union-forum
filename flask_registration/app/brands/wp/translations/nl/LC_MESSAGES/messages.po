@@ -544,3 +544,6 @@ msgstr "Lees de samenvattende aanbeveling"
 
 msgid "Respond to the summary proposal"
 msgstr "Reageer op de samenvattende aanbeveling"
+
+msgid "You can withdraw your own proposal until voting begins, as long as nobody has reacted yet."
+msgstr "Je kunt je eigen aanbeveling intrekken tot het stemmen begint, zolang er nog geen reacties zijn."

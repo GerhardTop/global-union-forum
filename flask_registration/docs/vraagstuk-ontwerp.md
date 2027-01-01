@@ -7,7 +7,7 @@ Naamgeving: nl "Vraagstuk", en "Issue". Het menu heet "Denk mee" (en "Have your 
 ## Het model in het kort
 Een vraagstuk is een bak met één gedeelde discussie en één tijdlijn. Uit de discussie ontstaan voorstellen; die worden per stuk verfijnd en gestemd. Daarna kan de initiatiefnemer in een eigen fase op basis van alle voorstellen en de discussie het vraagstuk aanpassen en een samenvattend voorstel doen, waarover de deelnemers opnieuw stemmen. Dat is optioneel per vraagstuk (de aan/uit-keuze bij het starten). Het vervolg is de nazorg. Feiten en onderzoek staan gedeeld op vraagstuk-niveau en kunnen aan voorstellen gekoppeld worden.
 
-Een voorstel doen en steunen kan alleen in de feitenfase. Daarna ligt de stemlijst vast. In de bijstelfase stelt alleen de inbrenger bestaande voorstellen bij.
+Een voorstel doen en steunen kan alleen in de feitenfase. Daarna ligt de stemlijst vast. In de bijstelfase stelt alleen de inbrenger bestaande voorstellen bij. De inbrenger kan een eigen voorstel zonder reacties intrekken tot de fase Stemmen begint; daarna niet meer, ook niet in de fasen erna (besluit Gerhard, 1 januari 2027, `issues.withdrawing_is_over`). Zonder stemfase kan het zolang niemand reageerde. Moderatoren en beheerders houden hun rechten.
 
 ## Bestaand schema waarop we bouwen (aangetroffen in stap 1)
 - Een voorstel (proposals) hangt aan precies één gesprek via thread_id. De stelling is de titel van dat gesprek.
