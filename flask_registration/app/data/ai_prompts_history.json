@@ -383,6 +383,14 @@
    ]
   }
  ],
+ "language:it": [
+  {
+   "date": "2027-01-01",
+   "text": [
+    "Scrivi tutta la tua risposta in italiano. Non usare parole o espressioni inglesi. Non mescolare le lingue. Dai del tu alla persona, mai del Lei."
+   ]
+  }
+ ],
  "language:ja": [
   {
    "date": "2026-12-30",
@@ -462,6 +470,21 @@
     "- \"Proposition de synthèse\": a summary proposal, the proposal that sums up the outcome of the discussion.",
     "- \"Affirmation\": a statement, the short text of a proposal that people vote on.",
     "- \"Contribution\": a contribution, a message of a participant in the discussion.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:gu:it": [
+  {
+   "date": "2027-01-01",
+   "text": [
+    "When the text addresses the reader, use the informal \"tu\" (tu puoi, il tuo account), never \"Lei\".",
+    "This platform has its own Italian words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Questione\": an issue, the question or problem that participants work on together.",
+    "- \"Proposta\": a proposal, an answer to an issue that participants discuss and vote on.",
+    "- \"Proposta di sintesi\": a summary proposal, the proposal that sums up the outcome of the discussion.",
+    "- \"Affermazione\": a statement, the short text of a proposal that people vote on.",
+    "- \"Contributo\": a contribution, a message of a participant in the discussion.",
     "Use these words only when the text means that part of the platform. In every other case, translate as usual."
    ]
   }
@@ -566,6 +589,34 @@
     "- \"Recommandation de synthèse\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
     "- \"Affirmation\": a statement, the short text of a recommendation that people vote on.",
     "- \"Contribution\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  }
+ ],
+ "translate_rule:wp:it": [
+  {
+   "date": "2027-01-01",
+   "text": [
+    "When the text addresses the reader, use the informal \"tu\" (tu puoi, il tuo account), never \"Lei\".",
+    "This platform has its own Italian words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Questione\": an issue, the question or problem that participants work on together.",
+    "- \"Proposta\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Proposta di sintesi\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"Affermazione\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Contributo\": a contribution, a message of a participant in the dialogue.",
+    "Use these words only when the text means that part of the platform. In every other case, translate as usual."
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "text": [
+    "When the text addresses the reader, use the informal \"tu\" (tu puoi, il tuo account), never \"Lei\".",
+    "This platform has its own Italian words for its parts. Give them the capitals, plural and endings the sentence needs:",
+    "- \"Questione\": an issue, the question or problem that participants work on together.",
+    "- \"Raccomandazione\": a recommendation, an answer to an issue that participants discuss and vote on.",
+    "- \"Raccomandazione di sintesi\": a summary recommendation, the recommendation that sums up the outcome of the dialogue.",
+    "- \"Affermazione\": a statement, the short text of a recommendation that people vote on.",
+    "- \"Contributo\": a contribution, a message of a participant in the dialogue.",
     "Use these words only when the text means that part of the platform. In every other case, translate as usual."
    ]
   }

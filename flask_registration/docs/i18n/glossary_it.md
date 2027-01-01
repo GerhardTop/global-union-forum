@@ -169,3 +169,6 @@ Loop bij de landnamen ook de Babel-namen na die een toevoeging tussen haakjes of
 - Sorteren in een gesprek: Migliori en Cronologico.
 - Verhaal op de pagina Over ons: passato remoto en passato prossimo door elkaar; "la Land Rover".
 - "raccomandazione" (Wikipolitics) kan ook "voorspraak, kruiwagen" betekenen.
+- Landen: eigen namen Repubblica Ceca (Babel: Cechia), Myanmar en Congo-Kinshasa; twijfel bij "alle Bahamas/Maldive/Seychelles/Figi/Comore" tegenover "nelle", en bij "a Haiti", "a Vanuatu" tegenover "in".
+- Wikipolitics: "discutere" en "proporre" komen niet voor; "parlare", "confrontarsi" en "chi ha scritto la raccomandazione" in de plaats. "Pensa con noi" heet bij Wikipolitics "Questioni", zoals in de andere talen.
+- Voorbeeldvraagstukken: "bambine e bambini" uitgeschreven voor kinderen; "i medici giovani", "i grandi produttori" blijven mannelijk; zomertijd en wintertijd als ora legale en ora solare.

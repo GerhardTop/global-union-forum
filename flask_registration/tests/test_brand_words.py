@@ -38,6 +38,8 @@ WORDS = {
     ('wp', 'ja'): re.compile(r'提案|議論'),
     # January 2027: Portuguese (recomendação for proposta, diálogo for discussão).
     ('wp', 'pt'): re.compile(r'propost|discuss|discut|debat', re.I),
+    # January 2027: Italian (raccomandazione for proposta, dialogo for discussione).
+    ('wp', 'it'): re.compile(r'propost|propor|discuss|discut|dibatt', re.I),
 }
 LANGUAGES = list(config.ENABLED_LANGUAGES)
 

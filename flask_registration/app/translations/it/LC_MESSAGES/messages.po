@@ -6122,7 +6122,7 @@ msgstr "Un'assemblea online aperta a chiunque"
 #: app/templates/brands/wp/about.html:35
 #, python-format
 msgid "On %(site)s we work out together what works, for issues in your neighbourhood, your region, your country and the world. The participants bring in those issues themselves."
-msgstr "Su %(site)s cerchiamo insieme cosa funziona, per questioni del tuo quartiere, della tua regione, del tuo paese e del mondo. Sono le persone che partecipano a proporre queste questioni."
+msgstr "Su %(site)s cerchiamo insieme cosa funziona, per questioni del tuo quartiere, della tua regione, del tuo paese e del mondo. Sono le persone che partecipano a portare queste questioni."
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
 #: app/templates/brands/wp/about.html:39
