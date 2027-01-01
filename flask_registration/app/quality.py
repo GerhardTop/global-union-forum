@@ -279,7 +279,10 @@ _TRANSLATE_TASK = '<source>\n{source}\n</source>'
 
 # Openings of a reply instead of a translation (also in the target languages).
 _REPLY_OPENINGS = ('Sorry', 'As an AI', 'Here is', "Here's", 'Here are', 'Translation:',
-                   'Lo siento', 'Hier ist', 'Voici', 'Aqu\u00ed est\u00e1', 'Hier is')
+                   'Lo siento', 'Hier ist', 'Voici', 'Aqu\u00ed est\u00e1', 'Hier is',
+                   # Japanese and Korean: "I am sorry", "the following is", "translation:".
+                   '\u7533\u3057\u8a33', '\u4ee5\u4e0b\u306f', '\u7ffb\u8a33\uff1a', '\u7ffb\u8a33:',
+                   '\uc8c4\uc1a1\ud569\ub2c8\ub2e4', '\ub2e4\uc74c\uc740', '\ubc88\uc5ed:')
 # A first person opening: never right for a short field (a title does not
 # start with "I"), but a text often does ("Ik steun ..." is "I support ...").
 _FIRST_PERSON = ('I ', "I'm", 'Ich ', 'Je ')
@@ -290,6 +293,28 @@ _ASSISTANT = re.compile(r"^(?:I|I'm|I am|Ich|Je)\b.{0,60}?(?:appreciate your|not
 _QUOTES = ('"', "'", '\u201c', '\u201d', '\u2018', '\u2019', '\u00ab', '\u00bb', '\u201e')
 
 
+# The length of a source for the length checks: a character of Japanese or
+# Chinese (kanji, hiragana, katakana, their punctuation and full-width forms)
+# counts as 2 letters, one of Korean (hangul) as WEIGHT_HANGUL; every other
+# character as 1. Measured on real translations (30 December 2026 and
+# 1 January 2027): a Japanese character becomes a median of 2.2 letters in
+# English, German or French, a hangul syllable 2.3 (with the spaces as
+# ordinary characters). Without the weight a
+# good translation of a short Japanese title fell over the limit.
+_CJK = re.compile(r'[\u3000-\u303f\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]')
+_HANGUL = re.compile(r'[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]')
+WEIGHT_CJK = 2
+WEIGHT_HANGUL = 2
+
+
+def source_length(text):
+    """The weighted length of a source (see above); a text without those
+    characters has its ordinary length."""
+    cjk = len(_CJK.findall(text))
+    hangul = len(_HANGUL.findall(text))
+    return len(text) + (WEIGHT_CJK - 1) * cjk + (WEIGHT_HANGUL - 1) * hangul
+
+
 def translation_problem(source, answer, kind='text'):
     """Why `answer` is no usable translation of `source`, or None when it is.
     The one place for the checks of the translation route (before saving, and
@@ -298,6 +323,10 @@ def translation_problem(source, answer, kind='text'):
     - 'short': more than one line, or starts with "#", "*", ">" or a quote the
       source does not start with, or longer than max(3 x source, source + 40);
     - 'text': longer than max(3 x source, source + 400);
+    - "source" in those limits is its weighted length (source_length): a
+      Japanese, Chinese or Korean character counts for more than one letter,
+      because those languages write much shorter; a source without them is
+      measured as before;
     - both: starts like a reply instead of a translation ("Sorry", "Here is",
       "Voici", "Hier ist" ...); a short field also when it starts in the first
       person ("I ", "Ich ", "Je "), a text only when the first person goes on
@@ -317,6 +346,7 @@ def translation_problem(source, answer, kind='text'):
                 return f'starts like a reply ({opening.strip()!r})'
         if kind != 'short' and _ASSISTANT.match(answer):
             return 'starts like a reply (the assistant speaking)'
+    length = source_length(source)
     if kind == 'short':
         if '\n' in answer:
             return 'more than one line'
@@ -324,9 +354,9 @@ def translation_problem(source, answer, kind='text'):
             return f'starts with {answer[0]!r}'
         if answer[0] in _QUOTES and not source[:1] in _QUOTES:
             return 'starts with a quote'
-        if len(answer) > max(3 * len(source), len(source) + 40):
+        if len(answer) > max(3 * length, length + 40):
             return 'too long for a short field'
-    elif len(answer) > max(3 * len(source), len(source) + 400):
+    elif len(answer) > max(3 * length, length + 400):
         return 'too long'
     return None
 

@@ -227,3 +227,83 @@ def test_check_and_remove_stored_translations(app, db, make_user):
         content_i18n.invalidate(post)
         db.session.delete(post)
         db.session.commit()
+
+
+# ── Japanese, Chinese and Korean sources weigh more (1 January 2027) ───────
+
+def _old_problem(source, answer, kind):
+    """The length rule before 1 January 2027: every character counts as one letter."""
+    source, answer = source.strip(), answer.strip()
+    if kind == 'short':
+        return len(answer) > max(3 * len(source), len(source) + 40)
+    return len(answer) > max(3 * len(source), len(source) + 400)
+
+
+GOOD_FROM_CJK = [
+    # A short Japanese title from the demo of Wikipolitics, and its translations.
+    ('エビ漁は多くの稚魚も捕ってしまう',
+     ['Shrimp fishing also catches many young fish',
+      'Die Krabbenfischerei fängt auch viele Jungfische mit',
+      'La pêche à la crevette capture beaucoup de jeunes poissons']),
+    ('休み時間について生徒の意見は分かれている',
+     ['Students are divided about the break time',
+      'Die Schülerinnen und Schüler sind bei der Pause geteilter Meinung',
+      'Les élèves sont partagés sur la récréation et les pauses de midi']),
+    # Korean, with spaces between the words.
+    ('새우잡이로 어린 물고기도 많이 잡힌다',
+     ['Shrimp fishing also catches a great many young fish in the Wadden Sea',
+      'Bei der Krabbenfischerei werden auch viele junge Fische gefangen',
+      'La pêche à la crevette capture aussi beaucoup de jeunes poissons']),
+    ('학생들의 쉬는 시간 의견이 갈린다',
+     ['Students are divided about what to do with the break times at school',
+      'Die Meinungen der Schülerinnen und Schüler zur Pause gehen auseinander',
+      "Les avis des élèves sur les pauses à l'école sont très partagés"]),
+]
+
+
+@pytest.mark.parametrize('source,answers', GOOD_FROM_CJK, ids=['ja shrimp', 'ja break', 'ko shrimp', 'ko break'])
+def test_a_good_translation_of_a_short_cjk_title_passes(source, answers):
+    assert any(_old_problem(source, answer, 'short') for answer in answers), 'no longer an example of the old refusal'
+    for answer in answers:
+        assert quality.translation_problem(source, answer, 'short') is None, answer
+
+
+def test_a_japanese_title_with_a_far_too_long_answer_is_still_refused():
+    source = 'エビ漁は多くの稚魚も捕ってしまう'
+    answer = 'Shrimp fishing also catches many young fish. ' * 4
+    assert quality.translation_problem(source, answer.strip(), 'short') == 'too long for a short field'
+    text = '稚魚が減っています。' * 5
+    assert quality.translation_problem(text, 'Fewer young fish. ' * 60, 'text') == 'too long'
+
+
+@pytest.mark.parametrize('answer,opening', [
+    ('申し訳ありませんが、この文章は翻訳できません。', '申し訳'),
+    ('以下は翻訳です：エビ漁', '以下は'),
+    ('翻訳：エビ漁は多くの稚魚も捕ってしまう', '翻訳：'),
+    ('죄송합니다. 번역할 수 없습니다.', '죄송합니다'),
+    ('다음은 번역입니다: 새우잡이', '다음은'),
+    ('번역: 새우잡이로 어린 물고기도 많이 잡힌다', '번역:'),
+])
+def test_a_japanese_or_korean_reply_is_refused(answer, opening):
+    for kind in ('short', 'text'):
+        assert quality.translation_problem('Shrimp fishing also catches many young fish', answer, kind) \
+            == f'starts like a reply ({opening!r})'
+
+
+def test_a_source_that_itself_starts_that_way_is_fine():
+    assert quality.translation_problem('Sorry, I was late to the meeting', '申し訳ありません、会議に遅れました', 'text') is None
+    assert quality.translation_problem('以下は私の意見です。', '다음은 제 의견입니다.', 'text') is None
+    assert quality.translation_problem('Translation quality in the EU', '翻訳の質', 'short') is None
+
+
+def test_a_latin_source_keeps_exactly_the_old_outcome():
+    """Without Japanese, Chinese or Korean characters the weighted length is the
+    ordinary length, at every size around the limits."""
+    for source in ('Hi', 'Shrimp fishing', 'Les élèves sont partagés', 'Ein Satz. ' * 30, 'Ça va ? Ľ ŵ ß Ø', 'x' * 500):
+        assert quality.source_length(source) == len(source)
+        for size in range(1, 2200, 7):
+            answer = ('a' * size)
+            for kind in ('short', 'text'):
+                problem = quality.translation_problem(source, answer, kind)
+                too_long = problem in ('too long for a short field', 'too long')
+                assert too_long == _old_problem(source, answer, kind), (source, size, kind)
