@@ -13,7 +13,7 @@
   ('vervolg', _('Follow-up'), _('The outcome and what happens next.')),
 ] %}
 {#- Step 1u: the link to the explainer video next to the bar, or under it on the right. #}
-{%- set ex = explainer_video() %}{% if ex %}{% from '_explainer.html' import issue_link with context %}<div class="gu-phasebar__wrap">{% endif %}
+{%- set ex = explainer_issue() %}{% if ex %}{% from '_explainer.html' import issue_link with context %}<div class="gu-phasebar__wrap">{% endif %}
 <ol class="gu-proposal-steps" aria-label="{{ _('Phases of the proposal') }}">
   {% for key, title, explanation in steps %}
   {% set state = 'current' if loop.index0 == proposal.phase_index else ('done' if loop.index0 < proposal.phase_index else 'todo') %}

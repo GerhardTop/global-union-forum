@@ -73,6 +73,8 @@ RULES = (
     Rule('BACKGROUND_FIGURES', 'bool', CONFIG),
     Rule('EUROSTAT_FIGURES', 'bool', CONFIG),
     Rule('EXPLAINER_VIDEO', 'bool', CONFIG),
+    # The name of the video at the phase bar of an issue, for a brand with more than one (app/explainer.py).
+    Rule('EXPLAINER_ISSUE_VIDEO', 'text_or_none', None),
     Rule('PARTICIPANT_PROFILE', 'bool', CONFIG, kind='privacy', privacy_text=True),
     Rule('NEW_MARKERS', 'bool', CONFIG),
     Rule('PROPOSAL_DIALOGUE', 'bool', CONFIG),

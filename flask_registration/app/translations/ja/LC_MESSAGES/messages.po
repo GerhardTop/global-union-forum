@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 15:00+0100\n"
+"POT-Creation-Date: 2027-01-01 15:17+0100\n"
 "PO-Revision-Date: 2026-12-30 17:57+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -570,7 +570,7 @@ msgid "About %(site)s"
 msgstr "%(site)sについて"
 
 #. TRANSLATORS: faq of Wikipolitics; %(site)s is the name of the platform.
-#: app/faq.py:125
+#: app/faq.py:125 app/templates/brands/wp/index.html:78
 #, python-format
 msgid "What is %(site)s?"
 msgstr "%(site)sとは？"
@@ -1809,127 +1809,127 @@ msgid "Senior"
 msgstr "シニア"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): housing.
-#: app/tenants.py:669
+#: app/tenants.py:671
 msgctxt "theme"
 msgid "Housing"
 msgstr "住まい"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): education.
-#: app/tenants.py:671
+#: app/tenants.py:673
 msgctxt "theme"
 msgid "Education"
 msgstr "教育"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): health care and wellbeing.
-#: app/tenants.py:673
+#: app/tenants.py:675
 msgctxt "theme"
 msgid "Care and wellbeing"
 msgstr "医療と福祉"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the climate and energy.
-#: app/tenants.py:675
+#: app/tenants.py:677
 msgctxt "theme"
 msgid "Climate and energy"
 msgstr "気候とエネルギー"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): work and income.
-#: app/tenants.py:677
+#: app/tenants.py:679
 msgctxt "theme"
 msgid "Work and income"
 msgstr "仕事と収入"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): traffic and transport.
-#: app/tenants.py:679
+#: app/tenants.py:681
 msgctxt "theme"
 msgid "Transport"
 msgstr "交通"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): safety and security.
-#: app/tenants.py:681
+#: app/tenants.py:683
 msgctxt "theme"
 msgid "Safety"
 msgstr "安全"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): nature, farming and food.
-#: app/tenants.py:683
+#: app/tenants.py:685
 msgctxt "theme"
 msgid "Nature, farming and food"
 msgstr "自然、農業、食料"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): the economy and money.
-#: app/tenants.py:685
+#: app/tenants.py:687
 msgctxt "theme"
 msgid "Economy and money"
 msgstr "経済とお金"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): migration and living
 #. together in society.
-#: app/tenants.py:687
+#: app/tenants.py:689
 msgctxt "theme"
 msgid "Migration and living together"
 msgstr "移民と共生"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): digital matters and
 #. privacy.
-#: app/tenants.py:689
+#: app/tenants.py:691
 msgctxt "theme"
 msgid "Digital and privacy"
 msgstr "デジタルとプライバシー"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): democracy and government.
-#: app/tenants.py:691
+#: app/tenants.py:693
 msgctxt "theme"
 msgid "Democracy and government"
 msgstr "民主主義と行政"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): cooperation between
 #. countries.
-#: app/tenants.py:693
+#: app/tenants.py:695
 msgctxt "theme"
 msgid "International cooperation"
 msgstr "国際協力"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): public space (streets,
 #. squares, parks).
-#: app/tenants.py:695
+#: app/tenants.py:697
 msgctxt "theme"
 msgid "Public space"
 msgstr "公共空間"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): youth and family.
-#: app/tenants.py:697
+#: app/tenants.py:699
 msgctxt "theme"
 msgid "Youth and family"
 msgstr "子ども・若者と家族"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): culture and sport.
-#: app/tenants.py:699
+#: app/tenants.py:701
 msgctxt "theme"
 msgid "Culture and sport"
 msgstr "文化とスポーツ"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): law and justice.
-#: app/tenants.py:701
+#: app/tenants.py:703
 msgctxt "theme"
 msgid "Law and justice"
 msgstr "法と司法"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): defence.
-#: app/tenants.py:703
+#: app/tenants.py:705
 msgctxt "theme"
 msgid "Defence"
 msgstr "防衛"
 
 #. TRANSLATORS: a theme of an issue (Wikipolitics): spatial planning and water
 #. management.
-#: app/tenants.py:705
+#: app/tenants.py:707
 msgctxt "theme"
 msgid "Land use and water"
 msgstr "国土利用と水"
 
 #. TRANSLATORS: the last theme of an issue (Wikipolitics), for anything else;
 #. keep the three dots.
-#: app/tenants.py:707
+#: app/tenants.py:709
 msgctxt "theme"
 msgid "Something else entirely ..."
 msgstr "まったく別のこと ..."
@@ -2827,35 +2827,35 @@ msgid "Each day needs a date, and the end time after the start time."
 msgstr "各日に日付が必要で、終了時刻は開始時刻より後にしてください。"
 
 #. heading of the video card on the home page.
-#: app/templates/_explainer.html:13
+#: app/templates/_explainer.html:14
 msgid "How does it work?"
 msgstr "どのような仕組み？"
 
 #. length of the video in minutes, under the heading of the video card.
-#: app/templates/_explainer.html:15
+#: app/templates/_explainer.html:16
 #, python-format
 msgid "%(min)s min"
 msgstr "%(min)s分"
 
 #. link to the explainer video at the phase bar of an issue; %(min)s is the
 #. length in minutes.
-#: app/templates/_explainer.html:22
+#: app/templates/_explainer.html:23
 #, python-format
 msgid "How does it work? (%(min)s min)"
 msgstr "どのような仕組み？（%(min)s分）"
 
 #. name of the window with the explainer video, for screen readers.
-#: app/templates/_explainer.html:27
+#: app/templates/_explainer.html:29
 msgid "Explainer video"
 msgstr "説明動画"
 
 #. small button above the explainer video that shows or hides the written-out
 #. text of the video.
-#: app/templates/_explainer.html:31
+#: app/templates/_explainer.html:33
 msgid "Transcript"
 msgstr "文字起こし"
 
-#: app/templates/_explainer.html:32 app/templates/base.html:54
+#: app/templates/_explainer.html:34 app/templates/base.html:54
 #: app/templates/base.html:95 app/templates/brands/gu/index.html:261
 #: app/templates/brands/gu/index.html:317
 #: app/templates/issues/_facts_big.html:31 app/templates/login.html:22
@@ -6072,168 +6072,194 @@ msgstr "このサイトには、公開されている情報源の写真を、必
 msgid "%(site)s is an initiative of Gerhard Top. He is responsible for your data on this site until the foundation DemocracyXL has been set up. After that, DemocracyXL takes this over. We will then update this statement and let you know. If you have a question about your data, email %(mail)s."
 msgstr "%(site)sはGerhard Topが始めた取り組みです。財団DemocracyXLが設立されるまでは、このサイトでのデータについてGerhard Topが責任を負います。その後はDemocracyXLが引き継ぎます。その際はこの説明を更新し、お知らせします。ご自身のデータについて質問がある場合は、%(mail)sまでメールでお問い合わせください。"
 
+#. Wikipolitics, for screen readers: the link that opens an explainer video;
+#. %(min)s is the length in minutes, %(title)s what the video is about. Begin
+#. exactly like "Watch the video (%(min)s min)".
+#: app/templates/brands/wp/_video.html:9
+#, python-format
+msgid "Watch the video (%(min)s min): %(title)s"
+msgstr "動画を見る（%(min)s分）：%(title)s"
+
+#. Wikipolitics: button that opens an explainer video; %(min)s is the length in
+#. minutes.
+#: app/templates/brands/wp/_video.html:18
+#, python-format
+msgid "Watch the video (%(min)s min)"
+msgstr "動画を見る（%(min)s分）"
+
 #. About (Wikipolitics), the title of the page.
-#: app/templates/brands/wp/about.html:34
+#: app/templates/brands/wp/about.html:35
 msgid "An online assembly for everyone"
 msgstr "だれでも参加できるオンライン市民会議"
 
 #. About (Wikipolitics), the introduction; %(site)s is the name of the
 #. platform.
-#: app/templates/brands/wp/about.html:35
+#: app/templates/brands/wp/about.html:36
 #, python-format
 msgid "On %(site)s we work out together what works, for issues in your neighbourhood, your region, your country and the world. The participants bring in those issues themselves."
 msgstr "%(site)sでは、近所、地域、国、世界の課題について、何がうまくいくかを一緒に考えます。課題は参加者自身が持ち寄ります。"
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:39
+#: app/templates/brands/wp/about.html:40
 msgid "Woman with grey curls working on a laptop"
 msgstr "ノートパソコンで作業する、白髪まじりの巻き毛の女性"
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:41
+#: app/templates/brands/wp/about.html:42
 msgid "Young man with glasses and curls typing on a laptop"
 msgstr "ノートパソコンで文字を打つ、眼鏡をかけた巻き毛の若い男性"
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:43
+#: app/templates/brands/wp/about.html:44
 msgid "Woman with long twisted braids smiling at her laptop"
 msgstr "ノートパソコンを見てほほえむ、長いツイストの三つ編みの女性"
 
 #. About (Wikipolitics): the description of a photo, for screen readers.
-#: app/templates/brands/wp/about.html:45
+#: app/templates/brands/wp/about.html:46
 msgid "Woman with glasses biting a pencil behind her laptop"
 msgstr "ノートパソコンの前で鉛筆をかむ、眼鏡をかけた女性"
 
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:51
+#: app/templates/brands/wp/about.html:52 app/templates/brands/wp/about.html:58
 msgid "Politics is too important to leave to politicians alone"
 msgstr "政治は、政治家だけに任せるには大切すぎる"
 
 #. About (Wikipolitics); a citizens’ assembly is a group of residents who
 #. advise together on an issue.
-#: app/templates/brands/wp/about.html:52
+#: app/templates/brands/wp/about.html:53
 msgid "Many conversations about politics get stuck, because everyone wants to be proven right. It can be different. In citizens’ assemblies, a diverse group of people often arrives at good recommendations together. That takes reliable sources and respect for each other."
 msgstr "政治についての話し合いの多くは、誰もが自分の正しさを認めさせようとするために行き詰まります。でも、違うやり方もできます。市民会議では、多様な人々が一緒によい提言にたどり着くことがよくあります。そのためには、信頼できる出典と互いへの敬意が必要です。"
 
 #. About (Wikipolitics); %(site)s is the name of the platform.
-#: app/templates/brands/wp/about.html:53
+#: app/templates/brands/wp/about.html:54
 #, python-format
 msgid "There are more and more citizens’ assemblies, mostly local and sometimes national. Their participants are usually drawn by lot. At %(site)s everyone aged 16 or over can take part, wherever you live. That way we learn from each other and together make a difference for a better world."
 msgstr "市民会議は増えています。多くは地域のもので、国全体のものもあります。参加者はたいてい抽選で選ばれます。%(site)sには、16歳以上ならどこに住んでいてもだれでも参加できます。そうして互いに学び合い、よりよい世界のために一緒に力を発揮します。"
 
 #. About (Wikipolitics): the description of a drawing, for screen readers.
-#: app/templates/brands/wp/about.html:57
+#: app/templates/brands/wp/about.html:62
 msgid "Two speech bubbles that interlock like links of a chain"
 msgstr "鎖の輪のようにつながった二つの吹き出し"
 
 #. About (Wikipolitics), a short motto under a drawing.
-#: app/templates/brands/wp/about.html:58
+#: app/templates/brands/wp/about.html:63
 msgid "First understand, then be understood."
 msgstr "まず理解し、それから理解してもらう。"
 
 #. About (Wikipolitics), the heading above the five steps; "recommendations" is
 #. the word of Wikipolitics for proposals.
-#: app/templates/brands/wp/about.html:63
+#: app/templates/brands/wp/about.html:69
 msgid "From facts to recommendations"
 msgstr "事実から提言へ"
 
 #. About (Wikipolitics), step 1 of 5.
-#: app/templates/brands/wp/about.html:66
+#: app/templates/brands/wp/about.html:72
 msgctxt "about step"
 msgid "Facts"
 msgstr "事実"
 
-#: app/templates/brands/wp/about.html:66
+#: app/templates/brands/wp/about.html:72
 msgid "We set out the facts, with their source."
 msgstr "出典を添えて事実を整理します。"
 
 #. About (Wikipolitics), step 2 of 5.
-#: app/templates/brands/wp/about.html:68
+#: app/templates/brands/wp/about.html:74
 msgctxt "about step"
 msgid "Dialogue"
 msgstr "対話"
 
-#: app/templates/brands/wp/about.html:68
+#: app/templates/brands/wp/about.html:74
 msgid "We ask questions, listen and exchange arguments."
 msgstr "質問し、耳を傾け、意見とその理由を交わします。"
 
 #. About (Wikipolitics), step 3 of 5; "suggestions" are ideas for
 #. recommendations.
-#: app/templates/brands/wp/about.html:70
+#: app/templates/brands/wp/about.html:76
 msgctxt "about step"
 msgid "Recommendations"
 msgstr "提言"
 
-#: app/templates/brands/wp/about.html:70
+#: app/templates/brands/wp/about.html:76
 msgid "We make suggestions and improve them with everyone’s input."
 msgstr "案を出し、みんなの意見でよりよくします。"
 
 #. About (Wikipolitics), step 4 of 5.
-#: app/templates/brands/wp/about.html:72
+#: app/templates/brands/wp/about.html:78
 msgctxt "about step"
 msgid "Voting"
 msgstr "投票"
 
-#: app/templates/brands/wp/about.html:72
+#: app/templates/brands/wp/about.html:78
 msgid "We vote on every recommendation. You earn the right to vote with good contributions."
 msgstr "すべての提言について投票します。投票権は、よい投稿をすることで得られます。"
 
 #. About (Wikipolitics), step 5 of 5.
-#: app/templates/brands/wp/about.html:74
+#: app/templates/brands/wp/about.html:80
 msgctxt "about step"
 msgid "Follow-up"
 msgstr "フォローアップ"
 
-#: app/templates/brands/wp/about.html:74
+#: app/templates/brands/wp/about.html:80
 msgid "We keep track of what happens with it. Our ambition: to carry through into policy."
 msgstr "その後どうなるかを見守ります。目標は、政策に生かされることです。"
 
+#. About (Wikipolitics), heading next to the video that follows one example
+#. from a question to a recommendation.
+#: app/templates/brands/wp/about.html:85
+msgid "From question to recommendation"
+msgstr "問いから提言へ"
+
+#. About (Wikipolitics), under the heading "From question to recommendation".
+#: app/templates/brands/wp/about.html:90
+msgid "An example from beginning to end."
+msgstr "最初から最後まで、一つの例で紹介します。"
+
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:79
+#: app/templates/brands/wp/about.html:98
 msgid "Everyone can take part"
 msgstr "だれでも参加できます"
 
 #. About (Wikipolitics), a heading under "Everyone can take part".
-#: app/templates/brands/wp/about.html:82
+#: app/templates/brands/wp/about.html:101
 msgid "In your own language"
 msgstr "自分の言語で"
 
 #. About (Wikipolitics).
-#: app/templates/brands/wp/about.html:83
+#: app/templates/brands/wp/about.html:102
 msgid "The site is available in several languages and contributions are translated automatically. We write as simply as possible."
 msgstr "このサイトは複数の言語で使え、投稿は自動で翻訳されます。できるだけやさしい言葉で書いています。"
 
 #. About (Wikipolitics), a heading under "Everyone can take part".
-#: app/templates/brands/wp/about.html:86
+#: app/templates/brands/wp/about.html:105
 msgid "With or without an opinion"
 msgstr "意見があっても、なくても"
 
 #. About (Wikipolitics).
-#: app/templates/brands/wp/about.html:87
+#: app/templates/brands/wp/about.html:106
 msgid "No opinion yet? Then you are just as welcome. A good question helps everyone further."
 msgstr "まだ意見がなくても、同じように歓迎します。よい質問は、みんなの助けになります。"
 
 #. About (Wikipolitics), a heading under "Everyone can take part".
-#: app/templates/brands/wp/about.html:90
+#: app/templates/brands/wp/about.html:109
 msgid "With the same ground rules"
 msgstr "同じ参加ルールで"
 
 #. About (Wikipolitics); the first link goes to the ground rules, the second to
 #. the page How AI helps with the prompts. Keep both <a> tags.
-#: app/templates/brands/wp/about.html:91
+#: app/templates/brands/wp/about.html:110
 #, python-format
 msgid "Together we look after the <a href=\"%(rules)s\">ground rules</a>. Moderators keep watch. The AI judges every contribution, and a moderator can change a quality mark or a move. You can <a href=\"%(ai)s\">read which instructions the AI gets</a>."
 msgstr "<a href=\"%(rules)s\">参加ルール</a>をみんなで守ります。モデレーターが見守ります。AIがすべての投稿を評価し、モデレーターは品質マークや移動を変更できます。<a href=\"%(ai)s\">AIへの指示を読む</a>こともできます。"
 
 #. About (Wikipolitics), a heading.
-#: app/templates/brands/wp/about.html:98
+#: app/templates/brands/wp/about.html:117
 msgctxt "about"
 msgid "Who we are"
 msgstr "私たちについて"
 
 #. About (Wikipolitics); {{ site }} is the name of the platform, {{ linkedin }}
 #. a link with the text LinkedIn.
-#: app/templates/brands/wp/about.html:99
+#: app/templates/brands/wp/about.html:118
 #, python-format
 msgid "%(site)s is an initiative of Gerhard Top (%(linkedin)s). We are inspired by the success and the way of working of Wikipedia, but not affiliated with it."
 msgstr "%(site)sはGerhard Top（%(linkedin)s）が始めた取り組みです。Wikipediaの成功と進め方に刺激を受けていますが、Wikipediaとは関係ありません。"
@@ -6241,145 +6267,151 @@ msgstr "%(site)sはGerhard Top（%(linkedin)s）が始めた取り組みです�
 #. About (Wikipolitics); {{ foundation }} is a link (DemocracyXL), {{ site }}
 #. the name of the platform, {{ sister }} a link with the name of the other
 #. initiative.
-#: app/templates/brands/wp/about.html:100
+#: app/templates/brands/wp/about.html:119
 #, python-format
 msgid "Gerhard is also the founder of %(foundation)s, a foundation being set up that makes software for online consultation. The foundation starts with two initiatives: %(site)s and %(sister)s. The latter is a new think tank for more cooperation between a growing number of well-functioning democracies. With enough success, each becomes a foundation of its own."
 msgstr "Gerhardは%(foundation)sの創設者でもあります。%(foundation)sは、オンラインで意見を集めるためのソフトウェアをつくる、設立準備中の財団です。まず%(site)sと%(sister)sの二つの取り組みから始めます。%(sister)sは、きちんと機能する民主主義国を増やし、その協力を深めるための新しいシンクタンクです。十分にうまくいけば、どちらも独立した財団になります。"
 
 #. About (Wikipolitics); {{ sister }} is the name of the other initiative, {{
 #. site }} that of this platform.
-#: app/templates/brands/wp/about.html:101
+#: app/templates/brands/wp/about.html:120
 #, python-format
 msgid "%(sister)s has a mission of its own, %(site)s takes no side. We do not belong to a party, a government or a company. How we improve the platform, we decide together with the participants."
 msgstr "%(sister)sには独自の使命がありますが、%(site)sはどの立場にも立ちません。私たちは、政党、政府、企業のいずれにも属していません。このプラットフォームをどうよくしていくかは、参加者と一緒に決めます。"
 
 #. About (Wikipolitics), a heading: how far the platform is.
-#: app/templates/brands/wp/about.html:104
+#: app/templates/brands/wp/about.html:123
 msgid "Where we stand"
 msgstr "現在の状況"
 
 #. About (Wikipolitics), the first moment on the timeline.
-#: app/templates/brands/wp/about.html:107
+#: app/templates/brands/wp/about.html:126
 msgctxt "about"
 msgid "Now"
 msgstr "現在"
 
 #. About (Wikipolitics); %(site)s is the name of the platform.
-#: app/templates/brands/wp/about.html:108
+#: app/templates/brands/wp/about.html:127
 #, python-format
 msgid "A small team is testing %(site)s."
 msgstr "小さなチームが%(site)sを試しています。"
 
 #. About (Wikipolitics), the second moment on the timeline.
-#: app/templates/brands/wp/about.html:111
+#: app/templates/brands/wp/about.html:130
 msgid "First half of 2027"
 msgstr "2027年前半"
 
 #. About (Wikipolitics), a plan.
-#: app/templates/brands/wp/about.html:113
+#: app/templates/brands/wp/about.html:132
 msgid "More people test and improve the platform"
 msgstr "より多くの人がプラットフォームを試し、改善します"
 
 #. About (Wikipolitics), a plan; DemocracyXL is the name of the foundation.
-#: app/templates/brands/wp/about.html:114
+#: app/templates/brands/wp/about.html:133
 msgid "We set up DemocracyXL, with a supervisory board"
 msgstr "監督役の理事会を置いて、DemocracyXLを設立します"
 
 #. About (Wikipolitics), a plan.
-#: app/templates/brands/wp/about.html:115
+#: app/templates/brands/wp/about.html:134
 msgid "We arrange the funding"
 msgstr "資金を確保します"
 
 #. About (Wikipolitics), a plan.
-#: app/templates/brands/wp/about.html:116
+#: app/templates/brands/wp/about.html:135
 msgid "We work out how to reach as many people as possible"
 msgstr "できるだけ多くの人に届ける方法を具体化します"
 
 #. About (Wikipolitics), a heading: an invitation to help build the platform.
-#: app/templates/brands/wp/about.html:125
+#: app/templates/brands/wp/about.html:144
 msgid "Will you help build it?"
 msgstr "一緒につくりませんか？"
 
 #. About (Wikipolitics); {{ mail }} is an email address.
-#: app/templates/brands/wp/about.html:126
+#: app/templates/brands/wp/about.html:145
 #, python-format
 msgid "Help with testing, share your idea or ask a question. Email %(mail)s."
 msgstr "テストに協力する、アイデアを伝える、質問するなど、お気軽にどうぞ。%(mail)sまでメールをお送りください。"
 
 #. button on the home page of Wikipolitics: sign up, or (signed in) start an
 #. issue.
-#: app/templates/brands/wp/about.html:130 app/templates/brands/wp/index.html:30
+#: app/templates/brands/wp/about.html:149 app/templates/brands/wp/index.html:31
 msgid "Join in"
 msgstr "参加する"
 
 #. button on the home page of Wikipolitics: to the overview of all issues.
-#: app/templates/brands/wp/about.html:132 app/templates/brands/wp/index.html:27
+#: app/templates/brands/wp/about.html:151 app/templates/brands/wp/index.html:28
 msgid "See the issues"
 msgstr "課題を見る"
 
 #. the title of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:22
+#: app/templates/brands/wp/index.html:23
 msgid "Shaping policy together"
 msgstr "一緒に政策をつくる"
 
 #. the line under the title of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:24
+#: app/templates/brands/wp/index.html:25
 msgid "On issues in your neighbourhood, your region and the world."
 msgstr "近所、地域、そして世界の課題について。"
 
 #. the description of the photo on the home page of Wikipolitics, for screen
 #. readers.
-#: app/templates/brands/wp/index.html:35
+#: app/templates/brands/wp/index.html:36
 msgid "Young people standing outside, talking and laughing together"
 msgstr "屋外で一緒に話したり笑ったりしている若者たち"
 
 #. heading above the themes on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:41
+#: app/templates/brands/wp/index.html:42
 msgid "What would you like to think about?"
 msgstr "どんなことを一緒に考えますか？"
 
 #. a tile after the first themes on the home page of Wikipolitics: shows the
 #. other themes; keep the three dots.
-#: app/templates/brands/wp/index.html:52
+#: app/templates/brands/wp/index.html:53
 msgid "Other theme ..."
 msgstr "他のテーマ ..."
 
 #. a text button under all themes on the home page of Wikipolitics: shows only
 #. the first themes again.
-#: app/templates/brands/wp/index.html:58
+#: app/templates/brands/wp/index.html:59
 msgid "Fewer themes"
 msgstr "テーマを減らす"
 
 #. the short heading before the kinds of area on the home page of Wikipolitics
 #. (local, region, country, world).
-#: app/templates/brands/wp/index.html:62
+#: app/templates/brands/wp/index.html:63
 msgid "Where?"
 msgstr "どこで？"
 
 #. for screen readers: the name of the list of kinds of area on the home page
 #. of Wikipolitics.
-#: app/templates/brands/wp/index.html:64
+#: app/templates/brands/wp/index.html:65
 msgid "Where is the issue happening?"
 msgstr "課題が起きている場所"
 
+#. under the heading "What is Wikipolitics?" on its home page, next to the
+#. explainer video; simple words.
+#: app/templates/brands/wp/index.html:85
+msgid "Talking about politics together, without arguing. This is how we do it."
+msgstr "言い争わずに、みんなで政治について話す。その方法を紹介します。"
+
 #. a statement on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:79
+#: app/templates/brands/wp/index.html:96
 msgid "Respectful conversations based on facts."
 msgstr "事実に基づく、敬意ある話し合い。"
 
 #. a statement on the home page of Wikipolitics; "recommendations" are what
 #. participants make and vote on.
-#: app/templates/brands/wp/index.html:88
+#: app/templates/brands/wp/index.html:105
 msgid "The more people think along critically, the better the recommendations."
 msgstr "批判的に考える人が多いほど、提言はよくなります。"
 
 #. under the statement above, on the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:90
+#: app/templates/brands/wp/index.html:107
 msgid "Our ambition: strong recommendations that carry through into policy."
 msgstr "私たちの目標：政策に生かされる、力強い提言。"
 
 #. the closing line of the home page of Wikipolitics.
-#: app/templates/brands/wp/index.html:97
+#: app/templates/brands/wp/index.html:114
 msgid "No polarisation, but a growing understanding of each other."
 msgstr "分断ではなく、互いへの理解を深める。"
 

@@ -6,6 +6,7 @@
 {% block content_outer %}
 {#- The icons of the kinds of area (design 2); those of the themes are in _theme_icons.html. #}
 {% from brand_page('_theme_icons.html') import theme_icon, other_icon with context %}
+{% from brand_page('_video.html') import video_poster, video_button with context %}
 {% set area_icons = {
   'local': '<path d="M4 21V9l6-4v16M10 21V3h10v18M14 8h2M14 12h2M14 16h2M3 21h18"/>',
   'district': '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
@@ -71,6 +72,22 @@
       </div>
     </div>
   </section>
+
+  {#- The video "home" (1 January 2027, docs/uitlegvideo.md); a language without it has no card. #}
+  {%- set ex = explainer_video(name='home') %}{% if ex %}
+  {%- set video_title = _('What is %(site)s?', site=site_name) %}
+  <section class="wp-home__inner wp-home__video">
+    <div class="wp-video">
+      {{ video_poster(ex) }}
+      <div class="wp-video__text">
+        <h2 class="wp-home__h2">{{ video_title }}</h2>
+        {# TRANSLATORS: under the heading "What is Wikipolitics?" on its home page, next to the explainer video; simple words. #}
+        <p>{{ _('Talking about politics together, without arguing. This is how we do it.') }}</p>
+        <p class="wp-video__action">{{ video_button(ex, video_title) }}</p>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
 
   <section class="wp-home__inner wp-home__points">
     <div class="wp-home__point">

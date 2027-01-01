@@ -3,7 +3,7 @@
 The themes link to their filter on the overview (?thema=<code>), the kinds
 of area to theirs (?gebied=local|district|country|world); "See the issues"
 goes to the overview, "Join in" to signing up, and for a member to a new
-issue. The photo, no video. The menu as in the design, with FAQ, the
+issue. The photo; the video is in tests/test_wp_videos.py. The menu as in the design, with FAQ, the
 language choice and (signed in) the notifications; Events only by its rules.
 """
 import re
@@ -67,7 +67,7 @@ def test_the_other_themes_behind_a_button(app, wikipolitics):
 def test_where_and_the_statements(app, wikipolitics):
     nl = _get(_client(app), '/')
     assert '<h3 class="wp-home__h3">Waar?</h3>' in nl and 'aria-label="Waar speelt het vraagstuk?"' in nl
-    areas_html = nl[nl.index('wp-home__areas'):nl.index('wp-home__points')]
+    areas_html = nl[nl.index('wp-home__areas'):nl.index('wp-home__video')]
     assert [a.strip() for a in re.findall(r'</svg>\s*([^<]+)</a>', areas_html)] == ['Lokaal', 'Regio', 'Land', 'Wereld']
     assert 'Onze ambitie: sterke aanbevelingen die doorwerken in beleid.' in nl
     en = _get(_client(app, lang='en'), '/')
@@ -83,13 +83,11 @@ def test_the_buttons_follow_the_reader(app, wikipolitics, wp_member):
     assert 'href="/gesprekken/nieuw">Doe mee</a>' in member
 
 
-def test_the_photo_and_no_video(app, wikipolitics):
+def test_the_photo(app, wikipolitics):
     html = _get(_client(app), '/')
     assert '/static/brands/wp/assets/gesprek.jpg' in html
     assert 'alt="Jonge mensen staan buiten met elkaar te praten en lachen"' in html
-    assert 'Hier komt de video' not in html and 'gu-hero__video' not in html and '<video' not in html
-    with tenants.activate('wp'):
-        assert tenants.setting('EXPLAINER_VIDEO') is False
+    assert 'Hier komt de video' not in html and 'gu-hero__video' not in html
 
 
 def test_the_menu(app, wikipolitics, wp_member):

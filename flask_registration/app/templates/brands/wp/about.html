@@ -21,6 +21,7 @@
 {%- endmacro %}
 
 {% block content_outer %}
+{% from brand_page('_video.html') import video_poster, video_button, video_link with context %}
 {% set mail %}<a href="mailto:{{ brand_contact }}">{{ brand_contact }}</a>{% endset %}
 {% set linkedin %}<a href="https://www.linkedin.com/in/gerhardtop/" rel="noopener">LinkedIn</a>{% endset %}
 {% set foundation %}<a href="https://democracyxl.org" rel="noopener">DemocracyXL</a>{% endset %}
@@ -52,11 +53,16 @@
       <p>{# TRANSLATORS: About (Wikipolitics); a citizens’ assembly is a group of residents who advise together on an issue. #}{{ _('Many conversations about politics get stuck, because everyone wants to be proven right. It can be different. In citizens’ assemblies, a diverse group of people often arrives at good recommendations together. That takes reliable sources and respect for each other.') }}</p>
       <p>{# TRANSLATORS: About (Wikipolitics); %(site)s is the name of the platform. #}{{ _('There are more and more citizens’ assemblies, mostly local and sometimes national. Their participants are usually drawn by lot. At %(site)s everyone aged 16 or over can take part, wherever you live. That way we learn from each other and together make a difference for a better world.', site=site_name) }}</p>
     </div>
+    {#- The video "over" (1 January 2027, docs/uitlegvideo.md); a language without it keeps the drawing and the motto. #}
+    {%- set ex = explainer_video(name='over') %}{% if ex %}
+    {{ video_link(ex, _('Politics is too important to leave to politicians alone')) }}
+    {%- else %}
     <div class="wp-about__motto">
       {# TRANSLATORS: About (Wikipolitics): the description of a drawing, for screen readers. #}
       <svg viewBox="4 24 392 234" width="330" height="197" role="img" aria-label="{{ _('Two speech bubbles that interlock like links of a chain') }}" focusable="false"><defs><clipPath id="wpAboutLink"><rect x="200" y="52" width="60" height="56"/></clipPath></defs><g fill="none" stroke-width="24"><rect class="wp-stroke-paper" x="20" y="40" width="210" height="120" rx="50"/><path class="wp-fill-paper" d="M62 166L44 212L104 168Z"/><rect class="wp-stroke-yellow" x="170" y="80" width="210" height="120" rx="50"/><path class="wp-fill-yellow" d="M338 206L356 252L296 208Z"/><g clip-path="url(#wpAboutLink)"><rect class="wp-stroke-paper" x="20" y="40" width="210" height="120" rx="50"/></g></g></svg>
       <p>{# TRANSLATORS: About (Wikipolitics), a short motto under a drawing. #}{{ _('First understand, then be understood.') }}</p>
     </div>
+    {%- endif %}
   </section>
 
   <section class="wp-about__steps">
@@ -73,6 +79,19 @@
       {#- TRANSLATORS: About (Wikipolitics), step 5 of 5. #}
       {%- call step(pgettext('about step', 'Follow-up'), _('We keep track of what happens with it. Our ambition: to carry through into policy.')) %}<path class="wp-stroke-blue" d="M8 41c9 0 6-12 15-12h4" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/><circle class="wp-fill-blue" cx="8" cy="41" r="4.5"/><path class="wp-stroke-ink" d="M29 42V6" stroke-width="4" stroke-linecap="round"/><path class="wp-fill-red" d="M31 7h13l-4 6.5 4 6.5H31z"/>{% endcall %}
     </ol>
+    {#- The video "vraag" (docs/uitlegvideo.md); a language without it has no row. #}
+    {%- set ex = explainer_video(name='vraag') %}{% if ex %}
+    {#- TRANSLATORS: About (Wikipolitics), heading next to the video that follows one example from a question to a recommendation. #}
+    {%- set video_title = _('From question to recommendation') %}
+    <div class="wp-video wp-video--row">
+      {{ video_poster(ex) }}
+      <div class="wp-video__text">
+        <h3>{{ video_title }}</h3>
+        <p>{# TRANSLATORS: About (Wikipolitics), under the heading "From question to recommendation". #}{{ _('An example from beginning to end.') }}</p>
+      </div>
+      {{ video_button(ex, video_title) }}
+    </div>
+    {%- endif %}
   </section>
 
   <section class="wp-about__everyone">

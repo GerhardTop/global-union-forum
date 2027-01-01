@@ -1,0 +1,24 @@
+{#- The explainer videos of Wikipolitics (1 January 2027, docs/uitlegvideo.md): a card with the poster, a text and
+    one link that opens the window (_explainer.html). The link covers the whole card (brand.css), so the poster
+    opens the video too, without a tab stop of its own. ex: explainer_video(name=...), never None here. title: what
+    the video is about, in the name of the link and of the window. Without JavaScript the link opens the mp4. #}
+{%- macro _play(size) %}<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>{% endmacro %}
+
+{%- macro _open(ex, title) %}href="{{ ex.video }}" data-explainer="{{ ex.name }}" data-start="0" data-poster="{{ ex.poster_start }}" aria-label="
+{#- TRANSLATORS: Wikipolitics, for screen readers: the link that opens an explainer video; %(min)s is the length in minutes, %(title)s what the video is about. Begin exactly like "Watch the video (%(min)s min)". #}
+{{- _('Watch the video (%(min)s min): %(title)s', min=ex.minutes, title=title) }}"{% endmacro %}
+
+{%- macro video_poster(ex) -%}
+<span class="wp-video__poster"><img src="{{ ex.poster_thumb }}" srcset="{{ ex.poster_thumb }} 640w, {{ ex.poster_start }} 1280w" sizes="(max-width: 900px) 90vw, {{ 520 if ex.name == 'home' else 290 }}px" width="1280" height="720" alt="" loading="lazy"><span class="wp-video__play" aria-hidden="true">{{ _play(26) }}</span></span>
+{%- endmacro %}
+
+{%- macro video_button(ex, title) -%}
+{{ explainer_use(ex, title) }}<a class="gu-btn gu-btn--ghost wp-video__btn" {{ _open(ex, title) }}>{{ _play(26) }}
+{#- TRANSLATORS: Wikipolitics: button that opens an explainer video; %(min)s is the length in minutes. #}
+{{ _('Watch the video (%(min)s min)', min=ex.minutes) }}</a>
+{%- endmacro %}
+
+{#- Only the poster, as one link. #}
+{%- macro video_link(ex, title) -%}
+{{ explainer_use(ex, title) }}<a class="wp-about__video" {{ _open(ex, title) }}>{{ video_poster(ex) }}</a>
+{%- endmacro %}

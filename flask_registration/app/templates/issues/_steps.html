@@ -27,7 +27,7 @@
   'vervolg': '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
 } %}
 {#- Step 1u: the bar, its toggle and the link to the explainer video on one row where there is room. #}
-{%- set ex = explainer_video() %}{% if ex %}{% from '_explainer.html' import issue_link with context %}<div class="gu-phasebar__wrap">{% endif %}
+{%- set ex = explainer_issue() %}{% if ex %}{% from '_explainer.html' import issue_link with context %}<div class="gu-phasebar__wrap">{% endif %}
 <ol class="gu-proposal-steps gu-phasebar" aria-label="{{ _('Phases of the issue') }}" style="--steps: {{ steps | length }}">
   {% for key, title, days in steps %}
   {% set state = 'current' if loop.index0 == issue.phase_index else ('done' if loop.index0 < issue.phase_index else 'todo') %}
