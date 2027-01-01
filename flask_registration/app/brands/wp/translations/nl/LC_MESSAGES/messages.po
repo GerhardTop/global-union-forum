@@ -506,3 +506,41 @@ msgstr "Reactie op je bijdrage of aanbeveling"
 
 msgid "Someone reacted to your proposal %(statement)s."
 msgstr "Er is op je aanbeveling %(statement)s gereageerd."
+
+msgid "Voting on proposals"
+msgstr "Stemmen aanbevelingen"
+
+msgid "The summary proposal on %(title)s is open for reactions."
+msgstr "De samenvattende aanbeveling bij %(title)s staat open voor reacties."
+
+msgid "Summary proposal %(statement)s: open for reactions"
+msgstr "Samenvattende aanbeveling %(statement)s: open voor reacties"
+
+msgid "The text of the summary proposal is then fixed."
+msgstr "De tekst van de samenvattende aanbeveling ligt dan vast."
+
+msgid "%(num)d issue has no summary proposal and goes to %(phase)s."
+msgid_plural "%(num)d issues have no summary proposal and go to %(phase)s."
+msgstr[0] "%(num)d vraagstuk heeft geen samenvattende aanbeveling en gaat naar %(phase)s."
+msgstr[1] "%(num)d vraagstukken hebben geen samenvattende aanbeveling en gaan naar %(phase)s."
+
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it in the phase %(phase)s, with the same threshold."
+msgstr "Op basis van alle aanbevelingen en de dialoog doe je één samenvattende aanbeveling. De deelnemers stemmen erover in de fase %(phase)s, met dezelfde drempel."
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Everyone can respond to it, and the initiator can still adjust it."
+msgstr "De initiatiefnemer maakt één aanbeveling op basis van alle aanbevelingen en de dialoog. Iedereen kan erop reageren, en de initiatiefnemer kan de aanbeveling nog aanpassen."
+
+msgid "Vote on the summary proposal. It is adopted with more than %(pct)s%% in favour."
+msgstr "Stem over de samenvattende aanbeveling. Die is aangenomen bij meer dan %(pct)s%% voor."
+
+msgid "The summary proposal is voted on."
+msgstr "Over de samenvattende aanbeveling wordt gestemd."
+
+msgid "Adjust the summary proposal"
+msgstr "Pas de samenvattende aanbeveling aan"
+
+msgid "Read the summary proposal"
+msgstr "Lees de samenvattende aanbeveling"
+
+msgid "Respond to the summary proposal"
+msgstr "Reageer op de samenvattende aanbeveling"

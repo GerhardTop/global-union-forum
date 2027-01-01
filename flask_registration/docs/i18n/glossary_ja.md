@@ -61,6 +61,8 @@ De Japanse vertaling is een machinevertaling (30 december 2026). `docs/i18n/revi
 | phase bar: Making proposals | Voorstellen maken | 提案づくり | Fasebalk. |
 | phase bar: Adjust the proposals | Voorstellen aanpassen | 提案の修正 | Fasebalk. |
 | phase bar: Voting | Stemmen | 投票 | Fasebalk; werkwoord 投票する. |
+| phase bar: Voting on proposals | Stemmen voorstellen | 提案への投票 | De naam van dezelfde fase zodra de eindstemming een eigen fase is (FINAL_VOTE_PHASE); wp: 提言への投票. |
+| phase bar: Final vote | Eindstemming | 最終投票 | De fase waarin over het samenvattende voorstel wordt gestemd (FINAL_VOTE_PHASE). |
 | phase bar: Summary proposal | Samenvattend voorstel | まとめ提案 | Fasebalk. |
 | phase bar: Follow-up | Vervolg | フォローアップ | Wat er na de stemming met de uitkomst gebeurt. |
 | phase: Facts and discussion | Feiten en discussie | 事実と議論 | Oude fasebalk van een voorstel in het forum. |

@@ -46,8 +46,12 @@ def admin_dashboard():
 
 def _phase_issues():
     from app import issue_lifecycle as lifecycle
-    return [(i, lifecycle.next_phase(i), lifecycle.can_step(i, current_user), lifecycle.can_reopen(i, current_user))
-            for i in lifecycle.manageable_issues()]
+    from app import issue_proposals as ip
+    found = lifecycle.manageable_issues()
+    # One query for all of them, and none when no issue is about to go to the final vote.
+    summaries = ip.with_summary(i.id for i in found if i.phase == 'samenvatten' and i.has_final_phase)
+    return [(i, lifecycle.next_phase(i, summaries), lifecycle.can_step(i, current_user),
+             lifecycle.can_reopen(i, current_user)) for i in found]
 
 
 MOD_STREAMS = ('alle', 'meldingen', 'ai', 'bezwaren', 'zonder')

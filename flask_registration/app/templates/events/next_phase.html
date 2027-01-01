@@ -38,6 +38,12 @@
         {% elif current == 'stemmen' %}
         {# TRANSLATORS: the confirmation before all issues of an event leave the phase Voting. #}
         {% set change = _('Voting closes and the results are fixed.') %}
+        {% elif upcoming == 'eindstemming' %}
+        {# TRANSLATORS: the confirmation before all issues of an event go to the phase "Final vote". #}
+        {% set change = _('The text of the summary proposal is then fixed.') %}
+        {% elif current == 'eindstemming' %}
+        {# TRANSLATORS: the confirmation before all issues of an event leave the phase "Final vote". #}
+        {% set change = _('The final vote closes and the result is fixed.') %}
         {% elif current == 'samenvatten' %}
         {# TRANSLATORS: the confirmation before all issues of an event leave the phase "Summary proposal". #}
         {% set change = _('Voting on the summary proposal closes and the result is fixed.') %}
@@ -46,6 +52,10 @@
         {% endif %}
         {# TRANSLATORS: at the end of the confirmation of the next phase of an event; there is no step back. #}
         <p>{% if change %}{{ change }} {% endif %}{{ _('You cannot undo this.') }}</p>
+        {% if passed_over %}
+        {# TRANSLATORS: in the confirmation of the phase "Final vote" of an event: these issues skip it; %(phase)s is the quoted name of the phase "Follow-up". #}
+        <p>{{ ngettext('%(num)d issue has no summary proposal and goes to %(phase)s.', '%(num)d issues have no summary proposal and go to %(phase)s.', passed_over, phase=quoted_phase('vervolg')) }}</p>
+        {% endif %}
         {% endif %}
       </div>
       <div class="gu-forum__newactions">

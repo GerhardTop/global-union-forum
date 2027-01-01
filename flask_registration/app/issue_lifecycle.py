@@ -43,6 +43,7 @@ from sqlalchemy import func
 from flask_babel import lazy_gettext
 
 from app import db
+from app.phases import FINAL
 from app.models import (AppSetting, Issue, IssueFollow, IssueProposal, IssueProposalSupport, IssueProposalVote,
                         Post, QualityAward)
 
@@ -53,7 +54,12 @@ PHASE_LABELS = {'feiten': lazy_gettext('Making proposals'),
                 'bijstellen': lazy_gettext('Adjust the proposals'),
                 'stemmen': lazy_gettext('Voting'),
                 'samenvatten': lazy_gettext('Summary proposal'),
+                # TRANSLATORS: the name of a phase: the vote on the summary proposal, after the phase "Summary proposal".
+                'eindstemming': lazy_gettext('Final vote'),
                 'vervolg': lazy_gettext('Follow-up')}
+# The phase 'stemmen' with FINAL_VOTE_PHASE on, next to the phase "Final vote".
+# TRANSLATORS: the name of a phase: the vote on the proposals on the voting list, next to the later phase "Final vote".
+VOTING_LABEL = lazy_gettext('Voting on proposals')
 
 
 # The phase bar of an old public proposal in the forum (forum/_proposal_steps.html).
@@ -67,6 +73,9 @@ def phase_name(code, forum=False):
     """The name of a phase in the current language, as on the phase bar
     (forum: the bar of an old public proposal)."""
     labels = FORUM_PHASE_LABELS if forum else PHASE_LABELS
+    from app import phases
+    if code == 'stemmen' and not forum and phases.final_vote_phase():
+        return str(VOTING_LABEL)
     return str(labels[code]) if code in labels else (code or '')
 
 
@@ -79,12 +88,25 @@ def quoted_phase(code, forum=False):
 SILENCE_KEY = 'issue_facts_silence_days'
 DEFAULT_SILENCE_DAYS = 5
 SILENCE_MIN, SILENCE_MAX = 1, 365
-def next_phase(issue):
+def _following(issue):
     """De fase na de huidige, of None (vervolg, of een onbekende fase)."""
     phases = issue.phases
     if issue.phase not in phases or issue.phase == phases[-1]:
         return None
     return phases[phases.index(issue.phase) + 1]
+
+
+def next_phase(issue, with_summary=None):
+    """The phase this issue goes to next, or None: the final vote only with a
+    summary proposal to vote on, otherwise the follow-up. with_summary: the
+    issue ids that have one, for a list (ip.with_summary, one query)."""
+    upcoming = _following(issue)
+    if upcoming == FINAL:
+        from app import issue_proposals as ip
+        has = ip.final_proposal(issue) is not None if with_summary is None else issue.id in with_summary
+        if not has:
+            return 'vervolg'
+    return upcoming
 CLOSING_SOON = timedelta(hours=24)
 
 
@@ -114,7 +136,7 @@ def is_wrapper(issue):
 def _deadline(issue, phase, start):
     if issue.kind != 'online':
         return None  # een event heeft geen vaste datums
-    if phase == 'samenvatten':
+    if phase == 'samenvatten' and not issue.has_final_phase:
         # Opsteltijd voor het samenvattende voorstel; zodra het er is, loopt
         # de fase tot het einde van de stemming erover (zie summary_made).
         return start + timedelta(days=issue.days_adjust or 5)
@@ -128,8 +150,22 @@ def _deadline(issue, phase, start):
 
 
 def set_phase(issue, phase, start):
-    """Zet de fase met een nieuw begin en een nieuwe deadline. Commit niet zelf."""
+    """Zet de fase met een nieuw begin en een nieuwe deadline. Commit niet zelf.
+    The final vote needs a visible summary proposal: without one the issue
+    goes on to the follow-up at the same moment, without a result."""
     old = issue.phase
+    from app import issue_proposals as ip
+    if phase == FINAL and ip.final_proposal(issue) is None:
+        phase = 'vervolg'
+    if phase == FINAL:
+        issue.final_vote_starts_at = start
+        if issue.kind != 'online' or (issue.final_vote_ends_at is not None and issue.final_vote_ends_at <= start):
+            issue.final_vote_ends_at = None
+    elif old == FINAL:
+        # The moment the final vote really ended: closing the event may have stopped it earlier.
+        issue.final_vote_ends_at = issue.vote_stopped_at if ip.vote_stopped(issue) else start
+    elif phase == 'vervolg' and issue.has_final_phase:
+        issue.final_vote_starts_at = issue.final_vote_ends_at = start   # passed over: no vote, no result
     issue.phase = phase
     issue.phase_started_at = start
     from app import new_markers
@@ -144,7 +180,7 @@ def set_phase(issue, phase, start):
         closed = to_local(start - timedelta(seconds=1)).date()
         if closed < issue.voting_deadline:
             issue.voting_deadline = closed
-    if phase in ('stemmen', 'samenvatten'):
+    if phase in ('stemmen', 'samenvatten', FINAL):
         # Events step 1f (K7): "Everyone may vote" is fixed from the first vote on.
         from app import events
         events.lock_votes(issue, start)
@@ -181,7 +217,7 @@ def silence_end(issue):
 def due(issue, now=None):
     """(volgende fase, begin) als een online vraagstuk nu moet doorschuiven, anders None."""
     now = now or datetime.utcnow()
-    if issue.kind != 'online' or issue.is_closed or next_phase(issue) is None or is_wrapper(issue):
+    if issue.kind != 'online' or issue.is_closed or _following(issue) is None or is_wrapper(issue):
         return None
     candidates = []
     if issue.phase_deadline is not None and now >= issue.phase_deadline:
@@ -278,7 +314,7 @@ def is_event_host(issue, user):
 
 def can_step(issue, user):
     return (_is_host(issue, user) and not is_wrapper(issue) and not issue.is_closed
-            and next_phase(issue) is not None and not in_event(issue))
+            and _following(issue) is not None and not in_event(issue))
 
 
 def step_forward(issue, now=None):
@@ -288,9 +324,10 @@ def step_forward(issue, now=None):
 
 def summary_made(issue, proposal):
     """Polijstronde P6: het samenvattende voorstel is gedaan; online loopt de
-    fase nu tot het einde van de stemming erover. Commit niet zelf."""
+    fase nu tot het einde van de stemming erover. With the final vote as a
+    phase of its own the planning stays. Commit niet zelf."""
     from app import issue_proposals as ip
-    if issue.kind == 'online' and issue.phase == 'samenvatten':
+    if issue.kind == 'online' and issue.phase == 'samenvatten' and not issue.has_final_phase:
         issue.phase_deadline = ip.final_voting_end(proposal)
 
 
@@ -301,6 +338,8 @@ def migrate_summary_phase():
     from app import issue_proposals as ip
     now, moved = datetime.utcnow(), 0
     for issue in Issue.query.filter(Issue.phase == 'vervolg', Issue.is_closed.is_(False)).all():
+        if issue.has_final_phase:
+            continue
         final = ip.final_proposal(issue) if issue.final_vote else None
         end = ip.final_voting_end(final) if final is not None else None
         if final is not None and (end is None or now < end):
@@ -404,6 +443,7 @@ def reopen(issue, now=None):
     if issue.thread is not None:
         issue.thread.is_closed = False
     set_phase(issue, 'feiten', now or datetime.utcnow())
+    issue.final_vote_starts_at = issue.final_vote_ends_at = None   # a new final vote has its own moments
 
 
 # ── Meldingen voor de dagelijkse samenvatting ────────────────────────────
@@ -522,6 +562,8 @@ def changes(issue, since, now=None, lang=None):
             if issue.phase == 'samenvatten':
                 # Events step 1l: inside an event the organiser may make it too.
                 out.append(dict({'type': 'issue_samenvatten'}, **({'event': True} if in_event(issue) else {})))
+        elif issue.phase == FINAL:
+            pass  # the final vote: below, one line for the same transition
         elif issue.phase == 'vervolg':
             out.append({'type': 'issue_vervolg'})  # na het samenvattende voorstel: de nazorg
     if (issue.phase == 'stemmen' and not issue.is_closed and issue.phase_deadline
@@ -530,7 +572,12 @@ def changes(issue, since, now=None, lang=None):
     final = ip.final_proposal(issue)
     if final is not None:
         end = ip.final_voting_end(final)
-        if final.created_at and since < final.created_at <= now:
+        if issue.has_final_phase:
+            if issue.phase == 'samenvatten' and final.created_at and since < final.created_at <= now:
+                out.append({'type': 'ultiem_gedaan', 'statement': statement(final)})
+            if issue.phase == FINAL and started is not None and since < started <= now:
+                out.append({'type': 'ultiem_open', 'statement': statement(final), 'until': _iso(end)})
+        elif final.created_at and since < final.created_at <= now:
             out.append({'type': 'ultiem_open', 'statement': statement(final), 'until': _iso(end)})
         if end is not None and since < end <= now:
             res = ip.result(final)

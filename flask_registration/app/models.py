@@ -1045,6 +1045,11 @@ class Issue(db.Model):
     adjust_starts_at       = db.Column(db.DateTime, nullable=True)
     vote_starts_at         = db.Column(db.DateTime, nullable=True)
     vote_ends_at           = db.Column(db.DateTime, nullable=True)
+    # FINAL_VOTE_PHASE: the phase eindstemming. Planned for an online issue; once the phase
+    # begins and ends the real moments, also at an event. Both equal: the phase was passed
+    # over (no visible summary proposal), so there is no result.
+    final_vote_starts_at   = db.Column(db.DateTime, nullable=True)
+    final_vote_ends_at     = db.Column(db.DateTime, nullable=True)
     event_name             = db.Column(db.String(200), nullable=True)
     event_note             = db.Column(db.Text, nullable=True)
     event_online_between   = db.Column(db.Boolean, nullable=True)
@@ -1085,23 +1090,41 @@ class Issue(db.Model):
     thread     = db.relationship('Thread', foreign_keys=[thread_id], backref=db.backref('issues', lazy=True))
 
     def days(self, phase):
+        from app.phases import FINAL_DAYS
         return {'feiten': self.days_facts, 'bijstellen': self.days_adjust,
-                'stemmen': self.days_vote}.get(phase)
+                'stemmen': self.days_vote, **(FINAL_DAYS if self.has_final_phase else {})}.get(phase)
 
     def plan(self):
         """De geplande (begin, eind) per fase met een doorlooptijd. Met een
         planning in momenten (polijstronde P4) die momenten; anders gerekend
         vanaf de aanmaak: elke fase begint waar de vorige eindigt."""
         if self.starts_at and self.adjust_starts_at and self.vote_starts_at and self.vote_ends_at:
-            return {'feiten': (self.starts_at, self.adjust_starts_at),
-                    'bijstellen': (self.adjust_starts_at, self.vote_starts_at),
-                    'stemmen': (self.vote_starts_at, self.vote_ends_at)}
+            return self._final_plan({'feiten': (self.starts_at, self.adjust_starts_at),
+                                     'bijstellen': (self.adjust_starts_at, self.vote_starts_at),
+                                     'stemmen': (self.vote_starts_at, self.vote_ends_at)})
         windows, moment = {}, self.created_at or datetime.utcnow()
         for phase in PROPOSAL_TIMED_PHASES:
             end = moment + timedelta(days=self.days(phase) or 0)
             windows[phase] = (moment, end)
             moment = end
+        return self._final_plan(windows)
+
+    def _final_plan(self, windows):
+        """plan() with the phases of the summary proposal and the final vote, for an issue that has both."""
+        if not self.has_final_phase:
+            return windows
+        begin = windows['stemmen'][1]
+        start = self.final_vote_starts_at or begin + timedelta(days=self.days('samenvatten'))
+        end = self.final_vote_ends_at or start + timedelta(days=self.days('eindstemming'))
+        windows['samenvatten'] = (begin, start)
+        if end > start:   # equal: passed over, without a summary proposal
+            windows['eindstemming'] = (start, end)
         return windows
+
+    @property
+    def has_final_phase(self):
+        """Whether the vote on the summary proposal is a phase of its own here (app/phases.py)."""
+        return 'eindstemming' in self.phases
 
     @property
     def phases(self):
@@ -1127,6 +1150,17 @@ class Issue(db.Model):
         phases = self.phases
         return ('stemmen' in phases and self.phase in phases
                 and phases.index(self.phase) > phases.index('stemmen'))
+
+    @property
+    def voting_close(self):
+        """The last day of voting for the line under the title, and whether it is
+        over: (date, bool). From the phase of the final vote on that of the
+        final vote, also after it; a final vote that was passed over does not count."""
+        begin, end = self.final_vote_starts_at, self.final_vote_ends_at
+        if self.has_final_phase and self.phase in ('eindstemming', 'vervolg') and begin and end and begin < end:
+            from .issues import to_local
+            return to_local(end - timedelta(seconds=1)).date(), self.phase == 'vervolg'
+        return self.voting_deadline, self.voting_over
 
     @property
     def phase_index(self):

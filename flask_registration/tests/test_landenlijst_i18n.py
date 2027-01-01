@@ -44,7 +44,7 @@ def test_names_per_language():
     assert main_routes.country_name(by_iso['PS'], 'nl') == 'Palestina'      # the site's own name
     assert main_routes.country_name(by_iso['PS'], 'en') == 'Palestine'
     assert main_routes.country_name(by_iso['PS'], 'de') == 'Palästina'
-    assert main_routes.country_name(by_iso['PS'], 'it') == 'Palestine'      # no own name: own English name
+    assert main_routes.country_name(by_iso['PS'], 'sv') == 'Palestine'      # no own name: own English name
     assert main_routes.country_name(by_iso['CZ'], 'en') == 'Czech Republic'     # own name, not Babel's
     assert main_routes.country_name(by_iso['MV'], 'nl') == 'Malediven'
     assert main_routes.country_name(by_iso['CZ'], 'de') == Locale('de').territories['CZ']   # Babel fallback
@@ -65,11 +65,11 @@ def test_the_sensitive_territories_keep_their_names():
     # The current names stay.
     assert {iso: by_iso[iso]['names'] for iso in SENSITIVE} == {
         'PS': {'en': 'Palestine', 'nl': 'Palestina', 'de': 'Palästina', 'es': 'Palestina', 'fr': 'Palestine',
-               'ja': 'パレスチナ', 'pt': 'Palestina'},
+               'ja': 'パレスチナ', 'pt': 'Palestina', 'it': 'Palestina'},
         'HK': {'en': 'Hong Kong', 'nl': 'Hongkong', 'de': 'Hongkong', 'es': 'Hong Kong', 'fr': 'Hong Kong',
-               'ja': '香港', 'pt': 'Hong Kong'},
-        'TW': {'en': 'Taiwan', 'nl': 'Taiwan', 'de': 'Taiwan', 'es': 'Taiwán', 'fr': 'Taïwan', 'ja': '台湾', 'pt': 'Taiwan'},
-        'XK': {'en': 'Kosovo', 'nl': 'Kosovo', 'de': 'Kosovo', 'es': 'Kosovo', 'fr': 'Kosovo', 'ja': 'コソボ', 'pt': 'Kosovo'}}
+               'ja': '香港', 'pt': 'Hong Kong', 'it': 'Hong Kong'},
+        'TW': {'en': 'Taiwan', 'nl': 'Taiwan', 'de': 'Taiwan', 'es': 'Taiwán', 'fr': 'Taïwan', 'ja': '台湾', 'pt': 'Taiwan', 'it': 'Taiwan'},
+        'XK': {'en': 'Kosovo', 'nl': 'Kosovo', 'de': 'Kosovo', 'es': 'Kosovo', 'fr': 'Kosovo', 'ja': 'コソボ', 'pt': 'Kosovo', 'it': 'Kosovo'}}
 
 
 def test_every_country_has_an_own_name_in_dutch_and_english():
@@ -91,8 +91,8 @@ def test_every_enabled_language_has_an_own_name_for_the_sensitive_territories():
 
 
 def test_the_guard_fails_for_a_language_without_own_names(monkeypatch):
-    monkeypatch.setattr(config, 'ENABLED_LANGUAGES', list(config.ENABLED_LANGUAGES) + ['it'])
-    assert _missing_sensitive_names() == [('HK', 'it'), ('PS', 'it'), ('TW', 'it'), ('XK', 'it')]
+    monkeypatch.setattr(config, 'ENABLED_LANGUAGES', list(config.ENABLED_LANGUAGES) + ['sv'])
+    assert _missing_sensitive_names() == [('HK', 'sv'), ('PS', 'sv'), ('TW', 'sv'), ('XK', 'sv')]
 
 
 def test_remarks_and_downloads_fall_back_to_english():

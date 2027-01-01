@@ -179,6 +179,10 @@ SCHEDULE_FIELDS = (('starts_at', '00:00'), ('adjust_starts_at', '00:00'), ('vote
                    ('vote_ends_at', '23:59'))
 # Step 3b (E): the moment that starts a phase; vote_ends_at ends the last timed phase.
 _FIELD_PHASE = {'adjust_starts_at': 'bijstellen', 'vote_starts_at': 'stemmen'}
+# With the final vote as a phase of its own: these come in the place of vote_ends_at
+# (voting on the proposals closes where the phase of the summary proposal begins).
+SUMMARY_FIELDS = (('summary_starts_at', '00:00'), ('final_vote_starts_at', '00:00'),
+                  ('final_vote_ends_at', '23:59'))
 
 
 def schedule_fields(phase_list=None):
@@ -188,6 +192,19 @@ def schedule_fields(phase_list=None):
     from app import phases as _phases
     own = _phases.of_brand() if phase_list is None else phase_list
     return tuple((name, t) for name, t in SCHEDULE_FIELDS if name not in _FIELD_PHASE or _FIELD_PHASE[name] in own)
+
+
+def summary_schedule_fields(fields=None):
+    """The moments of an issue that ends with a summary proposal and a final vote."""
+    fields = schedule_fields() if fields is None else fields
+    return tuple(f for f in fields if f[0] != 'vote_ends_at') + SUMMARY_FIELDS
+
+
+def form_schedule_fields():
+    """All the rows of the form: with the final vote as a phase also those of
+    the summary proposal; the checkbox decides which ones count."""
+    from app import phases as _phases
+    return schedule_fields() + (SUMMARY_FIELDS if _phases.brand_has(_phases.FINAL) else ())
 
 
 def to_utc(local, tz=None):
@@ -230,21 +247,32 @@ def _moment(day, time, default_time):
         return None
 
 
-def default_schedule(today=None):
+def default_schedule(today=None, summary=False):
     """De standaardplanning voor het formulier: {veld: (datum, tijd)}, met de
     standaard doorlooptijden (21, 5 en 7 dagen) vanaf vandaag 00:00 en de
     standaardtijden van SCHEDULE_FIELDS ingevuld: elke fase begint om 00:00,
-    het stemmen sluit op de laatste dag om 23:59."""
+    het stemmen sluit op de laatste dag om 23:59. Met `summary`
+    (FINAL_VOTE_PHASE) ook de drie momenten van het samenvattende voorstel en de eindstemming."""
     today = today or to_local(datetime.utcnow()).date()
     days = dict(DAY_FIELDS)
     adjust = today + timedelta(days=days['days_facts'])
     vote = adjust + timedelta(days=days['days_adjust'])
     last = vote + timedelta(days=days['days_vote'] - 1)
-    times = dict(SCHEDULE_FIELDS)
-    return {'starts_at': (today.isoformat(), times['starts_at']),
-            'adjust_starts_at': (adjust.isoformat(), times['adjust_starts_at']),
-            'vote_starts_at': (vote.isoformat(), times['vote_starts_at']),
-            'vote_ends_at': (last.isoformat(), times['vote_ends_at'])}
+    times = dict(SCHEDULE_FIELDS + SUMMARY_FIELDS)
+    schedule = {'starts_at': (today.isoformat(), times['starts_at']),
+                'adjust_starts_at': (adjust.isoformat(), times['adjust_starts_at']),
+                'vote_starts_at': (vote.isoformat(), times['vote_starts_at']),
+                'vote_ends_at': (last.isoformat(), times['vote_ends_at'])}
+    from app.phases import FINAL, FINAL_DAYS
+    if not summary:
+        return schedule
+    made = last + timedelta(days=1)
+    final = made + timedelta(days=FINAL_DAYS['samenvatten'])
+    final_last = final + timedelta(days=FINAL_DAYS[FINAL] - 1)
+    return {**schedule,
+            'summary_starts_at': (made.isoformat(), times['summary_starts_at']),
+            'final_vote_starts_at': (final.isoformat(), times['final_vote_starts_at']),
+            'final_vote_ends_at': (final_last.isoformat(), times['final_vote_ends_at'])}
 
 
 def _days_between(start, end):
@@ -275,7 +303,10 @@ def parse_form(form, user=None):
     with EVENTS on an event issue chooses an existing event (event_id) that
     `user` may add to, and has no event fields of its own."""
     from app import events
+    from app import phases as _phases
     values, errors = {}, {}
+    # Step 3b (E): the summary proposal only for a brand that has that phase.
+    values['final_vote'] = form.get('final_vote') == '1' and _phases.brand_has('samenvatten')
     values['title'] = (form.get('title') or '').strip()
     values['intro'] = (form.get('intro') or '').strip()
     if not values['title'] or len(values['title']) > TITLE_MAX:
@@ -318,7 +349,8 @@ def parse_form(form, user=None):
     elif kind == 'online':
         values['event_location'] = None
         moments = []
-        shown = schedule_fields()
+        final_phase = values['final_vote'] and _phases.brand_has(_phases.FINAL)
+        shown = summary_schedule_fields() if final_phase else schedule_fields()
         for name, default_time in shown:
             local = _moment(form.get(f'{name}_date'), form.get(f'{name}_time'), default_time)
             if local is None:
@@ -329,10 +361,15 @@ def parse_form(form, user=None):
             for (name, _t), prev, cur in zip(shown[1:], moments, moments[1:]):
                 if prev is not None and cur is not None and cur <= prev:
                     errors[name] = 'order'
-        if not errors.keys() & {n for n, _t in SCHEDULE_FIELDS}:
+        if not errors.keys() & {n for n, _t in shown}:
             found = dict(zip((n for n, _t in shown), (to_utc(m) for m in moments)))
-            if found['vote_ends_at'] <= datetime.utcnow():
-                errors['vote_ends_at'] = 'past'
+            closing = 'summary_starts_at' if final_phase else 'vote_ends_at'
+            if found[closing] <= datetime.utcnow():
+                errors[closing] = 'past'
+            if final_phase:
+                found['vote_ends_at'] = found['summary_starts_at']
+                values['final_vote_starts_at'] = found['final_vote_starts_at']
+                values['final_vote_ends_at'] = found['final_vote_ends_at']
             # Step 3b (E): a phase the brand does not have takes no time: it
             # starts where the next one starts.
             found.setdefault('vote_starts_at', found['vote_ends_at'])
@@ -350,9 +387,6 @@ def parse_form(form, user=None):
     if values['proposal_threshold_pct'] is None:
         errors['proposal_threshold_pct'] = 'invalid'
     values['show_interim'] = form.get('show_interim') == '1'
-    # Step 3b (E): the summary proposal only for a brand that has that phase.
-    from app import phases as _phases
-    values['final_vote'] = form.get('final_vote') == '1' and _phases.brand_has('samenvatten')
     # Step 1t (A1.3): the area, required.
     from app import areas
     area, area_errors = areas.parse(form, user, create=False)
@@ -700,7 +734,7 @@ def overview(choices, lang):
     if choices['stand'] == 'lopend':
         query = query.filter(db.not_(finished))
     elif choices['stand'] == 'stemmen':
-        query = query.filter(Issue.phase == 'stemmen', Issue.is_closed.isnot(True))
+        query = query.filter(Issue.phase.in_(('stemmen', 'eindstemming')), Issue.is_closed.isnot(True))
     elif choices['stand'] == 'afgerond':
         query = query.filter(finished)
     total = query.order_by(None).count()
@@ -828,6 +862,12 @@ def can_hide_proposal(user, proposal):
     return False
 
 
+def summary_is_fixed(proposal):
+    """FINAL_VOTE_PHASE: from the final vote on, the summary proposal stays as it
+    is; whoever made it cannot withdraw it with the votes on it."""
+    return proposal.is_final and proposal.issue.has_final_phase and proposal.issue.phase != 'samenvatten'
+
+
 def can_delete_proposal(user, proposal):
     if not _acting(user):
         return False
@@ -838,6 +878,8 @@ def can_delete_proposal(user, proposal):
         return True
     # The author, only while nobody has reacted (any reaction counts, also hidden ones).
     if proposal.created_by_id is not None and proposal.created_by_id == user.id:
+        if summary_is_fixed(proposal):
+            return False
         return Post.query.filter_by(issue_proposal_id=proposal.id).count() == 0
     return False
 

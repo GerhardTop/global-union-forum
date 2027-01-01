@@ -170,12 +170,23 @@ def _ready(base, token, proc):
 
 @pytest.fixture(scope='module')
 def local_view(tmp_path_factory):
+    yield from _local_view(tmp_path_factory)
+
+
+@pytest.fixture(scope='module')
+def local_view_six(tmp_path_factory):
+    """The same with the final vote as a phase of its own (FINAL_VOTE_PHASE)."""
+    yield from _local_view(tmp_path_factory, FINAL_VOTE_PHASE='1')
+
+
+def _local_view(tmp_path_factory, **extra):
     node_path = _playwright_node_path()
     if node_path is None:
         if os.environ.get('GUF_REQUIRE_BROWSER') == '1':
             pytest.fail('node with the playwright package is not available (GUF_REQUIRE_BROWSER=1)')
         pytest.skip('node with the playwright package is not available')
     env = {k: v for k, v in os.environ.items() if k not in ('RENDER', 'RENDER_SERVICE_ID', 'GUF_ENV')}
+    env.update(extra)
     proc = None
     for _attempt in range(3):
         port, folder = _free_port(), tmp_path_factory.mktemp('wplocal')
@@ -223,3 +234,18 @@ def test_the_photos_on_about_are_as_high_as_the_text(local_view, lang):
             assert abs(r['photos'] - r['text']) <= 1, (width, r)
         else:
             assert r['photos'] > 240, (width, r)
+
+
+@pytest.mark.parametrize('width', [320, 375, 768, 1280])
+def test_the_phase_bar_with_six_phases(local_view_six, width):
+    """Every name of the six phases stays on the screen and clear of the next one, in every language."""
+    import config
+    base, node_path = local_view_six
+    run = subprocess.run(['node', os.path.join(HERE, 'browser', 'final_vote.js'), base, str(width),
+                          ','.join(config.ENABLED_LANGUAGES), '/_vraagstuk/1'],
+                         env={**os.environ, 'NODE_PATH': node_path}, capture_output=True, text=True, timeout=300)
+    assert run.returncode == 0, run.stderr
+    out = json.loads(run.stdout)
+    assert len(out['bars']) == len(config.ENABLED_LANGUAGES)
+    assert {k: b for k, b in out['bars'].items() if b['steps'] != 6 or b['cut'] or b['clash']} == {}
+    assert {k: w for k, w in out['overflow'].items() if w > width} == {}

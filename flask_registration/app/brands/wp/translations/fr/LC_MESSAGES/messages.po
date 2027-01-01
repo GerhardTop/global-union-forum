@@ -494,3 +494,41 @@ msgstr "Une réponse à votre contribution ou recommandation"
 
 msgid "Someone reacted to your proposal %(statement)s."
 msgstr "Quelqu'un a réagi à votre recommandation %(statement)s."
+
+msgid "Voting on proposals"
+msgstr "Vote sur les recommandations"
+
+msgid "The summary proposal on %(title)s is open for reactions."
+msgstr "La recommandation de synthèse sur %(title)s est ouverte aux réactions."
+
+msgid "Summary proposal %(statement)s: open for reactions"
+msgstr "Recommandation de synthèse %(statement)s : ouverte aux réactions"
+
+msgid "The text of the summary proposal is then fixed."
+msgstr "Le texte de la recommandation de synthèse est alors fixé."
+
+msgid "%(num)d issue has no summary proposal and goes to %(phase)s."
+msgid_plural "%(num)d issues have no summary proposal and go to %(phase)s."
+msgstr[0] "%(num)d dossier n’a pas de recommandation de synthèse et passe à %(phase)s."
+msgstr[1] "%(num)d dossiers n’ont pas de recommandation de synthèse et passent à %(phase)s."
+
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it in the phase %(phase)s, with the same threshold."
+msgstr "À partir de toutes les recommandations et du dialogue, vous faites une seule recommandation de synthèse. Les participants votent sur celle-ci dans la phase %(phase)s, avec le même seuil."
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Everyone can respond to it, and the initiator can still adjust it."
+msgstr "L’initiateur fait une recommandation à partir de toutes les recommandations et du dialogue. Tout le monde peut y réagir, et l’initiateur peut encore l’ajuster."
+
+msgid "Vote on the summary proposal. It is adopted with more than %(pct)s%% in favour."
+msgstr "Votez sur la recommandation de synthèse. Elle est adoptée avec plus de %(pct)s %% de voix pour."
+
+msgid "The summary proposal is voted on."
+msgstr "La recommandation de synthèse est soumise au vote."
+
+msgid "Adjust the summary proposal"
+msgstr "Ajustez la recommandation de synthèse"
+
+msgid "Read the summary proposal"
+msgstr "Lisez la recommandation de synthèse"
+
+msgid "Respond to the summary proposal"
+msgstr "Réagissez à la recommandation de synthèse"

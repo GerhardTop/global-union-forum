@@ -58,4 +58,4 @@ De taal is altijd die van de lezer (`i18n.current()`). Heeft een taal geen `<lan
 
 Zet `<lang>.mp4`, `<lang>.vtt`, `<lang>.json` en (bij voorkeur) `poster_vraagstuk_<lang>.jpg` in `app/static/brands/gu/video/uitleg/`. Geen code: de kaart, de link en het venster verschijnen vanzelf in die taal. De teksten van de kaart en de link staan al in elke ingeschakelde taal in de catalogus.
 
-Bij meer video's: zet `<lang>.mp4`, `<lang>.vtt` en `<lang>.json` in de map van elke video (wp: `home`, `over` en `vraag`). Het beeld geldt voor elke taal. Een video die in een taal nog ontbreekt, blijft daar weg; de andere verschijnen. Wikipolitics heeft nl, en, de, es en ja; Frans en Portugees ontbreken nog.
+Bij meer video's: zet `<lang>.mp4`, `<lang>.vtt` en `<lang>.json` in de map van elke video (wp: `home`, `over` en `vraag`). Het beeld geldt voor elke taal. Een video die in een taal nog ontbreekt, blijft daar weg; de andere verschijnen. Wikipolitics heeft nl, en, de, es en ja; Frans, Portugees en Italiaans ontbreken nog.

@@ -51,10 +51,10 @@ def test_the_register_has_a_visitor_fallback_and_keeps_the_default():
 
 
 @pytest.mark.parametrize('accept,expected', [
-    ('it-IT,it;q=0.9', 'en'),          # no enabled language: the visitor fallback, not nl
+    ('sv-SE,sv;q=0.9', 'en'),          # no enabled language: the visitor fallback, not nl
     (None, 'en'),                      # no header at all: the same
     ('de-DE,de;q=0.9,en;q=0.5', 'de'),
-    ('it,fr;q=0.8', 'fr'),             # the best enabled match
+    ('sv,fr;q=0.8', 'fr'),             # the best enabled match
     ('nl-BE', 'nl'),
 ])
 def test_a_visitor_without_a_choice_gets_the_browser_language_or_english(app, db, accept, expected):
@@ -71,7 +71,7 @@ def test_choosing_a_language_sets_the_cookie(app, db):
         assert part in header, header
     assert 'Secure' not in header                    # only in production (https)
     assert client.get_cookie('lang').value == 'de'
-    other = client.get('/lang/it')
+    other = client.get('/lang/sv')
     assert not any(h.startswith('lang=') for h in other.headers.getlist('Set-Cookie'))
     assert client.get_cookie('lang').value == 'de'   # a language that is not enabled changes nothing
 
@@ -86,8 +86,8 @@ def test_a_chosen_language_survives_the_end_of_the_session(app, db):
     client.get('/lang/es')
     _expire_session(client)
     assert client.get_cookie('session') is None
-    # The browser asks for Italian (no match) or German: the cookie wins over both.
-    assert _page_lang(client.get('/', headers={'Accept-Language': 'it'})) == 'es'
+    # The browser asks for Swedish (no match) or German: the cookie wins over both.
+    assert _page_lang(client.get('/', headers={'Accept-Language': 'sv'})) == 'es'
     assert _page_lang(client.get('/', headers={'Accept-Language': 'de'})) == 'es'
 
 

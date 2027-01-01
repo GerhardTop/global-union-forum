@@ -23,7 +23,12 @@
       {#- Step 1q (C): the kind small after the maker of the issue, not above the title. #}
       {% from 'issues/_byline.html' import issue_byline with context %}
       {{ issue_byline(issue, submitted=false, tag='p', cls='gu-cockpit__by') }}
+      {% if issue.has_final_phase %}
+      {# TRANSLATORS: above the form of the summary proposal, when the vote on it is the next phase; %(phase)s is the quoted name of the phase "Final vote". #}
+      <p class="gu-composer__hint">{{ _('Based on all proposals and the discussion, you make one summary proposal. The participants vote on it in the phase %(phase)s, with the same threshold.', phase=quoted_phase('eindstemming')) }}</p>
+      {% else %}
       <p class="gu-composer__hint">{{ _('Based on all proposals and the discussion, you make one summary proposal. The participants vote on it again, for %(days)s days, with the same threshold.', days=issue.days_vote) }}</p>
+      {% endif %}
     </header>
 
     {% if rows %}

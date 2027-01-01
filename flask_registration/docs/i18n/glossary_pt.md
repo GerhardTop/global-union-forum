@@ -64,6 +64,8 @@ De Portugese vertaling is een machinevertaling (januari 2027). `docs/i18n/review
 | phase bar: Making proposals | Voorstellen maken | Fazer propostas | Fasebalk; infinitief zoals de knoppen. |
 | phase bar: Adjust the proposals | Voorstellen aanpassen | Ajustar as propostas | Fasebalk. |
 | phase bar: Voting | Stemmen | Votação | Fasebalk; het zelfstandig naamwoord, werkwoord votar. |
+| phase bar: Voting on proposals | Stemmen voorstellen | Votação das propostas | De naam van dezelfde fase zodra de eindstemming een eigen fase is (FINAL_VOTE_PHASE); wp: Votação das recomendações. |
+| phase bar: Final vote | Eindstemming | Votação final | De fase waarin over het samenvattende voorstel wordt gestemd (FINAL_VOTE_PHASE). |
 | phase bar: Summary proposal | Samenvattend voorstel | Proposta de síntese | Fasebalk; volgt summary proposal. |
 | phase bar: Follow-up | Vervolg | Seguimento | Wat er na de stemming met de uitkomst gebeurt («dar seguimento»); alternatief «Acompanhamento». |
 | phase: Facts and discussion | Feiten en discussie | Factos e discussão | Oude fasebalk van een voorstel in het forum. |

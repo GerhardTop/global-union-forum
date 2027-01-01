@@ -324,12 +324,25 @@ body { color: var(--gu-fg-1); }
   top: 25px; height: 4px; inset-inline-start: calc(50% + 27px); inset-inline-end: calc(-50% + 27px);
   background: color-mix(in srgb, var(--gu-action) 30%, var(--gu-paper));
 }
+.gu-phasebar--long .gu-phasebar__step:not(:first-child)::before {
+  top: 25px; height: 4px; inset-inline-end: calc(50% + 27px);
+}
+.gu-phasebar--long .gu-phasebar__step:not(.is-done, .is-current)::before {
+  background: color-mix(in srgb, var(--gu-action) 30%, var(--gu-paper));
+}
 .gu-phasebar__step .gu-proposal-steps__title { font-size: 16px; font-weight: 500; color: var(--gu-fg-1); }
 .gu-phasebar__step.is-current .gu-proposal-steps__title { font-weight: 600; }
 .gu-phasebar__step .gu-proposal-steps__when,
 .gu-phasebar__step .gu-proposal-steps__text,
 .gu-phasebar__step .gu-proposal-steps__left { font-size: 14px; color: var(--gu-fg-2); }
 .gu-phasebar__step.is-current .gu-proposal-steps__left { color: var(--gu-fg-1); }
+/* Six phases on a tablet: the sizes of kit.css, so the longest names fit next to each other. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .gu-phasebar--long .gu-phasebar__step .gu-proposal-steps__title { font-size: 0.8125rem; }
+  .gu-phasebar--long .gu-phasebar__step .gu-proposal-steps__when,
+  .gu-phasebar--long .gu-phasebar__step .gu-proposal-steps__text,
+  .gu-phasebar--long .gu-phasebar__step .gu-proposal-steps__left { font-size: 0.75rem; }
+}
 @media (max-width: 760px) {
   .gu-phasebar__icon { width: 46px; height: 46px; }
   .gu-phasebar__step:not(:last-child)::after { top: 46px; inset-inline-start: 21px; width: 4px; }

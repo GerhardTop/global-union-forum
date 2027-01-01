@@ -46,6 +46,7 @@
             {%- endfor -%}
           </ul>
           {%- else %} {{ _('no proposals were on the voting list.') }}{%- endif -%}
+        {%- elif c.type == 'ultiem_gedaan' -%}{#- TRANSLATORS: in the summary of notifications: the summary proposal of an issue was made and everyone can react to it. -#}{{ _('Summary proposal %(statement)s: open for reactions', statement=quoted(c.statement)) }}
         {%- elif c.type == 'ultiem_open' and not until -%}{#- TRANSLATORS: in the summary of notifications: the vote on the summary proposal of an event issue is open until the phase ends or the event closes (EVENT_MANUAL_CLOSE). -#}{{ _('Summary proposal %(statement)s: voting open', statement=quoted(c.statement)) }}
         {%- elif c.type == 'ultiem_open' -%}{{ _('Summary proposal %(statement)s: voting open until %(date)s', statement=quoted(c.statement), date=until | local | datetimeformat('d MMMM y HH:mm')) }}{% if until and not (in_mail | default(false)) %} {{ tz_after() }}{% endif %}
         {%- elif c.type == 'ultiem_uitslag' -%}

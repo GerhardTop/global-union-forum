@@ -38,6 +38,8 @@ WORDS = {
     ('wp', 'ja'): re.compile(r'提案|議論'),
     # January 2027: Portuguese (recomendação for proposta, diálogo for discussão).
     ('wp', 'pt'): re.compile(r'propost|discuss|discut|debat', re.I),
+    # January 2027: Italian (raccomandazione for proposta, dialogo for discussione).
+    ('wp', 'it'): re.compile(r'propost|propor|discuss|discut|dibatt', re.I),
 }
 LANGUAGES = list(config.ENABLED_LANGUAGES)
 
@@ -361,14 +363,15 @@ def test_phases_and_columns_of_wikipolitics(app, wikipolitics):
         _fresh_g()
         with i18n.force('nl'):
             assert [str(issue_lifecycle.PHASE_LABELS[p]) for p in issue_lifecycle.PHASE_LABELS] == [
-                'Aanbevelingen maken', 'Aanbevelingen aanpassen', 'Stemmen', 'Samenvattende aanbeveling', 'Vervolg']
+                'Aanbevelingen maken', 'Aanbevelingen aanpassen', 'Stemmen', 'Samenvattende aanbeveling',
+                'Eindstemming', 'Vervolg']
             assert (gettext('Facts and background'), gettext('Discussion'), gettext('Proposals')) == (
                 'Feiten en achtergrond', 'Dialoog', 'Aanbevelingen')
         _fresh_g()
         with i18n.force('en'):
             assert [str(issue_lifecycle.PHASE_LABELS[p]) for p in issue_lifecycle.PHASE_LABELS] == [
                 'Making recommendations', 'Adjusting the recommendations', 'Voting', 'Summary recommendation',
-                'Follow-up']
+                'Final vote', 'Follow-up']
     with app.app_context(), tenants.activate('gu'):
         _fresh_g()
         with i18n.force('nl'):
