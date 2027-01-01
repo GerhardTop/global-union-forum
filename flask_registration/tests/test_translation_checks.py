@@ -307,3 +307,84 @@ def test_a_latin_source_keeps_exactly_the_old_outcome():
                 problem = quality.translation_problem(source, answer, kind)
                 too_long = problem in ('too long for a short field', 'too long')
                 assert too_long == _old_problem(source, answer, kind), (source, size, kind)
+
+
+# ── Openings per target language (1 January 2027) ────────────────────────────
+# Production refused an Italian title "I paesi ..." as "starts like a reply ('I')":
+# an opening now counts only in the language where it is a reply.
+
+@pytest.mark.parametrize('source, answer, lang', [
+    ('De landen die de rechtsstaat respecteren', 'I paesi che rispettano lo Stato di diritto', 'it'),
+    ('Landen en regio’s', 'I paesi e le regioni', 'it'),
+    ('En verder: de kosten', 'I dalej: koszty', 'pl'),
+    ('Hier eet je goed', 'Hier isst man gut', 'de'),
+])
+def test_an_ordinary_start_in_the_target_language_is_accepted(source, answer, lang):
+    assert quality.translation_problem(source, answer, 'short', lang) is None
+
+
+@pytest.mark.parametrize('answer, lang, problem', [
+    ('I cannot translate this', 'en', "starts like a reply ('I')"),
+    ("I'm sorry", 'en', 'starts like a reply ("I\'m")'),
+    ('Ich kann das nicht übersetzen', 'de', "starts like a reply ('Ich')"),
+    ('Je ne peux pas traduire', 'fr', "starts like a reply ('Je')"),
+    ('Voici la traduction', 'fr', "starts like a reply ('Voici')"),
+    ('Hier ist die Übersetzung', 'de', "starts like a reply ('Hier ist')"),
+    ('Hier is de vertaling', 'nl', "starts like a reply ('Hier is')"),
+    ('Lo siento, no puedo', 'es', "starts like a reply ('Lo siento')"),
+    # An English reply in any target language.
+    ('Here is the translation', 'it', "starts like a reply ('Here is')"),
+    ('Sorry, I cannot help', 'pl', "starts like a reply ('Sorry')"),
+    ('Translation: I paesi', 'it', "starts like a reply ('Translation:')"),
+])
+def test_a_reply_in_its_own_language_is_still_refused(answer, lang, problem):
+    assert quality.translation_problem(SOURCE, answer, 'short', lang) == problem
+
+
+def test_the_assistant_in_a_text_per_language():
+    reply = "I notice you have only provided a title, so I cannot translate a post."
+    assert quality.translation_problem('Een gewone bijdrage.', reply, 'text', 'en') is not None
+    assert quality.translation_problem('Een gewone bijdrage.', reply, 'text') is not None   # language unknown
+    assert quality.translation_problem('Een gewone bijdrage.', 'Je serais ravi, but I cannot translate this.',
+                                       'text', 'fr') is not None
+    # "I" as an Italian article in a text: never the assistant.
+    assert quality.translation_problem('De landen die meedoen, zijn blij.', 'I paesi che partecipano sono contenti.',
+                                       'text', 'it') is None
+
+
+def test_without_a_language_every_opening_counts():
+    """Callers that do not know the target language keep the behaviour from before."""
+    assert quality.translation_problem(SOURCE, 'I paesi che rispettano', 'short') == "starts like a reply ('I')"
+
+
+def test_an_english_first_person_reply_in_another_language_is_still_refused():
+    assert quality.translation_problem(SOURCE, 'I cannot translate this', 'short', 'fr') == "starts like a reply ('I')"
+    assert quality.translation_problem(SOURCE, "I'm sorry", 'short', 'it') == 'starts like a reply ("I\'m")'
+    assert quality.translation_problem(SOURCE, 'Ich kann das nicht', 'short', 'it') is None   # German only in German
+
+
+def test_the_translation_passes_its_target_language():
+    """quality.translate_text checks with its target language: "I paesi ..." is saved as Italian."""
+    client = Answering('I paesi che rispettano lo Stato di diritto')
+    assert quality.translate_text('De landen die de rechtsstaat respecteren', 'it', kind='short',
+                             client=client) == 'I paesi che rispettano lo Stato di diritto'
+
+
+def test_the_stored_check_uses_the_language_of_each_row(app, db, make_user):
+    author = make_user()
+    thread = Thread.query.filter_by(is_demo=True).order_by(Thread.id).first()
+    post = Post(thread_id=thread.id, user_id=author.id, author_name='', author_username=author.username,
+                body=f'Gewoon {uuid.uuid4().hex[:6]}.', fact_title='De landen die meedoen', kind='feit',
+                source_lang='nl')
+    db.session.add(post)
+    db.session.commit()
+    try:
+        content_i18n.set_translation(post, 'fact_title', 'it', 'I paesi che partecipano', is_machine=True)
+        content_i18n.set_translation(post, 'fact_title', 'en', 'I countries taking part', is_machine=True)
+        db.session.commit()
+        mine = {r.lang for r, _ in content_i18n.bad_translations() if r.object_type == 'posts' and r.object_id == post.id}
+        assert mine == {'en'}
+    finally:
+        content_i18n.invalidate(post)
+        db.session.delete(post)
+        db.session.commit()
