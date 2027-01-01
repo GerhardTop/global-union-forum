@@ -25,6 +25,8 @@ phase of its own, between samenvatten and vervolg. Not a building block a
 brand chooses: it comes with samenvatten. Empty or stored without it: the
 vote runs in samenvatten, as before, also after the switch went on; stored
 with it: the phase stays, also after the switch went off."""
+from flask import has_app_context
+
 from app import tenants
 
 BLOCKS = ('feiten', 'bijstellen', 'stemmen', 'samenvatten', 'vervolg')
@@ -67,8 +69,9 @@ def check(app):
 
 
 def final_vote_phase():
-    """Whether new issues and events get the final vote as a phase of its own."""
-    return bool(tenants.setting('FINAL_VOTE_PHASE'))
+    """Whether new issues and events get the final vote as a phase of its own.
+    Without an app there is no configuration: off."""
+    return has_app_context() and bool(tenants.setting('FINAL_VOTE_PHASE'))
 
 
 def of_brand():
