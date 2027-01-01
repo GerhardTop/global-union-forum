@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2027-01-01 18:12+0100\n"
+"POT-Creation-Date: 2027-01-01 18:34+0100\n"
 "PO-Revision-Date: 2026-11-22 15:18+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -1048,44 +1048,44 @@ msgstr "Réviser la proposition"
 #. TRANSLATORS: the area of a filter after "an issue" ("an issue about Defence
 #. in Netherlands"): a country, a region of the world or a region that
 #. participants named.
-#: app/issues.py:607 app/issues.py:636
+#: app/issues.py:611 app/issues.py:640
 #, python-format
 msgid "in %(name)s"
 msgstr "en %(name)s"
 
 #. TRANSLATORS: the area World of a filter after "an issue" ("an issue about
 #. Defence worldwide").
-#: app/issues.py:611 app/issues.py:641
+#: app/issues.py:615 app/issues.py:645
 msgid "worldwide"
 msgstr "dans le monde entier"
 
 #. TRANSLATORS: the area Country of a filter, without a chosen country, after
 #. "an issue".
-#: app/issues.py:614
+#: app/issues.py:618
 msgid "in a country"
 msgstr "dans un pays"
 
 #. TRANSLATORS: the area Region (a region that participants name) of a filter,
 #. without a chosen region, after "an issue".
-#: app/issues.py:617
+#: app/issues.py:621
 msgid "in a region"
 msgstr "dans une région"
 
 #. TRANSLATORS: the area Local of a filter after "an issue" ("an issue about
 #. Housing in a town or city").
-#: app/issues.py:620
+#: app/issues.py:624
 msgid "in a town or city"
 msgstr "dans une ville ou un village"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. with the area Country and every country.
-#: app/issues.py:639
+#: app/issues.py:643
 msgid "in all countries"
 msgstr "dans tous les pays"
 
 #. TRANSLATORS: a link under an empty result in Have your say: the same theme,
 #. whatever the area.
-#: app/issues.py:644
+#: app/issues.py:648
 msgid "in all areas"
 msgstr "dans toutes les zones"
 
@@ -2572,13 +2572,13 @@ msgstr "Un message déplacé ou masqué ne peut pas être modifié. Vous pouvez 
 msgid "edited %(when)s"
 msgstr "modifié %(when)s"
 
-#: app/routes/forum.py:1960 app/routes/issues.py:475 app/routes/issues.py:503
+#: app/routes/forum.py:1960 app/routes/issues.py:476 app/routes/issues.py:504
 msgid "Give a reason for your report."
 msgstr "Indiquez un motif pour votre signalement."
 
 #. TRANSLATORS: small message after reporting a contribution, fact, proposal or
 #. issue (step 1r: one text everywhere).
-#: app/routes/forum.py:1973 app/routes/issues.py:484 app/routes/issues.py:512
+#: app/routes/forum.py:1973 app/routes/issues.py:485 app/routes/issues.py:513
 #: app/templates/forum/_quality_block.html:18
 msgid "Thanks. A moderator will look at it and remove it if needed."
 msgstr "Merci. Une personne de la modération va l’examiner et le retirer si nécessaire."
@@ -2601,43 +2601,43 @@ msgstr "Merci. Un modérateur va examiner votre recours ; le fait reste visible
 msgid "This event has ended. You can no longer add new issues."
 msgstr "Cet événement est terminé. Vous ne pouvez plus ajouter de nouveaux dossiers."
 
-#: app/routes/issues.py:780
+#: app/routes/issues.py:781
 msgid "You already support this proposal."
 msgstr "Vous soutenez déjà cette proposition."
 
-#: app/routes/issues.py:851
+#: app/routes/issues.py:852
 msgid "Choose at least one fact that is not linked yet."
 msgstr "Choisissez au moins un fait qui n'est pas encore lié."
 
-#: app/routes/issues.py:1008 app/routes/issues.py:1028
+#: app/routes/issues.py:1009 app/routes/issues.py:1029
 #, python-format
 msgid "The text can be at most %(n)s characters."
 msgstr "Le texte peut compter au maximum %(n)s caractères."
 
-#: app/routes/issues.py:1060
+#: app/routes/issues.py:1061
 msgid "Tick the box to confirm that you want to reopen the issue."
 msgstr "Cochez la case pour confirmer que vous voulez rouvrir le dossier."
 
 #. TRANSLATORS: error under the field "Which chart do you want?" (Other chart,
 #. Ask for a chart).
-#: app/routes/issues.py:1148
+#: app/routes/issues.py:1149
 #, python-format
 msgid "Write which chart you want, in at most %(num)d characters."
 msgstr "Écrivez quel graphique vous voulez, en %(num)d caractères au plus."
 
-#: app/routes/issues.py:1228
+#: app/routes/issues.py:1229
 msgid "Type the exact title to confirm."
 msgstr "Saisissez le titre exact pour confirmer."
 
-#: app/routes/issues.py:1241
+#: app/routes/issues.py:1242
 msgid "The issue has been deleted."
 msgstr "Le dossier a été supprimé."
 
-#: app/routes/issues.py:1270
+#: app/routes/issues.py:1271
 msgid "Type the exact text to confirm."
 msgstr "Saisissez le texte exact pour confirmer."
 
-#: app/routes/issues.py:1277
+#: app/routes/issues.py:1278
 msgid "The proposal has been deleted."
 msgstr "La proposition a été supprimée."
 

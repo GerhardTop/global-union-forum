@@ -65,6 +65,8 @@ De Italiaanse vertaling is een machinevertaling (januari 2027). `docs/i18n/revie
 | phase bar: Making proposals | Voorstellen maken | Fare proposte | Fasebalk; infinitief, omdat het een fase is en geen knop. |
 | phase bar: Adjust the proposals | Voorstellen aanpassen | Modificare le proposte | Fasebalk. |
 | phase bar: Voting | Stemmen | Votazione | Fasebalk; het zelfstandig naamwoord, werkwoord votare. |
+| phase bar: Voting on proposals | Stemmen voorstellen | Votazione sulle proposte | De naam van dezelfde fase zodra de eindstemming een eigen fase is (FINAL_VOTE_PHASE); wp: Votazione sulle raccomandazioni. |
+| phase bar: Final vote | Eindstemming | Votazione finale | De fase waarin over het samenvattende voorstel wordt gestemd (FINAL_VOTE_PHASE). |
 | phase bar: Summary proposal | Samenvattend voorstel | Proposta di sintesi | Fasebalk; volgt summary proposal. |
 | phase bar: Follow-up | Vervolg | Seguito | Wat er na de stemming met de uitkomst gebeurt («dare seguito»); alternatief «Follow-up» (zie de nalezer). |
 | phase: Facts and discussion | Feiten en discussie | Fatti e discussione | Oude fasebalk van een voorstel in het forum. |

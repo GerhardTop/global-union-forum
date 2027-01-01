@@ -511,3 +511,40 @@ msgstr "Qualcuno ha reagito alla tua raccomandazione %(statement)s."
 msgid "Discuss what should go into it"
 msgstr "Parla di cosa deve contenere"
 
+msgid "Voting on proposals"
+msgstr "Votazione sulle raccomandazioni"
+
+msgid "The summary proposal on %(title)s is open for reactions."
+msgstr "La raccomandazione di sintesi su %(title)s è aperta alle reazioni."
+
+msgid "Summary proposal %(statement)s: open for reactions"
+msgstr "Raccomandazione di sintesi %(statement)s: aperta alle reazioni"
+
+msgid "The text of the summary proposal is then fixed."
+msgstr "Il testo della raccomandazione di sintesi diventa così definitivo."
+
+msgid "%(num)d issue has no summary proposal and goes to %(phase)s."
+msgid_plural "%(num)d issues have no summary proposal and go to %(phase)s."
+msgstr[0] "%(num)d questione non ha una raccomandazione di sintesi e passa a %(phase)s."
+msgstr[1] "%(num)d questioni non hanno una raccomandazione di sintesi e passano a %(phase)s."
+
+msgid "Based on all proposals and the discussion, you make one summary proposal. The participants vote on it in the phase %(phase)s, with the same threshold."
+msgstr "In base a tutte le raccomandazioni e al dialogo, fai un'unica raccomandazione di sintesi. Chi partecipa la vota nella fase %(phase)s, con la stessa soglia."
+
+msgid "The initiator makes one proposal based on all proposals and the discussion. Everyone can respond to it, and the initiator can still adjust it."
+msgstr "Chi ha avviato la questione fa una sola raccomandazione basata su tutte le raccomandazioni e sul dialogo. Chiunque può reagire, e la raccomandazione si può ancora modificare."
+
+msgid "Vote on the summary proposal. It is adopted with more than %(pct)s%% in favour."
+msgstr "Vota la raccomandazione di sintesi. È approvata con più del %(pct)s%% di voti a favore."
+
+msgid "The summary proposal is voted on."
+msgstr "Si vota sulla raccomandazione di sintesi."
+
+msgid "Adjust the summary proposal"
+msgstr "Modifica la raccomandazione di sintesi"
+
+msgid "Read the summary proposal"
+msgstr "Leggi la raccomandazione di sintesi"
+
+msgid "Respond to the summary proposal"
+msgstr "Reagisci alla raccomandazione di sintesi"
