@@ -18,6 +18,7 @@ from flask import current_app
 
 from app import tenants
 from app import i18n
+from app import phases
 
 FOLDER = os.path.join('video', 'uitleg')   # under static/brands/<slug>/
 
@@ -89,8 +90,12 @@ def for_language(lang=None, name=''):
 
 def for_issue():
     """The video behind "How does it work?" at the phase bar: the one the brand
-    chose (EXPLAINER_ISSUE_VIDEO), else its one video."""
-    return for_language(name=tenants.setting('EXPLAINER_ISSUE_VIDEO') or '')
+    chose (EXPLAINER_ISSUE_VIDEO), else its one video. A chosen video talks about
+    voting (wp: "vraag"), so a brand without the phase stemmen has no link there."""
+    name = tenants.setting('EXPLAINER_ISSUE_VIDEO') or ''
+    if name and 'stemmen' not in phases.of_brand():
+        return None
+    return for_language(name=name)
 
 
 def use(ex, title=''):

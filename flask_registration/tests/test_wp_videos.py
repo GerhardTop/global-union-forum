@@ -17,6 +17,7 @@ from app import explainer, tenants
 from app.models import Issue
 from tests.conftest import WP
 from tests.test_mobile_overflow import HERE, PROJECT
+from tests.test_phases import _use_phases
 from tests.test_themes import _client, _get
 from tests.test_wikipolitics_lokaal import local_view  # noqa: F401  (fixture)
 
@@ -117,6 +118,25 @@ def test_a_video_without_a_chapter_starts_at_the_beginning(app, wikipolitics):
         assert ex['join_at'] == 0 and ex['join_minutes'] == ex['minutes'] == 1
         assert explainer.for_language('nl') is None                # no video without a name
         assert explainer.for_language('nl', name='../home') is None and explainer.for_language('nl', name='anders') is None
+
+
+def test_no_video_at_an_issue_without_a_vote(app, wikipolitics):
+    """In "vraag" people talk about voting: a brand without that phase has no link at the phase bar."""
+    _use_phases(('feiten', 'bijstellen', 'vervolg'))
+    client = _client(app)
+    html = _get(client, _issue_path())
+    assert 'gu-phasebar' in html
+    assert _links(html) == _windows(html) == [] and 'js/explainer.js' not in html
+    assert _links(_get(client, '/about')) == ['over', 'vraag']
+    _use_phases(('feiten', 'stemmen', 'vervolg'))
+    assert _links(_get(client, _issue_path())) == ['vraag']
+
+
+def test_gu_keeps_its_link_without_a_vote(app, monkeypatch):
+    monkeypatch.setitem(app.config, 'EXPLAINER_VIDEO', True)
+    monkeypatch.setattr('app.phases.of_brand', lambda: ('feiten', 'vervolg'))
+    with app.test_request_context('/'), tenants.activate('gu'):
+        assert explainer.for_issue() == explainer.for_language() is not None
 
 
 def test_gu_has_only_its_own_video(app, wikipolitics, monkeypatch):

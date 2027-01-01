@@ -33,6 +33,7 @@ Besluit Gerhard, 1 januari 2027. Elke video heeft een naam (kleine letters) en e
 
 - Een template vraagt een video met `explainer_video(name='home')`; zonder video in de taal van de lezer is dat leeg en staat er niets. Op de lijst met vraagstukken staat geen video.
 - De link bij de fasebalk (gedeeld) gebruikt `explainer_issue()`: de video die het merk kiest met de instelling `EXPLAINER_ISSUE_VIDEO` (wp: `vraag`), anders zijn ene video (gu). Bij wp staat de link vanaf 761 px boven de balk: de pijl van het blok eronder rekent met de volle breedte van de balk.
+- Heeft het merk geen stemfase (`PHASES` zonder `stemmen`), dan staat de link naar een met `EXPLAINER_ISSUE_VIDEO` gekozen video er niet: in de video `vraag` wordt over stemmen gepraat. Op Over ons blijft de video wel staan. Voor de link van Global Union geldt dit niet.
 - Elke video heeft een eigen venster (`guExplainer-<naam>`) met zijn eigen bestand, ondertitels, uitgeschreven tekst en beeld; `data-explainer="<naam>"` op de link opent het. Twee video's op een pagina lopen dus nooit door elkaar. Zet de lezer de ondertitels uit, dan geldt dat voor beide.
 - De kaarten van wp staan in `app/templates/brands/wp/_video.html` en `brand.css` (`wp-video*`, `wp-about__video`). Eén link per kaart, die de hele kaart beslaat: het beeld is aan te klikken zonder tweede stop voor Tab. De naam voor schermlezers zegt welke video het is. Tot 900 px (het blauwe blok tot 1010 px) staat het beeld boven de tekst, over de volle breedte.
 
