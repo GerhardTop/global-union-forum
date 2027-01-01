@@ -387,6 +387,30 @@ SAME_IN_JAPANESE = {
 }
 
 
+SAME_IN_ITALIAN = {
+    'Asia': 'hetzelfde woord in het Italiaans', 'Africa': 'hetzelfde woord in het Italiaans',
+    'Oceania': 'hetzelfde woord in het Italiaans', 'Area': 'hetzelfde woord in het Italiaans',
+    'Spam': 'gangbaar woord in Italië',
+    'online': 'gangbaar woord in Italië (woordenlijst)', 'Online': 'gangbaar woord in Italië (woordenlijst)',
+    'Manifesto': 'hetzelfde woord in het Italiaans (woordenlijst)',
+    'in %(name)s': 'in is ook het Italiaanse voorzetsel; landen met een lidwoord hebben een eigen woordgroep',
+    '%(num)d min': 'min is ook de Italiaanse afkorting', '%(min)s min': 'min is ook de Italiaanse afkorting',
+    'Senior': 'gangbaar woord in Italië', 'Hosting': 'gangbaar woord in Italië', 'Database': 'gangbaar woord in Italië',
+    'Email': 'gangbaar woord in Italië', 'Privacy': 'gangbaar woord in Italië', 'Menu': 'hetzelfde woord in het Italiaans',
+    'Password': 'gangbaar woord in Italië', 'Account': 'gangbaar woord in Italië', 'Forum': 'hetzelfde woord in het Italiaans',
+    'Podcast': 'gangbaar woord in Italië', 'Video': 'hetzelfde woord in het Italiaans', 'Media': 'hetzelfde woord in het Italiaans',
+    'No': 'hetzelfde woord in het Italiaans', 'no': 'hetzelfde woord in het Italiaans',
+    'Freedom for all': 'slogan, niet vertaald',
+    'ISO, IEC, ITU': 'afkortingen van organisaties', 'Codex Alimentarius': 'eigennaam',
+    'IFRS': 'afkorting van een standaard', 'IASB': 'afkorting van een organisatie',
+    'UNCAC': 'afkorting van een verdrag, ook in het Italiaans', 'UNFCCC': 'afkorting van een verdrag, ook in het Italiaans',
+    'ICAO, IMO': 'afkortingen van organisaties, ook in het Italiaans',
+    '%(line)s %(icon)s.': 'een zin met het icoon van de tijdzone en de punt: alleen leestekens',
+    '%(place)s, %(country)s': 'alleen plaatsaanduiders en een komma',
+    '%(month)s: %(value)s': 'alleen plaatsaanduiders en een dubbele punt',
+}
+
+
 SAME_IN_PORTUGUESE = {
     'Local': 'hetzelfde woord in het Portugees',
     'Spam': 'gangbaar woord in Portugal',
@@ -415,6 +439,7 @@ SAME_AS_MSGID = {
     'fr': SAME_IN_FRENCH,
     'ja': SAME_IN_JAPANESE,
     'pt': SAME_IN_PORTUGUESE,
+    'it': SAME_IN_ITALIAN,
 }
 
 
