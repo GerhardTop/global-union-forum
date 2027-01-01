@@ -247,26 +247,30 @@ def _moment(day, time, default_time):
         return None
 
 
-def default_schedule(today=None):
+def default_schedule(today=None, summary=False):
     """De standaardplanning voor het formulier: {veld: (datum, tijd)}, met de
     standaard doorlooptijden (21, 5 en 7 dagen) vanaf vandaag 00:00 en de
     standaardtijden van SCHEDULE_FIELDS ingevuld: elke fase begint om 00:00,
-    het stemmen sluit op de laatste dag om 23:59."""
+    het stemmen sluit op de laatste dag om 23:59. Met `summary`
+    (FINAL_VOTE_PHASE) ook de drie momenten van het samenvattende voorstel en de eindstemming."""
     today = today or to_local(datetime.utcnow()).date()
     days = dict(DAY_FIELDS)
     adjust = today + timedelta(days=days['days_facts'])
     vote = adjust + timedelta(days=days['days_adjust'])
     last = vote + timedelta(days=days['days_vote'] - 1)
     times = dict(SCHEDULE_FIELDS + SUMMARY_FIELDS)
+    schedule = {'starts_at': (today.isoformat(), times['starts_at']),
+                'adjust_starts_at': (adjust.isoformat(), times['adjust_starts_at']),
+                'vote_starts_at': (vote.isoformat(), times['vote_starts_at']),
+                'vote_ends_at': (last.isoformat(), times['vote_ends_at'])}
     from app.phases import FINAL, FINAL_DAYS
-    summary = last + timedelta(days=1)
-    final = summary + timedelta(days=FINAL_DAYS['samenvatten'])
+    if not summary:
+        return schedule
+    made = last + timedelta(days=1)
+    final = made + timedelta(days=FINAL_DAYS['samenvatten'])
     final_last = final + timedelta(days=FINAL_DAYS[FINAL] - 1)
-    return {'starts_at': (today.isoformat(), times['starts_at']),
-            'adjust_starts_at': (adjust.isoformat(), times['adjust_starts_at']),
-            'vote_starts_at': (vote.isoformat(), times['vote_starts_at']),
-            'vote_ends_at': (last.isoformat(), times['vote_ends_at']),
-            'summary_starts_at': (summary.isoformat(), times['summary_starts_at']),
+    return {**schedule,
+            'summary_starts_at': (made.isoformat(), times['summary_starts_at']),
             'final_vote_starts_at': (final.isoformat(), times['final_vote_starts_at']),
             'final_vote_ends_at': (final_last.isoformat(), times['final_vote_ends_at'])}
 

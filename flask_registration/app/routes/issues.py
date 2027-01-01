@@ -31,7 +31,7 @@ from app import conduct, content_i18n, db, events, i18n, issues, limiter, notifi
 from app import facts as fact_signals
 from app import issue_lifecycle as lifecycle
 from app import issue_proposals as ip
-from app import phase_guide
+from app import phase_guide, phases
 from app.models import FACT_DIRECTIONS, FACT_KIND, Issue, IssueFollowup, IssueProposal, Post
 from sqlalchemy.orm import joinedload
 from app.routes.forum import (_auto_translate, _fact_form, _fact_phase_open, _new_fact, _require_csrf,
@@ -231,7 +231,8 @@ def new():
     return render_template('issues/new.html', errors=errors, form_data=data, form_event=form_event,
                            can_create_event=events.enabled() and events.can_create(current_user),
                            event_choices=event_choices, preselected=preselected,
-                           schedule=issues.default_schedule(), schedule_fields=issues.form_schedule_fields(),
+                           schedule=issues.default_schedule(summary=phases.final_vote_phase()),
+                           schedule_fields=issues.form_schedule_fields(),
                            new_facts_max=issues.NEW_FACTS_MAX, event_days_max=issues.EVENT_DAYS_MAX,
                            area_countries=participants.country_choices(i18n.current()))
 

@@ -103,7 +103,7 @@ def test_the_phase_bar_and_the_schedule_show_the_last_day(app, db, make_user):
     issue.phase, issue.phase_deadline = 'stemmen', issues.to_utc(datetime.combine(end, datetime.min.time())
                                                                  + timedelta(hours=23, minutes=59))
     db.session.commit()
-    with app.test_request_context(headers={'Accept-Language': 'nl'}):
+    with app.test_request_context(f'/vraagstuk/{issue.id}', headers={'Accept-Language': 'nl'}):
         from flask import render_template
         html = render_template('issues/_steps.html', issue=issue, remaining=(5, 'hours'))
     assert f'tot {format_date(end, "d MMM y", locale="nl")}' in html and '23:59' not in html

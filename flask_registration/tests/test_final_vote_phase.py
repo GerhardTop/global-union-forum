@@ -193,7 +193,7 @@ def test_the_form_has_the_checkbox_above_the_planning(app, make_user, switch):
                       ('summary_starts_at', 'Samenvattend voorstel'), ('final_vote_starts_at', 'Eindstemming'),
                       ('final_vote_ends_at', 'Eindstemming sluit')]
     assert planning.count('gu-schedule__row--summary') == 3 and planning.count('gu-schedule__row--plain') == 1
-    schedule = issues.default_schedule(date(2026, 1, 1))
+    schedule = issues.default_schedule(date(2026, 1, 1), summary=True)
     assert schedule['vote_ends_at'] == ('2026-02-02', '23:59')
     assert (schedule['summary_starts_at'], schedule['final_vote_starts_at'], schedule['final_vote_ends_at']) == (
         ('2026-02-03', '00:00'), ('2026-02-10', '00:00'), ('2026-02-16', '23:59'))
